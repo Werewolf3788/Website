@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Can My PC Run It?</title>
+<style>
+  :root{
+    --bg:#0a0b10;
+    --panel:#13151d;
+    --panel-2:#191c26;
+    --line:#262a38;
+    --text:#e8eaf2;
+    --dim:#8d93a8;
+    --good:#3ddc97;
+    --ok:#f6c453;
+    --bad:#ff5f6d;
+    --accent:#7c6cf5;
+    --accent-2:#39d0ff;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:
+      radial-gradient(1100px 600px at 12% -10%, rgba(124,108,245,.20), transparent 60%),
+      radial-gradient(900px 500px at 95% 0%, rgba(57,208,255,.13), transparent 55%),
+      var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.5;
+    min-height:100vh;
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:34px 20px 80px}
+  header h1{
+    font-size:clamp(26px,4vw,40px);
+    margin:0 0 8px;
+    letter-spacing:-.02em;
+    background:linear-gradient(100deg,#fff,#b9b3ff 55%,#7fe4ff);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  header p{margin:0;color:var(--dim);max-width:660px;font-size:15px}
+
+  .card{
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0)) ,var(--panel);
+    border:1px solid var(--line);
+    border-radius:16px;
+  }
+
+  .specs{margin-top:24px;padding:20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+  label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:6px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);
+    background:var(--panel-2);color:var(--text);font-size:14px;font-family:inherit;outline:none;
+  }
+  input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(124,108,245,.18)}
+  textarea{resize:vertical;min-height:74px;font-size:13px}
+  .hint{font-size:12px;color:var(--dim);margin-top:6px}
+
+  .paste{margin-top:16px;border-top:1px dashed var(--line);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end}
+  .detrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+  .detrow .hint{margin:0;max-width:420px}
+  details{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  summary{cursor:pointer;font-size:13.5px;color:#c9cede;font-weight:600}
+  details ul{margin:10px 0 0;padding-left:20px;font-size:13px;color:var(--dim)}
+  details li{margin-bottom:6px}
+  details b{color:#dfe3ee;font-weight:600}
+  .paste .field{grid-column:1/-1}
+  @media(min-width:720px){ .paste{grid-template-columns:1fr 170px} .paste .field{grid-column:auto} }
+
+  button{
+    font-family:inherit;font-size:14px;border-radius:10px;cursor:pointer;border:1px solid transparent;
+    padding:11px 16px;background:linear-gradient(180deg,#8b7bff,#6b57ef);color:#fff;font-weight:600;
+  }
+  button:hover{filter:brightness(1.08)}
+  button.ghost{background:transparent;border-color:var(--line);color:var(--text);font-weight:500}
+  button.ghost:hover{border-color:var(--accent);color:#fff}
+
+  .results{margin-top:26px}
+  .summary{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+  .tally{font-size:14px;color:var(--dim)}
+  .tally b{color:var(--text)}
+  .meta.steam{margin-top:4px;opacity:.78;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .filters{display:flex;gap:8px;flex-wrap:wrap}
+  .filters button{padding:8px 13px;font-size:13px;font-weight:500}
+  .filters button[aria-pressed=true]{background:rgba(124,108,245,.20);border-color:var(--accent);color:#fff}
+  .sub{margin-top:8px;font-size:13.5px;color:#c9cede}
+  .sub b{color:#fff}
+
+  .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:12px}
+  .game{padding:14px 15px;display:flex;flex-direction:column;gap:8px}
+  .game h3{margin:0;font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;white-space:nowrap}
+  .badge.great{background:rgba(61,220,151,.14);color:var(--good);border:1px solid rgba(61,220,151,.35)}
+  .badge.playable{background:rgba(246,196,83,.14);color:var(--ok);border:1px solid rgba(246,196,83,.35)}
+  .badge.no{background:rgba(255,95,109,.13);color:var(--bad);border:1px solid rgba(255,95,109,.35)}
+  .why{font-size:12.5px;color:var(--dim);margin:0}
+  .why span{color:#c9cede}
+  .meta{font-size:11.5px;color:#6f768c;border-top:1px solid var(--line);padding-top:8px;margin-top:auto}
+  .fps{font-size:12px;color:var(--dim)}
+  .empty{padding:30px;text-align:center;color:var(--dim);font-size:14px}
+  footer{margin-top:34px;font-size:12px;color:#616780;max-width:760px}
+  .warn{color:var(--ok);font-size:13px;margin-top:10px;display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Can my PC run it?</h1>
+    <p>Pick your parts (or paste your system specs) and this checks them against the requirements of 40 popular games — what runs well, what's borderline, and what won't run at all.</p>
+  </header>
+
+  <section class="card specs">
+    <div class="grid">
+      <div>
+        <label for="gpu">Graphics card (GPU)</label>
+        <input id="gpu" type="text" list="gpuList" autocomplete="off" placeholder="Start typing, e.g. RTX 4060" />
+        <datalist id="gpuList"></datalist>
+      </div>
+      <div>
+        <label for="cpu">Processor (CPU)</label>
+        <input id="cpu" type="text" list="cpuList" autocomplete="off" placeholder="e.g. Ryzen 5 5600" />
+        <datalist id="cpuList"></datalist>
+      </div>
+      <div>
+        <label for="ram">System RAM (GB)</label>
+        <input id="ram" type="number" min="2" max="256" step="1" value="16" />
+      </div>
+      <div>
+        <label for="vram">VRAM (GB)</label>
+        <input id="vram" type="number" min="0" max="48" step="1" placeholder="auto" />
+        <div class="hint">Filled in automatically when you pick a GPU you can find in the list.</div>
+      </div>
+    </div>
+
+    <div class="paste">
+      <div class="field">
+        <label for="pasted">Paste anything you copied — it sorts itself out</label>
+        <textarea id="pasted" placeholder="Drop in whatever you copied: dxdiag, Task Manager, Settings → About, Steam → Help → System Information, or just a sentence like &quot;Ryzen 5 5600X, 16 GB RAM, RTX 3060&quot;. It finds the graphics card, processor, RAM and VRAM wherever they appear."></textarea>
+        <div class="hint">The boxes above fill themselves in as soon as you paste — you don't need to know which part goes where.</div>
+      </div>
+      <button class="ghost" id="detect">Read pasted text</button>
+    </div>
+
+    <div class="detrow">
+      <button class="ghost" id="autodetect">Don't know your specs? Detect them</button>
+      <span class="hint">Reads your graphics card and RAM from this browser. Your processor almost always has to be picked by hand.</span>
+    </div>
+
+    <div class="warn" id="warn"></div>
+
+    <details>
+      <summary>Where to find your specs yourself</summary>
+      <ul>
+        <li><b>Windows, quickest:</b> press <b>Ctrl + Shift + Esc</b> to open Task Manager → <b>Performance</b> tab. CPU is top-left, GPU and RAM are listed there too (RAM shows how many GB).</li>
+        <li><b>Windows, full report:</b> press <b>Win + R</b>, type <b>dxdiag</b>, press Enter. The System tab shows the processor and memory, the Display tab shows the graphics card. Copy both and paste them above.</li>
+        <li><b>Windows, simple summary:</b> Settings → System → About shows the processor and installed RAM.</li>
+        <li><b>Mac:</b> Apple menu → About This Mac. For laptops, the chip name is your CPU and the graphics line is your GPU.</li>
+        <li><b>Pre-built or laptop:</b> the model number on the sticker (e.g. “Dell G5 5505”) is the fastest route — search it and the spec sheet comes up.</li>
+        <li><b>Nothing else works:</b> install Steam and open <b>Help → System Information</b>, which lists the exact CPU, GPU and RAM.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="results">
+    <div class="summary">
+      <div class="tally" id="tally">Enter your GPU and CPU to see results.</div>
+      <div class="filters">
+        <button class="ghost" data-filter="all" aria-pressed="true">All games</button>
+        <button class="ghost" data-filter="mine" aria-pressed="false">My Steam library</button>
+        <button class="ghost" data-filter="great" aria-pressed="false">Runs great</button>
+        <button class="ghost" data-filter="playable" aria-pressed="false">Playable</button>
+        <button class="ghost" data-filter="no" aria-pressed="false">Won't run</button>
+      </div>
+    </div>
+    <div class="games" id="games"></div>
+  </section>
+
+  <footer>
+    The 15 games in your Steam library use the exact minimum and recommended specs from Steam's own store page, matched to a performance ranking of the parts. The other games are still approximate. Real results also depend on resolution, settings, drivers and cooling — treat this as a guide, not a guarantee.<br><br>
+    The game list, the hardware rankings and the Steam specs are kept in one shared file, <b>data.json</b>, next to this page — edit it once and every visitor sees the change.
+  </footer>
+</div>
+
+<script>
+/* ---------- shared data: one data.json serves every visitor ---------- */
+/* The cards, processors, games and Steam requirements live in data.json next to
+   this page, so the list can be updated in one place for everyone. */
+let GPUS = [], CPUS = [], GAMES = [], STEAM = {};
+
+async function loadData() {
+  const res = await fetch("data.json", { cache: "no-store" });
+  if (!res.ok) throw new Error("data.json returned HTTP " + res.status);
+  const d = await res.json();
+  GPUS = Array.isArray(d.gpus) ? d.gpus : [];
+  CPUS = Array.isArray(d.cpus) ? d.cpus : [];
+  GAMES = Array.isArray(d.games) ? d.games : [];
+  STEAM = d.steam && typeof d.steam === "object" ? d.steam : {};
+  applySteam();
+}
+
+/* where Steam named a part we know, trust Steam over the old hand-made estimate */
+function applySteam() {
+  for (const g of GAMES) {
+    const s = STEAM[g.name];
+    if (!s) continue;
+    g.steam = s; g.appid = s.appid;
+    for (const k of ["minG","recG","minC","recC","minR","recR","minV","recV"]) if (s[k] != null) g[k] = s[k];
+    // Steam sometimes lists a weaker "equivalent" under recommended than under minimum; keep the order sane
+    if (g.recG < g.minG) g.recG = g.minG;
+    if (g.recC < g.minC) g.recC = g.minC;
+    if (g.recR < g.minR) g.recR = g.minR;
+    if (g.recV < g.minV) g.recV = g.minV;
+  }
+}
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+function findPart(list, text) {
+  if (!text) return null;
+  // strip the (R)/(TM) noise that graphics drivers put in their names, e.g. "Intel(R) Iris(R) Xe Graphics"
+  const t = " " + text.toLowerCase().replace(/\((?:r|tm)\)/g, " ").replace(/\s+/g, " ").trim() + " ";
+  const tNo = t.replace(/[\s-]+/g, "");   // "GTX970", "RX480", "RX5700-XT"
+  let best = null, bestLen = 0;
+  for (const item of list) {
+    // also match the plain name without any "(integrated)" style suffix,
+    // and without the "Core" prefix (dxdiag writes "Core i5-12400F", the list says "i5-12400F")
+    const base = item.n.replace(/\s*\([^)]*\)\s*/, " ").trim().toLowerCase();
+    const keys = [item.n.toLowerCase(), base, base.replace(/^core\s+/, ""), ...(item.a || [])];
+    for (const key of keys) {
+      if (key.length > bestLen && t.includes(" " + key.toLowerCase() + " ")) { best = item; bestLen = key.length; }
+      // allow match when followed by punctuation or end
+      const k2 = key.toLowerCase();
+      if (key.length > bestLen && new RegExp("(^|[^a-z0-9])" + k2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z0-9])").test(t)) { best = item; bestLen = key.length; }
+      const kNo = k2.replace(/[\s-]+/g, "");
+      const at = kNo.length >= 5 ? tNo.indexOf(kNo) : -1;
+      const next = at >= 0 ? tNo.charAt(at + kNo.length) : "";
+      // the model carrying on with another digit means a different card: "rx570" inside "rx5700xt".
+      // "rx5700xt8gb" is fine because the key ends in a letter.
+      const longerModel = /[0-9]/.test(next) && /[0-9]$/.test(kNo);
+      if (at >= 0 && key.length > bestLen && !longerModel) { best = item; bestLen = key.length; }
+    }
+  }
+  return best;
+}
+function findGpu(text) { return findPart(GPUS, text); }
+function findCpu(text) { return findPart(CPUS, text); }
+
+/* ---------- state ---------- */
+let filter = "all";
+let detectedGpuHint = "";
+
+function readSpecs() {
+  const gpu = findGpu($("gpu").value);
+  const cpu = findCpu($("cpu").value);
+  const ram = Number($("ram").value) || 0;
+  let vram = Number($("vram").value);
+  if (!vram && gpu) vram = gpu.v;
+  return { gpu, cpu, ram, vram };
+}
+
+function verdictFor(g, s) {
+  if (!s.gpu || !s.cpu) return null;
+  const missMin = [], missRec = [];
+  if (s.gpu.s < g.minG) missMin.push("graphics card");
+  if (s.cpu.s < g.minC) missMin.push("processor");
+  if (s.ram < g.minR) missMin.push("RAM");
+  if (s.vram && s.vram < g.minV) missMin.push("VRAM");
+  if (s.gpu.s < g.recG) missRec.push("graphics card");
+  if (s.cpu.s < g.recC) missRec.push("processor");
+  if (s.ram < g.recR) missRec.push("RAM");
+  if (s.vram && s.vram < g.recV) missRec.push("VRAM");
+
+  if (missMin.length === 0 && missRec.length === 0) return { level: "great", text: "Runs great — meets the recommended specs." };
+  if (missMin.length === 0) return { level: "playable", text: "Playable — meets minimum specs. Below recommended on: " + missRec.join(", ") + "." };
+  return { level: "no", text: "Won't run well — below minimum on: " + missMin.join(", ") + "." };
+}
+
+function render() {
+  const s = readSpecs();
+  const wrap = $("games");
+  const tally = $("tally");
+  wrap.innerHTML = "";
+
+  if (!s.gpu || !s.cpu) {
+    tally.innerHTML = detectorNote() || "Enter your GPU and CPU to see results.";
+    const d = document.createElement("div");
+    d.className = "card empty";
+    d.textContent = (!s.gpu && !s.cpu) ? "Pick a graphics card and processor above (or paste your specs) to check all " + GAMES.length + " games."
+      : !s.gpu ? "I couldn't match that graphics card — pick one from the list that appears as you type."
+      : "I couldn't match that processor — pick one from the list that appears as you type.";
+    wrap.appendChild(d);
+    return;
+  }
+
+  let counts = { great: 0, playable: 0, no: 0 };
+  const lib = { great: 0, playable: 0, no: 0, total: 0 };
+  const rows = [];
+  for (const g of GAMES) {
+    const v = verdictFor(g, s);
+    counts[v.level]++;
+    if (g.mine) { lib[v.level]++; lib.total++; }
+    rows.push({ g, v });
+  }
+  tally.innerHTML = `<b>${counts.great}</b> run great · <b>${counts.playable}</b> playable · <b>${counts.no}</b> won't run <span style="opacity:.6">— out of ${GAMES.length} games</span>`
+    + (lib.total ? `<div class="sub">Your Steam library (${lib.total} games checked): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
+
+  rows.sort((a, b) => b.g.recG - a.g.recG || a.g.name.localeCompare(b.g.name));
+
+  rows.filter(r => filter === "all" || (filter === "mine" ? !!r.g.mine : r.v.level === filter)).forEach(({ g, v }) => {
+    const el = document.createElement("article");
+    el.className = "card game";
+    el.innerHTML = `
+      <div class="row">
+        <h3>${g.name}</h3>
+        <span class="badge ${v.level}">${v.level === "great" ? "Runs great" : v.level === "playable" ? "Playable" : "Won't run"}</span>
+      </div>
+      <p class="why">${v.text}</p>
+      ${g.steam
+        ? `<div class="meta steam">Steam minimum: ${esc(g.steam.minText || "not listed on the store page")}</div>`
+          + (g.steam.recText ? `<div class="meta steam">Steam recommended: ${esc(g.steam.recText)}</div>` : "")
+        : `<div class="meta">Needs at least ${gpuTier(g.minG)} and ${cpuTier(g.minC)}, ${g.minR} GB RAM${g.note ? " · " + g.note : ""}</div>`}
+    `;
+    wrap.appendChild(el);
+  });
+
+  if (!wrap.children.length) {
+    const d = document.createElement("div");
+    d.className = "card empty";
+    d.textContent = "No games in this group for your PC.";
+    wrap.appendChild(d);
+  }
+}
+
+/* Map a requirement score back to a friendly description of the ballpark part. */
+const GPU_TIERS = [
+  [80, "a top-end card"], [60, "a high-end card"], [40, "a mid-range card"],
+  [26, "an entry gaming card"], [16, "an older budget card"], [0, "integrated graphics"],
+];
+const CPU_TIERS = [
+  [85, "a modern 6-8 core CPU"], [70, "a recent mid-range CPU"], [55, "an older 4-6 core CPU"],
+  [38, "an old quad core"], [0, "a very old CPU"],
+];
+function gpuTier(score) { for (const [min, label] of GPU_TIERS) if (score >= min) return label; return "modest hardware"; }
+function cpuTier(score) { for (const [min, label] of CPU_TIERS) if (score >= min) return label; return "a very old CPU"; }
+function detectorNote() { return detectedGpuHint || ""; }
+
+/* ---------- paste detection: find each part wherever it sits in the text ---------- */
+function toGb(str, unit) {
+  const n = Number(String(str).replace(",", "."));
+  if (!isFinite(n) || n <= 0) return 0;
+  return unit === "MB" ? Math.round(n / 1024) : Math.round(n);
+}
+function firstMatch(text, patterns) {
+  for (const [re, unit] of patterns) {
+    const m = text.match(re);
+    if (m) { const n = toGb(m[1], unit); if (n > 0) return n; }
+  }
+  return 0;
+}
+
+/* system RAM: "16 GB RAM", "Installed RAM 16.0 GB", "Memory: 16384 MB", "RAM 32GB DDR5" */
+function parseRam(text) {
+  const t = text.replace(/\u00a0/g, " ");
+  const gb = firstMatch(t, [
+    [/(\d{1,3}(?:[.,]\d{1,2})?)\s*GB\s*(?:of\s+)?(?:ram|memory)\b/i, "GB"],
+    [/\b(?:installed|physical|system|total)\s+(?:ram|memory)\b[^\n]{0,25}?(\d{1,3}(?:[.,]\d{1,2})?)\s*GB/i, "GB"],
+    [/\b(?:ram|memory)\b[^\n]{0,15}?(\d{1,3}(?:[.,]\d{1,2})?)\s*GB/i, "GB"],
+    [/(\d{1,3}(?:[.,]\d{1,2})?)\s*GB[^.\n\d]{0,15}?\b(?:ram|memory)\b/i, "GB"],
+  ]);
+  if (gb >= 2 && gb <= 512) return gb;
+  // megabytes, but never a video-memory line
+  for (const line of t.split(/\r?\n/)) {
+    if (/vram|video|display|adapter|dedicated|shared|graphics|gddr/i.test(line)) continue;
+    const m = line.match(/\b(?:ram|memory)\b[^\n]{0,15}?(\d{3,6})\s*MB/i);
+    if (m) { const n = toGb(m[1], "MB"); if (n >= 2 && n <= 512) return n; }
+  }
+  const mb = firstMatch(t, [
+    [/(\d{3,6})\s*MB[^.\n]{0,15}?\b(?:ram|memory)\b/i, "MB"],
+    [/\b(?:installed|physical|system)\s+(?:ram|memory)\b[^\n]{0,25}?(\d{3,6})\s*MB/i, "MB"],
+  ]);
+  return mb >= 2 && mb <= 512 ? mb : 0;
+}
+
+/* video memory: "8 GB GDDR6", "Dedicated Memory: 8192 MB", "VRAM 6GB" */
+function parseVram(text) {
+  const t = text.replace(/\u00a0/g, " ");
+  const n = firstMatch(t, [
+    [/(\d{1,3}(?:[.,]\d{1,2})?)\s*GB\s*(?:GDDR\d?X?|HBM\d?|VRAM)/i, "GB"],
+    [/\b(?:vram|dedicated(?:\s+video)?\s+memory|video\s+memory|dedicated\s+memory)\b[^\n]{0,20}?(\d{1,3}(?:[.,]\d{1,2})?)\s*GB/i, "GB"],
+    [/\b(?:vram|dedicated(?:\s+video)?\s+memory|video\s+memory|dedicated\s+memory)\b[^\n]{0,20}?(\d{3,6})\s*MB/i, "MB"],
+    [/(\d{3,6})\s*MB\s*(?:GDDR\d?|VRAM)/i, "MB"],
+  ]);
+  return n >= 1 && n <= 64 ? n : 0;
+}
+
+function readPasted(announce) {
+  const text = $("pasted").value;
+  if (!text.trim()) { if (announce) flash("Paste your specs first."); return false; }
+
+  const gpu = findGpu(text);
+  const cpu = findCpu(text);
+  const ram = parseRam(text);
+  const vram = parseVram(text);
+
+  if (gpu) $("gpu").value = gpu.n;
+  if (cpu) $("cpu").value = cpu.n;
+  if (ram) $("ram").value = ram;
+  if (vram) $("vram").value = vram;
+  else if (gpu) $("vram").value = gpu.v;
+
+  const found = [];
+  if (gpu) found.push(gpu.n);
+  if (cpu) found.push(cpu.n);
+  if (ram) found.push(ram + " GB RAM");
+  if (vram) found.push(vram + " GB VRAM");
+
+  if (!gpu && !cpu) {
+    flash("I couldn't find a graphics card or processor name in that text. Pick them from the lists above — or paste a bit more (dxdiag, or Steam → Help → System Information lists everything).");
+  } else if (!gpu || !cpu) {
+    flash("Found " + found.join(" · ") + " — now pick the " + (gpu ? "processor" : "graphics card") + " from the list above.");
+  } else {
+    flash("Filled in for you: " + found.join(" · ") + ".");
+  }
+  render();
+  return true;
+}
+
+$("detect").addEventListener("click", () => readPasted(true));
+
+/* fill the boxes the moment something is pasted, no button needed */
+let pasteTimer = 0;
+$("pasted").addEventListener("input", () => {
+  clearTimeout(pasteTimer);
+  if ($("pasted").value.trim().length < 12) return;
+  pasteTimer = setTimeout(() => readPasted(false), 350);
+});
+
+function flash(msg) {
+  const w = $("warn");
+  w.textContent = msg;
+  w.style.display = "block";
+}
+
+/* ---------- read what the browser is willing to reveal ---------- */
+function readRenderer() {
+  try {
+    const c = document.createElement("canvas");
+    const gl = c.getContext("webgl") || c.getContext("experimental-webgl");
+    if (!gl) return "";
+    const ext = gl.getExtension("WEBGL_debug_renderer_info");
+    return String((ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)) || "");
+  } catch (e) { return ""; }
+}
+
+$("autodetect").addEventListener("click", () => {
+  const renderer = readRenderer();
+  const gpu = findGpu(renderer);
+  const ram = Number(navigator.deviceMemory) || 0;
+  const cores = Number(navigator.hardwareConcurrency) || 0;
+
+  if (gpu) { $("gpu").value = gpu.n; $("vram").value = gpu.v; }
+  if (ram) $("ram").value = ram;
+  render();
+
+  const tail = " Now pick your processor from the list — browsers never reveal its exact name (Task Manager → Performance → CPU shows it).";
+  if (gpu && ram) {
+    flash("Found " + gpu.n + " and about " + ram + " GB of RAM (browsers round down)" + (cores ? ", " + cores + " CPU threads" : "") + "." + tail);
+  } else if (gpu) {
+    flash("Found " + gpu.n + ", but this browser wouldn't report your RAM — check it in Task Manager → Performance → Memory." + tail);
+  } else if (renderer) {
+    const short = renderer.length > 110 ? renderer.slice(0, 110) + "…" : renderer;
+    flash("This browser only reports: \u201c" + short + "\u201d — I couldn't match that to a card in the list, so pick the closest one above.");
+  } else {
+    flash("This browser wouldn't reveal your graphics card. Use dxdiag (Win + R, type dxdiag) and paste the Display tab above instead.");
+  }
+});
+
+/* ---------- filter buttons ---------- */
+document.querySelectorAll(".filters button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    filter = btn.dataset.filter;
+    document.querySelectorAll(".filters button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+    render();
+  });
+});
+
+["gpu", "cpu", "ram", "vram"].forEach(id => $(id).addEventListener("input", () => { $("warn").style.display = "none"; render(); }));
+$("gpu").addEventListener("change", () => {
+  const g = findGpu($("gpu").value);
+  if (g) $("vram").value = g.v;
+  render();
+});
+$("cpu").addEventListener("change", render);
+
+function start() {
+  const gpuList = $("gpuList"), cpuList = $("cpuList");
+  gpuList.innerHTML = ""; cpuList.innerHTML = "";
+  GPUS.forEach(g => { const o = document.createElement("option"); o.value = g.n; gpuList.appendChild(o); });
+  CPUS.forEach(c => { const o = document.createElement("option"); o.value = c.n; cpuList.appendChild(o); });
+  render();
+}
+
+$("tally").textContent = "Loading the shared game list…";
+loadData().then(start).catch(err => {
+  console.error("data.json could not be loaded:", err);
+  $("tally").textContent = "";
+  const d = document.createElement("div");
+  d.className = "card empty";
+  d.textContent = "Couldn't load the shared game list (data.json). If you saved this page to your computer, open it from its web address instead — it needs data.json sitting right next to it.";
+  $("games").appendChild(d);
+});
+</script>
+</body>
+</html>
