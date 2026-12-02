@@ -668,6 +668,7 @@ window.appState = {
 // Section 4: Authoritative Storage Gate
 window.appState.saveKey = function() { return [this.getUserKey(), this.platform, this.getCanonicalGameName()].join('|'); };
 window.appState.saveProgress = function(onlyFields) {
+    this._lastLocalSave = Date.now();
     let payload = this.buildPayload();
     const userKey = this.getUserKey();
     const gameName = this.getCanonicalGameName();
@@ -707,9 +708,49 @@ window.appState.saveProgress = function(onlyFields) {
     }
 };
 
+// Live updates: your save (changed by another device, a sync or a friend action) and your PSN
+// trophies show up on the open page by themselves - no refresh. A change that arrives while you
+// are clicking waits a few seconds so it never undoes what you just ticked.
+let liveSaveUnsub = null, livePsnUnsubs = [], lastUserInput = 0, liveApplyTimer = null, livePsnTimer = null;
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { lastUserInput = Date.now(); }, { passive: true, capture: true }));
+function stopLiveSync() {
+    if (liveSaveUnsub) { try { liveSaveUnsub(); } catch (e) {} liveSaveUnsub = null; }
+    livePsnUnsubs.forEach(u => { try { u(); } catch (e) {} }); livePsnUnsubs = [];
+}
+function startLiveSave(st, docRef, wantKey) {
+    let first = true;
+    liveSaveUnsub = docRef.onSnapshot(snap => {
+        if (first) { first = false; return; }                      // the read we just did
+        if (snap.metadata.hasPendingWrites || !snap.exists) return; // our own write on its way out
+        const apply = () => {
+            if (wantKey !== st.saveKey()) return;
+            if (Date.now() - lastUserInput < 3000 || Date.now() - (st._lastLocalSave || 0) < 3000) { clearTimeout(liveApplyTimer); liveApplyTimer = setTimeout(apply, 3000); return; }
+            const d = snap.data();
+            const at = d.updatedAt && typeof d.updatedAt.toMillis === 'function' ? d.updatedAt.toMillis() : 0;
+            if (at && st._lastLocalSave && Math.abs(at - st._lastLocalSave) < 15000) return;   // the echo of our own save
+            st.applyPayload(d);
+            st.updateStatus('[Live] Progress updated.');
+        };
+        apply();
+    }, err => console.warn('[Live save]', err && err.message));
+}
+function startLivePsn(st) {
+    if (!st.psnGamertag || !ACTIVE_COMM_ID || st.platform !== 'ps') return;
+    const db = psnRtdb || rtdb; if (!db) return;
+    const tags = [...new Set([String(st.psnGamertag).trim(), String(st.psnGamertag).trim().toLowerCase()])];
+    tags.forEach(t => {
+        const ref = db.ref(`/psn/gamertags/${t}/liveTrophyProgress/${ACTIVE_COMM_ID}`);
+        let first = true;
+        const cb = () => { if (first) { first = false; return; } clearTimeout(livePsnTimer); livePsnTimer = setTimeout(() => autoCheckUserPsnTrophies(), 800); };
+        ref.on('value', cb, () => {});
+        livePsnUnsubs.push(() => ref.off('value', cb));
+    });
+}
+
 window.appState.loadProgress = async function() {
     const userKey = this.getUserKey();
     const gameName = this.getCanonicalGameName();
+    stopLiveSync();
 
     if (this.gameData) this.hydrateFromRawJson(this.gameData);
 
@@ -748,6 +789,8 @@ window.appState.loadProgress = async function() {
                 this.applyStateToUI();
             }
             this._loadedKey = wantKey;
+            startLiveSave(this, docRef, wantKey);
+            psnReady.then(() => { if (wantKey === this.saveKey()) startLivePsn(this); });
         } catch (err) {
             console.warn("[Firestore Fetch Warning]:", err);
             this.updateStatus(`Couldn't load your saved progress (${err.message}). Changes won't be saved until it loads — refresh to retry.`);
