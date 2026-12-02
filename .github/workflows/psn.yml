@@ -18,6 +18,7 @@ on:
     paths-ignore:
       - 'games/data/**'
       - 'README.md'
+      - 'public/games/**'   # tracker files committed by psn-trackers.yml don't need a PSN pull
 
 permissions:
   contents: write
