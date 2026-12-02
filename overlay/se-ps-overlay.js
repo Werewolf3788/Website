@@ -337,6 +337,30 @@
         if (pos < chars.length) target.appendChild(document.createTextNode(chars.slice(pos).join('')));
     }
 
+    // === Viewer effects: a viewer's own emoji bursts up from the chat when they send a message ===
+    let VIEWER_FX = { phoenix_darkfire: '🐦‍🔥', terrdog420: '🐕‍🦺' };   // set by the "Viewer effects" field
+    const FX_GAP_MS = 20000;            // at most one burst per viewer every 20s, so spam doesn't flood the screen
+    const fxLast = {};
+    function viewerBurst(emoji) {
+        const box = document.getElementById('chat-box');
+        const wrap = document.getElementById('wp-custom-wrapper');
+        if (!box || !wrap) return;
+        const r = box.getBoundingClientRect();
+        const baseX = r.width ? r.left + r.width / 2 : 190, baseY = r.height ? r.top : window.innerHeight - 320;
+        for (let i = 0; i < 12; i++) {
+            const b = document.createElement('span');
+            b.className = 'viewer-fx';
+            b.textContent = emoji;
+            b.style.left = `${baseX + (Math.random() - 0.5) * 260}px`;
+            b.style.top = `${baseY}px`;
+            b.style.fontSize = `${26 + Math.random() * 26}px`;
+            b.style.setProperty('--dx', `${(Math.random() - 0.5) * 160}px`);
+            b.style.animationDelay = `${Math.random() * 0.6}s`;
+            wrap.appendChild(b);
+            setTimeout(() => b.remove(), 3800);
+        }
+    }
+
     function addChatMessage({ id, user, name, color, text, emotes }) {
         if (!CHAT.enabled || !text) return;
         if (CHAT.hideCommands && text.trim().startsWith('!')) return;
@@ -350,7 +374,13 @@
         row.dataset.user = String(user || '').toLowerCase();
         const nameEl = document.createElement('span');
         nameEl.className = 'chat-name';
-        nameEl.textContent = `${name || user}:`;
+        const fx = VIEWER_FX[String(user || '').toLowerCase()];
+        nameEl.textContent = `${fx ? fx + ' ' : ''}${name || user}:`;
+        if (fx) {
+            row.classList.add('fx-msg');
+            const key = String(user).toLowerCase();
+            if (!fxLast[key] || Date.now() - fxLast[key] > FX_GAP_MS) { fxLast[key] = Date.now(); setTimeout(() => viewerBurst(fx), 50); }
+        }
         row.appendChild(nameEl);
         renderChatText(row, text, emotes);
         lines.appendChild(row);
@@ -1693,6 +1723,10 @@
         if (f.chatFadeSec !== undefined && f.chatFadeSec !== '') CHAT.fadeSec = Number(f.chatFadeSec);
         CHAT.hideCommands = f.chatHideCommands !== false && f.chatHideCommands !== 'false';
         CHAT.hideUsers = listOf(f.chatHideUsers).map(x => x.toLowerCase());
+        if (f.viewerFx !== undefined) {
+            VIEWER_FX = {};
+            String(f.viewerFx).split(',').forEach(pair => { const i = pair.indexOf('='); if (i > 0) VIEWER_FX[pair.slice(0, i).trim().toLowerCase()] = pair.slice(i + 1).trim(); });
+        }
         if (f.startingMinutes !== undefined && f.startingMinutes !== '') STARTING.minutes = Math.max(0, Math.min(5, Number(f.startingMinutes) || 0));
         if (f.startingTwitch !== undefined) STARTING.twitch = listOf(f.startingTwitch).map(x => x.toLowerCase());
         if (f.startingPsn !== undefined) STARTING.psn = listOf(f.startingPsn).map(pair => { const [a, b] = pair.split('='); return b ? { label: a.trim(), id: b.trim() } : { label: a.trim(), id: a.trim() }; });

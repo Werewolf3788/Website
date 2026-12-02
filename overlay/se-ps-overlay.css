@@ -735,3 +735,19 @@
         .ss-music.has { display: block; }
         #ss-album-img { width: 240px; height: 240px; object-fit: cover; border-radius: 12px; box-shadow: 0 0 25px var(--glow-color); transition: opacity 0.6s ease; }
         #ss-album-name { font-size: 18px; font-weight: 900; margin-top: 10px; text-transform: uppercase; }
+
+        /* === Viewer effects: their emoji floats up from the chat when they talk === */
+        .viewer-fx {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1003;
+            opacity: 0;
+            filter: drop-shadow(0 0 8px var(--glow-color));
+            animation: viewerFx 3s ease-out forwards;
+        }
+        @keyframes viewerFx {
+            0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+            15%  { opacity: 1; transform: translate(calc(var(--dx) * 0.2), -40px) scale(1.1); }
+            100% { opacity: 0; transform: translate(var(--dx), -320px) scale(0.9) rotate(20deg); }
+        }
+        .chat-msg.fx-msg { border-left-color: #fbbf24; box-shadow: 0 0 14px var(--glow-color); }

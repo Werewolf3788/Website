@@ -1,29 +1,213 @@
 {
-  "twitchUser": { "type": "text", "label": "Your Twitch name", "value": "werewolf3788", "group": "Accounts" },
-  "psnMe": { "type": "text", "label": "Your PSN ID (never shown on screen)", "value": "wildhorse_spirit", "group": "Accounts" },
-  "twitchFriends": { "type": "text", "label": "Twitch friends to show (comma separated)", "value": "phoenix_darkfire, raymystyro, terrdog420, mjolnirgaming", "group": "Friends" },
-  "friendPsn": { "type": "text", "label": "Friend PSN IDs (twitch=psn, comma separated)", "value": "raymystyro=OneLIVIDMAN, terrdog420=Darkwing69420", "group": "Friends" },
-  "startingMinutes": { "type": "number", "label": "Starting soon screen length (minutes, 0 = off)", "value": 3, "min": 0, "max": 5, "step": 1, "group": "Starting soon" },
-  "startingTwitch": { "type": "text", "label": "Twitch friends on the start screen (comma separated)", "value": "terrdog420, phoenix_darkfire", "group": "Starting soon" },
-  "startingPsn": { "type": "text", "label": "PlayStation friends on the start screen (name=PSN ID, comma separated)", "value": "Ray=OneLIVIDMAN", "group": "Starting soon" },
-  "startingPreview": { "type": "checkbox", "label": "Preview the start screen (turn off before going live)", "value": false, "group": "Starting soon" },
-  "trophyPop": { "type": "checkbox", "label": "Show trophy progress pop-ups (game being played)", "value": true, "group": "Trophies" },
-  "trophyStep": { "type": "number", "label": "Pop up every (% of the game's trophies)", "value": 10, "min": 1, "max": 50, "step": 1, "group": "Trophies" },
-  "trophyShowSec": { "type": "number", "label": "Pop-up time on screen (seconds)", "value": 8, "min": 3, "max": 30, "step": 1, "group": "Trophies" },
-  "trophyTest": { "type": "checkbox", "label": "Preview a trophy pop-up when the widget loads", "value": false, "group": "Trophies" },
-  "alertSeconds": { "type": "number", "label": "Alert time on screen (seconds)", "value": 6, "min": 2, "max": 20, "step": 1, "group": "Alerts" },
-  "alertFollows": { "type": "checkbox", "label": "Show follow alerts", "value": true, "group": "Alerts" },
-  "alertFirstChat": { "type": "checkbox", "label": "Show first-time chatters", "value": true, "group": "Alerts" },
-  "alertTips": { "type": "checkbox", "label": "Show StreamElements tip alerts", "value": true, "group": "Alerts" },
-  "testAlerts": { "type": "checkbox", "label": "Preview my alerts when the widget loads", "value": false, "group": "Alerts" },
-  "coffeeText": { "type": "text", "label": "Coffee banner text", "value": "☕ Buy me a coffee: buymeacoffee.com/raykevin71b", "group": "Buy Me a Coffee" },
-  "coffeeEveryMin": { "type": "number", "label": "Show every (minutes of uptime)", "value": 10, "min": 1, "max": 120, "step": 1, "group": "Buy Me a Coffee" },
-  "coffeeShowSec": { "type": "number", "label": "Show for (seconds)", "value": 45, "min": 5, "max": 300, "step": 5, "group": "Buy Me a Coffee" },
-  "chatEnabled": { "type": "checkbox", "label": "Show game-themed chat", "value": true, "group": "Chat" },
-  "chatMax": { "type": "number", "label": "Messages on screen", "value": 8, "min": 1, "max": 20, "step": 1, "group": "Chat" },
-  "chatFadeSec": { "type": "number", "label": "Fade messages after (seconds, 0 = never)", "value": 90, "min": 0, "max": 600, "step": 5, "group": "Chat" },
-  "chatHideCommands": { "type": "checkbox", "label": "Hide !commands", "value": true, "group": "Chat" },
-  "chatHideUsers": { "type": "text", "label": "Never show these users (comma separated)", "value": "", "group": "Chat" },
-  "holiday": { "type": "dropdown", "label": "Holiday theme", "value": "auto", "options": { "auto": "Automatic (by date)", "off": "Off", "newyear": "New Year preview", "valentines": "Valentine's preview", "stpatricks": "St. Patrick's preview", "easter": "Easter preview", "july4": "4th of July preview", "halloween": "Halloween preview", "thanksgiving": "Thanksgiving preview", "christmas": "Christmas preview" }, "group": "Look" },
-  "forceMode": { "type": "dropdown", "label": "Force a game theme", "value": "", "options": { "": "Automatic (by game)", "cop": "Cop / racing lights", "hunter": "theHunter", "sniper": "Sniper Elite", "farming": "Farming Sim" }, "group": "Look" }
+  "twitchUser": {
+    "type": "text",
+    "label": "Your Twitch name",
+    "value": "werewolf3788",
+    "group": "Accounts"
+  },
+  "psnMe": {
+    "type": "text",
+    "label": "Your PSN ID (never shown on screen)",
+    "value": "wildhorse_spirit",
+    "group": "Accounts"
+  },
+  "twitchFriends": {
+    "type": "text",
+    "label": "Twitch friends to show (comma separated)",
+    "value": "phoenix_darkfire, raymystyro, terrdog420, mjolnirgaming",
+    "group": "Friends"
+  },
+  "friendPsn": {
+    "type": "text",
+    "label": "Friend PSN IDs (twitch=psn, comma separated)",
+    "value": "raymystyro=OneLIVIDMAN, terrdog420=Darkwing69420",
+    "group": "Friends"
+  },
+  "startingMinutes": {
+    "type": "number",
+    "label": "Starting soon screen length (minutes, 0 = off)",
+    "value": 3,
+    "min": 0,
+    "max": 5,
+    "step": 1,
+    "group": "Starting soon"
+  },
+  "startingTwitch": {
+    "type": "text",
+    "label": "Twitch friends on the start screen (comma separated)",
+    "value": "terrdog420, phoenix_darkfire",
+    "group": "Starting soon"
+  },
+  "startingPsn": {
+    "type": "text",
+    "label": "PlayStation friends on the start screen (name=PSN ID, comma separated)",
+    "value": "Ray=OneLIVIDMAN",
+    "group": "Starting soon"
+  },
+  "startingPreview": {
+    "type": "checkbox",
+    "label": "Preview the start screen (turn off before going live)",
+    "value": false,
+    "group": "Starting soon"
+  },
+  "trophyPop": {
+    "type": "checkbox",
+    "label": "Show trophy progress pop-ups (game being played)",
+    "value": true,
+    "group": "Trophies"
+  },
+  "trophyStep": {
+    "type": "number",
+    "label": "Pop up every (% of the game's trophies)",
+    "value": 10,
+    "min": 1,
+    "max": 50,
+    "step": 1,
+    "group": "Trophies"
+  },
+  "trophyShowSec": {
+    "type": "number",
+    "label": "Pop-up time on screen (seconds)",
+    "value": 8,
+    "min": 3,
+    "max": 30,
+    "step": 1,
+    "group": "Trophies"
+  },
+  "trophyTest": {
+    "type": "checkbox",
+    "label": "Preview a trophy pop-up when the widget loads",
+    "value": false,
+    "group": "Trophies"
+  },
+  "alertSeconds": {
+    "type": "number",
+    "label": "Alert time on screen (seconds)",
+    "value": 6,
+    "min": 2,
+    "max": 20,
+    "step": 1,
+    "group": "Alerts"
+  },
+  "alertFollows": {
+    "type": "checkbox",
+    "label": "Show follow alerts",
+    "value": true,
+    "group": "Alerts"
+  },
+  "alertFirstChat": {
+    "type": "checkbox",
+    "label": "Show first-time chatters",
+    "value": true,
+    "group": "Alerts"
+  },
+  "alertTips": {
+    "type": "checkbox",
+    "label": "Show StreamElements tip alerts",
+    "value": true,
+    "group": "Alerts"
+  },
+  "testAlerts": {
+    "type": "checkbox",
+    "label": "Preview my alerts when the widget loads",
+    "value": false,
+    "group": "Alerts"
+  },
+  "coffeeText": {
+    "type": "text",
+    "label": "Coffee banner text",
+    "value": "☕ Buy me a coffee: buymeacoffee.com/raykevin71b",
+    "group": "Buy Me a Coffee"
+  },
+  "coffeeEveryMin": {
+    "type": "number",
+    "label": "Show every (minutes of uptime)",
+    "value": 10,
+    "min": 1,
+    "max": 120,
+    "step": 1,
+    "group": "Buy Me a Coffee"
+  },
+  "coffeeShowSec": {
+    "type": "number",
+    "label": "Show for (seconds)",
+    "value": 45,
+    "min": 5,
+    "max": 300,
+    "step": 5,
+    "group": "Buy Me a Coffee"
+  },
+  "chatEnabled": {
+    "type": "checkbox",
+    "label": "Show game-themed chat",
+    "value": true,
+    "group": "Chat"
+  },
+  "chatMax": {
+    "type": "number",
+    "label": "Messages on screen",
+    "value": 8,
+    "min": 1,
+    "max": 20,
+    "step": 1,
+    "group": "Chat"
+  },
+  "chatFadeSec": {
+    "type": "number",
+    "label": "Fade messages after (seconds, 0 = never)",
+    "value": 90,
+    "min": 0,
+    "max": 600,
+    "step": 5,
+    "group": "Chat"
+  },
+  "chatHideCommands": {
+    "type": "checkbox",
+    "label": "Hide !commands",
+    "value": true,
+    "group": "Chat"
+  },
+  "chatHideUsers": {
+    "type": "text",
+    "label": "Never show these users (comma separated)",
+    "value": "",
+    "group": "Chat"
+  },
+  "viewerFx": {
+    "type": "text",
+    "label": "Viewer effects (twitch=emoji, comma separated)",
+    "value": "phoenix_darkfire=🐦‍🔥, terrdog420=🐕‍🦺",
+    "group": "Chat"
+  },
+  "holiday": {
+    "type": "dropdown",
+    "label": "Holiday theme",
+    "value": "auto",
+    "options": {
+      "auto": "Automatic (by date)",
+      "off": "Off",
+      "newyear": "New Year preview",
+      "valentines": "Valentine's preview",
+      "stpatricks": "St. Patrick's preview",
+      "easter": "Easter preview",
+      "july4": "4th of July preview",
+      "halloween": "Halloween preview",
+      "thanksgiving": "Thanksgiving preview",
+      "christmas": "Christmas preview"
+    },
+    "group": "Look"
+  },
+  "forceMode": {
+    "type": "dropdown",
+    "label": "Force a game theme",
+    "value": "",
+    "options": {
+      "": "Automatic (by game)",
+      "cop": "Cop / racing lights",
+      "hunter": "theHunter",
+      "sniper": "Sniper Elite",
+      "farming": "Farming Sim"
+    },
+    "group": "Look"
+  }
 }
