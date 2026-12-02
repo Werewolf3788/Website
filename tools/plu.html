@@ -69,6 +69,7 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 #ans{border-color:var(--line);text-align:center;font-size:28px;letter-spacing:.05em}
 .btn{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--field);color:#fff;font:600 17px Barlow;cursor:pointer;flex:1}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.item.playing{outline:3px solid var(--acc);outline-offset:2px}
 .choices{display:grid;gap:8px}
 .choices button{min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 17px Barlow;cursor:pointer}
 .choices .right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
@@ -124,7 +125,7 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
   <div class="chips" id="chips"></div>
 </header>
 <main>
-  <section id="look"><p class="count" id="count"></p><p class="foot">Tap a picture to see it big and hear the name in 中文, Español, 日本語, 한국어 or Русский for customers.</p><div class="grid" id="grid"></div></section>
+  <section id="look"><div class="row" style="margin-bottom:10px"><button class="btn" id="playAll">▶ Play all (name and code, one after another)</button></div><p class="count" id="count"></p><p class="foot">Tap a picture to see it big and hear the name in 中文, Español, 日本語, 한국어 or Русский for customers.</p><div class="grid" id="grid"></div></section>
   <section id="prac" hidden>
     <div class="sub"><button id="sType" aria-pressed="true">Name → type code</button><button id="sPick" aria-pressed="false">Code → pick name</button></div>
     <div class="card" id="card"></div>
@@ -214,13 +215,15 @@ const save=()=>{try{localStorage.setItem('pluWeak',JSON.stringify(weak))}catch(e
 const chips=()=>{$('chips').innerHTML=['All',...S].map((n,k)=>`<button data-s="${k-1}" aria-pressed="${k===sec+1}">${esc(n)}</button>`).join('')};chips();
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.s;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);mode==='look'?draw():mode==='game'?newGame():mode==='reg'?newCustomer():next()};
 function draw(){
+  if(allOn)stopAll();
   const q=$('q').value.trim().toLowerCase();
   const list=D.filter(d=>(sec<0||d.s===sec)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  shown=list;
   $('count').textContent=list.length+(list.length===1?' item':' items');
   $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div><div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
 }
 $('q').oninput=draw;
-function setMode(m){mode=m;if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('lookBar').hidden=m!=='look';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():draw()}
+function setMode(m){if(allOn)stopAll();mode=m;if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('lookBar').hidden=m!=='look';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():draw()}
 $('mLook').onclick=()=>setMode('look');$('mPrac').onclick=()=>setMode('prac');$('mGame').onclick=()=>setMode('game');$('mReg').onclick=()=>setMode('reg');
 function setSub(m){sub=m;$('sType').setAttribute('aria-pressed',m==='type');$('sPick').setAttribute('aria-pressed',m==='pick');next()}
 $('sType').onclick=()=>setSub('type');$('sPick').onclick=()=>setSub('pick');
@@ -263,17 +266,27 @@ function hint(t){let h=document.getElementById('sayhint');if(!h){h=document.crea
 const slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
 const player=new Audio();player.preload='auto';let queue=[],talkBtn=null,talkItem=null,talkWhat='';
 const stopTalk=()=>{talkBtn&&talkBtn.classList.remove('talking');talkBtn=null};
-function playNext(){if(!queue.length){stopTalk();return}player.src='../assets/audio/'+queue.shift()+'.mp3';
+function playNext(){if(!queue.length){stopTalk();if(allOn)(allT=setTimeout(nextAll,700,allIdx));return}player.src='../assets/audio/'+queue.shift()+'.mp3';
   const p=player.play();if(p&&p.catch)p.catch(()=>{stopTalk();hint('No sound? Turn the volume up and tap again.')})}
 player.addEventListener('ended',playNext);
 player.addEventListener('error',()=>{queue=[];stopTalk();if(talkItem)speakTTS(talkItem,talkWhat)});
 function speakTTS(d,w){if(!synth)return;if(synth.speaking||synth.pending)synth.cancel();try{synth.resume()}catch(e){}if(!enVoice)pickVoice();
   const parts=[];if(w!=='code')parts.push(d.n.replace(/\(2nd\)/,'').replace(/\//g,' or '));if(d.c&&w!=='name')parts.push('code '+d.c.split('').join(' '));
-  const u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='en-US';u.rate=.9;if(enVoice)u.voice=enVoice;window.__u=u;synth.speak(u)}
+  const u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='en-US';u.rate=.9;if(enVoice)u.voice=enVoice;window.__u=u;const at=allIdx;u.onend=()=>{if(allOn&&allIdx===at&&window.__u===u)(allT=setTimeout(nextAll,700,at))};synth.speak(u)}
 function say(d,w,btn){try{player.pause()}catch(e){}stopTalk();
   queue=[];if(w!=='code')queue.push('plu-'+slug(d.n));if(d.c&&w!=='name'){queue.push('plu-word-code');for(const ch of d.c)queue.push('plu-digit-'+ch)}
   if(!queue.length)return;talkItem=d;talkWhat=w;talkBtn=btn||null;btn&&btn.classList.add('talking');playNext()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(D[+b.dataset.say],b.dataset.what,b)},true);
+/* Play all: reads every item now on screen (name, then code), one after another, until Stop or the end of the list */
+var shown=[],allOn=false,allIdx=-1,allT=0;
+function stopAll(){clearTimeout(allT);allOn=false;allIdx=-1;queue=[];try{player.pause()}catch(e){}try{synth&&synth.cancel()}catch(e){}stopTalk();
+  document.querySelectorAll('.item.playing').forEach(x=>x.classList.remove('playing'));$('playAll').textContent='▶ Play all (name and code, one after another)'}
+function nextAll(at){if(!allOn||at!==allIdx)return;allIdx++;
+  document.querySelectorAll('.item.playing').forEach(x=>x.classList.remove('playing'));
+  if(allIdx>=shown.length){stopAll();return}
+  const el=$('grid').children[allIdx];el.classList.add('playing');el.scrollIntoView({block:'center',behavior:'smooth'});
+  say(shown[allIdx],'',el.querySelector('[data-say]'))}
+$('playAll').onclick=()=>{if(allOn){stopAll();return}if(!shown.length)return;allOn=true;allIdx=-1;$('playAll').textContent='■ Stop';nextAll(-1)};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();if(allOn)stopAll();say(D[+b.dataset.say],b.dataset.what,b)},true);
 
 draw();
 
