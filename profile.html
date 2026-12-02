@@ -492,13 +492,34 @@ async function readTracking(fs, ids) {
 }
 const idsFor = (code) => [String(code || '').toUpperCase()].filter(Boolean);   // everything is saved under the friend code
 
+let trackWatch = { code: null, unsubs: [], t: null };
 async function loadTracking() {
   try {
     const fs = await W.loadFirestore();
     S.tracking = await readTracking(fs, idsFor(S.U.friend_code));
+    watchTracking(fs);
   } catch (e) { console.warn('[tracking]', e); S.tracking = { error:true }; }
   if (!$('#profile-root').hidden) render();
   loadFriendProgress();
+}
+// Live: when this player's saved progress changes (any platform), the page updates by itself - no refresh.
+function watchTracking(fs) {
+  const code = String(S.U.friend_code || '').toUpperCase();
+  if (!code || trackWatch.code === code) return;
+  trackWatch.unsubs.forEach(u => { try { u(); } catch (e) {} });
+  trackWatch = { code, unsubs: [], t: null };
+  Object.keys(TRACK_PLATS).forEach(p => {
+    let first = true;
+    try {
+      trackWatch.unsubs.push(fs.collection('user').doc(code).collection('platform').doc(p).collection('game').where('updatedAt', '>', new Date(0)).onSnapshot(() => {
+        if (first) { first = false; return; }
+        clearTimeout(trackWatch.t);
+        trackWatch.t = setTimeout(async () => {
+          try { S.tracking = await readTracking(fs, idsFor(code)); if (!$('#profile-root').hidden) render(); } catch (e) {}
+        }, 1500);
+      }, () => {}));
+    } catch (e) {}
+  });
 }
 
 /* Friends' progress: each friend's tracked games, honouring THEIR tracking_scope (same rule as the Game Companion) */
