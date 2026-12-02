@@ -395,14 +395,16 @@ async function resolveAvatar(){
   if(s==='google')url=U.photoURL||'';
   else if(s==='custom')url=$('avatar_custom').value.trim();
   else if(s==='psn'){const n=$('psn_username').value.trim().toLowerCase();url='';
-    if(n){try{const v=(await db.ref('psn/gamertags/'+n+'/avatar').get()).val();url=typeof v==='string'?v:(v&&v.url)||''}catch(e){}}
+    if(n){try{await psnReady;const a=(await dbP.ref('psn/gamertags/'+n+'/allAvatars').get()).val()||{};
+      const R={xl:4,l:3,m:2,s:1},rank=x=>R[String(x.size).toLowerCase()]||+x.size||0;
+      const best=Object.values(a).filter(x=>x&&x.url).sort((p,q)=>rank(q)-rank(p))[0];url=best?best.url:''}catch(e){}}
     if(!url)say('No PlayStation image found yet for that username.',1)}
   else if(s==='steam'){const id=await steamId64();url='';
     if(id){try{const v=(await db.ref('platforms/steam_users/'+id+'/profile/avatar').get()).val();url=typeof v==='string'?v:(v&&v.url)||''}catch(e){}}
     if(!url)say('No Steam image found yet for that ID. It appears after the next Steam sync (every 2 hours).',1)}
   else if(s==='twitch'){const n=$('twitch_username').value.trim();
     if(n){try{const t=(await (await fetch('https://decapi.me/twitch/avatar/'+encodeURIComponent(n))).text()).trim();if(/^https?:/.test(t))url=t;else say('Twitch image not found for that name.',1)}catch(e){}}}
-  $('av').src=url||'';return url;
+  $('av').src=url||'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 72 72%22%3E%3Ccircle cx=%2236%22 cy=%2236%22 r=%2236%22 fill=%22%23273447%22/%3E%3C/svg%3E';return url;
 }
 // ---- Steam: accept a 17-digit ID, a profile link or a custom name ----
 function cleanSteam(v){v=String(v||'').trim();
