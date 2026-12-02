@@ -1924,7 +1924,7 @@
       "name": "Helper A does not stop … ever",
       "description": "What do you mean \"take care of my own farm as well\"?",
       "rank": "SILVER",
-      "tip": "Complete 50 contracts (AI workers count)."
+      "tip": "Complete 50 contracts (AI workers count). Do it before buying all the land on a map: fewer contracts show up once you own it."
     },
     {
       "trophyId": 10,
@@ -1980,7 +1980,7 @@
       "name": "van Gogh",
       "description": "Look at Mr. Fancypants over there.",
       "rank": "BRONZE",
-      "tip": "Repaint a vehicle at the repair shop."
+      "tip": "Repaint a vehicle at the repair shop. Keep dirt build-up turned on in the vehicle settings first."
     },
     {
       "trophyId": 18,
