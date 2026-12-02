@@ -1,0 +1,50 @@
+# Game trackers from PlayStation: fills trophy lists and PSN ids in public/games/*.json from the
+# trophy lists the PSN sync already saved, and adds trackers for games 2+ of the crew played.
+# The commit to main runs "Sync Game JSONs to Firebase RTDB", then the Firebase deploy.
+name: Game trackers from PlayStation
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * *'    # daily, 4:17 AM New York
+
+permissions:
+  contents: write
+  actions: write   # start the RTDB sync (a push made with GITHUB_TOKEN doesn't start other workflows)
+
+concurrency:
+  group: psn-trackers
+  cancel-in-progress: false
+
+jobs:
+  trackers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save firebase-admin
+      - run: node scripts/psn-game-trackers.js --test
+      - name: Update tracker files
+        env:
+          FIREBASE_SERVICE_RAY: ${{ secrets.FIREBASE_SERVICE_RAY }}
+        run: node scripts/psn-game-trackers.js
+      - name: Commit to main
+        run: |
+          git config user.name "Werewolf3788-Bot"
+          git config user.email "werewolf3788-bot@users.noreply.github.com"
+          git add public/games/
+          if git diff --cached --quiet; then echo "No tracker changes."; exit 0; fi
+          git commit -m "Game trackers from PlayStation trophy lists"
+          git pull --rebase origin main
+          git push origin main
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+        id: commit
+      - name: Send the new trackers to the site
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run sync-games-rtdb.yml --ref main
