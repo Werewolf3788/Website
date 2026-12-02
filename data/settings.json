@@ -28,7 +28,7 @@
       "title": "Navigation & Entertainment",
       "links": [
         { "label": "Game Tracker", "url": "games.html", "external": false },
-        { "label": "Music Catalog (Ditto)", "url": "music.html", "external": false },
+        { "label": "Music Catalog (Ditto)", "url": "music/music.html", "external": false },
         { "label": "Movies & Purchase Links", "url": "movies.html", "external": false }
       ]
     },
