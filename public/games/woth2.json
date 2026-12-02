@@ -3935,5 +3935,133 @@
     "poster": "https://cdn.cloudflare.steamstatic.com/steam/apps/2543830/library_600x900_2x.jpg",
     "wallpaper": "https://cdn.cloudflare.steamstatic.com/steam/apps/2543830/library_hero.jpg",
     "note": "Page background: poster on phones, wallpaper on wide screens. Falls back to image_url if these fail to load."
-  }
+  },
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Trophy Hunter",
+      "description": "You've collected all Trophies. Your dedication is admirable!",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "Let Them Cook",
+      "description": "You are now a meat supplier.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 2,
+      "name": "Taxing Returns",
+      "description": "Your first taxidermy. Now let's decide where to display it!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 3,
+      "name": "Straight Arrow",
+      "description": "Take a bow after that arrow shot!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 4,
+      "name": "Bolt Thrower",
+      "description": "Crossbows should be in all archery clubs!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 5,
+      "name": "Chaotic Precision",
+      "description": "Even with a shotgun, you can still be precise.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 6,
+      "name": "Falling Out",
+      "description": "Now you know what happens when you fall.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 7,
+      "name": "Top Condition",
+      "description": "The animals thank you. They feel right at home!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 8,
+      "name": "You're Hired: New Laurentia",
+      "description": "Complete all initial Hearth & Hunt assignments in New Laurentia.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 9,
+      "name": "You're Hired: Kilimaya Reserve",
+      "description": "Complete all initial Hearth & Hunt assignments in Kilimaya Reserve.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 10,
+      "name": "Wheely Wonka",
+      "description": "You've traveled far on wheels. Don't stop now!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 11,
+      "name": "Sneaky Pete",
+      "description": "You've mastered the way of stealth.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 12,
+      "name": "Blind Spot",
+      "description": "It was literally blindsided!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 13,
+      "name": "Over the Top",
+      "description": "A high vantage point makes all the difference.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 14,
+      "name": "Decoy Effect",
+      "description": "That decoy actually worked!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 15,
+      "name": "Caller of Duty",
+      "description": "Some animals won't get close enough without a caller.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 16,
+      "name": "Scent Betrayal",
+      "description": "Scents are more powerful than some of your firearms.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 17,
+      "name": "Silence!",
+      "description": "With a silencer, you won't spook every animal around.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 18,
+      "name": "The Right Way",
+      "description": "This is how you place your shots.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 19,
+      "name": "Way of the Jäger",
+      "description": "Real hunters don't only take. They give!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 20,
+      "name": "Camper",
+      "description": "You can now travel here directly. And reload your ammo!",
+      "rank": "BRONZE"
+    }
+  ]
 }

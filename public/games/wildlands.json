@@ -11234,5 +11234,355 @@
       "TAB": "Tabacal",
       "VVE": "Villa Verde"
     }
-  }
+  },
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of the Wildlands",
+      "description": "Collected all the trophies.",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "Fearless",
+      "description": "Skydived 10 times.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 2,
+      "name": "Pull!",
+      "description": "Shot an enemy chopper out of the air with a mortar.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 3,
+      "name": "Road Warrior",
+      "description": "Drove a vehicle for 100 km.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 4,
+      "name": "Deadly Curious",
+      "description": "Interrogated 20 sources.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "Serious Collector",
+      "description": "Found 50% of the documents in the game.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Whole Story",
+      "description": "Found all documents.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 7,
+      "name": "Beat the Boss",
+      "description": "Defeated your first boss.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 8,
+      "name": "The End",
+      "description": "Finished the story.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 9,
+      "name": "Smuggler's Blues",
+      "description": "Completed the Smuggling operation.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 10,
+      "name": "Shut Down",
+      "description": "Completed the Production operation.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 11,
+      "name": "Broken Locks",
+      "description": "Completed the Security operation.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 12,
+      "name": "Bad Reputation",
+      "description": "Completed the Influence operation.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 13,
+      "name": "Mission Master",
+      "description": "Completed all Story missions.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 14,
+      "name": "With a Pistol!",
+      "description": "Took out a sniper with a pistol.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 15,
+      "name": "Teamwork!",
+      "description": "Completed 3 missions with another player.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 16,
+      "name": "A Good Start",
+      "description": "Completed the first mission \"Amaru's rescue\".",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 17,
+      "name": "Eye in the Sky",
+      "description": "Marked 100 enemies with a drone.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 18,
+      "name": "Eagle-Eyed",
+      "description": "Marked 100 enemies with the binoculars.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 19,
+      "name": "Cluster Bomber",
+      "description": "Killed 7 enemies with a single C4 blast.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 20,
+      "name": "A Better Mousetrap",
+      "description": "Killed 7 enemies with a single mine.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 21,
+      "name": "Legend Hunter",
+      "description": "Discovered one legend.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 22,
+      "name": "Legendary Hunter",
+      "description": "Discovered all legends.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 23,
+      "name": "Spice of Life",
+      "description": "Played each type of side mission.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 24,
+      "name": "Highway Bandit",
+      "description": "Tagged 10 convoys.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 25,
+      "name": "Ultimate Skill",
+      "description": "Bought all the upgrades of a Skill branch.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 26,
+      "name": "Only the Best",
+      "description": "Bought all upgrades.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 27,
+      "name": "Top Drone",
+      "description": "Bought all drone-related upgrades.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 28,
+      "name": "Heavy Medals",
+      "description": "Collected all the bonus medals.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 29,
+      "name": "Rebel Sympathizer",
+      "description": "Unlocked a Rebel skill.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 30,
+      "name": "Real Rebel",
+      "description": "Unlocked all the Rebel skills.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 31,
+      "name": "No Better Rebel",
+      "description": "Maxed out each Rebel skill.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 32,
+      "name": "Shotguns Fanatic",
+      "description": "Collected all shotguns models.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 33,
+      "name": "Handgun Fanatic",
+      "description": "Collected all handguns models.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 34,
+      "name": "The Champion",
+      "description": "Maxed out your XP and levels.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 35,
+      "name": "Long Shot",
+      "description": "Hit a target more than 400m away.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 36,
+      "name": "Death in the Dark",
+      "description": "Made a close-combat kill at night.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 37,
+      "name": "Finished the Job",
+      "description": "Killed an enemy in close combat who was hurt by another player.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 38,
+      "name": "Death from Above",
+      "description": "Killed an enemy with a drone.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 39,
+      "name": "Black-out Boomer",
+      "description": "Destroyed a generator with a C4 blast.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 40,
+      "name": "Submachine-Gun Fanatic",
+      "description": "Collected all submachine-gun models.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 41,
+      "name": "Light Machine-Gun Fanatic",
+      "description": "Collected all light machine-gun models.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 42,
+      "name": "Sniper Rifle Fanatic",
+      "description": "Collected all sniper rifle models.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 43,
+      "name": "Assault Rifle Fanatic",
+      "description": "Collected all assault rifle models.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 44,
+      "name": "Gang Leader",
+      "description": "Operation Narco Road: Kill One boss of the cartel",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 45,
+      "name": "El Visible",
+      "description": "Operation Narco Road: Kill the final target",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 46,
+      "name": "More Followers than Escobar",
+      "description": "Operation Narco Road: Fill the Followers Gauge of all regions to 100%",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 47,
+      "name": "Scenic Route",
+      "description": "Narco Road: Go from Eddie's party villa to Arturo's bar in 8 minutes or less in a ground vehicle",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 48,
+      "name": "Cristina",
+      "description": "Operation Narco Road: Kill 50 enemies with any gang's vehicle",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 49,
+      "name": "Mal Rodilla-Ternera",
+      "description": "Operation Narco Road: Complete an Electro™ challenge while freefalling",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 50,
+      "name": "Brake a leg",
+      "description": "Operation Narco Road: Complete a trial without using the brakes",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 51,
+      "name": "Kill list",
+      "description": "Fallen Ghosts: Kill one of each Extranjeros squad archetypes",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 52,
+      "name": "A hero once, a hero twice",
+      "description": "Fallen Ghosts: complete the operation",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 53,
+      "name": "Thorough supporter",
+      "description": "Fallen Ghosts: Complete every Rebel Op and Mission",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 54,
+      "name": "Rebel leader",
+      "description": "Fallen Ghosts: Complete a Final Rebel Op",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 55,
+      "name": "Tactical genius",
+      "description": "Fallen Ghosts: Blind yourself using the Flash Drone",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 56,
+      "name": "Nondescript jungle hero",
+      "description": "Fallen Ghosts: Kill 10 Covert Ops Extranjeros using your knife",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 57,
+      "name": "Artisanal SAM",
+      "description": "Fallen Ghosts: Destroy an enemy helicopter using an explosive bolt.",
+      "rank": "BRONZE"
+    }
+  ]
 }
