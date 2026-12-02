@@ -790,7 +790,29 @@ function earnedTrophyNameSet(st) {
     (st.steamAchNames || []).forEach(n => s.add(xnorm(n)));
     return s;
 }
+// Platforms are kept apart. Older versions copied PSN trophies (and Steam achievements) into
+// whichever platform save was open; take those back off, along with the collectibles they ticked.
+function dropOtherPlatformTrophies(st) {
+    let undo = false;
+    Object.values(st.trophies || {}).forEach(t => {
+        if (!t) return;
+        if (t.psnSynced && st.platform !== 'ps') { t.earned = false; delete t.psnSynced; undo = true; }
+        if (t.steamSynced && st.platform !== 'steam') { t.earned = false; delete t.steamSynced; undo = true; }
+    });
+    if (!undo) return;
+    const earned = new Set(Object.values(st.trophies || {}).filter(t => t && t.earned && t.name).map(t => xnorm(t.name)));
+    Object.values(st.collectibles || {}).forEach(g => {
+        const rules = Array.isArray(g.trophy_completes) ? g.trophy_completes : [];
+        Object.values(g.items || {}).forEach(it => {
+            if (!it || !it.autoTrophy) return;
+            const still = rules.some(r => r && earned.has(xnorm(r.trophy)) && (!Array.isArray(r.categories) || r.categories.map(xnorm).includes(xnorm(it.category))));
+            if (!still) { it.collected = false; delete it.autoTrophy; }
+        });
+    });
+    clearTimeout(st._platformFixSave); st._platformFixSave = setTimeout(() => st.saveProgress(['trophies', 'collectibles']), 800);
+}
 function applyTrophyCompletions(st) {
+    dropOtherPlatformTrophies(st);
     loadSteamAchievementNames(st);
     const groups = Object.entries(st.collectibles || {}).filter(([, g]) => Array.isArray(g.trophy_completes));
     if (!groups.length) return;
@@ -814,6 +836,8 @@ function applyTrophyCompletions(st) {
 // scripts/steam-sync.js); their display names from /steam_games/{appid}/ach. Read once
 // per game per page load (two small reads).
 function loadSteamAchievementNames(st) {
+    // Platforms are kept apart: Steam achievements only count on the Steam save.
+    if (st.platform !== 'steam') { st.steamAchNames = []; st._steamAchKey = null; return; }
     const appid = st.gameData && st.gameData.platforms && st.gameData.platforms.steam && st.gameData.platforms.steam.appId;
     if (!appid || !st.steamId || typeof rtdb === 'undefined') return;
     const key = `${st.steamId}_${appid}`;
@@ -1463,7 +1487,8 @@ window.appState.syncFriendsProgress = async function() {
             const psnTag = profile.psn_username || fObj.psn_username || '';
             const psnEarned = [], trophyProg = {};
             let psnRank = null;
-            if (psnTag && ACTIVE_COMM_ID) {
+            const friendPlat = save ? save.platform : (plats[0] || '');   // keep each friend's platforms apart too
+            if (psnTag && ACTIVE_COMM_ID && friendPlat === 'ps') {
                 try {
                     const live = await readPsnProgress(psnTag, ACTIVE_COMM_ID);
                     const entries = Array.isArray(live) ? [...live.entries()] : Object.entries(live || {});
@@ -1496,7 +1521,7 @@ window.appState.syncFriendsProgress = async function() {
             } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
             const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
-            if (appid && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
+            if (appid && friendPlat === 'steam' && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
                 try {
                     const [u, nm] = await Promise.all([rtdb.ref(`/platforms/steam_users/${sid}/ach/${appid}/u`).once('value'), rtdb.ref(`/platforms/steam_games/${appid}/ach`).once('value')]);
                     const names = nm.val() || {}, got = new Set(toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).map(a => xnorm((names[a] && names[a].n) || a)));
@@ -1917,7 +1942,7 @@ async function applyPsnTrophyIcons() {
 }
 
 async function autoCheckUserPsnTrophies() {
-    if (!rtdb || !appState.psnGamertag || !ACTIVE_COMM_ID) return;
+    if (!rtdb || !appState.psnGamertag || !ACTIVE_COMM_ID || appState.platform !== 'ps') return;   // PSN only counts on the PlayStation save
     const commId = ACTIVE_COMM_ID;
     const gamertag = appState.psnGamertag;
 
@@ -3911,7 +3936,7 @@ async function renderPsnTrophyList(data) {
         if (!appState.trophies[key]) appState.trophies[key] = { earned: false };
         Object.assign(appState.trophies[key], { name: t.name, rank: String(t.rank || t.type || 'BRONZE').toUpperCase(), description: t.description || t.detail || '', icon: toSecureUrl(t.icon || ''), trophyId: t.trophyId });
     });
-    const live = appState.psnGamertag ? await readPsnProgress(appState.psnGamertag, ACTIVE_COMM_ID) : null;
+    const live = appState.psnGamertag && appState.platform === 'ps' ? await readPsnProgress(appState.psnGamertag, ACTIVE_COMM_ID) : null;
     if (live) Object.entries(Array.isArray(live) ? { ...live } : live).forEach(([tid, t]) => {
         if (!t) return; const key = `trophy_${appState.gameId}_${t.trophyId !== undefined ? t.trophyId : tid}`; const c = appState.trophies[key]; if (!c) return;
         if (t.earned || t.isEarned) c.earned = true;
