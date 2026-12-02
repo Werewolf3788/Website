@@ -396,7 +396,7 @@ async function resolveAvatar(){
   else if(s==='custom')url=$('avatar_custom').value.trim();
   else if(s==='psn'){const n=$('psn_username').value.trim();url='';
     // avatar lives in the playstation-stats DB, keyed by the exact-case PSN ID (psn.js safeKey)
-    if(n){await psnReady;for(const t of new Set([n,n.toLowerCase()])){try{const v=(await dbP.ref('psn/gamertags/'+t.replace(/[.$#\[\]\/]/g,'_')+'/avatar').get()).val();url=typeof v==='string'?v:(v&&v.url)||'';if(url)break}catch(e){}}}
+    if(n){await psnReady;for(const t of new Set([n,n.toLowerCase()])){try{const g=(await dbP.ref('psn/gamertags/'+t.replace(/[.$#\[\]\/]/g,'_')).get()).val()||{},v=g.avatar,a=Object.values(g.allAvatars||{}).sort((x,y)=>parseInt(y.size)-parseInt(x.size))[0];url=(typeof v==='string'?v:(v&&v.url))||(a&&a.url)||'';if(url)break}catch(e){}}}
     if(!url)say('No PlayStation image found yet for that username.',1)}
   else if(s==='steam'){const id=await steamId64();url='';
     if(id){try{const v=(await db.ref('platforms/steam_users/'+id+'/profile/avatar').get()).val();url=typeof v==='string'?v:(v&&v.url)||''}catch(e){}}
