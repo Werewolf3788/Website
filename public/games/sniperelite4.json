@@ -2396,5 +2396,523 @@
     "https://gameranx.com/features/id/93804/article/sniper-elite-4-all-30-stone-eagle-collectibles-locations-guide/",
     "https://primagames.com/tips/sniper-elite-4-all-last-letter-locations"
   ],
-  "guide_playlist": "https://www.youtube.com/playlist?list=PLRr5L69yg_kFn5_y79HSGHmgp2aLvI3vD"
+  "guide_playlist": "https://www.youtube.com/playlist?list=PLRr5L69yg_kFn5_y79HSGHmgp2aLvI3vD",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Win all other trophies to take your place as the world's greatest sniper",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "The end of the beginning",
+      "description": "Complete Mission 1",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 2,
+      "name": "We shall fight on the beaches",
+      "description": "Complete Mission 2",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 3,
+      "name": "No compromise is possible",
+      "description": "Complete Mission 3",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 4,
+      "name": "Set Europe ablaze!",
+      "description": "Complete Mission 4",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "We shall not fail or falter",
+      "description": "Complete Mission 5",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 6,
+      "name": "Never, never, never give up",
+      "description": "Complete Mission 6",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 7,
+      "name": "Plans are nothing; planning is everything",
+      "description": "Complete Mission 7",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 8,
+      "name": "Success is not final",
+      "description": "Complete Mission 8",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 9,
+      "name": "Compounding Your Success",
+      "description": "Complete Overwatch 1",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 10,
+      "name": "Train, Set and Match",
+      "description": "Complete Overwatch 2",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 11,
+      "name": "A Most Singular Expert",
+      "description": "Master a single weapon",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Pistol Pro",
+      "description": "100 Kills with a Pistol",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Secondary Specialist",
+      "description": "250 Kills with a Secondary Weapon",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 14,
+      "name": "Rockin' the Rifle",
+      "description": "500 Kills with a Rifle",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 15,
+      "name": "I See You!",
+      "description": "Fully Target Focus 100 times",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 16,
+      "name": "Everything by Halves",
+      "description": "Complete 50% of all Secondary Objectives in the Main Campaign",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 17,
+      "name": "Following Orders",
+      "description": "Complete all Secondary Objectives in the Main Campaign",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 18,
+      "name": "Keeping your Distance",
+      "description": "Total kill distance of 100 Kilometres",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 19,
+      "name": "Ambush King",
+      "description": "Kill 100 enemies with traps",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 20,
+      "name": "Are You Insane?",
+      "description": "Complete the entire main campaign on Authentic difficulty",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 21,
+      "name": "Deadshot Demon",
+      "description": "Complete the entire main campaign on Sniper Elite difficulty",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 22,
+      "name": "The Masterful Marksman",
+      "description": "Complete the entire main campaign on Marksman difficulty",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 23,
+      "name": "Mission Possible",
+      "description": "Complete the entire main campaign on Cadet difficulty",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 24,
+      "name": "The Nutcracker - Sweet!",
+      "description": "Incapacitate an enemy, then shoot them in the testicles",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 25,
+      "name": "The Organ Grinder",
+      "description": "Get at least one killshot on every organ",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 26,
+      "name": "Dirty Tactics",
+      "description": "Kill an enemy via a booby trap",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 27,
+      "name": "Demolition Fan",
+      "description": "Satchel Charge 25 manned vehicles/pillboxes/pantherturms",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 28,
+      "name": "Fire and Brimstone",
+      "description": "Kill 5 enemies with a single artillery strike",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 29,
+      "name": "Sniper Interrupted",
+      "description": "Kill 5 Snipers before they see you",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 30,
+      "name": "The Path of Most Resistance",
+      "description": "Destroy the plane using a Bolt-Action Rifle",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 31,
+      "name": "Mother knows best",
+      "description": "Complete all Mother Hen secondary missions in the main game",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 32,
+      "name": "Weaver's Warrior",
+      "description": "Complete all OSS Secondary Objectives in the main campaign",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 33,
+      "name": "Challenge Accepted",
+      "description": "Complete all challenges in a single mission.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 34,
+      "name": "Variety is the Spice of Death",
+      "description": "Get a kill with every weapon",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 35,
+      "name": "Silent But Deadly",
+      "description": "Kill 100 enemies with suppressed ammo",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 36,
+      "name": "Still Ain't Got Time to Bleed",
+      "description": "Complete a single player mission without using a Medikit or Bandage",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 37,
+      "name": "On Yer Head, Son",
+      "description": "Kill enemies with 3 different environmental drop kills",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 38,
+      "name": "My Rifle is My Best Friend",
+      "description": "Complete a main campaign mission with rifle kills only",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 39,
+      "name": "The Collector",
+      "description": "Collect all Last Letters, Letters From Home, and Letters To Home in the main game",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 40,
+      "name": "Master-At-Arms",
+      "description": "Fully master a rifle, secondary weapon and pistol",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 41,
+      "name": "A Bird in the Hand...",
+      "description": "Shoot all Stone eagles",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 42,
+      "name": "Greatest Hits",
+      "description": "Find all sniper reports",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 43,
+      "name": "Dogface",
+      "description": "Reach character rank 5",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 44,
+      "name": "Jarhead",
+      "description": "Reach character rank 25",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 45,
+      "name": "Veteran",
+      "description": "Reach character rank 50",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 46,
+      "name": "Gotta Cap 'em All",
+      "description": "Kill one of each infantry type",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 47,
+      "name": "Survival of the Fittest",
+      "description": "Complete all waves in a survival session",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 48,
+      "name": "Competitive Nature",
+      "description": "Complete at least one match in each mode",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 49,
+      "name": "Channel Changer",
+      "description": "Take control of the enemy held radio and capture it with just seconds remaining",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 50,
+      "name": "The Best of the Best of the Best",
+      "description": "Complete the entire main campaign on Authentic difficulty with no manual saves",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 51,
+      "name": "Albert Hall",
+      "description": "Kill Hitler with a testicle shot",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 52,
+      "name": "Hot Pot",
+      "description": "Kill Hitler with the casserole",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 53,
+      "name": "Minesweeper",
+      "description": "Blow up Hitler on VIP boat with a sea mine",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 54,
+      "name": "STRIKE!!",
+      "description": "Kill Hitler with a torpedo rack",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 55,
+      "name": "The Eagle Has Landed",
+      "description": "Crush Hitler with the Eagle at the ceremony",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 56,
+      "name": "Total War",
+      "description": "Complete all challenges",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 57,
+      "name": "Down Periscope",
+      "description": "Kill Hitler with the submarine",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 58,
+      "name": "0 Days Without Incident",
+      "description": "Kill Hitler with any explosive item/trap",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 59,
+      "name": "Silent but Violent",
+      "description": "Kill Hitler and exfiltrate without being detected",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 60,
+      "name": "Base Desires",
+      "description": "Complete all Optional Objectives and destroy the base",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 61,
+      "name": "Final Reckoning",
+      "description": "Complete the Mission",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 62,
+      "name": "Deja View to a Kill",
+      "description": "Kill Hitler",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 63,
+      "name": "Shore Leave",
+      "description": "Inception - Complete the mission",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 64,
+      "name": "All Inclusive",
+      "description": "Inception - Complete all the challenges",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 65,
+      "name": "Karl Shot First",
+      "description": "Inception - Get to the destroyer and launch the torpedo without being spotted",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 66,
+      "name": "Save Keys to Open Doors",
+      "description": "Inception - Unlock the train door using the keys found on the officers",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 67,
+      "name": "Knife to a Gun Fight",
+      "description": "Inception - Melee takedown all the snipers",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 68,
+      "name": "Heads Up",
+      "description": "Inception - Destroy the tank with a crane drop",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 69,
+      "name": "King of the World",
+      "description": "Inception - Dump Major Volker Grün's body into the water from the end of a boat",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 70,
+      "name": "Cipher Elite",
+      "description": "Infiltration - Complete the Mission",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 71,
+      "name": "Full Marks",
+      "description": "Infiltration - Complete all the Challenges",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 72,
+      "name": "Faust of Fury",
+      "description": "Infiltration - Kill the Valkyrie Squad reinforcements using only the Neunfaust",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 73,
+      "name": "Debriefed",
+      "description": "Infiltration - Multi-Kill the Officers during the tactical briefing in the auditorium",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 74,
+      "name": "Fish in a Barrel",
+      "description": "Infiltration - Kill all enemies on the island with explosives",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 75,
+      "name": "Read This!",
+      "description": "Infiltration - Eye shot the book burning Officer",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 76,
+      "name": "Untouchable",
+      "description": "Infiltration - Complete the mission without being shot by a Sniper",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 77,
+      "name": "Storm Chaser",
+      "description": "Obliteration - Complete the Mission",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 78,
+      "name": "Atomic",
+      "description": "Obliteration - Complete all the Challenges",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 79,
+      "name": "Ghost Town",
+      "description": "Obliteration - Kill everyone",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 80,
+      "name": "I Love Science",
+      "description": "Obliteration - Extract Wernicke, Hänel, and Kehrer in one playthrough",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 81,
+      "name": "Saving Private Reiner",
+      "description": "Obliteration - Don't kill any members of the Reiner family",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 82,
+      "name": "Fingers off Triggers",
+      "description": "Obliteration - From the bunker reach the extraction point without firing a shot",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 83,
+      "name": "Overkill",
+      "description": "Obliteration - Kill all enemy snipers with explosives",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 84,
+      "name": "You know you're REALLY Insane, right?",
+      "description": "Complete the entire main campaign on Authentic Plus difficulty",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 85,
+      "name": "Better than the Best",
+      "description": "Complete the entire campaign on Authentic Plus difficulty with no manual saves",
+      "rank": "BRONZE"
+    }
+  ]
 }
