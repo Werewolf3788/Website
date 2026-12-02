@@ -3883,8 +3883,9 @@ function walletPanelHtml(data) {
 async function renderPsnTrophyList(data) {
     const box = document.getElementById('psnTrophyList'); if (!box) return;
     const sk = await loadPsnTrophySkeleton(ACTIVE_COMM_ID);
-    const list = sk && (Array.isArray(sk.trophies) ? sk.trophies : Object.values(sk.trophies || {})).filter(Boolean);
-    if (!list || !list.length) { box.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;">The PlayStation sync has not saved this game\'s trophy list yet. It appears after you play it with PSN linked.</p>'; return; }
+    let list = sk && (Array.isArray(sk.trophies) ? sk.trophies : Object.values(sk.trophies || {})).filter(Boolean);
+    if (!list || !list.length) list = toArr(data.trophies);   // the game file's own list (Steam/PC/Xbox players, or before the PSN sync has it)
+    if (!list.length) { box.innerHTML = '<p style="color:#94a3b8;font-size:0.85rem;">The PlayStation sync has not saved this game\'s trophy list yet. It appears after you play it with PSN linked.</p>'; return; }
     // make them real trophy cards so progress, friends and search all work
     data.trophies = list.map(t => ({ trophyId: t.trophyId, name: t.name, rank: t.rank || t.type, description: t.description || t.detail, icon: t.icon }));
     trophyLinkCache = { data: null, links: {} };
