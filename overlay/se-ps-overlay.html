@@ -1,0 +1,108 @@
+<!-- StreamElements custom widget - HTML panel (PlayStation overlay)
+     Paste into: Overlay > Add widget > Static/Custom > Custom widget > Open editor > HTML tab -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<div id="wp-custom-wrapper">
+    <!-- Active alerts -->
+    <div id="birthday-alert">🎉 HAPPY BIRTHDAY! 🎉</div>
+
+    <!-- Holiday theme (date-based) -->
+    <div id="holiday-badge"></div>
+    <div class="holiday-lane left" id="holiday-lane-left"></div>
+    <div class="holiday-lane right" id="holiday-lane-right"></div>
+
+    <!-- Game-themed chat -->
+    <div id="chat-box"><div id="chat-lines"></div></div>
+
+    <!-- Twitch alerts: subs, gifts, raids, bits, first-time chatters -->
+    <div id="twitch-alert-box"><div class="ta-title"></div><div class="ta-sub"></div></div>
+
+    <!-- Trophy progress pop-up: every 10% on the game being played -->
+    <div id="trophy-pop">
+        <div class="tpop-icon">🏆</div>
+        <div class="tpop-body">
+            <div class="tpop-title"></div>
+            <div class="tpop-sub"></div>
+            <div class="tpop-bar"><i></i></div>
+        </div>
+    </div>
+
+    <!-- Live friends top container bar -->
+    <div id="friends-list"></div>  <!-- cards are built from the "Twitch friends" field -->
+
+    <!-- Center Bottom Fixed HUD Element Block Area -->
+    <div id="center-bottom-ticker-box">
+        <div id="ticker-text-target" class="ticker-text-wrapper"></div>
+    </div>
+
+    <!-- Lower Left Corner: Telemetry & Dynamic Twitch Profile Picture -->
+    <div id="left-widget-panel">
+        <div id="fs-slots-widget">PLAYERS: 0</div>
+        <div id="fs-server-widget">SERVER: LOADING...</div>
+        <div id="fs-map-widget">MAP: LOADING...</div>
+        <div id="uptime-widget">UPTIME: CHECKING...</div>
+        <div id="viewers-widget">VIEWERS: 0</div>
+        <div id="followers-widget">FOLLOWERS: ...</div>
+        
+        <!-- Countdown Container -->
+        <div class="bottom-left-row">
+            <div id="countdown-widget">
+                <div class="countdown-inner-wrapper">
+                    <div class="countdown-title">July 18 Event</div>
+                    <div class="countdown-digits" id="countdown-timer-run">00:00:00:00</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Twitch Profile Image in Lower Left Corner -->
+        <img src="" class="profile-img" id="user-pfp" alt="Werewolf3788">
+    </div>
+    
+    <!-- Game statistics hud -->
+    <div id="stats-hud"></div>
+
+    <!-- Lower Right Corner: Fluid Dock connecting from PFP edge across to Right Border -->
+    <div id="right-branding-panel">
+        <div class="branding-meta-stack">
+            <div id="twitch-status-message">LOADING STATUS...</div>
+            <div id="current-activity">SCANNING...</div>
+            <div id="psn-game-status"></div>
+            <div id="psn-hours"></div>
+        </div>
+
+        <!-- Poster image with referrerpolicy="no-referrer" to defeat Sony CDN 403 Forbidden -->
+        <img id="game-boxart" class="boxart-img" src="" alt="Game Art" referrerpolicy="no-referrer">
+
+        <!-- Fallback poster: shows this is the Twitch overlay when no game art can be loaded -->
+        <div id="twitch-poster" class="twitch-poster">
+            <span class="tp-live" id="tp-live">LIVE</span>
+            <span class="tp-brand">TWITCH</span>
+            <span class="tp-user">WEREWOLF3788</span>
+        </div>
+    </div>
+
+    <!-- Starting soon screen: first few minutes after going live, then it fades to the gaming overlay -->
+    <div id="starting-soon">
+        <div class="ss-inner">
+            <div class="ss-title">STARTING SOON</div>
+            <div class="ss-timer" id="ss-timer">3:00</div>
+            <div class="ss-cols">
+                <div class="ss-panel">
+                    <div class="ss-h">THE PACK RIGHT NOW</div>
+                    <div id="ss-friend-list"></div>
+                </div>
+                <div class="ss-panel ss-music" id="ss-music">
+                    <div class="ss-h">MY MUSIC &bull; OUT NOW</div>
+                    <img id="ss-album-img" alt="" referrerpolicy="no-referrer">
+                    <div id="ss-album-name"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Version HTML Footer Stamp -->
+    <div class="system-version-stamp">v5.1_20261202 PLAYSTATION OVERLAY (SE)</div>
+</div>

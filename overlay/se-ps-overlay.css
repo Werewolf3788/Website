@@ -1,0 +1,737 @@
+/* StreamElements custom widget - CSS panel (PlayStation overlay) */
+
+        @import url(https://fonts.googleapis.com/css?family=Roboto:700,900);
+        
+        * { box-sizing: border-box; }
+        
+        #wp-custom-wrapper {
+            height: 100vh; 
+            width: 100vw; 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background: transparent !important; 
+            font-family: 'Roboto', sans-serif; 
+            position: relative; 
+            color: white; 
+            transition: background 0.8s ease;
+        }
+        
+        /* StreamElements: make the widget fill its box */
+        html, body { 
+            height: 100%; 
+            width: 100%; 
+            margin: 0; 
+            padding: 0; 
+            background: transparent !important; 
+            overflow: hidden; 
+        } 
+        
+        :root { 
+            --accent: #9333ea; 
+            --glow-color: rgba(147, 51, 234, 0.8); 
+            --url-accent: #d8b4fe; 
+        }
+
+        /* === Cop Car Alternating Strobe Animations === */
+        body.cop-mode .profile-img {
+            animation: copStrobeRedToBlue 0.64s infinite steps(1) !important;
+        }
+
+        body.cop-mode .boxart-img {
+            animation: copStrobeBlueToRed 0.64s infinite steps(1) !important;
+        }
+
+        body.cop-mode .friend-card {
+            animation: copBorderStrobe 0.64s infinite steps(1);
+        }
+
+        body.cop-mode #twitch-status-message {
+            animation: copStatusStrobe 0.64s infinite steps(1);
+        }
+
+        @keyframes copStrobeRedToBlue {
+            0%, 49% {
+                border-color: #ef4444 !important;
+                box-shadow: 0 0 35px rgba(239, 68, 68, 0.95) !important;
+            }
+            50%, 100% {
+                border-color: #2563eb !important;
+                box-shadow: 0 0 35px rgba(37, 99, 235, 0.95) !important;
+            }
+        }
+
+        @keyframes copStrobeBlueToRed {
+            0%, 49% {
+                border-color: #2563eb !important;
+                box-shadow: 0 0 35px rgba(37, 99, 235, 0.95) !important;
+            }
+            50%, 100% {
+                border-color: #ef4444 !important;
+                box-shadow: 0 0 35px rgba(239, 68, 68, 0.95) !important;
+            }
+        }
+
+        @keyframes copBorderStrobe {
+            0%, 49% {
+                border-top-color: #ef4444 !important;
+                box-shadow: 0 4px 20px rgba(239, 68, 68, 0.6);
+            }
+            50%, 100% {
+                border-top-color: #2563eb !important;
+                box-shadow: 0 4px 20px rgba(37, 99, 235, 0.6);
+            }
+        }
+
+        @keyframes copStatusStrobe {
+            0%, 49% {
+                border-right-color: #ef4444 !important;
+                text-shadow: 0 0 10px rgba(239, 68, 68, 0.8);
+            }
+            50%, 100% {
+                border-right-color: #2563eb !important;
+                text-shadow: 0 0 10px rgba(37, 99, 235, 0.8);
+            }
+        }
+
+        @keyframes ghost-fade { 
+            0%, 100% { opacity: 1; filter: brightness(1); } 
+            50% { opacity: 0.6; filter: brightness(1.5) drop-shadow(0 0 20px white); } 
+        }
+        .ghostly-pulse #wp-custom-wrapper { animation: ghost-fade 3s infinite ease-in-out; }
+        
+        @keyframes pulseAlert { 
+            0%, 100% { transform: translateX(-50%) scale(1); box-shadow: 0 0 20px rgba(255, 215, 0, 0.8); } 
+            50% { transform: translateX(-50%) scale(1.05); box-shadow: 0 0 40px rgba(255, 215, 0, 1); } 
+        }
+        @keyframes livePulse { 
+            0% { box-shadow: 0 0 0 0 rgba(255,0,0,0.7); } 
+            70% { box-shadow: 0 0 0 6px rgba(255,0,0,0); } 
+            100% { box-shadow: 0 0 0 0 rgba(255,0,0,0); } 
+        }
+
+        /* === SECTION: Birthday & Alerts UI === */
+        #birthday-alert { 
+            position: absolute; 
+            top: 75px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            background: linear-gradient(90deg, #ff007f, #ffaa00); 
+            padding: 12px 28px; 
+            border-radius: 30px; 
+            font-size: 24px; 
+            font-weight: 900; 
+            color: white; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5); 
+            opacity: 0; 
+            transition: opacity 1s ease; 
+            pointer-events: none; 
+            border: 3px solid white; 
+            z-index: 1000; 
+        }
+        #birthday-alert.active { opacity: 1; animation: pulseAlert 2s infinite; }
+
+        /* === SECTION: Top Live Friends Status Bar === */
+        #friends-list { 
+            position: absolute; 
+            top: 15px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            display: flex; 
+            flex-direction: row; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px; 
+            z-index: 950; 
+            width: max-content; 
+            max-width: 95vw; 
+        }
+        .friend-card { 
+            background: rgba(15, 23, 42, 0.92); 
+            border-top: 3px solid var(--accent); 
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1); 
+            padding: 6px 14px; 
+            border-radius: 8px; 
+            display: none; 
+            flex-direction: column; 
+            align-items: flex-start; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.7); 
+            transition: all 0.4s ease; 
+            opacity: 0; 
+            transform: translateY(-10px); 
+        }
+        .friend-card.live { 
+            display: flex; 
+            opacity: 1; 
+            transform: translateY(0); 
+        }
+        .friend-header-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+            width: 100%; 
+        }
+        .friend-name-row { 
+            display: flex; 
+            align-items: center; 
+            gap: 6px; 
+            font-weight: 900; 
+            font-size: 13px; 
+            letter-spacing: 0.75px; 
+            color: white; 
+            text-shadow: 0 0 8px var(--glow-color); 
+            text-transform: uppercase; 
+        }
+        .live-dot { 
+            width: 8px; 
+            height: 8px; 
+            background: #ef4444; 
+            border-radius: 50%; 
+            animation: livePulse 2s infinite; 
+            flex-shrink: 0; 
+        }
+        .friend-game { 
+            font-size: 11px; 
+            color: #94a3b8; 
+            margin-top: 2px; 
+            font-weight: 700; 
+            white-space: nowrap; 
+            max-width: 180px; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            text-transform: uppercase; 
+        }
+        .friend-status-msg { 
+            font-size: 10px; 
+            color: #fbbf24; 
+            font-weight: 700; 
+            max-width: 220px; 
+            white-space: nowrap; 
+            overflow: hidden; 
+            text-overflow: ellipsis; 
+            margin-top: 1px; 
+            display: none; 
+        }
+
+        /* === SECTION: Stats HUD UI === */
+        #stats-hud { 
+            position: absolute; 
+            right: 15px; 
+            top: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 8px; 
+            z-index: 900; 
+            opacity: 0; 
+            pointer-events: none; 
+            transition: opacity 0.5s ease; 
+        }
+        #stats-hud.active { opacity: 1; pointer-events: auto; }
+        .stat-header { 
+            background: rgba(0,0,0,0.8); 
+            color: var(--accent); 
+            font-size: 14px; 
+            font-weight: 900; 
+            padding: 4px 10px; 
+            border-radius: 8px 0 0 8px; 
+            text-align: right; 
+            text-transform: uppercase; 
+            margin-bottom: 2px; 
+        }
+        .stat-pill { 
+            background: rgba(2, 6, 23, 0.95); 
+            border-right: 5px solid var(--accent); 
+            padding: 10px 16px; 
+            border-radius: 15px 0 0 15px; 
+            display: flex; 
+            align-items: center; 
+            gap: 15px; 
+            justify-content: flex-end; 
+            box-shadow: -8px 8px 30px rgba(0,0,0,0.7); 
+        }
+        .stat-val { font-size: 26px; font-weight: 900; font-family: 'Courier New', monospace; }
+        .stat-icon { font-size: 24px; filter: drop-shadow(0 0 8px white); }
+
+        .stat-pill.longshot-pill {
+            border-right-color: #a855f7;
+            padding: 8px 14px;
+        }
+        .stat-pill.longshot-auth-pill {
+            border-right-color: #ef4444;
+            padding: 8px 14px;
+        }
+        .stat-val-longshot {
+            font-size: 17px;
+            font-weight: 900;
+            color: #d8b4fe;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+        .stat-val-longshot-auth {
+            font-size: 17px;
+            font-weight: 900;
+            color: #fca5a5;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        /* === SECTION: Lower Left Corner: Telemetry & Profile === */
+        #left-widget-panel { 
+            position: absolute; 
+            bottom: 20px; 
+            left: 20px; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: flex-start; 
+            gap: 8px; 
+            z-index: 900; 
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.9); 
+        }
+
+        .profile-img { 
+            height: 85px; 
+            width: 85px; 
+            border-radius: 50%; 
+            border: 4px solid var(--accent); 
+            object-fit: cover; 
+            box-shadow: 0 0 30px var(--glow-color); 
+            transition: border-color 0.5s ease; 
+            flex-shrink: 0; 
+            margin-top: 4px; 
+            display: none; 
+        }
+
+        /* === SECTION: Lower Dock: Responsive Game Activity & Poster === */
+        #right-branding-panel {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            left: calc(20px + 85px + 20px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: 14px;
+            z-index: 900;
+            pointer-events: none;
+        }
+
+        .branding-meta-stack {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: flex-end;
+            gap: 4px;
+            flex: 1 1 auto;
+            min-width: 0;
+            max-width: 100%;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.95), 0 0 10px rgba(0, 0, 0, 0.9);
+            overflow: hidden;
+        }
+
+        #twitch-status-message { 
+            font-size: 13px; 
+            font-weight: 700; 
+            color: #f1f5f9; 
+            background: rgba(15, 23, 42, 0.85); 
+            padding: 4px 12px; 
+            border-radius: 6px; 
+            border-right: 3px solid var(--accent); 
+            text-shadow: 0 0 8px var(--glow-color); 
+            letter-spacing: 0.5px; 
+            max-width: 100%; 
+            text-align: right; 
+            display: none; 
+            box-shadow: 0 4px 12px rgba(0,0,0,0.5); 
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        #current-activity { 
+            font-size: clamp(13px, 1.4vw, 20px); 
+            font-weight: 900; 
+            color: white; 
+            text-transform: uppercase; 
+            font-style: italic; 
+            letter-spacing: -0.2px; 
+            text-shadow: 0 0 15px var(--glow-color); 
+            text-align: right; 
+            white-space: normal; 
+            line-height: 1.15;
+            word-break: break-word;
+            max-width: 100%;
+            margin: 0;
+            padding: 0;
+        }
+
+        #psn-game-status, #psn-hours {
+            font-size: 13px;
+            font-weight: 700;
+            color: #e2e8f0;
+            text-align: right;
+            display: none;
+            max-width: 100%;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            text-transform: uppercase;
+        }
+        #psn-hours { color: var(--url-accent); font-weight: 900; letter-spacing: 0.5px; }
+
+        .boxart-img { 
+            height: 85px; 
+            width: auto; 
+            border-radius: 8px; 
+            border: 3px solid var(--accent); 
+            box-shadow: 0 0 25px var(--glow-color); 
+            display: none; 
+            flex-shrink: 0; 
+        }
+
+        /* Twitch fallback poster (shown when no game art loads) */
+        .twitch-poster {
+            height: 85px;
+            width: 64px;
+            border-radius: 8px;
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 25px var(--glow-color);
+            background: linear-gradient(160deg, #9146ff 0%, #5b21b6 100%);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            flex-shrink: 0;
+            text-align: center;
+            padding: 4px;
+        }
+        .twitch-poster .tp-live { font-size: 9px; font-weight: 900; letter-spacing: 1px; color: #fff; background: #ef4444; padding: 1px 4px; border-radius: 3px; }
+        .twitch-poster .tp-brand { font-size: 12px; font-weight: 900; letter-spacing: 0.5px; color: #fff; }
+        .twitch-poster .tp-user { font-size: 6px; font-weight: 700; color: #e9d5ff; text-transform: uppercase; letter-spacing: -0.2px; white-space: nowrap; }
+
+        #center-bottom-ticker-box { 
+            display: none; 
+            position: absolute; 
+            bottom: 30px; 
+            left: 50%; 
+            transform: translateX(-50%); 
+            height: 44px; 
+            background: rgba(15, 23, 42, 0.5); 
+            border-bottom: 3px solid var(--accent); 
+            border-radius: 6px; 
+            z-index: 850; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); 
+            align-items: center; 
+            justify-content: center; 
+            padding: 0 20px; 
+            white-space: nowrap; 
+            width: max-content; 
+        }
+
+        .ticker-text-wrapper { 
+            font-size: 14px; 
+            font-weight: 900; 
+            letter-spacing: 0.75px; 
+            text-transform: uppercase; 
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.9); 
+            display: flex; 
+            align-items: center; 
+        }
+        .pot-style { color: #5eead4; text-shadow: 0 0 10px rgba(94, 234, 212, 0.6); }
+        .support-style { color: #fbbf24; text-shadow: 0 0 10px rgba(251, 191, 36, 0.6); }
+        .coffee-style { color: #fde68a; text-shadow: 0 0 10px rgba(253, 230, 138, 0.6); }
+
+        #fs-slots-widget { 
+            font-size: 16px; 
+            font-weight: 900; 
+            color: #fbbf24; 
+            text-transform: uppercase; 
+            display: none; 
+        }
+        #fs-server-widget { 
+            font-size: 16px; 
+            font-weight: 900; 
+            color: #38bdf8; 
+            text-transform: uppercase; 
+            display: none; 
+        }
+        #fs-map-widget { 
+            font-size: 16px; 
+            font-weight: 900; 
+            color: #4ade80; 
+            text-transform: uppercase; 
+            display: none; 
+        }
+        #uptime-widget { 
+            font-size: 16px; 
+            font-weight: 900; 
+            color: var(--url-accent); 
+            text-transform: uppercase; 
+            letter-spacing: 1px; 
+        }
+
+        .bottom-left-row { 
+            display: flex; 
+            align-items: flex-end; 
+            gap: 15px; 
+            margin-top: 2px; 
+            width: max-content; 
+        }
+        .countdown-inner-wrapper { 
+            display: flex; 
+            flex-direction: column; 
+            align-items: flex-start; 
+            gap: 0px; 
+            margin-bottom: 2px; 
+        }
+        #countdown-widget { display: none; }
+        .countdown-title { 
+            font-size: 15px; 
+            font-weight: 900; 
+            color: #fbbf24; 
+            letter-spacing: 0.5px; 
+            text-transform: uppercase; 
+            white-space: nowrap; 
+        }
+        .countdown-digits { 
+            font-size: 18px; 
+            font-weight: 900; 
+            color: white; 
+            font-family: 'Courier New', monospace; 
+            letter-spacing: 0.5px; 
+            white-space: nowrap; 
+        }
+
+        /* === Twitch counters (followers / viewers) === */
+        #followers-widget, #viewers-widget {
+            font-size: 16px;
+            font-weight: 900;
+            color: var(--url-accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        #viewers-widget { display: none; }
+
+        /* === Twitch chat alerts (subs, raids, bits, first-time chatters) === */
+        #twitch-alert-box {
+            position: absolute;
+            top: 120px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            min-width: 320px;
+            max-width: 60vw;
+            background: rgba(15, 23, 42, 0.95);
+            border: 3px solid var(--accent);
+            border-radius: 14px;
+            box-shadow: 0 0 30px var(--glow-color);
+            padding: 12px 22px;
+            text-align: center;
+            opacity: 0;
+            transition: opacity 0.4s ease, transform 0.4s ease;
+            pointer-events: none;
+            z-index: 1001;
+        }
+        #twitch-alert-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+        #twitch-alert-box .ta-title {
+            font-size: 22px;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 0 12px var(--glow-color);
+        }
+        #twitch-alert-box .ta-sub {
+            font-size: 15px;
+            font-weight: 700;
+            color: #e2e8f0;
+            margin-top: 4px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        #twitch-alert-box.first-chat { border-color: #22c55e; box-shadow: 0 0 30px rgba(34, 197, 94, 0.8); }
+        #twitch-alert-box.first-chat .ta-title { font-size: 18px; color: #bbf7d0; }
+
+        /* === Holiday theme: badge + edge-only falling decorations (center stays clear) === */
+        #holiday-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: rgba(15, 23, 42, 0.9);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            padding: 5px 14px;
+            font-size: 14px;
+            font-weight: 900;
+            letter-spacing: 0.75px;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 0 10px var(--glow-color);
+            box-shadow: 0 0 18px var(--glow-color);
+            z-index: 960;
+            display: none;
+        }
+        .holiday-lane {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 11vw;
+            overflow: hidden;
+            pointer-events: none;
+            z-index: 800;
+        }
+        .holiday-lane.left { left: 0; }
+        .holiday-lane.right { right: 0; }
+        .holiday-bit {
+            position: absolute;
+            top: -40px;
+            opacity: 0.85;
+            animation: holidayFall linear infinite;
+            filter: drop-shadow(0 0 6px rgba(0,0,0,0.6));
+        }
+        @keyframes holidayFall {
+            0%   { transform: translateY(-40px) rotate(0deg); }
+            100% { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* === Friend card: playing the same game together === */
+        .friend-card.together {
+            border-top-color: #fbbf24 !important;
+            box-shadow: 0 0 22px rgba(251, 191, 36, 0.75);
+        }
+        .friend-together-tag {
+            display: none;
+            font-size: 10px;
+            font-weight: 900;
+            color: #0f172a;
+            background: #fbbf24;
+            border-radius: 4px;
+            padding: 1px 6px;
+            margin-top: 3px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .friend-card.together .friend-together-tag { display: block; }
+
+        /* === Game-themed chat box (colors + edge effects come from the shared game themes) === */
+        #chat-box {
+            --gt-primary: var(--accent); --gt-accent: var(--url-accent); --gt-border: var(--accent);
+            --gt-panel: #0f172a; --gt-text: #ffffff;
+            position: absolute;
+            left: 20px;
+            bottom: 300px;
+            width: 340px;
+            max-height: calc(100vh - 380px);
+            display: none;
+            flex-direction: column;
+            justify-content: flex-end;
+            gap: 2px;
+            padding: 8px 6px;
+            border-radius: 12px;
+            border: 2px solid var(--gt-border);
+            z-index: 900;
+            overflow: visible;
+        }
+        #chat-box.has-msgs { display: flex; }
+        #chat-box::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: var(--gt-panel);
+            opacity: 0.82;
+            z-index: -1;
+        }
+        #chat-lines { display: flex; flex-direction: column; justify-content: flex-end; gap: 3px; overflow: hidden; }
+        .chat-msg {
+            font-size: 15px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--gt-text);
+            padding: 3px 6px;
+            border-left: 3px solid var(--gt-primary);
+            border-radius: 4px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.9);
+            word-wrap: break-word;
+            animation: chatIn 0.35s ease-out;
+            transition: opacity 0.8s ease;
+        }
+        .chat-msg.fading { opacity: 0; }
+        .chat-msg .chat-name { color: var(--gt-accent); font-weight: 900; margin-right: 4px; }
+        .chat-msg .emote { height: 24px; vertical-align: middle; margin: -3px 1px 0; }
+        @keyframes chatIn { from { opacity: 0; transform: translateX(-16px); } to { opacity: 1; transform: none; } }
+
+        .system-version-stamp { 
+            position: absolute; 
+            bottom: 4px; 
+            right: 10px; 
+            font-size: 9px; 
+            font-weight: 700; 
+            color: rgba(255, 255, 255, 0.35); 
+            letter-spacing: 0.5px; 
+            pointer-events: none; 
+            z-index: 9999; 
+            font-family: monospace; 
+        }
+        /* === Trophy progress pop-up (every 10% on the game being played) === */
+        #trophy-pop {
+            position: absolute;
+            top: 70px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 300px;
+            max-width: 420px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 3px solid var(--accent);
+            border-radius: 14px;
+            box-shadow: 0 0 30px var(--glow-color);
+            padding: 10px 16px;
+            opacity: 0;
+            transform: translateX(40px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            pointer-events: none;
+            z-index: 1002;
+        }
+        #trophy-pop.show { opacity: 1; transform: none; }
+        .tpop-icon { font-size: 38px; filter: drop-shadow(0 0 10px #fbbf24); }
+        .tpop-body { flex: 1 1 auto; min-width: 0; }
+        .tpop-title { font-size: 20px; font-weight: 900; text-transform: uppercase; color: #fde68a; text-shadow: 0 0 12px var(--glow-color); }
+        .tpop-sub { font-size: 13px; font-weight: 700; color: #e2e8f0; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+        .tpop-bar { height: 8px; border-radius: 4px; background: rgba(255,255,255,0.15); margin-top: 6px; overflow: hidden; }
+        .tpop-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), #fbbf24); transition: width 1.2s ease; }
+
+        /* === Starting soon screen (covers everything, fades out to the gaming overlay) === */
+        #starting-soon {
+            position: absolute;
+            inset: 0;
+            z-index: 5000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at 50% 35%, var(--glow-color) 0%, rgba(2, 6, 23, 0.97) 55%), #020617;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease, visibility 0s linear 1.2s;
+        }
+        #starting-soon.show { opacity: 1; visibility: visible; transition: opacity 1.2s ease; }
+        .ss-inner { width: min(1100px, 88vw); text-align: center; }
+        .ss-title { font-size: clamp(40px, 6vw, 96px); font-weight: 900; letter-spacing: 4px; color: #fff; text-shadow: 0 0 30px var(--glow-color); }
+        .ss-timer { font-size: clamp(28px, 3.5vw, 56px); font-weight: 900; font-family: 'Courier New', monospace; color: var(--url-accent); margin: 6px 0 28px; }
+        .ss-cols { display: flex; gap: 24px; justify-content: center; align-items: stretch; }
+        .ss-panel { flex: 1 1 0; background: rgba(15, 23, 42, 0.85); border: 3px solid var(--accent); border-radius: 16px; box-shadow: 0 0 30px var(--glow-color); padding: 18px 22px; text-align: left; min-width: 0; }
+        .ss-h { font-size: 16px; font-weight: 900; letter-spacing: 1.5px; color: var(--url-accent); margin-bottom: 12px; }
+        .ss-friend { display: flex; flex-direction: column; padding: 10px 0; border-top: 1px solid rgba(255,255,255,0.1); }
+        .ss-friend:first-child { border-top: 0; }
+        .ss-fname { font-size: 20px; font-weight: 900; text-transform: uppercase; display: flex; align-items: center; gap: 8px; }
+        .ss-fname .ss-plat { font-size: 11px; font-weight: 900; padding: 2px 7px; border-radius: 4px; background: #9146ff; color: #fff; }
+        .ss-fname .ss-plat.psn { background: #0070d1; }
+        .ss-fwhat { font-size: 15px; font-weight: 700; color: #e2e8f0; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; }
+        .ss-fwhat.off { color: #64748b; }
+        .ss-music { flex: 0 0 300px; text-align: center; display: none; }
+        .ss-music.has { display: block; }
+        #ss-album-img { width: 240px; height: 240px; object-fit: cover; border-radius: 12px; box-shadow: 0 0 25px var(--glow-color); transition: opacity 0.6s ease; }
+        #ss-album-name { font-size: 18px; font-weight: 900; margin-top: 10px; text-transform: uppercase; }
