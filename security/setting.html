@@ -258,6 +258,7 @@ const HANDLES=[['psn_username','PlayStation username','psn_username_scope'],['st
 const SCOPES=[['private','No One (Private)'],['friends','Friends'],['public','Public']];
 let U,K,D={},S={};
 let loading=true,dirty=false;
+window.WW_BUSY=()=>dirty;   // an app update waits until settings are saved
 const setState=(t,c)=>{const e=$('saveState');e.textContent=t;e.style.color=c||'var(--text-muted)'};
 const markDirty=e=>{if(loading||(e&&e.target&&e.target.closest&&(e.target.closest('#linkBox')||e.target.id==='add_code')))return;dirty=true;setState('Unsaved changes','var(--secondary)')};
 $('app').addEventListener('input',markDirty);$('app').addEventListener('change',markDirty);

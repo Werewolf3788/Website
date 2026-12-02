@@ -541,6 +541,16 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     // first load is the initial SW taking control, not an update - skip it.
     let pageSettled = false;
     window.addEventListener('load', () => { pageSettled = true; });
+    // New deploys reach installed-app users too (no refresh button there): watch version.json
+    // with the same script the mobile games use. See games/mobile/js/autoupdate.js.
+    window.WW_SITE_PAGE = true;
+    window.WW_SITE_ROOT = new URL(SITE_ROOT).pathname;
+    if (!window.__wwAutoUpdate && location.protocol !== 'file:') {
+        const au = document.createElement('script');
+        au.src = rootUrl('games/mobile/js/autoupdate.js');
+        au.defer = true;
+        document.head.appendChild(au);
+    }
     async function registerSw() {
         if (OWN_PWA || !('serviceWorker' in navigator) || location.protocol === 'file:') return null;
         try {
