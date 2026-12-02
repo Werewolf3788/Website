@@ -1850,6 +1850,16 @@ async function buildUtmNavigation() {
 // Full PSN trophy list for a game (every trophy's icon, name, rank, rarity) from the
 // playstation-stats skeleton: meta/gameIndex -> games/{key}.trophies. Works for any game.
 const psnSkeletonCache = {};
+// A tracker JSON with trophy->collectible rules but no trophy list of its own (e.g. FS25):
+// borrow the list from the PSN sync's skeleton so trophy cards exist and the rules can fire.
+async function attachPsnTrophiesIfMissing(data) {
+    if (!data || toArr(data.trophies).length || toArr(data.general_trophies).length) return;
+    if (!Object.values(data.collectibles || {}).some(g => g && Array.isArray(g.trophy_completes))) return;
+    const commId = data.commId || data.psn_communication_id || (data.platforms && data.platforms.playstation && data.platforms.playstation.commId);
+    const sk = commId ? await loadPsnTrophySkeleton(commId) : null;
+    const list = sk && (Array.isArray(sk.trophies) ? sk.trophies : Object.values(sk.trophies || {})).filter(Boolean);
+    if (list && list.length) data.trophies = list.map(t => ({ trophyId: t.trophyId, name: t.name, rank: t.rank || t.type, description: t.description || t.detail, icon: t.icon }));
+}
 async function loadPsnTrophySkeleton(commId) {
     if (!commId || !window.__psnFs) return null;
     const id = String(commId).toUpperCase();
@@ -4563,6 +4573,7 @@ function watchGameData(gameKey, loadedSync) {
         try {
             const data = (await rtdb.ref(`/platforms/games/${gameKey}`).once('value')).val();
             if (!data) return;
+            await attachPsnTrophiesIfMissing(data);
             const open = new Set([...document.querySelectorAll('#section-container .category-section:not(.section-collapsed) > .category-header h2')].map(h => h.innerText));
             const y = window.scrollY;
             const keep = appState.buildPayload();
@@ -4591,6 +4602,7 @@ async function loadAndHydrateGame(gameKey) {
             const snap = await rtdb.ref(`/platforms/games/${gameKey}`).once('value');
             const data = snap.val();
             if (data) {
+                await attachPsnTrophiesIfMissing(data);
                 appState.hydrateFromRawJson(data);
                 appState.updateStatus(`[Connected] Authoritative ledger active for /games/${gameKey}`);
                 renderUniversalCompanion(data);
