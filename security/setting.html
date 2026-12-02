@@ -273,7 +273,7 @@ $('out').onclick=()=>auth.signOut();
 
 // ---- Build dynamic UI ----
 $('handles').innerHTML=HANDLES.map(([f,l,s])=>`<label for="${f}">${l}</label><div class="row"><input id="${f}"><select id="${s}">${SCOPES.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></div>`).join('');
-$('links').innerHTML=[0,1,2,3,4].map(i=>`<div class="row" style="margin-bottom:6px"><input id="lk${i}" placeholder="https://..."></div>`).join('');
+$('links').innerHTML=`<div class="row" style="margin-bottom:6px"><select id="links_scope">${SCOPES.map(o=>`<option value="${o[0]}">Who can see my links: ${o[1]}</option>`).join('')}</select></div>`+[0,1,2,3,4].map(i=>`<div class="row" style="margin-bottom:6px"><input id="lk${i}" placeholder="https://..."></div>`).join('');
 $('lang').innerHTML+=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')+'<option value="en">English</option>';
 $('lang').value=pref;
 $('lang').onchange=e=>{localStorage.setItem('site_lang',e.target.value);location.reload()};
@@ -498,7 +498,7 @@ async function load(){
   $('bungie_api_key').value=S.bungie_api_key||'';$('bungieKeyState').textContent=S.bungie_api_key?'Key saved.':'';
   $('xbox_api_key').value=S.xbox_api_key||'';$('xboxKeyState').textContent=S.xbox_api_key?(D.xbox_api_key_valid===false?'xbl.io rejected the saved key. Paste a new one.':'Key saved.'):'';
   $('xbox_user_id').value=D.xbox_user_id||S.xbox_user_id||'';$('xuidState').textContent=D.xbox_user_id?(D.xbox_user_id_valid===false?'xbl.io could not match this XUID. Double-check it.':'XUID saved.'):'';
-  (D.links||[]).slice(0,5).forEach((l,i)=>$('lk'+i).value=l);
+  (D.links||[]).slice(0,5).forEach((l,i)=>$('lk'+i).value=l);$('links_scope').value=D.links_scope||'friends';
   setColor(1,D.primary_color||'#0088ff');setColor(2,D.secondary_color||'#f5a623');
   $('tracking_scope').value=D.tracking_scope||'friends';
   renderCloseFriends();
@@ -628,7 +628,7 @@ $('save').onclick=async()=>{
     const url=await resolveAvatar(),now=Date.now();
     const pub={username:$('username').value.trim(),primary_platform:$('primary_platform').value||'ps',avatar_source:$('avatar_source').value,avatar_url:url,
       primary_color:$('h1').value,secondary_color:$('h2x').value,
-      links:[0,1,2,3,4].map(i=>$('lk'+i).value.trim()).filter(Boolean),updated_at:now};
+      links:[0,1,2,3,4].map(i=>$('lk'+i).value.trim()).filter(Boolean),links_scope:$('links_scope').value,updated_at:now};
     HANDLES.forEach(([f,,s])=>{pub[f]=$(f).value.trim();pub[s]=$(s).value});
     const dId=$('discord_signin_id').value.trim(),dKey=$('discord_signin_key').value.trim().toLowerCase();
     if(dId&&!/^\d{17,20}$/.test(dId))return say('Discord Application ID must be a 17-20 digit number.',1);

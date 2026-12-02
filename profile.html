@@ -162,15 +162,16 @@ const ph = (w, h, t) => `//via.placeholder.com/${w}x${h}/1e1e24/ff5f1f?text=${en
  * (psn_username_scope, xbox_gamertag_scope, steam_id_scope, tracking_scope).
  * Trophy lists & online status are new and live in profiles/{key}/privacy. */
 const viewRank = () => S.isOwner ? (S.viewAs === null ? 3 : S.viewAs) : S.rel;
-const SCOPE_FIELD = { psn:'psn_username_scope', xbox:'xbox_gamertag_scope', steam:'steam_id_scope', tracking:'tracking_scope' };
+const SCOPE_FIELD = { psn:'psn_username_scope', xbox:'xbox_gamertag_scope', steam:'steam_id_scope', tracking:'tracking_scope', links:'links_scope' };
 const levelOf = (sec) => SCOPE_FIELD[sec]
-  ? (S.U[SCOPE_FIELD[sec]] || (sec === 'tracking' ? 'friends' : 'private'))
+  ? (S.U[SCOPE_FIELD[sec]] || (sec === 'tracking' || sec === 'links' ? 'friends' : 'private'))
   : ((S.profile.privacy || {})[sec] || (sec === 'trophies' ? (S.U.tracking_scope || 'friends') : 'friends'));   // trophies follow "Game & trophy tracking" in Settings unless set on the profile
 const canSee = (sec) => viewRank() >= (LV_RANK[levelOf(sec)] ?? 3);
 const platId = (p) => String(S.U[{ psn:'psn_username', xbox:'xbox_gamertag', steam:'steam_id' }[p]] || '').trim();
 const visiblePlats = () => Object.keys(PLATS).filter(p => platId(p) && canSee(p) && S.plat[p]);
 const displayName = () => S.profile.displayName || S.U.username || S.U.display_name || 'Player';
 const avatarOf = () => S.U.avatar_url || '';
+const safeLinks = () => (Array.isArray(S.U.links) ? S.U.links : []).map(u => String(u).trim()).filter(u => /^https?:\/\//i.test(u)).slice(0, 5);   // http(s) only: no javascript: links
 
 /* ---------- boot ---------- */
 window.addEventListener('hashchange', () => location.reload());
@@ -215,7 +216,7 @@ async function publishPublic() {
   try {
     const code = String(S.U.friend_code || '').trim(); if (!code || !S.isOwner) return;
     const ref = W.db.ref('accounts/public_profiles/' + code);
-    const any = ['psn', 'xbox', 'steam'].some(x => isPub(x) && platId(x)) || isPub('tracking') || isPub('activity') || isPub('trophies');
+    const any = ['psn', 'xbox', 'steam'].some(x => isPub(x) && platId(x)) || isPub('tracking') || isPub('activity') || isPub('trophies') || (isPub('links') && safeLinks().length);
     if (!any) { await ref.remove(); return; }
     const p = S.profile, out = {
       code, username:S.U.username || '', avatar:S.U.avatar_url || '', displayName:p.displayName || '', bio:p.bio || '',
@@ -223,6 +224,7 @@ async function publishPublic() {
       privacy:{ trophies:isPub('trophies') ? 'public' : 'friends', activity:isPub('activity') ? 'public' : 'friends' },
       tracking_scope:isPub('tracking') ? 'public' : 'friends'
     };
+    if (isPub('links') && safeLinks().length) out.links = safeLinks();
     if (isPub('psn') && platId('psn')) out.psn = platId('psn');
     if (isPub('xbox') && platId('xbox')) out.xbox = platId('xbox');
     if (isPub('steam') && platId('steam')) { const sid = await steamId64(platId('steam')); if (sid) out.steam = sid; }
@@ -260,6 +262,7 @@ async function bootPublic(q) {
   S.isOwner = false; S.rel = 0; S.myFriends = {}; S.ownerKey = null;
   S.U = { friend_code:snap.code, username:snap.username || '', avatar_url:snap.avatar || '', tracking_scope:snap.tracking_scope || 'friends' };
   S.mobileProg = snap.mobile_progress || {};
+  if (snap.links) { S.U.links = snap.links; S.U.links_scope = 'public'; }
   if (snap.psn) { S.U.psn_username = snap.psn; S.U.psn_username_scope = 'public'; }
   if (snap.xbox) { S.U.xbox_gamertag = snap.xbox; S.U.xbox_gamertag_scope = 'public'; }
   if (snap.steam) { S.U.steam_id = snap.steam; S.U.steam_id_scope = 'public'; }
@@ -652,6 +655,7 @@ function render() {
         <h1 style="font-size:clamp(1.6rem,4vw,2.6rem);text-transform:uppercase;letter-spacing:-.03em;color:var(--accent)">${esc(displayName())}</h1>
         <div class="mute" style="font-weight:700">${S.U.username ? '@' + esc(S.U.username) : ''}</div>
         ${p.bio ? `<p style="margin:.6rem 0;max-width:60ch;white-space:pre-wrap">${esc(p.bio)}</p>` : ''}
+        ${canSee('links') && safeLinks().length ? `<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">${safeLinks().map(u => `<a class="btn" href="${esc(u)}" target="_blank" rel="noopener nofollow"><i class="fas fa-link"></i> ${esc(u.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '').slice(0, 40))}</a>`).join('')}</div>` : ''}
         <div id="hero-status" style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem"></div>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.9rem">
           ${canMsg ? `<button class="btn primary" id="msg-btn"><i class="fas fa-comment-dots"></i> Message</button>` : ''}
