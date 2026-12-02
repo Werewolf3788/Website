@@ -826,7 +826,12 @@ function loadSteamAchievementNames(st) {
         const got = toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean);
         const nm = names.val() || {};
         st.steamAchNames = got.map(api => (nm[api] && nm[api].n) || api);
-        if (st.steamAchNames.length) st.applyStateToUI();
+        if (!st.steamAchNames.length) return;
+        const have = new Set(st.steamAchNames.map(xnorm));
+        let mark = false;
+        Object.values(st.trophies || {}).forEach(t => { if (t && t.name && !t.earned && have.has(xnorm(t.name))) { t.earned = true; t.steamSynced = true; mark = true; } });
+        if (mark) st.saveProgress(['trophies']);
+        st.applyStateToUI();
     }).catch(e => console.warn('[Steam achievements]', e && e.message));
 }
 
@@ -1456,7 +1461,7 @@ window.appState.syncFriendsProgress = async function() {
             const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), this.platform, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
             const save = await readFriendSave([...new Set([code, userKey].filter(Boolean))], plats, gameName);
             const psnTag = profile.psn_username || fObj.psn_username || '';
-            const psnEarned = [];
+            const psnEarned = [], trophyProg = {};
             let psnRank = null;
             if (psnTag && ACTIVE_COMM_ID) {
                 try {
@@ -1467,6 +1472,7 @@ window.appState.syncFriendsProgress = async function() {
                         if (!t) return;
                         const id = t.trophyId !== undefined ? t.trophyId : tId;
                         if (t.earned === true || t.isEarned === true) psnEarned.push(`trophy_${this.gameId}_${id}`);
+                        else { const cur = Number(t.currentValue ?? t.trophyProgress ?? 0) || 0, tgt = Number(t.targetValue ?? 0) || 0; if (cur > 0) trophyProg[`trophy_${this.gameId}_${id}`] = tgt ? `${fmtNum(cur)}/${fmtNum(tgt)}` : `${Math.round(Number(t.progressRate) || 0)}%`; }
                         if (crf && String(id) === String(crf.trophyId)) psnRank = (t.earned === true || t.isEarned === true) ? crf.max : Number(t.currentValue ?? t.trophyProgress ?? 0) || null;
                     });
                 } catch (e) {}
@@ -1488,12 +1494,21 @@ window.appState.syncFriendsProgress = async function() {
                 if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; }
                 if (sid) { const sp = (await rtdb.ref(`/platforms/steam_users/${sid}/profile`).once('value')).val(); if (sp && sp.currentGame) nowPlays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' }); }
             } catch (e) {}
+            // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
+            const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
+            if (appid && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
+                try {
+                    const [u, nm] = await Promise.all([rtdb.ref(`/platforms/steam_users/${sid}/ach/${appid}/u`).once('value'), rtdb.ref(`/platforms/steam_games/${appid}/ach`).once('value')]);
+                    const names = nm.val() || {}, got = new Set(toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).map(a => xnorm((names[a] && names[a].n) || a)));
+                    Object.entries(this.trophies || {}).forEach(([k, t]) => { if (t && t.name && got.has(xnorm(t.name)) && !psnEarned.includes(k)) psnEarned.push(k); });
+                } catch (e) {}
+            }
             const { done, ribbons, medalProg, rankProg } = friendDoneSet(save && save.data, psnEarned);
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
                 code, userKey, name, avatar, nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
                 platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
-                done, ribbons, medalProg, rankProg, rank, save: save && save.data,
+                done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data,
                 // kept so a live Firestore update can recompute done/ribbons without re-running
                 // the whole friend fetch (RTDB lookups + PSN) again
                 saveDocKey: save && save.key, psnEarnedList: psnEarned
@@ -1691,7 +1706,9 @@ function applyFriendMarks() {
             // Skill cards: friends who have this skill's bonus medal (★).
             + list.filter(f => f.done.has('bonus:' + id)).map(f => friendBadge(f, '★ medal', true)).join('')
             // Skills a friend has partly ranked up (e.g. Battery rank 2 of 4).
-            + list.filter(f => !f.done.has(id) && f.rankProg && f.rankProg[id]).map(f => friendBadge(f, `Rank ${f.rankProg[id]}`, true)).join('');
+            + list.filter(f => !f.done.has(id) && f.rankProg && f.rankProg[id]).map(f => friendBadge(f, `Rank ${f.rankProg[id]}`, true)).join('')
+            // Trophies a friend is part-way through on PlayStation (e.g. 12/50).
+            + list.filter(f => !f.done.has(id) && f.trophyProg && f.trophyProg[id]).map(f => friendBadge(f, f.trophyProg[id], true)).join('');
         let row = card.querySelector(':scope > .friend-marks');
         if (!html) { if (row) row.remove(); return; }
         if (!row) { row = document.createElement('div'); row.className = 'friend-marks'; card.appendChild(row); }
