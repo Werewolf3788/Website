@@ -791,28 +791,466 @@
   },
   "trophies": [
     {
+      "trophyId": 0,
+      "name": "Living Legend",
+      "description": "Obtain all trophies.",
+      "rank": "PLATINUM"
+    },
+    {
       "trophyId": 1,
-      "name": "Promising Start",
-      "rank": "Bronze",
-      "description": "Complete a Legends Mode story mission."
+      "name": "Gathering Storm",
+      "description": "Recover the katana of clan Sakai.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 2,
-      "name": "Ultimate Warrior",
-      "rank": "Gold",
-      "description": "Reach Rank 20 with all 4 classes."
+      "name": "Point of No Return",
+      "description": "Break your code to help a new friend.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 3,
-      "name": "Ultimate Truth",
-      "rank": "Silver",
-      "description": "Complete the final wave in a Gold Survival run."
+      "name": "Company of Wolves",
+      "description": "Recruit the Straw Hat ronin.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 4,
+      "name": "Stoking the Flame",
+      "description": "Rescue Taka from Mongol captivity.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "Family Reunion",
+      "description": "Free Lord Shimura from the Khan's clutches.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 6,
+      "name": "Leader of the People",
+      "description": "Rally the peasants of Yarikawa.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 7,
+      "name": "Birthright",
+      "description": "Recover your father's armor.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 8,
+      "name": "Dying Embers",
+      "description": "Eradicate the traitors in the name of a fallen friend.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Ghost",
+      "description": "Embrace your new identity.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 10,
+      "name": "The Exiled Alliance",
+      "description": "Reunite with your allies in the frozen north.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 11,
+      "name": "Sovereign End",
+      "description": "Confront the Khan.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 12,
+      "name": "Mono No Aware",
+      "description": "Leave the past behind and accept the burden of your new mantle.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Warrior Monk",
+      "description": "Complete all of Norio's Tales.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 14,
+      "name": "The Vengeful Warrior",
+      "description": "Complete all of Masako's Tales.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Unbending Archer",
+      "description": "Complete all of Ishikawa's Tales.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Headstrong Thief",
+      "description": "Complete all of Yuna's Tales.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 17,
+      "name": "Teller of Tales",
+      "description": "Complete all of the Mythic Tales.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 18,
+      "name": "Helping Sword Hand",
+      "description": "Complete all Tales of Tsushima.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 19,
+      "name": "Flash of Steel",
+      "description": "Defeat 20 enemies with a counterattack after a Perfect Parry.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 20,
+      "name": "Witness Protection",
+      "description": "Shoot a Terrified enemy with an arrow while they are fleeing.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 21,
+      "name": "All in the Wrist",
+      "description": "Defeat the maximum amount of enemies within a single Standoff.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 22,
+      "name": "Open for Business",
+      "description": "Successfully Stagger enemies 50 times.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 23,
+      "name": "There Can Be Only One",
+      "description": "Successfully complete every duel.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 24,
+      "name": "Have a Nice Fall",
+      "description": "Kill an enemy with fall damage by knocking them off a ledge.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 25,
+      "name": "Haunting Precision",
+      "description": "Kill 20 enemies with Ghost Stance strikes.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 26,
+      "name": "The Ghost of Legend",
+      "description": "Build your Legend to earn the title Ghost of Tsushima.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 27,
+      "name": "Quick Study",
+      "description": "Learn the Stone, Water, Wind, and Moon combat stances.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 28,
+      "name": "Every Trick in the Book",
+      "description": "Acquire all the throwable Ghost Weapon techniques.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 29,
+      "name": "The Perfect Storm",
+      "description": "Fully upgrade your sword.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 30,
+      "name": "A Charming Man",
+      "description": "Equip a charm in all 6 slots.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 31,
+      "name": "Gifted",
+      "description": "Collect 10 gifts.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 32,
+      "name": "Slay",
+      "description": "Acquire 30 pieces of Vanity Gear.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 33,
+      "name": "Light the Way",
+      "description": "Rekindle all the lighthouses of Tsushima.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 34,
+      "name": "Den of Thieves",
+      "description": "Discover Umugi Cove.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 35,
+      "name": "Favor of the Kami",
+      "description": "Find and honor all of the Shinto Shrines on Tsushima.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 36,
+      "name": "Honor the Unseen",
+      "description": "Bow to 10 hidden altars across Tsushima.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 37,
+      "name": "Lost and Found",
+      "description": "Discover a Pillar of Honor and collect its Sword Kit.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 38,
+      "name": "Monochrome Masters",
+      "description": "Purchase an item from the Black and White Dye Merchants.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 39,
+      "name": "Cooper Clan Cosplayer",
+      "description": "Dress up as a legendary thief.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 40,
+      "name": "Dirge of the Fallen Forge",
+      "description": "Play the \"Lament of the Storm\" at a friend's grave.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 41,
+      "name": "A Moment in Time",
+      "description": "Personalize a scene in Photo Mode.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 42,
+      "name": "Avid Reader",
+      "description": "Collect 20 Records.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 43,
+      "name": "Know Your Enemy",
+      "description": "Collect 20 Mongol artifacts.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 44,
+      "name": "Body, Mind, and Spirit",
+      "description": "Complete all Hot Springs, Haiku, Inari Shrines, and Bamboo Strikes.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 45,
+      "name": "Hero of the People",
+      "description": "Liberate 12 occupied areas in Izuhara.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 46,
+      "name": "A Fight For The Isle….",
+      "description": "Liberate all occupied areas in Izuhara.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 47,
+      "name": "Good Riddance",
+      "description": "Liberate 8 occupied areas in Toyotama.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 48,
+      "name": "Securing Sanctuary….",
+      "description": "Liberate all occupied areas in Toyotama.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 49,
+      "name": "Mass Eviction",
+      "description": "Liberate 7 occupied areas in Kamiagata.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 50,
+      "name": "A New Safe Haven",
+      "description": "Liberate all occupied areas in Kamiagata.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 51,
+      "name": "Master Liberator",
+      "description": "Liberate the entirety of Tsushima Island.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 52,
       "name": "Transcendence",
-      "rank": "Silver",
-      "description": "Complete all 3 Raid (Tale of Iyo) chapters."
+      "description": "Complete all 3 Raid chapters.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 53,
+      "name": "Ultimate Warrior",
+      "description": "Reach rank 20 with all roles.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 54,
+      "name": "Ultimate Truth",
+      "description": "Complete the final wave in a gold Survival.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 55,
+      "name": "Promising Start",
+      "description": "Complete a Legends Mode story.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 56,
+      "name": "True Understanding",
+      "description": "Complete all Legends Mode stories on a single difficulty.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 57,
+      "name": "Self-Actualized",
+      "description": "Reach rank 20 in any role.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 58,
+      "name": "Grand Opening",
+      "description": "Purchase something from Baku the Voiceless in New Game+.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 59,
+      "name": "A Legend for All Time",
+      "description": "Complete Jin's Journey in New Game+.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 60,
+      "name": "Out of the Past",
+      "description": "Survive the Eagle's medicine and bid farewell to a new friend.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 61,
+      "name": "Friend to All Raiders",
+      "description": "Complete all Tales of Iki.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 62,
+      "name": "The Benefit of All Beings",
+      "description": "Build your Legend on Iki Island to earn the title Legacy Redeemer.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 63,
+      "name": "The Butcher Redeemed",
+      "description": "Liberate Iki Island by defeating the Eagle and driving the invaders from Mongol territory.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 64,
+      "name": "Treasures of the Past",
+      "description": "Complete all Mythic Tales on Iki Island.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 65,
+      "name": "Elegy for Kazumasa",
+      "description": "Complete all Memories of Your Father.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 66,
+      "name": "Common Courtesy",
+      "description": "Discover and complete all unwritten tales on Iki Island.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 67,
+      "name": "Monkey See",
+      "description": "Embody the spirit of the monkey on Saruiwa.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 68,
+      "name": "Pride of Ishikawa",
+      "description": "Achieve bronze or higher on all Archery Challenges.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 69,
+      "name": "Chiyoko's Song",
+      "description": "Complete all Animal Sanctuaries.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 70,
+      "name": "A Few Splinters",
+      "description": "Complete all bokken duels at the Hidden Cove Tournament.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 71,
+      "name": "Well-Rounded Warrior",
+      "description": "Complete all Haiku, Onsen, Shinto Shrines, and Bamboo Strikes on Iki Island.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 72,
+      "name": "Blood on Your Hands",
+      "description": "Purchase an item from the Crimson Dye Merchant and obtain a dye for your Sakai Horse Armor.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 73,
+      "name": "Honor Bound",
+      "description": "Bind a piece of gear to a class.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 74,
+      "name": "Champion of the Kami",
+      "description": "Win a Legends Rivals match.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 75,
+      "name": "Cursed No More",
+      "description": "Purify a Cursed piece of gear.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 76,
+      "name": "A Painful Blockage",
+      "description": "Summon five Shades in a single Rivals match.",
+      "rank": "BRONZE"
     }
   ],
   "reference": {

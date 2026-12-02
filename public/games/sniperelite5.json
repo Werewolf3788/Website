@@ -2000,326 +2000,434 @@
     {
       "trophyId": 0,
       "name": "Sniper Elite",
-      "rank": "PLATINUM",
-      "description": "Obtain all Trophies."
+      "description": "Obtain all Trophies.",
+      "rank": "PLATINUM"
     },
     {
       "trophyId": 1,
-      "name": "The Cover of Darkness",
-      "rank": "BRONZE",
-      "description": "Complete The Atlantic Wall."
+      "name": "Meeting Resistance",
+      "description": "Weaken the Atlantic wall and rendezvous with Blue Viper.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 2,
-      "name": "City of Lights",
-      "rank": "BRONZE",
-      "description": "Complete Occupied Residence."
+      "name": "Confirming Suspicions",
+      "description": "Raid Chateau de Berengar and Möller's Office.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 3,
-      "name": "Target Acquired",
-      "rank": "BRONZE",
-      "description": "Complete Spy Academy."
+      "name": "The Kraken Wakes",
+      "description": "Infiltrate Beaumont-Saint-Denis and Uncover Operation Kraken.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 4,
-      "name": "Going Nuclear",
-      "rank": "BRONZE",
-      "description": "Complete War Factory."
+      "name": "It's Starting to Crack",
+      "description": "Destroy Operation Kraken's production facility at Martressac.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 5,
-      "name": "Operation Kraken",
-      "rank": "BRONZE",
-      "description": "Complete Festung Guernsey."
+      "name": "Change the Channel",
+      "description": "Destroy the Prototype Stealth U-Boat hidden in Festung Guernsey.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 6,
-      "name": "End of the Tunnel",
-      "rank": "BRONZE",
-      "description": "Complete Liberation."
+      "name": "Taking it back",
+      "description": "Liberate Desponts-sur-Douve and secure Allied transport routes.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 7,
-      "name": "Turning Point",
-      "rank": "BRONZE",
-      "description": "Complete Secret Weapons."
+      "name": "Target America",
+      "description": "Destroy the V2 Launch Sites and Uncover the target of Operation Kraken.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 8,
-      "name": "Total Destruction",
-      "rank": "BRONZE",
-      "description": "Complete Rubble & Ruin."
+      "name": "The Kraken Sleeps",
+      "description": "Stop Operation Kraken and sink its deadly fleet.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 9,
-      "name": "Liberté",
-      "rank": "GOLD",
-      "description": "Complete the Campaign."
+      "name": "Can't Outrun A Bullet",
+      "description": "Kill Möller with a rifle at a distance of 600 meters or more.",
+      "rank": "SILVER"
     },
     {
       "trophyId": 10,
-      "name": "Best of the Best",
-      "rank": "GOLD",
-      "description": "Complete the Campaign on Authentic difficulty."
+      "name": "Climbing the Ladder",
+      "description": "Reach rank 40.",
+      "rank": "SILVER"
     },
     {
       "trophyId": 11,
-      "name": "No Stone Unturned",
-      "rank": "SILVER",
-      "description": "Complete 16 Optional Objectives."
+      "name": "Liberté",
+      "description": "Complete the campaign.",
+      "rank": "GOLD"
     },
     {
       "trophyId": 12,
-      "name": "Opposing Force",
-      "rank": "BRONZE",
-      "description": "Win one Axis Invasion as an Invader."
+      "name": "Best of the Best",
+      "description": "Complete the entire campaign on Authentic difficulty.",
+      "rank": "GOLD"
     },
     {
       "trophyId": 13,
-      "name": "Enemy at the Gates",
-      "rank": "BRONZE",
-      "description": "Defeat an invading Sniper Jäger."
+      "name": "No Stone Unturned",
+      "description": "Complete 16 optional objectives.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 14,
-      "name": "Fields of Glory",
-      "rank": "BRONZE",
-      "description": "Play one team-based PVP match."
+      "name": "Opposing Force",
+      "description": "Win one Axis Invasion as an Invader.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 15,
-      "name": "It'll Buff Right Out",
-      "rank": "BRONZE",
-      "description": "Destroy Möller's shiny new car in Mission 2."
+      "name": "Enemy at the Gates",
+      "description": "Defeat an invading Sniper Jager.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 16,
-      "name": "Locomotion Commotion",
-      "rank": "BRONZE",
-      "description": "In Martressac, create an accident that destroys the train in the storage area."
+      "name": "Fields of Glory",
+      "description": "Play one team-based PVP match",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 17,
-      "name": "Up Close and Personal",
-      "rank": "BRONZE",
-      "description": "Perform 100 lethal takedowns."
+      "name": "Just a Flesh Wound",
+      "description": "Complete a mission, excluding the \"Loose Ends\" mission, in any difficulty without healing.",
+      "rank": "SILVER"
     },
     {
       "trophyId": 18,
       "name": "Organ Grinder",
-      "rank": "BRONZE",
-      "description": "Hit every organ at least once with a rifle."
+      "description": "Hit every organ at least once with a rifle.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 19,
       "name": "Strategist",
-      "rank": "BRONZE",
-      "description": "Make a tank shoot and destroy another enemy vehicle."
+      "description": "Make a tank shoot and destroy another enemy vehicle.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 20,
       "name": "Master of Pistols",
-      "rank": "SILVER",
-      "description": "Obtain six pistol-related mastery medals."
+      "description": "Obtain six pistol-related mastery medals.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 21,
       "name": "Master of Secondaries",
-      "rank": "SILVER",
-      "description": "Obtain six secondary-related mastery medals."
+      "description": "Obtain six secondary-related mastery medals.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 22,
       "name": "Master of Rifles",
-      "rank": "SILVER",
-      "description": "Obtain six rifle-related mastery medals."
+      "description": "Obtain six rifle-related mastery medals.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 23,
-      "name": "Gunslinger",
-      "rank": "BRONZE",
-      "description": "Kill 150 enemies with a Pistol."
+      "name": "Master-at-arms",
+      "description": "Become the Master of each weapon.",
+      "rank": "SILVER"
     },
     {
       "trophyId": 24,
-      "name": "Skirmisher",
-      "rank": "BRONZE",
-      "description": "Kill 300 enemies with a Secondary Weapon."
+      "name": "Gunslinger",
+      "description": "Kill 150 enemies with a Pistol.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 25,
-      "name": "Sharpshooter",
-      "rank": "BRONZE",
-      "description": "Kill 350 enemies with a Rifle."
+      "name": "Skirmisher",
+      "description": "Kill 300 enemies with a Secondary Weapon.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 26,
-      "name": "A Man of Many Talents",
-      "rank": "BRONZE",
-      "description": "Kill 50 enemies with found weapons."
+      "name": "Sharpshooter",
+      "description": "Kill 350 enemies with a Rifle.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 27,
-      "name": "Der Geist",
-      "rank": "BRONZE",
-      "description": "Achieve 250 ghost kills."
+      "name": "The Long Game",
+      "description": "Total kill distance of 100000 meters.",
+      "rank": "SILVER"
     },
     {
       "trophyId": 28,
-      "name": "As Quiet as a Mouse",
-      "rank": "BRONZE",
-      "description": "Kill 50 enemies during a sound mask."
+      "name": "Set Europe Ablaze",
+      "description": "Kill 50 enemies with traps.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 29,
-      "name": "Close Quarters",
-      "rank": "BRONZE",
-      "description": "Kill 100 enemies with stealth melee takedowns."
+      "name": "Precision Is Key",
+      "description": "Kill 150 enemies with any weapon while in Iron Sights.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 30,
-      "name": "Snake in the Grass",
-      "rank": "BRONZE",
-      "description": "While in tall grass, kill 50 enemies."
+      "name": "Out of Scope",
+      "description": "Kill 150 enemies with a rifle while in Iron Sights.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 31,
-      "name": "From Paris with Love",
-      "rank": "BRONZE",
-      "description": "Collect 41 Personal Letters."
+      "name": "Rigged to Blow",
+      "description": "Kill 20 soldiers using booby traps.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 32,
-      "name": "Burn After Reading",
-      "rank": "BRONZE",
-      "description": "Collect 39 Classified Documents."
+      "name": "My Little Friend",
+      "description": "Kill 50 soldiers with heavy weapons.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 33,
-      "name": "Souvenir Hunter",
-      "rank": "BRONZE",
-      "description": "Collect 24 Hidden Items."
+      "name": "Explosive Efficiency",
+      "description": "Kill 3 on-foot soldiers with one grenade.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 34,
-      "name": "Eagle Eyed",
-      "rank": "BRONZE",
-      "description": "Destroy 24 Dead-eye Targets."
+      "name": "Lord of War",
+      "description": "Get a kill with 20 different weapons.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 35,
-      "name": "Tinkerer",
-      "rank": "BRONZE",
-      "description": "Interact with 24 Workbenches."
+      "name": "Die Nussknacker Sweet!",
+      "description": "Get a testicle shot with a rifle from a distance of 100 meters or more.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 36,
-      "name": "Lord of War",
-      "rank": "SILVER",
-      "description": "Become a master of each weapon."
+      "name": "Resourceful",
+      "description": "Kill 50 enemy soldiers with Found Weapons.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 37,
-      "name": "Out of Bounds",
-      "rank": "BRONZE",
-      "description": "Kill Ehrlich with a rat bomb in War Factory."
+      "name": "Der Geist",
+      "description": "Achieve 250 ghost kills.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 38,
-      "name": "Guernsey Ghouls",
-      "rank": "BRONZE",
-      "description": "Kill Baumann by dropping him into the cement vat in Festung Guernsey."
+      "name": "As Quiet as a Mouse",
+      "description": "Kill 50 enemies during a Sound Mask.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 39,
-      "name": "Slick Little Bastard",
-      "rank": "BRONZE",
-      "description": "Kill Trautmann with poison in Liberation."
+      "name": "Close Quarters",
+      "description": "Perform 100 lethal takedowns.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 40,
-      "name": "A Hole in One",
-      "rank": "BRONZE",
-      "description": "Kill Hitler with a testicle shot in Target Führer: Wolf Mountain."
+      "name": "Snake in the Grass",
+      "description": "While in Tall Grass, kill 50 soldiers.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 41,
-      "name": "Living on the Edge",
-      "rank": "BRONZE",
-      "description": "Complete an entire Survival mission."
+      "name": "From Paris with Love",
+      "description": "Collect 41 Personal letters.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 42,
-      "name": "Shoot the Breeze",
-      "rank": "BRONZE",
-      "description": "Hit every target in the firing range in Mission 1."
+      "name": "Burn after reading",
+      "description": "Collect 39 classified documents.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 43,
-      "name": "Precision Targeting",
-      "rank": "BRONZE",
-      "description": "Kill 3 enemies with a single grenade."
+      "name": "Souvenir hunter",
+      "description": "Collect 24 Hidden Items.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 44,
-      "name": "The Long Game",
-      "rank": "BRONZE",
-      "description": "Achieve a total kill distance of 100,000 meters."
+      "name": "Eagle Eyed",
+      "description": "Destroy 24 Dead-eye Targets.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 45,
-      "name": "Road Rage",
-      "rank": "BRONZE",
-      "description": "In Research Facility, run over 10 enemies with an armored car."
+      "name": "Tinkerer",
+      "description": "Interact with 24 workbenches.",
+      "rank": "SILVER"
     },
     {
       "trophyId": 46,
-      "name": "Don't Lose Your Head",
-      "rank": "BRONZE",
-      "description": "Kill 3 enemies with headshots while hanging from a ledge."
+      "name": "It'll Buff Right Out",
+      "description": "Destroy Möller's shiny new car.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 47,
-      "name": "Iron Sight Elite",
-      "rank": "BRONZE",
-      "description": "Kill 150 enemies with a rifle using iron sights only."
+      "name": "Locomotion Commotion",
+      "description": "In Martressac, create an accident that destroys the train in the storage area.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 48,
-      "name": "Set to Explode",
-      "rank": "BRONZE",
-      "description": "Kill 20 soldiers using booby-trapped bodies."
+      "name": "Up Close and Personal",
+      "description": "Melee takedown each one of the three snipers guarding the bridge.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 49,
-      "name": "Can't Touch This",
-      "rank": "BRONZE",
-      "description": "Complete any mission on any difficulty without taking damage."
+      "name": "Road Rage",
+      "description": "In Secret Weapons, find and destroy one of each type of vehicle present in this mission.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 50,
-      "name": "Climbing the Ranks",
-      "rank": "BRONZE",
-      "description": "Reach Rank 40."
+      "name": "Don't hold your breath",
+      "description": "Make the final shot in St Nazaire without using Empty Lung.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 51,
-      "name": "Going Solo",
-      "rank": "BRONZE",
-      "description": "Complete any 3 missions on Authentic difficulty without a co-op partner."
+      "name": "Brains of the Operation",
+      "description": "Kill Möller with a headshot.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 52,
-      "name": "Sniper Veteran",
-      "rank": "SILVER",
-      "description": "Reach Rank 50."
+      "name": "Sight Beyond Sights",
+      "description": "Kill Möller with a rifle, while in Iron Sights.",
+      "rank": "BRONZE"
     },
     {
       "trophyId": 53,
-      "name": "No Stone Left Standing",
-      "rank": "GOLD",
-      "description": "Complete all Campaign missions on Authentic difficulty with all optional objectives."
+      "name": "Shoot for the Moon",
+      "description": "Complete three Survival missions.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 54,
+      "name": "Führerious Repetition",
+      "description": "Wolf Mountain - Kill Hitler 5 times.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 55,
+      "name": "Reich To The Point",
+      "description": "Wolf Mountain - Kill only Hitler and exfiltrate.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 56,
+      "name": "From Führer Away",
+      "description": "Wolf Mountain - Kill Hitler at a distance of 300 meters or more.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 57,
+      "name": "Covert Elimination",
+      "description": "Wolf Mountain - Kill Hitler and exfiltrate without ever being detected.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 58,
+      "name": "Alpha",
+      "description": "Wolf Mountain - Complete the mission on Authentic difficulty.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 59,
+      "name": "Herr Today, Gone Tomorrow",
+      "description": "Wolf Mountain - Complete the mission.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 60,
+      "name": "Operation Foxley",
+      "description": "Wolf Mountain - Complete the mission with a 2 star rating.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 61,
+      "name": "Das Familienjuwel",
+      "description": "Wolf Mountain - Kill Hitler with a testicle shot.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 62,
+      "name": "Last Resort",
+      "description": "Complete the campaign mission - Landing Force.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 63,
+      "name": "Siegebreaker",
+      "description": "Complete the campaign mission - Conqueror.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 64,
+      "name": "Ghost of Falaise",
+      "description": "Conqueror - Complete the mission with a 2 star rating.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 65,
+      "name": "Operation Overlord",
+      "description": "Conqueror - Complete the mission on Authentic difficulty.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 66,
+      "name": "If You Go Down To The Woods Today",
+      "description": "Complete the campaign mission - Rough Landing",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 67,
+      "name": "Fight Another Day",
+      "description": "Rough Landing - Complete the mission with a 2 star rating.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 68,
+      "name": "Stroll in the Woods",
+      "description": "Rough Landing - Complete the mission on Authentic difficulty.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 69,
+      "name": "Shipbreaker",
+      "description": "Complete the campaign mission - Kraken Awakes.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 70,
+      "name": "Sink or Swim",
+      "description": "Kraken Awakes - Complete the mission with a 2 star rating.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 71,
+      "name": "Going Overboard",
+      "description": "Kraken Awakes - Complete the mission on Authentic difficulty.",
+      "rank": "GOLD"
     }
   ],
   "image_url": "https://image.api.playstation.com/vulcan/ap/rnd/202202/2116/59jHCjMBRhuRhPUKUUy2gkNd.png",
@@ -2366,12 +2474,11 @@
     "note": "Page background: poster on phones, wallpaper on wide screens. Falls back to image_url if these fail to load."
   },
   "campaign_rank": {
-    "max": 50,
-    "trophyId": 52,
+    "max": 40,
+    "trophyId": 10,
     "trophyIds": [
-      50,
-      52
+      10
     ],
-    "note": "Campaign/XP rank. Filled from the PSN trophies Climbing the Ranks (rank 40) and Sniper Veteran (rank 50)."
+    "note": "Campaign/XP rank. Filled from the PSN trophy Climbing the Ladder (reach rank 40)."
   }
 }
