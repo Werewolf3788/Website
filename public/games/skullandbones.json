@@ -1,0 +1,322 @@
+{
+  "schema_version": 1,
+  "game": "Skull and Bones",
+  "gameId": "SkullAndBones",
+  "platforms": {
+    "playstation": {},
+    "steam": {
+      "appId": 2853730,
+      "store_url": "https://store.steampowered.com/app/2853730/"
+    }
+  },
+  "overallProgress": 0,
+  "collectible_notes": "Trophy list in PlayStation order. PlayStation progress syncs on its own once this game's PSN trophy-list ID (commId, NPWR…) is added here; until then tick trophies by hand.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Pirate Legend",
+      "description": "Unlock all trophies.",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "Hello, World!",
+      "description": "Greet players with an \"Ahoy!\" from the quick-chat option in a server chat room.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 2,
+      "name": "Home of Compagnie Royale",
+      "description": "Spyglass or interact with La Bastide.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 3,
+      "name": "It's More Fun Together!",
+      "description": "Complete 5 shared contracts.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 4,
+      "name": "Pirates, Assemble!",
+      "description": "Group up with two other players during gameplay.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "Home of Clan of Fara",
+      "description": "Spyglass or interact with Ankohonana.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Explorer",
+      "description": "Activate a pirate's bonfire on 3 outposts.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 7,
+      "name": "Home of Sea People",
+      "description": "Spyglass or interact with Tenina Town.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 8,
+      "name": "Wood Collector",
+      "description": "Harvest wood in 3 regions.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Poacher",
+      "description": "Hunt down at least 1 of each hostile wildlife (spear only).",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 10,
+      "name": "The People's Person",
+      "description": "Talk to 20 interactable NPCs.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 11,
+      "name": "East Indies Explorer",
+      "description": "Explore all zones in the East Indies.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 12,
+      "name": "Battle Royale",
+      "description": "Defeat 5 ships without leaving Open Seas region.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 13,
+      "name": "Red Isle Explorer",
+      "description": "Explore all zones in the Red Isle.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 14,
+      "name": "Coast of Africa Explorer",
+      "description": "Explore all zones in the Coast of Africa.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 15,
+      "name": "Banished Admiral",
+      "description": "Meet Admiral Rahma.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Silencer",
+      "description": "Destroy flare weak point to interrupt a ship from firing flares.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 17,
+      "name": "Why Fight When We Can Negotiate?",
+      "description": "Hide from attackers in a safe zone.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 18,
+      "name": "Not Today",
+      "description": "Sink an enemy ship while having 5% HP or lower.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 19,
+      "name": "Open Seas Explorer",
+      "description": "Explore all zones in the Open Seas.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 20,
+      "name": "Cook Pirates",
+      "description": "Cook 15 dishes.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 21,
+      "name": "In-spear-rational",
+      "description": "Deal 3000 damage to towers using a spear.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 22,
+      "name": "Just For Fun",
+      "description": "Defeat an enemy and leave the zone without looting.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 23,
+      "name": "Go Overboard",
+      "description": "Finish an enemy with a crew boarding.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 24,
+      "name": "The Mime",
+      "description": "Show your gratitude to any NPC after talking to them.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 25,
+      "name": "Water Party",
+      "description": "Successfully plunder a location in stormy weather.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 26,
+      "name": "Hitman",
+      "description": "Sink a Privateer.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 27,
+      "name": "I Can See My House From Here!",
+      "description": "Crest a rogue wave.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 28,
+      "name": "Metal Collector",
+      "description": "Harvest metal in 3 regions.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 29,
+      "name": "After A Long Day Of Sailing",
+      "description": "Dance to a song performed by musicians in Saint-Anne.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 30,
+      "name": "But You Have Heard Of Me.",
+      "description": "Reach Infamy 9",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 31,
+      "name": "Duty Free",
+      "description": "Discover smuggler's hideout.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 32,
+      "name": "First Come, First Served",
+      "description": "Successfully capture your first Manufactory.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 33,
+      "name": "Home of Dominion of Rempah",
+      "description": "Spyglass or interact with Suny.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 34,
+      "name": "When We Raid, It Pours",
+      "description": "Loot a total of 50000 silver of item value from enemy ships.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 35,
+      "name": "Rags to Riches",
+      "description": "Wear an outfit worth more than 5000 silver.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 36,
+      "name": "Lunar Effect",
+      "description": "Stare at the full moon for ten seconds while on land.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 37,
+      "name": "Sharing is Caring",
+      "description": "Trade items with at least 3 players.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 38,
+      "name": "Skull and Jute",
+      "description": "Harvest 10000 pieces of jute in total.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 39,
+      "name": "Mainland Pirate",
+      "description": "Reach Saint-Anne.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 40,
+      "name": "Ship Captain",
+      "description": "Build your first ship.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 41,
+      "name": "Turtle Up!",
+      "description": "Equip your ship with armor.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 42,
+      "name": "There You Are!",
+      "description": "Scan an object from a long distance (1400m+).",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 43,
+      "name": "Just Business",
+      "description": "Meet John Scurlock.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 44,
+      "name": "Why Is the Brandy Always Gone?",
+      "description": "Sell all your brandy.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 45,
+      "name": "Porcupine",
+      "description": "Hit enemy ships with a spear 100 times.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 46,
+      "name": "Home of Dutch Merchant Company",
+      "description": "Spyglass or interact with Oosten Capital.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 47,
+      "name": "Derby",
+      "description": "In total, deal 30000 of collision (ram) damage to other ships.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 48,
+      "name": "Home of Confederation of Ungwana",
+      "description": "Spyglass or interact with Jiwe.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 49,
+      "name": "Fiber Collector",
+      "description": "Harvest fiber in 3 regions.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 50,
+      "name": "Magellan",
+      "description": "Sail 1000000 meters.",
+      "rank": "GOLD"
+    }
+  ]
+}

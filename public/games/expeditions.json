@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "game": "Expeditions: A MudRunner Game",
+  "gameId": "Expeditions",
+  "platforms": {
+    "playstation": {},
+    "steam": {
+      "appId": 2477340,
+      "store_url": "https://store.steampowered.com/app/2477340/"
+    }
+  },
+  "overallProgress": 0,
+  "collectible_notes": "Trophy list in PlayStation order. PlayStation progress syncs on its own once this game's PSN trophy-list ID (commId, NPWR…) is added here; until then tick trophies by hand.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Trophy Hunter",
+      "description": "Get all other trophies",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "First Love",
+      "description": "Purchase your first vehicle",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 2,
+      "name": "Truck-Curious",
+      "description": "Purchase 10 vehicles",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 3,
+      "name": "Truck Aficionado",
+      "description": "Purchase 20 vehicles",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 4,
+      "name": "Lucky Find",
+      "description": "Find your first upgrade stash",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "Explorer",
+      "description": "Drive a total of 100 km",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 6,
+      "name": "Globetrotter",
+      "description": "Drive a total of 200 km",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 7,
+      "name": "Wild Colorado",
+      "description": "Complete all expeditions in Little Colorado",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 8,
+      "name": "Arizona Skies",
+      "description": "Complete all expeditions in Arizona",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 9,
+      "name": "Eurotrip",
+      "description": "Complete all expeditions in Carpathians",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 10,
+      "name": "Frankentruck",
+      "description": "Fix 2000 points worth of damage in total",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Truck of Theseus",
+      "description": "Fix 10000 points worth of damage in total",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 12,
+      "name": "Anchor Management",
+      "description": "Pick up 100 removable anchors",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 13,
+      "name": "Seasoned Explorer",
+      "description": "Complete all expeditions in the game",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 14,
+      "name": "Into the Wild",
+      "description": "Complete your first expedition",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Mechanic",
+      "description": "Install your first car upgrade",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 16,
+      "name": "Management Approves",
+      "description": "Complete any expedition, earning at least 1 bonus reward",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 17,
+      "name": "10 Ready. 20 Set. 30 Go Back to 10?",
+      "description": "Recover your vehicle to the base over 5 times",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 18,
+      "name": "Start. Crash. Recover",
+      "description": "Recover your vehicle to the base over 100 times",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 19,
+      "name": "Fat Cat",
+      "description": "Earn 500 000 credits in total",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 20,
+      "name": "All the Money in the World",
+      "description": "Earn 1 500 000 credits in total",
+      "rank": "GOLD"
+    }
+  ]
+}

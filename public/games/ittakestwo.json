@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "game": "It Takes Two",
+  "gameId": "ItTakesTwo",
+  "platforms": {
+    "playstation": {},
+    "steam": {
+      "appId": 1426210,
+      "store_url": "https://store.steampowered.com/app/1426210/"
+    }
+  },
+  "overallProgress": 0,
+  "collectible_notes": "Trophy list in PlayStation order. PlayStation progress syncs on its own once this game's PSN trophy-list ID (commId, NPWR…) is added here; until then tick trophies by hand.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Power Couple",
+      "description": "You are unstoppable, nothing stands in your way!",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "It Took Two",
+      "description": "You did it! CO-LLA-BO-RATION!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 2,
+      "name": "Minigame Megalomania",
+      "description": "All minigames found!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 3,
+      "name": "Fried Friendship",
+      "description": "It takes two to… torture.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 4,
+      "name": "Struck A Pose",
+      "description": "Self-inflicted paparazzi.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "Plastic Prison Breakers",
+      "description": "They had no way out.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 6,
+      "name": "Faraway Frequencies",
+      "description": "The truth was out there all along!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 7,
+      "name": "Look At Him Go",
+      "description": "Shoot for the stars, literally.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 8,
+      "name": "Break the Bank",
+      "description": "Guess it was time to cash out.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 9,
+      "name": "A Daring Devil",
+      "description": "Put on a show and die trying.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 10,
+      "name": "Snackosaurus",
+      "description": "Now look who's extinct!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 11,
+      "name": "Realize Your Art",
+      "description": "Isn't it pretty? That's going on the fridge.",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 12,
+      "name": "On Rails Experience",
+      "description": "Choo Choo!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 13,
+      "name": "Platforming Prodigy",
+      "description": "Helltower? More like hello-from-up-here-tower!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 14,
+      "name": "Force Triangulated",
+      "description": "Breathe some wind into your ocarina, my skyward princess!",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 15,
+      "name": "Lost And Found",
+      "description": "Again? Keep track of your kids!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 16,
+      "name": "Mood Swing",
+      "description": "Took things a bit too far, didn't you?",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 17,
+      "name": "Something Fishy",
+      "description": "Don't feed the animals! Or do, they're adorable.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 18,
+      "name": "Terror Of The Seven Seas",
+      "description": "Scurvy! Ye look smashing, captain!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 19,
+      "name": "Bug Sized Relaxation",
+      "description": "Release that tension at the root level.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 20,
+      "name": "Meditation Maestro",
+      "description": "You reached a higher state of mind. Or at least some peace and quiet.",
+      "rank": "BRONZE"
+    }
+  ]
+}
