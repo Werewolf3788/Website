@@ -1854,5 +1854,283 @@
         }
       ]
     }
-  }
+  },
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Farming is in our nature",
+      "description": "Plant today - harvest tomorrow.",
+      "rank": "PLATINUM"
+    },
+    {
+      "trophyId": 1,
+      "name": "Road Trip",
+      "description": "That thing wouldn't have fit onto the street anyway.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 2,
+      "name": "Plant get enough",
+      "description": "A little help can go a long way.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 3,
+      "name": "The plot thickens",
+      "description": "You won't rest until you've reached maximum efficiency.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 4,
+      "name": "Allez hopp",
+      "description": "Oh, they can do THAT as well?",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 5,
+      "name": "You are not a kangaroo",
+      "description": "Seriously, think of the poor animal!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 6,
+      "name": "Giddy-up!",
+      "description": "I could get used to getting around like this…",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 7,
+      "name": "Thoroughbred!",
+      "description": "I'm a real cowboy, mom!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 8,
+      "name": "Help me to help you",
+      "description": "Sure, I can take care of that, neighbor.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 9,
+      "name": "Helper A does not stop … ever",
+      "description": "What do you mean \"take care of my own farm as well\"?",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 10,
+      "name": "It's just the beginning",
+      "description": "I've never felt happier than here.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 11,
+      "name": "Just a sprinkle",
+      "description": "You have to think about the future.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 12,
+      "name": "It's sow easy",
+      "description": "Planting one bean will yield much green.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 13,
+      "name": "Own use",
+      "description": "Reap what you sow.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 14,
+      "name": "Large-scale supplier",
+      "description": "These are the fruits of your labor.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 15,
+      "name": "Field Trip",
+      "description": "One vehicle for all of your needs.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 16,
+      "name": "Long haul",
+      "description": "In it for the long game, I see.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 17,
+      "name": "van Gogh",
+      "description": "Look at Mr. Fancypants over there.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 18,
+      "name": "It just fell off",
+      "description": "It was only a matter of time…",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 19,
+      "name": "Fix me up",
+      "description": "Seriously, you should consider a membership card.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 20,
+      "name": "Fluffiness",
+      "description": "Building up my wool empire.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 21,
+      "name": "Three little piggies…",
+      "description": "You'll be amazed how much food they need.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 22,
+      "name": "Clucky Streak",
+      "description": "Now that's a lot of Easter eggs.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 23,
+      "name": "Bringing in the Honey",
+      "description": "Well you've been one busy bee, haven't you?",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 24,
+      "name": "Cowherd",
+      "description": "Bet you didn't think they'd be that much work, right?",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 25,
+      "name": "I like to switch it up",
+      "description": "We're slowly getting there.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 26,
+      "name": "This is just my weekend vehicle",
+      "description": "Yes, I need each and every one of these.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 27,
+      "name": "Vehicle fleet",
+      "description": "Ok, I might have a problem…",
+      "rank": "GOLD"
+    },
+    {
+      "trophyId": 28,
+      "name": "I read Shakespeare and stuff",
+      "description": "The first step of any farmer.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 29,
+      "name": "Highly cultivated",
+      "description": "I'm a little proud of this one myself.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 30,
+      "name": "Ultimutt Pawesomeness",
+      "description": "Who's a good boy?",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 31,
+      "name": "That's a wrap",
+      "description": "What's in the bale?",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 32,
+      "name": "Gone but not for cotton",
+      "description": "Where would you even store them?!",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 33,
+      "name": "Raisin the stakes",
+      "description": "It's Californian gold!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 34,
+      "name": "Olea europaea",
+      "description": "It's a fruit, not a vegetable!",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 35,
+      "name": "Original grain",
+      "description": "My horses are crazy for it.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 36,
+      "name": "Rock on",
+      "description": "The path to success is paved with rocks.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 37,
+      "name": "I'm stumped",
+      "description": "If a tree falls in a forest and no one is around to hear it, does one hand clap?",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 38,
+      "name": "You wood not believe it",
+      "description": "Taking a leaf of absence.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 39,
+      "name": "Hard work pays off",
+      "description": "You know you can also spend it, right?",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 40,
+      "name": "All out of Land",
+      "description": "Everything the light touches...is mine.",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 41,
+      "name": "Well-Oiled Machine",
+      "description": "Hmm, we could franchise this…",
+      "rank": "BRONZE"
+    },
+    {
+      "trophyId": 42,
+      "name": "Rusty",
+      "description": "The Museum needs help.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 43,
+      "name": "Over 9000!",
+      "description": "With the power of farm balls for even more yield.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 44,
+      "name": "Tutti-Frutti",
+      "description": "The legend of the golden apple.",
+      "rank": "SILVER"
+    },
+    {
+      "trophyId": 45,
+      "name": "It's never too late to farm",
+      "description": "It feels good to be home.",
+      "rank": "GOLD"
+    }
+  ]
 }
