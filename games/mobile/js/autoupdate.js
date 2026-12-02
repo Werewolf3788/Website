@@ -6,13 +6,23 @@
 //   (e.g. Bastion outside a battle, Monopoly / Wahoo when you are not in a running game, the hub). Every other
 //   page, and any game in progress, just shows a small "Update ready" bar to tap: an update never resets a game.
 //   - window.WW_BEFORE_RELOAD (optional, may return a promise): lets a game save before the reload.
+//   Site pages (loaded by assets/ww-shell.js, window.WW_SITE_PAGE): a page that is open just shows the bar;
+//   the new version loads when the app comes back to the screen, unless you are typing or have unsaved changes.
 (function () {
   'use strict';
-  var m = location.pathname.match(/^(.*\/)games\/mobile\//), root = m ? m[1] : '/';
+  if (window.__wwAutoUpdate) return; window.__wwAutoUpdate = true;
+  var m = location.pathname.match(/^(.*\/)games\/mobile\//), root = window.WW_SITE_ROOT || (m ? m[1] : '/');
   var URL_V = root + 'version.json', current = null, pending = null, lastInput = Date.now(), bar = null, reloading = false;
 
   // no WW_BUSY on the page = we can't tell whether a game is running, so treat it as busy and never reload by ourselves
-  function busy() { try { return typeof window.WW_BUSY !== 'function' || !!window.WW_BUSY(); } catch (e) { return true; } }
+  function busy() {
+    try {
+      if (typeof window.WW_BUSY === 'function') return !!window.WW_BUSY();
+      if (!window.WW_SITE_PAGE) return true;
+      var a = document.activeElement;   // site pages: busy only while typing
+      return !!(a && (a.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)));
+    } catch (e) { return true; }
+  }
   ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach(function (ev) { addEventListener(ev, function () { lastInput = Date.now(); }, { passive: true, capture: true }); });
 
   function check() {
@@ -50,7 +60,7 @@
   function maybeReload() {
     if (!pending || reloading) return;
     if (document.hidden) return;                               // reload when the app comes back to the screen
-    if (!busy() && Date.now() - lastInput > 8000) return reload();
+    if (!window.WW_SITE_PAGE && !busy() && Date.now() - lastInput > 8000) return reload();
     showBar();
   }
 
