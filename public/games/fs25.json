@@ -1,0 +1,1858 @@
+{
+  "schema_version": 1,
+  "game": "Farming Simulator 25",
+  "gameId": "FS25",
+  "commId": "NPWR44827_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR44827_00",
+      "titleId": "PPSA19644_00",
+      "productId": "EP4399-PPSA19644_00-FARMSIMULAT25PS5",
+      "conceptId": 10009612,
+      "store_url": "https://store.playstation.com/en-us/concept/10009612"
+    },
+    "steam": {
+      "appId": 2300320,
+      "store_url": "https://store.steampowered.com/app/2300320/Farming_Simulator_25/"
+    }
+  },
+  "overallProgress": 0,
+  "metrics": [
+    {
+      "id": "metric_1",
+      "icon": "🗂️",
+      "label": "Collectibles",
+      "current": 0,
+      "total": 152,
+      "step": 1
+    }
+  ],
+  "collectible_notes": "Coordinates are the in-game map X/Y. When your PlayStation (or Steam) earns Rusty, Over 9000! or Tutti-Frutti, every collectible on that map is ticked for you. PSN only reports the trophy, not single pickups, so tick the rest by hand.",
+  "sources": [
+    "https://sportskeeda.com/esports/all-collectibles-farming-simulator-25",
+    "https://www.holy.gg/en/post/farming-simulator-25-zielonka-productions-sell-points-golden-apples-guide",
+    "https://www.bisecthosting.com/blog/farming-simulator-25-kinlaig-map-guide-productions-collectibles-locations",
+    "https://www.bisecthosting.com/blog/farming-simulator-25-catuai-collectibles-dinosaur-bones-locations-fossils-museum"
+  ],
+  "collectibles": {
+    "riverbend_springs": {
+      "quest_name": "Riverbend Springs: Grain Elevator Museum",
+      "region": "Riverbend Springs (USA)",
+      "description": "25 museum pieces, $10,000 each. Bring them all to the Grain Elevator Museum.",
+      "total_count": 25,
+      "trophy_completes": [
+        {
+          "trophy": "Rusty"
+        }
+      ],
+      "items": [
+        {
+          "id": "rbs_01",
+          "name": "#1 Oil Lamp",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 29, Y 1784",
+          "coords": {
+            "x": 29,
+            "y": 1784
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_02",
+          "name": "#2 Office Desk",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1786, Y 821",
+          "coords": {
+            "x": 1786,
+            "y": 821
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_03",
+          "name": "#3 Typewriter",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1943, Y 372",
+          "coords": {
+            "x": 1943,
+            "y": 372
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_04",
+          "name": "#4 Metal Grain Scoop",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1360, Y 583",
+          "coords": {
+            "x": 1360,
+            "y": 583
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_05",
+          "name": "#5 Chalk Board",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1296, Y 1489",
+          "coords": {
+            "x": 1296,
+            "y": 1489
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_06",
+          "name": "#6 Stove",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 833, Y 1499",
+          "coords": {
+            "x": 833,
+            "y": 1499
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_07",
+          "name": "#7 Grain Scale",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1615, Y 1397",
+          "coords": {
+            "x": 1615,
+            "y": 1397
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_08",
+          "name": "#8 Desk Bell",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1089, Y 1991",
+          "coords": {
+            "x": 1089,
+            "y": 1991
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_09",
+          "name": "#9 Steam Engine",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 357, Y 1331",
+          "coords": {
+            "x": 357,
+            "y": 1331
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_10",
+          "name": "#10 Wooden Grain Shovel",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 875, Y 499",
+          "coords": {
+            "x": 875,
+            "y": 499
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_11",
+          "name": "#11 Telephone",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1871, Y 1894",
+          "coords": {
+            "x": 1871,
+            "y": 1894
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_12",
+          "name": "#12 Bin Selector Wheel",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1177, Y 874",
+          "coords": {
+            "x": 1177,
+            "y": 874
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_13",
+          "name": "#13 Grain Measure Bucket",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1078, Y 208",
+          "coords": {
+            "x": 1078,
+            "y": 208
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_14",
+          "name": "#14 Grain Kicker",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 790, Y 2023",
+          "coords": {
+            "x": 790,
+            "y": 2023
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_15",
+          "name": "#15 Flour Sifter Grid",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 708, Y 262",
+          "coords": {
+            "x": 708,
+            "y": 262
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_16",
+          "name": "#16 Wheel Barrow Container",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 173, Y 288",
+          "coords": {
+            "x": 173,
+            "y": 288
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_17",
+          "name": "#17 Grain Elevator Diagram",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 656, Y 1500",
+          "coords": {
+            "x": 656,
+            "y": 1500
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_18",
+          "name": "#18 Elevator Buckets",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 101, Y 904",
+          "coords": {
+            "x": 101,
+            "y": 904
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_19",
+          "name": "#19 \"The Leg\"",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 376, Y 682",
+          "coords": {
+            "x": 376,
+            "y": 682
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_20",
+          "name": "#20 Man Lift",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 120, Y 466",
+          "coords": {
+            "x": 120,
+            "y": 466
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_21",
+          "name": "#21 Wooden Hay Fork",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 962, Y 1016",
+          "coords": {
+            "x": 962,
+            "y": 1016
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_22",
+          "name": "#22 Moving Grain Game",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1468, Y 429",
+          "coords": {
+            "x": 1468,
+            "y": 429
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_23",
+          "name": "#23 Grain Sorter",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1545, Y 1678",
+          "coords": {
+            "x": 1545,
+            "y": 1678
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_24",
+          "name": "#24 Threshing Machine",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 1982, Y 70",
+          "coords": {
+            "x": 1982,
+            "y": 70
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "rbs_25",
+          "name": "#25 Grain Cleaner",
+          "region": "Riverbend Springs",
+          "category": "Museum Piece",
+          "location": "Map X 63, Y 2010",
+          "coords": {
+            "x": 63,
+            "y": 2010
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        }
+      ]
+    },
+    "hutan_pantai": {
+      "quest_name": "Hutan Pantai: Farm Balls",
+      "region": "Hutan Pantai (East Asia)",
+      "description": "25 farm balls, $10,000 each.",
+      "total_count": 25,
+      "trophy_completes": [
+        {
+          "trophy": "Over 9000!"
+        }
+      ],
+      "items": [
+        {
+          "id": "hp_01",
+          "name": "Farm Ball #1",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 371, Y 86",
+          "coords": {
+            "x": 371,
+            "y": 86
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_02",
+          "name": "Farm Ball #2",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 322, Y 611",
+          "coords": {
+            "x": 322,
+            "y": 611
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_03",
+          "name": "Farm Ball #3",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 23, Y 2002",
+          "coords": {
+            "x": 23,
+            "y": 2002
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_04",
+          "name": "Farm Ball #4",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1520, Y 1471",
+          "coords": {
+            "x": 1520,
+            "y": 1471
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_05",
+          "name": "Farm Ball #5",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1678, Y 217",
+          "coords": {
+            "x": 1678,
+            "y": 217
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_06",
+          "name": "Farm Ball #6",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1840, Y 1994",
+          "coords": {
+            "x": 1840,
+            "y": 1994
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_07",
+          "name": "Farm Ball #7",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1754, Y 852",
+          "coords": {
+            "x": 1754,
+            "y": 852
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_08",
+          "name": "Farm Ball #8",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1904, Y 1596",
+          "coords": {
+            "x": 1904,
+            "y": 1596
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_09",
+          "name": "Farm Ball #9",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 680, Y 831",
+          "coords": {
+            "x": 680,
+            "y": 831
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_10",
+          "name": "Farm Ball #10",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 108, Y 442",
+          "coords": {
+            "x": 108,
+            "y": 442
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_11",
+          "name": "Farm Ball #11",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 317, Y 1594",
+          "coords": {
+            "x": 317,
+            "y": 1594
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_12",
+          "name": "Farm Ball #12",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 275, Y 561",
+          "coords": {
+            "x": 275,
+            "y": 561
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_13",
+          "name": "Farm Ball #13",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1570, Y 1332",
+          "coords": {
+            "x": 1570,
+            "y": 1332
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_14",
+          "name": "Farm Ball #14",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 637, Y 1964",
+          "coords": {
+            "x": 637,
+            "y": 1964
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_15",
+          "name": "Farm Ball #15",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1183, Y 2019",
+          "coords": {
+            "x": 1183,
+            "y": 2019
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_16",
+          "name": "Farm Ball #16",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1156, Y 1611",
+          "coords": {
+            "x": 1156,
+            "y": 1611
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_17",
+          "name": "Farm Ball #17",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1918, Y 1065",
+          "coords": {
+            "x": 1918,
+            "y": 1065
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_18",
+          "name": "Farm Ball #18",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1431, Y 1802",
+          "coords": {
+            "x": 1431,
+            "y": 1802
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_19",
+          "name": "Farm Ball #19",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1704, Y 1952",
+          "coords": {
+            "x": 1704,
+            "y": 1952
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_20",
+          "name": "Farm Ball #20",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1283, Y 1512",
+          "coords": {
+            "x": 1283,
+            "y": 1512
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_21",
+          "name": "Farm Ball #21",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 912, Y 1120",
+          "coords": {
+            "x": 912,
+            "y": 1120
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_22",
+          "name": "Farm Ball #22",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 192, Y 706",
+          "coords": {
+            "x": 192,
+            "y": 706
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_23",
+          "name": "Farm Ball #23",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1531, Y 1180",
+          "coords": {
+            "x": 1531,
+            "y": 1180
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_24",
+          "name": "Farm Ball #24",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1097, Y 1709",
+          "coords": {
+            "x": 1097,
+            "y": 1709
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "hp_25",
+          "name": "Farm Ball #25",
+          "region": "Hutan Pantai",
+          "category": "Farm Ball",
+          "location": "Map X 1991, Y 351",
+          "coords": {
+            "x": 1991,
+            "y": 351
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        }
+      ]
+    },
+    "zielonka": {
+      "quest_name": "Zielonka: Golden Apples",
+      "region": "Zielonka (Europe)",
+      "description": "50 golden apples, $5,000 each.",
+      "total_count": 50,
+      "trophy_completes": [
+        {
+          "trophy": "Tutti-Frutti"
+        }
+      ],
+      "items": [
+        {
+          "id": "zl_01",
+          "name": "Golden Apple #1",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1585, Y 1758",
+          "coords": {
+            "x": 1585,
+            "y": 1758
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_02",
+          "name": "Golden Apple #2",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 465, Y 1611",
+          "coords": {
+            "x": 465,
+            "y": 1611
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_03",
+          "name": "Golden Apple #3",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 917, Y 1563",
+          "coords": {
+            "x": 917,
+            "y": 1563
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_04",
+          "name": "Golden Apple #4",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1284, Y 1433",
+          "coords": {
+            "x": 1284,
+            "y": 1433
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_05",
+          "name": "Golden Apple #5",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1768, Y 1331",
+          "coords": {
+            "x": 1768,
+            "y": 1331
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_06",
+          "name": "Golden Apple #6",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1844, Y 1008",
+          "coords": {
+            "x": 1844,
+            "y": 1008
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_07",
+          "name": "Golden Apple #7",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1702, Y 1021",
+          "coords": {
+            "x": 1702,
+            "y": 1021
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_08",
+          "name": "Golden Apple #8",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1716, Y 1026",
+          "coords": {
+            "x": 1716,
+            "y": 1026
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_09",
+          "name": "Golden Apple #9",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1614, Y 801",
+          "coords": {
+            "x": 1614,
+            "y": 801
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_10",
+          "name": "Golden Apple #10",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1651, Y 375",
+          "coords": {
+            "x": 1651,
+            "y": 375
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_11",
+          "name": "Golden Apple #11",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1564, Y 310",
+          "coords": {
+            "x": 1564,
+            "y": 310
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_12",
+          "name": "Golden Apple #12",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1651, Y 214",
+          "coords": {
+            "x": 1651,
+            "y": 214
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_13",
+          "name": "Golden Apple #13",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1206, Y 466",
+          "coords": {
+            "x": 1206,
+            "y": 466
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_14",
+          "name": "Golden Apple #14",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1231, Y 1124",
+          "coords": {
+            "x": 1231,
+            "y": 1124
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_15",
+          "name": "Golden Apple #15",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1192, Y 1131",
+          "coords": {
+            "x": 1192,
+            "y": 1131
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_16",
+          "name": "Golden Apple #16",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 1178, Y 1134",
+          "coords": {
+            "x": 1178,
+            "y": 1134
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_17",
+          "name": "Golden Apple #17",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 870, Y 1155",
+          "coords": {
+            "x": 870,
+            "y": 1155
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_18",
+          "name": "Golden Apple #18",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 751, Y 1101",
+          "coords": {
+            "x": 751,
+            "y": 1101
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_19",
+          "name": "Golden Apple #19",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 459, Y 1404",
+          "coords": {
+            "x": 459,
+            "y": 1404
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_20",
+          "name": "Golden Apple #20",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 431, Y 1324",
+          "coords": {
+            "x": 431,
+            "y": 1324
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_21",
+          "name": "Golden Apple #21",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 454, Y 1253",
+          "coords": {
+            "x": 454,
+            "y": 1253
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_22",
+          "name": "Golden Apple #22",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 505, Y 1208",
+          "coords": {
+            "x": 505,
+            "y": 1208
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_23",
+          "name": "Golden Apple #23",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 526, Y 1234",
+          "coords": {
+            "x": 526,
+            "y": 1234
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_24",
+          "name": "Golden Apple #24",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 614, Y 1248",
+          "coords": {
+            "x": 614,
+            "y": 1248
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_25",
+          "name": "Golden Apple #25",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 618, Y 1327",
+          "coords": {
+            "x": 618,
+            "y": 1327
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_26",
+          "name": "Golden Apple #26",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 677, Y 1238",
+          "coords": {
+            "x": 677,
+            "y": 1238
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_27",
+          "name": "Golden Apple #27",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 491, Y 1146",
+          "coords": {
+            "x": 491,
+            "y": 1146
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_28",
+          "name": "Golden Apple #28",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 531, Y 1127",
+          "coords": {
+            "x": 531,
+            "y": 1127
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_29",
+          "name": "Golden Apple #29",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 426, Y 1123",
+          "coords": {
+            "x": 426,
+            "y": 1123
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_30",
+          "name": "Golden Apple #30",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 444, Y 1109",
+          "coords": {
+            "x": 444,
+            "y": 1109
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_31",
+          "name": "Golden Apple #31",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 236, Y 1120",
+          "coords": {
+            "x": 236,
+            "y": 1120
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_32",
+          "name": "Golden Apple #32",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 298, Y 1077",
+          "coords": {
+            "x": 298,
+            "y": 1077
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_33",
+          "name": "Golden Apple #33",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 326, Y 1007",
+          "coords": {
+            "x": 326,
+            "y": 1007
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_34",
+          "name": "Golden Apple #34",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 540, Y 1068",
+          "coords": {
+            "x": 540,
+            "y": 1068
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_35",
+          "name": "Golden Apple #35",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 608, Y 1034",
+          "coords": {
+            "x": 608,
+            "y": 1034
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_36",
+          "name": "Golden Apple #36",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 607, Y 937",
+          "coords": {
+            "x": 607,
+            "y": 937
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_37",
+          "name": "Golden Apple #37",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 545, Y 926",
+          "coords": {
+            "x": 545,
+            "y": 926
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_38",
+          "name": "Golden Apple #38",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 479, Y 861",
+          "coords": {
+            "x": 479,
+            "y": 861
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_39",
+          "name": "Golden Apple #39",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 524, Y 828",
+          "coords": {
+            "x": 524,
+            "y": 828
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_40",
+          "name": "Golden Apple #40",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 575, Y 763",
+          "coords": {
+            "x": 575,
+            "y": 763
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_41",
+          "name": "Golden Apple #41",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 596, Y 760",
+          "coords": {
+            "x": 596,
+            "y": 760
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_42",
+          "name": "Golden Apple #42",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 512, Y 741",
+          "coords": {
+            "x": 512,
+            "y": 741
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_43",
+          "name": "Golden Apple #43",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 710, Y 602",
+          "coords": {
+            "x": 710,
+            "y": 602
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_44",
+          "name": "Golden Apple #44",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 621, Y 574",
+          "coords": {
+            "x": 621,
+            "y": 574
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_45",
+          "name": "Golden Apple #45",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 668, Y 540",
+          "coords": {
+            "x": 668,
+            "y": 540
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_46",
+          "name": "Golden Apple #46",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 623, Y 490",
+          "coords": {
+            "x": 623,
+            "y": 490
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_47",
+          "name": "Golden Apple #47",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 522, Y 481",
+          "coords": {
+            "x": 522,
+            "y": 481
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_48",
+          "name": "Golden Apple #48",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 702, Y 432",
+          "coords": {
+            "x": 702,
+            "y": 432
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_49",
+          "name": "Golden Apple #49",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 694, Y 311",
+          "coords": {
+            "x": 694,
+            "y": 311
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "zl_50",
+          "name": "Golden Apple #50",
+          "region": "Zielonka",
+          "category": "Golden Apple",
+          "location": "Map X 586, Y 299",
+          "coords": {
+            "x": 586,
+            "y": 299
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        }
+      ]
+    },
+    "kinlaig": {
+      "quest_name": "Kinlaig: Messages in Bottles",
+      "region": "Kinlaig (Highlands Fishing Expansion)",
+      "description": "12 messages in bottles. Each page goes into the ledger at the castle.",
+      "total_count": 12,
+      "items": [
+        {
+          "id": "kn_01",
+          "name": "Bottle #1",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 138, Y 158",
+          "coords": {
+            "x": 138,
+            "y": 158
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_02",
+          "name": "Bottle #2",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 404, Y 180",
+          "coords": {
+            "x": 404,
+            "y": 180
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_03",
+          "name": "Bottle #3",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 510, Y 261",
+          "coords": {
+            "x": 510,
+            "y": 261
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_04",
+          "name": "Bottle #4",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 559, Y 378",
+          "coords": {
+            "x": 559,
+            "y": 378
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_05",
+          "name": "Bottle #5",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 633, Y 217",
+          "coords": {
+            "x": 633,
+            "y": 217
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_06",
+          "name": "Bottle #6",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 973, Y 233",
+          "coords": {
+            "x": 973,
+            "y": 233
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_07",
+          "name": "Bottle #7",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 800, Y 972",
+          "coords": {
+            "x": 800,
+            "y": 972
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_08",
+          "name": "Bottle #8",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 385, Y 1821",
+          "coords": {
+            "x": 385,
+            "y": 1821
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_09",
+          "name": "Bottle #9",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 765, Y 1815",
+          "coords": {
+            "x": 765,
+            "y": 1815
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_10",
+          "name": "Bottle #10",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 55, Y 1673",
+          "coords": {
+            "x": 55,
+            "y": 1673
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_11",
+          "name": "Bottle #11",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 146, Y 760",
+          "coords": {
+            "x": 146,
+            "y": 760
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "kn_12",
+          "name": "Bottle #12",
+          "region": "Kinlaig",
+          "category": "Bottle",
+          "location": "Map X 1818, Y 73",
+          "coords": {
+            "x": 1818,
+            "y": 73
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        }
+      ]
+    },
+    "catuai": {
+      "quest_name": "Catuaí: Dinosaur Bones",
+      "region": "Catuaí (Beans & Alpacas Expansion)",
+      "description": "40 dinosaur bones, $10,000 each. 25 sit on the map; 15 more turn up in the soil while cultivating.",
+      "total_count": 40,
+      "items": [
+        {
+          "id": "ct_01",
+          "name": "Dinosaur Bone #1",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 674, Y 1354",
+          "coords": {
+            "x": 674,
+            "y": 1354
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_02",
+          "name": "Dinosaur Bone #2",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1281, Y 1345",
+          "coords": {
+            "x": 1281,
+            "y": 1345
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_03",
+          "name": "Dinosaur Bone #3",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1849, Y 1061",
+          "coords": {
+            "x": 1849,
+            "y": 1061
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_04",
+          "name": "Dinosaur Bone #4",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 920, Y 1001",
+          "coords": {
+            "x": 920,
+            "y": 1001
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_05",
+          "name": "Dinosaur Bone #5",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 588, Y 1039",
+          "coords": {
+            "x": 588,
+            "y": 1039
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_06",
+          "name": "Dinosaur Bone #6",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 316, Y 879",
+          "coords": {
+            "x": 316,
+            "y": 879
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_07",
+          "name": "Dinosaur Bone #7",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 812, Y 743",
+          "coords": {
+            "x": 812,
+            "y": 743
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_08",
+          "name": "Dinosaur Bone #8",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 958, Y 828",
+          "coords": {
+            "x": 958,
+            "y": 828
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_09",
+          "name": "Dinosaur Bone #9",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1166, Y 756",
+          "coords": {
+            "x": 1166,
+            "y": 756
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_10",
+          "name": "Dinosaur Bone #10",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1268, Y 847",
+          "coords": {
+            "x": 1268,
+            "y": 847
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_11",
+          "name": "Dinosaur Bone #11",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1222, Y 898",
+          "coords": {
+            "x": 1222,
+            "y": 898
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_12",
+          "name": "Dinosaur Bone #12",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1347, Y 767",
+          "coords": {
+            "x": 1347,
+            "y": 767
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_13",
+          "name": "Dinosaur Bone #13",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1263, Y 555",
+          "coords": {
+            "x": 1263,
+            "y": 555
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_14",
+          "name": "Dinosaur Bone #14",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1913, Y 503",
+          "coords": {
+            "x": 1913,
+            "y": 503
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_15",
+          "name": "Dinosaur Bone #15",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1876, Y 415",
+          "coords": {
+            "x": 1876,
+            "y": 415
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_16",
+          "name": "Dinosaur Bone #16",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1897, Y 374",
+          "coords": {
+            "x": 1897,
+            "y": 374
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_17",
+          "name": "Dinosaur Bone #17",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1960, Y 242",
+          "coords": {
+            "x": 1960,
+            "y": 242
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_18",
+          "name": "Dinosaur Bone #18",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1433, Y 45",
+          "coords": {
+            "x": 1433,
+            "y": 45
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_19",
+          "name": "Dinosaur Bone #19",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1409, Y 91",
+          "coords": {
+            "x": 1409,
+            "y": 91
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_20",
+          "name": "Dinosaur Bone #20",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 835, Y 329",
+          "coords": {
+            "x": 835,
+            "y": 329
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_21",
+          "name": "Dinosaur Bone #21",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 616, Y 450",
+          "coords": {
+            "x": 616,
+            "y": 450
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_22",
+          "name": "Dinosaur Bone #22",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 751, Y 185",
+          "coords": {
+            "x": 751,
+            "y": 185
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_23",
+          "name": "Dinosaur Bone #23",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 459, Y 210",
+          "coords": {
+            "x": 459,
+            "y": 210
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_24",
+          "name": "Dinosaur Bone #24",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 444, Y 193",
+          "coords": {
+            "x": 444,
+            "y": 193
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_25",
+          "name": "Dinosaur Bone #25",
+          "region": "Catuaí",
+          "category": "Bone",
+          "location": "Map X 1018, Y 1874",
+          "coords": {
+            "x": 1018,
+            "y": 1874
+          },
+          "guide": "Console command gsCollectiblesShowAll (PC) shows uncollected ones as yellow dots on the map."
+        },
+        {
+          "id": "ct_26",
+          "name": "Dinosaur Bone #26 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_27",
+          "name": "Dinosaur Bone #27 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_28",
+          "name": "Dinosaur Bone #28 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_29",
+          "name": "Dinosaur Bone #29 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_30",
+          "name": "Dinosaur Bone #30 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_31",
+          "name": "Dinosaur Bone #31 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_32",
+          "name": "Dinosaur Bone #32 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_33",
+          "name": "Dinosaur Bone #33 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_34",
+          "name": "Dinosaur Bone #34 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_35",
+          "name": "Dinosaur Bone #35 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_36",
+          "name": "Dinosaur Bone #36 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_37",
+          "name": "Dinosaur Bone #37 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_38",
+          "name": "Dinosaur Bone #38 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_39",
+          "name": "Dinosaur Bone #39 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        },
+        {
+          "id": "ct_40",
+          "name": "Dinosaur Bone #40 (dug up)",
+          "region": "Catuaí",
+          "category": "Buried Bone",
+          "location": "Random field: appears while cultivating",
+          "guide": "Watch the ground while cultivating and stop when a bone shows up; check the freshly worked area again."
+        }
+      ]
+    }
+  }
+}
