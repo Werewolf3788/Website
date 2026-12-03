@@ -5,13 +5,13 @@
  * without anyone copying Discord posts by hand. The Steam app id comes from
  * public/games/woth2.json (platforms.steam.appId), so it can never drift out of sync.
  *
- * A post is skipped when an update for the same release is already there: same title, or the
- * same date and version number (so "Update 1.4: Meet the Common Impala!" merges with the
- * curated "Update 1.4" entry instead of duplicating it).
+ * One entry per release: duplicates for the same date and version number are merged first
+ * (keeping the official URL, and any curated version/summary), so a curated "Update 1.4"
+ * and Steam's "Update 1.4: Meet the Common Impala!" stay a single entry.
  *
  * Run by .github/workflows/woth2-news.yml (daily + Run button). No secrets needed.
- *   node scripts/woth2-news.js            append what's missing
- *   node scripts/woth2-news.js --dry-run    print what it would append, write nothing
+ *   node scripts/woth2-news.js            merge duplicates, append what's missing
+ *   node scripts/woth2-news.js --dry-run    print what it would do, write nothing
  */
 "use strict";
 const fs = require("fs");
@@ -25,6 +25,7 @@ const OFFICIAL_FEED = "steam_community_announcements";   // ignores third-party 
 const isoDate = (sec) => new Date(Number(sec) * 1000).toISOString().slice(0, 10);
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 const versionOf = (s) => (String(s || "").match(/\b(\d+\.\d+(?:\.\d+)?)\b/) || [])[1] || "";
+const releaseKey = (u) => (u && u.date && versionOf(u.title) ? `${u.date}|${versionOf(u.title)}` : "");
 
 function steamAppId() {
     const d = JSON.parse(fs.readFileSync(GAME_FILE, "utf8"));
@@ -42,13 +43,31 @@ async function fetchNews(appId) {
     return items.filter((i) => i && i.gid && i.title && i.feedname === OFFICIAL_FEED);
 }
 
+/** pure: merge updates that describe the same release, keeping the official URL and any curated extras */
+function pruneUpdates(source) {
+    const out = [];
+    const at = new Map();
+    for (const u of source.updates || []) {
+        const k = releaseKey(u);
+        if (!k || !at.has(k)) { if (k) at.set(k, out.length); out.push(u); continue; }
+        const i = at.get(k);
+        const a = out[i];
+        const base = a.url || !u.url ? a : u;   // prefer the entry that has a link
+        const other = base === a ? u : a;
+        const merged = Object.assign({}, other, base);
+        for (const f of ["version", "summary"]) if (!merged[f] && other[f]) merged[f] = other[f];
+        out[i] = merged;
+    }
+    const changed = JSON.stringify(out) !== JSON.stringify(source.updates || []);
+    source.updates = out;
+    return changed;
+}
+
 /** pure: which items are missing from the source's updates, oldest first */
 function missingUpdates(source, news) {
     const have = source.updates || [];
     const haveTitles = new Set(have.map((u) => norm(u.title)));
-    const haveReleases = new Set(
-        have.filter((u) => u.date && versionOf(u.title)).map((u) => `${u.date}|${versionOf(u.title)}`)
-    );
+    const haveReleases = new Set(have.map(releaseKey).filter(Boolean));
     return news
         .map((i) => ({
             id: `steam-${i.gid}`,
@@ -60,8 +79,7 @@ function missingUpdates(source, news) {
         }))
         .filter((u) => {
             if (haveTitles.has(norm(u.title))) return false;
-            const v = versionOf(u.title);
-            return !(v && haveReleases.has(`${u.date}|${v}`));   // same day and same version = already covered
+            return !haveReleases.has(releaseKey(u));   // same day and same version = already covered
         })
         .sort((a, b) => a.date.localeCompare(b.date));
 }
@@ -80,10 +98,13 @@ async function main() {
     const appId = steamAppId();
     const news = await fetchNews(appId);
     const source = JSON.parse(fs.readFileSync(SOURCE_FILE, "utf8"));
+    const before = JSON.stringify(source.updates || []);
+    const pruned = pruneUpdates(source);
     const add = missingUpdates(source, news);
     console.log(`[woth2-news] app ${appId}: ${news.length} official post(s), ${add.length} new`);
+    if (pruned) console.log(`[woth2-news] merged duplicate releases: ${JSON.parse(before).length} -> ${source.updates.length}`);
     add.forEach((u) => console.log(`[woth2-news] + ${u.date} ${u.title} ${u.url}`));
-    if (!add.length || dry) return;
+    if ((!add.length && !pruned) || dry) return;
     mergeUpdates(source, add);
     fs.writeFileSync(SOURCE_FILE, JSON.stringify(source, null, 2) + "\n");
     console.log(`[woth2-news] wrote ${SOURCE_FILE}`);
@@ -91,24 +112,43 @@ async function main() {
 
 if (process.argv.includes("--test")) {
     const assert = require("assert");
+    const at = (d) => Date.parse(`${d}T12:00:00Z`) / 1000;   // a real epoch for that day
     const src = { updates: [
         { id: "1.4", title: "Update 1.4", date: "2026-10-28" },
-        { id: "1.5-hotfix", title: "Update 1.5 hotfix", date: "2026-11-19" },
-        { id: "1.6", title: "Update 1.6", date: "2026-12-01" }
+        { id: "1.4-hotfix", title: "Update 1.4 hotfix", date: "2026-11-04", version: "217135" },
+        { id: "1.5", title: "Update 1.5", date: "2026-11-16" },
+        { id: "1.6", title: "Update 1.6", date: "2026-12-01", version: "221763", summary: "HUD and group spooking" }
     ] };
     const news = [
-        { gid: "4", title: "The Bergara Pack Is Out Now", date: 1796308308, url: "https://example.com/d" },
-        { gid: "3", title: "Update 1.6 is out now", date: 1796123626, url: "https://example.com/c" },
-        { gid: "2", title: "Hotfix for Update 1.5 is out now", date: 1795083384, url: "https://example.com/b" },
-        { gid: "1", title: "Update 1.4: Meet the Common Impala!", date: 1794847920, url: "https://example.com/a" }
+        { gid: "5", title: "The Bergara Pack Is Out Now", date: at("2026-12-03"), url: "https://example.com/e" },
+        { gid: "4", title: "Update 1.6 is out now", date: at("2026-12-01"), url: "https://example.com/d" },
+        { gid: "3", title: "Hotfix for Update 1.5 is out now", date: at("2026-11-19"), url: "https://example.com/c" },
+        { gid: "2", title: "Update 1.6 is out now (repost)", date: at("2026-12-01"), url: "https://example.com/b" },
+        { gid: "1", title: "Update 1.4: Meet the Common Impala!", date: at("2026-10-28"), url: "https://example.com/a" }
     ];
-    const add = missingUpdates(src, news);
-    assert.deepStrictEqual(add.map((u) => u.title), ["The Bergara Pack Is Out Now"]);
-    assert.strictEqual(add[0].date, "2026-12-03");
-    assert.strictEqual(add[0].source, "steam");
-    mergeUpdates(src, add);
-    assert.deepStrictEqual(src.updates.map((u) => u.title), ["Update 1.4", "Update 1.5 hotfix", "Update 1.6", "The Bergara Pack Is Out Now"]);
+
+    // same release, one entry: the curated 1.6 keeps its version and summary, gains Steam's URL
+    assert.deepStrictEqual(missingUpdates(src, news).map((u) => u.title), ["Hotfix for Update 1.5 is out now", "The Bergara Pack Is Out Now"]);
+    mergeUpdates(src, missingUpdates(src, news));
+    assert.strictEqual(src.updates.filter((u) => u.title === "Update 1.6").length, 1);
     assert.deepStrictEqual(missingUpdates(src, news), []);   // idempotent
+
+    // a duplicate that is already in the file gets merged, keeping the URL and the curated extras
+    const dup = { updates: [
+        { id: "1.4", title: "Update 1.4", date: "2026-10-28", version: "217135", summary: "Common Impala" },
+        { id: "steam-1", title: "Update 1.4: Meet the Common Impala!", date: "2026-10-28", url: "https://example.com/1_4" }
+    ] };
+    assert.strictEqual(pruneUpdates(dup), true);
+    assert.strictEqual(dup.updates.length, 1);
+    assert.strictEqual(dup.updates[0].url, "https://example.com/1_4");
+    assert.strictEqual(dup.updates[0].version, "217135");
+    assert.strictEqual(dup.updates[0].summary, "Common Impala");
+    assert.strictEqual(pruneUpdates(dup), false);   // already merged
+
+    // no version number in the title = never merged, kept as separate history
+    const hist = { updates: [{ title: "Hunter Log #11", date: "2026-11-26" }, { title: "Hunter Log #11", date: "2026-11-26" }] };
+    assert.strictEqual(pruneUpdates(hist), false);
+    assert.strictEqual(hist.updates.length, 2);
     assert.strictEqual(versionOf("Hotfix for version 1.4"), "1.4");
     console.log("woth2-news self-test ok");
 } else {
