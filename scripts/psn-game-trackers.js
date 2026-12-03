@@ -10,6 +10,8 @@
  *   - a file gets the collectibles, tips, dlc list and update history from
  *     games/data/collectibles/<key>.json merged into it, so one file per game carries
  *     everything the site shows: trophies and collectibles
+ * Collectible sets already written by hand are never replaced: new sections are merged in
+ * beside them, so a hand-built file is only ever added to, never overwritten.
  * Curated lists are left alone when they already match PlayStation's names.
  *
  * Run by .github/workflows/psn-trackers.yml (daily + Run button). Needs FIREBASE_SERVICE_RAY.
@@ -105,6 +107,18 @@ function sectionCount(s) {
     return Array.isArray(s.items) ? s.items.length : 0;
 }
 
+/** pure: how many sections a collectibles value holds, whether dict or list */
+function sectionList(cols) {
+    if (!cols) return [];
+    return Array.isArray(cols) ? cols : Object.values(cols).filter(Boolean);
+}
+
+/** pure: union two collectibles values, so a set already written by hand is never replaced */
+function mergeSections(have, add) {
+    if (Array.isArray(have) || Array.isArray(add)) return [].concat(have || [], add || []).filter(Boolean);
+    return Object.assign({}, have || {}, add || {});
+}
+
 /** pure: put collectibles, tips, dlc and updates on the file, leaving the trophy data untouched */
 function applyCollectibles(file, sources) {
     const src = sources[norm(file.gameId)] || sources[norm(file.game || file.title)];
@@ -112,10 +126,11 @@ function applyCollectibles(file, sources) {
     let changed = false;
 
     const cols = src.collectibles;
-    if (cols && typeof cols === "object" && !Array.isArray(cols) && Object.keys(cols).length) {
-        if (JSON.stringify(file.collectibles || null) !== JSON.stringify(cols)) {
-            file.collectibles = cols;
-            file.collectibles_total = Object.values(cols).reduce((n, s) => n + sectionCount(s), 0);
+    if (cols && sectionList(cols).length) {
+        const merged = mergeSections(file.collectibles, cols);
+        if (JSON.stringify(file.collectibles || null) !== JSON.stringify(merged)) {
+            file.collectibles = merged;
+            file.collectibles_total = sectionList(merged).reduce((n, s) => n + sectionCount(s), 0);
             changed = true;
         }
     }
@@ -142,28 +157,33 @@ function selfTest() {
     assert.deepStrictEqual([...commIdsOf({ platforms: { playstation: { commId: "npwr123_00" } } })], ["NPWR123_00"]);
     assert.strictEqual(toTrackerTrophy({ trophyId: 3, name: "D", detail: "x", type: "silver", groupId: "001" }, [{ trophyGroupId: "001", name: "DLC 1" }]).dlcGroup, "DLC 1");
 
-    // collectibles are a dict of sections, like wildlands.json: one entry per collectible type
+    // a hand-built dict of sections is added to, never replaced
     const sources = { farcry5: {
         tips: ["buy the map after starting the mission"],
         collectibles: {
             vietnam_lighters: { quest_name: "Vietnam Lighters", total: 12, items: [{}, {}, {}] },
-            comic_books: { quest_name: "Comic Books", total: 12, items: [] },
-            baseball_cards: { quest_name: "Cougars Baseball Cards", total: 9, items_note: "not listed yet", items: [] }
+            comic_books: { quest_name: "Comic Books", total: 12, items: [] }
         },
         dlc: [{ id: "pulsar-pack" }],
         updates: [{ id: "1.6" }]
     } };
-    const f = { gameId: "farcry5", trophies: [{ name: "A" }] };
+    const f = { gameId: "farcry5", collectibles: { baseball_cards: { quest_name: "Cougars Baseball Cards", total: 9 } }, trophies: [{ name: "A" }] };
     assert.strictEqual(applyCollectibles(f, sources), true);
-    assert.strictEqual(Object.keys(f.collectibles).length, 3);
-    assert.strictEqual(f.collectibles_total, 33);            // 12 + 12 + 9
-    assert.strictEqual(f.trophies[0].name, "A");              // trophies untouched
+    assert.strictEqual(Object.keys(f.collectibles).length, 3);   // hand-built set kept, 2 added
+    assert.strictEqual(f.collectibles_total, 33);                 // 9 + 12 + 12
+    assert.strictEqual(f.trophies[0].name, "A");                   // trophies untouched
     assert.deepStrictEqual(f.tips, ["buy the map after starting the mission"]);
-    assert.strictEqual(applyCollectibles(f, sources), false);   // a second run changes nothing
+    assert.strictEqual(applyCollectibles(f, sources), false);      // a second run changes nothing
     assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);
     assert.strictEqual(sectionCount({ total: 5, items: [{}, {}] }), 5);
     assert.strictEqual(sectionCount({ items: [{}, {}] }), 2);
     assert.strictEqual(sectionCount(undefined), 0);
+
+    // a hand-built list is kept too
+    const g = { gameId: "farcry5", collectibles: [{ id: "golden_age", count: 5 }] };
+    assert.strictEqual(applyCollectibles(g, { farcry5: { collectibles: [{ id: "comics", count: 12 }] } }), true);
+    assert.strictEqual(g.collectibles.length, 2);
+    assert.strictEqual(g.collectibles_total, 17);
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -256,4 +276,4 @@ async function main() {
 if (process.argv.includes("--test")) selfTest();
 else main().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections };
