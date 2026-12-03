@@ -862,7 +862,9 @@
      * user/{friend code or email key}/platform/all/game/RDR2. Guests keep localStorage only. */
 
     var SDK = 'https://www.gstatic.com/firebasejs/8.10.1/';
-    var CLOUD = { ref: null, unsub: null, lastWrite: 0 };
+    var CLOUD = { ref: null, unsub: null, lastWrite: 0, gen: 0 };
+    // Set while localStorage mirrors an account; without it, local ticks were made as a guest.
+    var MIRROR_KEY = STORE_KEY + '.mirror';
 
     function loadScript(src) {
         return new Promise(function (resolve, reject) {
@@ -883,17 +885,25 @@
 
     function applyCloud(list) {
         state.done = new Set(list);
-        try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); } catch (e) {}
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); localStorage.setItem(MIRROR_KEY, '1'); } catch (e) {}
         if (state.active === 'collector') renderPane();
     }
 
     function stopCloud() {
         if (CLOUD.unsub) { try { CLOUD.unsub(); } catch (e) {} }
-        CLOUD.ref = null; CLOUD.unsub = null;
+        CLOUD.ref = null; CLOUD.unsub = null; CLOUD.gen++;
+    }
+
+    // Signing out leaves no account ticks behind for the next person on this browser.
+    function clearMirror() {
+        try { if (!localStorage.getItem(MIRROR_KEY)) return; localStorage.removeItem(MIRROR_KEY); localStorage.removeItem(STORE_KEY); } catch (e) { return; }
+        state.done = new Set();
+        if (state.active === 'collector') renderPane();
     }
 
     async function startCloud() {
         stopCloud();
+        var gen = CLOUD.gen;
         var user = window.firebase && firebase.auth && firebase.auth().currentUser;
         if (!user || !user.email) return;
         try {
@@ -907,19 +917,25 @@
                 var code = r.ok ? await r.json() : null;
                 if (code) userKey = String(code);
             } catch (e) {}
-            if (firebase.auth().currentUser !== user) return;   // signed out meanwhile
+            if (gen !== CLOUD.gen) return;   // signed out or restarted meanwhile
             var ref = firebase.firestore().collection('user').doc(userKey)
                 .collection('platform').doc('all').collection('game').doc('RDR2');
             var snap = await ref.get();
+            if (gen !== CLOUD.gen) return;
             var cloud = snap.exists && Array.isArray(snap.data().collectorDone) ? snap.data().collectorDone : null;
             CLOUD.ref = ref;
-            if (cloud) {
-                // Ticks made on this device before signing in are kept, not lost.
+            var guestTicks = true;
+            try { guestTicks = !localStorage.getItem(MIRROR_KEY); } catch (e) {}
+            if (cloud && !guestTicks) {
+                applyCloud(cloud);   // the account is the authority once this device has synced
+            } else if (cloud) {
+                // Ticks made on this device as a guest are kept, not lost.
                 var merged = new Set(cloud.concat(Array.from(state.done)));
                 applyCloud(Array.from(merged));
                 if (merged.size !== cloud.length) cloudSave();
-            } else if (state.done.size) {
-                cloudSave();
+            } else {
+                applyCloud(Array.from(state.done));
+                if (state.done.size) cloudSave();
             }
             CLOUD.unsub = ref.onSnapshot(function (s) {
                 if (s.metadata.hasPendingWrites || !s.exists) return;
@@ -941,7 +957,7 @@
 
     window.addEventListener('ww-auth', function (e) {
         if (e.detail && e.detail.user) startCloud();
-        else { stopCloud(); setSyncNote('Sign in to save your ticks to your account. Until then they stay on this device.'); }
+        else { stopCloud(); clearMirror(); setSyncNote('Sign in to save your ticks to your account. Until then they stay on this device.'); }
     });
     if (window.WWAuth && WWAuth.confirmed && WWAuth.user) startCloud();
 
