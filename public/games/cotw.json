@@ -7880,7 +7880,7 @@
     {
       "name": "Magpie Goose",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -7897,7 +7897,7 @@
     {
       "name": "Snow Goose",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -7936,21 +7936,21 @@
     {
       "name": "Wood Duck",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Harlequin Duck",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Cinnamon Teal",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -7981,14 +7981,14 @@
     {
       "name": "Ferruginous Duck",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Gadwall",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8005,7 +8005,7 @@
     {
       "name": "Northern Pintail",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8022,21 +8022,21 @@
     {
       "name": "Hazel Grouse",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Dusky Grouse",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Red Grouse",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8053,21 +8053,21 @@
     {
       "name": "Stubble Quail",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Rock Ptarmigan",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Willow Ptarmigan",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8095,7 +8095,7 @@
     {
       "name": "Rio Grande Turkey",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8126,14 +8126,14 @@
     {
       "name": "Eurasian Woodcock",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Antelope Jackrabbit",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8150,7 +8150,7 @@
     {
       "name": "European Hare",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8168,70 +8168,70 @@
     {
       "name": "Mountain Hare",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Scrub Hare",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "White-tailed Jackrabbit",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Woolly Hare",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "American Mink",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Eurasian Pine Marten",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Greater Grison",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Western Mountain Coati",
       "class": 1,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Northern Red Muntjac",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Siberian Musk Deer",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8259,7 +8259,7 @@
     {
       "name": "Side-striped Jackal",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8289,7 +8289,7 @@
     {
       "name": "Tibetan Fox",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8307,35 +8307,35 @@
     {
       "name": "European Badger",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "North American Beaver",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Bobcat",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Mexican Bobcat",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Ocelot",
       "class": 2,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8352,7 +8352,7 @@
     {
       "name": "Hog Deer",
       "class": 3,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8369,14 +8369,14 @@
     {
       "name": "Taruca",
       "class": 3,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Vicuña",
       "class": 3,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8393,7 +8393,7 @@
     {
       "name": "Springbok",
       "class": 3,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8421,7 +8421,7 @@
     {
       "name": "Chamois",
       "class": 3,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8448,7 +8448,7 @@
     {
       "name": "Blacktail Deer",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8480,14 +8480,14 @@
     {
       "name": "Sika Deer",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Lesser Kudu",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8504,42 +8504,42 @@
     {
       "name": "Beceite Ibex",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Ronda Ibex",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Gredos Ibex",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Southeastern Spanish Ibex",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Iberian Mouflon",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Blue Sheep",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8556,28 +8556,28 @@
     {
       "name": "Snow Leopard",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Warthog",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Eastern Gray Kangaroo",
       "class": 4,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Javan Rusa",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8596,28 +8596,28 @@
     {
       "name": "Desert Bighorn Sheep",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Rocky Mountain Bighorn Sheep",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Mountain Lion",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Puma",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8645,14 +8645,14 @@
     {
       "name": "Wild Hog",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Capybara",
       "class": 5,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8672,49 +8672,49 @@
     {
       "name": "Mountain Reindeer",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Grant Caribou",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Woodland Caribou",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Blue Wildebeest",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Gemsbok",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Barasingha",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Nilgai",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8732,56 +8732,56 @@
     {
       "name": "Iberian Wolf",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Spectacled Bear",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Jaguar",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "South American Tapir",
       "class": 6,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Sambar",
       "class": 7,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Rocky Mountain Elk",
       "class": 7,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Roosevelt Elk",
       "class": 7,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Manitoban Elk",
       "class": 7,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8811,14 +8811,14 @@
     {
       "name": "American Alligator",
       "class": 7,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Black Caiman",
       "class": 7,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8831,44 +8831,44 @@
         "Yukon Valley",
         "Revontuli Coast",
         "New England Mountains",
-        "Askiy Ridge",
-        "[Te Awaroa (Mission)]"
+        "Askiy Ridge"
       ],
+      "missionOnly": ["Te Awaroa"],
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Grizzly Bear",
       "class": 8,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Saltwater Crocodile",
       "class": 8,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Banteng",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Cape Buffalo",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "European Bison",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8885,7 +8885,7 @@
     {
       "name": "Wood Bison",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8902,21 +8902,21 @@
     {
       "name": "Wild Yak",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Lion",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
     {
       "name": "Bengal Tiger",
       "class": 9,
-      "reserves": [],
+      "reserves": null,
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     }
