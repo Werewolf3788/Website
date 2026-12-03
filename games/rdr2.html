@@ -907,6 +907,13 @@
         var mirrored = CLOUD.synced;
         try { mirrored = mirrored || !!localStorage.getItem(MIRROR_KEY); if (mirrored) { localStorage.removeItem(MIRROR_KEY); localStorage.removeItem(STORE_KEY); } } catch (e) {}
         CLOUD.synced = false;
+        var guest = CLOUD.guest; CLOUD.guest = null;
+        if (!mirrored && guest) {   // signed out mid-merge: go back to this device's own guest ticks right away
+            state.done = new Set(guest);
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(guest)); } catch (e) {}
+            if (state.active === 'collector') renderPane();
+            return;
+        }
         if (!mirrored) return;
         state.done = new Set();
         if (state.active === 'collector') renderPane();
@@ -947,18 +954,22 @@
             } else {
                 // Guest ticks stay unmarked (so a reload retries) until the account accepts them.
                 var merged = Array.from(new Set((cloud || []).concat(guest)));
+                CLOUD.guest = guest;
                 state.done = new Set(merged);
                 if (state.active === 'collector') renderPane();
                 if (!cloud || merged.length !== cloud.length) {
                     var ok = await cloudSave().then(function () { return true; }, function () { return false; });
                     if (!ok || gen !== CLOUD.gen) {
                         // Signed out or save refused: keep only this device's guest ticks, not the account's.
+                        CLOUD.guest = null;
                         state.done = new Set(guest);
+                        try { localStorage.setItem(STORE_KEY, JSON.stringify(guest)); } catch (e) {}
                         if (state.active === 'collector') renderPane();
                         if (!ok) throw new Error('first save refused');
                         return;
                     }
                 }
+                CLOUD.guest = null;
                 applyCloud(Array.from(state.done));   // keeps ticks changed while the save was pending
             }
             CLOUD.unsub = ref.onSnapshot(function (s) {
