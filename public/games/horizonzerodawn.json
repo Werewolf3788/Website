@@ -588,5 +588,108 @@
       "icon": "https://image.api.playstation.com/trophy/np/NPWR11556_00_005122C6D8E4545DAC325B8E748CBE7180ED11F3E7/5C555749483B820F433881715C86EB563F7B95DA.PNG",
       "dlcGroup": "The Frozen Wilds - Feats"
     }
-  ]
+  ],
+  "collectibles": [
+    {
+      "id": "metal-flowers",
+      "name": "Metal Flowers",
+      "count": 30,
+      "type": "collectible",
+      "where": "Metal plants with a purple icon, across all base-game regions.",
+      "howTo": "Interact with each flower to pick it up; buy the map from a Meridian merchant to reveal them.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "ancient-vessels",
+      "name": "Ancient Vessels",
+      "count": 12,
+      "type": "collectible",
+      "where": "Old Ones ruins, inside purple-marked piles of Ancient Debris.",
+      "howTo": "Hold to search the debris pile and take the vessel.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "banuk-figures",
+      "name": "Banuk Figures",
+      "count": 6,
+      "type": "collectible",
+      "where": "Usually at the end of long climbing or traversal challenges.",
+      "howTo": "Follow the trail markings and platform up to the figurine.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "vantages",
+      "name": "Vantage Datapoints",
+      "count": 12,
+      "type": "lore",
+      "where": "High, hard-to-reach spots with a glowing V marker.",
+      "howTo": "Climb up and scan the datapoint with your Focus.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "power-cells",
+      "name": "Power Cells",
+      "count": 5,
+      "type": "upgrade",
+      "where": "Inside story areas and ruins, spread across the map.",
+      "howTo": "Collect all five, then return to the bunker in All-Mother Mountain for the Shield-Weaver armor.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "grazer-dummies",
+      "name": "Grazer Training Dummies",
+      "count": 23,
+      "type": "collectible",
+      "where": "Not marked in game; look around Nora and Carja settlements and hunting grounds.",
+      "howTo": "Destroy each dummy by attacking it.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "cauldrons",
+      "name": "Cauldrons",
+      "count": 4,
+      "type": "exploration",
+      "where": "Hidden entrances in cliffs and mountains.",
+      "howTo": "Clear the machines inside and override the core to unlock machine overrides.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "tallnecks",
+      "name": "Tallnecks",
+      "count": 5,
+      "type": "exploration",
+      "where": "Base game; a sixth is added in The Frozen Wilds.",
+      "howTo": "Climb the Tallneck and override it to reveal map areas.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "fw-pigments",
+      "name": "Pigments (Frozen Wilds)",
+      "count": 9,
+      "type": "collectible",
+      "where": "The Cut, in tall leaky rocks near pools and geysers.",
+      "howTo": "Climb up to each pigment as Aloy.",
+      "image": null,
+      "videoUrl": null
+    },
+    {
+      "id": "fw-animal-figurines",
+      "name": "Animal Figurines (Frozen Wilds)",
+      "count": 6,
+      "type": "collectible",
+      "where": "The Cut, with the merchant Enjuk nearby.",
+      "howTo": "Pick up each figurine and trade the set to Enjuk.",
+      "image": null,
+      "videoUrl": null
+    }
+  ],
+  "collectibles_total": 112
 }
