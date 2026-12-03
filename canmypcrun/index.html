@@ -114,6 +114,10 @@
   .empty{padding:30px;text-align:center;color:var(--dim);font-size:14px}
   footer{margin-top:34px;font-size:12px;color:#616780;max-width:760px}
   .warn{color:var(--ok);font-size:13px;margin-top:10px;display:none}
+  .mypcs{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+  .mypcs .row{justify-content:flex-start;flex-wrap:wrap;margin-top:8px}
+  .mypcs select,.mypcs input[type=text]{width:auto;flex:1 1 180px;max-width:280px}
+  .mypcs [hidden]{display:none}
 </style>
 </head>
 <body>
@@ -162,6 +166,20 @@
     </div>
 
     <div class="warn" id="warn"></div>
+
+    <div class="mypcs">
+      <label for="pcSelect">My PCs</label>
+      <div class="hint" id="pcStatus" role="status">Sign in from the menu to save your PCs and see them on any device.</div>
+      <div id="pcTools" hidden>
+        <div class="row">
+          <select id="pcSelect"></select>
+          <input id="pcName" type="text" maxlength="40" placeholder="Name it, e.g. Gaming desktop" aria-label="PC name" />
+          <button id="pcSave">Save my PC</button>
+          <button class="ghost" id="pcRemove" hidden>Remove</button>
+          <button class="ghost" id="pcAsk" hidden></button>
+        </div>
+      </div>
+    </div>
 
     <details>
       <summary>Where to find your specs yourself</summary>
@@ -281,6 +299,8 @@ function findCpu(text) { return findPart(CPUS, text); }
 /* ---------- state ---------- */
 let filter = "all";
 let detectedGpuHint = "";
+let seenGpu = "";         // the card this browser reports, used to recognise a saved PC
+let specsReady; const whenReady = new Promise(r => specsReady = r);
 let ramIsFloor = false;   // browsers cap/round RAM, so a detected 8+ means "at least this much"
 
 function readSpecs() {
@@ -496,6 +516,7 @@ function autodetect() {
   const renderer = readRenderer();
   const exact = findGpu(renderer);
   const gpu = exact || nearestGpu(renderer);
+  seenGpu = gpu ? gpu.n : "";
   const ram = Number(navigator.deviceMemory) || 0;
   const cores = Number(navigator.hardwareConcurrency) || 0;
 
@@ -541,6 +562,7 @@ function start() {
   GPUS.forEach(g => { const o = document.createElement("option"); o.value = g.n; gpuList.appendChild(o); });
   CPUS.forEach(c => { const o = document.createElement("option"); o.value = c.n; cpuList.appendChild(o); });
   autodetect();   // scan on arrival
+  specsReady();
 }
 
 $("tally").textContent = "Loading the shared game list…";
@@ -552,6 +574,129 @@ loadData().then(start).catch(err => {
   d.textContent = "Couldn't load the shared game list (data.json). If you saved this page to your computer, open it from its web address instead — it needs data.json sitting right next to it.";
   $("games").appendChild(d);
 });
+</script>
+
+<script>
+/* ---------- saved PCs: Firestore user/{FRIEND_CODE}/platform/pc  { computers: [...] } ---------- */
+(function () {
+  const KEY = "AIzaSyDeuNBGHcwU4rFyOcsfGxLHjmEdpADacmc";   // public web config, same app as the sign-in button
+  let ref = null, pcs = [], code = "", ticket = 0;
+  const sel = $("pcSelect"), name = $("pcName"), ask = $("pcAsk");
+  const status = (t) => { $("pcStatus").textContent = t; };
+  const remember = (id) => { try { id ? localStorage.setItem("ww_pc_" + code, id) : localStorage.removeItem("ww_pc_" + code); } catch (e) {} };
+  const remembered = () => { try { return localStorage.getItem("ww_pc_" + code); } catch (e) { return null; } };
+  const clean = (d) => (d && Array.isArray(d.computers) ? d.computers : []).filter(c => c && c.id && c.name);
+
+  const script = (n) => new Promise((ok, no) => {
+    const t = document.createElement("script");
+    t.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-" + n + ".js";
+    t.onload = ok; t.onerror = () => no(new Error("couldn't load " + n));
+    document.head.appendChild(t);
+  });
+
+  function draw(id) {
+    sel.innerHTML = "";
+    for (const c of [{ id: "", name: "+ New PC" }, ...pcs]) { const o = document.createElement("option"); o.value = c.id; o.textContent = c.name; sel.appendChild(o); }
+    sel.value = id;
+    const c = pcs.find(p => p.id === id);
+    name.value = c ? c.name : "";
+    $("pcRemove").hidden = !c;
+    ask.hidden = true;
+  }
+  function use(id) {
+    draw(id);
+    const c = pcs.find(p => p.id === id);
+    if (!c) return;
+    $("gpu").value = c.gpu || ""; $("cpu").value = c.cpu || ""; $("ram").value = c.ram || ""; $("vram").value = c.vram || "";
+    ramIsFloor = !!c.ramFloor;
+    $("warn").style.display = "none";
+    remember(id);
+    render();
+  }
+  function offer(label, action) { ask.textContent = label; ask.hidden = false; ask.onclick = action; }
+
+  function recognise() {
+    const mine = pcs.find(p => p.id === remembered());
+    if (mine) {
+      use(mine.id);
+      status("Showing " + mine.name + ".");
+      if (seenGpu && seenGpu !== mine.gpu) {
+        status("Showing " + mine.name + " (" + mine.gpu + "), but this browser sees " + seenGpu + ". Nothing changes unless you save.");
+        offer("Upgraded? Use " + seenGpu, () => { $("gpu").value = seenGpu; $("vram").value = (findGpu(seenGpu) || {}).v || ""; ask.hidden = true; render(); status("Check the specs, then press Save my PC."); });
+      }
+      return;
+    }
+    draw("");
+    const same = seenGpu ? pcs.filter(p => p.gpu === seenGpu) : [];
+    if (same.length === 1) { status("This looks like a PC you saved."); offer("Is this your " + same[0].name + "? Yes", () => { use(same[0].id); status("Showing " + same[0].name + "."); }); }
+    else if (same.length > 1) status("More than one saved PC has this graphics card. Pick which one this is.");
+    else status(pcs.length ? "Pick a saved PC, or check the specs and save this one as a new PC." : "Check the specs, pick your processor, then save this PC.");
+  }
+
+  async function signedIn(user) {
+    const mine = ++ticket;
+    ref = null; pcs = []; $("pcTools").hidden = true;
+    if (!user || !user.email) return status("Sign in from the menu to save your PCs and see them on any device.");
+    status("Loading your PCs…");
+    try {
+      await whenReady;
+      if (!window.firebase.database) await script("database");
+      if (!window.firebase.firestore) await script("firestore");
+      const app = firebase.apps.find(a => a.options.apiKey === KEY);
+      const emailKey = user.email.toLowerCase().replace(/@/g, "_at_").replace(/\./g, "_");
+      const friend = String((await firebase.database(app).ref("users/" + emailKey + "/friend_code").once("value")).val() || "").toUpperCase();
+      if (mine !== ticket) return;
+      if (!friend) return status("Your account has no friend code yet. Open Settings once to get one, then come back.");
+      const doc = firebase.firestore(app).collection("user").doc(friend).collection("platform").doc("pc");
+      const found = clean((await doc.get()).data());
+      if (mine !== ticket) return;
+      code = friend; ref = doc; pcs = found;
+      $("pcTools").hidden = false;
+      recognise();
+    } catch (e) {
+      console.warn("saved PCs", e);
+      if (mine === ticket) status("Couldn't load your saved PCs (" + (e.code || e.message) + "). The checker still works.");
+    }
+  }
+
+  /* read-then-write in one transaction, so a PC added on another device isn't wiped */
+  async function change(edit) {
+    let next;
+    await ref.firestore.runTransaction(async (t) => {
+      next = edit(clean((await t.get(ref)).data()));
+      t.set(ref, { computers: next }, { merge: true });
+    });
+    pcs = next;
+  }
+
+  $("pcSave").addEventListener("click", async () => {
+    const s = readSpecs();
+    if (!ref) return;
+    if (!s.gpu) return status("Pick a graphics card first.");
+    const id = sel.value || "pc" + Date.now().toString(36);
+    const pc = { id, name: name.value.trim() || "My PC " + (pcs.length + 1), gpu: s.gpu.n, cpu: s.cpu ? s.cpu.n : "", ram: s.ram, ramFloor: ramIsFloor, vram: s.vram || 0, savedAt: Date.now() };
+    status("Saving…");
+    try {
+      await change(list => list.some(p => p.id === id) ? list.map(p => p.id === id ? pc : p) : [...list, pc]);
+      remember(id); draw(id);
+      status("Saved " + pc.name + (pc.cpu ? "." : " (without a processor)."));
+    } catch (e) { console.warn("save PC", e); status("Couldn't save (" + (e.code || e.message) + ")."); }
+  });
+  $("pcRemove").addEventListener("click", async () => {
+    const c = pcs.find(p => p.id === sel.value);
+    if (!ref || !c || !confirm("Remove " + c.name + "?")) return;
+    try { await change(list => list.filter(p => p.id !== c.id)); remember(""); draw(""); status("Removed " + c.name + "."); }
+    catch (e) { status("Couldn't remove it (" + (e.code || e.message) + ")."); }
+  });
+  sel.addEventListener("change", () => {
+    if (sel.value) { use(sel.value); status("Showing " + name.value + "."); }
+    else { draw(""); $("cpu").value = ""; autodetect(); status("New PC: check the specs, then save."); }
+  });
+  /* a manual scan describes this machine, so it must not be saved over a different PC by accident */
+  $("autodetect").addEventListener("click", () => { if (ref) { draw(""); status("Scanned. Save it as a new PC, or pick a saved one."); } });
+
+  window.addEventListener("ww-auth", (e) => signedIn(e.detail.user));
+})();
 </script>
 </body>
 </html>
