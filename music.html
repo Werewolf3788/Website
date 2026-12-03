@@ -168,6 +168,7 @@
     }
 
     let releases = [];
+    let lastPlayHtml = '';
 
     // Only players from these sites are shown; anything else in the sheet is ignored.
     const PLAYERS = [
@@ -236,10 +237,12 @@
         .sort((a, b) => (isNaN(b.r.date) ? -Infinity : b.r.date) - (isNaN(a.r.date) ? -Infinity : a.r.date));
       $('play-wrap').classList.toggle('hidden', !playable.length);
       $('play-count').textContent = playable.length ? `(${playable.length})` : '';
-      $('play-grid').innerHTML = playable.map(({ r, html }) => `
+      const playHtml = playable.map(({ r, html }) => `
         <div class="card p-3 grid gap-3">
           <h3 class="font-black text-sm">${esc(r.name)}</h3>${html}
         </div>`).join('');
+      // Rebuilding the iframes would stop whatever is playing, so only touch them when they change
+      if (playHtml !== lastPlayHtml) $('play-grid').innerHTML = lastPlayHtml = playHtml;
 
       tick();
     }
