@@ -1,0 +1,56 @@
+{
+  "gameId": "marvelsspiderman",
+  "game": "Marvel's Spider-Man (2018)",
+  "note": "Counts from PowerPyx's trophy roadmap (358 collectibles across 15 types) and PSNProfiles/GameFAQs lists: 55 Backpacks, 50 Landmarks, 35 Research Stations, and the smaller types (Black Cat, Pigeons) come from side missions. Trophy names match the trophy list in public/games/marvelsspiderman.json. The remaining types are listed by total only, not invented per item.",
+  "tips": [
+    "Activate every Surveillance Tower first: it marks the collectibles of each district on your map, so there is no need for coordinates.",
+    "Most collectible types unlock as the story progresses, so a missing type early on is not a bug.",
+    "The Pigeons type only unlocks from the side mission 'Helping Howard' in Chinatown, and the Black Cat collectibles come from her side missions.",
+    "Nothing is missable, so it is fine to finish the story first and clean up every district afterwards."
+  ],
+  "collectibles": {
+    "backpacks": {
+      "quest_name": "Backpacks",
+      "region": "All districts",
+      "description": "All 55 of Peter's backpacks hidden around the city. Picking one up fills in a piece of his history and unlocks the Homemade Suit when all are found.",
+      "total": 55,
+      "items_note": "Per-backpack spots are not listed yet; the in-game map marks them once a district tower is active.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Backpacker" } ]
+    },
+    "landmarks": {
+      "quest_name": "Landmarks",
+      "region": "All districts",
+      "description": "All 50 Landmarks to photograph with the camera for the Sightseeing trophy. Each is a building or view the map marks once its tower is active.",
+      "total": 50,
+      "items_note": "Per-landmark spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Sightseeing" } ]
+    },
+    "research_stations": {
+      "quest_name": "Research Stations",
+      "region": "All districts",
+      "description": "All 35 Research Stations. Each one is a small lab puzzle next to a research token, and they feed the lab projects.",
+      "total": 35,
+      "items_note": "Per-station spots are not listed yet.",
+      "items": []
+    },
+    "black_cat_collectibles": {
+      "quest_name": "Black Cat Collectibles",
+      "region": "All districts",
+      "description": "The Black Cat collectibles (Cat Figurines) from Felicia's side missions. There are 12 in total, and the type unlocks after her first mission.",
+      "total": 12,
+      "items_note": "The exact number per guide varies slightly; only collecting one is needed for the trophy.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Cat's Out of the Bag" } ]
+    },
+    "pigeons": {
+      "quest_name": "Pigeons",
+      "region": "All districts",
+      "description": "The pigeons from Howard's side mission 'Helping Howard' in Chinatown: catch each bird he asks for as the mission chain goes on.",
+      "total": null,
+      "items_note": "The total is not stated by the guides checked, so no number is invented here.",
+      "items": []
+    }
+  }
+}
