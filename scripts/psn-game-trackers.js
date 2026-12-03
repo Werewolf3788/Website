@@ -7,9 +7,9 @@
  *   - a tracker file with no trophy list (or the wrong one) gets PlayStation's list, in PSN order
  *   - a tracker file with no PSN id (commId) but the same game name gets its commId filled in
  *   - a game that 2+ crew members have played and that has no tracker yet gets a new file
- *   - a file gets the collectible sets, dlc list and update history from
+ *   - a file gets the collectibles, tips, dlc list and update history from
  *     games/data/collectibles/<key>.json merged into it, so one file per game carries
- *     everything the site shows: trophies, collectibles, DLC and patch notes
+ *     everything the site shows: trophies and collectibles
  * Curated lists are left alone when they already match PlayStation's names.
  *
  * Run by .github/workflows/psn-trackers.yml (daily + Run button). Needs FIREBASE_SERVICE_RAY.
@@ -23,7 +23,7 @@ const path = require("path");
 const GAMES_DIR = path.join(__dirname, "..", "public", "games");
 const COLLECTIBLES_DIR = path.join(__dirname, "..", "games", "data", "collectibles");
 const MIN_PLAYERS_FOR_NEW = Number(process.env.TRACKER_MIN_PLAYERS || 2);   // "games we played"
-const EXTRA_KEYS = ["collectibles", "dlc", "updates"];   // merged from the same source file
+const EXTRA_KEYS = ["tips", "dlc", "updates"];   // merged from the same source file
 
 const norm = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]/g, "");
 const slug = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]+/g, "") || "game";
@@ -98,19 +98,29 @@ function loadCollectibles() {
     return map;
 }
 
-/** pure: put collectibles, dlc and updates on the file, leaving the trophy data untouched */
+/** pure: how many items a collectible section stands for */
+function sectionCount(s) {
+    if (!s) return 0;
+    if (Number(s.total)) return Number(s.total);
+    return Array.isArray(s.items) ? s.items.length : 0;
+}
+
+/** pure: put collectibles, tips, dlc and updates on the file, leaving the trophy data untouched */
 function applyCollectibles(file, sources) {
     const src = sources[norm(file.gameId)] || sources[norm(file.game || file.title)];
     if (!src) return false;
     let changed = false;
-    const cats = Array.isArray(src.categories) ? src.categories : [];
-    if (cats.length && JSON.stringify(file.collectibles || null) !== JSON.stringify(cats)) {
-        file.collectibles = cats;
-        file.collectibles_total = cats.reduce((n, c) => n + (Number(c.count) || 0), 0);
-        changed = true;
+
+    const cols = src.collectibles;
+    if (cols && typeof cols === "object" && !Array.isArray(cols) && Object.keys(cols).length) {
+        if (JSON.stringify(file.collectibles || null) !== JSON.stringify(cols)) {
+            file.collectibles = cols;
+            file.collectibles_total = Object.values(cols).reduce((n, s) => n + sectionCount(s), 0);
+            changed = true;
+        }
     }
+
     for (const k of EXTRA_KEYS) {
-        if (k === "collectibles") continue;
         const v = src[k];
         if (!Array.isArray(v) || !v.length) continue;
         if (JSON.stringify(file[k] || null) === JSON.stringify(v)) continue;
@@ -132,20 +142,28 @@ function selfTest() {
     assert.deepStrictEqual([...commIdsOf({ platforms: { playstation: { commId: "npwr123_00" } } })], ["NPWR123_00"]);
     assert.strictEqual(toTrackerTrophy({ trophyId: 3, name: "D", detail: "x", type: "silver", groupId: "001" }, [{ trophyGroupId: "001", name: "DLC 1" }]).dlcGroup, "DLC 1");
 
-    const sources = { woth2: {
-        categories: [{ id: "records", name: "Records", count: 40 }],
-        dlc: [{ id: "pulsar-pack", name: "Pulsar Pack" }],
-        updates: [{ id: "1.5", title: "Update 1.5" }]
+    // collectibles are a dict of sections, like wildlands.json: one entry per collectible type
+    const sources = { farcry5: {
+        tips: ["buy the map after starting the mission"],
+        collectibles: {
+            vietnam_lighters: { quest_name: "Vietnam Lighters", total: 12, items: [{}, {}, {}] },
+            comic_books: { quest_name: "Comic Books", total: 12, items: [] },
+            baseball_cards: { quest_name: "Cougars Baseball Cards", total: 9, items_note: "not listed yet", items: [] }
+        },
+        dlc: [{ id: "pulsar-pack" }],
+        updates: [{ id: "1.6" }]
     } };
-    const f = { gameId: "woth2", trophies: [{ name: "A" }] };
+    const f = { gameId: "farcry5", trophies: [{ name: "A" }] };
     assert.strictEqual(applyCollectibles(f, sources), true);
-    assert.strictEqual(f.collectibles.length, 1);
-    assert.strictEqual(f.collectibles_total, 40);
-    assert.strictEqual(f.dlc[0].name, "Pulsar Pack");
-    assert.strictEqual(f.updates[0].title, "Update 1.5");
-    assert.strictEqual(f.trophies[0].name, "A");   // trophies untouched
+    assert.strictEqual(Object.keys(f.collectibles).length, 3);
+    assert.strictEqual(f.collectibles_total, 33);            // 12 + 12 + 9
+    assert.strictEqual(f.trophies[0].name, "A");              // trophies untouched
+    assert.deepStrictEqual(f.tips, ["buy the map after starting the mission"]);
     assert.strictEqual(applyCollectibles(f, sources), false);   // a second run changes nothing
     assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);
+    assert.strictEqual(sectionCount({ total: 5, items: [{}, {}] }), 5);
+    assert.strictEqual(sectionCount({ items: [{}, {}] }), 2);
+    assert.strictEqual(sectionCount(undefined), 0);
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -208,7 +226,7 @@ async function main() {
         const list = sk ? listOf(sk) : [];
         const act = decide(x.d, list);
         if (act !== "ok") { mergeTrophies(x.d, list); write(x, `${act === "fill" ? "added" : "replaced"} trophy list (${list.length})`); }
-        if (applyCollectibles(x.d, collectibleSets)) write(x, "added collectibles, dlc and updates");
+        if (applyCollectibles(x.d, collectibleSets)) write(x, `added collectibles (${Object.keys(x.d.collectibles || {}).length} sets, ${x.d.collectibles_total} items)`);
     }
 
     // new trackers for games 2+ crew members played
@@ -226,7 +244,7 @@ async function main() {
             platforms: { playstation: { commId: id, titleId: sk.titleId || sk.cusaId || undefined, conceptId: sk.conceptId || undefined } },
             image_url: sk.posterArt || undefined,
             overallProgress: 0,
-            collectible_notes: "Trophies come from the PlayStation list; collectibles, DLC and updates come from games/data/collectibles.",
+            collectible_notes: "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
             trophies: list
         };
         applyCollectibles(d, collectibleSets);
@@ -238,4 +256,4 @@ async function main() {
 if (process.argv.includes("--test")) selfTest();
 else main().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount };
