@@ -1,0 +1,22 @@
+{
+  "gameId": "woth2",
+  "game": "Way of the Hunter 2",
+  "note": "Merged into public/games/woth2.json by scripts/psn-game-trackers.js. Updates are topped up from Steam's official announcements by scripts/woth2-news.js (woth2-news.yml).",
+  "dlc": [
+    { "id": "season-one-pass", "name": "Season One Pass", "releaseDate": "2026-09-29", "note": "8 DLC packs, 2 of them free for the whole community.", "image": null },
+    { "id": "night-hunting-pack", "name": "Night Hunting Pack", "releaseDate": null, "note": "Included with the Standard Edition after the launch promotions.", "image": null },
+    { "id": "pulsar-pack", "name": "Pulsar Pack", "releaseDate": "2026-11-16", "free": true, "note": "Free Pulsar thermal and night vision optics: Thermion 3 LRF XT60, Thermion 2 XP50 PRO, Krypton 2 FXG50, Symbion LRF DXT50 and Telos XP50.", "videoUrl": "https://youtu.be/OkkRbsGkzEI", "image": null },
+    { "id": "bergara-pack", "name": "Bergara Pack", "releaseDate": "2026-11-26", "note": "Bergara Premier Elevate (7mm Remington Magnum), B-14 squared Crest Carbon (.300 Winchester Magnum) and Limited Edition Reserva (.375 H&H Magnum).", "videoUrl": "https://youtu.be/T6Pz839yXLg", "image": null },
+    { "id": "central-asia", "name": "Central Asia map", "releaseDate": null, "status": "teased", "note": "Teased for release around the end of 2026; not out yet.", "image": null }
+  ],
+  "updates": [
+    { "id": "1.1", "version": "212672", "date": "2026-10-01", "title": "Patch 1.1", "summary": "Gear and multiplayer fixes, inverted look settings, weather forecast in the menu, known issues list.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.2", "version": "213891", "date": "2026-10-08", "title": "Patch 1.2", "summary": "Selling items from Storage, new flashlight mode, tent and deployable fixes, dog pathing, mission fixes.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.3", "version": "215031", "date": "2026-10-15", "title": "Update 1.3", "summary": "HUD customisation, non-typical mule deer, hippo and crocodile fixes, taxidermy and performance fixes.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.4", "version": "217135", "date": "2026-10-28", "title": "Update 1.4", "summary": "Common impala in Kilimaya Reserve, taxidermy disappearing fixed with currency refunds, ballistics and shotgun tuning.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.4-hotfix", "version": null, "date": "2026-11-04", "title": "Update 1.4 hotfix", "summary": "Missing taxidermies placeable again and memory crash fixes on PS5 and PC.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.5", "version": "219541", "date": "2026-11-16", "title": "Update 1.5", "summary": "Pulsar Pack, non-typical mule deer spawns, trophy score and animal analysis fixes, multiplayer crash fixes, motion blur setting.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.5-hotfix", "version": null, "date": "2026-11-19", "title": "Update 1.5 hotfix", "summary": "Reserve infrastructure no longer reset after a multiplayer session; hunting map progress no longer carries over for now.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0" },
+    { "id": "1.6", "version": "221763", "date": "2026-12-01", "title": "Update 1.6", "summary": "Group spooking, kudu horn rework, footprint visibility, motion blur default, window mode crash fixes, Xbox cross-friend joins.", "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-6" }
+  ]
+}
