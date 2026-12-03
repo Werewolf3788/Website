@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google tag (G-JDNSLD3GFE) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-JDNSLD3GFE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-JDNSLD3GFE');
+</script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werewolf Wilds</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:#f1f5e9;font:18px/1.4 system-ui,sans-serif}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  .hud{position:fixed;z-index:3;text-shadow:0 1px 4px #000;pointer-events:none}
+  #info{left:18px;bottom:16px;font-size:1.1rem}
+  #hint{left:0;right:0;bottom:90px;text-align:center;font-weight:700;color:#ffe7a3}
+  #toast{left:0;right:0;top:12%;text-align:center;font-weight:800;font-size:1.3rem;color:#ffe7a3}
+  #map{right:16px;top:16px;width:min(22vw,260px);aspect-ratio:1;border-radius:50%;border:3px solid #fff5}
+  #cross{left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fffc;box-shadow:0 0 3px #000}
+  #scope{inset:0;display:none;background:radial-gradient(circle at center,transparent 0 36vh,#000 36.4vh)}
+  #scope:before,#scope:after{content:"";position:absolute;background:#000c}
+  #scope:before{left:50%;top:14vh;bottom:14vh;width:1px} #scope:after{top:50%;left:calc(50% - 36vh);right:calc(50% - 36vh);height:1px}
+  body.scoped #scope{display:block} body.scoped #cross{display:none}
+  #ov{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:#0008}
+  #ov.left{justify-content:flex-start;background:none}
+  #box{background:#172117f2;border:1px solid #ffffff22;border-radius:16px;padding:22px;width:min(92vw,720px);max-height:90vh;overflow:auto;box-sizing:border-box}
+  #ov.left #box{width:min(92vw,420px);margin-left:3vw}
+  #box h1,#box h2{margin:0 0 10px}
+  button,select{font:inherit;border-radius:10px;border:2px solid #47604a;background:#223322;color:#f1f5e9;padding:8px 14px;cursor:pointer}
+  button.main{background:#e8720c;border-color:#e8720c;color:#150b02;font-weight:800}
+  button:focus,select:focus{outline:3px solid #ffd25e}
+  .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  label{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:7px 0}
+  label select{min-width:190px}
+  table{border-collapse:collapse;width:100%} td{padding:6px 8px;border-top:1px solid #ffffff1f}
+  .muted{color:#a9b8a4;font-size:.9rem}
+  @media (min-width:1600px){body{font-size:21px}}
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<div id="scope" class="hud"></div>
+<div id="cross" class="hud"></div>
+<canvas id="map" class="hud" width="260" height="260"></canvas>
+<div id="info" class="hud"></div>
+<div id="hint" class="hud"></div>
+<div id="toast" class="hud" role="status"></div>
+<div id="ov"><div id="box"><h1>🐺 Werewolf Wilds</h1><div class="muted">Loading the forest…</div></div></div>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="mobile/js/common.js"></script>
+<script src="mobile/js/gamepad.js"></script>
+<script type="module" src="wilds.js"></script>
+</body>
+</html>
