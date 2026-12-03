@@ -525,10 +525,13 @@
   /* ---------- saving to GitHub (through ww-discord-auth) ---------- */
   var MINE = 'ww_overlay_studio_saves', BUILDER = location.origin + location.pathname;
   var saved = null, savedCode = '';      // { id, key, name } of the overlay being edited
-  function mine() { try { return JSON.parse(localStorage.getItem(MINE) || '[]'); } catch (e) { return []; } }
-  function setMine(list) { try { localStorage.setItem(MINE, JSON.stringify(list.slice(0, 50))); } catch (e) {} }
+  // Signed out: the list lives in this browser's localStorage. Signed in: it lives in Firebase
+  // (site/overlay_saves/{uid}) and only in memory here, so edit keys don't stay behind on shared browsers.
+  var cloudList = null;
+  function localMine() { try { return JSON.parse(localStorage.getItem(MINE) || '[]'); } catch (e) { return []; } }
+  function mine() { return cloudList ? cloudList.slice() : localMine(); }
+  function setMine(list) { list = list.slice(0, 50); if (cloudList) cloudList = list; else try { localStorage.setItem(MINE, JSON.stringify(list)); } catch (e) {} }
   function rememberSave(s) { s.at = Date.now(); var l = mine().filter(function (x) { return x.id !== s.id; }); l.unshift(s); setMine(l); renderMine(); cloudPut(s); }
-  // signed in: the list also lives in Firebase (site/overlay_saves/{uid}) so it shows on every device
   function cloudRef() { var W = window.WW, u = W && W.auth && W.auth.currentUser; return u && W.db ? W.db.ref('site/overlay_saves/' + u.uid) : null; }
   function cloudPut(s) {
     var r = cloudRef(); if (!r || !s.key) return;
@@ -538,18 +541,19 @@
     var r = cloudRef(); if (!r) return;
     r.once('value').then(function (snap) {
       var cloud = snap.val() || {}, byId = {};
-      mine().forEach(function (x) { byId[x.id] = x; });
-      Object.keys(cloud).forEach(function (id) {
-        var c = cloud[id] || {};
-        if (!byId[id] || (c.at || 0) >= (byId[id].at || 0)) byId[id] = { id: id, key: c.key, name: c.name, channel: c.channel, at: c.at || 0 };
+      Object.keys(cloud).forEach(function (id) { var c = cloud[id] || {}; byId[id] = { id: id, key: c.key, name: c.name, channel: c.channel, at: c.at || 0 }; });
+      // saves made signed out on this browser move into this account once (newer copy wins), then leave localStorage
+      localMine().forEach(function (x) {
+        if (!x || !x.id || !x.key) return;
+        if (!byId[x.id] || (x.at || 0) > (byId[x.id].at || 0)) { byId[x.id] = x; cloudPut(x); }
       });
-      var l = Object.keys(byId).map(function (id) { return byId[id]; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
-      l.forEach(function (x) { if (!cloud[x.id]) cloudPut(x); });   // saves made on this device before signing in
-      setMine(l); renderMine();
+      try { localStorage.removeItem(MINE); } catch (e) {}
+      cloudList = Object.keys(byId).map(function (id) { return byId[id]; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); }).slice(0, 50);
+      renderMine();
     }).catch(function (e) { console.warn('[overlay saves sync]', e); });
   }
   (function waitAuth(n) {   // ww-social.js (loaded by ww-shell.js) sets up WW.auth / WW.db
-    if (window.WW && WW.auth && WW.db) WW.auth.onAuthStateChanged(function (u) { if (u) syncMine(); });
+    if (window.WW && WW.auth && WW.db) WW.auth.onAuthStateChanged(function (u) { cloudList = null; renderMine(); if (u) syncMine(); });
     else if (n < 60) setTimeout(function () { waitAuth(n + 1); }, 500);
   })(0);
   function renderMine() {
