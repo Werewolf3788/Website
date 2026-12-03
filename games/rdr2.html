@@ -929,12 +929,12 @@
             var emailKey = user.email.replace(/@/g, '_at_').replace(/\./g, '_');
             // Universal.js saves under the member's friend code when they have one.
             var userKey = emailKey;
-            try {
-                var token = await user.getIdToken();
-                var r = await fetch('https://entertainment-71888-default-rtdb.firebaseio.com/users/' + encodeURIComponent(emailKey) + '/friend_code.json?auth=' + encodeURIComponent(token));
-                var code = r.ok ? await r.json() : null;
-                if (code) userKey = String(code);
-            } catch (e) {}
+            // A failed lookup aborts (caught below) rather than guessing the email key and treating it as an account switch.
+            var token = await user.getIdToken();
+            var r = await fetch('https://entertainment-71888-default-rtdb.firebaseio.com/users/' + encodeURIComponent(emailKey) + '/friend_code.json?auth=' + encodeURIComponent(token));
+            if (!r.ok) throw new Error('friend code lookup failed: HTTP ' + r.status);
+            var code = await r.json();
+            if (code) userKey = String(code);
             if (gen !== CLOUD.gen) return;   // signed out or restarted meanwhile
             var ref = firebase.firestore().collection('user').doc(userKey)
                 .collection('platform').doc('all').collection('game').doc('RDR2');
@@ -959,14 +959,14 @@
                 if (state.active === 'collector') renderPane();
                 if (!cloud || merged.length !== cloud.length) {
                     var ok = await cloudSave().then(function () { return true; }, function () { return false; });
-                    if (!ok || gen !== CLOUD.gen) {
-                        // Signed out or save refused: keep only this device's guest ticks, not the account's.
+                    if (gen !== CLOUD.gen) return;   // stale: sign-out already restored guest ticks, don't touch newer state
+                    if (!ok) {
+                        // Save refused: keep only this device's guest ticks, not the account's.
                         CLOUD.guest = null;
                         state.done = new Set(guest);
                         try { localStorage.setItem(STORE_KEY, JSON.stringify(guest)); } catch (e) {}
                         if (state.active === 'collector') renderPane();
-                        if (!ok) throw new Error('first save refused');
-                        return;
+                        throw new Error('first save refused');
                     }
                 }
                 CLOUD.guest = null;
