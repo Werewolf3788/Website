@@ -12,9 +12,12 @@
  *     everything the site shows: trophies and collectibles
  * Collectible sets already written by hand are never replaced: new sections are merged in
  * beside them, so a hand-built file is only ever added to, never overwritten.
+ * A source is matched by gameId first and only by game name when one file has that name,
+ * so two modes of one game (rdr2 Online vs reddeadredemption2 story) never mix.
  * Curated lists are left alone when they already match PlayStation's names.
  *
- * Run by .github/workflows/psn-trackers.yml (daily + Run button). Needs FIREBASE_SERVICE_RAY.
+ * Run by .github/workflows/psn-trackers.yml (daily + on data changes + Run button).
+ * It needs FIREBASE_SERVICE_RAY. Without it, only the self-test runs here.
  *   node scripts/psn-game-trackers.js            write files
  *   node scripts/psn-game-trackers.js --test     self-check only (no Firebase)
  */
@@ -81,10 +84,11 @@ function mergeTrophies(file, psnList) {
     return file;
 }
 
-/** game extras from games/data/collectibles/<key>.json, keyed by game id and by game name */
+/** game extras from games/data/collectibles/<key>.json: by gameId, and by game name for unique names */
 function loadCollectibles() {
-    const map = {};
-    if (!fs.existsSync(COLLECTIBLES_DIR)) return map;
+    const byId = {};
+    const byName = {};
+    if (!fs.existsSync(COLLECTIBLES_DIR)) return { byId, byName };
     for (const f of fs.readdirSync(COLLECTIBLES_DIR).filter((n) => n.endsWith(".json"))) {
         let d;
         try {
@@ -94,10 +98,10 @@ function loadCollectibles() {
             continue;
         }
         if (!d) continue;
-        map[norm(d.gameId || f.replace(/\.json$/, ""))] = d;
-        if (d.game) map[norm(d.game)] = d;
+        byId[norm(d.gameId || f.replace(/\.json$/, ""))] = d;
+        if (d.game) (byName[norm(d.game)] = byName[norm(d.game)] || []).push(d);
     }
-    return map;
+    return { byId, byName };
 }
 
 /** pure: how many items a collectible section stands for (`total`, old `count`, else items) */
@@ -133,9 +137,11 @@ function mergeSections(have, add) {
     return Object.assign({}, asSheet(have), asSheet(add));
 }
 
-/** pure: put collectibles, tips, dlc and updates on the file, leaving the trophy data untouched */
+/** pure: put collectibles, tips, dlc and updates on the file, leaving the trophy data untouched.
+ *  Pass the source under the file's own gameId (see sourceFor), never a shared game name. */
 function applyCollectibles(file, sources) {
-    const src = sources[norm(file.gameId)] || sources[norm(file.game || file.title)];
+    const key = norm(file.gameId);
+    const src = sources[key] || (Object.keys(sources).length === 1 ? Object.values(sources)[0] : null);
     if (!src) return false;
     let changed = false;
 
@@ -157,6 +163,17 @@ function applyCollectibles(file, sources) {
         changed = true;
     }
     return changed;
+}
+
+/** pure: which source belongs to one tracker file, or null when it is not safe to guess.
+ *  gameId first; the game name only when this is the only file with that name. */
+function sourceFor(file, files, sets) {
+    const byId = sets.byId[norm(file.gameId)];
+    if (byId) return byId;
+    const name = norm(file.game || file.title);
+    const same = files.filter((x) => norm(x.d.game || x.d.title) === name);
+    if (same.length > 1) return null;   // two modes share the name: the source must name its gameId
+    return (sets.byName[name] || [])[0] || null;
 }
 
 function selfTest() {
@@ -200,6 +217,13 @@ function selfTest() {
     assert.strictEqual(Object.keys(g.collectibles).length, 2);
     assert.strictEqual(g.collectibles_total, 17);
     assert.strictEqual(g.collectibles.golden_age.count, 5);         // hand-built entry untouched
+
+    // two modes with the same name never share a source, unless the source names its gameId
+    const files = [{ f: "rdr2.json", d: { game: "Red Dead Redemption 2", gameId: "RDR2" } }, { f: "reddeadredemption2.json", d: { game: "Red Dead Redemption 2", gameId: "reddeadredemption2" } }];
+    const sets = { byId: { reddeadredemption2: { gameId: "reddeadredemption2" } }, byName: { reddeadredemption2: [{ gameId: "reddeadredemption2" }] } };
+    assert.strictEqual(sourceFor(files[0].d, files, sets), null);            // Online: left alone
+    assert.strictEqual(sourceFor(files[1].d, files, sets).gameId, "reddeadredemption2");   // story: merged
+    assert.strictEqual(sourceFor({ game: "Ghost of Tsushima", gameId: "ghostoftsushima" }, files, sets), null);
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -262,7 +286,8 @@ async function main() {
         const list = sk ? listOf(sk) : [];
         const act = decide(x.d, list);
         if (act !== "ok") { mergeTrophies(x.d, list); write(x, `${act === "fill" ? "added" : "replaced"} trophy list (${list.length})`); }
-        if (applyCollectibles(x.d, collectibleSets)) write(x, `added collectibles (${Object.keys(x.d.collectibles || {}).length} sets, ${x.d.collectibles_total} items)`);
+        const src = sourceFor(x.d, files, collectibleSets);
+        if (src && applyCollectibles(x.d, { [norm(x.d.gameId)]: src })) write(x, `added collectibles (${Object.keys(x.d.collectibles || {}).length} sets, ${x.d.collectibles_total} items)`);
     }
 
     // new trackers for games 2+ crew members played
@@ -283,13 +308,15 @@ async function main() {
             collectible_notes: "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
             trophies: list
         };
-        applyCollectibles(d, collectibleSets);
+        applyCollectibles(d, { [norm(d.gameId)]: collectibleSets.byId[norm(d.gameId)] });
         write({ p: path.join(GAMES_DIR, `${key}.json`), f: `${key}.json`, d: JSON.parse(JSON.stringify(d)) }, `new tracker (${[...who].join(", ")})`);
     }
     console.log(`[trackers] done, ${changed} file(s) changed.`);
 }
 
-if (process.argv.includes("--test")) selfTest();
-else main().catch((e) => { console.error(e); process.exit(1); });
+if (require.main === module) {
+    if (process.argv.includes("--test")) selfTest();
+    else main().catch((e) => { console.error(e); process.exit(1); });
+}
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet, sourceFor };

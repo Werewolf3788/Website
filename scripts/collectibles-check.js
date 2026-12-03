@@ -1,10 +1,13 @@
 /* Is every collectible source actually on the site?
  *
  * Checks that each section in games/data/collectibles/<gameId>.json exists in the tracker
- * file it belongs to (public/games/<gameId>.json), and that every trophy a section says
- * it completes is really in that file's trophy list. Run after psn-game-trackers.js has
- * merged the sources, so it catches a source that never landed or a trophy name that
- * drifted, instead of the site quietly showing stale data.
+ * file with the SAME gameId (public/games/<gameId>.json), and that every trophy a section
+ * says it completes is really in that file's trophy list. Matching by gameId and never by
+ * game name is the point: Red Dead Online and the Red Dead story share a name, so a name
+ * match would check one game's data against the other.
+ *
+ * Run after psn-game-trackers.js has merged the sources, so it catches a source that never
+ * landed or a trophy name that drifted, instead of the site quietly showing stale data.
  *
  *   node scripts/collectibles-check.js      exits 1 if anything is missing
  */
@@ -20,11 +23,11 @@ const files = fs.readdirSync(GAMES_DIR).filter((f) => f.endsWith(".json")).map((
     try { return { f, d: JSON.parse(fs.readFileSync(path.join(GAMES_DIR, f), "utf8")) }; } catch (e) { return null; }
 }).filter(Boolean);
 
-const sources = [...new Set(Object.values(loadCollectibles()))];
+const { byId } = loadCollectibles();
 let problems = 0;
-for (const src of sources) {
-    const target = files.find((x) => norm(x.d.gameId) === norm(src.gameId) || norm(x.d.game) === norm(src.game));
-    if (!target) { console.log(`${src.gameId}: no tracker file to put its collectibles in`); problems++; continue; }
+for (const src of Object.values(byId)) {
+    const target = files.find((x) => norm(x.d.gameId) === norm(src.gameId));
+    if (!target) { console.log(`${src.gameId}: no tracker file with this gameId`); problems++; continue; }
     const have = target.d.collectibles || {};
     const haveKeys = Array.isArray(have) ? have.map((c) => c && (c.id || c.quest_name)).filter(Boolean) : Object.keys(have);
     const wantKeys = Array.isArray(src.collectibles) ? src.collectibles.map((c) => c && (c.id || c.quest_name)).filter(Boolean) : Object.keys(src.collectibles || {});
@@ -40,4 +43,4 @@ for (const src of sources) {
 }
 
 if (problems) { console.log(`collectibles check: ${problems} problem(s)`); process.exitCode = 1; }
-else console.log(`collectibles check: every source is on the site (${sources.length} game(s))`);
+else console.log(`collectibles check: every source is on the site (${Object.keys(byId).length} game(s))`);
