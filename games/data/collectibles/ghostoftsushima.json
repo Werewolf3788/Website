@@ -1,0 +1,205 @@
+{
+  "gameId": "ghostoftsushima",
+  "game": "Ghost of Tsushima",
+  "note": "Story-mode collectibles. The file already carries the Legends mode skill trees, and this source only adds the story sections beside them. Counts checked against PowerPyx, IGN and the in-game Collections menu; trophy links match the trophy names in public/games/ghostoftsushima.json. Base game plus Iki Island.",
+  "tips": [
+    "Collecting ticks are separate from the trophy requirements: 20 of the 40 Records and 20 of the 50 Mongol Artifacts are enough for the trophies.",
+    "Banners 1-34 come from liberating Mongol camps, so the campaign fills most of them on its own.",
+    "Every Hot Spring raises maximum health and every Bamboo Strike raises Resolve, so they are worth doing before a hard fight.",
+    "Shinto Shrines are climbing puzzles, and the grappling hook from the Iron Hook quest makes them much easier.",
+    "The Traveler's Attire makes Mongol Artifacts and Records glow, which turns a hunt into a walk.",
+    "Iki Island has its own collectibles and trophies, so they do not count toward the Tsushima ones."
+  ],
+  "collectibles": {
+    "sashimono_banners": {
+      "quest_name": "Sashimono Banners",
+      "region": "Tsushima",
+      "description": "All 80 Sashimono Banners. Banners 1-34 come from liberating Mongol camps; the rest are found across the island. Collecting them unlocks saddles for Jin's horse.",
+      "total": 80,
+      "items_note": "Per-banner spots are not listed yet; each camp you liberate drops its banner in the camp itself.",
+      "items": []
+    },
+    "records": {
+      "quest_name": "Records",
+      "region": "Tsushima",
+      "description": "All 40 Records, the personal accounts of the people of Tsushima, found in towns, settlements, shrines and Mongol camps. Only 20 are needed for the trophy.",
+      "total": 40,
+      "items_note": "Per-record spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Avid Reader", "note": "20 of the 40" }
+      ]
+    },
+    "mongol_artifacts": {
+      "quest_name": "Mongol Artifacts",
+      "region": "Tsushima",
+      "description": "All 50 Mongol Artifacts, mostly in Mongol camps and along patrol routes. Only 20 are needed for the trophy, and the Traveler's Attire marks the nearest one.",
+      "total": 50,
+      "items_note": "Per-artifact spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Know Your Enemy", "note": "20 of the 50" }
+      ]
+    },
+    "vanity_gear": {
+      "quest_name": "Vanity Gear",
+      "region": "Tsushima",
+      "description": "All 59 pieces of Vanity Gear: hats, masks, headbands and other purely cosmetic items found all over the island.",
+      "total": 59,
+      "items_note": "Per-item spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Slay", "note": "30 of the 59" }
+      ]
+    },
+    "hot_springs": {
+      "quest_name": "Hot Springs",
+      "region": "Tsushima",
+      "description": "All 18 Hot Springs, hidden in valleys and clearings across the three regions. Each one raises Jin's maximum health.",
+      "total": 18,
+      "items_note": "Per-spring spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Body, Mind, and Spirit", "note": "with Haiku, Inari Shrines and Bamboo Strikes" }
+      ]
+    },
+    "bamboo_strikes": {
+      "quest_name": "Bamboo Strikes",
+      "region": "Tsushima",
+      "description": "All 16 Bamboo Strikes, marked by a stand with cut stalks. Each one raises maximum Resolve.",
+      "total": 16,
+      "items_note": "Per-strike spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Body, Mind, and Spirit", "note": "with Hot Springs, Haiku and Inari Shrines" }
+      ]
+    },
+    "shinto_shrines": {
+      "quest_name": "Shinto Shrines",
+      "region": "Tsushima",
+      "description": "All 16 Shinto Shrines, climbing challenges up cliffs and rock faces. Reaching the shrine at the top earns a major charm.",
+      "total": 16,
+      "items_note": "Per-shrine spots are not listed yet; the grappling hook makes most of them much easier.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Favor of the Kami" }
+      ]
+    },
+    "lighthouses": {
+      "quest_name": "Lighthouses",
+      "region": "Tsushima",
+      "description": "All 8 Lighthouses around the island's coast. Lighting one reveals the nearby map area.",
+      "total": 8,
+      "items_note": "Per-lighthouse spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Light the Way" }
+      ]
+    },
+    "pillars_of_honor": {
+      "quest_name": "Pillars of Honor",
+      "region": "Tsushima",
+      "description": "All 23 Pillars of Honor, tall stone pillars scattered across the map. Bowing at one rewards a Sword Kit.",
+      "total": 23,
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Lost and Found", "note": "the first one is enough for the trophy" }
+      ]
+    },
+    "inari_shrines": {
+      "quest_name": "Inari Shrines (Fox Dens)",
+      "region": "Tsushima",
+      "description": "All 49 Inari Shrines, each found by following a fox from its den. Honouring one unlocks a charm slot.",
+      "total": 49,
+      "items_note": "Per-shrine spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Body, Mind, and Spirit", "note": "with Hot Springs, Haiku and Bamboo Strikes" }
+      ]
+    },
+    "haiku": {
+      "quest_name": "Haiku Spots",
+      "region": "Tsushima",
+      "description": "All 19 Haiku spots, quiet scenic places overlooking water, fields or ruins. Composing one earns a headband.",
+      "total": 19,
+      "items_note": "Per-spot spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Body, Mind, and Spirit", "note": "with Hot Springs, Inari Shrines and Bamboo Strikes" }
+      ]
+    },
+    "hidden_altars": {
+      "quest_name": "Hidden Altars",
+      "region": "Tsushima",
+      "description": "All 10 Hidden Altars, small shrines tucked away in out-of-the-way corners of the island.",
+      "total": 10,
+      "items_note": "Per-altar spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Honor the Unseen" }
+      ]
+    },
+    "singing_crickets": {
+      "quest_name": "Singing Crickets",
+      "region": "Tsushima",
+      "description": "All 20 Singing Crickets, usually in cemeteries and quiet spots. Each one teaches a new flute melody; five of them teach Lament of the Storm.",
+      "total": 20,
+      "items_note": "Per-cricket spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Dirge of the Fallen Forge", "note": "play Lament of the Storm at a friend's grave" }
+      ]
+    },
+    "duels": {
+      "quest_name": "Duels",
+      "region": "Tsushima",
+      "description": "All 25 Duels, marked by a straw dummy and a challenge letter.",
+      "total": 25,
+      "items_note": "Per-duel spots are not listed yet.",
+      "items": []
+    },
+    "iki_memories": {
+      "quest_name": "Memories of Your Father (Iki)",
+      "region": "Iki Island",
+      "description": "All 5 Memories of Your Father on Iki Island.",
+      "total": 5,
+      "items_note": "Per-memory spots are not listed yet.",
+      "items": []
+    },
+    "iki_animal_sanctuaries": {
+      "quest_name": "Animal Sanctuaries (Iki)",
+      "region": "Iki Island",
+      "description": "All 9 Animal Sanctuaries on Iki Island.",
+      "total": 9,
+      "items_note": "Per-sanctuary spots are not listed yet.",
+      "items": []
+    },
+    "iki_archery_challenges": {
+      "quest_name": "Archery Challenges (Iki)",
+      "region": "Iki Island",
+      "description": "All 8 Archery Challenges on Iki Island.",
+      "total": 8,
+      "items_note": "Per-challenge spots are not listed yet.",
+      "items": []
+    },
+    "iki_forgotten_shrines": {
+      "quest_name": "Forgotten Shrines (Iki)",
+      "region": "Iki Island",
+      "description": "All 3 Forgotten Shrines on Iki Island.",
+      "total": 3,
+      "items_note": "Per-shrine spots are not listed yet.",
+      "items": []
+    },
+    "iki_haiku": {
+      "quest_name": "Haiku Spots (Iki)",
+      "region": "Iki Island",
+      "description": "Iki Island's Haiku spots, needed with the Onsen, Shinto Shrines and Bamboo Strikes for the island trophy.",
+      "total": null,
+      "items_note": "The island's exact Haiku count is not verified yet, so no number is given rather than a guessed one.",
+      "items": [],
+      "trophy_completes": [
+        { "trophy": "Well-Rounded Warrior", "note": "with Iki Onsen, Shinto Shrines and Bamboo Strikes" }
+      ]
+    }
+  }
+}
