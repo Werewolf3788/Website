@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "generated": "2026-12-03",
+  "note": "Collectible sets for games in public/games. Counts cross-checked against PowerPyx, IGN and in-game trackers. image and videoUrl stay null until a verified asset exists; see COLLECTIBLES.md for the format.",
+  "games": {
+    "ghostoftsushima": {
+      "game": "Ghost of Tsushima",
+      "categories": [
+        { "id": "sashimono", "name": "Sashimono Banners", "count": 80, "type": "collectible", "where": "Mongol camps across Izuhara, Toyotama and Kamiagata; banners 1-34 come from liberating camps, the rest lie out in the open.", "howTo": "Liberate Mongol camps and search the campsites around them; each banner unlocks a new horse saddle.", "image": null, "videoUrl": null },
+        { "id": "records", "name": "Records", "count": 40, "type": "lore", "where": "Towns, settlements, shrines and Mongol camps island-wide.", "howTo": "Pick up glowing scrolls from tables, ledges and inside buildings and read them.", "image": null, "videoUrl": null },
+        { "id": "mongol-artifacts", "name": "Mongol Artifacts", "count": 50, "type": "lore", "where": "Mongol camps and patrol routes.", "howTo": "Wear the Traveler's Attire so collectibles glow, then pick each one up at Mongol camps.", "image": null, "videoUrl": null },
+        { "id": "vanity-gear", "name": "Vanity Gear", "count": 59, "type": "cosmetic", "where": "Everywhere: houses, camps, shrines and cliff ledges.", "howTo": "Pick up hats, masks and headbands to customise Jin's appearance.", "image": null, "videoUrl": null },
+        { "id": "hot-springs", "name": "Hot Springs", "count": 18, "type": "upgrade", "where": "Hidden in valleys and forest clearings in all three regions.", "howTo": "Bathe at each spring to raise maximum health.", "image": null, "videoUrl": null },
+        { "id": "bamboo-strikes", "name": "Bamboo Strikes", "count": 16, "type": "upgrade", "where": "Bamboo groves marked by a stand with cut stalks.", "howTo": "Slice the bamboo in one strike to raise maximum Resolve.", "image": null, "videoUrl": null },
+        { "id": "shinto-shrines", "name": "Shinto Shrines", "count": 16, "type": "upgrade", "where": "Climbing challenges up cliffs and rock faces.", "howTo": "Climb to the shrine at the top (the grappling hook helps) for a major charm.", "image": null, "videoUrl": null },
+        { "id": "lighthouses", "name": "Lighthouses", "count": 8, "type": "exploration", "where": "Coastal towers around the island.", "howTo": "Climb and light each one to reveal nearby map areas.", "image": null, "videoUrl": null },
+        { "id": "pillars-of-honor", "name": "Pillars of Honor", "count": 23, "type": "cosmetic", "where": "Tall stone pillars scattered across the map.", "howTo": "Bow at each pillar to receive a Sword Kit.", "image": null, "videoUrl": null },
+        { "id": "inari-shrines", "name": "Inari Shrines (Fox Dens)", "count": 49, "type": "upgrade", "where": "Fox dens in forests and hills.", "howTo": "Follow each fox to its shrine and honour it to unlock charm slots.", "image": null, "videoUrl": null },
+        { "id": "haiku", "name": "Haiku Spots", "count": 19, "type": "cosmetic", "where": "Quiet scenic spots overlooking water, fields or ruins.", "howTo": "Compose a haiku to earn a headband.", "image": null, "videoUrl": null },
+        { "id": "duels", "name": "Duels", "count": 25, "type": "combat", "where": "Marked by a straw dummy and a challenge letter.", "howTo": "Win the duel for rewards and gear.", "image": null, "videoUrl": null },
+        { "id": "hidden-altars", "name": "Hidden Altars", "count": 10, "type": "collectible", "where": "Small shrines hidden in out-of-the-way corners.", "howTo": "Leave an offering at each altar.", "image": null, "videoUrl": null },
+        { "id": "singing-crickets", "name": "Singing Crickets", "count": 20, "type": "collectible", "where": "Often in cemeteries and quiet nature spots.", "howTo": "Catch them to learn new flute melodies; five teach Lament of the Storm.", "image": null, "videoUrl": null },
+        { "id": "iki-animal-sanctuaries", "name": "Animal Sanctuaries (Iki)", "count": 9, "type": "collectible", "where": "Iki Island only.", "howTo": "Complete each animal sanctuary trial.", "image": null, "videoUrl": null },
+        { "id": "iki-archery-challenges", "name": "Archery Challenges (Iki)", "count": 8, "type": "challenge", "where": "Iki Island only.", "howTo": "Hit every target in the timed archery trial.", "image": null, "videoUrl": null },
+        { "id": "iki-memories", "name": "Memories of Your Father (Iki)", "count": 5, "type": "lore", "where": "Iki Island only.", "howTo": "Find each memory to fill in Jin's backstory.", "image": null, "videoUrl": null },
+        { "id": "iki-forgotten-shrines", "name": "Forgotten Shrines (Iki)", "count": 3, "type": "exploration", "where": "Iki Island only.", "howTo": "Locate and honour each forgotten shrine.", "image": null, "videoUrl": null },
+        { "id": "iki-shrine-of-ash", "name": "Shrine of Ash (Iki)", "count": 1, "type": "exploration", "where": "Iki Island.", "howTo": "Solve the shrine puzzle.", "image": null, "videoUrl": null },
+        { "id": "iki-shrine-in-shadow", "name": "Shrine in Shadow (Iki)", "count": 1, "type": "exploration", "where": "Iki Island.", "howTo": "Solve the shrine puzzle.", "image": null, "videoUrl": null }
+      ]
+    },
+    "horizonzerodawn": {
+      "game": "Horizon Zero Dawn",
+      "categories": [
+        { "id": "metal-flowers", "name": "Metal Flowers", "count": 30, "type": "collectible", "where": "Metal plants with a purple icon, in all base-game regions.", "howTo": "Interact with each flower to pick it up; buy the map from a Meridian merchant to reveal them.", "image": null, "videoUrl": null },
+        { "id": "ancient-vessels", "name": "Ancient Vessels", "count": 12, "type": "collectible", "where": "Old Ones ruins, inside purple-marked piles of Ancient Debris.", "howTo": "Hold to search the debris pile and take the vessel.", "image": null, "videoUrl": null },
+        { "id": "banuk-figures", "name": "Banuk Figures", "count": 6, "type": "collectible", "where": "Typically at the end of long climbing or traversal challenges.", "howTo": "Follow the trail markings and platform up to the figurine.", "image": null, "videoUrl": null },
+        { "id": "vantages", "name": "Vantage Datapoints", "count": 12, "type": "lore", "where": "High, hard-to-reach spots with a glowing V marker.", "howTo": "Climb up and scan the datapoint with your Focus.", "image": null, "videoUrl": null },
+        { "id": "power-cells", "name": "Power Cells", "count": 5, "type": "upgrade", "where": "Inside story areas and ruins, spread across the map.", "howTo": "Collect all five, then return to the bunker in All-Mother Mountain for the Shield-Weaver armor.", "image": null, "videoUrl": null },
+        { "id": "grazer-dummies", "name": "Grazer Training Dummies", "count": 23, "type": "collectible", "where": "Not marked in game; look around Nora and Carja settlements and hunting grounds.", "howTo": "Destroy each dummy by attacking it.", "image": null, "videoUrl": null },
+        { "id": "cauldrons", "name": "Cauldrons", "count": 4, "type": "exploration", "where": "Hidden entrances in cliffs and mountains.", "howTo": "Clear the machines inside and override the core to unlock machine overrides.", "image": null, "videoUrl": null },
+        { "id": "tallnecks", "name": "Tallnecks", "count": 5, "type": "exploration", "where": "Base game (a sixth is added in The Frozen Wilds).", "howTo": "Climb the Tallneck and override it to reveal map areas.", "image": null, "videoUrl": null },
+        { "id": "fw-pigments", "name": "Pigments (Frozen Wilds)", "count": 9, "type": "collectible", "where": "The Cut, in tall leaky rocks near pools and geysers.", "howTo": "Climb up to each pigment as Aloy.", "image": null, "videoUrl": null },
+        { "id": "fw-animal-figurines", "name": "Animal Figurines (Frozen Wilds)", "count": 6, "type": "collectible", "where": "The Cut, with Enjuk the merchant nearby.", "howTo": "Pick up each figurine and trade them to Enjuk.", "image": null, "videoUrl": null }
+      ]
+    },
+    "farcry5": {
+      "game": "Far Cry 5",
+      "categories": [
+        { "id": "whiskey-casks", "name": "Whiskey Barrels", "count": 15, "type": "collectible", "where": "All underwater in Silver Lake, which touches all three regions.", "howTo": "Buy the Human Fish perk for diving, then swim down and collect each barrel.", "image": null, "videoUrl": null },
+        { "id": "vietnam-lighters", "name": "Vietnam Lighters", "count": 12, "type": "collectible", "where": "All inside bunkers across John's, Faith's and Jacob's regions.", "howTo": "Start What They Carried from Wendell Redler east of Fall's End, then check each bunker.", "image": null, "videoUrl": null },
+        { "id": "comic-books", "name": "Comic Books", "count": 12, "type": "collectible", "where": "Houses and shops in every region.", "howTo": "Start Golden Age Nostalgia with Nadine Abercrombie, then buy the comic map for $1200.", "image": null, "videoUrl": null },
+        { "id": "bobbleheads", "name": "Cheeseburger Bobbleheads", "count": 10, "type": "collectible", "where": "All over Hope County, often in houses and shops.", "howTo": "Talk to Dave Fowler at Fowler's Retreat to start the mission, then buy the map.", "image": null, "videoUrl": null },
+        { "id": "baseball-cards", "name": "Cougars Baseball Cards", "count": 9, "type": "collectible", "where": "Jacob's Whitetail Mountains region only.", "howTo": "Talk to George at the Oberlin Picnic Area to start Grand Slam.", "image": null, "videoUrl": null },
+        { "id": "vinyl-crates", "name": "Vinyl Crates", "count": 10, "type": "collectible", "where": "Jacob's Whitetail Mountains region only.", "howTo": "Start the mission with Wheaty at the Wolf's Den after Gearing Up.", "image": null, "videoUrl": null },
+        { "id": "prepper-stashes", "name": "Prepper Stashes", "count": 28, "type": "mission", "where": "12 in Holland Valley, the rest spread across the other regions.", "howTo": "Read the notes and puzzle out the entrance; webbing into safes needs the Lockpicking or Blowtorch perk.", "image": null, "videoUrl": null },
+        { "id": "cult-properties", "name": "Cult Properties", "count": 42, "type": "destructible", "where": "Silos, beacons and shrines across all three regions.", "howTo": "Destroy each with explosives or gunfire.", "image": null, "videoUrl": null }
+      ]
+    },
+    "rdr2": {
+      "game": "Red Dead Redemption 2",
+      "categories": [
+        { "id": "dreamcatchers", "name": "Dreamcatchers", "count": 20, "type": "collectible", "where": "Hanging in trees across all five states.", "howTo": "Shoot or pluck each one from the branches; they are map pickups, not quest items.", "image": null, "videoUrl": null },
+        { "id": "dinosaur-bones", "name": "Dinosaur Bones", "count": 30, "type": "collectible", "where": "Cliffs, riverbeds, caves and open ground; New Austin sites only open in the Epilogue.", "howTo": "Start A Test of Faith with Deborah MacGuiness near Horseshoe Overlook, then mail the locations.", "image": null, "videoUrl": null },
+        { "id": "rock-carvings", "name": "Rock Carvings", "count": 10, "type": "collectible", "where": "Carved into rock faces around the map.", "howTo": "Find each carving and report back to Francis Sinclair for the story reward.", "image": null, "videoUrl": null },
+        { "id": "cigarette-cards", "name": "Cigarette Cards", "count": 144, "type": "collectible", "where": "Fixed pickups plus random Premium Cigarette packs; 12 themed sets of 12.", "howTo": "Buy or loot premium cigarettes, then mail completed sets from a Post Office.", "image": null, "videoUrl": null },
+        { "id": "graves", "name": "Graves", "count": 9, "type": "collectible", "where": "Story-area gravesites; only after the main story.", "howTo": "Visit and pay respects at each of the nine fallen companions' graves.", "image": null, "videoUrl": null },
+        { "id": "legendary-fish", "name": "Legendary Fish", "count": 13, "type": "legendary", "where": "Rivers and lakes; A Fisher of Fish starts in Chapter 3.", "howTo": "Catch each with the right special lure and mail the record to Jeremy Gill.", "image": null, "videoUrl": null },
+        { "id": "legendary-animals", "name": "Legendary Animals", "count": 16, "type": "legendary", "where": "Each has its own territory; follow the clue trail to find it.", "howTo": "Track the clues, take it down and skin it for a pelt the Trapper uses.", "image": null, "videoUrl": null },
+        { "id": "hunting-requests", "name": "Hunting Requests", "count": 5, "type": "collectible", "where": "Posted on train station notice boards.", "howTo": "Mail the requested perfect carcasses to complete It's Art.", "image": null, "videoUrl": null },
+        { "id": "points-of-interest", "name": "Points of Interest", "count": 57, "type": "exploration", "where": "Landmarks and curiosities across the world; sources count between 57 and 124.", "howTo": "Only one is needed for 100 percent completion.", "image": null, "videoUrl": null },
+        { "id": "treasure-hunts", "name": "Treasure Maps and Hunts", "count": 9, "type": "treasure", "where": "Map chains spread across the states.", "howTo": "Follow each map chain to its gold bars.", "image": null, "videoUrl": null }
+      ]
+    }
+  }
+}
