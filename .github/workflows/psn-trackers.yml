@@ -8,6 +8,10 @@
 #   - whenever a collectibles source or this script changes (a data edit lands on the site
 #     without waiting for the next morning)
 #   - when the Way of the Hunter 2 news workflow finds a new official announcement
+#
+# Every raw games/data/*_data.json is turned into a collectibles source first, so a new
+# game data file becomes a collectibles list on the site without anyone writing a source by
+# hand. A game with a source but no tracker file gets a page of its own.
 name: Game trackers from PlayStation
 
 on:
@@ -17,9 +21,10 @@ on:
   push:
     branches: [main]
     paths:
-      - 'games/data/collectibles/**'
+      - 'games/data/**'
       - 'scripts/psn-game-trackers.js'
       - 'scripts/collectibles-check.js'
+      - 'scripts/collectibles-from-data.js'
       - '.github/workflows/psn-trackers.yml'
 
 permissions:
@@ -42,6 +47,9 @@ jobs:
           node-version: '22'
       - run: npm install --no-save firebase-admin
       - run: node scripts/psn-game-trackers.js --test
+      - run: node scripts/collectibles-from-data.js --test
+      - name: Turn raw game data into collectibles sources
+        run: node scripts/collectibles-from-data.js
       - name: Update tracker files
         env:
           FIREBASE_SERVICE_RAY: ${{ secrets.FIREBASE_SERVICE_RAY }}
@@ -52,7 +60,7 @@ jobs:
         run: |
           git config user.name "Werewolf3788-Bot"
           git config user.email "werewolf3788-bot@users.noreply.github.com"
-          git add public/games/
+          git add public/games/ games/data/collectibles/
           if git diff --cached --quiet; then echo "No tracker changes."; exit 0; fi
           git commit -m "Game trackers from PlayStation trophy lists"
           git pull --rebase origin main
