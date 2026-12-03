@@ -108,16 +108,25 @@ function sectionCount(s) {
     return Array.isArray(s.items) ? s.items.length : 0;
 }
 
+/** pure: a collectibles value as a dict of sections, converting the old list of categories too */
+function asSheet(cols) {
+    if (!cols) return {};
+    if (!Array.isArray(cols)) return cols;
+    const out = {};
+    for (const c of cols) if (c && (c.id || c.quest_name)) out[slug(c.id || c.quest_name)] = c;
+    return out;
+}
+
 /** pure: the sections of a collectibles value, whether a dict of sets or the old list of categories */
 function sectionList(cols) {
-    if (!cols) return [];
-    return Array.isArray(cols) ? cols : Object.values(cols).filter(Boolean);
+    return Object.values(asSheet(cols)).filter(Boolean);
 }
 
 /** pure: union two collectibles values, so a set already written by hand is never replaced */
 function mergeSections(have, add) {
-    if (Array.isArray(have) || Array.isArray(add)) return [].concat(have || [], add || []).filter(Boolean);
-    return Object.assign({}, have || {}, add || {});
+    if (!have) return add || {};
+    if (!add) return have;
+    return Object.assign({}, asSheet(have), asSheet(add));
 }
 
 /** pure: put collectibles, tips, dlc and updates on the file, leaving the trophy data untouched */
@@ -181,11 +190,12 @@ function selfTest() {
     assert.strictEqual(sectionCount({ items: [{}, {}] }), 2);
     assert.strictEqual(sectionCount(undefined), 0);
 
-    // a hand-built list is kept too
+    // a hand-built list is kept too, and list + dict become one dict of sections
     const g = { gameId: "farcry5", collectibles: [{ id: "golden_age", count: 5 }] };
-    assert.strictEqual(applyCollectibles(g, { farcry5: { collectibles: [{ id: "comics", count: 12 }] } }), true);
-    assert.strictEqual(g.collectibles.length, 2);
+    assert.strictEqual(applyCollectibles(g, { farcry5: { collectibles: { comic_books: { total: 12, items: [] } } } }), true);
+    assert.strictEqual(Object.keys(g.collectibles).length, 2);
     assert.strictEqual(g.collectibles_total, 17);
+    assert.strictEqual(g.collectibles.golden_age.count, 5);         // hand-built entry untouched
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -278,4 +288,4 @@ async function main() {
 if (process.argv.includes("--test")) selfTest();
 else main().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet };
