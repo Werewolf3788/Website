@@ -10,7 +10,8 @@
  *   - a file gets the collectibles, tips, dlc list and update history from
  *     games/data/collectibles/<key>.json merged into it, so one file per game carries
  *     everything the site shows: trophies and collectibles
- *   - a file with collectibles but no total gets its collectibles_total counted
+ *   - a collectibles source with no page of its own gets one, so a game appears even before
+ *     anyone has earned a trophy in it
  * Collectible sets already written by hand are never replaced: new sections are merged in
  * beside them, so a hand-built file is only ever added to, never overwritten.
  * A source is matched by gameId first and only by game name when one file has that name,
@@ -28,7 +29,7 @@ const path = require("path");
 
 const GAMES_DIR = path.join(__dirname, "..", "public", "games");
 const COLLECTIBLES_DIR = path.join(__dirname, "..", "games", "data", "collectibles");
-const MIN_PLAYERS_FOR_NEW = Number(process.env.TRACKER_MIN_PLAYERS || 2);   // "games we played"
+const MIN_PLAYERS_FOR_NEW = Number(process.env.TRACKER_MIN_PLAYERS || 1);   // every game a crew member played
 const EXTRA_KEYS = ["tips", "dlc", "updates"];   // merged from the same source file
 
 const norm = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]/g, "");
@@ -175,8 +176,7 @@ function countTotal(file) {
     const list = sectionList(file.collectibles);
     if (!list.length) return false;
     const total = list.reduce((n, s) => n + sectionCount(s), 0);
-    if (!total || Number(file.collectibles_total) === total) return false;
-    if (Number(file.collectibles_total)) return false;   // a total someone set by hand is kept
+    if (!total || Number(file.collectibles_total)) return false;
     file.collectibles_total = total;
     return true;
 }
@@ -318,7 +318,7 @@ async function main() {
         if (countTotal(x.d)) write(x, `counted collectibles (${x.d.collectibles_total} items)`);
     }
 
-    // new trackers for games 2+ crew members played
+    // new trackers for games a crew member played
     const taken = new Set(files.map((x) => x.f.replace(/\.json$/, "")));
     for (const [id, who] of Object.entries(playedBy)) {
         if (known.has(id) || who.size < MIN_PLAYERS_FOR_NEW) continue;
@@ -340,6 +340,22 @@ async function main() {
         if (own) applyCollectibles(d, { [norm(d.gameId)]: own });
         write({ p: path.join(GAMES_DIR, `${key}.json`), f: `${key}.json`, d: JSON.parse(JSON.stringify(d)) }, `new tracker (${[...who].join(", ")})`);
     }
+
+    // a collectibles source with no page of its own gets one, so the game is on the site
+    const havePage = new Set(files.map((x) => norm(x.d.gameId)));
+    for (const src of Object.values(collectibleSets.byId)) {
+        const key = norm(src.gameId);
+        if (!key || havePage.has(key)) continue;
+        const d = {
+            schema_version: 1, game: src.game, gameId: slug(src.gameId),
+            note: "Collectibles only so far. The trophy list is filled in automatically once the PSN sync has the game.",
+            collectibles: {}, collectibles_total: 0
+        };
+        applyCollectibles(d, { [key]: src });
+        havePage.add(key);
+        write({ p: path.join(GAMES_DIR, `${slug(src.gameId)}.json`), f: `${slug(src.gameId)}.json`, d }, "new page from a collectibles source");
+    }
+
     console.log(`[trackers] done, ${changed} file(s) changed.`);
 }
 
