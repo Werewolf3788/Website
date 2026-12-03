@@ -35,7 +35,27 @@ try {
     psnReady = firebase.auth(appP).signInAnonymously().catch(() => {});
 } catch (e) { console.warn('[PSN project]', e); }
 // Read a player's trophy progress for one game; tries the exact name, then any case.
+// A game can have a separate PS4 trophy list; merge it with the main one so either version counts.
+function mergePsnProgress(maps) {
+    const out = {};
+    maps.filter(Boolean).forEach(m => (Array.isArray(m) ? [...m.entries()] : Object.entries(m)).forEach(([k, t]) => {
+        if (!t) return;
+        const id = t.trophyId !== undefined ? t.trophyId : k, o = out[id];
+        if (!o || (!o.earned && (t.earned || (t.currentValue || 0) > (o.currentValue || 0)))) out[id] = t;
+    }));
+    return Object.keys(out).length ? out : null;
+}
+function psnCommIds(commId) {
+    const ps4 = window.appState?.gameData?.platforms?.playstation?.ps4?.commId;
+    return [...new Set([commId, commId === ACTIVE_COMM_ID ? ps4 : null].filter(Boolean))];
+}
 async function readPsnProgress(tag, commId) {
+    return mergePsnProgress(await Promise.all(psnCommIds(commId).map(c => readOnePsnList(tag, c))));
+}
+function trophyWhen(ts) {
+    return ts ? new Date(ts).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+}
+async function readOnePsnList(tag, commId) {
     if (!tag || !commId) return null;
     const dbs = [psnRtdb, rtdb].filter(Boolean);
     await psnReady;
@@ -714,6 +734,7 @@ window.appState.saveProgress = function(onlyFields) {
 let liveSaveUnsub = null, livePsnUnsubs = [], lastUserInput = 0, liveApplyTimer = null, livePsnTimer = null;
 ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { lastUserInput = Date.now(); }, { passive: true, capture: true }));
 function stopLiveSync() {
+    if (window.appState) window.appState.psnTimes = {};
     if (liveSaveUnsub) { try { liveSaveUnsub(); } catch (e) {} liveSaveUnsub = null; }
     livePsnUnsubs.forEach(u => { try { u(); } catch (e) {} }); livePsnUnsubs = [];
 }
@@ -738,8 +759,8 @@ function startLivePsn(st) {
     if (!st.psnGamertag || !ACTIVE_COMM_ID || st.platform !== 'ps') return;
     const db = psnRtdb || rtdb; if (!db) return;
     const tags = [...new Set([String(st.psnGamertag).trim(), String(st.psnGamertag).trim().toLowerCase()])];
-    tags.forEach(t => {
-        const ref = db.ref(`/psn/gamertags/${t}/liveTrophyProgress/${ACTIVE_COMM_ID}`);
+    tags.flatMap(t => psnCommIds(ACTIVE_COMM_ID).map(c => [t, c])).forEach(([t, c]) => {
+        const ref = db.ref(`/psn/gamertags/${t}/liveTrophyProgress/${c}`);
         let first = true;
         const cb = () => { if (first) { first = false; return; } clearTimeout(livePsnTimer); livePsnTimer = setTimeout(() => autoCheckUserPsnTrophies(), 800); };
         ref.on('value', cb, () => {});
@@ -959,6 +980,14 @@ window.appState.applyStateToUI = function() {
         const max = t.progressTarget || 100, v = t.progressTarget ? (t.progressValue || 0) : Math.round(t.progressRate || 0);
         el.innerHTML = `🎮 PSN progress: ${t.progressTarget ? `${fmtNum(v)}/${fmtNum(max)}` : `${v}%`}` + meterHtml(max - v, max, '').replace(/^<span class="wm-num[^>]*>.*?<\/span>/, '');
         el.hidden = false;
+    });
+    // when each trophy was earned (PlayStation save only)
+    document.querySelectorAll('.game-item-card[data-type="trophy"]').forEach(el => {
+        const ts = this.platform === 'ps' && this.trophies[el.dataset.id]?.earned && this.psnTimes?.[el.dataset.id];
+        let row = el.querySelector(':scope > .trophy-when');
+        if (!ts) { if (row) row.remove(); return; }
+        if (!row) { row = document.createElement('div'); row.className = 'trophy-when'; row.style.cssText = 'font-size:0.72rem;color:#94a3b8;margin-top:4px;'; el.appendChild(row); }
+        row.textContent = `🏆 Earned ${trophyWhen(ts)}`;
     });
     // trophies that complete a mission (any game) tick that mission
     const tl = this.gameData ? trophyLinks(this.gameData) : {};
@@ -1528,7 +1557,7 @@ window.appState.syncFriendsProgress = async function() {
             const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), this.platform, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
             const save = await readFriendSave([...new Set([code, userKey].filter(Boolean))], plats, gameName);
             const psnTag = profile.psn_username || fObj.psn_username || '';
-            const psnEarned = [], trophyProg = {};
+            const psnEarned = [], trophyProg = {}, psnTimes = {};
             let psnRank = null;
             const friendPlat = save ? save.platform : (plats[0] || '');   // keep each friend's platforms apart too
             if (psnTag && ACTIVE_COMM_ID && friendPlat === 'ps') {
@@ -1539,7 +1568,7 @@ window.appState.syncFriendsProgress = async function() {
                     entries.forEach(([tId, t]) => {
                         if (!t) return;
                         const id = t.trophyId !== undefined ? t.trophyId : tId;
-                        if (t.earned === true || t.isEarned === true) psnEarned.push(`trophy_${this.gameId}_${id}`);
+                        if (t.earned === true || t.isEarned === true) { psnEarned.push(`trophy_${this.gameId}_${id}`); psnTimes[`trophy_${this.gameId}_${id}`] = t.timestamp; }
                         else { const cur = Number(t.currentValue ?? t.trophyProgress ?? 0) || 0, tgt = Number(t.targetValue ?? 0) || 0; if (cur > 0) trophyProg[`trophy_${this.gameId}_${id}`] = tgt ? `${fmtNum(cur)}/${fmtNum(tgt)}` : `${Math.round(Number(t.progressRate) || 0)}%`; }
                         if (crf && String(id) === String(crf.trophyId)) psnRank = (t.earned === true || t.isEarned === true) ? crf.max : Number(t.currentValue ?? t.trophyProgress ?? 0) || null;
                     });
@@ -1576,7 +1605,7 @@ window.appState.syncFriendsProgress = async function() {
             return {
                 code, userKey, name, avatar, nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
                 platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
-                done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data,
+                done, ribbons, medalProg, rankProg, trophyProg, psnTimes, rank, save: save && save.data,
                 // kept so a live Firestore update can recompute done/ribbons without re-running
                 // the whole friend fetch (RTDB lookups + PSN) again
                 saveDocKey: save && save.key, psnEarnedList: psnEarned
@@ -1770,7 +1799,7 @@ function applyFriendMarks() {
             const goal = Number(card.getAttribute('data-goal')) || 0;
             html = list.filter(f => f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
-        } else html = list.filter(f => f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor))).map(f => friendBadge(f, isRibbon ? `×${f.ribbons[id] || 0}` : '')).join('')
+        } else html = list.filter(f => f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor))).map(f => friendBadge(f, isRibbon ? `×${f.ribbons[id] || 0}` : trophyWhen(f.psnTimes?.[id]))).join('')
             // Skill cards: friends who have this skill's bonus medal (★).
             + list.filter(f => f.done.has('bonus:' + id)).map(f => friendBadge(f, '★ medal', true)).join('')
             // Skills a friend has partly ranked up (e.g. Battery rank 2 of 4).
@@ -1995,6 +2024,8 @@ async function autoCheckUserPsnTrophies() {
 
         if (liveTrophies && (Array.isArray(liveTrophies) || typeof liveTrophies === 'object')) {
             let stateModified = false;
+            appState.psnTimes = {};
+            Object.values(liveTrophies).forEach(t => { if (t.earned && t.timestamp) appState.psnTimes[`trophy_${appState.gameId}_${t.trophyId}`] = t.timestamp; });
             const trophyEntries = Array.isArray(liveTrophies) ? liveTrophies.entries() : Object.entries(liveTrophies);
 
             for (const [tId, tObj] of trophyEntries) {
@@ -2039,6 +2070,7 @@ async function autoCheckUserPsnTrophies() {
             const byId = {};
             for (const [tId, tObj] of (Array.isArray(liveTrophies) ? liveTrophies.entries() : Object.entries(liveTrophies))) { if (tObj) byId[String(tObj.trophyId !== undefined ? tObj.trophyId : tId)] = tObj; }
             if (applyPsnToMedals(byId)) stateModified = true;
+            if (!stateModified) appState.applyStateToUI();   // still show the earned times
             if (stateModified) {
                 appState.applyStateToUI();
                 appState.saveProgress(['trophies', 'medals', 'trophies_earned', 'trophies_total', 'trophies_percent', 'campaignRank', 'campaignRankSource']);
