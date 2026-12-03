@@ -165,7 +165,7 @@
             <li>Under <b>Device specifications</b>, click <b>Copy</b>.</li>
             <li>Click in the box below and press <b>Ctrl + V</b>.</li>
           </ol>
-          That fills in your processor and RAM. It doesn't include the graphics card, so use the Detect button below for that.
+          That fills in your processor and RAM, and your graphics card if Windows lists it there. If it doesn't, use the Detect button below.
           <p><b>On Linux</b></p>
           <ol>
             <li>Open a <b>Terminal</b> (often <b>Ctrl + Alt + T</b>).</li>
@@ -300,22 +300,88 @@ function findPart(list, text) {
   }
   return best;
 }
-function findGpu(text) { return findPart(GPUS, text); }
-/* a card that isn't in the list (new or rare): fall back to the nearest model number in the same family, e.g. RTX 5050 -> RTX 5060 */
-const GPU_MODEL = /\b(rtx|gtx|rx|arc)\s*([a-z]?)(\d{3,4})\b/;
-function nearestGpu(text) {
-  const m = String(text).toLowerCase().replace(/\((?:r|tm)\)/g, " ").match(GPU_MODEL);
-  if (!m) return null;
-  let best = null, bd = Infinity;
-  for (const g of GPUS) {
-    const gm = g.n.toLowerCase().match(GPU_MODEL);
-    if (!gm || gm[1] !== m[1] || gm[2] !== m[2] || /laptop/i.test(g.n)) continue;
-    const d = Math.abs(+gm[3] - +m[3]);
-    if (d < bd || (d === bd && g.n.length < best.n.length)) { bd = d; best = g; }
-  }
-  return best;
+/* ---------- any PC can be read: parts that aren't in data.json are named from the text and given an estimated score ---------- */
+const tidy = (t) => String(t || "").replace(/\((?:r|tm|c)\)/gi, " ").replace(/ /g, " ").replace(/[ \t]+/g, " ");
+const pick = (list, n) => (list.find(x => x.n === n) || {});
+
+/* the value beside a label such as "Processor", "Graphics card", "Card name:", "Model name:" */
+function labelled(text, labels) {
+  const m = tidy(text).match(new RegExp("(?:^|\\n|\\s)(?:" + labels + ")(?: ?:| |\\t)+([^\\n]+)", "i"));
+  if (!m) return "";
+  return m[1].split(/\s(?:installed ram|installed|graphics card|storage|device id|product id|system type|pen and touch|memory)\b|\(|\s@\s/i)[0].trim().slice(0, 60);
 }
-function findCpu(text) { return findPart(CPUS, text); }
+
+/* shortcut: scores below are rules of thumb by model family, add the part to data.json when it needs to be exact */
+const CPU_NAME = /\b(?:core ultra [3579] \d{3}[a-z]{0,2}|core [357] \d{3}[a-z]{0,2}|i[3579][- ]?\d{3,5}[a-z]{0,2}\d?|ryzen(?: ai)? [3579](?: pro)? (?:hx )?\d{3,4}[a-z0-9]{0,3}|threadripper[^\n,@(]{0,12}|xeon[^\n,@(]{0,18}|(?:pentium|celeron|athlon|atom)(?: (?:silver|gold))?(?: [a-z]?\d{3,5}[a-z]{0,2})?|core ?2 (?:duo|quad)(?: [a-z]\d{4})?|fx[- ]?\d{4}|a(?:4|6|8|9|10|12)-\d{4}[a-z]?|phenom[^\n,@(]{0,10}|apple m\d(?: pro| max| ultra)?|snapdragon[^\n,@(]{0,28})/i;
+function cpuScore(n) {
+  const t = n.toLowerCase();
+  let m;
+  const slow = (suffix) => /^(u|y|g\d|e)/.test(suffix) ? 0.7 : 1;   // low-power laptop chips
+  if ((m = t.match(/i([3579])[- ]?(\d{3,5})([a-z]{0,2}\d?)/))) {
+    const num = m[2], gen = num.length === 5 ? +num.slice(0, 2) : num.length === 3 ? 1 : /^1[0-4]/.test(num) ? +num.slice(0, 2) : +num[0];
+    const i5 = [0, 12, 20, 28, 30, 33, 36, 40, 50, 52, 57, 68, 75, 85, 90][Math.min(gen, 14)] || 50;
+    return i5 * ({ 3: 0.75, 5: 1, 7: 1.15, 9: 1.3 })[m[1]] * slow(m[3]);
+  }
+  if ((m = t.match(/ryzen(?: ai)? ([3579])(?: pro)? (?:hx )?(\d{3,4})([a-z0-9]{0,3})/))) {
+    const base = m[2].length === 3 ? 85 : ({ 1: 42, 2: 50, 3: 62, 4: 64, 5: 73, 6: 76, 7: 87, 8: 85, 9: 92 })[m[2][0]] || 70;
+    return base * ({ 3: 0.8, 5: 1, 7: 1.07, 9: 1.15 })[m[1]] * slow(m[3]);
+  }
+  if (/ultra|core [357] \d/.test(t)) return 78;
+  if (/threadripper|apple m/.test(t)) return 85;
+  if (/snapdragon x/.test(t)) return 70;
+  if (/xeon|fx/.test(t)) return 25;
+  if (/pentium|celeron|athlon|atom|phenom|a\d+-|core ?2|snapdragon/.test(t)) return 12;
+  return 30;   // a name we can't read at all: assume a modest processor
+}
+
+const GPU_NAME = /\b(?:(?:rtx|gtx|gts|gt|mx) ?[a-z]?\d{3,4}(?: ?(?:ti|super|laptop))*|rx ?(?:vega ?)?\d{2,4}(?: ?(?:xtx|xt|gre|m))?|arc(?: [a-z]\d{3}m?| graphics)|(?:u?hd|iris(?: xe| plus| pro)?) graphics(?: [a-z]?\d{3,4})?|iris xe|quadro(?: rtx)? ?[a-z]{0,2}\d{3,4}[a-z]?|firepro [a-z]?\d{3,4}|radeon(?: (?:r[2-9]|hd|pro|vega))?(?: ?\d{3,4}m?x?)?(?: graphics)?|vega ?\d{1,2}|apple m\d(?: pro| max| ultra)?|adreno[^\n,(]{0,16})/i;
+const GPU_MODEL = /\b(rtx|gtx|rx|arc)\s*([a-z]?)(\d{3,4})\b/;
+function gpuScore(n) {
+  const t = n.toLowerCase();
+  const m = t.match(GPU_MODEL);
+  if (m) {   // nearest listed card of the same family
+    let best = null, bd = Infinity;
+    for (const g of GPUS) {
+      const gm = g.n.toLowerCase().match(GPU_MODEL);
+      if (!gm || gm[1] !== m[1] || gm[2] !== m[2] || /laptop/i.test(g.n)) continue;
+      const d = Math.abs(+gm[3] - +m[3]);
+      if (d < bd || (d === bd && g.n.length < best.n.length)) { bd = d; best = g; }
+    }
+    if (best) return { s: best.s, v: best.v };
+  }
+  if (/apple m/.test(t)) return { s: 30, v: 0 };
+  if (/quadro|firepro|radeon pro/.test(t)) return { s: 10, v: 0 };
+  if (/arc graphics/.test(t)) return { s: 10, v: 0 };
+  if (/iris/.test(t)) return { s: 6, v: 0 };
+  if (/hd graphics/.test(t)) return { s: 2, v: 0 };
+  if (/radeon.*graphics|vega|radeon \d{3}m/.test(t)) return { s: 6, v: 0 };
+  return { s: 4, v: 0 };   // old, entry-level or unknown: assume weak
+}
+
+/* a name that matches no known pattern is still kept, marked "Unlisted:" so it can be read again after saving */
+function readName(text, pattern, labels) {
+  const unlisted = String(text).match(/^Unlisted: (.+)$/);
+  if (unlisted) return String(text);
+  const beside = labelled(text, labels);
+  const m = (beside && beside.match(pattern)) || tidy(text).match(pattern);
+  if (m) return m[0].trim();
+  return /[a-z].*\d|\d.*[a-z]/i.test(beside) ? "Unlisted: " + beside : "";
+}
+function findGpu(text) {
+  if (!text) return null;
+  const beside = labelled(text, "graphics card|card name|video card|chipset model");
+  const known = findPart(GPUS, beside || text);
+  if (known) return known;
+  const n = readName(text, GPU_NAME, "graphics card|card name|video card|vga compatible controller|3d controller|chipset model|gpu");
+  return n ? { n, ...gpuScore(n), est: true } : null;
+}
+function findCpu(text) {
+  if (!text) return null;
+  const known = findPart(CPUS, text);
+  if (known) return known;
+  const n = readName(text, CPU_NAME, "processor|model name|cpu brand|chip");
+  return n ? { n, s: Math.min(100, Math.round(cpuScore(n))), est: true } : null;
+}
 
 /* ---------- state ---------- */
 let filter = "all";
@@ -382,6 +448,7 @@ function render() {
     rows.push({ g, v });
   }
   tally.innerHTML = `<b>${counts.great}</b> run great · <b>${counts.playable}</b> playable · <b>${counts.no}</b> won't run <span style="opacity:.6">— out of ${GAMES.length} games</span>`
+    + [s.gpu, s.cpu].filter(p => p && p.est).map(p => `<div class="sub">${esc(p.n.replace("Unlisted: ", ""))} isn't in our list yet, so its rating is an estimate.</div>`).join("")
     + (s.cpu ? "" : `<div class="sub">Processor not checked yet — pick it above for a full answer.</div>`)
     + (lib.total ? `<div class="sub">Your Steam library (${lib.total} games checked): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
 
@@ -481,13 +548,14 @@ function readPasted(announce) {
   const gpu = findGpu(text);
   const cpu = findCpu(text);
   const ram = parseRam(text);
-  const vram = parseVram(text);
+  const inBrackets = tidy(text).match(/graphics card[^\n(]{0,60}\((\d{1,2}) GB\)/i);
+  const vram = parseVram(text) || (inBrackets ? Number(inBrackets[1]) : 0);
 
   if (gpu) $("gpu").value = gpu.n;
   if (cpu) $("cpu").value = cpu.n;
   if (ram) { $("ram").value = ram; ramIsFloor = false; }
   if (vram) $("vram").value = vram;
-  else if (gpu) $("vram").value = gpu.v;
+  else if (gpu) $("vram").value = gpu.v || "";
 
   const found = [];
   if (gpu) found.push(gpu.n);
@@ -495,8 +563,8 @@ function readPasted(announce) {
   if (ram) found.push(ram + " GB RAM");
   if (vram) found.push(vram + " GB VRAM");
 
-  if (!cpu && findGpu($("gpu").value)) {   // Windows' System page has no graphics card; the scan already has it
-    flash("Your processor isn't in the list yet" + (ram ? " (RAM is filled in)" : "") + ". Pick the closest one in the Processor box above.");
+  if (!cpu && findGpu($("gpu").value)) {   // some Windows System pages list no graphics card; the scan already has it
+    flash("That text has no processor in it" + (ram ? " (RAM is filled in)" : "") + ". Results are below; add the processor for a full answer.");
   } else if (!gpu && !cpu) {
     flash("I couldn't find a graphics card or processor name in that text. Pick them from the lists above — or paste a bit more (dxdiag, or Steam → Help → System Information lists everything).");
   } else if (!cpu || !findGpu($("gpu").value)) {
@@ -537,8 +605,7 @@ function readRenderer() {
 
 function autodetect() {
   const renderer = readRenderer();
-  const exact = findGpu(renderer);
-  const gpu = exact || nearestGpu(renderer);
+  const gpu = findGpu(renderer);
   seenGpu = gpu ? gpu.n : "";
   const ram = Number(navigator.deviceMemory) || 0;
   const cores = Number(navigator.hardwareConcurrency) || 0;
@@ -549,9 +616,9 @@ function autodetect() {
 
   const tail = " Results are below. For a full answer, also pick your processor — browsers never reveal its name (Task Manager → Performance → CPU shows it).";
   if (gpu && ram) {
-    flash((exact ? "Found " : "Closest match to your card: ") + gpu.n + " and about " + ram + " GB of RAM (browsers round down)" + (cores ? ", " + cores + " CPU threads" : "") + "." + tail);
+    flash("Found " + gpu.n + " and about " + ram + " GB of RAM (browsers round down)" + (cores ? ", " + cores + " CPU threads" : "") + "." + tail);
   } else if (gpu) {
-    flash((exact ? "Found " : "Closest match to your card: ") + gpu.n + ", but this browser wouldn't report your RAM — check it in Task Manager → Performance → Memory." + tail);
+    flash("Found " + gpu.n + ", but this browser wouldn't report your RAM — check it in Task Manager → Performance → Memory." + tail);
   } else if (renderer) {
     const short = renderer.length > 110 ? renderer.slice(0, 110) + "…" : renderer;
     flash("This browser only reports: \u201c" + short + "\u201d — I couldn't match that to a card in the list, so pick the closest one above.");
