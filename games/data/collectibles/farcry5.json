@@ -1,0 +1,15 @@
+{
+  "gameId": "farcry5",
+  "game": "Far Cry 5",
+  "note": "Merged into public/games/farcry5.json as collectibles. Counts cross-checked against IGN, PowerPyx and the in-game missions.",
+  "categories": [
+    { "id": "whiskey-casks", "name": "Whiskey Barrels", "count": 15, "type": "collectible", "where": "All underwater in Silver Lake, which touches all three regions.", "howTo": "Buy the Human Fish perk for diving, then swim down and collect each barrel.", "image": null, "videoUrl": null },
+    { "id": "vietnam-lighters", "name": "Vietnam Lighters", "count": 12, "type": "collectible", "where": "All inside bunkers across John's, Faith's and Jacob's regions.", "howTo": "Start What They Carried from Wendell Redler east of Fall's End, then check each bunker.", "image": null, "videoUrl": null },
+    { "id": "comic-books", "name": "Comic Books", "count": 12, "type": "collectible", "where": "Houses and shops in every region.", "howTo": "Start Golden Age Nostalgia with Nadine Abercrombie, then buy the comic map for 1200 dollars.", "image": null, "videoUrl": null },
+    { "id": "bobbleheads", "name": "Cheeseburger Bobbleheads", "count": 10, "type": "collectible", "where": "All over Hope County, often in houses and shops.", "howTo": "Talk to Dave Fowler at Fowler's Retreat to start Mint Condition, then buy the map.", "image": null, "videoUrl": null },
+    { "id": "baseball-cards", "name": "Cougars Baseball Cards", "count": 9, "type": "collectible", "where": "Jacob's Whitetail Mountains region only.", "howTo": "Talk to George at the Oberlin Picnic Area to start Grand Slam.", "image": null, "videoUrl": null },
+    { "id": "vinyl-crates", "name": "Vinyl Crates", "count": 10, "type": "collectible", "where": "Jacob's Whitetail Mountains region only.", "howTo": "Start Turn the Tables with Wheaty at the Wolf's Den after Gearing Up.", "image": null, "videoUrl": null },
+    { "id": "prepper-stashes", "name": "Prepper Stashes", "count": 28, "type": "mission", "where": "12 in Holland Valley, the rest spread across the other regions.", "howTo": "Read the note and puzzle out the entrance; safes need the Lockpicking or Blowtorch perk.", "image": null, "videoUrl": null },
+    { "id": "cult-properties", "name": "Cult Properties", "count": 42, "type": "destructible", "where": "Silos, beacons and shrines across all three regions.", "howTo": "Destroy each with explosives or gunfire.", "image": null, "videoUrl": null }
+  ]
+}
