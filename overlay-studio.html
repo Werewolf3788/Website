@@ -262,6 +262,7 @@
         <div id="obsOnly"><div class="links" id="links"></div></div>
         <details style="margin-top:0.625rem" id="mineBox"><summary class="hint" style="cursor:pointer">My saved overlays</summary>
           <div id="mine" style="display:flex;flex-direction:column;gap:0.375rem;margin-top:0.5rem"></div>
+          <p class="hint" style="margin:0.375rem 0 0">Signed in, this list follows you to every device.</p>
         </details>
         <div id="editLinkBox" style="display:none;margin-top:0.625rem">
           <div class="hint" style="margin-bottom:0.375rem"><b>Edit on another device:</b> open this private link there. Anyone with it can change this overlay, so don't share it.</div>
@@ -526,7 +527,31 @@
   var saved = null, savedCode = '';      // { id, key, name } of the overlay being edited
   function mine() { try { return JSON.parse(localStorage.getItem(MINE) || '[]'); } catch (e) { return []; } }
   function setMine(list) { try { localStorage.setItem(MINE, JSON.stringify(list.slice(0, 50))); } catch (e) {} }
-  function rememberSave(s) { var l = mine().filter(function (x) { return x.id !== s.id; }); l.unshift(s); setMine(l); renderMine(); }
+  function rememberSave(s) { s.at = Date.now(); var l = mine().filter(function (x) { return x.id !== s.id; }); l.unshift(s); setMine(l); renderMine(); cloudPut(s); }
+  // signed in: the list also lives in Firebase (site/overlay_saves/{uid}) so it shows on every device
+  function cloudRef() { var W = window.WW, u = W && W.auth && W.auth.currentUser; return u && W.db ? W.db.ref('site/overlay_saves/' + u.uid) : null; }
+  function cloudPut(s) {
+    var r = cloudRef(); if (!r || !s.key) return;
+    r.child(s.id).set({ key: String(s.key).slice(0, 64), name: String(s.name || '').slice(0, 60), channel: String(s.channel || '').slice(0, 25), at: s.at || 0 }).catch(function (e) { console.warn('[overlay saves sync]', e); });
+  }
+  function syncMine() {
+    var r = cloudRef(); if (!r) return;
+    r.once('value').then(function (snap) {
+      var cloud = snap.val() || {}, byId = {};
+      mine().forEach(function (x) { byId[x.id] = x; });
+      Object.keys(cloud).forEach(function (id) {
+        var c = cloud[id] || {};
+        if (!byId[id] || (c.at || 0) >= (byId[id].at || 0)) byId[id] = { id: id, key: c.key, name: c.name, channel: c.channel, at: c.at || 0 };
+      });
+      var l = Object.keys(byId).map(function (id) { return byId[id]; }).sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+      l.forEach(function (x) { if (!cloud[x.id]) cloudPut(x); });   // saves made on this device before signing in
+      setMine(l); renderMine();
+    }).catch(function (e) { console.warn('[overlay saves sync]', e); });
+  }
+  (function waitAuth(n) {   // ww-social.js (loaded by ww-shell.js) sets up WW.auth / WW.db
+    if (window.WW && WW.auth && WW.db) WW.auth.onAuthStateChanged(function (u) { if (u) syncMine(); });
+    else if (n < 60) setTimeout(function () { waitAuth(n + 1); }, 500);
+  })(0);
   function renderMine() {
     var l = mine(), box = $('#mine');
     $('#mineBox').style.display = l.length ? '' : 'none';

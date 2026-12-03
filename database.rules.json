@@ -193,6 +193,30 @@
           ".read": "auth != null",
           ".write": "auth != null && ($owner === auth.uid || (auth.token.email != null && $owner === auth.token.email.toLowerCase().replace('.','_').replace('@','_at_')))"
         }
+      },
+      "overlay_saves": {
+        "$uid": {
+          ".read": "auth != null && $uid === auth.uid",
+          ".write": "auth != null && $uid === auth.uid",
+          "$id": {
+            ".validate": "$id.matches(/^[a-z0-9]{10}$/) && newData.hasChildren(['key', 'at']) && newData.child('key').isString() && newData.child('key').val().length <= 64 && newData.child('at').isNumber()",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length <= 60"
+            },
+            "channel": {
+              ".validate": "newData.isString() && newData.val().length <= 25"
+            },
+            "key": {
+              ".validate": true
+            },
+            "at": {
+              ".validate": true
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
       }
     },
     "platforms": {
