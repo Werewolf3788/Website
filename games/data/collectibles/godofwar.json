@@ -1,7 +1,7 @@
 {
   "gameId": "godofwar",
   "game": "God of War (2018)",
-  "note": "Counts from PowerPyx's collectibles guide and the trophy roadmap (45 artefacts, 51 ravens, 11 Jotnar shrines and the rest), cross-checked against PSNProfiles. Trophy names match the trophy list in public/games/godofwar.json.",
+  "note": "Counts from PowerPyx's collectibles guide and the trophy roadmap (45 artefacts, 51 ravens, 11 Jotnar shrines and the rest), cross-checked against PSNProfiles. Artefact and raven spots come from the PowerPyx and Game8 collectible guides. Trophy names match the trophy list in public/games/godofwar.json.",
   "tips": [
     "None of the collectibles are missable, so it is safe to finish the story first and mop up in free-roam.",
     "Some collectibles need skills or gear you only get later, so a region tracker showing a missing item is often a 'come back later', not a bug.",
@@ -15,18 +15,696 @@
       "region": "All realms",
       "description": "All 45 Artefacts, shimmering items on the ground in every region. Each region's tracker shows what is still missing.",
       "total": 45,
-      "items_note": "Per-artefact spots are not listed yet; each region has its own in-game tracker.",
-      "items": [],
-      "trophy_completes": [ { "trophy": "Curator" } ]
+      "items_note": "All 45 spots are listed below, seven sets full.",
+      "items": [
+        {
+          "id": "lost-and-found-doll",
+          "name": "Lost and Found 1 (Doll)",
+          "region": "Wildwoods",
+          "location": "Path from the house to the main gate",
+          "guide": "Just after setting out to hunt, look right of the path between the rock and the cliff."
+        },
+        {
+          "id": "lost-and-found-boat",
+          "name": "Lost and Found 2 (Boat)",
+          "region": "Wildwoods",
+          "location": "Stone steps toward the bridge",
+          "guide": "Left of the stone steps on the path from the house toward the bridge."
+        },
+        {
+          "id": "lost-and-found-3",
+          "name": "Lost and Found 3",
+          "region": "Wildwoods",
+          "location": "Waterfall chain",
+          "guide": "Climb down the chain by the waterfall and look right of the fallen tree next to a bucket."
+        },
+        {
+          "id": "lost-and-found-4",
+          "name": "Lost and Found 4",
+          "region": "Wildwoods",
+          "location": "Temple ruins, frozen pond",
+          "guide": "From the temple, leave through the doors to the iced-over pond next to the bridge."
+        },
+        {
+          "id": "faces-of-magic-1",
+          "name": "Faces of Magic 1",
+          "region": "The River Pass",
+          "location": "Below the bridge to Brok",
+          "guide": "After the reaver ambush, before the bridge to Brok, look right and climb down the chain. The mask is at the end of the path beside a corpse."
+        },
+        {
+          "id": "faces-of-magic-2",
+          "name": "Faces of Magic 2",
+          "region": "The River Pass",
+          "location": "Clearing past Brok's shop",
+          "guide": "After Brok upgrades the axe, head right into the clearing and take the mask beside a corpse below a ledge on the right side."
+        },
+        {
+          "id": "faces-of-magic-3",
+          "name": "Faces of Magic 3",
+          "region": "The River Pass",
+          "location": "Past the spiked ceiling trap",
+          "guide": "Get through the descending spiked ceiling, climb up and take the mask beside a corpse."
+        },
+        {
+          "id": "faces-of-magic-4",
+          "name": "Faces of Magic 4",
+          "region": "The River Pass",
+          "location": "Cliff edge past the spiked ceiling",
+          "guide": "Just past the spiked-ceiling room, turn left and follow the path to a body at the cliff edge."
+        },
+        {
+          "id": "faces-of-magic-5",
+          "name": "Faces of Magic 5",
+          "region": "The River Pass",
+          "location": "Cave after the rune door",
+          "guide": "After the rune-locked puzzle door, enter the cave, take the left fork and climb the ledge to the mask on the ground."
+        },
+        {
+          "id": "faces-of-magic-6",
+          "name": "Faces of Magic 6",
+          "region": "The River Pass",
+          "location": "Abandoned village",
+          "guide": "After Brenna Daudi, go to the first burning house in the abandoned village and check the back of the house beside a corpse."
+        },
+        {
+          "id": "faces-of-magic-7",
+          "name": "Faces of Magic 7",
+          "region": "Witch's Cave",
+          "location": "Stone square in the Witch's Cave",
+          "guide": "From the cave exit head left down to the stone square, push the slab into the water and jump to the small island where the mask lies beside a body."
+        },
+        {
+          "id": "faces-of-magic-8",
+          "name": "Faces of Magic 8",
+          "region": "Witch's Cave",
+          "location": "Front yard of the Witch's House",
+          "guide": "After Inside the Mountain, exit the Witch's Cave through the well and take the mask at the bottom of the path in the front yard."
+        },
+        {
+          "id": "faces-of-magic-9",
+          "name": "Faces of Magic 9",
+          "region": "Witch's Cave",
+          "location": "Chain in front of the turtle house",
+          "guide": "Climb the chain in front of the turtle hiding the Witch's House, beat the draugr and check the body on the left side of the path."
+        },
+        {
+          "id": "abandon-ship-1",
+          "name": "Abandon Ship 1",
+          "region": "Shores of Nine",
+          "location": "Lookout Tower beach",
+          "guide": "Dock at the Lookout Tower, clear the enemies and hit the post with the axe to lower the spikes, then take the figurehead next to a body by the Nornir Chest."
+        },
+        {
+          "id": "abandon-ship-2",
+          "name": "Abandon Ship 2",
+          "region": "Shores of Nine",
+          "location": "Niflheim Tower",
+          "guide": "Ride the elevator up the Niflheim Tower and take the figurehead at the top next to a corpse."
+        },
+        {
+          "id": "abandon-ship-3",
+          "name": "Abandon Ship 3",
+          "region": "Shores of Nine",
+          "location": "Isle of Death",
+          "guide": "Dock at the Isle of Death, climb the wall by the docks and destroy the fire pot hidden in the rocks right of the wooden crane to reveal a corpse."
+        },
+        {
+          "id": "abandon-ship-4",
+          "name": "Abandon Ship 4",
+          "region": "Shores of Nine",
+          "location": "Forgotten Caverns",
+          "guide": "Dock at the Forgotten Caverns, clear the enemies and climb the chain on the wall to the body at the top."
+        },
+        {
+          "id": "abandon-ship-5",
+          "name": "Abandon Ship 5",
+          "region": "Shores of Nine",
+          "location": "Helheim Tower",
+          "guide": "Dock at Helheim Tower, ride the elevator up and take the figurehead beside a body after clearing the area."
+        },
+        {
+          "id": "abandon-ship-6",
+          "name": "Abandon Ship 6",
+          "region": "Shores of Nine",
+          "location": "Alfheim Tower",
+          "guide": "Take the elevator up the Alfheim Tower and take the figurehead beside a body."
+        },
+        {
+          "id": "abandon-ship-7",
+          "name": "Abandon Ship 7",
+          "region": "Shores of Nine",
+          "location": "Stone Falls beach",
+          "guide": "Dock at Stone Falls, go through the gate beside the raised bridge and climb the ledge right of where you entered to a corpse."
+        },
+        {
+          "id": "abandon-ship-8",
+          "name": "Abandon Ship 8",
+          "region": "Shores of Nine",
+          "location": "Cliffs of the Raven",
+          "guide": "Dock at the Cliffs of the Raven, go left of the bridge past the dead giant, boost Atreus through the hole and climb the chain to the far end of the upper area."
+        },
+        {
+          "id": "abandon-ship-9",
+          "name": "Abandon Ship 9",
+          "region": "Shores of Nine",
+          "location": "Tyr's Bridge, east dock",
+          "guide": "Dock on the east side of Tyr's Bridge and take the figurehead beside a body at the docks."
+        },
+        {
+          "id": "bottoms-up-1",
+          "name": "Bottoms Up 1",
+          "region": "The Mountain",
+          "location": "Cavern with the first Nornir Chest",
+          "guide": "Inside the Mountain, open the throne room door on the right, reach the big cavern with the first Nornir Chest and break the wall behind crates beside a body."
+        },
+        {
+          "id": "bottoms-up-2",
+          "name": "Bottoms Up 2",
+          "region": "The Mountain",
+          "location": "Heart of the Mountain cart",
+          "guide": "Push the large cart in the Heart of the Mountain and take the cup behind the spiked door it was blocking."
+        },
+        {
+          "id": "bottoms-up-3",
+          "name": "Bottoms Up 3",
+          "region": "The Mountain",
+          "location": "Room after Hraezlyr",
+          "guide": "After Hraezlyr, in the large room use the movable basket to destroy the roots above and find the cup in the area behind the basket."
+        },
+        {
+          "id": "bottoms-up-4",
+          "name": "Bottoms Up 4",
+          "region": "The Mountain",
+          "location": "Base of the mountain",
+          "guide": "Turn left as you approach the base of the mountain and look behind a large rock."
+        },
+        {
+          "id": "bottoms-up-5",
+          "name": "Bottoms Up 5",
+          "region": "The Mountain",
+          "location": "Cart cavern on Return to the Summit",
+          "guide": "On Return to the Summit, back in the cart cavern, turn left and blow the red crystal blocking the entry beneath the platform."
+        },
+        {
+          "id": "bottoms-up-6",
+          "name": "Bottoms Up 6",
+          "region": "The Mountain",
+          "location": "Past the Frost Ancient",
+          "guide": "After the Frost Ancient, follow the path to the wall you shimmy across and take the cup beside a body next to a table and a scroll."
+        },
+        {
+          "id": "horns-of-veithurgard-1",
+          "name": "Horns of Veithurgard 1",
+          "region": "Veithurgard",
+          "location": "Veithurgard beach pier",
+          "guide": "Beach your boat at Veithurgard and walk to the end of the pier, where the horn sits next to a body."
+        },
+        {
+          "id": "horns-of-veithurgard-2",
+          "name": "Horns of Veithurgard 2",
+          "region": "Veithurgard",
+          "location": "Right side of the beach",
+          "guide": "Head right along the beach, pull the chain and freeze it, then go right, climb the ledge and wall and drop down to the breakable planks on your right."
+        },
+        {
+          "id": "horns-of-veithurgard-3",
+          "name": "Horns of Veithurgard 3",
+          "region": "Veithurgard",
+          "location": "Waterfall path",
+          "guide": "At the stone holding the dragon, turn left up the path to the waterfall and take the horn beside a dead body."
+        },
+        {
+          "id": "horns-of-veithurgard-4",
+          "name": "Horns of Veithurgard 4",
+          "region": "Veithurgard",
+          "location": "Broken bridge",
+          "guide": "At the other half of the broken bridge, use the fire pot to destroy the rocks, hop the bridge and take the horn next to a body."
+        },
+        {
+          "id": "horns-of-veithurgard-5",
+          "name": "Horns of Veithurgard 5",
+          "region": "Veithurgard",
+          "location": "Veithurgard Keep stairs",
+          "guide": "Enter the castle door and go up the stairs on the left; the horn is at the end of the short hall."
+        },
+        {
+          "id": "horns-of-veithurgard-6",
+          "name": "Horns of Veithurgard 6",
+          "region": "Veithurgard",
+          "location": "Water-lowering room",
+          "guide": "Reach the room where you lower the water and use the switch, go down into the drained lower section, clear the enemies and take the horn from the corpse."
+        },
+        {
+          "id": "spoils-of-war-1",
+          "name": "Spoils of War 1",
+          "region": "Alfheim",
+          "location": "Beach left along the Lake of Light",
+          "guide": "At the Lake of Light head left along the shoreline to a beach, dock and go right to the item on a stone path next to a body."
+        },
+        {
+          "id": "spoils-of-war-2",
+          "name": "Spoils of War 2",
+          "region": "Alfheim",
+          "location": "Beach right of the Lake of Light",
+          "guide": "Follow the shoreline right to the beach, go right, open the gate and run through, open the next gate, turn right and destroy the blocks from above to uncover the item."
+        },
+        {
+          "id": "spoils-of-war-3",
+          "name": "Spoils of War 3",
+          "region": "Alfheim",
+          "location": "Left light bridge",
+          "guide": "After the Stone Ancient restores the light bridges, cross the left light bridge and take the item at the end next to a dead body."
+        },
+        {
+          "id": "spoils-of-war-4",
+          "name": "Spoils of War 4",
+          "region": "Alfheim",
+          "location": "Trench cells",
+          "guide": "After reaching the surface, take the elevator back down into the trench and check the cells in the room you drop into."
+        },
+        {
+          "id": "spoils-of-war-5",
+          "name": "Spoils of War 5",
+          "region": "Alfheim",
+          "location": "Hanging blue crystal room",
+          "guide": "In the room where you destroy a chain holding a hanging blue crystal, the item is in a cell that opens when the crystal drops."
+        },
+        {
+          "id": "spoils-of-war-6",
+          "name": "Spoils of War 6",
+          "region": "Alfheim",
+          "location": "Wheel room in the trench",
+          "guide": "In the trench's main chamber, use the wheel to lower the floor and freeze it, then check the cells in the room across from the wheel."
+        },
+        {
+          "id": "family-heirlooms-1",
+          "name": "Family Heirlooms 1",
+          "region": "Helheim",
+          "location": "Right of Tyr's Temple exit",
+          "guide": "As soon as you exit Tyr's Temple, turn right; the brooch is at the far corner."
+        },
+        {
+          "id": "family-heirlooms-2",
+          "name": "Family Heirlooms 2",
+          "region": "Helheim",
+          "location": "Collapsed-floor arena",
+          "guide": "At the bridge's locked door, get to the area where the floor collapses, beat all the enemies, climb back up and burn the roots trapping the brooch on a pillar with the Blades of Chaos."
+        },
+        {
+          "id": "family-heirlooms-3",
+          "name": "Family Heirlooms 3",
+          "region": "Helheim",
+          "location": "Short tunnel above the collapsed floor",
+          "guide": "In the collapsed-floor section, climb the wall on the right, exit the short tunnel and look up at the short bridge where the brooch is stuck in roots."
+        },
+        {
+          "id": "family-heirlooms-4",
+          "name": "Family Heirlooms 4",
+          "region": "Helheim",
+          "location": "Second raised bridge",
+          "guide": "On your return to Helheim, head to the second raised bridge along the main bridge and blow the red crystal blocking the wall; the brooch is right of the blocked entry."
+        },
+        {
+          "id": "family-heirlooms-5",
+          "name": "Family Heirlooms 5",
+          "region": "Helheim",
+          "location": "Hidden Chamber of Odin in the trench",
+          "guide": "In the same area, take the lift down the Hidden Chamber of Odin at the end, then go up the stairs; the brooch is behind a pyre next to a bookshelf on the left."
+        }
+      ],
+      "trophy_completes": [
+        { "trophy": "Curator" }
+      ]
     },
     "odins_ravens": {
       "quest_name": "Odin's Ravens",
       "region": "All realms",
       "description": "All 51 of Odin's Ravens, green birds perched above areas. They make a metallic call when Kratos is near.",
       "total": 51,
-      "items_note": "Per-raven spots are not listed yet.",
-      "items": [],
-      "trophy_completes": [ { "trophy": "Allfather Blinded" } ]
+      "items_note": "All 51 counted spots are listed below. A couple of extra ravens exist in Helheim but only 51 count.",
+      "items": [
+        {
+          "id": "raven-wildwoods-hidden-chamber",
+          "name": "Odin's Raven 1",
+          "region": "Wildwoods",
+          "location": "Hidden Chamber of Odin in Faye's garden",
+          "guide": "Opens late game with the Magic Chisel. Take the lift down to the arena and look up: the raven circles above."
+        },
+        {
+          "id": "raven-river-pass-market",
+          "name": "Odin's Raven 2",
+          "region": "The River Pass",
+          "location": "Market ruins",
+          "guide": "Where you fight the draugr pack, look up at the projectile-throwing draugr; the raven is perched on a tree root."
+        },
+        {
+          "id": "raven-river-pass-bridge-west",
+          "name": "Odin's Raven 3",
+          "region": "The River Pass",
+          "location": "Rocks west of the revenant bridge",
+          "guide": "Perched on the rocks west of the bridge that leads to the revenant and draugr fight, near a rune seal."
+        },
+        {
+          "id": "raven-river-pass-brok-bridge",
+          "name": "Odin's Raven 4",
+          "region": "The River Pass",
+          "location": "Rock stack by Brok's bridge",
+          "guide": "Perched on the rock stack near the bridge that leads you to Brok."
+        },
+        {
+          "id": "raven-river-pass-ribcage",
+          "name": "Odin's Raven 5",
+          "region": "The River Pass",
+          "location": "Giant ribcage arena",
+          "guide": "On top of the giant ribcage where you fight the troll Brenna Daudi."
+        },
+        {
+          "id": "raven-river-pass-tunnel-stack",
+          "name": "Odin's Raven 6",
+          "region": "The River Pass",
+          "location": "Stone stack in the tunnel",
+          "guide": "On the top of the stone stack in the middle of the tunnel leading to Brenna Daudi; almost invisible in the sunlight."
+        },
+        {
+          "id": "raven-river-pass-burned-village",
+          "name": "Odin's Raven 7",
+          "region": "The River Pass",
+          "location": "Burned village",
+          "guide": "Perched on one of the burned huts in the village."
+        },
+        {
+          "id": "raven-witchs-wood-plateau",
+          "name": "Odin's Raven 8",
+          "region": "Witch's Wood",
+          "location": "Plateau facing the turtle",
+          "guide": "Perched on a rock formation on the plateau facing the turtlehead, near a rune seal and Hel's Wind chamber."
+        },
+        {
+          "id": "raven-witchs-wood-kara",
+          "name": "Odin's Raven 9",
+          "region": "Witch's Wood",
+          "location": "Valkyrie Kara's arena",
+          "guide": "In the Hidden Chamber of Odin in the Witch's Cave, take the lift to Kara's arena and look at the rocks east of you."
+        },
+        {
+          "id": "raven-foothills-ogre",
+          "name": "Odin's Raven 10",
+          "region": "Foothills",
+          "location": "Lift with the giant wheel",
+          "guide": "Past the door in the area where you kill the Big Ogre, head to the lift with the giant wheel and look at the base of the mountain."
+        },
+        {
+          "id": "raven-foothills-lift-arch",
+          "name": "Odin's Raven 11",
+          "region": "Foothills",
+          "location": "Archway at the lift",
+          "guide": "Ride the lift down to the arena and look up at the archway as you exit; the raven is perched on top of it."
+        },
+        {
+          "id": "raven-mountain-mine-tunnel",
+          "name": "Odin's Raven 12",
+          "region": "The Mountain",
+          "location": "Mine tunnel on the left",
+          "guide": "Go through the tunnel on the left in the farthest part of the mine; the raven flies up above."
+        },
+        {
+          "id": "raven-mountain-return-bridge",
+          "name": "Odin's Raven 13",
+          "region": "The Mountain",
+          "location": "Far end of the mines by the bridge",
+          "guide": "On Return to the Summit, go to the farthest end of the mines by the bridge; perched on the rocks with the wood frame around them."
+        },
+        {
+          "id": "raven-mountain-bridge-underside",
+          "name": "Odin's Raven 14",
+          "region": "The Mountain",
+          "location": "Under the bridge",
+          "guide": "After entering the mountain, take the right path to the bridge and look at the ledge on its underside."
+        },
+        {
+          "id": "raven-hidden-chamber-eir",
+          "name": "Odin's Raven 15",
+          "region": "Hidden Chamber of Odin",
+          "location": "Valkyrie Eir's arena",
+          "guide": "Take the lift down and look left as you enter Eir's arena; the raven is perched on the ledge."
+        },
+        {
+          "id": "raven-lake-forgotten-caverns-pole",
+          "name": "Odin's Raven 16",
+          "region": "Lake of Nine",
+          "location": "Beach in front of the Forgotten Caverns",
+          "guide": "Dock at the Forgotten Caverns beach; the raven is perched on the pole to the west."
+        },
+        {
+          "id": "raven-lake-kings-hollow-gap",
+          "name": "Odin's Raven 17",
+          "region": "Lake of Nine",
+          "location": "Cliff near King's Hollow",
+          "guide": "Dock near the King's Hollow entrance, scale the cliff and look down the nearest gap, between the crags."
+        },
+        {
+          "id": "raven-lake-niflheim-tower-ship",
+          "name": "Odin's Raven 18",
+          "region": "Lake of Nine",
+          "location": "Shipwreck near Niflheim Tower",
+          "guide": "Look on a shipwreck around the Niflheim Tower."
+        },
+        {
+          "id": "raven-lake-tall-rock",
+          "name": "Odin's Raven 19",
+          "region": "Lake of Nine",
+          "location": "Tall rock formation",
+          "guide": "Flies in circles around the tall rock formation."
+        },
+        {
+          "id": "raven-lake-two-boats",
+          "name": "Odin's Raven 20",
+          "region": "Lake of Nine",
+          "location": "Two giant wooden boats",
+          "guide": "Perched on the bow of the right-hand one of the two giant wooden boats."
+        },
+        {
+          "id": "raven-lake-volunder-lift",
+          "name": "Odin's Raven 21",
+          "region": "Lake of Nine",
+          "location": "Volunder Mines lift",
+          "guide": "Take the lift at the Volunder Mines entrance to the Mystic Gateway; the raven circles overhead."
+        },
+        {
+          "id": "raven-lake-lookout-tower",
+          "name": "Odin's Raven 22",
+          "region": "Lake of Nine",
+          "location": "Lookout Tower Nornir Chest",
+          "guide": "Flies in circles above the Nornir Chest further up the Lookout Tower."
+        },
+        {
+          "id": "raven-lake-iron-cove",
+          "name": "Odin's Raven 23",
+          "region": "Lake of Nine",
+          "location": "Iron Cove",
+          "guide": "After docking, go up the platform east of the Fire Ancient; the raven circles near the wrecked ship."
+        },
+        {
+          "id": "raven-lake-isle-of-death",
+          "name": "Odin's Raven 24",
+          "region": "Lake of Nine",
+          "location": "Isle of Death",
+          "guide": "As you dock, clear the rock debris; the raven is perched on the rock underneath the shipwreck."
+        },
+        {
+          "id": "raven-lake-cliffs-of-the-raven",
+          "name": "Odin's Raven 25",
+          "region": "Lake of Nine",
+          "location": "Cliffs of the Raven",
+          "guide": "Scale the walls where the giant's corpse lies, look right of a cipher chest and the raven is perched across the rocks."
+        },
+        {
+          "id": "raven-stone-falls-bridge",
+          "name": "Odin's Raven 26",
+          "region": "Stone Falls",
+          "location": "Bridge near the Lake Spirit",
+          "guide": "Get up to the bridge near the Lake Spirit and look up at the waterfalls; perched on top of the rocks."
+        },
+        {
+          "id": "raven-veithurgard-thor-statue",
+          "name": "Odin's Raven 27",
+          "region": "Veithurgard",
+          "location": "Thor's statue dock",
+          "guide": "Dock where Thor's statue is; the raven circles the statue."
+        },
+        {
+          "id": "raven-veithurgard-dragon-otr",
+          "name": "Odin's Raven 28",
+          "region": "Veithurgard",
+          "location": "Under Dragon Otr",
+          "guide": "Smash the leftmost wooden panel directly underneath Dragon Otr; the raven is perched on the rock inside."
+        },
+        {
+          "id": "raven-veithurgard-keep-door",
+          "name": "Odin's Raven 29",
+          "region": "Veithurgard",
+          "location": "Left of the main Veithurgard Keep door",
+          "guide": "Behind a pile of rubble on the left side of the main Veithurgard Keep door."
+        },
+        {
+          "id": "raven-fafnir-crane",
+          "name": "Odin's Raven 30",
+          "region": "Fafnir's Storeroom",
+          "location": "Wooden crane on the shore",
+          "guide": "As soon as you dock, look at the tip of the wooden crane on the shore; perched on top of it."
+        },
+        {
+          "id": "raven-fafnir-sindri-sky",
+          "name": "Odin's Raven 31",
+          "region": "Fafnir's Storeroom",
+          "location": "Near Sindri's shop",
+          "guide": "Circling in the sky just near Sindri's shop."
+        },
+        {
+          "id": "raven-fafnir-forest-branch",
+          "name": "Odin's Raven 32",
+          "region": "Fafnir's Storeroom",
+          "location": "Forest past Sindri's shop",
+          "guide": "Past the tunnel from Sindri's shop area into the forest, perched on a branch to your left near the waterfall."
+        },
+        {
+          "id": "raven-fafnir-storeroom-roof",
+          "name": "Odin's Raven 33",
+          "region": "Fafnir's Storeroom",
+          "location": "Storeroom main entrance",
+          "guide": "Perched on top of the main entrance of the storeroom."
+        },
+        {
+          "id": "raven-fafnir-pedestal",
+          "name": "Odin's Raven 34",
+          "region": "Fafnir's Storeroom",
+          "location": "Pedestal inside the storeroom",
+          "guide": "Inside the storeroom, find the pedestal in the centre; the raven circles above it."
+        },
+        {
+          "id": "raven-northri-dock-framework",
+          "name": "Odin's Raven 35",
+          "region": "Northri Stronghold",
+          "location": "Dock by Sindri's shop",
+          "guide": "As soon as you dock near Sindri's shop, turn around; perched on top of a wooden framework."
+        },
+        {
+          "id": "raven-northri-traveller-ship",
+          "name": "Odin's Raven 36",
+          "region": "Northri Stronghold",
+          "location": "Wrecked ship with the Traveller",
+          "guide": "On the wrecked ship where you fight the Traveller, go to the prow nearest the giant gate; perched around the top row of the gate."
+        },
+        {
+          "id": "raven-landsuther-ravine-frame",
+          "name": "Odin's Raven 37",
+          "region": "Landsuther Mines",
+          "location": "Ravine toward Brok's shop",
+          "guide": "Go past the ravine leading to Brok's shop; before hopping off the ledge, look across and slightly up at the wooden frame in front of you."
+        },
+        {
+          "id": "raven-landsuther-soul-eater",
+          "name": "Odin's Raven 38",
+          "region": "Landsuther Mines",
+          "location": "Battle area after the Soul Eater guard",
+          "guide": "In the next battle area after the guard next to the dead Soul Eater."
+        },
+        {
+          "id": "raven-konunsgard-coffin-path",
+          "name": "Odin's Raven 39",
+          "region": "Konunsgard",
+          "location": "Left path below Sindri's shop",
+          "guide": "Follow the trail down from Sindri's shop, take the left path near the coffin and look across at the rock formations."
+        },
+        {
+          "id": "raven-konunsgard-keep-ogre",
+          "name": "Odin's Raven 40",
+          "region": "Konunsgard",
+          "location": "Platform down the right path from the Keep",
+          "guide": "Head down the right path from Konunsgard Keep, reach the platform where you fight an Ogre and Hel-walkers, hop onto the middle platform and look south."
+        },
+        {
+          "id": "raven-konunsgard-chain-bridge",
+          "name": "Odin's Raven 41",
+          "region": "Konunsgard",
+          "location": "Wooden bridge held by chains",
+          "guide": "After unlocking the sealed door, continue to the wooden bridge held up by chains, chop them down and look right at the rocks."
+        },
+        {
+          "id": "raven-konunsgard-dragon-shrine",
+          "name": "Odin's Raven 42",
+          "region": "Konunsgard",
+          "location": "Across from the main dragon shrine",
+          "guide": "Look across from the main dragon shrine toward the ravine; perched on the rocks."
+        },
+        {
+          "id": "raven-konunsgard-keep-first-chamber",
+          "name": "Odin's Raven 43",
+          "region": "Konunsgard",
+          "location": "First chamber in Konunsgard Keep",
+          "guide": "After opening the Keep door, go to the first chamber on the right, make a left past the lore board and look up towards the sunlight on top of the rocks."
+        },
+        {
+          "id": "raven-thamurs-northern-dock",
+          "name": "Odin's Raven 44",
+          "region": "Thamur's Corpse",
+          "location": "Northern Dock",
+          "guide": "Perched on the rocks to your left as soon as you dock at the Northern Dock."
+        },
+        {
+          "id": "raven-thamurs-gunnr",
+          "name": "Odin's Raven 45",
+          "region": "Thamur's Corpse",
+          "location": "Valkyrie Gunnr's arena",
+          "guide": "Go to where you fight Valkyrie Gunnr; perched on one of the tree branches in the area."
+        },
+        {
+          "id": "raven-alfheim-light-elf-shore",
+          "name": "Odin's Raven 46",
+          "region": "Alfheim",
+          "location": "Light Elf Shore",
+          "guide": "Go to the Light Elf Shore southeast of the Light Temple; perched on the pedestal holding a Light Elf monument, easy to miss in the light."
+        },
+        {
+          "id": "raven-alfheim-olrun",
+          "name": "Odin's Raven 47",
+          "region": "Alfheim",
+          "location": "Valkyrie Olrun's arena",
+          "guide": "In the Hidden Chamber of Odin at the Light Elf Shore, go down to Olrun's arena and look left from the door frame at the top of the arena walls."
+        },
+        {
+          "id": "raven-helheim-serpent-horn",
+          "name": "Odin's Raven 48",
+          "region": "Helheim",
+          "location": "World Serpent's horn",
+          "guide": "From Tyr's Temple, continue forward and stop at the World Serpent's horn; look up at a Hel's Wind chamber."
+        },
+        {
+          "id": "raven-helheim-first-bridge-crystal",
+          "name": "Odin's Raven 49",
+          "region": "Helheim",
+          "location": "First bridge, red crystal",
+          "guide": "After crawling through the small hole, head to the first bridge and break the crystal; the raven is above the coffin."
+        },
+        {
+          "id": "raven-helheim-lower-expanse",
+          "name": "Odin's Raven 50",
+          "region": "Helheim",
+          "location": "Lower expanse below the first bridge",
+          "guide": "Cross the first bridge, go down to the lower expanse and climb down the cliff; look left and it circles below the cliff."
+        },
+        {
+          "id": "raven-helheim-northwest-platform",
+          "name": "Odin's Raven 51",
+          "region": "Helheim",
+          "location": "Northwest platform in the icy area",
+          "guide": "From the empty icy area, climb the platform to the northwest and look up past the blockade; perched on the rocky edges."
+        }
+      ],
+      "trophy_completes": [
+        { "trophy": "Allfather Blinded" }
+      ]
     },
     "jotnar_shrines": {
       "quest_name": "Jotnar Shrines",
@@ -35,7 +713,9 @@
       "total": 11,
       "items_note": "Per-shrine spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "The Truth" } ]
+      "trophy_completes": [
+        { "trophy": "The Truth" }
+      ]
     },
     "nornir_chests": {
       "quest_name": "Nornir Chests",
@@ -52,7 +732,9 @@
       "total": 34,
       "items_note": "Per-chest spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Death Happened Here" } ]
+      "trophy_completes": [
+        { "trophy": "Death Happened Here" }
+      ]
     },
     "treasure_maps": {
       "quest_name": "Treasure Maps",
@@ -61,7 +743,9 @@
       "total": 12,
       "items_note": "Per-map spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Treasure Hunter" } ]
+      "trophy_completes": [
+        { "trophy": "Treasure Hunter" }
+      ]
     },
     "valkyries": {
       "quest_name": "Valkyries",
@@ -70,7 +754,9 @@
       "total": 9,
       "items_note": "Per-valkyrie spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Chooser of the Slain" } ]
+      "trophy_completes": [
+        { "trophy": "Chooser of the Slain" }
+      ]
     },
     "lore_markers": {
       "quest_name": "Lore Markers",
@@ -79,7 +765,9 @@
       "total": 39,
       "items_note": "Per-marker spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Beneath the Surface" } ]
+      "trophy_completes": [
+        { "trophy": "Beneath the Surface" }
+      ]
     },
     "mystic_gateways": {
       "quest_name": "Mystic Gateways",
@@ -96,7 +784,9 @@
       "total": 15,
       "items_note": "Per-favour spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Unfinished Business" } ]
+      "trophy_completes": [
+        { "trophy": "Unfinished Business" }
+      ]
     },
     "cipher_chests": {
       "quest_name": "Purple Language Cipher Chests",
@@ -105,7 +795,9 @@
       "total": 9,
       "items_note": "The exact number varies between guides, so this is the 9 PowerPyx lists. Only 8 count.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Trilingual" } ]
+      "trophy_completes": [
+        { "trophy": "Trilingual" }
+      ]
     },
     "realm_tears": {
       "quest_name": "Realm Tear Encounters",
@@ -130,7 +822,9 @@
       "total": 3,
       "items_note": "Per-dragon spots are not listed yet.",
       "items": [],
-      "trophy_completes": [ { "trophy": "Dangerous Skies" } ]
+      "trophy_completes": [
+        { "trophy": "Dangerous Skies" }
+      ]
     },
     "shops": {
       "quest_name": "Shops",
