@@ -8,6 +8,8 @@
  *   data.triada_blessings_and_hunts.relics             -> a section
  * The title in game_meta names the game; its slug becomes the gameId.
  *
+ * Every JSON in games/data is inspected except the PSN sync's own game.json, so a new
+ * game data file becomes a collectibles list on the site without any code change.
  * A source that already exists is left alone: hand-written collectibles always win,
  * so the importer can run every day without ever overwriting a curated file.
  *
@@ -58,7 +60,7 @@ function sectionsFrom(data) {
 /** pure: the source a raw data file becomes, or null when it has no collectibles */
 function sourceFrom(data, file) {
     const meta = data.game_meta || {};
-    const game = meta.title || data.title || titleOf(String(file).replace(/_?data\.json$/i, "").replace(/\.json$/i, ""));
+    const game = meta.title || data.title || titleOf(String(file).replace(/\.json$/i, "").replace(/_?data$/i, ""));
     const collectibles = sectionsFrom(data);
     if (!Object.keys(collectibles).length) return null;
     return {
@@ -78,12 +80,16 @@ function selfTest() {
     }, "far_cry_6_data.json");
     assert.strictEqual(s.gameId, "farcry6");
     assert.strictEqual(Object.keys(s.collectibles).length, 2);
-    const m = s.collectibles.mythicalanimals;
+    const m = s.collectibles[slug("mythical_animals")];
     assert.strictEqual(m.total, 1);
     assert.strictEqual(m.items[0].name, "Mamutito");
-    assert.strictEqual(s.collectibles.triada_relics.items[0].guide, "Scale cliffs");
+    assert.strictEqual(s.collectibles[slug("triada_relics")].items[0].guide, "Scale cliffs");
     assert.strictEqual(sourceFrom({ game_meta: { title: "Empty" } }, "empty.json"), null);
     assert.strictEqual(slug("Far Cry 6"), "farcry6");
+    const nd = sourceFrom({ game_meta: { title: "Far Cry New Dawn" }, treasure_hunts: [{ id: "x", name: "Hunt", location: "Cave", solution: ["step one"] }] }, "farcry_new_dawn.json");
+    assert.strictEqual(nd.gameId, "farcrynewdawn");
+    assert.strictEqual(nd.collectibles.treasure_hunts.total, 1);
+    assert.deepStrictEqual(nd.collectibles.treasure_hunts.items[0].guide, ["step one"]);
     console.log("collectibles-from-data self-test ok");
 }
 
@@ -91,11 +97,11 @@ function main() {
     if (!fs.existsSync(DATA_DIR)) return console.log("no games/data directory");
     fs.mkdirSync(OUT_DIR, { recursive: true });
     let written = 0;
-    for (const f of fs.readdirSync(DATA_DIR).filter((n) => /_?data\.json$/i.test(n) || n === "far_cry_6_data.json")) {
+    for (const f of fs.readdirSync(DATA_DIR).filter((n) => n.endsWith(".json") && n !== "game.json")) {
         let data;
         try { data = JSON.parse(fs.readFileSync(path.join(DATA_DIR, f), "utf8")); } catch (e) { console.warn(`skipping ${f}: ${e.message}`); continue; }
         const src = sourceFrom(data, f);
-        if (!src) { console.log(`[data] no collectibles in ${f}`); continue; }
+        if (!src) { console.log(`[data] ${f}: no collectibles in it`); continue; }
         const out = path.join(OUT_DIR, `${src.gameId}.json`);
         if (fs.existsSync(out)) { console.log(`[data] ${src.gameId}: a source already exists, left alone`); continue; }
         fs.writeFileSync(out, JSON.stringify(src, null, 2) + "\n");
