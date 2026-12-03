@@ -1,44 +1,64 @@
 # Collectibles data format
 
-Collectibles live **inside each game's tracker file**, `public/games/<gameId>.json`, next to that game's trophy list. One file per game carries everything: the PlayStation trophies and the collectible sets.
+Collectibles live **inside each game's tracker file**, `public/games/<gameId>.json`, next to that game's trophy list. One file per game carries everything: the PlayStation trophies and the collectible sets. Never use a separate `*-collectibles.json` file.
 
-They are never hand-edited in `public/games/`. The editable source is `games/data/collectibles/<gameId>.json`, and `scripts/psn-game-trackers.js` merges it into the tracker file on every run (daily via `psn-trackers.yml`), adding:
+## Where the data comes from
 
-- `collectibles` — the array of sets
-- `collectibles_total` — the sum of every `count`
+There are two layers, and they are kept apart on purpose:
 
-Trophy data is never rewritten by that merge, so a bad collectible source can't damage the trophy list.
+- **Trophy list**: pulled from PlayStation by `Playstation/psn.js` and stored in Firestore. `scripts/psn-game-trackers.js` writes it into the tracker file.
+- **Collectibles, tips, DLC and update history**: hand-written sources in `games/data/collectibles/<gameId>.json`, merged into the tracker file on every run of `scripts/psn-game-trackers.js` (daily via `.github/workflows/psn-trackers.yml`).
+
+The merge **only ever adds**: a collectible set already in a tracker file is kept, and new source sections are merged in beside it. It never rewrites the trophy list.
+
+## Read only public files by game mode
+
+A game can have two different modes with different lists. Red Dead Redemption 2 is the example: `public/games/rdr2.json` is **Red Dead Online** (the Collector role, 17 collections), while `public/games/reddeadredemption2.json` is the **single-player story** trophies. Collectible sources must match the mode:
+
+- `games/data/collectibles/rdr2.json` → merges into the Online file
+- `games/data/collectibles/reddeadredemption2.json` → merges into the story file
+
+If you write single-player collectibles into the Online file, you have merged two different games. Check the tracker file's `game`, `gameId` and `focus_note` before adding a source.
 
 ## Source shape (`games/data/collectibles/<gameId>.json`)
 
 ```
 {
-  "gameId": "ghostoftsushima",
-  "game": "Ghost of Tsushima",
-  "note": "where the counts come from",
-  "categories": [ Category, ... ]
+  "gameId": "horizonzerodawn",
+  "game": "Horizon Zero Dawn",
+  "note": "where the counts come from and which guide was used",
+  "tips": [ "one useful thing to know per line" ],
+  "dlc": [ { "id": "frozen-wilds", "name": "The Frozen Wilds" } ],
+  "updates": [ { "id": "1.6", "title": "Update 1.6" } ],
+  "collectibles": {
+    "metal_flowers": { Section },
+    "ancient_vessels": { Section }
+  }
 }
 ```
 
-`gameId` must match the `gameId` in `public/games/<gameId>.json`. `game` is matched against the tracker file's `game` name as a fallback.
+`gameId` must match the `gameId` in `public/games/<gameId>.json`. `game` is matched against the tracker file's `game` name as a fallback. `tips`, `dlc` and `updates` are optional.
 
-## Category
+## Collectibles: the shape `wildlands.json` uses
+
+`collectibles` is an **object of sections**, one per collectible type (not a flat array):
 
 | field | type | meaning |
 | --- | --- | --- |
-| `id` | string | stable slug, unique within the game |
-| `name` | string | display name, e.g. `Metal Flowers` |
-| `count` | number | total in the game (or in the named DLC) |
-| `type` | string | one of `collectible`, `lore`, `cosmetic`, `upgrade`, `exploration`, `challenge`, `combat`, `mission`, `destructible`, `legendary`, `treasure` |
-| `where` | string | where they are found |
-| `howTo` | string | how to earn or pick it up |
-| `image` | string or null | absolute URL to a screenshot or icon |
-| `videoUrl` | string or null | optional YouTube or other video guide |
+| `quest_name` | string | display name, e.g. `Dinosaur Bones` |
+| `region` | string | the part of the game they are in |
+| `description` | string | where they are found and what they unlock |
+| `total` | number | how many exist in the game (or in the named DLC) |
+| `items` | array | each known spot, `{ name, region, location, guide }` |
+| `items_note` | string | says plainly what is still missing, instead of inventing it |
+| `trophy_completes` | array | `{ trophy, note }`: the trophy the section completes, with the exact trophy name from the tracker file |
+
+An `item` is `{ name, region, location, guide }`, plus optional `image_url` and `videoUrl`. Only write a `location` or `guide` you verified. Leave them out rather than guessing. A wrong location is worse than a missing one.
 
 ## Rules
 
-- One source file per game, named `<gameId>.json`. Never combine several games in one JSON.
-- Only put a `count` you can verify against the in-game tracker, PowerPyx or IGN. If sources disagree, use the in-game tracker and mention the range in `where`.
-- Keep DLC sets separate and label them in `name`, e.g. `Animal Sanctuaries (Iki)`.
-- Leave `image` and `videoUrl` as `null` rather than guessing a URL.
-- Files in `games/data/collectibles/` are ignored by the PSN pull and are not published as games; only the merged copy in `public/games/<gameId>.json` reaches the site and RTDB.
+- One source file per game and per mode, named `<gameId>.json`. Never combine several games in one JSON.
+- Never invent item names, counts, locations or trophy names. Put what is missing in `items_note` and leave `items` empty.
+- `trophy_completes[].trophy` must exactly match a trophy `name` in that game's tracker file, so check the file before linking it.
+- `image_url` and `videoUrl` must be real, public links. Otherwise use `null` or leave them out.
+- `public/games/` files are generated output. Edit the source in `games/data/collectibles/` instead, unless you are fixing a hand-built set.
