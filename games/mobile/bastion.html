@@ -825,13 +825,16 @@ function showInfoPlaced(rec){selectedRec=rec;const d=defOf(rec.k,rec.id);
   <div style="font-weight:800;margin:6px 0 2px">${quickStats(rec.k,rec.id,rec.l)}</div>
   <div class="small" style="margin:4px 0 8px">${d.desc||''}</div>
   ${d.look?`<div class="small" style="margin:0 0 8px;color:#c7d6ff"><b>Placed:</b> ${d.look}</div>`:''}${statRows(rec.k,rec.id,rec.l)}${extra}
-  <div class="small" style="margin-top:8px">To fuse a placed item, pick it up first — it goes back to your inventory.</div>
+  <div class="small" style="margin-top:8px">Fusing this weapon in your inventory upgrades the placed ones at the same level too.</div>
   <button class="btn red" style="width:100%;margin-top:8px" id="pickBtn">Pick up</button>`;
   $('pickBtn').onclick=()=>pickUp(rec);openPanel('info');}
 
 /* ---------- fusion ---------- */
 function fuse(key,quiet){const {k,id,l}=parseKey(key);if(k==='p')return false;if((S.inv[key]||0)<3||l>=MAX_LVL)return false;
   invAdd(k,id,l,-3);invAdd(k,id,l+1,1);
+  // the same weapon already placed on the board at that level levels up with it
+  let up=0;for(const b of S.board)if(b.k===k&&b.id===id&&b.l===l){b.l=l+1;up++;}
+  if(up)rebuildItems();
   // the cards, the holding chip and an open info card all switch to the new weapon straight away
   if(holding===key&&!S.inv[key])setHolding(null);
   renderInv();
