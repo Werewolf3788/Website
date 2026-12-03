@@ -7,9 +7,9 @@
 //   2. doPost()          ww-stream-sync sends the new title here; this changes the
 //      title of the live YouTube broadcast on this Google account. It also sends
 //      the title as a chat announcement, which is posted in the live chat.
-//   3. runPsnSyncOnTime() starts the "PSN Sync and Deploy" GitHub workflow every 21
+//   3. runPsnSyncOnTime() starts the "PSN Sync and Deploy" GitHub workflow every 60
 //      minutes. GitHub's own cron for it only fires every few hours when GitHub is busy.
-//      It skips a start if the workflow already ran in the last 21 minutes (a push,
+//      It skips a start if the workflow already ran in the last 60 minutes (a push,
 //      the Run button, or the cron), so PlayStation is never asked more often than that.
 //
 // The old chat-to-Twitch code is gone on purpose: ww-stream-sync now posts the
@@ -23,7 +23,7 @@
 //      (keeps the same /exec link)
 //   4. Open View > Logs (Executions) for setupStreamHook and copy the two lines it printed
 //      into Firebase  user_secrets/<your email key>:  youtube_hook_url  and  youtube_hook_secret
-//   5. For the 21-minute PlayStation sync: make a GitHub fine-grained token that can ONLY
+//   5. For the hourly PlayStation sync: make a GitHub fine-grained token that can ONLY
 //      reach Werewolf3788/Website with "Actions: Read and write" (github.com > Settings >
 //      Developer settings > Fine-grained tokens). Project Settings > Script Properties >
 //      add GITHUB_ACTIONS_TOKEN = that token. (It has to live here: this script needs it
@@ -34,7 +34,7 @@ const STREAM_HOOK = {
   channels: ["werewolf3788"],         // Twitch channels whose going live should wake the service
   repo: "Werewolf3788/Website",
   psnWorkflow: "psn.yml",
-  psnEveryMinutes: 21
+  psnEveryMinutes: 60
 };
 
 // Trigger: every minute. One trigger runs both timers.
@@ -49,7 +49,7 @@ function runPsnSyncOnTime() {
   const p = PropertiesService.getScriptProperties();
   const now = Date.now();
   const gap = STREAM_HOOK.psnEveryMinutes * 60000;
-  // cheap local check first so GitHub is only asked about once every 21 minutes
+  // cheap local check first so GitHub is only asked about once an hour
   if (now - Number(p.getProperty("PSN_LAST_CHECK") || 0) < gap) return;
   const gh = function (method, path, body) {
     return UrlFetchApp.fetch("https://api.github.com/repos/" + STREAM_HOOK.repo + path, {
@@ -169,7 +169,7 @@ function setupStreamHook() {
   Logger.log("youtube_hook_url    = " + (ScriptApp.getService().getUrl() || "(deploy the web app first, then run this again)"));
   Logger.log("youtube_hook_secret = " + secret);
   Logger.log("Copy both into Firebase user_secrets/<your email key>. Trigger everyMinute created.");
-  Logger.log(p.getProperty("GITHUB_ACTIONS_TOKEN") ? "GitHub token found: PlayStation sync will start every " + STREAM_HOOK.psnEveryMinutes + " minutes." : "No GITHUB_ACTIONS_TOKEN yet: add it (step 5) to turn on the 21-minute PlayStation sync.");
+  Logger.log(p.getProperty("GITHUB_ACTIONS_TOKEN") ? "GitHub token found: PlayStation sync will start every " + STREAM_HOOK.psnEveryMinutes + " minutes." : "No GITHUB_ACTIONS_TOKEN yet: add it (step 5) to turn on the hourly PlayStation sync.");
 }
 
 // Optional: run by hand while live to test the YouTube side.

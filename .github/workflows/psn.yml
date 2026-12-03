@@ -6,13 +6,13 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'force = full pull (button), scheduled = normal 21-minute pull (StreamHook timer)'
+        description: 'force = full pull (button), scheduled = normal hourly pull (StreamHook timer)'
         default: force
   # GitHub runs this cron late or skips it when it's busy (it was only firing every few
-  # hours). The real 21-minute clock is StreamHook.gs in Apps Script, which starts this
+  # hours). The real hourly clock is StreamHook.gs in Apps Script, which starts this
   # workflow with mode=scheduled. The cron stays as a backup.
   schedule:
-    - cron: '*/21 * * * *'
+    - cron: '17 * * * *'
   push:
     branches: [main]
     paths-ignore:
