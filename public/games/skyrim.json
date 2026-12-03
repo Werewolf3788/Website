@@ -569,5 +569,121 @@
       "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR25780_00/1ced7112-0a27-4ee0-8f3a-9ab4cc2cd557.png",
       "dlcGroup": "Dragonborn"
     }
+  ],
+  "collectibles": {
+    "dragon_priest_masks": {
+      "quest_name": "Dragon Priest Masks",
+      "region": "All holds",
+      "description": "All 14 dragon priest masks, four of which come from the Dragonborn add-on.",
+      "total": 14,
+      "items_note": "Ahzidal, Dukaan, Miraak and Zahkriisos need the Dragonborn add-on.",
+      "items": [
+        {
+          "id": "mask-ahzidal",
+          "name": "Ahzidal",
+          "region": "Solstheim",
+          "location": "Kolbjorn Barrow",
+          "guide": "Dragonborn add-on: found within Kolbjorn Barrow during the Unearthed questline."
+        },
+        {
+          "id": "mask-dukaan",
+          "name": "Dukaan",
+          "region": "Solstheim",
+          "location": "White Ridge Sanctum",
+          "guide": "Dragonborn add-on: found within White Ridge Sanctum."
+        },
+        {
+          "id": "mask-hevnoraak",
+          "name": "Hevnoraak",
+          "region": "The Rift",
+          "location": "Valthume",
+          "guide": "Kill the dragon priest Hevnoraak in the Nordic ruin of Valthume."
+        },
+        {
+          "id": "mask-konahrik",
+          "name": "Konahrik",
+          "region": "Whiterun Hold",
+          "location": "Bromjunaar Sanctuary",
+          "guide": "Bring all base-game masks to the Bromjunaar Sanctuary altar at Labyrinthian."
+        },
+        {
+          "id": "mask-krosis",
+          "name": "Krosis",
+          "region": "The Pale",
+          "location": "Shearpoint",
+          "guide": "Kill the dragon priest Krosis at the dragon lair Shearpoint."
+        },
+        {
+          "id": "mask-miraak",
+          "name": "Miraak",
+          "region": "Solstheim",
+          "location": "Miraak's temple",
+          "guide": "Dragonborn add-on: worn by Miraak at the end of the Dragonborn story."
+        },
+        {
+          "id": "mask-morokei",
+          "name": "Morokei",
+          "region": "Hjaalmarch",
+          "location": "Labyrinthian",
+          "guide": "Kill the dragon priest Morokei during the Staff of Magnus quest in Labyrinthian."
+        },
+        {
+          "id": "mask-nahkriin",
+          "name": "Nahkriin",
+          "region": "Eastmarch",
+          "location": "Skuldafn",
+          "guide": "Kill the dragon priest Nahkriin at Skuldafn during the main story."
+        },
+        {
+          "id": "mask-otar",
+          "name": "Otar",
+          "region": "The Reach",
+          "location": "Ragnvald",
+          "guide": "Kill Otar the Mad in the Nordic ruin of Ragnvald."
+        },
+        {
+          "id": "mask-rahgot",
+          "name": "Rahgot",
+          "region": "The Rift",
+          "location": "Forelhost",
+          "guide": "Kill the dragon priest Rahgot in the Nordic ruin of Forelhost."
+        },
+        {
+          "id": "mask-vokun",
+          "name": "Vokun",
+          "region": "The Pale",
+          "location": "High Gate Ruins",
+          "guide": "Kill the dragon priest Vokun in the Nordic ruin of High Gate Ruins."
+        },
+        {
+          "id": "mask-volsung",
+          "name": "Volsung",
+          "region": "Haafingar",
+          "location": "Volskygge",
+          "guide": "Kill Volsung at the end of the Nordic ruin of Volskygge."
+        },
+        {
+          "id": "mask-wooden",
+          "name": "Wooden Mask",
+          "region": "Whiterun Hold",
+          "location": "Labyrinthian exterior",
+          "guide": "In the ruined round building outside Labyrinthian, beside a note and a skeleton."
+        },
+        {
+          "id": "mask-zahkriisos",
+          "name": "Zahkriisos",
+          "region": "Solstheim",
+          "location": "Raven Rock Mine",
+          "guide": "Dragonborn add-on: found within Raven Rock Mine."
+        }
+      ],
+      "trophy_completes": []
+    }
+  },
+  "collectibles_total": 14,
+  "tips": [
+    "All 14 masks are permanent once found.",
+    "Bring every base-game mask to Bromjunaar Sanctuary to earn Konahrik.",
+    "The Wooden Mask teleports you back to Bromjunaar Sanctuary when worn inside the ruined building at Labyrinthian."
   ]
 }

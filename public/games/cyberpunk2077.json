@@ -433,5 +433,231 @@
       "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24695_00/85d4619e-ea12-47b7-b535-869e3d6917b6.png",
       "dlcGroup": "Phantom Liberty"
     }
+  ],
+  "collectibles": {
+    "tarot_cards": {
+      "quest_name": "Tarot Cards",
+      "region": "All districts",
+      "description": "All 20 tarot card graffiti murals, scanned with the scanner for the Fool on the Hill side job.",
+      "total": 20,
+      "items_note": "Two extra cards (Judgment, The Devil) come from endings only and are not needed.",
+      "items": [
+        {
+          "id": "tarot-hanged-man",
+          "name": "The Hanged Man",
+          "region": "Watson",
+          "location": "Water tower",
+          "guide": "On the side of the water tower."
+        },
+        {
+          "id": "tarot-emperor",
+          "name": "The Emperor",
+          "region": "Watson",
+          "location": "Roadside sign near Konpeki Plaza",
+          "guide": "One of the advertisement signs on the side of the road."
+        },
+        {
+          "id": "tarot-magician",
+          "name": "The Magician",
+          "region": "Watson",
+          "location": "Wall under the highway",
+          "guide": "On the wall under the highway near Lizzie's Bar."
+        },
+        {
+          "id": "tarot-fool",
+          "name": "The Fool",
+          "region": "Watson",
+          "location": "Outside V's apartment",
+          "guide": "Just outside V's apartment, on the wall to the right of the door."
+        },
+        {
+          "id": "tarot-sun",
+          "name": "The Sun",
+          "region": "Watson",
+          "location": "Wall by the road",
+          "guide": "On a wall on the side of the road."
+        },
+        {
+          "id": "tarot-world",
+          "name": "The World",
+          "region": "Watson",
+          "location": "Roof above Misty's shop",
+          "guide": "On the balcony/rooftop above Misty's shop near Viktor; use the elevator to get up."
+        },
+        {
+          "id": "tarot-chariot",
+          "name": "The Chariot",
+          "region": "Watson",
+          "location": "Market alleyway",
+          "guide": "In an alleyway of a market area."
+        },
+        {
+          "id": "tarot-empress",
+          "name": "The Empress",
+          "region": "Watson",
+          "location": "Stairs to the Afterlife",
+          "guide": "Go down the stairs to the Afterlife club and turn around before entering."
+        },
+        {
+          "id": "tarot-hierophant",
+          "name": "The Hierophant",
+          "region": "Westbrook",
+          "location": "Trash-filled tunnel",
+          "guide": "On the side of a short tunnel with a lot of trash bags in it."
+        },
+        {
+          "id": "tarot-lovers",
+          "name": "The Lovers",
+          "region": "Westbrook",
+          "location": "Drive-in Theater",
+          "guide": "Inside the Drive-in Theater; if the gate is closed the door code is 0000."
+        },
+        {
+          "id": "tarot-moon",
+          "name": "The Moon",
+          "region": "Westbrook",
+          "location": "North Oak",
+          "guide": "A graffiti of wolves on a wall."
+        },
+        {
+          "id": "tarot-temperance",
+          "name": "Temperance",
+          "region": "Westbrook",
+          "location": "North Oak Columbarium",
+          "guide": "In the North Oak Columbarium."
+        },
+        {
+          "id": "tarot-tower",
+          "name": "The Tower",
+          "region": "City Center",
+          "location": "Gallery interior",
+          "guide": "A gallery picture inside a building."
+        },
+        {
+          "id": "tarot-high-priestess",
+          "name": "The High Priestess",
+          "region": "Heywood",
+          "location": "Hotel top floor",
+          "guide": "Inside a hotel on the top floor; the same building as Search and Destroy."
+        },
+        {
+          "id": "tarot-death",
+          "name": "Death",
+          "region": "Heywood",
+          "location": "Side of Embers",
+          "guide": "On the side of the Embers building, outside."
+        },
+        {
+          "id": "tarot-justice",
+          "name": "Justice",
+          "region": "Santo Domingo",
+          "location": "Enemy area",
+          "guide": "In an enemy area."
+        },
+        {
+          "id": "tarot-strength",
+          "name": "Strength",
+          "region": "Santo Domingo",
+          "location": "Small building",
+          "guide": "On the side of a small building."
+        },
+        {
+          "id": "tarot-hermit",
+          "name": "The Hermit",
+          "region": "Pacifica",
+          "location": "Voodoo Boys' chapel",
+          "guide": "On the side of the Voodoo Boys' chapel."
+        },
+        {
+          "id": "tarot-star",
+          "name": "The Star",
+          "region": "Badlands",
+          "location": "Small building",
+          "guide": "On the side of a small building."
+        },
+        {
+          "id": "tarot-wheel-of-fortune",
+          "name": "Wheel of Fortune",
+          "region": "Badlands",
+          "location": "Sunset Motel trash",
+          "guide": "By the trash outside Sunset Motel."
+        }
+      ],
+      "trophy_completes": [
+        {
+          "trophy": "The Wandering Fool"
+        }
+      ]
+    },
+    "johnny_silverhand_items": {
+      "quest_name": "Johnny Silverhand Collectibles",
+      "region": "All districts",
+      "description": "All 7 of Johnny's items, mostly rewards from Tapeworm and the Chippin' In side job.",
+      "total": 7,
+      "items_note": "Johnny's Pants are missable during the Psychofan gig in Heywood.",
+      "items": [
+        {
+          "id": "johnny-tank-top",
+          "name": "Johnny's Tank Top",
+          "region": "Story",
+          "location": "Tapeworm main mission",
+          "guide": "Automatic reward for completing Tapeworm, just before the final story mission."
+        },
+        {
+          "id": "johnny-aviators",
+          "name": "Johnny's Aviators",
+          "region": "Rogue's questline",
+          "location": "Chippin' In side job",
+          "guide": "Automatic reward during Chippin' In, when Johnny puts on the sunglasses in the car ride with Ruby."
+        },
+        {
+          "id": "johnny-samurai-jacket",
+          "name": "Replica of Johnny's Samurai Jacket",
+          "region": "Rogue's questline",
+          "location": "Chippin' In side job",
+          "guide": "Rogue gives it to you from the trunk of her car during Chippin' In."
+        },
+        {
+          "id": "johnny-gun",
+          "name": "Johnny's Gun (Malorian Arms 3516)",
+          "region": "Rogue's questline",
+          "location": "Chippin' In side job",
+          "guide": "Picked up from the floor after meeting Grayson during Chippin' In."
+        },
+        {
+          "id": "johnny-porsche",
+          "name": "Johnny's Car (Porsche 911)",
+          "region": "Rogue's questline",
+          "location": "Chippin' In side job",
+          "guide": "Put the weapon away or loot the key from Grayson, then open the container with the Porsche; missable if you skip the key."
+        },
+        {
+          "id": "johnny-pants",
+          "name": "Johnny's Pants",
+          "region": "Heywood",
+          "location": "Psychofan gig penthouse",
+          "guide": "Missable: in the bedroom suitcase before stealing Kerry Eurodyne's guitar during the Psychofan gig."
+        },
+        {
+          "id": "johnny-shoes",
+          "name": "Johnny's Shoes",
+          "region": "Westbrook",
+          "location": "Family Heirloom gig garage",
+          "guide": "In the same cabinet as the Bootleg Shard during the Family Heirloom gig; the underground garage entrance is on the north-east side."
+        }
+      ],
+      "trophy_completes": [
+        {
+          "trophy": "Breathtaking"
+        }
+      ]
+    }
+  },
+  "collectibles_total": 27,
+  "tips": [
+    "Scan the tarot graffiti murals with the scanner to collect each card.",
+    "All tarot cards are marked on the map after the story, so it is safe to mop up later.",
+    "Talk to Misty at Viktor's clinic after all 20 cards for The Wandering Fool.",
+    "Johnny's Pants are missable: loot the suitcase during the Psychofan gig in Heywood."
   ]
 }
