@@ -80,6 +80,7 @@
   .paste .field{grid-column:1/-1}
   .howto{font-size:13.5px;color:#c9cede;margin-bottom:10px}
   .howto ol{margin:6px 0;padding-left:20px}
+  .howto code{display:block;margin:6px 0;padding:8px 10px;background:var(--panel-2);border:1px solid var(--line);border-radius:8px;user-select:all;overflow-wrap:anywhere;font-size:12.5px}
   @media(min-width:720px){ .paste{grid-template-columns:1fr 170px} .paste .field{grid-column:auto} }
 
   button{
@@ -165,6 +166,14 @@
             <li>Click in the box below and press <b>Ctrl + V</b>.</li>
           </ol>
           That fills in your processor and RAM. It doesn't include the graphics card, so use the Detect button below for that.
+          <p><b>On Linux</b></p>
+          <ol>
+            <li>Open a <b>Terminal</b> (often <b>Ctrl + Alt + T</b>).</li>
+            <li>Copy this line, paste it into the Terminal and press <b>Enter</b>:
+              <code>lscpu | grep "Model name"; lspci | grep -iE "vga|3d"; awk '/MemTotal/{printf "%d GB RAM\n", $2/1048576+0.99}' /proc/meminfo</code></li>
+            <li>Highlight what it prints and copy it (<b>Ctrl + Shift + C</b>).</li>
+            <li>Paste it in the box below. AMD cards are often listed as several models at once, so check the Graphics card box and correct it if needed.</li>
+          </ol>
         </div>
         <textarea id="pasted" aria-describedby="howto" placeholder="Drop in whatever you copied: dxdiag, Task Manager, Settings → About, Steam → Help → System Information, or just a sentence like &quot;Ryzen 5 5600X, 16 GB RAM, RTX 3060&quot;. It finds the graphics card, processor, RAM and VRAM wherever they appear."></textarea>
         <div class="hint">The boxes above fill themselves in as soon as you paste — you don't need to know which part goes where.</div>
