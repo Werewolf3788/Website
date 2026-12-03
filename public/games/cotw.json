@@ -2710,7 +2710,7 @@
       "trophyId": 121,
       "trophyRare": null,
       "type": "silver",
-      "note": null,
+      "note": "Unverified (needs gameplay check): Dinosaur Hill, a sub-region inside Crooked Hills. At the Frozen in Time landmark, photograph the preserved dinosaur footprints in photo mode for the Rules Earth trophy (also called When They Ruled the Earth). Source: https://thehuntercotw.fandom.com/wiki/Dinosaur_Hill",
       "sourceId": "srp_ruled",
       "goal": 1
     },
@@ -7116,7 +7116,7 @@
           "id": "silver_ridge_peaks_landmarks_07",
           "name": "Frozen in Time",
           "location": "-1356, -10521",
-          "guide": ""
+          "guide": "Unverified (needs gameplay check): Dinosaur Hill, a sub-region inside Crooked Hills. At the Frozen in Time landmark, photograph the preserved dinosaur footprints in photo mode for the Rules Earth trophy (also called When They Ruled the Earth). Source: https://thehuntercotw.fandom.com/wiki/Dinosaur_Hill"
         },
         {
           "id": "silver_ridge_peaks_landmarks_08",
