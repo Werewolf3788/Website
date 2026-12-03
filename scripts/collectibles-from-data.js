@@ -25,6 +25,7 @@ const DATA_DIR = path.join(__dirname, "..", "games", "data");
 const OUT_DIR = path.join(DATA_DIR, "collectibles");
 const slug = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]+/g, "") || "game";
 const titleOf = (key) => String(key).replace(/[_-]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+const text = (v) => (Array.isArray(v) ? v.join(" ") : typeof v === "string" ? v : "");
 
 /** pure: one item of any shape -> the tracker's item shape, leaving out what is not known */
 function toItem(x, i, type) {
@@ -33,9 +34,9 @@ function toItem(x, i, type) {
     return {
         id: String(x.id || `${type}_${i + 1}`),
         name,
-        region: x.region || "",
-        location: x.location || x.hub_location || "",
-        guide: x.guide || x.solution || x.summary || ""
+        region: text(x.region),
+        location: text(x.location || x.hub_location),
+        guide: text(x.guide || x.solution || x.solution_steps || x.summary)
     };
 }
 
@@ -86,10 +87,12 @@ function selfTest() {
     assert.strictEqual(s.collectibles[slug("triada_relics")].items[0].guide, "Scale cliffs");
     assert.strictEqual(sourceFrom({ game_meta: { title: "Empty" } }, "empty.json"), null);
     assert.strictEqual(slug("Far Cry 6"), "farcry6");
-    const nd = sourceFrom({ game_meta: { title: "Far Cry New Dawn" }, treasure_hunts: [{ id: "x", name: "Hunt", location: "Cave", solution: ["step one"] }] }, "farcry_new_dawn.json");
+
+    const nd = sourceFrom({ game_meta: { title: "Far Cry New Dawn" }, treasure_hunts: [{ id: "x", name: "Hunt", location: "Cave", solution_steps: ["step one", "step two"] }] }, "farcry_new_dawn.json");
     assert.strictEqual(nd.gameId, "farcrynewdawn");
-    assert.strictEqual(nd.collectibles.treasure_hunts.total, 1);
-    assert.deepStrictEqual(nd.collectibles.treasure_hunts.items[0].guide, ["step one"]);
+    const th = nd.collectibles[slug("treasure_hunts")];
+    assert.strictEqual(th.total, 1);
+    assert.strictEqual(th.items[0].guide, "step one step two");   // steps become readable text
     console.log("collectibles-from-data self-test ok");
 }
 
