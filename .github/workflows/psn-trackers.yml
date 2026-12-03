@@ -1,12 +1,26 @@
 # Game trackers from PlayStation: fills trophy lists and PSN ids in public/games/*.json from the
-# trophy lists the PSN sync already saved, and adds trackers for games 2+ of the crew played.
+# trophy lists the PSN sync already saved, merges the collectibles sources from
+# games/data/collectibles/ into them, and adds trackers for games 2+ of the crew played.
 # The commit to main runs "Sync Game JSONs to Firebase RTDB", then the Firebase deploy.
+#
+# It runs by itself:
+#   - daily at 9:17 UTC (4:17 AM New York)
+#   - whenever a collectibles source or this script changes (a data edit lands on the site
+#     without waiting for the next morning)
+#   - when the Way of the Hunter 2 news workflow finds a new official announcement
 name: Game trackers from PlayStation
 
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 9 * * *'    # daily, 4:17 AM New York
+  push:
+    branches: [main]
+    paths:
+      - 'games/data/collectibles/**'
+      - 'scripts/psn-game-trackers.js'
+      - 'scripts/collectibles-check.js'
+      - '.github/workflows/psn-trackers.yml'
 
 permissions:
   contents: write
@@ -32,6 +46,8 @@ jobs:
         env:
           FIREBASE_SERVICE_RAY: ${{ secrets.FIREBASE_SERVICE_RAY }}
         run: node scripts/psn-game-trackers.js
+      - name: Check every collectible source is on the site
+        run: node scripts/collectibles-check.js
       - name: Commit to main
         run: |
           git config user.name "Werewolf3788-Bot"
