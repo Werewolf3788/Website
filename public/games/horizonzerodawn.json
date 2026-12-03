@@ -589,8 +589,8 @@
       "dlcGroup": "The Frozen Wilds - Feats"
     }
   ],
-  "collectibles": [
-    {
+  "collectibles": {
+    "metal-flowers": {
       "id": "metal-flowers",
       "name": "Metal Flowers",
       "count": 30,
@@ -600,7 +600,7 @@
       "image": null,
       "videoUrl": null
     },
-    {
+    "ancient-vessels": {
       "id": "ancient-vessels",
       "name": "Ancient Vessels",
       "count": 12,
@@ -610,7 +610,7 @@
       "image": null,
       "videoUrl": null
     },
-    {
+    "banuk-figures": {
       "id": "banuk-figures",
       "name": "Banuk Figures",
       "count": 6,
@@ -620,17 +620,23 @@
       "image": null,
       "videoUrl": null
     },
-    {
-      "id": "vantages",
-      "name": "Vantage Datapoints",
-      "count": 12,
-      "type": "lore",
-      "where": "High, hard-to-reach spots with a glowing V marker.",
-      "howTo": "Climb up and scan the datapoint with your Focus.",
-      "image": null,
-      "videoUrl": null
+    "vantages": {
+      "quest_name": "Vantage Datapoints",
+      "region": "Base game",
+      "description": "All 12 Vantage datapoints, each in a high, hard-to-reach spot and marked with a glowing V.",
+      "total": 12,
+      "items_note": "Per-vantage spots are not listed yet; the Meridian map item pins all twelve.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "First Vantage found"
+        },
+        {
+          "trophy": "All Vantages found"
+        }
+      ]
     },
-    {
+    "power-cells": {
       "id": "power-cells",
       "name": "Power Cells",
       "count": 5,
@@ -640,7 +646,7 @@
       "image": null,
       "videoUrl": null
     },
-    {
+    "grazer-dummies": {
       "id": "grazer-dummies",
       "name": "Grazer Training Dummies",
       "count": 23,
@@ -650,27 +656,39 @@
       "image": null,
       "videoUrl": null
     },
-    {
-      "id": "cauldrons",
-      "name": "Cauldrons",
-      "count": 4,
-      "type": "exploration",
-      "where": "Hidden entrances in cliffs and mountains.",
-      "howTo": "Clear the machines inside and override the core to unlock machine overrides.",
-      "image": null,
-      "videoUrl": null
+    "cauldrons": {
+      "quest_name": "Cauldrons",
+      "region": "Base game",
+      "description": "All 4 Cauldrons, hidden entrances in cliffs and mountains. Clearing one and overriding its core unlocks machine overrides.",
+      "total": 4,
+      "items_note": "Cauldron names and spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "First Core Overridden"
+        },
+        {
+          "trophy": "All Cores Overridden"
+        }
+      ]
     },
-    {
-      "id": "tallnecks",
-      "name": "Tallnecks",
-      "count": 5,
-      "type": "exploration",
-      "where": "Base game; a sixth is added in The Frozen Wilds.",
-      "howTo": "Climb the Tallneck and override it to reveal map areas.",
-      "image": null,
-      "videoUrl": null
+    "tallnecks": {
+      "quest_name": "Tallnecks",
+      "region": "Base game",
+      "description": "All 5 base-game Tallnecks; The Frozen Wilds adds a sixth, the Frostfigures Tallneck, which is not needed for the base-game trophy.",
+      "total": 5,
+      "items_note": "Per-Tallneck spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "First Tallneck Overridden"
+        },
+        {
+          "trophy": "All Tallnecks Overridden"
+        }
+      ]
     },
-    {
+    "fw-pigments": {
       "id": "fw-pigments",
       "name": "Pigments (Frozen Wilds)",
       "count": 9,
@@ -680,7 +698,7 @@
       "image": null,
       "videoUrl": null
     },
-    {
+    "fw-animal-figurines": {
       "id": "fw-animal-figurines",
       "name": "Animal Figurines (Frozen Wilds)",
       "count": 6,
@@ -689,7 +707,198 @@
       "howTo": "Pick up each figurine and trade the set to Enjuk.",
       "image": null,
       "videoUrl": null
+    },
+    "metal_flowers": {
+      "quest_name": "Metal Flowers",
+      "region": "Base game",
+      "description": "All 30 Metal Flowers: ten Mark I, ten Mark II and ten Mark III, spread over the whole base-game map.",
+      "total": 30,
+      "source": "PowerPyx, IGN and Game8 collectibles lists.",
+      "items_note": "Per-flower spots are not listed yet; the Meridian map item pins all 30.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "First Metal Flower found",
+          "categories": [
+            "Mark I"
+          ]
+        },
+        {
+          "trophy": "All Metal Flowers found",
+          "categories": [
+            "Mark I",
+            "Mark II",
+            "Mark III"
+          ]
+        }
+      ]
+    },
+    "ancient_vessels": {
+      "quest_name": "Ancient Vessels",
+      "region": "Base game",
+      "description": "All 12 Ancient Vessels, each inside a purple-marked pile of Ancient Debris in the Old Ones ruins. Selling a set of four to Studious Palas in Meridian returns a reward box.",
+      "total": 12,
+      "source": "Vessel names from the MapGenie 100% checklist; the trader set rewards from PowerPyx.",
+      "items": [
+        {
+          "id": "vessel_faro",
+          "name": "Faro",
+          "location": "Collapsed building at Maker's End",
+          "guide": "Inside the long collapsed building you pass through during Maker's End, in the north of the ruin.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_arches",
+          "name": "Arches",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_wayfarers",
+          "name": "Wayfarers",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_dronehop",
+          "name": "Dronehop",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_miriam",
+          "name": "Miriam",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_usrc",
+          "name": "USRC",
+          "location": "Near a large billboard",
+          "guide": "Next to a medium-sized building just west of the large billboard.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_kz",
+          "name": "KZ",
+          "location": "Small ruin with square openings",
+          "guide": "Just south of the large main building, in a small ruin with square openings.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_thunderheads",
+          "name": "Thunderheads",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_metallurgic",
+          "name": "Metallurgic",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_sterling_malkeet",
+          "name": "Sterling-Malkeet",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_jomei",
+          "name": "Jomei",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        },
+        {
+          "id": "vessel_odyssey",
+          "name": "Odyssey",
+          "location": "Ancient Debris pile",
+          "guide": "In a purple-marked pile of Ancient Debris; hold to search the pile.",
+          "image_url": null
+        }
+      ],
+      "trophy_completes": [
+        {
+          "trophy": "First Ancient Vessel found"
+        },
+        {
+          "trophy": "All Ancient Vessels found"
+        }
+      ]
+    },
+    "banuk_figures": {
+      "quest_name": "Banuk Figures",
+      "region": "Base game",
+      "description": "All 6 Banuk Figures, each at the end of a long climbing or traversal challenge, with the trail markings on the rock walls pointing the way.",
+      "total": 6,
+      "source": "PowerPyx and PlatGet collectible lists.",
+      "items_note": "Per-figure spots are not listed yet; the Meridian map item pins all six.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "First Banuk Figure found"
+        },
+        {
+          "trophy": "All Banuk Figures found"
+        }
+      ]
+    },
+    "power_cells": {
+      "quest_name": "Power Cells",
+      "region": "Base game",
+      "description": "All 5 Power Cells, hidden inside story areas and ruins. All five open the bunker in All-Mother Mountain for the Shield-Weaver armour.",
+      "total": 5,
+      "items_note": "Per-cell spots are not listed yet; all five are in story locations, so getting them on the first pass saves a replay.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Got the Shield-Weaver outfit"
+        }
+      ]
+    },
+    "grazer_dummies": {
+      "quest_name": "Grazer Training Dummies",
+      "region": "Base game",
+      "description": "All 23 Grazer training dummies, the one set that is not marked on the map at all, standing around Nora and Carja settlements and hunting grounds.",
+      "total": 23,
+      "items_note": "Per-dummy spots are not listed yet; the trophy is the only in-game counter and it needs all 23.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Downed 23 Grazer dummies"
+        }
+      ]
+    },
+    "fw_pigments": {
+      "quest_name": "Pigments (The Frozen Wilds)",
+      "region": "The Frozen Wilds",
+      "description": "All 9 pigments in The Cut, each inside a tall leaky rock near pools, geysers or cliffs.",
+      "total": 9,
+      "items_note": "Per-pigment spots are not listed yet.",
+      "items": []
+    },
+    "fw_animal_figurines": {
+      "quest_name": "Animal Figurines (The Frozen Wilds)",
+      "region": "The Frozen Wilds",
+      "description": "All 6 animal figurines in The Cut, traded to the merchant Enjuk.",
+      "total": 6,
+      "items_note": "Per-figurine spots are not listed yet.",
+      "items": []
     }
-  ],
-  "collectibles_total": 112
+  },
+  "collectibles_total": 203,
+  "tips": [
+    "Each collectible type has a map you can buy from a merchant in Meridian (Special Items), which pins the remaining ones on your world map.",
+    "Ancient Vessels sit in purple-marked piles of Ancient Debris; hold to search the pile instead of walking past it.",
+    "The five Power Cells are all in story areas, so grab them the first time you pass through or you will be replaying missions.",
+    "Grazer Training Dummies are not shown in game at all, which is why they are the one set the guides matter most for."
+  ]
 }

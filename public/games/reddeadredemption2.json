@@ -378,5 +378,106 @@
       "rank": "BRONZE",
       "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/A8523456C05F2FAC65EAC709DC0E006CBAA7EDCB.PNG"
     }
+  ],
+  "collectibles": {
+    "dinosaur_bones": {
+      "quest_name": "Dinosaur Bones",
+      "region": "All states",
+      "description": "All 30 dinosaur bones, in cliffs, riverbeds, caves and open ground. Several are in New Austin, which only opens in the Epilogue.",
+      "total": 30,
+      "items_note": "Per-bone spots are not listed yet.",
+      "items": []
+    },
+    "dreamcatchers": {
+      "quest_name": "Dreamcatchers",
+      "region": "All states",
+      "description": "All 20 dreamcatchers, hanging in trees across the five states. Shoot or grab them from the branches.",
+      "total": 20,
+      "items_note": "Per-dreamcatcher spots are not listed yet.",
+      "items": []
+    },
+    "rock_carvings": {
+      "quest_name": "Rock Carvings",
+      "region": "All states",
+      "description": "All 10 rock carvings, chalked on rock faces and cliff walls. Finding all ten completes the Geology for Beginners stranger mission.",
+      "total": 10,
+      "items_note": "Per-carving spots are not listed yet.",
+      "items": []
+    },
+    "graves": {
+      "quest_name": "Graves",
+      "region": "All states",
+      "description": "All 9 graves of your fallen companions. Eight are Arthur's, and the ninth is only reachable as John in the Epilogue.",
+      "total": 9,
+      "items_note": "Per-grave spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Paying Respects"
+        }
+      ]
+    },
+    "cigarette_cards": {
+      "quest_name": "Cigarette Cards",
+      "region": "All states",
+      "description": "All 144 cigarette cards, 12 sets of 12. Found in cigarette packs or bought from general stores, and every two complete sets can be mailed to a collector for money.",
+      "total": 144,
+      "items_note": "Per-card spots are not listed yet; packs are random, so buying Premium Cigarettes is the reliable way.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Collector's Item",
+          "note": "completing one 12-card set"
+        }
+      ]
+    },
+    "hunting_requests": {
+      "quest_name": "Hunting Requests",
+      "region": "All states",
+      "description": "All 5 Hunting Requests from the post office, each asking for a few perfect animal carcasses or parts.",
+      "total": 5,
+      "items_note": "Per-request spots are not listed yet.",
+      "items": []
+    },
+    "legendary_animals": {
+      "quest_name": "Legendary Animals",
+      "region": "All states",
+      "description": "All 16 legendary animals, tracked with Eagle Eye and a bait or map hint from the trapper.",
+      "total": 16,
+      "items_note": "Per-animal spots are not listed yet.",
+      "items": []
+    },
+    "legendary_fish": {
+      "quest_name": "Legendary Fish",
+      "region": "All states",
+      "description": "All 13 legendary fish, mostly in the larger rivers and lakes. The Special Edition map shows every spot.",
+      "total": 13,
+      "items_note": "Per-fish spots are not listed yet.",
+      "items": []
+    },
+    "treasure_hunts": {
+      "quest_name": "Treasure Hunts",
+      "region": "All states",
+      "description": "All 9 treasure hunts, chains of maps that end in gold bars and a unique treasure.",
+      "total": 9,
+      "items_note": "Per-hunt spots are not listed yet; each map points to the next.",
+      "items": []
+    },
+    "points_of_interest": {
+      "quest_name": "Points of Interest",
+      "region": "All states",
+      "description": "All of the story's points of interest, from shacks and camps to strange sights. 57 of the 124 are needed for 100%, not all of them.",
+      "total": 124,
+      "items_note": "Per-point spots are not listed yet.",
+      "items": []
+    }
+  },
+  "collectibles_total": 380,
+  "tips": [
+    "None of these are needed for 100% completion except the graves: Arthur's story gives you 8 of the 9; the last is only reachable as John in the Epilogue.",
+    "Dinosaur Bones cannot be found until A Test of Faith starts at Deborah MacGuiness near Horseshoe Overlook, and all 30 are needed to finish it.",
+    "Cigarette Cards come in packs you find all over, but you can also buy Premium Cigarettes at any general store to speed the 144 up.",
+    "The Legendary Animals and Legendary Fish are tied to side missions (A Better World, A New Jerusalem and The Artist's Tools), and several legendary fish only appear with the Special Edition map.",
+    "Treasure maps hand you the next map in the chain, so always open the map you find before hunting for the next one."
   ]
 }
