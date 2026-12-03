@@ -1,0 +1,50 @@
+name: Way of the Hunter 2 news
+
+# Tops up games/data/collectibles/woth2.json from Steam's official announcements, then
+# lets the tracker sync copy it into public/games/woth2.json.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 8 * * *'   # daily, before the trackers run
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/woth2-news.js'
+      - '.github/workflows/woth2-news.yml'
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: woth2-news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Self-test
+        run: node scripts/woth2-news.js --test
+      - name: Pull official announcements from Steam
+        run: node scripts/woth2-news.js
+      - name: Commit
+        run: |
+          git config user.name "Werewolf3788-Bot"
+          git config user.email "werewolf3788-bot@users.noreply.github.com"
+          git add games/data/collectibles/woth2.json
+          if git diff --cached --quiet; then echo "No new announcements."; exit 0; fi
+          git commit -m "Way of the Hunter 2: new announcements from Steam"
+          git pull --rebase origin main
+          git push origin main
+          echo "pushed=1" >> "$GITHUB_OUTPUT"
+        id: commit
+      - name: Refresh the game files on the site
+        if: steps.commit.outputs.pushed == '1'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run psn-trackers.yml --ref main
