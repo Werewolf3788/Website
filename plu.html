@@ -275,7 +275,8 @@ $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=+b.da
 function draw(){
   if(allOn||playing)stopSound();
   const q=$('q').value.trim().toLowerCase();
-  const list=D.filter(d=>(sec<0||d.s===sec)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q)||Object.keys(d.L||{}).some(k=>String(d.L[k]).toLowerCase().includes(q))||(d.a&&('aisle '+d.a.toLowerCase()).includes(q)))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  const am=q.match(/^aisle\s*(.+)$/);
+  const list=D.filter(d=>(sec<0||d.s===sec)&&(!q||(am?(d.a||'').toLowerCase()===am[1].trim():d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q)||Object.keys(d.L||{}).some(k=>String(d.L[k]).toLowerCase().includes(q))))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
   shown=list;
   $('count').textContent=list.length+(list.length===1?' item':' items');
   $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div>${altName(d)}<div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}${d.a?`<span class="aisle">Aisle ${esc(d.a)}</span>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
@@ -401,7 +402,7 @@ function speakStep(s){
   try{synth.resume()}catch(e){}
   const u=new SpeechSynthesisUtterance(txt);u.lang=tag;u.rate=.9;
   if(v)u.voice=v;else if(enVoice)u.voice=enVoice;
-  u.onend=u.onerror=()=>{clearWd();advance()};
+  u.onend=u.onerror=()=>{if(window.__u!==u)return;clearWd();advance()};// ignore utterances that were cancelled
   window.__u=u;
   try{synth.speak(u)}catch(e){wd=setTimeout(advance,300);return}
   wd=setTimeout(()=>{clearWd();advance()},Math.max(2500,txt.length*320));
@@ -444,7 +445,7 @@ function startAll(){
 function stopSound(){
   clearWd();queue=[];qi=0;curStep=null;allOn=false;playing=false;paused=false;
   try{player.pause()}catch(e){}
-  try{synth&&synth.cancel()}catch(e){}
+  window.__u=null;try{synth&&synth.cancel()}catch(e){}
   markBtn(false);talkBtn=null;
   document.querySelectorAll('.item.playing').forEach(x=>x.classList.remove('playing'));
   playerUI();
@@ -458,7 +459,7 @@ function jump(n){
   if(!allOn){startAll();return}
   clearWd();queue=[];qi=0;
   try{player.pause()}catch(e){}
-  try{synth&&synth.cancel()}catch(e){}
+  window.__u=null;try{synth&&synth.cancel()}catch(e){}
   paused=false;allOn=true;
   allIdx=Math.max(0,Math.min(allItems.length-1,(allIdx<0?0:allIdx)+n));
   playerUI();speakIndex(allIdx);
