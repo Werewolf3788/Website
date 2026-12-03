@@ -42,9 +42,8 @@
       "region": "All realms",
       "description": "All 21 Nornir Chests, the three-seal chests that raise health or rage.",
       "total": 21,
-      "items_note": "Per-chest spots are not listed yet.",
-      "items": [],
-      "trophy_completes": [ { "trophy": "Idunn's Orchard" } ]
+      "items_note": "Per-chest spots are not listed yet. The guide's trophy names for this type do not appear in the game's trophy list, so none is linked.",
+      "items": []
     },
     "legendary_chests": {
       "quest_name": "Legendary Chests",

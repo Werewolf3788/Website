@@ -1,0 +1,84 @@
+{
+  "gameId": "grandtheftautov",
+  "game": "Grand Theft Auto V",
+  "note": "Counts from IGN's collectibles list, Pixel Twelve's 100% checklist and PowerPyx's guide, cross-checked against the trophy list in public/games/grandtheftautov.json (From Beyond the Stars, A Mystery Solved, Waste Management, Show Off, Close Shave).",
+  "tips": [
+    "Stunt Jumps, Under the Bridge and Knife Flights only need part of their total for 100% completion, but the trophy wants every one of them.",
+    "Spaceship Parts only spawn after Franklin starts Omega's mission Far Out, which unlocks after Fame or Shame.",
+    "Letter Scraps can be found from the very start of the game with any of the three characters.",
+    "Nuclear Waste needs the old dock bought after the Merryweather Heist; the barrels sit in the ocean and pay cash each time.",
+    "Several collection items need a helicopter (Trevor owns airfields), so bring one or rent one."
+  ],
+  "collectibles": {
+    "spaceship_parts": {
+      "quest_name": "Spaceship Parts",
+      "region": "Los Santos and Blaine County",
+      "description": "All 50 Spaceship Parts. Collecting all of them unlocks The Final Frontier for Franklin and the Space Docker reward.",
+      "total": 50,
+      "items_note": "Per-part spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "From Beyond the Stars" } ]
+    },
+    "letter_scraps": {
+      "quest_name": "Letter Scraps",
+      "region": "Los Santos and Blaine County",
+      "description": "All 50 Letter Scraps telling the story of Leonora Johnson. Collecting them all unlocks a Starlet in Vinewood for Franklin.",
+      "total": 50,
+      "items_note": "Per-scrap spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "A Mystery, Solved" } ]
+    },
+    "submarine_parts": {
+      "quest_name": "Submarine Parts",
+      "region": "Los Santos and Blaine County",
+      "description": "All 30 Submarine Parts, hidden in the ocean around San Andreas. Collecting them all unlocks What Lies Beneath.",
+      "total": 30,
+      "items_note": "Per-part spots are not listed yet.",
+      "items": []
+    },
+    "nuclear_waste": {
+      "quest_name": "Nuclear Waste",
+      "region": "Los Santos and Blaine County",
+      "description": "All 30 Nuclear Waste barrels around the ocean. Each pays $23,000 and the last one pays an extra $250,000.",
+      "total": 30,
+      "items_note": "Per-barrel spots are not listed yet. They only appear after buying the old dock following the Merryweather Heist.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Waste Management" } ]
+    },
+    "stunt_jumps": {
+      "quest_name": "Stunt Jumps",
+      "region": "Los Santos and Blaine County",
+      "description": "All 50 Stunt Jumps. Only 25 are needed for 100%, but the trophy wants all 50.",
+      "total": 50,
+      "items_note": "Per-jump spots are not listed yet. A fast bike or car is easiest.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Show Off" } ]
+    },
+    "under_the_bridge": {
+      "quest_name": "Under the Bridge",
+      "region": "Los Santos and Blaine County",
+      "description": "All 50 places to fly under a bridge with a plane. Only 25 are needed for 100%.",
+      "total": 50,
+      "items_note": "Per-bridge spots are not listed yet. You need a plane or helicopter.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Close Shave" } ]
+    },
+    "knife_flights": {
+      "quest_name": "Knife Flights",
+      "region": "Los Santos and Blaine County",
+      "description": "All 15 Knife Flights, flying low through tight spots with a plane. Only 8 are needed for 100%.",
+      "total": 15,
+      "items_note": "Per-flight spots are not listed yet. The Vestra or the Lazer are easiest.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Close Shave" } ]
+    },
+    "epsilon_tracts": {
+      "quest_name": "Epsilon Tracts",
+      "region": "Los Santos and Blaine County",
+      "description": "All 10 Epsilon Tracts, tied to the Epsilon Program cult near Mount Chiliad.",
+      "total": 10,
+      "items_note": "Per-tract spots are not listed yet.",
+      "items": []
+    }
+  }
+}
