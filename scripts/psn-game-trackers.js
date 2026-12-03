@@ -7,8 +7,9 @@
  *   - a tracker file with no trophy list (or the wrong one) gets PlayStation's list, in PSN order
  *   - a tracker file with no PSN id (commId) but the same game name gets its commId filled in
  *   - a game that 2+ crew members have played and that has no tracker yet gets a new file
- *   - a file gets the collectible sets from games/data/collectibles/<key>.json merged into it,
- *     so one file per game carries both the trophy list and the collectibles
+ *   - a file gets the collectible sets, dlc list and update history from
+ *     games/data/collectibles/<key>.json merged into it, so one file per game carries
+ *     everything the site shows: trophies, collectibles, DLC and patch notes
  * Curated lists are left alone when they already match PlayStation's names.
  *
  * Run by .github/workflows/psn-trackers.yml (daily + Run button). Needs FIREBASE_SERVICE_RAY.
@@ -22,6 +23,7 @@ const path = require("path");
 const GAMES_DIR = path.join(__dirname, "..", "public", "games");
 const COLLECTIBLES_DIR = path.join(__dirname, "..", "games", "data", "collectibles");
 const MIN_PLAYERS_FOR_NEW = Number(process.env.TRACKER_MIN_PLAYERS || 2);   // "games we played"
+const EXTRA_KEYS = ["collectibles", "dlc", "updates"];   // merged from the same source file
 
 const norm = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]/g, "");
 const slug = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]+/g, "") || "game";
@@ -77,32 +79,45 @@ function mergeTrophies(file, psnList) {
     return file;
 }
 
-/** collectible sets from games/data/collectibles/<key>.json, keyed by game id and by game name */
+/** game extras from games/data/collectibles/<key>.json, keyed by game id and by game name */
 function loadCollectibles() {
     const map = {};
     if (!fs.existsSync(COLLECTIBLES_DIR)) return map;
     for (const f of fs.readdirSync(COLLECTIBLES_DIR).filter((n) => n.endsWith(".json"))) {
+        let d;
         try {
-            const d = JSON.parse(fs.readFileSync(path.join(COLLECTIBLES_DIR, f), "utf8"));
-            const cats = Array.isArray(d && d.categories) ? d.categories : [];
-            if (!cats.length) continue;
-            map[norm(d.gameId || f.replace(/\.json$/, ""))] = cats;
-            if (d.game) map[norm(d.game)] = cats;
+            d = JSON.parse(fs.readFileSync(path.join(COLLECTIBLES_DIR, f), "utf8"));
         } catch (e) {
             console.warn(`[trackers] skipping unreadable collectibles file ${f}: ${e.message}`);
+            continue;
         }
+        if (!d) continue;
+        map[norm(d.gameId || f.replace(/\.json$/, ""))] = d;
+        if (d.game) map[norm(d.game)] = d;
     }
     return map;
 }
 
-/** pure: put the game's collectible sets on the file, leaving the trophy data untouched */
-function applyCollectibles(file, sets) {
-    const cats = sets[norm(file.gameId)] || sets[norm(file.game || file.title)];
-    if (!cats) return false;
-    if (JSON.stringify(file.collectibles || null) === JSON.stringify(cats)) return false;
-    file.collectibles = cats;
-    file.collectibles_total = cats.reduce((n, c) => n + (Number(c.count) || 0), 0);
-    return true;
+/** pure: put collectibles, dlc and updates on the file, leaving the trophy data untouched */
+function applyCollectibles(file, sources) {
+    const src = sources[norm(file.gameId)] || sources[norm(file.game || file.title)];
+    if (!src) return false;
+    let changed = false;
+    const cats = Array.isArray(src.categories) ? src.categories : [];
+    if (cats.length && JSON.stringify(file.collectibles || null) !== JSON.stringify(cats)) {
+        file.collectibles = cats;
+        file.collectibles_total = cats.reduce((n, c) => n + (Number(c.count) || 0), 0);
+        changed = true;
+    }
+    for (const k of EXTRA_KEYS) {
+        if (k === "collectibles") continue;
+        const v = src[k];
+        if (!Array.isArray(v) || !v.length) continue;
+        if (JSON.stringify(file[k] || null) === JSON.stringify(v)) continue;
+        file[k] = v;
+        changed = true;
+    }
+    return changed;
 }
 
 function selfTest() {
@@ -116,13 +131,21 @@ function selfTest() {
     assert.deepStrictEqual(m.trophies[1], { trophyId: 1, name: "A", rank: "BRONZE", tip: "do it" });
     assert.deepStrictEqual([...commIdsOf({ platforms: { playstation: { commId: "npwr123_00" } } })], ["NPWR123_00"]);
     assert.strictEqual(toTrackerTrophy({ trophyId: 3, name: "D", detail: "x", type: "silver", groupId: "001" }, [{ trophyGroupId: "001", name: "DLC 1" }]).dlcGroup, "DLC 1");
-    const sets = { ghostoftsushima: [{ id: "records", name: "Records", count: 40 }] };
-    const f = { gameId: "ghostoftsushima", trophies: [] };
-    assert.strictEqual(applyCollectibles(f, sets), true);
+
+    const sources = { woth2: {
+        categories: [{ id: "records", name: "Records", count: 40 }],
+        dlc: [{ id: "pulsar-pack", name: "Pulsar Pack" }],
+        updates: [{ id: "1.5", title: "Update 1.5" }]
+    } };
+    const f = { gameId: "woth2", trophies: [{ name: "A" }] };
+    assert.strictEqual(applyCollectibles(f, sources), true);
     assert.strictEqual(f.collectibles.length, 1);
     assert.strictEqual(f.collectibles_total, 40);
-    assert.strictEqual(applyCollectibles(f, sets), false);   // a second run changes nothing
-    assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sets), false);
+    assert.strictEqual(f.dlc[0].name, "Pulsar Pack");
+    assert.strictEqual(f.updates[0].title, "Update 1.5");
+    assert.strictEqual(f.trophies[0].name, "A");   // trophies untouched
+    assert.strictEqual(applyCollectibles(f, sources), false);   // a second run changes nothing
+    assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -185,7 +208,7 @@ async function main() {
         const list = sk ? listOf(sk) : [];
         const act = decide(x.d, list);
         if (act !== "ok") { mergeTrophies(x.d, list); write(x, `${act === "fill" ? "added" : "replaced"} trophy list (${list.length})`); }
-        if (applyCollectibles(x.d, collectibleSets)) write(x, `added ${x.d.collectibles.length} collectible set(s), ${x.d.collectibles_total} items`);
+        if (applyCollectibles(x.d, collectibleSets)) write(x, "added collectibles, dlc and updates");
     }
 
     // new trackers for games 2+ crew members played
@@ -203,7 +226,7 @@ async function main() {
             platforms: { playstation: { commId: id, titleId: sk.titleId || sk.cusaId || undefined, conceptId: sk.conceptId || undefined } },
             image_url: sk.posterArt || undefined,
             overallProgress: 0,
-            collectible_notes: "Trophies come from the PlayStation list; collectible sets come from games/data/collectibles.",
+            collectible_notes: "Trophies come from the PlayStation list; collectibles, DLC and updates come from games/data/collectibles.",
             trophies: list
         };
         applyCollectibles(d, collectibleSets);
