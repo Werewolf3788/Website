@@ -10,6 +10,7 @@
  *   - a file gets the collectibles, tips, dlc list and update history from
  *     games/data/collectibles/<key>.json merged into it, so one file per game carries
  *     everything the site shows: trophies and collectibles
+ *   - a file with collectibles but no total gets its collectibles_total counted
  * Collectible sets already written by hand are never replaced: new sections are merged in
  * beside them, so a hand-built file is only ever added to, never overwritten.
  * A source is matched by gameId first and only by game name when one file has that name,
@@ -104,10 +105,14 @@ function loadCollectibles() {
     return { byId, byName };
 }
 
-/** pure: how many items a collectible section stands for (`total`, old `count`, else items) */
+/** pure: how many items a collectible section stands for. Files use `total` (wildlands),
+ *  `total_count` (hand-built Far Cry), any other total_* key, old `count`, or just items. */
 function sectionCount(s) {
     if (!s) return 0;
     if (Number(s.total)) return Number(s.total);
+    if (Number(s.total_count)) return Number(s.total_count);
+    const t = Object.keys(s).find((k) => /^total/i.test(k) && Number(s[k]));
+    if (t) return Number(s[t]);
     if (Number(s.count)) return Number(s.count);
     return Array.isArray(s.items) ? s.items.length : 0;
 }
@@ -164,6 +169,18 @@ function applyCollectibles(file, sources) {
     return changed;
 }
 
+/** pure: count a file's collectibles when it has sets but no total, so the site shows a number.
+ *  Only a derived total is added; the sets themselves are never touched. */
+function countTotal(file) {
+    const list = sectionList(file.collectibles);
+    if (!list.length) return false;
+    const total = list.reduce((n, s) => n + sectionCount(s), 0);
+    if (!total || Number(file.collectibles_total) === total) return false;
+    if (Number(file.collectibles_total)) return false;   // a total someone set by hand is kept
+    file.collectibles_total = total;
+    return true;
+}
+
 /** pure: which source belongs to one tracker file, or null when it is not safe to guess.
  *  gameId first; the game name only when this is the only file with that name. */
 function sourceFor(file, files, sets) {
@@ -207,6 +224,8 @@ function selfTest() {
     assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);   // never a game's data on another
     assert.strictEqual(sectionCount({ total: 5, items: [{}, {}] }), 5);
     assert.strictEqual(sectionCount({ count: 7 }), 7);              // old category shape uses count
+    assert.strictEqual(sectionCount({ total_count: 9, items: [] }), 9);   // hand-built Far Cry shape
+    assert.strictEqual(sectionCount({ total_bones: 30, items: [{}] }), 30);
     assert.strictEqual(sectionCount({ items: [{}, {}] }), 2);
     assert.strictEqual(sectionCount(undefined), 0);
 
@@ -216,6 +235,15 @@ function selfTest() {
     assert.strictEqual(Object.keys(g.collectibles).length, 2);
     assert.strictEqual(g.collectibles_total, 17);
     assert.strictEqual(g.collectibles.golden_age.count, 5);         // hand-built entry untouched
+
+    // a hand-built file with no total gets counted, and a total set by hand is kept
+    const h = { gameId: "farcry5", collectibles: { a: { total_count: 9, items: [] }, b: { total_count: 12, items: [{}, {}] } } };
+    assert.strictEqual(countTotal(h), true);
+    assert.strictEqual(h.collectibles_total, 21);
+    assert.strictEqual(countTotal(h), false);
+    const kept = { gameId: "x", collectibles: { a: { total: 3 } }, collectibles_total: 999 };
+    assert.strictEqual(countTotal(kept), false);
+    assert.strictEqual(kept.collectibles_total, 999);
 
     // two modes with the same name never share a source, unless the source names its gameId
     const files = [{ f: "rdr2.json", d: { game: "Red Dead Redemption 2", gameId: "RDR2" } }, { f: "reddeadredemption2.json", d: { game: "Red Dead Redemption 2", gameId: "reddeadredemption2" } }];
@@ -287,6 +315,7 @@ async function main() {
         if (act !== "ok") { mergeTrophies(x.d, list); write(x, `${act === "fill" ? "added" : "replaced"} trophy list (${list.length})`); }
         const src = sourceFor(x.d, files, collectibleSets);
         if (src && applyCollectibles(x.d, { [norm(x.d.gameId)]: src })) write(x, `added collectibles (${Object.keys(x.d.collectibles || {}).length} sets, ${x.d.collectibles_total} items)`);
+        if (countTotal(x.d)) write(x, `counted collectibles (${x.d.collectibles_total} items)`);
     }
 
     // new trackers for games 2+ crew members played
@@ -319,4 +348,4 @@ if (require.main === module) {
     else main().catch((e) => { console.error(e); process.exit(1); });
 }
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet, sourceFor };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet, sourceFor, countTotal };
