@@ -1,15 +1,109 @@
 {
   "gameId": "farcry5",
   "game": "Far Cry 5",
-  "note": "Merged into public/games/farcry5.json as collectibles. Counts cross-checked against IGN, PowerPyx and the in-game missions.",
-  "categories": [
-    { "id": "whiskey-casks", "name": "Whiskey Barrels", "count": 15, "type": "collectible", "where": "All underwater in Silver Lake, which touches all three regions.", "howTo": "Buy the Human Fish perk for diving, then swim down and collect each barrel.", "image": null, "videoUrl": null },
-    { "id": "vietnam-lighters", "name": "Vietnam Lighters", "count": 12, "type": "collectible", "where": "All inside bunkers across John's, Faith's and Jacob's regions.", "howTo": "Start What They Carried from Wendell Redler east of Fall's End, then check each bunker.", "image": null, "videoUrl": null },
-    { "id": "comic-books", "name": "Comic Books", "count": 12, "type": "collectible", "where": "Houses and shops in every region.", "howTo": "Start Golden Age Nostalgia with Nadine Abercrombie, then buy the comic map for 1200 dollars.", "image": null, "videoUrl": null },
-    { "id": "bobbleheads", "name": "Cheeseburger Bobbleheads", "count": 10, "type": "collectible", "where": "All over Hope County, often in houses and shops.", "howTo": "Talk to Dave Fowler at Fowler's Retreat to start Mint Condition, then buy the map.", "image": null, "videoUrl": null },
-    { "id": "baseball-cards", "name": "Cougars Baseball Cards", "count": 9, "type": "collectible", "where": "Jacob's Whitetail Mountains region only.", "howTo": "Talk to George at the Oberlin Picnic Area to start Grand Slam.", "image": null, "videoUrl": null },
-    { "id": "vinyl-crates", "name": "Vinyl Crates", "count": 10, "type": "collectible", "where": "Jacob's Whitetail Mountains region only.", "howTo": "Start Turn the Tables with Wheaty at the Wolf's Den after Gearing Up.", "image": null, "videoUrl": null },
-    { "id": "prepper-stashes", "name": "Prepper Stashes", "count": 28, "type": "mission", "where": "12 in Holland Valley, the rest spread across the other regions.", "howTo": "Read the note and puzzle out the entrance; safes need the Lockpicking or Blowtorch perk.", "image": null, "videoUrl": null },
-    { "id": "cult-properties", "name": "Cult Properties", "count": 42, "type": "destructible", "where": "Silos, beacons and shrines across all three regions.", "howTo": "Destroy each with explosives or gunfire.", "image": null, "videoUrl": null }
-  ]
+  "note": "Merged into public/games/farcry5.json as collectibles and tips by scripts/psn-game-trackers.js. Counts checked against IGN, PowerPyx and the in-game side missions. Per-item lists only where a guide states the place; nothing is guessed.",
+  "tips": [
+    "Each collectible type belongs to one side mission: start it, then any shop sells a map that pins every remaining one on your world map.",
+    "The Whiskey Barrels are all underwater in Silver Lake, so buy the Human Fish perk (and a boat) before hunting them.",
+    "Vinyl Crates and Cougars Baseball Cards only spawn in Jacob's Whitetail Mountains, so finish those two regions' missions first.",
+    "Prepper Stash safes need the Lockpicking or Blowtorch perk; the notes in each stash tell you how to get past the door."
+  ],
+  "collectibles": {
+    "vietnam_lighters": {
+      "quest_name": "Vietnam Lighters",
+      "region": "Hope County",
+      "description": "All 12 Vietnam Lighters, one per dead soldier from Wendell Redler's squad. Each one is inside a bunker or house; the code carved on it opens the weapons cache in the What They Carried side mission.",
+      "total": 12,
+      "mission": "What They Carried (Wendell Redler, at the Redler Residence east of Fall's End)",
+      "source": "Names and buildings from GamerPillar's collectibles guide and IGN's What They Carried page; the buildings are the ones the mission sends you to.",
+      "items": [
+        { "id": "lighter_danny", "name": "Danny's Lighter", "region": "Holland Valley", "location": "Harris residence", "guide": "In the Harris residence in Holland Valley, in John's region.", "image_url": null },
+        { "id": "lighter_woody", "name": "Woody's Lighter", "region": "Holland Valley", "location": "Rae-Rae's pumpkin farm", "guide": "At Rae-Rae's pumpkin farm in Holland Valley, in John's region.", "image_url": null },
+        { "id": "lighter_dom", "name": "Dom's Lighter", "region": "Holland Valley", "location": "Fillmore residence", "guide": "In the Fillmore residence in Holland Valley, in John's region.", "image_url": null },
+        { "id": "lighter_dusty", "name": "Dusty's Lighter", "region": "Holland Valley", "location": "Miller residence", "guide": "In the Miller residence in Holland Valley, in John's region.", "image_url": null },
+        { "id": "lighter_russel", "name": "Russel's Lighter", "region": "Henbane River", "location": "McClan residence", "guide": "In the McClan residence in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "lighter_tim", "name": "Tim's Lighter", "region": "Henbane River", "location": "McCoy Cabin", "guide": "In the McCoy Cabin in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "lighter_kev", "name": "Kev's Lighter", "region": "Henbane River", "location": "Counselor's Cabin", "guide": "In the Counselor's Cabin in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "lighter_crow", "name": "Crow's Lighter", "region": "Henbane River", "location": "Abercrombie residence", "guide": "In the Abercrombie residence in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "lighter_stanford", "name": "Stanford's Lighter", "region": "Whitetail Mountains", "location": "Elliot residence prepper stash", "guide": "In the Elliot residence's prepper stash in the Whitetail Mountains, in Jacob's region.", "image_url": null },
+        { "id": "lighter_smiley", "name": "Smiley's Lighter", "region": "Whitetail Mountains", "location": "Whitetail park visitor center", "guide": "In the Whitetail park visitor center in Jacob's region.", "image_url": null },
+        { "id": "lighter_joe", "name": "Joe's Lighter", "region": "Whitetail Mountains", "location": "West of Cedar Lake", "guide": "West of Cedar Lake in the Whitetail Mountains, in Jacob's region.", "image_url": null },
+        { "id": "lighter_lefty", "name": "Lefty's Lighter", "region": "Whitetail Mountains", "location": "South-west of Clagett Bay", "guide": "South-west of Clagett Bay in the Whitetail Mountains, in Jacob's region.", "image_url": null }
+      ]
+    },
+    "comic_books": {
+      "quest_name": "Comic Books",
+      "region": "Hope County",
+      "description": "All 12 comic books from Nadine Abercrombie's grandfather's collection, one per residence or business across the three regions. Collected in the Golden Age Nostalgia side mission.",
+      "total": 12,
+      "mission": "Golden Age Nostalgia (Nadine Abercrombie)",
+      "source": "Buildings from PowerPyx's All Collectible Comic Book Locations and GamerPillar's comic list; the order of the numbers differs between guides, so the buildings are the reliable part.",
+      "items": [
+        { "id": "comic_boyd", "name": "Boyd Residence comic", "region": "Holland Valley", "location": "Boyd residence, inside on the bed", "guide": "Inside the Boyd residence in Holland Valley, on the bed near a compound bow.", "image_url": null },
+        { "id": "comic_parker", "name": "Parker Laboratories comic", "region": "Holland Valley", "location": "Larry Parker's desk in his trailer", "guide": "On Larry Parker's desk just inside his trailer at Parker Laboratories, Holland Valley.", "image_url": null },
+        { "id": "comic_bradbury", "name": "Bradbury Farm comic", "region": "Holland Valley", "location": "Barn loft east of the silo", "guide": "In the older-looking barn east of the silo at Bradbury Farm, up in the loft on a mattress.", "image_url": null },
+        { "id": "comic_ohara", "name": "O'Hara's haunted house comic", "region": "Henbane River", "location": "O'Hara's haunted house", "guide": "Inside O'Hara's haunted house in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "comic_vasquez", "name": "Vasquez residence comic", "region": "Henbane River", "location": "Vasquez residence", "guide": "Inside the Vasquez residence in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "comic_chan", "name": "Chan residence comic", "region": "Henbane River", "location": "Chan residence", "guide": "Inside the Chan residence in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "comic_peaches", "name": "Peaches taxidermy comic", "region": "Henbane River", "location": "Peaches taxidermy", "guide": "Inside Peaches taxidermy in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "comic_camp_cougar", "name": "Camp Cougars comic", "region": "Henbane River", "location": "Camp Cougars", "guide": "Inside Camp Cougars in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "comic_boshaw", "name": "Boshaw Manor comic", "region": "Henbane River", "location": "Boshaw Manor", "guide": "Inside Boshaw Manor in Henbane River, in Faith's region.", "image_url": null },
+        { "id": "comic_jefferson", "name": "Jefferson Lookout Tower comic", "region": "Whitetail Mountains", "location": "Jefferson Lookout Tower", "guide": "At the Jefferson Lookout Tower above the Whitetail park, in Jacob's region.", "image_url": null },
+        { "id": "comic_elliot", "name": "Elliot residence comic", "region": "Whitetail Mountains", "location": "Elliot residence", "guide": "Inside the Elliot residence in the Whitetail Mountains, in Jacob's region.", "image_url": null },
+        { "id": "comic_mcneill", "name": "McNeill residence comic", "region": "Whitetail Mountains", "location": "McNeill residence", "guide": "Inside the McNeill residence in the Whitetail Mountains, in Jacob's region.", "image_url": null }
+      ]
+    },
+    "baseball_cards": {
+      "quest_name": "Cougars Baseball Cards",
+      "region": "Whitetail Mountains",
+      "description": "All 9 Cougars baseball cards, collected for George in the Grand Slam side mission. Every card is in Jacob's Whitetail Mountains region, so none are in Holland Valley or Henbane River.",
+      "total": 9,
+      "mission": "Grand Slam (George, at the Oberlin Picnic Area)",
+      "items_note": "Per-card spots are not listed yet; the guide maps pin all nine once you buy the map at any shop.",
+      "items": []
+    },
+    "bobbleheads": {
+      "quest_name": "Cheeseburger Bobbleheads",
+      "region": "Hope County",
+      "description": "All 10 Cheeseburger bobbleheads, spread across Hope County in houses and businesses, collected in the Mint Condition side mission for Dave Fowler at Fowler's Retreat.",
+      "total": 10,
+      "mission": "Mint Condition (Dave Fowler, at Fowler's Retreat)",
+      "items_note": "Per-item spots are not listed yet; buy the map at any shop once the mission is active.",
+      "items": []
+    },
+    "vinyl_crates": {
+      "quest_name": "Vinyl Crates",
+      "region": "Whitetail Mountains",
+      "description": "All 10 vinyl crates, every one of them in Jacob's Whitetail Mountains region, collected in the Turn the Tables side mission for Wheaty at the Wolf's Den.",
+      "total": 10,
+      "mission": "Turn the Tables (Wheaty, at the Wolf's Den, after Gearing Up)",
+      "items_note": "Per-crate spots are not listed yet; buy the map at any shop once the mission is active.",
+      "items": []
+    },
+    "whiskey_barrels": {
+      "quest_name": "Whiskey Barrels",
+      "region": "Silver Lake",
+      "description": "All 15 whiskey barrels, every one submerged in Silver Lake, which touches all three regions.",
+      "total": 15,
+      "mission": "Whiskey River (side mission)",
+      "items_note": "Per-barrel spots are not listed yet; the dives need the Human Fish perk.",
+      "items": []
+    },
+    "prepper_stashes": {
+      "quest_name": "Prepper Stashes",
+      "region": "Hope County",
+      "description": "All 28 prepper stashes, 12 of them in Holland Valley and the rest across the other regions. Each is a short puzzle ending in a safe stocked with perks, weapons and cash.",
+      "total": 28,
+      "items_note": "Only some stashes have names in the guides (Deep Dive, Mayday, Salvage Rites, The Holdouts, Unwelcome Guest); the full 28 are not listed yet.",
+      "items": []
+    },
+    "cult_properties": {
+      "quest_name": "Cult Properties",
+      "region": "Hope County",
+      "description": "All 42 Eden's Gate silos, beacons and shrines to destroy across the three regions.",
+      "total": 42,
+      "items_note": "Per-property spots are not listed yet.",
+      "items": []
+    }
+  }
 }
