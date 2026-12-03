@@ -880,7 +880,9 @@
         return CLOUD.ref.set({
             collectorDone: Array.from(state.done),
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        }, { merge: true }).catch(function (e) {
+        }, { merge: true }).then(function () {
+            setSyncNote('Your ticks are saved to your account and follow you to any device.');
+        }, function (e) {
             console.warn('[rdr2 cloud save]', e && e.message);
             setSyncNote('Could not save to your account just now. Your ticks are still on this device.');
             throw e;
@@ -935,7 +937,10 @@
             CLOUD.ref = ref; CLOUD.key = userKey;
             var mirrorOf = null;
             try { mirrorOf = localStorage.getItem(MIRROR_KEY); } catch (e) {}
-            if (mirrorOf && mirrorOf !== userKey) state.done = new Set();   // another account's ticks, never merge them
+            if (mirrorOf && mirrorOf !== userKey) {   // another account's ticks, never merge them
+                state.done = new Set(); mirrorOf = null; CLOUD.synced = false;
+                try { localStorage.removeItem(MIRROR_KEY); localStorage.removeItem(STORE_KEY); } catch (e) {}
+            }
             var guest = Array.from(state.done);
             if (cloud && mirrorOf) {
                 applyCloud(cloud);   // the account is the authority once this device has synced
