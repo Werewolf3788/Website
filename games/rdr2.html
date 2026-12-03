@@ -981,6 +981,7 @@
             }, function (e) { console.warn('[rdr2 live]', e && e.message); });
             setSyncNote('Your ticks are saved to your account and follow you to any device.');
         } catch (e) {
+            if (gen !== CLOUD.gen) return;   // a newer sign-in owns the page now
             console.warn('[rdr2 cloud]', e && e.message);
             stopCloud();
             setSyncNote('Could not reach your account, so ticks are only kept on this device for now.');
