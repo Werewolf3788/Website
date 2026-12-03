@@ -100,14 +100,15 @@ function loadCollectibles() {
     return map;
 }
 
-/** pure: how many items a collectible section stands for */
+/** pure: how many items a collectible section stands for (`total`, old `count`, else items) */
 function sectionCount(s) {
     if (!s) return 0;
     if (Number(s.total)) return Number(s.total);
+    if (Number(s.count)) return Number(s.count);
     return Array.isArray(s.items) ? s.items.length : 0;
 }
 
-/** pure: how many sections a collectibles value holds, whether dict or list */
+/** pure: the sections of a collectibles value, whether a dict of sets or the old list of categories */
 function sectionList(cols) {
     if (!cols) return [];
     return Array.isArray(cols) ? cols : Object.values(cols).filter(Boolean);
@@ -176,6 +177,7 @@ function selfTest() {
     assert.strictEqual(applyCollectibles(f, sources), false);      // a second run changes nothing
     assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);
     assert.strictEqual(sectionCount({ total: 5, items: [{}, {}] }), 5);
+    assert.strictEqual(sectionCount({ count: 7 }), 7);              // old category shape uses count
     assert.strictEqual(sectionCount({ items: [{}, {}] }), 2);
     assert.strictEqual(sectionCount(undefined), 0);
 
