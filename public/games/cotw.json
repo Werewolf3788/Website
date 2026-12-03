@@ -7852,5 +7852,1073 @@
         }
       ]
     }
-  }
+  },
+  "animals": [
+    {
+      "name": "Canada Goose",
+      "class": 1,
+      "reserves": [
+        "Hirschfelden",
+        "Yukon Valley",
+        "Revontuli Coast",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Greylag Goose",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "Sundarpatan",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Magpie Goose",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Tundra Bean Goose",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Snow Goose",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eurasian Wigeon",
+      "class": 1,
+      "reserves": [
+        "Vurhonga Savanna",
+        "Revontuli Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Goldeneye",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "New England Mountains",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Green Winged Teal",
+      "class": 1,
+      "reserves": [
+        "Mississippi Acres",
+        "New England Mountains"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Wood Duck",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Harlequin Duck",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Cinnamon Teal",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mallard",
+      "class": 1,
+      "reserves": [
+        "Layton Lake District",
+        "Te Awaroa",
+        "Revontuli Coast",
+        "New England Mountains",
+        "Salzwiesen Park",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Tufted Duck",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Ferruginous Duck",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Gadwall",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eurasian Teal",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Northern Pintail",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Black Grouse",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Hazel Grouse",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Dusky Grouse",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Red Grouse",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Bobwhite Quail",
+      "class": 1,
+      "reserves": [
+        "Mississippi Acres",
+        "New England Mountains"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Stubble Quail",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Rock Ptarmigan",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Willow Ptarmigan",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eastern Wild Turkey",
+      "class": 1,
+      "reserves": [
+        "Mississippi Acres",
+        "New England Mountains"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Merriam Turkey",
+      "class": 1,
+      "reserves": [
+        "Layton Lake District",
+        "Silver Ridge Peaks",
+        "Te Awaroa"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Rio Grande Turkey",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Ring-Necked Pheasant",
+      "class": 1,
+      "reserves": [
+        "Rancho del Arroyo",
+        "Hirschfelden",
+        "Cuatro Colinas",
+        "New England Mountains",
+        "Salzwiesen Park",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Western Capercaillie",
+      "class": 1,
+      "reserves": [
+        "Revontuli Coast",
+        "Medved-Taiga National Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eurasian Woodcock",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Antelope Jackrabbit",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eastern Cottontail Rabbit",
+      "class": 1,
+      "reserves": [
+        "Mississippi Acres",
+        "New England Mountains"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "European Hare",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "European Rabbit",
+      "class": 1,
+      "reserves": [
+        "Hirschfelden",
+        "Te Awaroa",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mountain Hare",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Scrub Hare",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "White-tailed Jackrabbit",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Woolly Hare",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "American Mink",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eurasian Pine Marten",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Greater Grison",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Western Mountain Coati",
+      "class": 1,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Northern Red Muntjac",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Siberian Musk Deer",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Raccoon Dog",
+      "class": 2,
+      "reserves": [
+        "Revontuli Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Coyote",
+      "class": 2,
+      "reserves": [
+        "Layton Lake District",
+        "Rancho del Arroyo",
+        "New England Mountains"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Side-striped Jackal",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Gray Fox",
+      "class": 2,
+      "reserves": [
+        "Mississippi Acres",
+        "New England Mountains"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Red Fox",
+      "class": 2,
+      "reserves": [
+        "Hirschfelden",
+        "Yukon Valley",
+        "New England Mountains",
+        "Emerald Coast",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Tibetan Fox",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Common Raccoon",
+      "class": 2,
+      "reserves": [
+        "Mississippi Acres",
+        "New England Mountains",
+        "Salzwiesen Park"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "European Badger",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "North American Beaver",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Bobcat",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mexican Bobcat",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Ocelot",
+      "class": 2,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Axis Deer",
+      "class": 3,
+      "reserves": [
+        "Parque Fernando",
+        "Emerald Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Hog Deer",
+      "class": 3,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Roe Deer",
+      "class": 3,
+      "reserves": [
+        "Hirschfelden",
+        "Cuatro Colinas"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Taruca",
+      "class": 3,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Vicuña",
+      "class": 3,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Blackbuck",
+      "class": 3,
+      "reserves": [
+        "Parque Fernando",
+        "Sundarpatan"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Springbok",
+      "class": 3,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Pronghorn",
+      "class": 3,
+      "reserves": [
+        "Silver Ridge Peaks",
+        "Rancho del Arroyo",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Feral Goat",
+      "class": 3,
+      "reserves": [
+        "Te Awaroa",
+        "Emerald Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Chamois",
+      "class": 3,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eurasian Lynx",
+      "class": 3,
+      "reserves": [
+        "Medved-Taiga National Park",
+        "Revontuli Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Collared Peccary",
+      "class": 3,
+      "reserves": [
+        "Rancho del Arroyo",
+        "Parque Fernando"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Blacktail Deer",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Whitetail Deer",
+      "class": 4,
+      "reserves": [
+        "Layton Lake District",
+        "Rancho del Arroyo",
+        "Mississippi Acres",
+        "Revontuli Coast",
+        "New England Mountains",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Fallow Deer",
+      "class": 4,
+      "reserves": [
+        "Hirschfelden",
+        "Te Awaroa",
+        "Emerald Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Sika Deer",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Lesser Kudu",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mountain Goat",
+      "class": 4,
+      "reserves": [
+        "Silver Ridge Peaks",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Beceite Ibex",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Ronda Ibex",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Gredos Ibex",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Southeastern Spanish Ibex",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Iberian Mouflon",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Blue Sheep",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Tahr",
+      "class": 4,
+      "reserves": [
+        "Sundarpatan",
+        "Te Awaroa"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Snow Leopard",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Warthog",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eastern Gray Kangaroo",
+      "class": 4,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Javan Rusa",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mule Deer",
+      "class": 5,
+      "reserves": [
+        "Parque Fernando",
+        "Silver Ridge Peaks",
+        "Rancho del Arroyo",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Desert Bighorn Sheep",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Rocky Mountain Bighorn Sheep",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mountain Lion",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Puma",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Wild Boar",
+      "class": 5,
+      "reserves": [
+        "Hirschfelden",
+        "Medved-Taiga National Park",
+        "Cuatro Colinas"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Feral Pig",
+      "class": 5,
+      "reserves": [
+        "Te Awaroa",
+        "Emerald Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Wild Hog",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Capybara",
+      "class": 5,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Red Deer",
+      "class": 6,
+      "reserves": [
+        "Hirschfelden",
+        "Parque Fernando",
+        "Cuatro Colinas",
+        "Te Awaroa",
+        "Emerald Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Mountain Reindeer",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Grant Caribou",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Woodland Caribou",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Blue Wildebeest",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Gemsbok",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Barasingha",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Nilgai",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Gray Wolf",
+      "class": 6,
+      "reserves": [
+        "Yukon Valley",
+        "Medved-Taiga National Park",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Iberian Wolf",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Spectacled Bear",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Jaguar",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "South American Tapir",
+      "class": 6,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Sambar",
+      "class": 7,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Rocky Mountain Elk",
+      "class": 7,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Roosevelt Elk",
+      "class": 7,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Manitoban Elk",
+      "class": 7,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Black Bear",
+      "class": 7,
+      "reserves": [
+        "Layton Lake District",
+        "Silver Ridge Peaks",
+        "Mississippi Acres",
+        "New England Mountains",
+        "Askiy Ridge"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Eurasian Brown Bear",
+      "class": 7,
+      "reserves": [
+        "Medved-Taiga National Park",
+        "Revontuli Coast"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "American Alligator",
+      "class": 7,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Black Caiman",
+      "class": 7,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Moose",
+      "class": 8,
+      "reserves": [
+        "Layton Lake District",
+        "Medved-Taiga National Park",
+        "Yukon Valley",
+        "Revontuli Coast",
+        "New England Mountains",
+        "Askiy Ridge",
+        "[Te Awaroa (Mission)]"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Grizzly Bear",
+      "class": 8,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Saltwater Crocodile",
+      "class": 8,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Banteng",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Cape Buffalo",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "European Bison",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Plains Bison",
+      "class": 9,
+      "reserves": [
+        "Yukon Valley",
+        "Silver Ridge Peaks"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Wood Bison",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Water Buffalo",
+      "class": 9,
+      "reserves": [
+        "Parque Fernando",
+        "Sundarpatan"
+      ],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Wild Yak",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Lion",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    },
+    {
+      "name": "Bengal Tiger",
+      "class": 9,
+      "reserves": [],
+      "status": "Unverified",
+      "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
+    }
+  ]
 }
