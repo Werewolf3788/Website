@@ -713,11 +713,11 @@ loadData().then(start).catch(err => {
   function showUpgrades(c) {
     up.innerHTML = "";
     const gpu = findGpu(c.gpu), cpu = findCpu(c.cpu), ram = Number(c.ram) || 0;
-    const laptop = /laptop|mobile|\bmx ?\d|\d{3,4}m\b|iris|u?hd graphics/i.test(c.gpu || "") || /\d{4,5}(?:h|hs|hx|u)\b/i.test(c.cpu || "");
+    const laptop = /laptop|mobile|\bmx ?\d|\d{3,4}m\b/i.test(c.gpu || "") || /\d{4,5}(?:h|hs|hx|u)\b/i.test(c.cpu || "");
     const faster = (x, cur) => cur && cur.s ? (x.s / cur.s).toFixed(1).replace(/\.0$/, "") + "× " : "";
     const tried = (what) => { render(); status("Showing games as if " + c.name + " had " + what + ". Press Save my PC only once it's really installed."); };
     if (laptop) {
-      partRow("Graphics card and processor", "This looks like a laptop or built-in graphics. Those parts are soldered in, so they usually can't be swapped; RAM often can.", [], null, null);
+      partRow("Graphics card and processor", "This looks like a laptop. Its graphics and processor are soldered in, so they usually can't be swapped; RAM often can.", [], null, null);
     } else {
       const gpus = spread(GPUS.filter(x => x.s > (gpu ? gpu.s : 0) && !/laptop/i.test(x.n)).sort((a, b) => a.s - b.s), 8);
       const seen = c.id === remembered() && GPUS.find(x => x.n === seenGpu);
