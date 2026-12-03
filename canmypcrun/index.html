@@ -121,6 +121,10 @@
   .mypcs .row{justify-content:flex-start;flex-wrap:wrap;margin-top:8px}
   .mypcs select,.mypcs input[type=text]{width:auto;flex:1 1 180px;max-width:280px}
   .mypcs [hidden]{display:none}
+  .upgrades{margin-top:10px}
+  .upgrades h4{margin:10px 0 4px;font-size:14px}
+  .upgrades .row{margin-top:4px}
+  .upgrades button{font-size:13px;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -199,6 +203,7 @@
           <button class="ghost" id="pcRemove" hidden>Remove</button>
           <button class="ghost" id="pcAsk" hidden></button>
         </div>
+        <div class="upgrades" id="pcUpgrades" hidden></div>
       </div>
     </div>
 
@@ -689,8 +694,47 @@ loadData().then(start).catch(err => {
     name.value = c ? c.name : "";
     $("pcRemove").hidden = !c;
     ask.hidden = true;
-    /* every saved PC gets an upgrade option; recognise() swaps in a one-click version when this browser sees a newer card */
-    if (c) offer("Upgraded " + c.name + "?", () => { ask.hidden = true; $("gpu").focus(); status("Change the parts you upgraded above, then press Save my PC to update " + c.name + "."); });
+    up.hidden = true;
+    if (c) offer("Upgrade options for " + c.name, () => showUpgrades(c));
+  }
+
+  /* lists faster parts than the saved ones; a click tries the part in the checker, saving stays up to the player */
+  const up = $("pcUpgrades");
+  const spread = (a, n) => a.length <= n ? a : Array.from({ length: n }, (_, i) => a[Math.round(i * (a.length - 1) / (n - 1))]);
+  const amd = (n) => /ryzen|threadripper|athlon|epyc|opteron|phenom|sempron|\bfx\b/i.test(n);
+  function partRow(title, note, parts, label, tryIt) {
+    const h = document.createElement("h4"); h.textContent = title; up.appendChild(h);
+    if (note) { const d = document.createElement("div"); d.className = "hint"; d.textContent = note; up.appendChild(d); }
+    if (!parts.length) return;
+    const row = document.createElement("div"); row.className = "row";
+    for (const x of parts) { const b = document.createElement("button"); b.className = "ghost"; b.textContent = label(x); b.onclick = () => tryIt(x); row.appendChild(b); }
+    up.appendChild(row);
+  }
+  function showUpgrades(c) {
+    up.innerHTML = "";
+    const gpu = findGpu(c.gpu), cpu = findCpu(c.cpu), ram = Number(c.ram) || 0;
+    const laptop = /laptop|mobile|\bmx ?\d|\d{3,4}m\b|iris|u?hd graphics/i.test(c.gpu || "") || /\d{4,5}(?:h|hs|hx|u)\b/i.test(c.cpu || "");
+    const faster = (x, cur) => cur && cur.s ? (x.s / cur.s).toFixed(1).replace(/\.0$/, "") + "× " : "";
+    const tried = (what) => { render(); status("Showing games as if " + c.name + " had " + what + ". Press Save my PC only once it's really installed."); };
+    if (laptop) {
+      partRow("Graphics card and processor", "This looks like a laptop or built-in graphics. Those parts are soldered in, so they usually can't be swapped; RAM often can.", [], null, null);
+    } else {
+      const gpus = spread(GPUS.filter(x => x.s > (gpu ? gpu.s : 0) && !/laptop/i.test(x.n)).sort((a, b) => a.s - b.s), 8);
+      const seen = c.id === remembered() && GPUS.find(x => x.n === seenGpu);
+      if (seen && seen.s > (gpu ? gpu.s : 0) && !gpus.includes(seen)) gpus.unshift(seen);
+      partRow("Graphics card", gpus.length ? "Smallest step first. Needs a free PCIe slot and a power supply big enough for the card." : "You already have one of the fastest cards on the list.", gpus,
+        x => x.n + " (" + faster(x, gpu) + (x.n === seenGpu ? "· this browser sees it" : x.v + " GB") + ")",
+        x => { $("gpu").value = x.n; $("vram").value = x.v; tried(x.n); });
+      const mine = cpu ? CPUS.filter(x => x.s > cpu.s && amd(x.n) === amd(cpu.n) && !/\d{4,5}(?:h|hs|hx|u)\b/i.test(x.n)).sort((a, b) => a.s - b.s) : [];
+      partRow("Processor", !cpu ? "Pick and save this PC's processor to see processor upgrades." : mine.length ? "Same brand as yours. A newer generation often needs a new motherboard, so check the socket first." : "You already have one of the fastest processors on the list.",
+        spread(mine, 8), x => x.n + (faster(x, cpu) ? " (" + faster(x, cpu).trim() + ")" : ""),
+        x => { $("cpu").value = x.n; tried(x.n); });
+    }
+    const rams = [16, 32, 64].filter(r => r > ram);
+    partRow("RAM", rams.length ? "Check how many slots your motherboard has and match the type (DDR4 or DDR5)." : "64 GB is more than any game here asks for.", rams, r => r + " GB",
+      r => { $("ram").value = r; ramIsFloor = false; tried(r + " GB of RAM"); });
+    up.hidden = false;
+    status("Upgrade options for " + c.name + ". Click a part to see which games it would run.");
   }
   function use(id) {
     draw(id);
@@ -710,8 +754,7 @@ loadData().then(start).catch(err => {
       use(mine.id);
       status("Showing " + mine.name + ".");
       if (seenGpu && seenGpu !== mine.gpu) {
-        status("Showing " + mine.name + " (" + mine.gpu + "), but this browser sees " + seenGpu + ". Nothing changes unless you save.");
-        offer("Upgraded? Use " + seenGpu, () => { $("gpu").value = seenGpu; $("vram").value = (findGpu(seenGpu) || {}).v || ""; ask.hidden = true; render(); status("Check the specs, then press Save my PC."); });
+        status("Showing " + mine.name + " (" + mine.gpu + "), but this browser sees " + seenGpu + ". Upgraded? It's in the upgrade options. Nothing changes unless you save.");
       }
       return;
     }
