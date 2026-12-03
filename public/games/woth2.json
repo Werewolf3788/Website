@@ -4682,5 +4682,186 @@
       "author": "[NRG] Miriam",
       "source": "steam"
     }
+  ],
+  "collectibles": {
+    "laurentia_species": {
+      "quest_name": "New Laurentia Species",
+      "region": "New Laurentia",
+      "description": "The 15 species of the North American reserve in Version 1.0. Each one can be a trophy animal, and the lodge displays what you bring back.",
+      "total": 15,
+      "items": [
+        {
+          "id": "laurentia_wolverine",
+          "name": "American Wolverine",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_grizzly_bear",
+          "name": "Grizzly Bear",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_dall_sheep",
+          "name": "Dall Sheep",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_eastern_wild_turkey",
+          "name": "Eastern Wild Turkey",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_northwestern_grey_wolf",
+          "name": "Northwestern Grey Wolf",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_mallard",
+          "name": "Mallard",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_western_moose",
+          "name": "Western Moose",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_white_tailed_ptarmigan",
+          "name": "White-tailed Ptarmigan",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_rocky_mountain_elk",
+          "name": "Rocky Mountain Elk",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_rocky_mountain_mule_deer",
+          "name": "Rocky Mountain Mule Deer",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_snowshoe_hare",
+          "name": "Snowshoe Hare",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_northern_white_tailed_deer",
+          "name": "Northern White-tailed Deer",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_wood_bison",
+          "name": "Wood Bison",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_rocky_mountain_pronghorn",
+          "name": "Rocky Mountain Pronghorn",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "laurentia_central_european_wild_boar",
+          "name": "Central European Wild Boar",
+          "region": "New Laurentia",
+          "location": "",
+          "guide": ""
+        }
+      ]
+    },
+    "kilimaya_species": {
+      "quest_name": "Kilimaya Reserve Species",
+      "region": "Kilimaya Reserve",
+      "description": "The 13 species of the African reserve in Version 1.0. Predators here can charge, so hunt with a plan.",
+      "total": 13,
+      "items_note": "Seven species are confirmed by the official FAQ; the other six are not named here rather than guessed.",
+      "items": [
+        {
+          "id": "kilimaya_greater_kudu",
+          "name": "Greater Kudu",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "kilimaya_blue_wildebeest",
+          "name": "Blue Wildebeest",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "kilimaya_nile_crocodile",
+          "name": "Nile Crocodile",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "kilimaya_spotted_hyena",
+          "name": "Spotted Hyena",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "kilimaya_blesbok",
+          "name": "Blesbok",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "kilimaya_cape_mountain_zebra",
+          "name": "Cape Mountain Zebra",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        },
+        {
+          "id": "kilimaya_hippopotamus",
+          "name": "Common Hippopotamus",
+          "region": "Kilimaya Reserve",
+          "location": "",
+          "guide": ""
+        }
+      ]
+    }
+  },
+  "collectibles_total": 28,
+  "tips": [
+    "The species list is the collectible part of this game: each reserve has its own animals, so a reserve's list is the checklist to work through.",
+    "Trophy quality depends on age, fitness, sex and maturity, so scout a herd before shooting rather than taking the first animal you see.",
+    "Update 1.3 added Non-Typical Mule Deer trophies, and Nine Rocks plans Superior and Mythical classes, so the list will grow.",
+    "The lodge is where trophies are displayed, so a harvested animal only counts once it is mounted.",
+    "Crossplay is not in Version 1.0, so PC, PS5 and Xbox sessions are separate."
   ]
 }
