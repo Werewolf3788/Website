@@ -100,6 +100,7 @@
     {"n":"Radeon 680M (integrated)","s":12,"v":4},
     {"n":"Radeon Vega 8 (integrated)","s":5,"v":2,"a":["vega 8 graphics","radeon graphics"]},
     {"n":"Iris Xe (integrated)","s":8,"v":2,"a":["iris xe graphics"]},
+    {"n":"Intel UHD 620 (integrated)","s":3,"v":1,"a":["uhd graphics 620","intel uhd graphics 620","uhd 620"]},
     {"n":"Intel UHD 630 (integrated)","s":3,"v":1,"a":["uhd graphics 630","intel uhd graphics 630","uhd 630"]}
   ],
   "cpus": [
@@ -153,6 +154,10 @@
     {"n":"Core i7-12700H","s":82},
     {"n":"Core i5-12500H","s":76},
     {"n":"Core i7-11800H","s":74},
+    {"n":"Core i7-8565U","s":36},
+    {"n":"Core i7-8550U","s":35},
+    {"n":"Core i5-8265U","s":34},
+    {"n":"Core i5-8250U","s":33},
     {"n":"Core i5-10300H","s":56},
     {"n":"Core i7-9750H","s":58},
     {"n":"Core i5-9300H","s":50},

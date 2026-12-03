@@ -165,7 +165,7 @@
             <li>Under <b>Device specifications</b>, click <b>Copy</b>.</li>
             <li>Click in the box below and press <b>Ctrl + V</b>.</li>
           </ol>
-          That fills in your processor and RAM. It doesn't include the graphics card, so use the Detect button below for that.
+          That fills in your processor and RAM, and your graphics card if Windows lists it there. If it doesn't, use the Detect button below.
           <p><b>On Linux</b></p>
           <ol>
             <li>Open a <b>Terminal</b> (often <b>Ctrl + Alt + T</b>).</li>
@@ -495,7 +495,7 @@ function readPasted(announce) {
   if (ram) found.push(ram + " GB RAM");
   if (vram) found.push(vram + " GB VRAM");
 
-  if (!cpu && findGpu($("gpu").value)) {   // Windows' System page has no graphics card; the scan already has it
+  if (!cpu && findGpu($("gpu").value)) {   // some Windows System pages list no graphics card; the scan already has it
     flash("Your processor isn't in the list yet" + (ram ? " (RAM is filled in)" : "") + ". Pick the closest one in the Processor box above.");
   } else if (!gpu && !cpu) {
     flash("I couldn't find a graphics card or processor name in that text. Pick them from the lists above — or paste a bit more (dxdiag, or Steam → Help → System Information lists everything).");
