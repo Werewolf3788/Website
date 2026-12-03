@@ -5,6 +5,10 @@
  * without anyone copying Discord posts by hand. The Steam app id comes from
  * public/games/woth2.json (platforms.steam.appId), so it can never drift out of sync.
  *
+ * A post is skipped when an update for the same release is already there: same title, or the
+ * same date and version number (so "Update 1.4: Meet the Common Impala!" merges with the
+ * curated "Update 1.4" entry instead of duplicating it).
+ *
  * Run by .github/workflows/woth2-news.yml (daily + Run button). No secrets needed.
  *   node scripts/woth2-news.js            append what's missing
  *   node scripts/woth2-news.js --dry-run    print what it would append, write nothing
@@ -20,6 +24,7 @@ const OFFICIAL_FEED = "steam_community_announcements";   // ignores third-party 
 
 const isoDate = (sec) => new Date(Number(sec) * 1000).toISOString().slice(0, 10);
 const norm = (s) => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+const versionOf = (s) => (String(s || "").match(/\b(\d+\.\d+(?:\.\d+)?)\b/) || [])[1] || "";
 
 function steamAppId() {
     const d = JSON.parse(fs.readFileSync(GAME_FILE, "utf8"));
@@ -39,7 +44,11 @@ async function fetchNews(appId) {
 
 /** pure: which items are missing from the source's updates, oldest first */
 function missingUpdates(source, news) {
-    const have = new Set((source.updates || []).map((u) => norm(u.title)));
+    const have = source.updates || [];
+    const haveTitles = new Set(have.map((u) => norm(u.title)));
+    const haveReleases = new Set(
+        have.filter((u) => u.date && versionOf(u.title)).map((u) => `${u.date}|${versionOf(u.title)}`)
+    );
     return news
         .map((i) => ({
             id: `steam-${i.gid}`,
@@ -49,7 +58,11 @@ function missingUpdates(source, news) {
             author: i.author || null,
             source: "steam"
         }))
-        .filter((u) => !have.has(norm(u.title)))
+        .filter((u) => {
+            if (haveTitles.has(norm(u.title))) return false;
+            const v = versionOf(u.title);
+            return !(v && haveReleases.has(`${u.date}|${v}`));   // same day and same version = already covered
+        })
         .sort((a, b) => a.date.localeCompare(b.date));
 }
 
@@ -78,21 +91,25 @@ async function main() {
 
 if (process.argv.includes("--test")) {
     const assert = require("assert");
-    const src = { updates: [{ id: "1.6", title: "Update 1.6 is out now", date: "2026-12-01" }] };
+    const src = { updates: [
+        { id: "1.4", title: "Update 1.4", date: "2026-10-28" },
+        { id: "1.5-hotfix", title: "Update 1.5 hotfix", date: "2026-11-19" },
+        { id: "1.6", title: "Update 1.6", date: "2026-12-01" }
+    ] };
     const news = [
-        { gid: "2", title: "The Bergara Pack Is Out Now", date: 1796308308, url: "https://example.com/b" },
-        { gid: "1", title: "Update 1.6 is out now", date: 1796123626, url: "https://example.com/a" },
-        { gid: "3", title: "Hotfix for Update 1.5 is out now", date: 1795083384, url: "https://example.com/c" }
+        { gid: "4", title: "The Bergara Pack Is Out Now", date: 1796308308, url: "https://example.com/d" },
+        { gid: "3", title: "Update 1.6 is out now", date: 1796123626, url: "https://example.com/c" },
+        { gid: "2", title: "Hotfix for Update 1.5 is out now", date: 1795083384, url: "https://example.com/b" },
+        { gid: "1", title: "Update 1.4: Meet the Common Impala!", date: 1794847920, url: "https://example.com/a" }
     ];
     const add = missingUpdates(src, news);
-    assert.deepStrictEqual(add.map((u) => u.title), ["Hotfix for Update 1.5 is out now", "The Bergara Pack Is Out Now"]);
-    assert.strictEqual(add[0].date, "2026-11-19");
+    assert.deepStrictEqual(add.map((u) => u.title), ["The Bergara Pack Is Out Now"]);
+    assert.strictEqual(add[0].date, "2026-12-03");
     assert.strictEqual(add[0].source, "steam");
     mergeUpdates(src, add);
-    assert.deepStrictEqual(src.updates.map((u) => u.title), [
-        "Hotfix for Update 1.5 is out now", "Update 1.6 is out now", "The Bergara Pack Is Out Now"
-    ]);
+    assert.deepStrictEqual(src.updates.map((u) => u.title), ["Update 1.4", "Update 1.5 hotfix", "Update 1.6", "The Bergara Pack Is Out Now"]);
     assert.deepStrictEqual(missingUpdates(src, news), []);   // idempotent
+    assert.strictEqual(versionOf("Hotfix for version 1.4"), "1.4");
     console.log("woth2-news self-test ok");
 } else {
     main().catch((e) => { console.error(e); process.exit(1); });
