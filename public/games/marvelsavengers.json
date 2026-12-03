@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "game": "Marvel's Avengers",
+  "gameId": "marvelsavengers",
+  "commId": "NPWR16769_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR16769_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/C6EFF0F28F3CFE34AEDD778F8D524DF769502E09.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Omega Level Accomplishment",
+      "description": "Earn all Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/757B87E5E4B8FB4820F50A6F7A242D463CAE6093.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "On the Mountaintop",
+      "description": "Reach Power Level 150 with any Hero",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/003D8B015074689573F5ED515ECE312E91C11A43.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Back in Business",
+      "description": "Earn a total of 250 Hero Levels across the entire Hero Roster",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/B8210DCD99230B3F380B3531F8FE52FDB3DAD94D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Group Effort",
+      "description": "Reach rank 25 in any faction",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/1E8C6AF9516A51447EF7D88D3AB50839DB9AEFAA.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Super Hero Business",
+      "description": "Complete 10 assignments",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/20A8DAB9307A6B4B07CDC6BD74D625D61DCFE098.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Team Player",
+      "description": "Reach Hero Level 5 with 5 different Heroes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/A80557F10D5E84CE0E21136F8861D4B838FE2B87.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Time to Shine",
+      "description": "Reach Hero Level 50 and purchase all skills for any Hero",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/0B2155CE236DD2D2A1F585B6599F2E6A341A24CA.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Tentative Peace",
+      "description": "Complete 15 Villain Sectors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/0DBA6BC0C1F28E048625A43B1416ED9DDD3E1C27.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Gold Star Success",
+      "description": "Complete 100 assignments",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/E247C8B296476CB67EF9A17837EF84CE8E00DEBB.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Treasure Trove",
+      "description": "Open 50 Cache strongboxes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/1C130277085B772814B0FB1A7FE4E12BEF142825.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Honeycomb Hideout",
+      "description": "Complete five Hive missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/ABDD47BE2EDE114522D04BB39DA4B2A2F48FA0CB.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Former Glory",
+      "description": "Complete the \"Iconic Avengers\" mission chain",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/F9703BF5B2500F2923D83AF355CCAD3A32549FA0.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Clear Skies",
+      "description": "Complete the \"A Global Offensive\" mission chain",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/7727046BCFF05ABEF63E3E762726ECC98FF9DD62.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "To the Dark and Back Again",
+      "description": "Complete 50 Hive missions",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/A02A6D89190C7EFC91E366C42A340FC8A3DCEB2B.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Rough and Tumble",
+      "description": "Reach a combo of 20 hits or higher",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/6E0055A84679B58504CE667E88B599FA92DC50BC.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "And That's How It's Done",
+      "description": "Defeat 10 or more enemies with a single Heroic ability activation",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/54941D52088EB961E21E2F39F2351E7C02A64373.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Trying on Perfection",
+      "description": "Earn a 100% rating on a mission without any team member being downed",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/2E383D8E5DEB33C103E0625386E14A5B66259DF1.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Seeing Stars",
+      "description": "Earn a five star rating on an objective without any team member taking damage",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/034800D773562D2B0C2CA7FFA76FA2B83AFC2E42.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Holding It Down",
+      "description": "Complete 30 War Zones at Challenge III or higher rating",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/17EB27DF2BEF0C166D984CA7AD68A73E8AC40EC4.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "The Best Around",
+      "description": "Earn a 100% rating for any War Zone at Challenge IV rating\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/09C3B41DB2F34EFC14A0C77B614F2114278DDEAF.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "More Important Things To Do",
+      "description": "Complete any mission in under three minutes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/099027E8E5CAC383B43953D076126E36F7169884.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "The Best Defense",
+      "description": "Collect 20 different enemy codex files",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/5EB198BDEABB23FF5050FDBB781185D9D8F438A0.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Old Fashioned Beat Down",
+      "description": "Complete HARM Challenges I to V",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/A6290F16121455F3A5E38179AC65C4D34028DDBD.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Prized Collection",
+      "description": "Collect a full comic set",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/D727189A945334D824B60308E28835B34F3FCC3B.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Information Overload",
+      "description": "Collect 50 intelligence files",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/7E38D7EF57C3A8B1AADF993877BF5B3EA522C18E.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Wanting for Nothing",
+      "description": "Collect 500 gear items",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/BE971C8C42580D547F1F132EC600DD259E65193E.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Odds and Ends",
+      "description": "Collect three Artifacts",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/AA2404BC771B42F0C0DC3E20F7E159B8C5371452.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Savior of the People",
+      "description": "Rescue 100 AIM prisoners",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/D919CD94E61033A1F45B6E9302E8EE8D847A0EF4.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Become Legend",
+      "description": "Equip all Legendary or better gear with any hero",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/F9F8D418192CB516C4744BE285BCF9598FDB6752.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Fundamentally Flawless",
+      "description": "Defeat 50 enemies with Assault Heroic or Ultimate Heroic abilities",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/BA6F042486501031F826885F2EA3A02CB076EF87.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Muahahahahaha!",
+      "description": "Fully upgrade a major artifact",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/2FD57FB30542AC69692F0E0F59B9B8D51D1F2B2C.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Investing in the Future",
+      "description": "Fully upgrade any gear item",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/02732FF95E08301213E65CE336C1EB7CF65D354A.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Shopping Spree",
+      "description": "Purchase an item from two different faction vendors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/E0CCC4C37F1B754EA1823AE28BE89AA6D7180A69.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Breaking and Entering",
+      "description": "Break into 30 Depots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/4F4F6A87CC815053C9374B7F6203D68229002325.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "A Surprise Every Time",
+      "description": "Open 100 strongboxes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/B65AA3DB3BCB82ED8CBB22135A9D511DF362B511.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Truly Elite",
+      "description": "Complete an Elite Heroic Hive",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/EC03AC99D39B74EF5F20D95CC5441F19377D4C59.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Golden Ticket",
+      "description": "Reach the VIP balcony",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/5563C31A929F83AE6B423397E8EC23DD0F7E17AA.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "The Adventure Begins",
+      "description": "Escape the clutches of AIM in New Jersey",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/0AC90E7ECA1E734F3BE5B74E5844D8D518C894B7.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Lost But Not Forgotten",
+      "description": "Discover the location of the Chimera",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/19A190AC83FD13CB9EAE67783624DCF8C0D096A4.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "A Little Bit Broken",
+      "description": "Recruit Bruce Banner",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/D2228DAE999CED8CBC223BBCC6D9E9233DC22869.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "From the Ashes",
+      "description": "Recover the SHIELD Protocols",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/E6873A31B9E0F882C60CA06977A2AB2A5E478241.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "No Suit, No Problem",
+      "description": "Recruit Tony Stark",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/D1B3AED331A052940AC1522EBA0C94957433E856.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Patent Violation",
+      "description": "Destroy the AIM arc reactor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/2F1B757B01F01E008001375F25FC4D0E4D1E61D8.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Gone To Ground",
+      "description": "Locate the Ant Hill",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/D881FC24D40BBFD6CC700A570D1CBE7768ACBEC7.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Itsy Bitsy",
+      "description": "Recruit Black Widow",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/A282F48205C1B25150D11975A29114CC0B88E630.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "A Novel Way to Travel",
+      "description": "Rescue Inhumans from the research facility",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/D9BF2CC3036FB1F04320352FB052AD6B45B5D808.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Thunderous Applause",
+      "description": "Stop the Helicarrier from crashing into New York City",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/08501E73B963535AA539DA36FFF8C3378FC7A18C.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Unparalleled View",
+      "description": "Reach the AIM space station",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/C1F2BE7F443F9B1DA8A8D4AEB3623CFF7124084B.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Welcome Back, Old Friend",
+      "description": "Rescue Captain America",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/6C0AB5AE13850A81E94DB254D74971D04F13BAED.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Avengers Assemble!",
+      "description": "Reunite the Avengers",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/EE45E85302636F16D5FD76B623ECC1B41C7CDA27.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "New Girl Makes Good",
+      "description": "Defeat MODOK and the Kree",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16769_00_009BF7258D59743AAE2DC7B2BDE9B9B945487A95D0/75668E794F565F92AC578348B3B058D7738E1AA5.PNG"
+    }
+  ]
+}

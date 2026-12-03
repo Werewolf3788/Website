@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "game": "Team Sonic Racing",
+  "gameId": "teamsonicracing",
+  "commId": "NPWR14885_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR14885_00",
+      "titleId": "CUSA10998_00",
+      "conceptId": 233441
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA11115_00/2/i_f0b61619a4f13cb1749a986d662716ef654005c153193e48723c09fb5a2abc37/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Teamwork Makes the Dream Work!",
+      "description": "Collect all Trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/44D68881A04AFC77797550E1690E31A996810B00.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "You're Fired",
+      "description": "Cause an opponent to spin-out using a Red Burst.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/D4122F41D92E6B17E523C39210ADB21747A66141.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Quick Off The Mark",
+      "description": "Perform a maximum Start Line Boost.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/2282F93C9D5A0DD946CFF4B7B718FC7B4F9CAF1F.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Let Me Introduce Myself",
+      "description": "Finish an online race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/F3493AEE72347D7DE1BB311BC7AF563B168DE1A4.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Taunting Tanuki",
+      "description": "Complete Chapter 1 of Team Adventure Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/3B684C6EA493E4874F280A3DB931CC55485E82D4.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Dimensional Rift",
+      "description": "Complete Chapter 2 of Team Adventure Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/D5A4EE30C5C24CC29372C55E64A2C6F34FD25AA5.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Dark Arrival",
+      "description": "Complete Chapter 3 of Team Adventure Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/1888F4F988E7C046876D6C8E744CC7D5A008F21B.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Cheaters Never Win",
+      "description": "Complete Chapter 4 of Team Adventure Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/3C5020249671D5A360D14CDDA02E52341E3D6A8F.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Between Zavok And A Hard Place",
+      "description": "Complete Chapter 5 of Team Adventure Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/E1C926F24B5AECB3E581C06F0B3A1C2EC3F16D8E.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Kidnapped!",
+      "description": "Complete Chapter 6 of Team Adventure Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/2D6027E9BDC5500805FEEF28CC0BB98D0EF30767.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "The Final Showdown",
+      "description": "Complete Chapter 7 of Team Adventure Mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/A5857B9E882436EA089CB11C0C7F51BC2027A599.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Roadside Assistance",
+      "description": "Perform a Skimboost on a slow-moving Teammate.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/0C8C3BB6FCBB2F412A2B432745444B63E7B6903E.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Twinkle Twinkle",
+      "description": "Earn every star in Team Adventure Mode Chapter 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/D8B4140FF9FCE9604497937497B0FB0D0927F5ED.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Starry-eyed",
+      "description": "Earn every star in Team Adventure Mode Chapter 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/ECFB46F32D2C70A308ABEFE6B1D8738DA50D3DE8.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Reach For the Stars",
+      "description": "Earn every star in Team Adventure Mode Chapter 3.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/D9B9ACF4E141D417841B759CFAC95568948DCB44.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Starlight, Star Bright",
+      "description": "Earn every star in Team Adventure Mode Chapter 4.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/A8355ABD100EF8D2E03472FD153550017BA1900D.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Star Power",
+      "description": "Earn every star in Team Adventure Mode Chapter 5.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/00D4FDA56D54C5878F65F2F10BEA5248FD5315F7.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Celestial",
+      "description": "Earn every star in Team Adventure Mode Chapter 6.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/BAF474985BD32D45CBEF5F844D1AACC551FE11DB.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Supernova",
+      "description": "Earn every star in Team Adventure Mode Chapter 7.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/BCC85487AD9FAFB90E67C44DFFC09E743C3EABA4.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Can You Feel The Sunshine?",
+      "description": "Earn every star in Team Adventure Mode.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/0E4C1E59EEF074D3887347F6F5DC60065ADC9C75.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Cagophilist",
+      "description": "Collect all of the Team Adventure Mode Keys.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/51CD4D842532F03A63DB630251DC455569CF7E83.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Go Hard Or Go Home",
+      "description": "Complete all possible events on hard in any Team Adventure Mode chapter.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/A7684054D38C997B91C0E4350CE47F703C237DDC.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Well, That Wasn't So Hard",
+      "description": "Complete all Team Adventure chapters on Hard difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/6AB1E31C16D8765B8B5D8FBF7F5EB28E98C63960.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "A Friend In Speed Is A Friend Indeed",
+      "description": "Beat a friend's leaderboard time in Time Trial mode on any track.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/17051509AF5DBBEEFA75D728865A5FCB2C6E881E.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Whoa! I'm Getting Dizzy!",
+      "description": "Perform a triple Stunt.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/6205E521DBBCD233250133FF24C07F055BDA5658.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Wisp You Were Here",
+      "description": "Gain 6 positions by using a single Yellow Drill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/643C35481FBEE7263A5A7051C3A5D87B3FE91E76.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "On The Skids",
+      "description": "Stay in a single Drift for over a minute.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/EA2EBCE055B78F7DD88CA41D84D4445CC405691C.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Ringmaster",
+      "description": "Collect 20,000 Rings.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/4C56186E36FC277CFC68556C3CD77E1F06079905.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "So Far So Jaded",
+      "description": "Travel 200 meters over slow-down surfaces with a single use of a Jade Ghost.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/CA4D4985BC00B4AF9968F9A2EDCC35E80B153EA3.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "A Prize Every Time",
+      "description": "Spend 5,000 Credits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/DAEDAADD6E0DCE0C8386CC580C6A7AB63AEEA0A8.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Cyan Of The Times",
+      "description": "Spin out 2 racers with Cyan Laser.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/AA871D8B5593F3109018F2C13722AF7980620C62.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Freezy Peasy",
+      "description": "Finish Frozen Junkyard without hitting any hazards or respawning.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/AAC72936FB54BA56B4DD2C1678554165FE951C48.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Performance Enhancing Mods",
+      "description": "Unlock all of the Performance Mods (Except Legendary Mods).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/6411D93A333E5A71EA4CEC36F6F97E6AD6B98AF1.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Speed Painter",
+      "description": "Unlock all of the Vehicle Paint Kits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/38DC5FAFC3ADD799CAB6846B40FBD83137EDC11C.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "This Time It's Personal",
+      "description": "Modify a vehicle in the Garage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/0751CE84E162EE05F8EAEC0ABF2AE5A0F2D36678.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Ad Ultimatum",
+      "description": "Perform a Team Ultimate 3 times in a single Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/9D668C6B14CE5221175EAB0AD5C36883C31C94BF.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Slingshot Pro",
+      "description": "Perform 100 Team Slingshots. (Across all Game Modes).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/92F96F289CC9A5CBD9A4D40D7D384E50B062C572.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Fire The Catapult!",
+      "description": "Perform 10 Team Slingshots in a single Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/310277290AB1BD829D948E95C89C88034CB326D3.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "There Is No \"I\" In Team...",
+      "description": "Perform Team Item Transfer, Skimboost, Team Slingshot and Team Ultimate in a single Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/33E0D4F81138E266A98A2F5D34EFED28D1B4DE30.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "What's Mine Is Yours",
+      "description": "Send an Item Box to a Teammate 5 times during a Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/D5C1E015D12D2390ECD5A64CE973DDBE6E8D9669.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Target Practice",
+      "description": "Land a hit on enemy racers with each use of a x3 Orange Rocket.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/A8F2FF726D43F71F726A0F577311D5908E8F003E.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Threat Neutralized",
+      "description": "Use the White Boost to destroy a projectile.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/5920448BEFE276746FF95197B50FE905314499F7.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Cutting Corners",
+      "description": "Use the White Boost to avoid being slowed down by terrain.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/47C922294AC6B9607BB7DA4F55479322BA666960.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Violent Void",
+      "description": "Use the Violet Void to absorb a projectile and hit the racer who fired it.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/710CC70DA91AAFDFD65092191CEFC862CA665FB7.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Road Block",
+      "description": "Block an incoming projectile with a Blue Cube.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/5BF56615ACCE8560CD1A9FFDB22A730CAA6696B2.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Thorn In Their Sides",
+      "description": "Cause 3 opponents to spin-out by shunting them with a Pink Spikes active.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/736ECB69FFD688D70C205691763E1AD8BF29C5E5.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Sonic Heroes",
+      "description": "Complete a Team Race with 2 additional local players on your Team.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/51715DA4E1F668A892FE9EBDB053BD3A8CD55C19.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Villainy 101",
+      "description": "While playing as Eggman, spin out Sonic 3 times in the same Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/32602260345DC69055C89B6FD2FE205A9DCFED62.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Artful Dodging",
+      "description": "Avoid every hazard created by a Gray Quake.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/1E47033AB591A2C10BBE43A9D54ECC9FF0438AF5.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "The Customizer Is Always Right",
+      "description": "Achieve 1st place in a race with a fully customized Vehicle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/753D3400A73090926EFE1B76437D6A4BE08AA04A.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Shockproof",
+      "description": "Avoid the effect of being hit by an Ivory Lightning.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/034D719BC54732F73CB5255D9E4A97EDD80351C0.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "But There Is A Me...",
+      "description": "Come first in an online race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR14885_00_00F2A3274FDB932ACC6913B736135C6C2A0AA71AC5/B6983A1DF442425C2326AE2893AAFB9E459FCBF4.PNG"
+    }
+  ]
+}

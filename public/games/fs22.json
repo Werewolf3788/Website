@@ -3,7 +3,9 @@
   "game": "Farming Simulator 22",
   "gameId": "FS22",
   "platforms": {
-    "playstation": {},
+    "playstation": {
+      "commId": "NPWR22969_00"
+    },
     "steam": {
       "appId": 1248130,
       "store_url": "https://store.steampowered.com/app/1248130/"
@@ -288,5 +290,6 @@
       "description": "It feels good to be home.",
       "rank": "GOLD"
     }
-  ]
+  ],
+  "commId": "NPWR22969_00"
 }

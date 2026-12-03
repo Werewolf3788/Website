@@ -3,7 +3,9 @@
   "game": "It Takes Two",
   "gameId": "ItTakesTwo",
   "platforms": {
-    "playstation": {},
+    "playstation": {
+      "commId": "NPWR20783_00"
+    },
     "steam": {
       "appId": 1426210,
       "store_url": "https://store.steampowered.com/app/1426210/"
@@ -138,5 +140,6 @@
       "description": "You reached a higher state of mind. Or at least some peace and quiet.",
       "rank": "BRONZE"
     }
-  ]
+  ],
+  "commId": "NPWR20783_00"
 }

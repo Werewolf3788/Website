@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "game": "AdVenture Capitalist",
+  "gameId": "adventurecapitalist",
+  "commId": "NPWR10335_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR10335_00",
+      "titleId": "CUSA03234_00",
+      "conceptId": 216855
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA06312_00/4/i_29cbfe7a91eeee769029d93860edc937409a3ca854f81e59aa318d34924e5cb9/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Serious Citrus!",
+      "description": "Purchase 100 Lemonade Stands",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/A3F4D833DA66C8A4929E84BFA77AE4BB07F04390.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "You've Struck Oil!",
+      "description": "Purchase Your First Oil Rig",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/FC1BF48245DDA27883D407FCD25D7B1A413CA191.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Big Hundsky!",
+      "description": "Buy 100 of Everything on Earth",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/33EF7B6735C95462355CF985815251E25E7C4671.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Ominous...",
+      "description": "Buy 666 or more of each Earth investment - A lot of unlucky numbers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/030501C48D13A88D1658C23FB5B71AFB5AAF946B.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Grand Standing!",
+      "description": "Buy 1000 of Everything on Earth",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/01A32CD79A88ACA35330A45A2E843334C1B65320.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Frankly Ridiculous!",
+      "description": "Buy 3000 of Everything on Earth",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/8612C22AF6BE4B29FBF55FA30F847AF6AD9CD3DD.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Great AdVenture!",
+      "description": "Unlock the 626th Achievement on Earth",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/502E70BB9AA69410C593C598B2CDC4537B9CA887.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "1 Small Step...",
+      "description": "Get 1 of every Moon investment - 1 giant leap for management!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/660B3FC5E8012DBEC31C2965593609B2926BAA1E.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Here We Go Again!",
+      "description": "Purchase the first angel upgrade on the Moon, “It Begins Again” - Great renewable resource, or GREATEST?",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/E04FA559BA2E09C64124DC0E1C732EDA99DC8931.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Divine Intervention!",
+      "description": "Reset for your first Moon Angel - Help is on the way!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/501EF36DC86FFD976AC02744C1C20F3A889FD57D.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "That Achievement's Name...",
+      "description": "Reach the “Special Relativity” Moon unlock (100 everything) - …Was Albert Einstein.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/DCA24F9A2AB65C02E073510B39928C061555BD29.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Lucky Ducky",
+      "description": "Buy 777 or more of each Moon investment. Jackpot!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10335_00_005C98DA4C63CDABFC0F0710BF3E19302C59D6D566/0AE8A1EEB37A90C898A80421A7F4A03D9C30ADF5.PNG"
+    }
+  ]
+}

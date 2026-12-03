@@ -1,0 +1,762 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty®: Black Ops III",
+  "gameId": "callofdutyblackopsiii",
+  "commId": "NPWR08801_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08801_00",
+      "titleId": "CUSA02290_00",
+      "conceptId": 200763
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA02624_00/6/i_c215706b64aaf3a61d26f8496a19ff5e4151fa30f504c8510ff66c7561965ec3/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Awarded when all other trophies have been unlocked.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/41DBE0369C76AB9EA0C82EC0E8294828E4F2D509.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Disavowed",
+      "description": "Complete Black Ops on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/3D5260D79307DE87977DD16BBFAB35B59C484C47.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "A Second Chance",
+      "description": "Complete New World on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/8E78F5E8465504595F28D645CC87701660A7753D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "High Tide",
+      "description": "Complete In Darkness on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D310E4DB16849EEBC6F9A57C75B4393529BC21BF.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Belly of the Beast",
+      "description": "Complete Provocation on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/DE846734023DAA6CA651602AAE2F30D16BF77D63.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Into the Abyss",
+      "description": "Complete Hypocenter on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/01B70361D45BD4D112196D03268CF16760115FBA.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Blood for Blood",
+      "description": "Complete Vengeance on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/11B8A6CC4BC6D788051DD59A4694D4F1E76F1B91.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Friends and Foes",
+      "description": "Complete Rise and Fall on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/F353031E4417BF3AED528A6110657588C7F36AF5.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Understanding Madness",
+      "description": "Complete Demon Within on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/8F1915B101A8BF1AA6A3CE27A6B11A6316DBED74.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Fly, Swim, Shoot",
+      "description": "Complete Sand Castle on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/84FA54987AF0C3517C7071F5AA9C8F2BFB869E57.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "200 Stories of Sheer Adventure!",
+      "description": "Complete Lotus Towers on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/0EC9AF059728FB7B71B74F7508676DE7388B334E.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Full Circle",
+      "description": "Complete Campaign on Hardened, Veteran, or Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D457675BDE76684077751738D5056BFB235DA15B.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "No One Will Believe You",
+      "description": "Complete the Campaign on Realistic.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/54C6DCF559DB45F2406CE6F5D570BC4DC8E6A095.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Another Side of the Story",
+      "description": "Complete the Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/46799F372CBFFE0175253518989469803A57B4ED.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Hold Still!",
+      "description": "Kill 6 enemies affected by one Blinding Swarm or Firefly Swarm.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/9B9F37F277DC3D0C1000794ABD74EA19031A6C43.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Rolling Heavy",
+      "description": "Kill 5 enemies using one burst of Unstoppable Force.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/14ADAF68104BCFA2742C77908F4A262114543EBA.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Sting like a Talon",
+      "description": "In Campaign, kill 20 enemies while flying the same Talon.  ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/020605130DE75C2D62C03E64679C54E8F368C254.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Decimator",
+      "description": "In Campaign, kill 10 enemies in under 3 seconds. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D118426BAF737B457C9524B232A795DAF2B2B4C4.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Curator",
+      "description": "Discover all of the collectibles in the Campaign.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/015604053C40839403BBA18EABD53719AA381C73.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Gun Game",
+      "description": "In Campaign, kill 5 enemies with 5 different guns in under 30 seconds. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/17B8C52C191D888E0A2CBE088779F3E8FF8BC57F.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Personal Decorator",
+      "description": "Earn all Decorations.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/F9E7CB86B902E891FA82DF2C319E372EFF79A7AD.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Doing Camo Right",
+      "description": "In Campaign, unlock all camos for any weapon. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/32C1485562FCF54C57A0A76EE81802FE3D798145.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Maximum Firepower",
+      "description": "Take control of an ASP.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/31AEF699599BE41373327D9579A514EA9A3A8B33.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Walking Encyclopedia",
+      "description": "Discover all of the collectibles in any Mission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/423CEA24BE029D77164D2472C5217BFADBB57629.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Crackshot",
+      "description": "In Campaign, kill 5 enemies from over 100m away. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/7F723917B9384DDB3AE6622F4B0B0A2B7C7B2467.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Can't Hide",
+      "description": "In Campaign, kill an enemy through a wall or obstruction.  ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/7D4B2D8082F171AC87F1DA9A118976B60F5F76C3.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Biff! Bap! KaPow!",
+      "description": "Kill three enemies in a melee combo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/8E0BAB5FBAE5CE7AB4D01057FF52D1B779E6E202.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Inertial Distance",
+      "description": "In Campaign, wall run over 250 meters.  ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/AF638A05EB6E0618EC9CD0B18A43F1204CD2BC1F.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "For real this time",
+      "description": "Earn a Gold Rating in the training simulator.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/1FA8B07F3C07A78A671DA1CF805E396054391258.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Foe To Friend",
+      "description": "Use an enemy combat robot to kill 10 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/276CF63BCCF12ED4BA3084F1EC1E2DF66EE43DF6.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Throwing Flak",
+      "description": "Kill 3 Talons with a single mid-air grenade detonation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/2D5670D258CA90697195D34A15FEB0E1831F0812.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Unlocked Potential",
+      "description": "Fully upgrade a Cybernetics Core.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/B2403FF3DEEBCB6A2E126F66EA857A595A9E13DE.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Lock, Stock, And Then Some",
+      "description": "In Campaign, unlock all attachments for any weapon. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/73B32E3753E6D220D8A971B1D0CEC8DED45F7441.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "In Their Sleep",
+      "description": "In Campaign, kill 5 stunned enemies in under 3 seconds.   ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/6FA7ED1051E05DF6A9964029ABD17DE750D1B79C.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Silverback In Black",
+      "description": "Hack the Data Vault and brace yourself for Cyber's Avengening in Dead Ops Arcade 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/1DC4DF420D788296219FCBDA86E2FD3392AD641A.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "The Beginning of the End",
+      "description": "In Shadows of Evil, complete all Rituals.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/F34EC3C5BB451B8FCE4E5FAE56BC29A7DD02985C.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "From the Shadows",
+      "description": "In Shadows of Evil, spot the Shadowman fives times in one game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/546F9B6E563E8FA8CCC41DEBA4A812DE5716055A.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Not out of Gobblegum!",
+      "description": "In Shadows of Evil, purchase and chew every type of GobbleGum in your Pack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/B41A0DC295CC5E87845CC4D0186A8FF45CA8C138.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Sorry, we’re DEAD",
+      "description": "In Shadows of Evil, kill 10 zombies that are inside of a store in one game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/4C3F2416B698F6060FA23248027D89DBB01955A4.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Strike!",
+      "description": "In Shadows of Evil, use the rocket shield attack to kill at least 10 zombies in one burst.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/B83AAF1F8F85CDAF76031836A95BC4437097A362.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Beat CoP",
+      "description": "In Shadows of Evil, summon the Civil Protector in every district in a single game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/0AD728CC4C893B206C9FC7CBA21A19540CCD6FFE.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "The Spider and the Fly",
+      "description": "In Shadows of Evil, kill 10 zombies ensnared by a Widow’s Wine grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/E936E809B24008E5FBFCEF9E4AF3FE33C092A05F.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Margwa Party",
+      "description": "In Shadows of Evil, kill 2 Margwas in a single round.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/160F45023A465C79BB3540D90C64A7592379D017.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Parasite-Seeing",
+      "description": "In Shadows of Evil, kill 5 Parasites while riding on the train.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/6E38A845FADFB3CDB0504577A05899B72E53C9FC.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Welcome to the Club",
+      "description": "Reach Sergeant (Level 10) in Multiplayer while playing online.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/008D2E2A90BCE37F4E6D06F78319C9EA57156D39.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Battle Tested",
+      "description": "Reach Commander (Level 55) in Multiplayer while playing online.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/C4EA8B53FD7DB5E5496BB26C8E09D9B3BC711530.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Tactical Specialist",
+      "description": "Get 5 Medals based on a Specialist Ability in a single game. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/236A4A4DF514260F0D62A4A493DA3DF1CC9EA81D.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Deadly Specialist",
+      "description": "Get a Specialist-based medal that requires 3 or more rapid kills while using any Specialist Weapon. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/A348C296B5BECEE16768DB0A6BB0D4496D5DB87A.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "My Brother’s Keeper",
+      "description": "In Der Eisendrache, the one must be erased.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/48B089CBE100BA8A565D4A357CA2175A7E17BCBF.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 49,
+      "name": "Der Meisterbogenschuetze",
+      "description": "In Der Eisendrache, obtain all of the ancient bows.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/42760A1DB3774035C24DABB1DDD17896DFCB8390.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 50,
+      "name": "None Left Standing",
+      "description": "In Der Eisendrache, kill every type of zombie using a minigun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/EBCE2EBEF9077004CEAFB8717633A9C31DDC370E.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 51,
+      "name": "Take a Bow",
+      "description": "In Der Eisendrache, upgrade the Wrath of the Ancients.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/13FC0F27715D8C914EA458ECEEA8AB5B629DD18C.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 52,
+      "name": "Not Big Enough",
+      "description": "In Der Eisendrache, trap and kill a Panzersoldat using the Ragnarok DG-4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/7E02A13FBA4C29D109FE4D447117BCEF3DF97BAA.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 53,
+      "name": "Time to Slam",
+      "description": "In Der Eisendrache, revive two players protected by the Ragnarok DG-4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/7837CEBCDBDB2C0CD9C892C903DE57E9AE498B2E.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 54,
+      "name": "Quick Off Your Feet",
+      "description": "In Der Eisendrache, wall buy the BRM.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/B4ECA4367314BC49512B6BDCAA0F0B2087235442.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 55,
+      "name": "That’s a lot of Jigawatts!",
+      "description": "In Der Eisendrache, electrocute 121 zombies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/467BCB054A7026FFD337F1DB764EB2C33763C9FA.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 56,
+      "name": "Fling Me to the Moon",
+      "description": "In Der Eisendrache, use every Wundersphere twice.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/5914C288883675A28F4C57336BFB3C58E05D1748.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 57,
+      "name": "Death From Above",
+      "description": "In Der Eisendrache, kill a zombie while being flung by a Wundersphere.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/B64D7CF559B0C3270B41FC567C4E6CE144908A8D.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Awakening"
+    },
+    {
+      "trophyId": 58,
+      "name": "Seeds of Doubt ",
+      "description": "In Zetsubou No Shima, the one must be saved. ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/AC833634299EA5F986F77E81C3C641461A246869.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 59,
+      "name": "Sanguine Serum",
+      "description": "In Zetsubou No Shima, drink fresh Widow's Wine.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D829B3B141850DA9104ED7B4D5CFA87C6C972FD4.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 60,
+      "name": "Herbal Remedy",
+      "description": "In Zetsubou No Shima, use a plant to return to life.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/E4905E23C2C5BDDBD5FB1696A1B1EBD160C03FDB.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 61,
+      "name": "The Ultimate Sacrifice ",
+      "description": "In Zetsubou No Shima, retrieve the Skull of Nan Sapwe.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/FC1D1DC2181FC84DB373D5EA15B916B5A74139B0.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 62,
+      "name": "Crop Duster",
+      "description": "In Zetsubou No Shima, kill 10 zombies with a single shot of the KT-4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/4F2E220528C40A186A58F21746002B2479CDAE0F.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 63,
+      "name": "Iron Lung",
+      "description": "In Zetsubou No Shima, stay underwater for one minute. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/319637976BC87E42ADF385DDCABF558A49EADD40.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 64,
+      "name": "In the Belly of the Beast",
+      "description": "In Zetsubou No Shima, survive getting consumed. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/7504042A559424DCCA52874F599C7503D93252EC.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 65,
+      "name": "Assault With Battery",
+      "description": "In Zetsubou No Shima, electrocute a zombie with a shield. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/BDD77381FD0BB7B11F973EE800C269C399D2D32B.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 66,
+      "name": "Web of Defeat",
+      "description": "In Zetsubou No Shima, remove webs in every possible way in one game. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/F4444228ED335DE53D10767E24AA7E43B7EF9450.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 67,
+      "name": "One Too Many",
+      "description": "In Zetsubou No Shima, throw up. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/C8679A99B6294DE4318E8FAB16EFEA8E28433F32.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Eclipse"
+    },
+    {
+      "trophyId": 68,
+      "name": "Love And War",
+      "description": "In Gorod Krovi, the one must be freed.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/C70C1C65B90E3E389D6A6B44D5F0CB492197AD79.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 69,
+      "name": "Wield a Fist of Iron",
+      "description": "In Gorod Krovi, wield the Gauntlet of Siegfried.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/0429FF1A12BF92287203A72CABCDDF67A5836DBB.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 70,
+      "name": "Time Attack",
+      "description": "In Gorod Krovi, complete Time Attack: Round 20.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/0322FDFF466845D6AABEB481DABF0348F12EA4AB.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 71,
+      "name": "Taking Flight",
+      "description": "In Gorod Krovi, ride a Dragon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/28368A47531008C762AE2136F7743EAD93739EA9.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 72,
+      "name": "Not One Inch",
+      "description": "In Gorod Krovi, complete a Lockdown Event.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/70DA5FCBDD215E0E9D7C9A41E5DB7E084BAB63AE.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 73,
+      "name": "Viktorious Revenge",
+      "description": "In Gorod Krovi, complete all solo Trials in one Zombies game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/21D137B4FB3670BE7A72651A1F44E3BBFAA68B86.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 74,
+      "name": "Vaporeyezed",
+      "description": "In Gorod Krovi, use the Gigant Beam to kill 20 Zombies in one activation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/6C47FA9E6BDB14230A4818B8E9C8A6EA5DA5B8B8.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 75,
+      "name": "Fire Mission",
+      "description": "In Gorod Krovi, kill 8 zombies with a single Dragon Strike.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/FD643E55255AB970809036352E733141C235A394.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 76,
+      "name": "Blown Away",
+      "description": "In Gorod Krovi, kill 10 zombies at once with the Guard of Fafnir.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/EAD97D6E4DCE9FEDD005A33722EF95BA32E91FE5.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 77,
+      "name": "Zombiepult",
+      "description": "In Gorod Krovi, launch 10 zombies into the air at the same time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D8EDB9ACCD6EC08ABE20CD3D9A93CF9153A6E1CB.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Descent"
+    },
+    {
+      "trophyId": 78,
+      "name": "For The Good Of All",
+      "description": "In Revelations, the Key must be opened.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/FE3EE401F5E052511045EAB7891BF1685F330432.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 79,
+      "name": "A Better Tomorrow",
+      "description": "In Revelations,complete the cycle.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D0814C1791A7A0A99790147B5E5FBD2CE96DD728.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 80,
+      "name": "Pack-A-Punch-ectomy",
+      "description": "In Revelations, recover the Pack-a-Punch machine from its abductor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/C6CEDAB99DA40C5560A5C686011E0044B5A3A7E6.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 81,
+      "name": "Keep Close",
+      "description": "In Revelations, assist a Keeper in defeating every type of enemy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/F8126F071557B2956F988B719BFBE39278D8482C.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 82,
+      "name": "Death Ray",
+      "description": "In Revelations, kill 40 enemies with a single activation of a Corruption Turret.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/3FF8629D352C3FF9415960A8995DE7372F0C5ECE.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 83,
+      "name": "The Grand Tour",
+      "description": "In Revelations, visit every unique location within 2 minutes.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/3D2BFF9ADFAD995BA37E242AE9F6D4A2544C2559.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 84,
+      "name": "Wardrobe Change",
+      "description": "In Revelations, wear three different hats.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/DFA52C5E535C16234759A042CD420DC4074AD220.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 85,
+      "name": "Wonderful",
+      "description": "In Revelations, kill 10 enemies in one shot with each wonder weapon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/6F50EECA0ADE4297AE6A0F5A95B16DB12F38ED2C.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 86,
+      "name": "Controlled Chaos",
+      "description": "In Revelations, override all of the Corruption Engines before round 6.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/A4220BBAFE1CD3A7505ECAD41F4DF8B9C3EFA3A7.PNG",
+      "dlcGroup": "Call of Duty: Black Ops III: Salvation"
+    },
+    {
+      "trophyId": 87,
+      "name": "It's a Trap!",
+      "description": "In Shi No Numa, kill at least one zombie with three different traps in a single round.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/6D8F2EDD5C1A9820350BA2F81587239E4CE8818D.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 88,
+      "name": "The Eagle has Landers",
+      "description": "In Ascension, escape on all three lunar landers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/9899A893BBBCBF4F6B6FB6E34257B0A1D6F3E55B.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 89,
+      "name": "Chimp on the Barbie",
+      "description": "In Ascension, kill a space monkey with a fire trap.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/4F03DE6BA47D28F0B468F6F1D7191E964756A486.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 90,
+      "name": "Time Travel Will Tell",
+      "description": "In Shangri-La, acquire the Focusing Stone.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/BFF37CC075CF4653BB8382762C596DBD6D21D719.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 91,
+      "name": "Small Consolation ",
+      "description": "In Shangri-La, use the 31-79 JGb215 on each type of zombie.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/0ACAA9563B7269077C77BF22E05F018E48D8A5C5.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 92,
+      "name": "Cryogenic Slumber Party",
+      "description": "In Moon, complete Richtofen's Grand Scheme.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/68D57F76BF57C792B16FE307DC85FA60AD1CAA33.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 93,
+      "name": "Ground Control",
+      "description": "In Moon, prevent each excavator from breaching the base in one game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/7B469F6E1199F1FCE5697087101EAE4B6D596727.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 94,
+      "name": "Little Lost Girl",
+      "description": "In Origins, release Samantha.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/51BA3837577B1CBCCCD649E23567521AED3FEDD3.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 95,
+      "name": "Overachiever",
+      "description": "In Origins, complete all 4 Challenges in one game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/73447236D1638EAD5F835986600C5CB1407A9E15.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 96,
+      "name": "I said we’re CLOSED!",
+      "description": "In Nacht Der Untoten, do not let any zombies enter the building during the first 3 rounds.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/D939613137040F01302FCC558AFBCBA93A54BFBB.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 97,
+      "name": "Acted Alone",
+      "description": "In Verrückt, headshot 20 zombies in the courtyard from the second floor of the Asylum.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/A661CF5D1846F96FCE40B36253EDB30F947844BA.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    },
+    {
+      "trophyId": 98,
+      "name": "I’ve seen some things…",
+      "description": "In Kino Der Toten, visit every location the teleporter can take you to.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08801_00_00164BF2B729BCF4C3F5083E55A49F3BCD6E4A0F91/6B792247D0FB0C12830AECB34DCDAB9237BB14F9.PNG",
+      "dlcGroup": "Call of Duty Black Ops III: Zombies Chronicles"
+    }
+  ]
+}

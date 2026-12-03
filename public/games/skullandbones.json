@@ -3,7 +3,9 @@
   "game": "Skull and Bones",
   "gameId": "SkullAndBones",
   "platforms": {
-    "playstation": {},
+    "playstation": {
+      "commId": "NPWR22432_00"
+    },
     "steam": {
       "appId": 2853730,
       "store_url": "https://store.steampowered.com/app/2853730/"
@@ -318,5 +320,6 @@
       "description": "Sail 1000000 meters.",
       "rank": "GOLD"
     }
-  ]
+  ],
+  "commId": "NPWR22432_00"
 }

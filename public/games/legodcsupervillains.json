@@ -1,0 +1,580 @@
+{
+  "schema_version": 1,
+  "game": "LEGO® DC Super-Villains",
+  "gameId": "legodcsupervillains",
+  "commId": "NPWR15597_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15597_00",
+      "titleId": "CUSA11542_00",
+      "conceptId": 231944
+    }
+  },
+  "image_url": "//image.api.playstation.com/cdn/UP1018/CUSA11542_00/qkfR8v6usmIEgaceIetxC3tIgM7Zh5vZ.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Here's to Mischief",
+      "description": "Collect all the trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/161FAA358AFCB877DF1044DA325AAC0DB778B8B4.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "We're Here to Help",
+      "description": "Complete ''New Kid On The Block''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/7A3FD33D90D633AD3EF5739631DFB11C3B0FC577.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Out of the Cobblepot, into the fire",
+      "description": "Complete ''It's Good To Be Bad''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/6CAAF9D5E6D3EF94DF0A650410328410D011D576.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Treadmill Turbulence",
+      "description": "Complete ''S.T.A.R.S. In Your Eyes''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/CD19B31956CBF30A465E1C181D73EB1BED25E567.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Eco Unfriendly",
+      "description": "Complete ''The Harley And The Ivy''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/67989C772C7596DA4C8832BD6F0B6B99F15DB5E6.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Man or Monster?",
+      "description": "Complete ''Arkham Barely Believe It''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/9D0F10F7EB2FFCA44604485B50A64BDB42555F34.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Kneel before Grodd",
+      "description": "Complete ''Con-Grodd-ulations''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/D365DE85156983ECCB015592D6C551335A0A226D.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Show Them Fear",
+      "description": "Complete ''Oa No!''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/BDC8F3CAA30D5440DC1F4F9FEF29D56AFB2BFA26.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "You say Shazam, I say Mazahs",
+      "description": "Complete ''Fight at the Museum''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/C64F99C42664EB22DD668FBD48342ADA486A6FEC.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Under the Sea-king",
+      "description": "Complete ''Sea-king Trouble''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/51086D5B748D5AF092042EE8188B92ED3EAE468A.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Cooking up a Deathstorm",
+      "description": "Complete ''Gridlocked''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/DF90F58ACFF06DCC6501DB1B0D6E0A5439CC12B7.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "An Explosive Entrance",
+      "description": "Complete ''Apokolips, Wow!''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/9238CAEBDC25A074C6A99A9B6A59B6ACC0F216F4.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Kalibak To Basics",
+      "description": "Complete ''The One With The T. rex Mech''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/FC7BDABFA4355578EC9E004700E55557EAF1B9B3.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Syndicate Slayed",
+      "description": "Complete ''They Think It's Owl Over''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/736E520B16F22141F3B6747EAC0FAA5E73CE07E5.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Monorail Mayhem",
+      "description": "Complete ''Steppenwolf Surprise''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/0AC9509C5AD76C52171C9668E965C5E9986650A1.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Deceiving Darkseid",
+      "description": "Complete ''Darkseid Of The Moon''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/6901CCAEB85FDBC42535E761181B4A9839F87DF0.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Granny Loves You",
+      "description": "Complete ''Granny Knows Best''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/930FBD62EEFA3E349447387A2BA5E4539DE334B5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Superman Unchained",
+      "description": "Complete ''Man To Mantis''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/5F44D78DB1783EB240103DC1D2954A6415F716A1.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Stomping Stompa",
+      "description": "Complete ''These Boots Are Made For Stompa''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/8681AAAEC3182E8DBEDA0D7EC051F1279AF80CF8.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Cannons at the Ready",
+      "description": "Complete ''Arma-Ghetto Superstar''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/DDD5DADADEF8153A5E2B46741E25004774BDFA9A.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Sing-a-long Showdown",
+      "description": "Complete ''You Kanto-uch This''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/65D7A0A24F06727291C5B8B60F3F8B9E54BCB947.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Anti-Life Finds a Way...",
+      "description": "Complete the story",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/A2C1B4D39E2A2BB528D5F66C117F51787024B59C.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Crime Does Pay",
+      "description": "Max out your stud bar in every level",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/216AA5876A58D19F011D0F26F8E3E5DA6F8F5815.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Read All About It",
+      "description": "Unlock and view all Minikit Newspaper covers",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/EAD0C34657E82AE719400B4E65EB59C75FF3A82F.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Do you like Gold bricks, Batman?",
+      "description": "Collect all Gold Bricks",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/A057A1A9863834C63882639905D69E73B7793D0A.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "All Together Now",
+      "description": "Collect all characters",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/333A01A9968BC151C467DFBA2C09EAA8E74D3B45.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Helping Hand",
+      "description": "Complete all quests in the hub",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/845163C4669D4AB52146F624AC3DBF3C1336258D.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Smile!",
+      "description": "Graffiti all Picture Perfect posters",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/BDDAA35BB0F3098BF2B2A8D1612F2CD493C11804.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "A little bit extra",
+      "description": "Achieve 100% completion",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/89BC9891862642BD719D282C1FCD2F0B5D6D71C5.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Fastest man alive",
+      "description": "Complete all races in the hub",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/6867B1CA6EE71C2375F250DFCB2FF1F9D3742BAB.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "The Main Man's a-comin'",
+      "description": "Purchase Lobo",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/9F575C2ED4BB6D4B50527B5AD9E8C5F879A2C3E8.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "When they're in a Cutscene...",
+      "description": "Create your own Custom Character",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/AD0B19CFBA0B958965CF0F22C0442C2445CF81FB.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "A Court of Owls",
+      "description": "Have Owlman and Talon together in a party",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/4BD8B32015E5125F1B2AF8DBC7A4C341D44D22BE.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Battering Ram",
+      "description": "Perform a grab on an enemy and charge into 5 others",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/EAC26784A5FB3A933E0EBC28C924695D8C0D3005.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "That top hat with those trousers?",
+      "description": "Change your custom character's body piece 5 times",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/DDB1FDDA93ADEF863F6786A1E75ABEC40714C5B2.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Try Not to Scratch it",
+      "description": "Collect all vehicles",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/E6685BF4BC1FCDD674B58EEE985026FEFFBB4D58.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Hit the Jackpot",
+      "description": "Get the x10 combat multiplier",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/F1BF9D18AE901A377FCA9F3AC48957866430E830.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Most Wanted",
+      "description": "Achieve the highest wanted level in the hub",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/813DFEFE1B642CBD264E861A65BC53A004249572.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Man of Steel",
+      "description": "Complete a level without dying",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/823FFC648163364EEA8785675933EF4F8617DE37.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Thrill Rider",
+      "description": "Ride all of the fairground rides at Amusement Mile in the hub",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/F313594AC7712CDA123BBA6AD9B98C006B31E85D.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Ticket to Glide",
+      "description": "Glide for 60 seconds as Batman in the hub",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/B175962AF7054175AA0984E2F4555EE81C48A262.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Trick or Treat",
+      "description": "Have Riddler & Two-Face together in a party inside the Batcave",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/A2849D5A39FD35BC1B02249E7EBC8DC63722F4A4.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Egg on your Face",
+      "description": "Take a selfie with Chang Tzu as any character, whilst having both in the same party",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/3128AC3F238F5C8A173806D631C3898037FB64CB.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Can you solve it before we do?",
+      "description": "Complete all the challenges in the hub",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/6038EABB1A661F92AE54502691599BEC8D2A5291.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "The Enemy Within",
+      "description": "Take a selfie with Batman whilst playing as The Joker",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/179ABD1CD3999E44C374E3443E0D9020453DC613.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Bad Guy Boogie",
+      "description": "Activate dance mode and make 5 characters dance",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/90F66133A3226C9AA6362E6365DE1E60A9AD7BBC.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "A son of the land...",
+      "description": "Complete ''Ring of Fire''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/6CCA34A82C4240EBC05F42A6C9E79EE7DBE1DC71.PNG",
+      "dlcGroup": "Aquaman Movie Part 1"
+    },
+    {
+      "trophyId": 47,
+      "name": "Your mother always knew you were special",
+      "description": "Complete ''Ring of Fire'' with all Minikits Unlocked",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/B3B0269EE04CA20B0DDE2E6953042AAB3E7BDDC9.PNG",
+      "dlcGroup": "Aquaman Movie Part 1"
+    },
+    {
+      "trophyId": 48,
+      "name": "The power of Atlantis",
+      "description": "Complete ''Ring of Fire'' after achieving True Villain status",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/B31EEAA82E758A49AB74C51221BEAB5FCFBBD878.PNG",
+      "dlcGroup": "Aquaman Movie Part 1"
+    },
+    {
+      "trophyId": 49,
+      "name": "I hear you can talk to fish",
+      "description": "Set both Free Play characters as Aquaman and Aquaman (Gladiator)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/C7BAB60895C967B3C2E4E6DFDBC3428FC983E024.PNG",
+      "dlcGroup": "Aquaman Movie Part 1"
+    },
+    {
+      "trophyId": 50,
+      "name": "True heir",
+      "description": "In Free Play, sit on the throne as Orm in ''Ring of Fire''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/5B2404018E4F39C44C2143F0B4F89ABFF58F0BD3.PNG",
+      "dlcGroup": "Aquaman Movie Part 1"
+    },
+    {
+      "trophyId": 51,
+      "name": "...A son of the seas",
+      "description": "Complete ''The Final Battle''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/88553742C630FF29D7EEB10B003C78D9F319538F.PNG",
+      "dlcGroup": "Aquaman Movie Part 2"
+    },
+    {
+      "trophyId": 52,
+      "name": "Show-off",
+      "description": "Complete ''The Final Battle'' with all Minikits Unlocked",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/6B0C361C3E9FBD97E49A297631BD658C38FEC6D5.PNG",
+      "dlcGroup": "Aquaman Movie Part 2"
+    },
+    {
+      "trophyId": 53,
+      "name": "The beast has awakened",
+      "description": "Complete ''The Final Battle'' after achieving True Villain status",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/74A3FF74296F195E745E777F3F2DD318D058902C.PNG",
+      "dlcGroup": "Aquaman Movie Part 2"
+    },
+    {
+      "trophyId": 54,
+      "name": "What could be greater than a King Shark?",
+      "description": "Fight Orm with King Shark in Free Play during ''The Final Battle''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/DF9F395F39BCAE0CB0CA7745246680FE63ECF0A4.PNG",
+      "dlcGroup": "Aquaman Movie Part 2"
+    },
+    {
+      "trophyId": 55,
+      "name": "Redheads, you gotta love 'em",
+      "description": "Defeat 10 Trench enemies as Mera",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/5ABB73FECDBFFE83BF59F1B800CB4988021D6011.PNG",
+      "dlcGroup": "Aquaman Movie Part 2"
+    },
+    {
+      "trophyId": 56,
+      "name": "This madness ends now!",
+      "description": "Complete ''Mask of the Phantasm''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/E662021D201CE7AECA39767E6726E09AE29C0810.PNG",
+      "dlcGroup": "Batman: The Animated Series"
+    },
+    {
+      "trophyId": 57,
+      "name": "You just don't know when to quit, do you?",
+      "description": "Complete ''Mask of the Phantasm'' with all Minikits Unlocked",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/81AD75F745E355060CED74E43100C0185FA6F429.PNG",
+      "dlcGroup": "Batman: The Animated Series"
+    },
+    {
+      "trophyId": 58,
+      "name": "Become that which you fought against",
+      "description": "Complete ''Mask of the Phantasm'' after achieving True Villain status",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/2E1503F5866D1C6A1DEC6524485DA674212AEBF9.PNG",
+      "dlcGroup": "Batman: The Animated Series"
+    },
+    {
+      "trophyId": 59,
+      "name": "Costume's a bit theatrical...",
+      "description": "Set both Free Play characters as The Joker and The Joker Animated Series",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/75E413DD739741106A0548B0344F85AF70F6B43E.PNG",
+      "dlcGroup": "Batman: The Animated Series"
+    },
+    {
+      "trophyId": 60,
+      "name": "So, you figured it out",
+      "description": "Complete the Pachinko machine in one go",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/362255D5060081B4D624DA8135CB0EC03C762373.PNG",
+      "dlcGroup": "Batman: The Animated Series"
+    },
+    {
+      "trophyId": 61,
+      "name": "Billy Batson, I chose you as champion",
+      "description": "Complete ''Sivana Escape''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/3A86CAC0EEAD54CE4DE0E29DBCBBD7C106B45832.PNG",
+      "dlcGroup": "Shazam Movie Part 1"
+    },
+    {
+      "trophyId": 62,
+      "name": "I can take care of myself",
+      "description": "Complete ''Sivana Escape'' with all Minikits Unlocked",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/11BE81BCF0B70FFAA00972923003140AF6A19D1F.PNG",
+      "dlcGroup": "Shazam Movie Part 1"
+    },
+    {
+      "trophyId": 63,
+      "name": "Oh, you're like a bad guy, right?",
+      "description": "Complete ''Sivana Escape'' after achieving True Villain status",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/4A8C6BCF84F736D03B7597A6BBED815738D25C81.PNG",
+      "dlcGroup": "Shazam Movie Part 1"
+    },
+    {
+      "trophyId": 64,
+      "name": "Inner Demons",
+      "description": "Play the ''Sivana Escape'' level as Pride and Gluttony",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/2E1ECD5D68D8AED447EB8C1301019021BD187CDB.PNG",
+      "dlcGroup": "Shazam Movie Part 1"
+    },
+    {
+      "trophyId": 65,
+      "name": "Say my name!",
+      "description": "Transform into Shazam (Movie) in Free Play",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/95DCA23F336558CBC7C316012794C152FBB53DF1.PNG",
+      "dlcGroup": "Shazam Movie Part 1"
+    },
+    {
+      "trophyId": 66,
+      "name": "His name’s Captain Sparklefingers",
+      "description": "Complete ''Sivana Showdown''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/F59A76FAE6822BF97C6AA96509E72AA7B10598C8.PNG",
+      "dlcGroup": "Shazam Movie Part 2"
+    },
+    {
+      "trophyId": 67,
+      "name": "Find me a spirit most pure",
+      "description": "Complete ''Sivana Showdown'' with all Minikits Unlocked",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/8E4C50D9817228418883B346D1C9663A2A0388FC.PNG",
+      "dlcGroup": "Shazam Movie Part 2"
+    },
+    {
+      "trophyId": 68,
+      "name": "SHAZAM!",
+      "description": "Complete ''Sivana Showdown'' after achieving True Villain status",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/EE6385D058C66667EFB08DCC2B3B09477B553A47.PNG",
+      "dlcGroup": "Shazam Movie Part 2"
+    },
+    {
+      "trophyId": 69,
+      "name": "I am the last of the council of wizards",
+      "description": "Fight Doctor Sivana with Shazam (Wizard) in Free Play during ''Sivana Showdown''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/9358C44BF7A58C7A2EDB18E531678FD9446CBBE3.PNG",
+      "dlcGroup": "Shazam Movie Part 2"
+    },
+    {
+      "trophyId": 70,
+      "name": "The Swine of Steel",
+      "description": "Ride a Pig as Superman in ''Sivana Showdown''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/36E4031AAF9A254438D98265F9E33DC502162580.PNG",
+      "dlcGroup": "Shazam Movie Part 2"
+    },
+    {
+      "trophyId": 71,
+      "name": "Don't call them sidekicks",
+      "description": "Complete ''The Summit''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/02D2A5CEF5D28021D6453E3A4A76525CA28B8CFE.PNG",
+      "dlcGroup": "Young Justice Animated Series"
+    },
+    {
+      "trophyId": 72,
+      "name": "Well played, well planned",
+      "description": "Complete ''The Summit'' with all Minikits Unlocked",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/7FDD8D577ADC3D78AE0EB51FE802F568F1AD3349.PNG",
+      "dlcGroup": "Young Justice Animated Series"
+    },
+    {
+      "trophyId": 73,
+      "name": "You consistently underestimate us",
+      "description": "Complete ''The Summit'' after achieving True Villain status",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/63FDC24CF838EC026B7D93BE8A12D954C1CE1116.PNG",
+      "dlcGroup": "Young Justice Animated Series"
+    },
+    {
+      "trophyId": 74,
+      "name": "No more faking anyone's death",
+      "description": "Transform from Tigress to Artemis in Free Play",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/04BDC7FC9343C551D3247405C1363222CA9E5D66.PNG",
+      "dlcGroup": "Young Justice Animated Series"
+    },
+    {
+      "trophyId": 75,
+      "name": "I think that was pretty ruthless...",
+      "description": "Defeat 10 Ninjas as Aqualad (Young Justice)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15597_00_00FB3FA644712BACF0B4A82E2250FECE6B651948E0/D0D5236293BDE7B8F427E13415D606FDE43ED02E.PNG",
+      "dlcGroup": "Young Justice Animated Series"
+    }
+  ]
+}

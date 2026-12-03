@@ -8,7 +8,8 @@
         "titleId": "CUSA04220"
       },
       "productId": "UP4363-CUSA04220_00-SNIPERELITE40000",
-      "store_url": "https://store.playstation.com/en-us/product/UP4363-CUSA04220_00-SNIPERELITE40000"
+      "store_url": "https://store.playstation.com/en-us/product/UP4363-CUSA04220_00-SNIPERELITE40000",
+      "commId": "NPWR10320_00"
     },
     "steam": {
       "appId": 312660,
@@ -2914,5 +2915,6 @@
       "description": "Complete the entire campaign on Authentic Plus difficulty with no manual saves",
       "rank": "BRONZE"
     }
-  ]
+  ],
+  "commId": "NPWR10320_00"
 }

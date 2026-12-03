@@ -3,7 +3,9 @@
   "game": "Expeditions: A MudRunner Game",
   "gameId": "Expeditions",
   "platforms": {
-    "playstation": {},
+    "playstation": {
+      "commId": "NPWR39117_00"
+    },
     "steam": {
       "appId": 2477340,
       "store_url": "https://store.steampowered.com/app/2477340/"
@@ -138,5 +140,6 @@
       "description": "Earn 1 500 000 credits in total",
       "rank": "GOLD"
     }
-  ]
+  ],
+  "commId": "NPWR39117_00"
 }

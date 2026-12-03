@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "game": "Destiny 2",
+  "gameId": "destiny2",
+  "commId": "NPWR21575_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21575_00",
+      "titleId": "PPSA02409_00",
+      "conceptId": 221852
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202605/2700/67e26ca577583cd8189696baa2181bfc51820ecab1709869.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Traveler's Chosen",
+      "description": "Obtain all trophies in Destiny 2.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/82ff3b8e-fbf9-4b9d-8565-c8cee4153611.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Long and Winding Road",
+      "description": "Reach level 20.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/11d310a1-ebd1-4cb6-9c17-8af97c3282c6.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Zavala's Lieutenant",
+      "description": "Acquire each Titan subclass.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/c7d91e0d-80a7-47ce-bec1-b5499fe9de18.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Cayde's Pathfinder",
+      "description": "Acquire each Hunter subclass.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/cb8ea380-cef5-4f31-b695-c75e859264fe.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Ikora's Protégé",
+      "description": "Acquire each Warlock subclass.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/456d645f-df27-459e-afb2-70016696d652.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Show Me What You Got",
+      "description": "Complete the \"Light Reforged\" quest.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/2b88989f-0998-46ac-aa67-0cf0f94c1661.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "In A Flash",
+      "description": "Complete 5 Heroic Public Events.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/a66168c3-9216-4245-8750-380b1c19d321.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "The People's Hero",
+      "description": "Complete a Heroic public event.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/f7dcfaf5-a562-45ac-aa0c-3a471abba005.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Heart of Darkness",
+      "description": "Complete a Vanguard Ops activity on Master difficulty or higher.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/d9876035-734a-4e33-bf37-9b9661d63fd1.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Life Exotic",
+      "description": "Collect 15 Red War exotic weapons or armor.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/b83a2296-0799-41b2-8baf-24e96a4c02d3.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Challenge Accepted",
+      "description": "Reach Weekly Rewards Rank 20 in the Seasonal Hub.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/daac699b-7bf3-40ad-8f91-56359ac85498.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Belly Of The Beast",
+      "description": "Complete an Ops Activity on Master difficulty or higher.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/18eea8f0-1d35-4fad-91e0-89bb14e3ebcb.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Prestige",
+      "description": "Complete an Ops Activity on Grandmaster difficulty.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/edd68d80-d105-4032-84ce-6f2ca9343504.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Lest Ye Be Judged",
+      "description": "Encounter an Agent of the Nine somewhere in the system.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/c09b859b-21e5-4b48-b149-9024ccbc646b.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Legends Grow",
+      "description": "Earn 5,000 Triumph points.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/0dad5777-72bb-4008-a07e-58f59369356b.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 15,
+      "name": "Exotique",
+      "description": "Collect 10 Forsaken Exotic weapons or armor.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/e0d7ee1d-21de-4bdc-ad38-f445a612adb2.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 16,
+      "name": "Seal the Deal",
+      "description": "Complete a Triumph Seal.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/2c639a9e-2df5-464a-b2ed-e65af4b057ef.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 17,
+      "name": "Fashion Statement",
+      "description": "Complete a Collections Badge.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/659d26f9-ae09-46a6-969e-3c86d64c7ef0.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 18,
+      "name": "Heart of the Awoken",
+      "description": "Enter the Dreaming City.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/95fae280-3b71-4661-8fe2-e2a6edce0d01.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 19,
+      "name": "An Exotic Journey",
+      "description": "Collect 15 Forsaken Exotic weapons or pieces of armor.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/fa883494-30ae-4819-be4d-b2f9f084bea6.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 20,
+      "name": "High-Stakes Play",
+      "description": "Win a Gambit match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/4d954a05-4c36-4503-ba47-8572d13494c9.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 21,
+      "name": "Darkness Falls",
+      "description": "Complete \"The Corrupted\" or \"Warden of Nothing\" on Master difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/d94744e6-c1e8-4881-a089-1beb42c1f682.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 22,
+      "name": "Nothing Left to Say",
+      "description": "Complete the \"Shattered Throne\" dungeon.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/b7d3cef3-ff6b-4e43-84ed-487a5c85c1e7.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    },
+    {
+      "trophyId": 23,
+      "name": "Wishing for the Best",
+      "description": "Complete the \"Last Wish\" Raid.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21575_00/aa6737c5-1d4c-4564-bf6f-0fee590606ca.png",
+      "dlcGroup": "Destiny 2: Forsaken"
+    }
+  ]
+}

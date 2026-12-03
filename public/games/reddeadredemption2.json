@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "game": "Red Dead Redemption 2",
+  "gameId": "reddeadredemption2",
+  "commId": "NPWR09412_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR09412_00",
+      "titleId": "CUSA03041_00",
+      "conceptId": 209441
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA08519_00/12/i_3da1cf7c41dc7652f9b639e1680d96436773658668c7dc3930c441291095713b/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Legend of the West",
+      "description": "Legend of the West",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/6FABED0197BC61186A75D2EE6E3EA4E83C363D9F.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Back in the Mud",
+      "description": "Complete Chapter 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/09DAA4C882BDA8C58A2912DDCAAD49804D8837BC.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Just a Scratch",
+      "description": "Complete 'Enter, Pursued by a Memory'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/17BA1A60D9354F58068032916F3B59BE7591B4F6.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "To Greener Pastures",
+      "description": "Complete Chapter 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/CF8F89B20414815370AFF0CA53BEFAB97E659A8B.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Settling Feuds",
+      "description": "Complete Chapter 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/5C93D6863CFF78007BC5A71D795EAD9135B18D8D.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Washed Ashore",
+      "description": "Complete Chapter 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/881D42909472E8700522291F3478DB7421E45D11.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "No Traitors",
+      "description": "Complete Chapter 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/BB71F7C62401C0AC8F4AFCE15053A5256EFB0849.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Third Time Lucky",
+      "description": "Complete 'Goodbye, Dear Friend'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/DA2F22A88247968A81C32FC17FD23901416FD4E7.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Redemption",
+      "description": "Complete 'Red Dead Redemption'.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/09E2443F61050FAA268D0FBCA78AFC375CF2B348.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Cowboy Builder",
+      "description": "Complete 'A New Jerusalem'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/AA7722B14E6EEFEAF6A9267911F3C406E572049A.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Endless Summer",
+      "description": "Complete the Epilogue.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/787B457C9F43D1C0954C2912EC84B8391AF5E873.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Lending a Hand",
+      "description": "Complete all optional Honor story missions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/5AC2D344E1CF08FEED9656933FB3F8A19AC20F3E.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Best in the West",
+      "description": "Attain 100% completion.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/93A725397514FAA3E459877813BE66E0AA6E000C.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Gold Rush",
+      "description": "Earn 70 Gold Medals in Story missions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/BCE737BBD5BBE09A6C45D585A706EF0EEF070CAB.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Friends With Benefits",
+      "description": "Complete a Companion Activity in each camp.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/39AAEF477893ACF4EFEDF8691AC3A13D57C1CB95.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Hobby Horse",
+      "description": "Play all mini games.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/4AA749EBB144FA0E3070A21E207F0004DA501FD7.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Breaking and Entering",
+      "description": "Recover the stash from 4 homesteads.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/0CAD826A92058A444FAEA6D89FBB1CC01D226555.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Artificial Intelligence",
+      "description": "Discover the fate of Marko Dragic.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/B6662D5F0A379F07108109213A0B8DB3CA066BF2.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Take From the Rich",
+      "description": "Rob or loot $250.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/419C530EEFF5414A2CC026456FD956F0072096A7.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Give to the Poor",
+      "description": "Donate $250 to the gang tithing box.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/BA5008F413B2B7B57C0EC06FAD76BBF02D7ECE42.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Pony Up",
+      "description": "Spend $5000 across all shops.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/E0D3BF8A278DF7604A10E685D0714FBC86ECBEDD.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Extreme Personality",
+      "description": "Reach maximum or minimum Honor level.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/51E3E1F9CEBD5982CE5D201EECFB05072A89A158.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Western Stranger",
+      "description": "Complete 10 Stranger mission strands.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/4B10939DFCD4A6D22F5677D48C55C8505E060DED.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Bountiful",
+      "description": "Survive 3 days holding a bounty of $250 in all states.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/94A0A25D0DDCB027F60BD9171D1CAD048DE02991.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Collector's Item",
+      "description": "Complete one of the Collectable strands.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/0A4CABC6E6EFE8195C2841E7A76AED346A37036A.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Paying Respects",
+      "description": "Find the graves of each of your fallen companions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/53CC64ACF3628A1A80D59A7C74E238E73D7751DF.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Errand Boy",
+      "description": "Deliver 5 camp companion item requests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/463B543011700FB9866D23758066CE2347915B93.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "It's Art",
+      "description": "Find a permanent home for the squirrel statue.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/398DCAEA9840EEC478ADB631F302579DF863EDFF.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Self Sufficient",
+      "description": "Craft 30 unique items in Story Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/1EA51ADCB62551BA182516D97F2C93EB6EC7B5D0.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Skin Deep",
+      "description": "Skin every species of animal in Story Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/B63C4D4F576CA912D46DC67FEB707031B4785F8B.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Zoologist",
+      "description": "Study every animal across all states in Story Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/F0B85270E03A70840F4130BB3BDB5AD697F442E1.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "It was THIS Big!",
+      "description": "Catch a fish weighing at least 16 lbs (7.3 kg).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/A32B039A57DD8085282FE3D27BEDFEF003CE1B47.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Locked and Loaded",
+      "description": "Upgrade each available component for a single sidearm or longarm weapon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/F5D28BB24CC104F04208B70BCE7FFDA6355FF9BB.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Grin and Bear it",
+      "description": "Survive 18 bear attacks and kill the bear each time in Story Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/7C9AA1B726F096C5D466D305EF87F7E27E6ECBB6.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Trusty Steed",
+      "description": "Reach max bonding level with a horse.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/1B051A40B957F9041697BF289BCF4C0565D80504.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Breakout",
+      "description": "Red Dead Online: Complete the Intro.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/33A82F8E9EF21697D83EE9D9F61E1BF510BCD815.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Series Major",
+      "description": "Red Dead Online: Take part in a Series.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/F09BE07B9527E750FEEB5A59413AA64CBBBB4DFF.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Gun For Hire",
+      "description": "Red Dead Online: Accept 10 Free Roam missions from characters around the world.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/5F2C6C123A9F9EE5B0D902215D474B689641A0C0.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Eventful",
+      "description": "Red Dead Online: Play 5 Free Roam Events.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/251F294B9FCD5E0451286E6947AB0845DB4FE4EF.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Buckle Up",
+      "description": "Red Dead Online: Achieve 5 gold belt buckles from awards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/412F2045419E0DA8FCC4BB7CBE7555742E1B09E1.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "The Real Deal",
+      "description": "Red Dead Online: Achieve MVP 3 times (in a round with at least 4 players).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/F520DF8499E853A47F049EC9CE9B0DE9268BC885.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Horses for Courses",
+      "description": "Red Dead Online: Concurrently own 5 horses.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/7DB5947509EA6C87117AB821C5B1FF224F46930A.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Getting Started",
+      "description": "Red Dead Online: Reach Rank 10.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/203B999DE8F4F1CFBD59F051616023781A4DC725.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Notorious",
+      "description": "Red Dead Online: Reach Rank 50.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/6841299F27EB4C3A0D5DAD34DDA8CA777792000C.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "All's Fair",
+      "description": "Red Dead Online: Successfully counter a rival Posse's Free Roam mission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/7D6E4614E9724FB023D0B29EF7430B1C9A4FA0F8.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Home Comforts",
+      "description": "Red Dead Online: Purchase 5 camp improvements.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/5F5AE98AA6E6E4D9B8050644A688179DC72E66B1.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Non-Regulation",
+      "description": "Red Dead Online: Craft 25 pieces of ammunition.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/8AE6D287AE416235042C54831B0429CF295186BE.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Posse Up",
+      "description": "Red Dead Online: Form a Persistent Posse.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/DB51F664AD64557C41CD7163DE34434B6713A6AC.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Master Craftsman",
+      "description": "Red Dead Online: Craft 20 items (excluding ammo).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/B076B14637F5A97F01BBF42CBA619BD73C66B139.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Butchered",
+      "description": "Red Dead Online: Sell 20 items to the Butcher.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/2B32D51EAE1133FB7C90AE1D3ECCE40BFF13F6D3.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Picked to Perfection",
+      "description": "Red Dead Online: Pick 25 Herbs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/217DBC5ACA0477AA760081D9EF4F54A0662A883E.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Strength in Numbers",
+      "description": "Red Dead Online: Complete a Free Roam mission as part of a Posse with at least 2 members.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09412_00_005BE1C07B44C5D5137CFF609DF9C1BD125CE56787/A8523456C05F2FAC65EAC709DC0E006CBAA7EDCB.PNG"
+    }
+  ]
+}

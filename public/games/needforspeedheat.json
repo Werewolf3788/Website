@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "game": "Need for Speed™ Heat",
+  "gameId": "needforspeedheat",
+  "commId": "NPWR18041_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR18041_00",
+      "titleId": "CUSA15081_00",
+      "conceptId": 234659
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202210/3121/Xz6kd2CORZxe8JnfNJwvA35A.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Need For Speed",
+      "description": "Collect all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/2B2B0B5EA23D6446E54C626F2467F2B696F9C2DC.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Welcome to Palm City",
+      "description": "Pick your first ride",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/C6D9A996D48169A276A65DDAF4C5CA3B0859D7A1.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Consider Yourself Noticed",
+      "description": "Complete Chapter 1",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/4C8A612EBAFF5B11BB3BCF278BDABF4E9E845E32.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Worlds Collide",
+      "description": "Complete Chapter 2",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/4B23A38F11524AE49F13F7697B94C4D8CAB72F97.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Home from Home",
+      "description": "Complete Chapter 3",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/EBCF7021D2C64F1C68F1A5730E4C471D57FC13A3.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Merciless",
+      "description": "Complete Chapter 4",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/F7189B2C1902FCAFDE19533789801E2A989D3E5B.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Eleven - Fifty Six",
+      "description": "Take down 100 Cop Vehicles",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/90EAF883A7A87BD1CCE441AC2138E1C90D62C35E.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Warp Speed",
+      "description": "Hit 240 mph using any car",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/E836A356F687DA042E939A01DAC14D9E8293716D.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "The Brightest Stars",
+      "description": "Get a 3 Star Rating on all the Activities in the game",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/98CE80B65B43873ED0E865A6F085EE6E9EDE6542.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Change My Name",
+      "description": "Change the text on the License Plate",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/EE18E72A7AF959B3E2064D48AA7495905A4CB013.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Two Racers, One Event",
+      "description": "Beat your first Crew Time Trial",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/FA46FC86EAC27873139AAF40FDEC3F462DDF89CC.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "A Bit Of Paradise",
+      "description": "Smash your way through all the Billboards",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/7BBA9E64F72E7CD63340627072811D205AF1971A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "I Said Right Now!",
+      "description": "Win a race with a car at 400+ Performance Rating",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/EC627E98A8E19662E04600A8471289C8CE7FC406.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Be The Very Best",
+      "description": "Get all Collectibles and 3 stars on all Activities",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/A48D343C01474E271EE28BAEA27DB6FFABBF71BA.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Comeback Kid",
+      "description": "Go from last to first place during the final lap of a race and win",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/0E1FB03468213A73CDE588177D0DF783C0E5484E.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Carving Turns",
+      "description": "Complete the Drift driving story",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/67D6F68D53A72312CCD2ED9717FB27F4226A185A.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Off the Grid",
+      "description": "Complete the Off-road driving story",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/BC9F13431552B7799588D9DC9872C7073FF9CB09.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Friends Reunited",
+      "description": "Complete the Race driving story",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/E25F0F41F8ED9A0B2DCAE759B5FD8B900C7FFA31.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Wrap It Up!",
+      "description": "Customize a vehicle with a wrap",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/E518236CBD89439208249539D66B2152AAC484DD.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Don't Quit Your Day Job",
+      "description": "Complete your first Daily Challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/3638DFFB931221620F5D01E468E10FDC23C3AA7E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Drift, Drift, Drift",
+      "description": "Complete all Drift Zones",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/0232CD56F92DB2BA7D52B8E027952AA0AD6BAA00.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Techin'",
+      "description": "Win a race with parts equipped in both auxiliary part slots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/1FC262A4B1304F08014A3DB7E97446BA292A69F8.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Blame The Vain",
+      "description": "Win a race with all vehicle effects slots equipped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/B00B8C80E6CEAA4CF14C199E53CE21A76C92A0D3.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Travis, Who?",
+      "description": "Escape 100 Cop Chases",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/0A16781A4AA905A0B3A31A381C219516FE5B9E12.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Benefits Are Nice",
+      "description": "Complete 25 events online with other players",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/3E9AFA6919F797BF57CA47D2DA3A8744577BCDAB.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "You have friends?",
+      "description": "Complete 5 events online with other players",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/B4F2A6F2EEB53F8DB6A45B389CEC52C6D44B0510.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Get Shrimpin'",
+      "description": "Collect all the Flamingos",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/E83177D3E5D9C57EDA7FE35FEDC2CBEDD870BA1F.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "At The Last Second",
+      "description": "Repair critical damage at a Gas Station at night",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/EBB68607CCCE0C1381DED240F6329658376B5580.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Graffer",
+      "description": "Collect all Street Art",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/2962A5DC56B73253137B4C68F9FDF1AD99AEF054.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "The Most Wanted",
+      "description": "Win a High Heat 5 race and return to garage safely",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/C01BCAE4059D6EFFCF026E7C3947B95E709F14E6.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Full Send",
+      "description": "Complete all Long Jumps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/0B92AFCBD466FABB4224D67499149854C8A52E35.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "All For One",
+      "description": "Reach max Crew Level with your Crew",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/269DC9F95907C51530B480FEF12E81A05139D0DF.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Sideways Style",
+      "description": "Win a race with handling parts for maximum drift equipped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/6A0E49E1A16DBF9F674E3B3203EAEDE9E58201CC.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "The Hackney Dream",
+      "description": "Win a race with handling parts for maximum off-road traction equipped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/628BF7E190B23ABD9536B5E88E24F9378456A138.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Component Parts",
+      "description": "Win a race with handling parts for maximum road traction equipped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/99DCD4212BC3184B2B2F7182A4BCB21B4C0BB2E0.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Redline",
+      "description": "Win a race with handling parts for maximum race equipped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/1A7EF1094526BB0C76D597EA3353D7616C0F693D.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Humble Beginnings",
+      "description": "Reach REP Level 2",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/4B8CFC023ACFE8037B221C0B99EC9DF30B17304A.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Notorious",
+      "description": "Reach REP Level 50",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/D1A7041CBE2B116D013D66A220B321B024A2A474.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Cashing In",
+      "description": "Earn and bank 1 000 000 REP during one night",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/E069AFC3DED15D7BD259A42FCBDFC98F5D66C450.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Danger Zone",
+      "description": "Complete all Speed Traps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/B6A63964CC4086D179D6C64AB7E0473B2F4FB553.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Swappin'",
+      "description": "Win a race in a vehicle with an engine swap",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/8F91CDBFF505F03E2EE1297464AE7F2BBFF9F878.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Around The World",
+      "description": "Win the Discovery Event",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/38E495C47CF74AE3227E832FC7FA2E038120AB53.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Hear Me Roar",
+      "description": "Win a race in a vehicle with tuned exhaust sound",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18041_00_005939904E99277C7FBD3A6FFEE1A781FC684496B6/07CECD1518BE956EEF23EBCA1C193A56F94CE41E.PNG"
+    }
+  ]
+}

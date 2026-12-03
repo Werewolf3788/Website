@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "game": "Sniper Elite: Resistance",
+  "gameId": "snipereliteresistance",
+  "commId": "NPWR40855_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR40855_00",
+      "titleId": "PPSA17232_00",
+      "conceptId": 10008716
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202408/1309/05d041f5216b1cd55a4587729534ce8ac8c557877b4d1483.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Sniper Elite",
+      "description": "Obtain all Trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/F3B67D010B4F0A02080D6F4F5B710A683C365943.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Dam Buster",
+      "description": "Sabotage the Dam and destroy the AA guns.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/CA2343C24BCDC763DDA5D8C38DA84814373DA7EE.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Welcome to the Resistance",
+      "description": "Find the Mole and uncover the Superweapon plot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/67A0161B81CAD6E8C5794D75AFD5C4F90E88B1AB.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Trainwreck",
+      "description": "Raid the Hotel Terminus and sabotage the Sonderzüge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/D41CCA984B9F85D4EBBD665085DB88D567B135E8.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Bomb Squad",
+      "description": "Ensure Allied secrets remain unknown and confirm the location of Site D.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/5C22F02086E5BCE21B913007279A1CBE3EA6F246.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Industrial Action",
+      "description": "Destroy the underground chemical weapons plant and cease Kleine Blume production.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/9A56EA2404385E96652AD86C4DC5C3C6AEA250AD.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Blast from the Past",
+      "description": "Infiltrate Fort Rouge and escape before Allied bombers level the site.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/C31F23B239075B9C305B29473AA98B367617354D.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Grapes of Wrath",
+      "description": "Infiltrate the V1 rocket launch site and destroy the Zugwerfer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/E48ED0182742E4FBBD2CD5F3755548094BDAA9EB.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Whatever it Takes",
+      "description": "Stop the Zugwerfers from leaving and obliterating the D-Day landings.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/1C13676A7CE37E986C7608B345C37C5FD442AEF6.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Climbing the Ranks",
+      "description": "Reach rank 40.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/45964B6BC0325FCD3E96BC45E3E8579AFD581DD1.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Vive La Résistance",
+      "description": "Complete the campaign.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/F3E609DA7B9A848344DA641C0159ACA0624A2606.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Crème de la Crème",
+      "description": "Complete the entire campaign on Authentic difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/C8235D3BF33A60495A40ADA9EAF9CF274663548C.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Full English",
+      "description": "Complete 11 Optional objectives.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/3317FF57B00BCA46C344A3F78F10716288314741.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Hostile Takeover",
+      "description": "Win one Axis Invasion as an Invader.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/1D71CC66D79B1DB6C28EA92CA1D386576162B12D.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Hold the Line",
+      "description": "Defeat an invading Sniper Jager.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/5E7F563FC46F814B7F045F9F8421CD6794F3F52E.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Brothers in Arms",
+      "description": "Play one team-based PVP match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/F217C5CB3419B9CC84F840931C326B4D96AA4E2E.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Just a Scratch",
+      "description": "Complete any mission, excluding Mission 1 and Mission 9, on any difficulty without healing.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/9A3EF56E2EC5D8E26BB1CE0C014F07670C191554.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Open Surgery",
+      "description": "Hit every Organ at least once with a Rifle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/6E586443B0161222020595583A66796012D7E352.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Tactician",
+      "description": "Make a Tank shoot and destroy another enemy Vehicle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/220BA0638ED6368F6AEA24C871F022F40AAEC01C.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Pistol Perfectionist",
+      "description": "Obtain Six Pistol-related Mastery Medals.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/DEAEAC231583C87C03D341CFF83F719B7AA0EED1.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Secondary Supremacy",
+      "description": "Obtain Eight Secondary-related Mastery Medals.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/ACE88F67DC681F7D4B09824A313FE1401D1475F6.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Revered with Rifles",
+      "description": "Obtain Seven Rifle-related Mastery Medals.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/6AB21ED4D25F5C2924FCF6DF0B0EFAA30B94C9F9.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Master-at-arms",
+      "description": "Become the Master of each Weapon.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/23B4879EC7451C8C64D2AAF3CF00FBAA52410D4C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Gunslinger",
+      "description": "Kill 150 enemies with a Pistol.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/7BFAD5D6B6A9C35B032353ED2544A27E543376ED.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Skirmisher",
+      "description": "Kill 300 enemies with a Secondary Weapon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/B6C19A83B6B70F75A590DE66619B2E412E2BBC38.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Sharpshooter",
+      "description": "Kill 350 enemies with a Rifle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/F29D86BD2634EE8B5F00BBFAFF3480A9E392F72F.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Going the Distance",
+      "description": "Total kill distance of 100,000 meters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/63DE2025165B653BB67C0E738FF4D64882B7C644.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Blaze of Gory",
+      "description": "Kill 50 enemies with Traps.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/2F88ED45F7B1D8F49CB63B29AE76C1A32B38B8C9.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Eyes on the Prize",
+      "description": "Kill 150 enemies with any weapon while in Iron Sights.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/93BD2878F778D37E437E9BEA33E17242857E15DB.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Scoping Mechanism",
+      "description": "Kill 150 enemies with a Rifle while in Iron Sights.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/82E492DB78D61CFA608F0A32D58683D430EB527D.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Set to Blow",
+      "description": "Kill 20 soldiers using Booby traps.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/ABBBFE5DCE68DEF58F6849B4538781FC347C7C84.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "The Big Guns",
+      "description": "Kill 50 soldiers with Heavy weapons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/B467837658EB24170AC1D312E67138BBE6573C90.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Three Birds One Stone",
+      "description": "Kill 3 on-foot soldiers with one Grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/144DD38FC42A903D832265B769ADF4D0C993B836.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Jack of all Trades",
+      "description": "Get a kill with 20 different Weapons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/F14404DFEC576B6BBAD98D0CE9CBE71AFDAAF9D6.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Das Nuts!",
+      "description": "Get a testicle shot with a Rifle from a distance of 100 meters or more.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/89193B7936E500564A5BF48B66444481CC89BB06.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Finders Keepers",
+      "description": "Kill 50 enemy soldiers with Found Weapons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/4AC6388E01421398DB1E0D7C9EE3B88DCFAB1705.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Le Fantome",
+      "description": "Achieve 250 Ghost Kills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/30BC20ACA0116A168D012AD33B72645ECDDACE18.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Silent but Deadly",
+      "description": "Kill 50 enemies during a Sound Mask.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/656A3F3D2286F895DCCC72EA45C01674047F494C.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Knives for a Pro",
+      "description": "Perform 100 lethal Takedowns.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/D4DFB0C2AD2DFB59242DEDCEE77BFEC1F409B43A.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Always Greener",
+      "description": "While in Tall Grass, kill 50 Soldiers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/151D66E42E797B05F21D7FA7BA1CAA948B4C8F3A.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Pen Pal",
+      "description": "Collect 35 Personal Letters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/026F0F58681D87264A07CB3E291294744C162718.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Top Secret",
+      "description": "Collect 35 Classified Documents.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/7BF9E3AF1F523E55192871CA0266BBBA00A5B609.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Treasure Hunter",
+      "description": "Collect 22 Hidden Items.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/F32DA384C884D8C616BF1B0629642876D5DA4595.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Spread Your Wings",
+      "description": "Destroy 21 Dead-eye Targets.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/3914DAE57F5EA0AF93242E61CFCA4ECE13529866.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Innovator",
+      "description": "Interact with 22 Workbenches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/29212C8C94F57D399FCB6321C55A6A3A65F5E29C.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Survivalist",
+      "description": "Complete an entire Survival mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/2C835D5AD65B075E2EB051B755E51F22AF307FC3.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "File O' Facts",
+      "description": "Recover all evidence implicating Resistance members within the Library in Dead Drop.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/A011B743DD0F22DE862B3C70D1CD9C7B39CE1022.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Sprung a Leak",
+      "description": "Sabotage the Dam's pump room in Collision Course.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/91563191365D6A3F440FA0C7374E378A2C82C311.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Stopping Traffic",
+      "description": "Destroy the Trucks carrying Kleine Blume ingredients in Devil's Cauldron.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/118AC94CB03FED54474B41839159020C621D0182.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Lost its way Gnome",
+      "description": "Find the French Resistance Gnome and take a Picture.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/6101D6E5B08C7CCB15C42434813319097EFC8317.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Tanks for Nothing!",
+      "description": "Destroy the Panzer Tank in End of the Line.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/77222631E62E1CD9A4006EDD47C68217D04F3CCE.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Mastermind",
+      "description": "Headshot Kruger.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/AE8D4A36F3281BF8FF923921625C2247D13FE552.PNG"
+    },
+    {
+      "trophyId": 52,
+      "name": "Propagandist",
+      "description": "Complete all Propaganda missions with a 3 Star Rating.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/3E8ADCD324BC0AE946F93767C1F8F449F7FB3350.PNG"
+    },
+    {
+      "trophyId": 53,
+      "name": "Propaganda Machine",
+      "description": "Complete all Propaganda missions with a 3 Star Rating on Authentic difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/647EB8270F0A5D9C67DE8199D1B823472ECF2D70.PNG"
+    },
+    {
+      "trophyId": 54,
+      "name": "Take 5, and... ACHTUNG!",
+      "description": "Lights, Camera, ACHTUNG! - Kill Hitler 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/5075ED4DA58AB8B6134ADE4240DDD242D9A18A5D.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 55,
+      "name": "Fast and Fuhrer-less",
+      "description": "Lights, Camera, ACHTUNG! - Kill only Hitler and exfiltrate.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/00726A215827943AB8DFC7D573F6D6E1A8FD2EBF.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 56,
+      "name": "He did Nazi-it Coming",
+      "description": "Lights, Camera, ACHTUNG! - Kill Hitler at a distance of 250 meters or more.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/12DCE3D14FEB97A696EA8539BCFF13A261AA70EF.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 57,
+      "name": "In The Dead Of Reich",
+      "description": "Lights, Camera, ACHTUNG! - Kill Hitler and exfiltrate without ever being detected.\n",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/742F8A07EE5FCC22F0A37E14BC811D89CC1CF1A4.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 58,
+      "name": "Blockbuster",
+      "description": "Lights, Camera, ACHTUNG! - Complete the mission on Authentic difficulty.\n",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/29B9B49EF609BAD5DBF017CE4FAC4FA81E7F2F4C.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 59,
+      "name": "That's a Wrap!",
+      "description": "Lights, Camera, ACHTUNG! - Complete the mission.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/5842967788D15B465A88A7B57062A3A3A02A02E7.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 60,
+      "name": "B-Movie",
+      "description": "Lights, Camera, ACHTUNG! - Complete the mission with a 2 star rating.\n",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/2F99BC13B2B2F8FE8D43022459336CCF9B679C9B.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 61,
+      "name": "Mein Juewel!",
+      "description": "Lights, Camera, ACHTUNG! - Kill Hitler with a testicle shot.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/8AB8592304DA076C4D36FE68928CA51FD8D5F957.PNG",
+      "dlcGroup": "Lights, Camera, ACHTUNG!"
+    },
+    {
+      "trophyId": 62,
+      "name": "Mortar Combat",
+      "description": "Vercors Vendetta - Complete the mission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/E3FD1844E18BEBBB1F739EE7255EC36BEC9F097D.PNG",
+      "dlcGroup": "Vercors Vendetta"
+    },
+    {
+      "trophyId": 63,
+      "name": "Nein-a Blume",
+      "description": "Vercors Vendetta - Complete the mission with a 2 star rating.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/7A10DDECB87A8CBA206C77C14A0E89C867E6934C.PNG",
+      "dlcGroup": "Vercors Vendetta"
+    },
+    {
+      "trophyId": 64,
+      "name": "Vercors' Vengeance",
+      "description": "Vercors Vendetta - Complete the mission on Authentic difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/A834848C50F684BB42EF31838A175B9355C8B8C6.PNG",
+      "dlcGroup": "Vercors Vendetta"
+    },
+    {
+      "trophyId": 65,
+      "name": "Vergeltungswaffe",
+      "description": "Striking Range - Complete the mission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/C80D5B9B38911B84DD015A49BA3B260DB922CFEA.PNG",
+      "dlcGroup": "Striking Range"
+    },
+    {
+      "trophyId": 66,
+      "name": "Communication Breakdown",
+      "description": "Striking Range - Complete the mission with a 2 star rating.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/E7C7C2952E7514706DB53DD15591684BD07687F6.PNG",
+      "dlcGroup": "Striking Range"
+    },
+    {
+      "trophyId": 67,
+      "name": "Jailbreak",
+      "description": "Striking Range - Complete the mission on Authentic difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/8832F8E431FC410AEF10A19F91F5A4CC64C451C5.PNG",
+      "dlcGroup": "Striking Range"
+    },
+    {
+      "trophyId": 68,
+      "name": "Mis-guided-missile",
+      "description": "Mud and Thunder - Complete the mission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/6BE8EFCCFF3F14B1A4AF13438B5E5705FF69B373.PNG",
+      "dlcGroup": "Mud and Thunder"
+    },
+    {
+      "trophyId": 69,
+      "name": "Lethal Love letter",
+      "description": "Mud and Thunder - Complete the mission with a 2 star rating.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/3F1056109381EFB338F5F8EB5DA7A16D8BF03315.PNG",
+      "dlcGroup": "Mud and Thunder"
+    },
+    {
+      "trophyId": 70,
+      "name": "The Path of Most Resistance",
+      "description": "Mud and Thunder - Complete the mission on Authentic difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR40855_00_0036A2393664B793A3CE8F37FE40F9BF018F053E7A/24302348004B1E4B67F807C22D0506E4C36BB64C.PNG",
+      "dlcGroup": "Mud and Thunder"
+    }
+  ]
+}

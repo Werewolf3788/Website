@@ -1,0 +1,385 @@
+{
+  "schema_version": 1,
+  "game": "Farming Simulator 22",
+  "gameId": "farmingsimulator22",
+  "commId": "NPWR23165_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR23165_00",
+      "titleId": "PPSA02426_00",
+      "conceptId": 10001771
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/img/rnd/202107/0508/wg0gD2XINJXeJox3mrYSRoqA.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Farming is in our nature",
+      "description": "Plant today - harvest tomorrow.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/1756ecb5-c60d-4da8-aed9-22f7553c49eb.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Road Trip",
+      "description": "That thing wouldn't have fit onto the street anyway.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/50c2f085-0f07-4eb6-abe3-0384116b8ff4.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 2,
+      "name": "Plant get enough",
+      "description": "A little help can go a long way.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/466db611-e4d9-42d8-a886-486619f358b4.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 3,
+      "name": "The plot thickens",
+      "description": "You won't rest until you've reached maximum efficiency.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/3a5f3e70-7c37-4386-a99a-2d2678703475.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 4,
+      "name": "Allez hopp",
+      "description": "Oh, they can do THAT as well?",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/ed425ad4-00de-4baa-98cc-780ceb31422b.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 5,
+      "name": "You are not a kangaroo",
+      "description": "Seriously, think of the poor animal!",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/f8b57b05-ce90-43e4-91f5-1afee37537f6.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 6,
+      "name": "Giddy-up!",
+      "description": "I could get used to getting around like this…",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/8fa839e5-38f7-4928-a310-fe2c1d54990e.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 7,
+      "name": "Thoroughbred!",
+      "description": "I'm a real cowboy, mom!",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/e6903982-fa5b-496f-a1c7-016994b87907.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 8,
+      "name": "Help me to help you",
+      "description": "Sure, I can take care of that, neighbour.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/30103b66-a664-4b54-814e-ca55eaebedf7.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 9,
+      "name": "Helper A does not stop … ever",
+      "description": "What do you mean \"take care of my own farm as well\"?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/ad8d3f0b-0d85-4323-84e4-3fa23ca7904e.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 10,
+      "name": "It's just the beginning",
+      "description": "I've never felt happier than here.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/758be68a-517b-4822-8800-b88af8b1b4e7.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 11,
+      "name": "Just a sprinkle",
+      "description": "You have to think about the future.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/33d77afd-ec2f-4aca-8000-6b81871088ee.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 12,
+      "name": "It's sow easy",
+      "description": "Planting one bean will yield much green.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/dff7bf2e-ef4c-4f21-911b-b3716172c07f.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 13,
+      "name": "Own use",
+      "description": "Reap what you sow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/c610665d-2889-414d-a025-924162cafa15.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 14,
+      "name": "Large-scale supplier",
+      "description": "These are the fruits of your labour.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/64a874cf-40e1-498f-a42e-4f99f508911f.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 15,
+      "name": "Field Trip",
+      "description": "One vehicle for all of your needs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/2624cf62-d487-4adb-8a31-761a94b7308f.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 16,
+      "name": "Long haul",
+      "description": "In it for the long game, I see.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/cbfdeb5c-4a29-4d58-909b-086c00827a00.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 17,
+      "name": "van Gogh",
+      "description": "Look at Mr. Fancypants over there.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/30678931-683f-47af-9666-a086dea7c66d.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 18,
+      "name": "It just fell off",
+      "description": "It was only a matter of time…",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/8246d913-aed3-4840-bd68-22581d8d8c21.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 19,
+      "name": "Fix me up",
+      "description": "Seriously, you should consider a membership card.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/ab3b7149-f86b-4c2d-8498-285ea50fc505.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 20,
+      "name": "Fluffiness",
+      "description": "Building up my wool empire.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/fe2ada41-0579-495c-bc28-90f233dcfb8e.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 21,
+      "name": "Three little piggies…",
+      "description": "You'll be amazed how much food they need.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/6ac75272-a2a2-4626-bea4-da6f9f21aa26.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 22,
+      "name": "Clucky Streak",
+      "description": "Now that's a lot of Easter eggs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/ca362cdb-bb7e-43d3-8bc4-37d2ad0268af.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 23,
+      "name": "Bringing in the Honey",
+      "description": "Well you've been one busy bee, haven't you?",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/1fc7a4de-6e39-486c-adb7-1da04829b3fa.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 24,
+      "name": "Cowherd",
+      "description": "Bet you didn't think they'd be that much work, right?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/75bcb027-c0d0-48e5-acff-ff8c8e5051e4.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 25,
+      "name": "I like to switch it up",
+      "description": "We're slowly getting there.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/039b0d22-f8db-4a80-a978-251385edac85.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 26,
+      "name": "This is just my weekend vehicle",
+      "description": "Yes, I need each and every one of these.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/96fd4ee5-86c8-4b73-aa52-567c1868ed08.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 27,
+      "name": "Vehicle fleet",
+      "description": "Ok, I might have a problem…",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/28a756ac-e349-4891-99c2-5386573e1fc3.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 28,
+      "name": "I read Shakespeare and stuff",
+      "description": "The first step of any farmer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/dbd2c417-cf4b-49d4-a508-f0fa06540cac.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 29,
+      "name": "Highly cultivated",
+      "description": "I'm a little proud of this one myself.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/90f0d58e-c3b1-41ca-a057-565a6e2c9400.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 30,
+      "name": "Ultimutt Pawesomeness",
+      "description": "Who's a good boy?",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/808d3338-4356-4272-80a1-eb53d2f00ec2.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 31,
+      "name": "That's a wrap",
+      "description": "What's in the bale?",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/9344558e-d28f-412e-bcd1-587981947ab9.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 32,
+      "name": "Gone but not for cotton",
+      "description": "Where would you even store them?!",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/ab015f23-f27b-441a-927a-09ceb36c0643.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 33,
+      "name": "Raisin the stakes",
+      "description": "It's Californian gold!",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/20c3fb3b-923b-4fc1-9f9d-0cd688fc7df3.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 34,
+      "name": "Olea europaea",
+      "description": "It's a fruit, not a vegetable!",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/decae4f5-4b94-4d4d-a613-4d8368bcfb8c.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 35,
+      "name": "Original grain",
+      "description": "My horses are crazy for it.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/6093f968-19d9-44c4-8164-874803e3178b.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 36,
+      "name": "Rock on",
+      "description": "The path to success is paved with rocks.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/b25029e0-1a29-42fb-b516-e25bfa2bd76e.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 37,
+      "name": "You wood not believe it",
+      "description": "Taking a leaf of absence.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/549d60e0-2028-4ba5-ab21-9e9af9f520e8.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 38,
+      "name": "I'm stumped",
+      "description": "If a tree falls in a forest and no one is around to hear it, does one hand clap?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/e5517af4-3497-4b50-9a5a-2ccdc41272ce.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 39,
+      "name": "Hard work pays off",
+      "description": "You know you can also spend it, right?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/7254b261-57a7-4e27-b61a-edd0475a7eb3.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 40,
+      "name": "All out of Land",
+      "description": "Everything the light touches...is mine.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/0da8d0c5-22a4-401a-8ea6-5eaad80a50d5.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 41,
+      "name": "Well-Oiled Machine",
+      "description": "Hmm, we could franchise this…",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/7aa2bd51-e07e-4881-b761-10688724d089.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 42,
+      "name": "Pretty colourful",
+      "description": "Childhood memories, brought back to your home.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/8da20de2-d0aa-4201-b3b0-656e16d879bf.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 43,
+      "name": "Game on",
+      "description": "I'm somewhat of a collector myself.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/050b9bf3-ba91-4b33-b0fd-ea6c3ce081f2.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 44,
+      "name": "Cheese it",
+      "description": "Anybody up for some fondue?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/f0138486-d6c2-48ff-8040-b2d16549af55.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 45,
+      "name": "It's never too late to farm",
+      "description": "It feels good to be home.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23165_00/ecb4c89b-a257-4e1b-b27b-418a1db37893.png",
+      "targetValue": 100
+    }
+  ]
+}

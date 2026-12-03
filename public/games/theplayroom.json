@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "game": "THE PLAYROOM",
+  "gameId": "theplayroom",
+  "commId": "NPWR04914_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR04914_00",
+      "titleId": "CUSA00001_00",
+      "conceptId": 10000974
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00001_00/1/i_f10c33e5f30e3b3900a201af324a2a0e3912e843c1090d66e13f378151c1afa1/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Lovely meeting you!",
+      "description": "Release ASOBI into your room.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/CA1CB0712DA1BA22F86B691D77F656F419A68FD4.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Eye for an eye",
+      "description": "Punch ASOBI and let him hit you back.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/F54EFD63F77E3593E9273D2CB364CF2800B0CA27.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Honey I'm home!",
+      "description": "Make ASOBI lonely and return to him!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/C0FD5E21CAFC6668FD7089F12F147016B12F81B1.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Boo!",
+      "description": "Play \"Peek a boo\" with the AR Bots.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/894160E055C10CAC62ABFB06D8165AA41652F16D.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Flight of the Bot",
+      "description": "Send an AR Bot flying against the screen.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/123A774CAD63A584F6AA6E7D94F375DE82D6234A.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Secret Night Club",
+      "description": "Create a little beat routine for the AR Bots to dance to.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/738011B8D5866EAE0FA5FC9D7908DBAC675330B5.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Lights out!",
+      "description": "Turn the lights off inside the AR Bots' home.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/BE38BB6AAB309B53D785A0C4361175D633472F9B.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Wait! Is it one, two and we go on three?",
+      "description": "Stay synched up and release the AR Hockey playfield.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/8D609B4857EB92FF12C067F77E40E62FCAF83B20.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Super Rally!",
+      "description": "Make a rally last more than 10 hits.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/B8E0384035486CA458E051CD3EF6DF9B496716A1.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Lightning Speed!",
+      "description": "Score by using a boost attack",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/094ECAE2E213F554D1B8821EDD6585A0CDA6B200.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Don't try this at home ...",
+      "description": "Splash the screen during a celebration.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/AD596CAD567514DFBD579F8BDE4503573F647168.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Master of THE PLAYROOM",
+      "description": "Find all of THE PLAYROOM trophies.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/1F844155E60A606BAB3C384C9029A8D81D4CF013.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "It's Christmas every day!",
+      "description": "Create and give 10 toys to the AR Bots using a companion device.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/906C61C352651ED9228872193B0B261D6E246C51.PNG",
+      "dlcGroup": "TOY MAKER"
+    },
+    {
+      "trophyId": 13,
+      "name": "Modern Art",
+      "description": "Create a toy on your companion device using at least 5 colours.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/6717A627C8408A5C21D43AAAED743EBF85E5BE2C.PNG",
+      "dlcGroup": "TOY MAKER"
+    },
+    {
+      "trophyId": 14,
+      "name": "Cleaning time!",
+      "description": "Suck up all toys using the vacuum cleaner.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/D6F4555882E38D86C6E119FBF361748C688AB4F3.PNG",
+      "dlcGroup": "TOY MAKER"
+    },
+    {
+      "trophyId": 15,
+      "name": "Show us that grin!",
+      "description": "Stretch the Alien's face as far as you can.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/47B626A2804BE5449FDB07A2F07202B1D5DA9DBA.PNG",
+      "dlcGroup": "MY ALIEN BUDDY"
+    },
+    {
+      "trophyId": 16,
+      "name": "World Traveller",
+      "description": "Collect one glowing piece from each of the 4 toy sets.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/3D0210F7EB29A60C27233370A20B90C295AD5C3F.PNG",
+      "dlcGroup": "MY ALIEN BUDDY"
+    },
+    {
+      "trophyId": 17,
+      "name": "Intergalactic Disco Star",
+      "description": "Dance along with your Alien Buddy and touch 7 stars.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/511F7C947E647FF5EBA90BA33EC666D02CBBC4FE.PNG",
+      "dlcGroup": "MY ALIEN BUDDY"
+    },
+    {
+      "trophyId": 18,
+      "name": "Shuriken Master",
+      "description": "Defeated every single enemy in the ninja course.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/9384299B237B267FBF5646672112AF3F8F7705C2.PNG",
+      "dlcGroup": "NINJA BOTS"
+    },
+    {
+      "trophyId": 19,
+      "name": "Not a scratch!",
+      "description": "Completed the ninja course without getting hit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/FD2A1564E491E410F20172CF748F1ABE785D0EFE.PNG",
+      "dlcGroup": "NINJA BOTS"
+    },
+    {
+      "trophyId": 20,
+      "name": "Minted!",
+      "description": "Brought back home at least 350 coins.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/25FCE73EEC85B8C1E0DFAD29BA69B3AF69BACDFC.PNG",
+      "dlcGroup": "NINJA BOTS"
+    },
+    {
+      "trophyId": 21,
+      "name": "The way to Stardom!",
+      "description": "Create a set using at least one object, one controller effect, one visual effect, one mask and changing background music.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/C0CE708F2D70FB3822405CAAAD29D48D3D4BDC64.PNG",
+      "dlcGroup": "AR STUDIO"
+    },
+    {
+      "trophyId": 22,
+      "name": "Mask Quartet",
+      "description": "Give yourself and 3 other people a mask to wear, all at the same time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/9A4B92F18740C4608350E4EAE9004BEF8F1C9678.PNG",
+      "dlcGroup": "AR STUDIO"
+    },
+    {
+      "trophyId": 23,
+      "name": "You woke up granny!",
+      "description": "Keep pumping a balloon until it bursts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04914_00_001D0CE7578DC8E90303E24F162B9C8AD3632C9F0F/1AD33C5F65F0F9038B0F11CDFFB3238EBD6C1089.PNG",
+      "dlcGroup": "AR STUDIO"
+    }
+  ]
+}
