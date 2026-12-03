@@ -354,5 +354,145 @@
       "rank": "GOLD",
       "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/477ccf20-6dc2-44b4-a13b-cbcaa0e54536.png"
     }
+  ],
+  "collectibles": {
+    "field_guide_pages": {
+      "quest_name": "Field Guide Pages",
+      "region": "Hogwarts and the Highlands",
+      "description": "All 236 Field Guide Pages: 150 found with Revelio at landmarks, plus pages on objects that need Confringo, Levioso, Accio or a Lumos moth puzzle. 180 are needed for the Collections trophy.",
+      "total": 236,
+      "items_note": "Per-page spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Collector's Edition",
+          "note": "180 pages count towards the 603-entry Collections trophy"
+        }
+      ]
+    },
+    "collection_chests": {
+      "quest_name": "Collection Chests",
+      "region": "Hogwarts and the Highlands",
+      "description": "All 168 Collection Chests, holding traits, wand handles and conjurations. They are the bulk of the Collections trophy.",
+      "total": 168,
+      "items_note": "Per-chest spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Collector's Edition"
+        }
+      ]
+    },
+    "merlin_trials": {
+      "quest_name": "Merlin Trials",
+      "region": "The Highlands",
+      "description": "All 95 Merlin Trials, each a small puzzle that rewards a gear slot. They start after the Merlin's Trial main quest.",
+      "total": 95,
+      "items_note": "Per-trial spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Merlin's Beard!"
+        }
+      ]
+    },
+    "demiguise_statues": {
+      "quest_name": "Demiguise Statues",
+      "region": "Hogwarts and the Highlands",
+      "description": "All 30 Demiguise Statues that can be collected (33 exist, but 3 come from the Caretaker's Lunar Lament quest). They only glow at night.",
+      "total": 30,
+      "items_note": "Per-statue spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Demiguise Dread"
+        }
+      ]
+    },
+    "astronomy_tables": {
+      "quest_name": "Astronomy Tables",
+      "region": "The Highlands",
+      "description": "All 15 Astronomy Tables, stone slabs where you match a constellation in the telescope. They only work at night.",
+      "total": 15,
+      "items_note": "Per-table spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Collector's Edition"
+        }
+      ]
+    },
+    "landing_platforms": {
+      "quest_name": "Landing Platforms",
+      "region": "The Highlands",
+      "description": "All 20 Landing Platforms, the circles you land a broom on to activate. They are not marked on the map.",
+      "total": 20,
+      "items_note": "Per-platform spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Collector's Edition"
+        }
+      ]
+    },
+    "ancient_magic_hotspots": {
+      "quest_name": "Ancient Magic Hotspots",
+      "region": "The Highlands",
+      "description": "All 20 Ancient Magic Hotspots, usually in ruins. Each one raises the Ancient Magic meter.",
+      "total": 20,
+      "items_note": "Per-hotspot spots are not listed yet.",
+      "items": []
+    },
+    "balloons": {
+      "quest_name": "Balloon Sets",
+      "region": "The Highlands",
+      "description": "All 32 balloon sets, popped from the broom. They are needed for the broom collection entries.",
+      "total": 32,
+      "items_note": "Per-balloon spots are not listed yet.",
+      "items": []
+    },
+    "floo_flames": {
+      "quest_name": "Floo Flames",
+      "region": "Hogwarts and the Highlands",
+      "description": "All 83 Floo Flames, the fast-travel fireplaces. Game8 counts 86; PowerPyx lists 83.",
+      "total": 83,
+      "items_note": "The two guides disagree by three, so this is PowerPyx's count.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Floo Around the World"
+        }
+      ]
+    },
+    "infamous_foes": {
+      "quest_name": "Infamous Foes",
+      "region": "Hogwarts and the Highlands",
+      "description": "All 18 Infamous Foes, the special boss enemies that count as Collections entries.",
+      "total": 18,
+      "items_note": "Per-foe spots are not listed yet.",
+      "items": []
+    },
+    "cairn_dungeons": {
+      "quest_name": "Cairn Dungeons",
+      "region": "The Highlands",
+      "description": "All 5 Cairn Dungeons, the stone-puzzle tombs.",
+      "total": 5,
+      "items_note": "Per-cairn spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "The Intrepid Explorer"
+        }
+      ]
+    }
+  },
+  "collectibles_total": 722,
+  "tips": [
+    "The Collections trophy needs 603 collection entries, not every chest: chests give traits, wand handles and conjurations, which all count.",
+    "Demiguise Statues only appear and only glow at night, and they only spawn after the Caretaker's Lunar Lament main quest.",
+    "You only need 21 Demiguise Moons handed to Mr Moon to max Alohomora, not all of the statues.",
+    "Astronomy Tables also only work at night, and the puzzle is matching the constellation shown in the telescope.",
+    "Merlin Trials start after the Merlin's Trial main quest; each one needs a specific spell, so bring all of them.",
+    "Field Guide Pages are split: Revelio pages at landmarks and interaction pages on objects that need a specific spell."
   ]
 }

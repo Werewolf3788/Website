@@ -707,5 +707,53 @@
       "icon": "https://image.api.playstation.com/trophy/np/NPWR19842_00_00697D40FB93E3CB99CC8AB0B31E2C059BFAEB5BC0/13ECB2241474310A2580AF1F820A16FD86CBED9E.PNG",
       "dlcGroup": "Assassin's Creed® Valhalla: Tombs of the Fallen: Buried Knowledge"
     }
+  ],
+  "collectibles": {
+    "wealth": {
+      "quest_name": "Wealth",
+      "region": "All regions",
+      "description": "All 388 Wealth locations across Norway, England, Vinland, Asgard and the DLC regions, covering Gear, Abilities, Nickel Ingots and Cargo. The most is in Ledecestrescire, Rygjafylke and Cent.",
+      "total": 388,
+      "items_note": "Per-location spots are not listed yet; the world map shows the per-region counts.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Completionist All the Way"
+        }
+      ]
+    },
+    "mysteries": {
+      "quest_name": "Mysteries",
+      "region": "All regions",
+      "description": "All 233 Mysteries: Cairns, Flyting, Legendary Animals, Roman Excavations, Offering Altars, World Events, Runes and Animus Anomalies. World Events (side quests) count here.",
+      "total": 233,
+      "items_note": "Per-mystery spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Completionist All the Way"
+        }
+      ]
+    },
+    "artifacts": {
+      "quest_name": "Artifacts",
+      "region": "All regions",
+      "description": "All 161 Artifacts: Cursed Objects, Flying Papers and Treasure Hoard maps. The most are in Ledecestrescire, Oxenefordscire and Cent.",
+      "total": 161,
+      "items_note": "Per-artifact spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [
+        {
+          "trophy": "Completionist All the Way"
+        }
+      ]
+    }
+  },
+  "collectibles_total": 782,
+  "tips": [
+    "The game counts World Events (side quests) as Mysteries, so the Mysteries total is bigger than the map markers alone.",
+    "The world map shows per region how many of each type you have, which is the easiest way to find what is missing.",
+    "Every region stays open after the story, including Norway, so nothing here is missable.",
+    "The DLC regions (Ireland, Francia, Isle of Skye, Svartalfheim) add their own Wealth, Mysteries and Artifacts to the same totals."
   ]
 }
