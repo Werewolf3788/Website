@@ -88,7 +88,7 @@ const PROGRESS_REFRESH_MS = 15 * 60 * 1000;
 // between two scheduled ticks), the presence-based gate below would skip them forever and silently
 // lose any trophies earned during that session. This forces a real pull every so often regardless of
 // whether presence currently reads "offline," so a missed session still gets picked up eventually.
-const OFFLINE_CATCHUP_MS = 3 * 3600 * 1000;
+const OFFLINE_CATCHUP_MS = 45 * 60 * 1000;   // under the hourly timer, so every hourly run re-checks offline players
 
 const PULL_CONFIG = {
     SKELETON_REFRESH_RECENT_TITLES: 20,
