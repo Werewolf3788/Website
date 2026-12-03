@@ -950,8 +950,14 @@
                 state.done = new Set(merged);
                 if (state.active === 'collector') renderPane();
                 if (!cloud || merged.length !== cloud.length) {
-                    await cloudSave();
-                    if (gen !== CLOUD.gen) return;
+                    var ok = await cloudSave().then(function () { return true; }, function () { return false; });
+                    if (!ok || gen !== CLOUD.gen) {
+                        // Signed out or save refused: keep only this device's guest ticks, not the account's.
+                        state.done = new Set(guest);
+                        if (state.active === 'collector') renderPane();
+                        if (!ok) throw new Error('first save refused');
+                        return;
+                    }
                 }
                 applyCloud(Array.from(state.done));   // keeps ticks changed while the save was pending
             }
