@@ -158,7 +158,7 @@
 
     <div class="detrow">
       <button class="ghost" id="autodetect">Don't know your specs? Detect them</button>
-      <span class="hint">Reads your graphics card and RAM from this browser. Your processor almost always has to be picked by hand.</span>
+      <span class="hint">Runs by itself when the page opens. It reads your graphics card and RAM from this browser; pick your processor by hand.</span>
     </div>
 
     <div class="warn" id="warn"></div>
@@ -203,7 +203,9 @@
 let GPUS = [], CPUS = [], GAMES = [], STEAM = {};
 
 async function loadData() {
-  const res = await fetch("data.json", { cache: "no-store" });
+  // the live host drops the trailing slash (/canmypcrun), so a bare "data.json" would be looked up at the site root
+  const dir = location.pathname.replace(/(\/index(\.html)?|\/)?$/, "/");
+  const res = await fetch(dir + "data.json", { cache: "no-store" });
   if (!res.ok) throw new Error("data.json returned HTTP " + res.status);
   const d = await res.json();
   GPUS = Array.isArray(d.gpus) ? d.gpus : [];
@@ -279,6 +281,7 @@ function findCpu(text) { return findPart(CPUS, text); }
 /* ---------- state ---------- */
 let filter = "all";
 let detectedGpuHint = "";
+let ramIsFloor = false;   // browsers cap/round RAM, so a detected 8+ means "at least this much"
 
 function readSpecs() {
   const gpu = findGpu($("gpu").value);
@@ -290,35 +293,40 @@ function readSpecs() {
 }
 
 function verdictFor(g, s) {
-  if (!s.gpu || !s.cpu) return null;
+  if (!s.gpu) return null;   // the processor is optional: no browser reveals it
   const missMin = [], missRec = [];
   if (s.gpu.s < g.minG) missMin.push("graphics card");
-  if (s.cpu.s < g.minC) missMin.push("processor");
-  if (s.ram < g.minR) missMin.push("RAM");
+  if (s.cpu && s.cpu.s < g.minC) missMin.push("processor");
+  if (!ramIsFloor && s.ram < g.minR) missMin.push("RAM");
   if (s.vram && s.vram < g.minV) missMin.push("VRAM");
   if (s.gpu.s < g.recG) missRec.push("graphics card");
-  if (s.cpu.s < g.recC) missRec.push("processor");
-  if (s.ram < g.recR) missRec.push("RAM");
+  if (s.cpu && s.cpu.s < g.recC) missRec.push("processor");
+  if (!ramIsFloor && s.ram < g.recR) missRec.push("RAM");
   if (s.vram && s.vram < g.recV) missRec.push("VRAM");
 
-  if (missMin.length === 0 && missRec.length === 0) return { level: "great", text: "Runs great — meets the recommended specs." };
-  if (missMin.length === 0) return { level: "playable", text: "Playable — meets minimum specs. Below recommended on: " + missRec.join(", ") + "." };
-  return { level: "no", text: "Won't run well — below minimum on: " + missMin.join(", ") + "." };
+  const unsure = [];
+  if (!s.cpu) unsure.push("processor not checked");
+  if (ramIsFloor && s.ram < g.recR) unsure.push("needs " + (s.ram < g.minR ? g.minR : g.recR) + " GB RAM, check yours");
+  const tail = unsure.length ? " (" + unsure.join("; ") + ".)" : "";
+
+  if (missMin.length === 0 && missRec.length === 0) return { level: "great", text: "Runs great — meets the recommended specs." + tail };
+  if (missMin.length === 0) return { level: "playable", text: "Playable — meets minimum specs. Below recommended on: " + missRec.join(", ") + "." + tail };
+  return { level: "no", text: "Won't run well — below minimum on: " + missMin.join(", ") + "." + tail };
 }
 
 function render() {
+  if (!GAMES.length) return;   // never paint over the "couldn't load" message
   const s = readSpecs();
   const wrap = $("games");
   const tally = $("tally");
   wrap.innerHTML = "";
 
-  if (!s.gpu || !s.cpu) {
-    tally.innerHTML = detectorNote() || "Enter your GPU and CPU to see results.";
+  if (!s.gpu) {
+    tally.innerHTML = detectorNote() || "Enter your graphics card to see results.";
     const d = document.createElement("div");
     d.className = "card empty";
-    d.textContent = (!s.gpu && !s.cpu) ? "Pick a graphics card and processor above (or paste your specs) to check all " + GAMES.length + " games."
-      : !s.gpu ? "I couldn't match that graphics card — pick one from the list that appears as you type."
-      : "I couldn't match that processor — pick one from the list that appears as you type.";
+    d.textContent = !$("gpu").value ? "Pick a graphics card above (or paste your specs) to check all " + GAMES.length + " games."
+      : "I couldn't match that graphics card — pick one from the list that appears as you type.";
     wrap.appendChild(d);
     return;
   }
@@ -333,6 +341,7 @@ function render() {
     rows.push({ g, v });
   }
   tally.innerHTML = `<b>${counts.great}</b> run great · <b>${counts.playable}</b> playable · <b>${counts.no}</b> won't run <span style="opacity:.6">— out of ${GAMES.length} games</span>`
+    + (s.cpu ? "" : `<div class="sub">Processor not checked yet — pick it above for a full answer.</div>`)
     + (lib.total ? `<div class="sub">Your Steam library (${lib.total} games checked): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
 
   rows.sort((a, b) => b.g.recG - a.g.recG || a.g.name.localeCompare(b.g.name));
@@ -435,7 +444,7 @@ function readPasted(announce) {
 
   if (gpu) $("gpu").value = gpu.n;
   if (cpu) $("cpu").value = cpu.n;
-  if (ram) $("ram").value = ram;
+  if (ram) { $("ram").value = ram; ramIsFloor = false; }
   if (vram) $("vram").value = vram;
   else if (gpu) $("vram").value = gpu.v;
 
@@ -483,7 +492,7 @@ function readRenderer() {
   } catch (e) { return ""; }
 }
 
-$("autodetect").addEventListener("click", () => {
+function autodetect() {
   const renderer = readRenderer();
   const exact = findGpu(renderer);
   const gpu = exact || nearestGpu(renderer);
@@ -491,10 +500,10 @@ $("autodetect").addEventListener("click", () => {
   const cores = Number(navigator.hardwareConcurrency) || 0;
 
   if (gpu) { $("gpu").value = gpu.n; $("vram").value = gpu.v; }
-  if (ram) $("ram").value = ram;
+  if (ram) { $("ram").value = ram; ramIsFloor = ram >= 8; }
   render();
 
-  const tail = " Now pick your processor from the list — browsers never reveal its exact name (Task Manager → Performance → CPU shows it).";
+  const tail = " Results are below. For a full answer, also pick your processor — browsers never reveal its name (Task Manager → Performance → CPU shows it).";
   if (gpu && ram) {
     flash((exact ? "Found " : "Closest match to your card: ") + gpu.n + " and about " + ram + " GB of RAM (browsers round down)" + (cores ? ", " + cores + " CPU threads" : "") + "." + tail);
   } else if (gpu) {
@@ -505,7 +514,8 @@ $("autodetect").addEventListener("click", () => {
   } else {
     flash("This browser wouldn't reveal your graphics card. Use dxdiag (Win + R, type dxdiag) and paste the Display tab above instead.");
   }
-});
+}
+$("autodetect").addEventListener("click", autodetect);
 
 /* ---------- filter buttons ---------- */
 document.querySelectorAll(".filters button").forEach(btn => {
@@ -516,6 +526,7 @@ document.querySelectorAll(".filters button").forEach(btn => {
   });
 });
 
+$("ram").addEventListener("input", () => { ramIsFloor = false; });   // typed by hand = exact
 ["gpu", "cpu", "ram", "vram"].forEach(id => $(id).addEventListener("input", () => { $("warn").style.display = "none"; render(); }));
 $("gpu").addEventListener("change", () => {
   const g = findGpu($("gpu").value);
@@ -529,7 +540,7 @@ function start() {
   gpuList.innerHTML = ""; cpuList.innerHTML = "";
   GPUS.forEach(g => { const o = document.createElement("option"); o.value = g.n; gpuList.appendChild(o); });
   CPUS.forEach(c => { const o = document.createElement("option"); o.value = c.n; cpuList.appendChild(o); });
-  render();
+  autodetect();   // scan on arrival
 }
 
 $("tally").textContent = "Loading the shared game list…";
