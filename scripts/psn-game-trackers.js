@@ -7,6 +7,8 @@
  *   - a tracker file with no trophy list (or the wrong one) gets PlayStation's list, in PSN order
  *   - a tracker file with no PSN id (commId) but the same game name gets its commId filled in
  *   - a game that 2+ crew members have played and that has no tracker yet gets a new file
+ *   - a file gets the collectible sets from games/data/collectibles/<key>.json merged into it,
+ *     so one file per game carries both the trophy list and the collectibles
  * Curated lists are left alone when they already match PlayStation's names.
  *
  * Run by .github/workflows/psn-trackers.yml (daily + Run button). Needs FIREBASE_SERVICE_RAY.
@@ -18,6 +20,7 @@ const fs = require("fs");
 const path = require("path");
 
 const GAMES_DIR = path.join(__dirname, "..", "public", "games");
+const COLLECTIBLES_DIR = path.join(__dirname, "..", "games", "data", "collectibles");
 const MIN_PLAYERS_FOR_NEW = Number(process.env.TRACKER_MIN_PLAYERS || 2);   // "games we played"
 
 const norm = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]/g, "");
@@ -74,6 +77,34 @@ function mergeTrophies(file, psnList) {
     return file;
 }
 
+/** collectible sets from games/data/collectibles/<key>.json, keyed by game id and by game name */
+function loadCollectibles() {
+    const map = {};
+    if (!fs.existsSync(COLLECTIBLES_DIR)) return map;
+    for (const f of fs.readdirSync(COLLECTIBLES_DIR).filter((n) => n.endsWith(".json"))) {
+        try {
+            const d = JSON.parse(fs.readFileSync(path.join(COLLECTIBLES_DIR, f), "utf8"));
+            const cats = Array.isArray(d && d.categories) ? d.categories : [];
+            if (!cats.length) continue;
+            map[norm(d.gameId || f.replace(/\.json$/, ""))] = cats;
+            if (d.game) map[norm(d.game)] = cats;
+        } catch (e) {
+            console.warn(`[trackers] skipping unreadable collectibles file ${f}: ${e.message}`);
+        }
+    }
+    return map;
+}
+
+/** pure: put the game's collectible sets on the file, leaving the trophy data untouched */
+function applyCollectibles(file, sets) {
+    const cats = sets[norm(file.gameId)] || sets[norm(file.game || file.title)];
+    if (!cats) return false;
+    if (JSON.stringify(file.collectibles || null) === JSON.stringify(cats)) return false;
+    file.collectibles = cats;
+    file.collectibles_total = cats.reduce((n, c) => n + (Number(c.count) || 0), 0);
+    return true;
+}
+
 function selfTest() {
     const assert = require("assert");
     const psn = [{ trophyId: 0, name: "Plat", rank: "PLATINUM" }, { trophyId: 1, name: "A", rank: "BRONZE" }, { trophyId: 2, name: "B", rank: "GOLD" }];
@@ -85,6 +116,13 @@ function selfTest() {
     assert.deepStrictEqual(m.trophies[1], { trophyId: 1, name: "A", rank: "BRONZE", tip: "do it" });
     assert.deepStrictEqual([...commIdsOf({ platforms: { playstation: { commId: "npwr123_00" } } })], ["NPWR123_00"]);
     assert.strictEqual(toTrackerTrophy({ trophyId: 3, name: "D", detail: "x", type: "silver", groupId: "001" }, [{ trophyGroupId: "001", name: "DLC 1" }]).dlcGroup, "DLC 1");
+    const sets = { ghostoftsushima: [{ id: "records", name: "Records", count: 40 }] };
+    const f = { gameId: "ghostoftsushima", trophies: [] };
+    assert.strictEqual(applyCollectibles(f, sets), true);
+    assert.strictEqual(f.collectibles.length, 1);
+    assert.strictEqual(f.collectibles_total, 40);
+    assert.strictEqual(applyCollectibles(f, sets), false);   // a second run changes nothing
+    assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sets), false);
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -122,6 +160,7 @@ async function main() {
         try { return { p, f, d: JSON.parse(fs.readFileSync(p, "utf8")) }; } catch (e) { return null; }
     }).filter(Boolean);
     const known = new Set();
+    const collectibleSets = loadCollectibles();
     let changed = 0;
     const write = (x, why) => { fs.writeFileSync(x.p, JSON.stringify(x.d, null, 2) + "\n"); changed++; console.log(`[trackers] ${why}: ${x.f}`); };
 
@@ -146,6 +185,7 @@ async function main() {
         const list = sk ? listOf(sk) : [];
         const act = decide(x.d, list);
         if (act !== "ok") { mergeTrophies(x.d, list); write(x, `${act === "fill" ? "added" : "replaced"} trophy list (${list.length})`); }
+        if (applyCollectibles(x.d, collectibleSets)) write(x, `added ${x.d.collectibles.length} collectible set(s), ${x.d.collectibles_total} items`);
     }
 
     // new trackers for games 2+ crew members played
@@ -163,9 +203,10 @@ async function main() {
             platforms: { playstation: { commId: id, titleId: sk.titleId || sk.cusaId || undefined, conceptId: sk.conceptId || undefined } },
             image_url: sk.posterArt || undefined,
             overallProgress: 0,
-            collectible_notes: "Made automatically from the PlayStation trophy list. Collectibles, missions and guides can be added to this file later.",
+            collectible_notes: "Trophies come from the PlayStation list; collectible sets come from games/data/collectibles.",
             trophies: list
         };
+        applyCollectibles(d, collectibleSets);
         write({ p: path.join(GAMES_DIR, `${key}.json`), f: `${key}.json`, d: JSON.parse(JSON.stringify(d)) }, `new tracker (${[...who].join(", ")})`);
     }
     console.log(`[trackers] done, ${changed} file(s) changed.`);
@@ -174,4 +215,4 @@ async function main() {
 if (process.argv.includes("--test")) selfTest();
 else main().catch((e) => { console.error(e); process.exit(1); });
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles };
