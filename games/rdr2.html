@@ -947,7 +947,7 @@
                     await cloudSave();
                     if (gen !== CLOUD.gen) return;
                 }
-                applyCloud(merged);
+                applyCloud(Array.from(state.done));   // keeps ticks changed while the save was pending
             }
             CLOUD.unsub = ref.onSnapshot(function (s) {
                 if (s.metadata.hasPendingWrites || !s.exists) return;
