@@ -4564,51 +4564,33 @@
     },
     {
       "id": "1.1",
-      "version": "212672",
-      "date": "2026-10-01",
       "title": "Patch 1.1",
-      "summary": "Gear and multiplayer fixes, inverted look settings, weather forecast in the menu, known issues list.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1845383656381696",
-      "title": "Update 1.1: Our First Post-Launch Patch",
       "date": "2026-10-01",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1845383656381696",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": "212672",
+      "summary": "Gear and multiplayer fixes, inverted look settings, weather forecast in the menu, known issues list."
     },
     {
       "id": "1.2",
-      "version": "213891",
-      "date": "2026-10-08",
       "title": "Patch 1.2",
-      "summary": "Selling items from Storage, new flashlight mode, tent and deployable fixes, dog pathing, mission fixes.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1846018067929961",
-      "title": "Version 1.2: Another Patch Is Here! ",
       "date": "2026-10-08",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846018067929961",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": "213891",
+      "summary": "Selling items from Storage, new flashlight mode, tent and deployable fixes, dog pathing, mission fixes."
     },
     {
       "id": "1.3",
-      "version": "215031",
-      "date": "2026-10-15",
       "title": "Update 1.3",
-      "summary": "HUD customisation, non-typical mule deer, hippo and crocodile fixes, taxidermy and performance fixes.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1846651706677625",
-      "title": "Update 1.3: Non-Typical Trophies, HUD Customization & More",
       "date": "2026-10-15",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1846651706677625",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": "215031",
+      "summary": "HUD customisation, non-typical mule deer, hippo and crocodile fixes, taxidermy and performance fixes."
     },
     {
       "id": "steam-1846651706682120",
@@ -4628,35 +4610,23 @@
     },
     {
       "id": "1.4",
-      "version": "217135",
-      "date": "2026-10-28",
       "title": "Update 1.4",
-      "summary": "Common impala in Kilimaya Reserve, taxidermy disappearing fixed with currency refunds, ballistics and shotgun tuning.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1847920302231949",
-      "title": "Update 1.4: Meet the Common Impala!",
       "date": "2026-10-28",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1847920302231949",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": "217135",
+      "summary": "Common impala in Kilimaya Reserve, taxidermy disappearing fixed with currency refunds, ballistics and shotgun tuning."
     },
     {
       "id": "1.4-hotfix",
-      "version": null,
-      "date": "2026-11-04",
       "title": "Update 1.4 hotfix",
-      "summary": "Missing taxidermies placeable again and memory crash fixes on PS5 and PC.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1848557880479685",
-      "title": "Hotfix for version 1.4",
       "date": "2026-11-04",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1848557880479685",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": null,
+      "summary": "Missing taxidermies placeable again and memory crash fixes on PS5 and PC."
     },
     {
       "id": "steam-1848664643360170",
@@ -4668,35 +4638,23 @@
     },
     {
       "id": "1.5",
-      "version": "219541",
-      "date": "2026-11-16",
       "title": "Update 1.5",
-      "summary": "Pulsar Pack, non-typical mule deer spawns, trophy score and animal analysis fixes, multiplayer crash fixes, motion blur setting.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1849458702689705",
-      "title": "Pulsar is out now, along with Update 1.5",
       "date": "2026-11-16",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849458702689705",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": "219541",
+      "summary": "Pulsar Pack, non-typical mule deer spawns, trophy score and animal analysis fixes, multiplayer crash fixes, motion blur setting."
     },
     {
       "id": "1.5-hotfix",
-      "version": null,
-      "date": "2026-11-19",
       "title": "Update 1.5 hotfix",
-      "summary": "Reserve infrastructure no longer reset after a multiplayer session; hunting map progress no longer carries over for now.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0"
-    },
-    {
-      "id": "steam-1849827110427815",
-      "title": "Hotfix for Update 1.5 is out now",
       "date": "2026-11-19",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1849827110427815",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-0",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": null,
+      "summary": "Reserve infrastructure no longer reset after a multiplayer session; hunting map progress no longer carries over for now."
     },
     {
       "id": "steam-1850460852985853",
@@ -4708,19 +4666,13 @@
     },
     {
       "id": "1.6",
-      "version": "221763",
-      "date": "2026-12-01",
       "title": "Update 1.6",
-      "summary": "Group spooking, kudu horn rework, footprint visibility, motion blur default, window mode crash fixes, Xbox cross-friend joins.",
-      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-6"
-    },
-    {
-      "id": "steam-1850460853002967",
-      "title": "Update 1.6 is out now",
       "date": "2026-12-01",
-      "url": "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1850460853002967",
+      "url": "https://ninerocksgames.com/posts/way-of-the-hunter-2-known-issues-version-1-6",
       "author": "[NRG] Miriam",
-      "source": "steam"
+      "source": "steam",
+      "version": "221763",
+      "summary": "Group spooking, kudu horn rework, footprint visibility, motion blur default, window mode crash fixes, Xbox cross-friend joins."
     },
     {
       "id": "steam-1851095567573295",
