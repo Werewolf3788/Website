@@ -113,7 +113,11 @@ function asSheet(cols) {
     if (!cols) return {};
     if (!Array.isArray(cols)) return cols;
     const out = {};
-    for (const c of cols) if (c && (c.id || c.quest_name)) out[slug(c.id || c.quest_name)] = c;
+    for (const c of cols) {
+        if (!c) continue;
+        const key = c.id || slug(c.quest_name || c.name);
+        if (key) out[key] = c;
+    }
     return out;
 }
 
