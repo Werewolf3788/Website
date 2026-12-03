@@ -138,10 +138,9 @@ function mergeSections(have, add) {
 }
 
 /** pure: put collectibles, tips, dlc and updates on the file, leaving the trophy data untouched.
- *  Pass the source under the file's own gameId (see sourceFor), never a shared game name. */
+ *  `sources` holds exactly one source, keyed by this file's gameId (see sourceFor). */
 function applyCollectibles(file, sources) {
-    const key = norm(file.gameId);
-    const src = sources[key] || (Object.keys(sources).length === 1 ? Object.values(sources)[0] : null);
+    const src = sources[norm(file.gameId)];
     if (!src) return false;
     let changed = false;
 
@@ -205,7 +204,7 @@ function selfTest() {
     assert.strictEqual(f.trophies[0].name, "A");                   // trophies untouched
     assert.deepStrictEqual(f.tips, ["buy the map after starting the mission"]);
     assert.strictEqual(applyCollectibles(f, sources), false);      // a second run changes nothing
-    assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);
+    assert.strictEqual(applyCollectibles({ gameId: "unknown" }, sources), false);   // never a game's data on another
     assert.strictEqual(sectionCount({ total: 5, items: [{}, {}] }), 5);
     assert.strictEqual(sectionCount({ count: 7 }), 7);              // old category shape uses count
     assert.strictEqual(sectionCount({ items: [{}, {}] }), 2);
@@ -308,7 +307,8 @@ async function main() {
             collectible_notes: "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
             trophies: list
         };
-        applyCollectibles(d, { [norm(d.gameId)]: collectibleSets.byId[norm(d.gameId)] });
+        const own = collectibleSets.byId[norm(d.gameId)];
+        if (own) applyCollectibles(d, { [norm(d.gameId)]: own });
         write({ p: path.join(GAMES_DIR, `${key}.json`), f: `${key}.json`, d: JSON.parse(JSON.stringify(d)) }, `new tracker (${[...who].join(", ")})`);
     }
     console.log(`[trackers] done, ${changed} file(s) changed.`);
