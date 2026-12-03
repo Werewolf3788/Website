@@ -862,9 +862,10 @@
      * user/{friend code or email key}/platform/all/game/RDR2. Guests keep localStorage only. */
 
     var SDK = 'https://www.gstatic.com/firebasejs/8.10.1/';
-    var CLOUD = { ref: null, unsub: null, gen: 0, key: null, synced: false };
     // Holds the account key while localStorage mirrors that account; without it, local ticks were made as a guest.
     var MIRROR_KEY = STORE_KEY + '.mirror';
+    // synced is read at load, so another tab removing the marker later can't make these ticks look like guest ticks.
+    var CLOUD = { ref: null, unsub: null, gen: 0, key: null, synced: (function () { try { return !!localStorage.getItem(MIRROR_KEY); } catch (e) { return false; } })() };
 
     function loadScript(src) {
         return new Promise(function (resolve, reject) {
