@@ -277,7 +277,6 @@ function findPart(list, text) {
   if (!text) return null;
   // strip the (R)/(TM) noise that graphics drivers put in their names, e.g. "Intel(R) Iris(R) Xe Graphics"
   const t = " " + text.toLowerCase().replace(/\((?:r|tm)\)/g, " ").replace(/\s+/g, " ").trim() + " ";
-  const tNo = t.replace(/[\s-]+/g, "");   // "GTX970", "RX480", "RX5700-XT"
   let best = null, bestLen = 0;
   for (const item of list) {
     // also match the plain name without any "(integrated)" style suffix,
@@ -285,17 +284,13 @@ function findPart(list, text) {
     const base = item.n.replace(/\s*\([^)]*\)\s*/, " ").trim().toLowerCase();
     const keys = [item.n.toLowerCase(), base, base.replace(/^core\s+/, ""), ...(item.a || [])];
     for (const key of keys) {
-      if (key.length > bestLen && t.includes(" " + key.toLowerCase() + " ")) { best = item; bestLen = key.length; }
-      // allow match when followed by punctuation or end
-      const k2 = key.toLowerCase();
-      if (key.length > bestLen && new RegExp("(^|[^a-z0-9])" + k2.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "(?![a-z0-9])").test(t)) { best = item; bestLen = key.length; }
-      const kNo = k2.replace(/[\s-]+/g, "");
-      const at = kNo.length >= 5 ? tNo.indexOf(kNo) : -1;
-      const next = at >= 0 ? tNo.charAt(at + kNo.length) : "";
-      // the model carrying on with another digit means a different card: "rx570" inside "rx5700xt".
-      // "rx5700xt8gb" is fine because the key ends in a letter.
-      const longerModel = /[0-9]/.test(next) && /[0-9]$/.test(kNo);
-      if (at >= 0 && key.length > bestLen && !longerModel) { best = item; bestLen = key.length; }
+      if (key.length <= bestLen) continue;
+      // spaces and hyphens are optional ("GTX970", "RX5700-XT"), but the model must END here:
+      // "5600X" is not "5600X3D". A trailing F (same chip, no built-in graphics) and "8GB" are fine.
+      const chars = key.toLowerCase().replace(/[\s-]+/g, "").split("").map(c => c.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+      const start = chars.length >= 5 ? "" : "(?<![a-z0-9])";
+      const re = new RegExp(start + chars.join("[\\s-]*") + "(?:f(?![a-z0-9]))?(?!(?!\\d{1,2} ?gb)[a-z0-9])");
+      if (re.test(t)) { best = item; bestLen = key.length; }
     }
   }
   return best;
@@ -312,7 +307,7 @@ function labelled(text, labels) {
 }
 
 /* shortcut: scores below are rules of thumb by model family, add the part to data.json when it needs to be exact */
-const CPU_NAME = /\b(?:core ultra [3579] \d{3}[a-z]{0,2}|core [357] \d{3}[a-z]{0,2}|i[3579][- ]?\d{3,5}[a-z]{0,2}\d?|ryzen(?: ai)? [3579](?: pro)? (?:hx )?\d{3,4}[a-z0-9]{0,3}|threadripper[^\n,@(]{0,12}|xeon[^\n,@(]{0,18}|(?:pentium|celeron|athlon|atom)(?: (?:silver|gold))?(?: [a-z]?\d{3,5}[a-z]{0,2})?|core ?2 (?:duo|quad)(?: [a-z]\d{4})?|fx[- ]?\d{4}|a(?:4|6|8|9|10|12)-\d{4}[a-z]?|phenom[^\n,@(]{0,10}|apple m\d(?: pro| max| ultra)?|snapdragon[^\n,@(]{0,28})/i;
+const CPU_NAME = /\b(?:core ultra [3579] \d{3}[a-z]{0,2}|core [357] \d{3}[a-z]{0,2}|i[3579][- ]?\d{3,5}[a-z]{0,2}\d?|ryzen(?: ai)? [3579](?: pro)? (?:hx )?\d{3,4}[a-z0-9]{0,3}|threadripper[^\n,@(]{0,12}|xeon[^\n,@(]{0,18}|(?:pentium|celeron|athlon|atom)(?: (?:silver|gold))?(?: [a-z]?\d{3,5}[a-z]{0,2})?|core ?2 (?:duo|quad)(?: [a-z]\d{4})?|fx[- ]?\d{4}|a(?:4|6|8|9|10|12)-\d{4}[a-z]?|phenom[^\n,@(]{0,18}|epyc[^\n,@(]{0,10}|opteron[^\n,@(]{0,8}|sempron[^\n,@(]{0,10}|apple m\d(?: pro| max| ultra)?|snapdragon[^\n,@(]{0,28})/i;
 function cpuScore(n) {
   const t = n.toLowerCase();
   let m;
@@ -329,13 +324,14 @@ function cpuScore(n) {
   if (/ultra|core [357] \d/.test(t)) return 78;
   if (/threadripper|apple m/.test(t)) return 85;
   if (/snapdragon x/.test(t)) return 70;
-  if (/xeon|fx/.test(t)) return 25;
-  if (/pentium|celeron|athlon|atom|phenom|a\d+-|core ?2|snapdragon/.test(t)) return 12;
+  if (/epyc/.test(t)) return 80;
+  if (/xeon|fx|opteron/.test(t)) return 25;
+  if (/pentium|celeron|athlon|atom|phenom|sempron|a\d+-|core ?2|snapdragon/.test(t)) return 12;
   return 30;   // a name we can't read at all: assume a modest processor
 }
 
-const GPU_NAME = /\b(?:(?:rtx|gtx|gts|gt|mx) ?[a-z]?\d{3,4}(?: ?(?:ti|super|laptop))*|rx ?(?:vega ?)?\d{2,4}(?: ?(?:xtx|xt|gre|m))?|arc(?: [a-z]\d{3}m?| graphics)|(?:u?hd|iris(?: xe| plus| pro)?) graphics(?: [a-z]?\d{3,4})?|iris xe|quadro(?: rtx)? ?[a-z]{0,2}\d{3,4}[a-z]?|firepro [a-z]?\d{3,4}|radeon(?: (?:r[2-9]|hd|pro|vega))?(?: ?\d{3,4}m?x?)?(?: graphics)?|vega ?\d{1,2}|apple m\d(?: pro| max| ultra)?|adreno[^\n,(]{0,16})/i;
-const GPU_MODEL = /\b(rtx|gtx|rx|arc)\s*([a-z]?)(\d{3,4})\b/;
+const GPU_NAME = /\b(?:(?:rtx|gtx|gts|gt|mx) ?[a-z]?\d{3,4}(?: ?(?:ti|super|laptop))*|rx ?(?:vega ?)?\d{2,4}(?: ?(?:xtx|xt|gre|m))?|arc(?: [a-z]\d{3}m?| graphics)|(?:u?hd|iris(?: xe| plus| pro)?) graphics(?: [a-z]?\d{3,4})?|iris xe|quadro(?: rtx)? ?[a-z]{0,2}\d{3,4}[a-z]?|firepro [a-z]?\d{3,5}|titan(?: (?:rtx|xp|x|v|black|z))?|vega frontier|radeon(?: (?:r[2-9]|hd|pro|vega))?(?: ?\d{3,4}m?x?)?(?: graphics)?|vega ?\d{1,2}|apple m\d(?: pro| max| ultra)?|adreno[^\n,(]{0,16})/i;
+const GPU_MODEL = /\b(rtx|gtx|rx|r9|arc)\s*([a-z]?)(\d{3,4})\b/;
 function gpuScore(n) {
   const t = n.toLowerCase();
   const m = t.match(GPU_MODEL);
@@ -349,6 +345,7 @@ function gpuScore(n) {
     }
     if (best) return { s: best.s, v: best.v };
   }
+  if (/titan|vega frontier/.test(t)) return { s: 35, v: 0 };
   if (/apple m/.test(t)) return { s: 30, v: 0 };
   if (/quadro|firepro|radeon pro/.test(t)) return { s: 10, v: 0 };
   if (/arc graphics/.test(t)) return { s: 10, v: 0 };
