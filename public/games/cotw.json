@@ -8833,7 +8833,9 @@
         "New England Mountains",
         "Askiy Ridge"
       ],
-      "missionOnly": ["Te Awaroa"],
+      "missionOnly": [
+        "Te Awaroa"
+      ],
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
@@ -8920,5 +8922,6 @@
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     }
-  ]
+  ],
+  "collectibles_total": 780
 }

@@ -2178,5 +2178,6 @@
       "rank": "GOLD",
       "tip": "Load a save that hasn't been played for at least a year (moving the system clock forward a year can trigger it)."
     }
-  ]
+  ],
+  "collectibles_total": 152
 }

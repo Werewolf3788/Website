@@ -9571,7 +9571,7 @@
         {
           "region": "Ocoro",
           "lat": -15.8567,
-          "long": -62.0,
+          "long": -62,
           "id": "ac_ocoro_01",
           "name": "Stock: Compensated Buttstock",
           "location": "🔫 Sniper · At Outpost · 📍 -15.8567, -62.0",
@@ -11584,5 +11584,6 @@
       "description": "Fallen Ghosts: Destroy an enemy helicopter using an explosive bolt.",
       "rank": "BRONZE"
     }
-  ]
+  ],
+  "collectibles_total": 639
 }
