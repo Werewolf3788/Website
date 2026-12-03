@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "game": "Mass Effect™: Andromeda",
+  "gameId": "masseffectandromeda",
+  "commId": "NPWR09187_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR09187_00",
+      "titleId": "CUSA02684_00",
+      "conceptId": 227871
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA02491_00/3/i_b7af12cb6d61879f32c9ecc48eeb5344150cb68e78cba2dc7c830b5ae38700c7/i/icon0_01.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Andromeda's Finest",
+      "description": "Collect all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/7043AE94BC4BA0D07D40A371B72E7B1511AC779C.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Fireworks",
+      "description": "Perform 100 power combos.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/C026604607CBF6A87B34338D81E3EA45B2F485B0.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Terminator",
+      "description": "Kill 2000 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/38611995870618A745DB08EBF45DBB726A9C3A02.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Death from Above",
+      "description": "Kill 100 enemies while hovering. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/5B944DF127286AEEE57BAF8DC572393814A64459.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Close Combat Specialist",
+      "description": "Kill 100 enemies with melee attacks.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/C9A91367651EFC1EB852AC5C6191D4CDF7E0D1D8.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "With Our Powers Combined",
+      "description": "Detonate 10 targets that were primed by a teammate. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/5250112E93E24C216FC6D9FF043DDD3DAAC5C5BC.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Pinpoint Shot",
+      "description": "Hit 250 enemy weak points while using a scope. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/1A04385F65E41FE0D75CA93B74ACC6D1ADB863B3.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Medic!",
+      "description": "Perform 25 revivals on teammates.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/5F0EEF56B65102D4C29C93994D903AF22D26E36C.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Mastermind",
+      "description": "Using constructs, kill 100 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/B1D01742852B2DD87798D78A976112DB44F827C9.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Icebreaker",
+      "description": "Shatter a frozen enemy with a jump melee attack. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/49DA3DA28D1192BBBBD40B6764062FEC4CDB70A8.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Fastball",
+      "description": "Hit an enemy with a thrown enemy 25 times. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/8AE3ECFE44E5BF069D17C7984D566379A352F5A5.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Rough Landing",
+      "description": "Detonate a trip mine with a thrown enemy. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/9C55DD7166F1E09E8794EAE6FEC778C6446E98DD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Friendly Fire",
+      "description": "Direct your Remnant VI to attack each type of Remnant enemy. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/7809AECFBAA2CADE1F5374E8B56E6426098A0BDE.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Trapshooter",
+      "description": "Hit 25 floating enemies with Concussive Shot, Lance, or Incinerate. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/72283C52AA023A254EAEFFE912143FC16E9E5686.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Sucker Punch",
+      "description": "Use a melee attack to hit 25 floating enemies. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/DF8D52AC181AC3EA852B65E81994F3E6A42CEC99.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Pyrotechnics Expert",
+      "description": "Light three enemies on fire with one continuous Flamethrower attack. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/B2DD6A93FA3CB8854A6E636B8641DF1F4A1902B4.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Long-Distance Jump",
+      "description": "Travel at least 30m in a single jump. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/B97D895761C4C33230BD601292D672A5BB5797FD.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Matchmaker",
+      "description": "Complete romances with three different characters across all playthroughs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/4E7DE46C5F63C886C5AB45B20EC7DB4D6020FB66.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Vanguard Surprise",
+      "description": "While cloaked, hit an enemy with a Charge attack. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/6E5A13440FA59388A2AA67E214C4A98AE6239DD9.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Hang Time",
+      "description": "Keep the Nomad airborne for 35 seconds.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/4782381CF1F837988CE98347215F53AC99DAC63B.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Unwavering",
+      "description": "Complete an \"Insanity\" single-player game, or 5 \"Gold\" multiplayer extractions from any firebase.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/0F11B6D2F91026A8281F9A0E590FB0C32CA20D92.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Veteran",
+      "description": "Successfully complete a combined 25 strike team missions or APEX multiplayer mode extractions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/F031D9F86A3966E1AE44610C1339161C1A235763.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "APEX",
+      "description": "Complete the multiplayer mode tutorial mission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/998124C67A5AB8C395AA68D6FA5589B7720CA432.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Explorer",
+      "description": "Complete a combined five strike team missions or APEX extractions in multiplayer mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/88205426E22F65C179E986928AF15C49EAB1B1F7.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Mission Accomplished",
+      "description": "Activate Meridian.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/F27F02CB29FAED3F73D916D586CCE0C57CF269F9.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Activation",
+      "description": "Activate the Remnant city.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/B25AE806BAC5A39C52D51D8B7178E70E6B907C07.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Family Connections",
+      "description": "Reboot the Pathfinder.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/F845154F4AB30077991D6EC378AB481CB7C1771B.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Liberation",
+      "description": "Free the salarian ark.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/03138034566D22A41C3DEACBD3C10C2B3AA8F280.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Foothold",
+      "description": "Establish an outpost.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/1AE2E1EF373DF824E70722A57ABC161F6FD3C97B.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Exaltation",
+      "description": "Destroy the exaltation facility or save the angaran prisoners.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/00ABCFD7FA85192FBB980D83EED030F23E0370EA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "First Steps",
+      "description": "Meet the angara on Aya.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/2CF2F786C516BCED28201A75160744D8D98EB7F6.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Alliance",
+      "description": "Ally with an outlaw faction.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/F642D0C5648090BCA0DD875438209555D8AE525D.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Pathfinder",
+      "description": "Become the new Pathfinder.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/1BC6E2B9B18CB07BF8B5265D70331AA6F6DFB68C.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Initiated",
+      "description": "Gain access to the Tempest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/7CE89AEBA45E05D39D3384BCE99516C0A7558FE5.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "World-Shaper",
+      "description": "Activate the first Remnant vault.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/87FFD02AD67876E0EA423835DE6907A9DE51B2A8.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Buccaneer",
+      "description": "Recover the krogan colony ship.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/B17B5F76F76CCE4EF36D2661176F21AFC5815A53.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Building Bridges",
+      "description": "Stop the Roekaar leader.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/F628E4809C9960C242A71BDCC64371AC6F5963EB.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "United",
+      "description": "Unite the outposts against a common threat.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/E3475F584E401BB345EB50F93DFA78B8D8D4686E.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Helping Hand",
+      "description": "Help Vetra's sister.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/6252E446846E600CFA1847359340B09B8651EDED.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Signal Tracking",
+      "description": "Find the source of the strange signal Peebee discovers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/CB86F7AA746639F6DEBA524CAB06D2128313396B.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Role Model",
+      "description": "Rescue the asari ark.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/8B6D255C0E8A0098B888529AC738C49E8DD06D37.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Full Roster",
+      "description": "In single-player mode, recruit all six squadmates.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/4DCCABB0A9CFB96B07B7210FC6146C25457E611B.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "First Contact",
+      "description": "Land on an alien planet.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/AB88256B1735062DF389257FF1007232B01F5206.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Peak Condition",
+      "description": "Reach Level 40 in single-player mode or Level 20 in multiplayer mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/16BE0AC51341E570BAA94EB537B0392E9EEC27AB.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Kitted Out",
+      "description": "Kill a foe with a Rank 5 weapon in a single-player game or equip a Rank 10 weapon in multiplayer.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/FED8C1B2AB19A3D32CF62027A682E7BD1132B029.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "High Performance",
+      "description": "Unlock Rank 6 for each single-player profile type, or obtain a Level 6 multiplayer bonus stat.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/98DBF9A8FF897E020F2F5E04D46D4BA3D3E8A955.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Full Power",
+      "description": "Evolve one tech, one combat, and one biotic power to Rank 6. (Single-Player)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/11D3BEFC8E86884E60AAB53D4DBAB52BE726068B.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Almost There",
+      "description": "Reach Level 25 in single player mode or Level 15 in multiplayer mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/21CBDF7C73B6FB40941573B02282072D5A22F155.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Teamwork",
+      "description": "Create six strike teams or earn 25 assist medals in multiplayer mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/D5D7B815018923E394D43AEEFC01CDA92E28390F.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Top Talent",
+      "description": "Promote a strike team to Level 20.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/2E71D46A18451F6092E9361FBF5C81AAAC25AF62.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Jack Of All Trades",
+      "description": "Equip three different profile types.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/5FC45D331D2D46B34945D3A15FD1BB5304530980.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "All Clear",
+      "description": "Increase all discovered planets to 100% viability.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/D2C5F2F4CE26C8A5F4F1FEB5ABF55044F2A66176.PNG"
+    },
+    {
+      "trophyId": 52,
+      "name": "Terraformer",
+      "description": "Increase a discovered planet to 100% viability.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/E5A6F7CB286332283E7CC37747729D2A423A1606.PNG"
+    },
+    {
+      "trophyId": 53,
+      "name": "Craftsmanship",
+      "description": "Craft armor or a gun with 3 augments.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/A44F688B794974A50C7556E665FCC6D035C21A02.PNG"
+    },
+    {
+      "trophyId": 54,
+      "name": "Data Mining",
+      "description": "Scan 100 different objects.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/6304C1D2621347EA60D124463C8E898BC897821D.PNG"
+    },
+    {
+      "trophyId": 55,
+      "name": "Cryptographer",
+      "description": "Complete 20 Remnant puzzles in a single playthrough.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09187_00_00E44B461384AB7873033564F869C33D0EF671AD6F/606FB8EC0AD6F03215E7B1301DF8E667C99F268F.PNG"
+    }
+  ]
+}

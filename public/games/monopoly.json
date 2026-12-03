@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "game": "Monopoly",
+  "gameId": "monopoly",
+  "commId": "NPWR43029_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR43029_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/BD092F7E3DF6DAD0A2C02B3EE09D00E0ACACC9C6.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Mr Moneybags' Successor",
+      "description": "Unlock all Trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/34FE7B2AE7E855C65B9744C7282E268C0D0B4A96.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Good Start",
+      "description": "Buy a property.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/40B07ECF2355D47F08623BE7E1B8B090B5A89AB3.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Field Trip",
+      "description": "Find a token in the Living city using the Explore option.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/630B34239FA505F57306E0A5551ADC002AC2AE70.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "No more Money!",
+      "description": "Declare bankruptcy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/36627EF90AB25C07B90453BD81209CE7C68A6E73.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Hobby Videographer",
+      "description": "Explore the living city.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/CBAEFDDB463CA21CF339941A721290A2D43C20DE.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Your Way",
+      "description": "Play a house rule match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/5E450C6785ACFE425998E39D5ED9C51B2FBD1BF8.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Zoology",
+      "description": "Play a match with 6 players, each player token must be an animal.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/443DD36E48FE2E960BA7FCD644DDC8BDF0B99D30.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Fancy Flippers",
+      "description": "Play a match with the penguin, top hat and either the roller skates or shoe tokens.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/047A005867CE02E1A15F8046F7F839461035DF10.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Speedy Monopolist",
+      "description": "Win a match within 15 minutes.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/35658CBA6572DC3BD3DECAAC29E3FEB4BE5651C7.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Investory",
+      "description": "Build a house.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/79B3289330DC550E196446D1322A230013EB5F34.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "VIP",
+      "description": "Build a hotel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/49DFEF2ED173587AE613975EB09F01D4D7A24116.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Sniper Shot",
+      "description": "During the dice throw make each die hit a token.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/528B2BA48F21CA41CC428163E57D318F1D06630D.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Can't we go any Faster?",
+      "description": "Throw a triple using the Speed Die.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/E90E04B282A090BF097CABFFA7A93C9460D00DB3.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Dreadful Start",
+      "description": "Land on Income Tax square on your first turn.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/3B009F9312A44785693457E2C689A83E870ADF08.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Precocious",
+      "description": "Collect rent from a player, while they have not completed a full circle around the board.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/FAE3CE26D5CF2273F360133185D6633E58E01B86.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Lucky Draw",
+      "description": "Get more than M100 from a Chance or Community Chest card.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/07290DBC65B03F8C7336B5B6F83887D0CB9D165A.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Master",
+      "description": "Win a match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/D776688D2909D44BEF52222E349007A3070265B0.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Globe Trotter",
+      "description": "Land on every single square on the board during a single match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/5A9F8D6DDF4C7E6D3C6E31D3D9CEF55587FFB557.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Private Jet",
+      "description": "Playing with the \"Go and Movement\" house rule, choose to move when landing on the Go square.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/520D2A0E25CB1AE9825D614B0D59D15401EA391D.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Now we can Play",
+      "description": "In a single match, have a hotel on two different color sets.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/522E53C091D6A44759A2759F1A9AE0034A11A8A7.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Champion",
+      "description": "Complete a match with 4 players, no AI.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/F219634E221FA3D6528F7DE98CC7BFE9BDF7E594.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "One of Us",
+      "description": "Win a game against 5 AI players.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/7E5EFE32E4D1C8CCB616DAC963D34535118E3BCF.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Ewww, gross",
+      "description": "In a match with 3 players or more, acquire a property that has been owned by every other player.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/C939219DD69A093C9B7CD188E1CEBFAAAA6377BA.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Underdog",
+      "description": "Win a match with the Fast mode goal \"Architect\", while someone else only needs another house to win.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/783D3A445A88071C20829B193CD57ADC5A9BF8BC.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Pole Position",
+      "description": "Be the first player at the start of the match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/1EEE164DB1853CF083D2160CA317F6715E74001A.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Out of Stock",
+      "description": "Buy all the houses from the bank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/FA2D8C3056C602F2961BE80BBA0E8DA4BD5A7925.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Pretty in Purple",
+      "description": "Place a hotel on each property of the purple color set in a single match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/C2E697C93056704E9800D81F2D79F788473E01F2.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Collector",
+      "description": "Own both utility buildings and all Train stations in a single match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/8C7BEB18AFCC89D6321781BBD6DA5E46FA930E6D.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Sharing is Caring",
+      "description": "Through a trade, have each player complete a color set.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/F51E018DE7BC29EA1A35E5E946099406D2335501.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Great Income",
+      "description": "Collect more than M500 rent during a single match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/EAB63BFF28B2861A5C08A15C0781614C0CBD969A.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Subsidized Monopolist",
+      "description": "With the Free Parking house rule, land on the Free Parking square and receive more than M800.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR43029_00_005F7B7A4554153E44CEECA2809BBB51F5B222AC77/2CCAC494657BD751F19411C5EF20B6D7E0348B9F.PNG"
+    }
+  ]
+}

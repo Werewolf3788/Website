@@ -1,0 +1,361 @@
+{
+  "schema_version": 1,
+  "game": "Detroit: Become Human™",
+  "gameId": "detroitbecomehuman",
+  "commId": "NPWR13872_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR13872_00",
+      "titleId": "CUSA08344_00",
+      "conceptId": 222727
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/img/rnd/202010/2119/wl4DB5QGzlEHAXy1KLUVgOAu.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "DETROIT MASTER",
+      "description": "Collected all trophies!",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/2A2DE88A6C9228BE4EDDAE9AA3B50945BA4B4DFF.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "THANK YOU",
+      "description": "Play the first chapter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/9F6A8A3DE0B0A4A7BB361935B2BEBE7397758B0E.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "MISSION ACCOMPLISHED",
+      "description": "Connor saved Emma",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/A5607A400A2D8F759B3E788FAAA3261842800CA4.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "SECRETS",
+      "description": "Kara discovered the content of Alice's box",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/A593BA32A77E18723FFEBA01B4771EDC6C959853.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "DEVIANT LOCATED",
+      "description": "Connor found the deviant in the attic",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/F1A2CCAB1F0C4E959747E829F3EDDDBD994D9EF0.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "WE ARE FREE",
+      "description": "Kara and Alice escaped Todd's House",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/A11E71E907D24776C3EFD66E3BA2848FF406A579.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "DEFEND YOURSELF",
+      "description": "Markus pushed Leo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/01C8B15759EFAD375203ED2E43617D91D5BD7201.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "SELF-CONTROL",
+      "description": "Markus let Leo win",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/50C8536DC29FB51E43522821983205B965B129A8.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "CONFESSION",
+      "description": "Connor made the android confess",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/A75CF9CD10266C16C8BCF506A89DD1E775157C31.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "SHELTER",
+      "description": "Kara and Alice slept in the motel or the squat",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/C2A2AFF6159CFA7B7C2790C26F445C407336A6D3.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "KNOW YOUR PARTNER",
+      "description": "Connor found all the clues about Hank ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/6E5999A475833653AF3BEF2DEC3784825F3E147E.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "RUN KARA RUN",
+      "description": "Kara and Alice escaped the police",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/C80B2406F0C8177647C028E17A5016B8B0F13762.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "CATCH IT",
+      "description": "Connor caught up with Rupert",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/FB6FCBAEDD183DB1F9BF0C6590DBFDDC5577E960.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "SAVE HANK",
+      "description": "Connor saved Hank",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/2CED52CD4CA730A0D9771B7D58C60B2008599BD8.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "ESCAPE THE MANOR",
+      "description": "Kara and Alice escaped Zlatko's house",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/7D894957462833053BACF0B4D4B171AE69E3839A.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "RUTHLESS",
+      "description": "The Tracis were killed",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/D7306DD0C928817D79C9A1F4AEAC40D8ABAF0D5E.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "DOUBTS",
+      "description": "The Tracis escaped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/579262BECBC875912A76B618BDEE3AB6047DCA17.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "JERICHO'S HERO",
+      "description": "Markus got enough parts",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/FA8DD23B1B76AE9056A6D59BF9BEF6EE6E7B3FBD.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "JUST A MACHINE",
+      "description": "Hank killed Connor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/CE2F57769F75131B728598A107E87F95ABBABE55.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "A SMILE ON HER FACE",
+      "description": "Alice enjoyed a ride on the merry-go-round",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/25C607053B4479392ADC293DDA3D5F8EB055351F.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "WHEN A PLAN COMES TOGETHER",
+      "description": "Markus broadcasted his message without raising an alarm or having a team casualty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/973AB3D6B3EDE2E2122C51805D1326414EDBB83E.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "A GLIMPSE OF JERICHO",
+      "description": "Connor connected to Simon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/64753DA17469D70B0F0E35DB7B49A427ABD87537.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "SEND A MESSAGE",
+      "description": "Markus conducted a pacifist riot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/189DA943218F75C6449A08CC58FAFE8AF09072B9.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "BURN THE PLACE",
+      "description": "Markus conducted a violent riot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/5199B19C8157093C93D6719A7CE79344321EA674.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "NOTHING TO SEE HERE",
+      "description": "Kara succeeded to make the cop go away",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/02578C598E320662FFB830617C5FB41D193D60A6.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "CONFRONTATION",
+      "description": "Markus attacked the police",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/824C7362BBFEDAFCF3BC35AFD0BC30BEC6DB8EA4.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "STAND YOUR GROUND",
+      "description": "Markus stood his ground against the police",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/C16F05EE736675B4844DE9F1E18C2389B865EB2F.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "PRIORITIES",
+      "description": "Connor killed the Chloe",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/74FB40AFF624E58F516FB4475E630CEDB784472C.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "KINSHIP",
+      "description": "Connor refused to kill the Chloe",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/AF3F3FF11ACE69F99A0550520EF5EB026CED6ACC.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "BLOODHOUND",
+      "description": "Connor got the location of Jericho by himself",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/2ACE6007625E617B7ACCBDFF34F80DD2E5DAE48C.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "THREE AT JERICHO",
+      "description": "Bring the three characters to Crossroads",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/ACF360AD8F927D5980670DC236026B0033B8F917.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "SCORCHED EARTH",
+      "description": "Markus or Connor detonated the freighter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/493327831058626E022CF8D35304EDA30A33AEAB.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "LIBERATION",
+      "description": "Markus reached the camp and liberated the androids",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/2F0423851F5110B2BFBF2B624746088209B360C3.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "MORAL VICTORY",
+      "description": "Markus succeeded in making the soldiers stand back",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/B709BD4EA591AFBA33F21D14224DEE4221A6FDC5.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "ESCAPE DEATH",
+      "description": "Kara and Alice escaped the recycling center",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/EF02F6099647A7E1CA29FBD28C9518F0258DFFDE.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "SAFE HARBOR",
+      "description": "Kara and Alice passed the border",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/0DDB2DE0B5572A59474422664D733BAF7E0249E2.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "AN ARMY OF ME",
+      "description": "Connor converted the androids",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/A5F1000710AC52A8C42984726E5C8B8C6B06C9CE.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "MISSION COMPLETE",
+      "description": "Connor killed the leader of the deviants",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/EB5B35464BC222DE575239B9329A90034132AE38.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "MY TURN TO DECIDE",
+      "description": "Connor resisted hacking attempt from CyberLife",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/911E834B64B53122DBFBF6CC06CAECD04B3DBBCD.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "COMPLIANT",
+      "description": "Connor stayed a machine",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/73E161DDCF36DCE9CB8D181FF1E418C771BB8460.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "ONE OF US",
+      "description": "Connor became deviant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/326090A862AE7E67FC521955626974D9A0F577EE.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "UNDEFEATED",
+      "description": "Don't lose any fight before reaching the end",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/712359157BC4736A5B99C6E6674D2509FD29A8B6.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "BOOKWORM",
+      "description": "Find every single magazine in the game",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/6892A8CA281D0191EF991BED06418D8089544CFB.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "PARTNERS",
+      "description": "Hank and Connor were friends until the end",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/8BDDF7A053AB750D54D4A3CBDE8B787C48E47ADA.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "HAPPY FAMILY",
+      "description": "Kara, Alice, Luther are together at the end",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/EAF5EA54163971B3B92AFF1D70548CB2AC087933.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "I'LL BE BACK",
+      "description": "Connor died and returned at every opportunity before reaching the end",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/FAD2683FAD5F2955CBA18CAA7C031367ED27BE35.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "THIS IS MY STORY",
+      "description": "Finish the game once",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/DFCEA4ED4D342CACD5CA01DA19EF5EE4A4EE549B.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "THESE ARE OUR STORIES",
+      "description": "Spend 20,000 bonus points",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/2AA7D52653CA06D219C47B7ED5E2FBE0E30E2B90.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "SURVIVORS",
+      "description": "Everyone is alive at the end",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13872_00_00BE2C548A4C58B53BB438538BF2552A5EC3CB2454/753103166F46E1794CA5A9E131CDA34FED714E7D.PNG"
+    }
+  ]
+}

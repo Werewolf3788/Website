@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "game": "Need for Speed™",
+  "gameId": "needforspeed",
+  "commId": "NPWR08538_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08538_00",
+      "titleId": "CUSA01925_00",
+      "conceptId": 212864
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01866_00/5/i_8da3e78c79bdea01cf3a5f1f19080934f035222d562066ecc7d375eed333c096/i/icon0_01.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Earn all Need for Speed™ Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/423F792BC314CC57333C229F9930B0C459BDB996.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Home Is Where Your Car Is",
+      "description": "Acquire your spot in the garage",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/21A7A768F2ED439912ACB1DB0A052D0C917FF106.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Early Days",
+      "description": "Reach REP Level 10",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/9280033ABAAE80D849C919D44C2CEBBDA7B46A6D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Getting Noticed",
+      "description": "Reach REP Level 25",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/5F6C3F1A2672D32F49EA7910D662640BD2394EB6.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Can I Get Your Autograph?",
+      "description": "Reach REP Level 50",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/1BE2E9DD2D8A4DD115117E828C99C4DE8EB9E8B2.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Guidance From Amy",
+      "description": "Compete against Amy's high horsepower contacts",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/A007E81B94B915E3AD053D9D8F57078DCBFAD39E.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "RWB",
+      "description": "Meet the legendary builder Nakai-San",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/F75181686C1B1724718402289D9BDF5B1D196112.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Iconic Builder",
+      "description": "Become a Build Icon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/CB31D9F1BDE5129B86E6811D0D97944117E9DAD3.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "I Am Speed",
+      "description": "Beat Magnus' record time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/C7613F43728683411A1712693CE69E4ECC32B8DA.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Urban Outlaw",
+      "description": "Beat Magnus' personal challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/FF9066015BC470FC42ACE493ADA5EE2C3643CD31.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Fulfilling The Need",
+      "description": "Become a Speed Icon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/51904ABB9766CB64CAB969B6FA99FF06697E5AF3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Hoonigan",
+      "description": "Become a Style Icon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/0CF98D67B1F60D7630DEF2430F53B64A3A892483.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Single Take Star",
+      "description": "Complete a single-take of Ken's Gymkhana",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/B2BC07FC5D3209191F7897A21D7C85DEA2CF8E17.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Unstoppable",
+      "description": "Beat the Outlaw's \"2 roadblocks in a pursuit\" challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/0E88B7A88E9A2BE6CB072D44A047DF8C12A9A79A.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Surprised? Me Neither",
+      "description": "Uncover the truth about the Outlaw",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/12575575A1FC870E7AF7087FC8E7E386035620DC.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Above The Law",
+      "description": "Become an Outlaw Icon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/EBD5813CBBBF0A8F61C56CA2F959D61BC5931D53.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "One For All...",
+      "description": "Find yourself a crew",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/4A4E5D50A68210B715A4C80F88157283F86AE3B1.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Choo Choo!",
+      "description": "Complete the drift train mission with the Risky Devil crew",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/A7DA32693721B2DC3EF59B4DACBC7BF199D1455E.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "... And All For One",
+      "description": "Reach the top with your crew",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/FB23E2D7DDE05CF4BD568E98A34032E5EA46F287.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "The Ultimate Icon",
+      "description": "Become the Ultimate Icon",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/88F3260EA23E6ED0B38F8C1846C3A61AE2B8661D.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Tuned For Excellence",
+      "description": "Win any event with a tuned car",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/D6E6D703534BDA9FC1D426DF2387FC8DE1191A3A.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Beyond Extreme",
+      "description": "Tune a car to max drift or grip settings",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/827D41D7D48234000BCABE037E4D4E5D6404821A.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Triple Crown",
+      "description": "Win three events in a row",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/80AB278ABF71B330CC84E181E0CE592C838ADFD0.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Social Scene",
+      "description": "Get called out by other racers 50 times for your skills",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/F7C4FB96BC1D5FA23AB1F0E3D703F9DBE60F501D.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Full House",
+      "description": "Fill each spot in your garage",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/1EDFD81F61D37B80CF3545AEF9F2A86E02480F8E.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Building Your stable",
+      "description": "Purchase another car for your garage",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/CB2C22EEEBEA278C5EE638935F30241F708409AB.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Serious Fun",
+      "description": "Complete 15 daily challenges",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/E86DB24A2F9011AB2F7C8A291E0AF3E09488FE47.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "No Filter",
+      "description": "Take your first snapshot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/252AA3195E6F23F4C86BD70B2A3CD73A6A416282.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "That Perfect Moment",
+      "description": "Max out all 5 scoring styles in a single moment",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/A008CB00CDB4D7F558B47B946E959E6E6086DAF4.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Full Power",
+      "description": "Equip top end performance parts to each category of a car",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/FAEDD2C541620D7BD4FC9BCCE1DF67A868DCD1B0.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Training Wheels Off",
+      "description": "Learn to drive with style",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/2344D221A2E2CAF2636ACC68316F9A1AAC2FD239.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Fanboi",
+      "description": "Put Ken's or Morohoshi's car in your garage",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/D18C396A314DDD44567B8B34C69CE6DAC3EE2F4B.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 32,
+      "name": "Iconoclast",
+      "description": "Win events driving Ken's and Morohoshi's cars",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/BCC502139A59263BA1F68A10276E7FB1520F8AA2.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 33,
+      "name": "Mental Unblock",
+      "description": "Get a 350000 Drift Score in Mental Block with Ken's car",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/267C39C45C51D2A4159A88847B6DDCE56C787F90.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 34,
+      "name": "Hit The Ceiling",
+      "description": "Reach REP Level 70",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/16BB605A8D9E9B5F2494282165DD75C5D877E73F.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 35,
+      "name": "Eddie Is Back",
+      "description": "Complete Eddie's Challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/7B06C14B8793B1DCB2836ABC0D7D6D7C7E79682C.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 36,
+      "name": "Zero To Hero",
+      "description": "Win an event in Eddie's Car",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/C6B61C88B51B7910E0765A6E1149E438609784A5.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 37,
+      "name": "Wrap Artist",
+      "description": "Share a Wrap with the Need for Speed™ Community",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/D15F009D6F1F8E9EC094E19725C973F807B90125.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 38,
+      "name": "Climbing the Ranks",
+      "description": "Reach Monthly Rank 10 by Completing Daily Challenges",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/14B64252197F75DC278BA37966F11FE1FFC4A899.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 39,
+      "name": "Filter Addict",
+      "description": "Take a Snapshot with a Filter in Snapshot Pro Mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/DB5ECA36741F0E5B2BCBAE763C6B9777067FB0D9.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 40,
+      "name": "Kustom Kar",
+      "description": "Buy your first Hot Rod",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/B949B8A2894B6468A093104B3EC2E9D55F1BFBC0.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 41,
+      "name": "Wrap It Up",
+      "description": "Download a shared wrap",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/4262D18C75471FE33851832ABABAC6C9E5BE02E5.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 42,
+      "name": "Drag Queen",
+      "description": "Win five Drag Race events",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/7FAFBED2A2FF60FEEE8E5C452FA3864C0F263333.PNG",
+      "dlcGroup": "Living Game"
+    },
+    {
+      "trophyId": 43,
+      "name": "Basic Bronze",
+      "description": "Win all the Prestige events",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/C980781B8097801015F642E13D1801CABF8532C5.PNG",
+      "dlcGroup": "Prestige and Speedlists"
+    },
+    {
+      "trophyId": 44,
+      "name": "Gold Plated",
+      "description": "Win Gold on all Prestige events",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/68CE975FE91523085B57434F2E8F9C00E4ACCA8C.PNG",
+      "dlcGroup": "Prestige and Speedlists"
+    },
+    {
+      "trophyId": 45,
+      "name": "Speed Master",
+      "description": "Win all the events in a Speedlist",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08538_00_005BCD0C95E2E5EDAB4E272262983CCE2406A84C56/65ED44B71488B57C1D9DA8C424A0053B624CF290.PNG",
+      "dlcGroup": "Prestige and Speedlists"
+    }
+  ]
+}

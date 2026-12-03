@@ -1,0 +1,214 @@
+{
+  "schema_version": 1,
+  "game": "Teardown",
+  "gameId": "teardown",
+  "commId": "NPWR37039_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR37039_00",
+      "titleId": "PPSA15246_00",
+      "conceptId": 10007904
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202308/1509/a634acd2429a3848de5de286d078f340b37543b8b86a647b.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Demolition Man",
+      "description": "Obtained all Teardown trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/3ae3fa4b-b75e-4f2f-89b8-78440c668cb4.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Whoops",
+      "description": "Destroy 1 000 000 voxels.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/fa688331-1af7-40b1-9b55-a79244a40953.png",
+      "targetValue": 1000000
+    },
+    {
+      "trophyId": 2,
+      "name": "Wasn't me",
+      "description": "Destroy 10 000 000 voxels.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/f1d6a06f-4f45-4d8a-8ac9-73a07214d655.png",
+      "targetValue": 10000000
+    },
+    {
+      "trophyId": 3,
+      "name": "Now what",
+      "description": "Destroy 100 000 000 voxels.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/999d1db4-41cd-4d13-803d-4b17e34dfa53.png",
+      "targetValue": 100000000
+    },
+    {
+      "trophyId": 4,
+      "name": "Couch potato",
+      "description": "Destroy the treadmill at your home 10 times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/0b91f8df-37a5-485d-b88e-c6fe52b489da.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Sharpshooter",
+      "description": "Get full score on skeetmaster 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/9bce1182-70e1-4141-a029-816edc8539a9.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 6,
+      "name": "I took a thing",
+      "description": "Find 50 valuables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/36da05a3-96eb-4044-a702-4d593c70d01b.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 7,
+      "name": "Average looter",
+      "description": "Find 100 valuables.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/e2f4f07e-0de5-442e-b807-144f0d4f76bc.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 8,
+      "name": "True looter",
+      "description": "Find 200 valuables.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/82202977-521a-4bbf-a7cb-b81b46d49abe.png",
+      "targetValue": 200
+    },
+    {
+      "trophyId": 9,
+      "name": "Drive for treasure",
+      "description": "Drive the sunken car.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/0b42b77e-b6c9-42d4-b673-2ef28e615721.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Paintjob",
+      "description": "Paint the boat in Quilez Security.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/f70b1758-8119-4bfe-be5d-ee5c3a31b8cb.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Above and beyond",
+      "description": "Reach an altitude of 100m.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/cb4d9fe6-27f8-4b9a-822c-ad4e669a9699.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Liftoff",
+      "description": "Get airtime of 2 seconds in a car.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/d36a7de9-fb3f-416d-9921-b175b4fdcaaa.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "McFly",
+      "description": "Drive a vehicle over 88 mph.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/80621d38-1352-4318-86ce-c0debb5fb6b0.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "I was on a boat",
+      "description": "Sink the yacht in Marina sandbox.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/f8fb363b-da07-4d92-9ce1-914220763f85.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "The floor is water",
+      "description": "Complete Flooding without getting wet.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/f088cdb4-a339-4891-856c-09263d0d27f6.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Where's my hammer?",
+      "description": "Complete Making space without using any tools.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/ebeb3870-59a1-4c8c-8a61-11d509436886.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Swiss cheese",
+      "description": "Complete An assortment of dishes without getting hit by the chopper.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/5aafac92-3ca3-46e5-99be-dbae7e1f7e99.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Big brother",
+      "description": "Complete Ornamental ordeal without getting seen by the robots.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/80d3d7dd-565e-4db5-90f0-9bf3099f5af8.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Runner up",
+      "description": "Complete The Chase without using any vehicles.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/2f948470-e930-4c17-baf5-d18a04e4144d.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Summer is over",
+      "description": "Reach part 2.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/951a0531-2976-4b76-ba12-cea3aeb47742.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Tourist",
+      "description": "Travel to Muratori.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/fcedb18a-9922-46bf-b9e8-2d3b10c7fae9.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Beat it",
+      "description": "Complete the game.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/bc052fb0-fd2e-4084-be70-0d8063406de9.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Completionist",
+      "description": "Complete the game with all optional targets.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/aef2c906-6658-4a90-a05d-53699c7b7849.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Bare bones",
+      "description": "Complete a mission without using any tools.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/c42a1d6d-b9b3-418b-af05-2da19bf768a7.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Meticulous planner",
+      "description": "Mission setup time more than one hour.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/852c7f4b-34aa-4d2a-b80d-49f23e3bda3f.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Speedrunner",
+      "description": "Mission completed in less than 60 seconds.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37039_00/05d1b7c4-f928-497d-9b6d-bed5d4a0d225.png"
+    }
+  ]
+}

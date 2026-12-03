@@ -1,0 +1,587 @@
+{
+  "schema_version": 1,
+  "game": "Lords of the Fallen",
+  "gameId": "lordsofthefallen",
+  "commId": "NPWR24397_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR24397_00",
+      "titleId": "PPSA07064_00",
+      "conceptId": 10002848
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202308/2307/5b5caedff1afc1f8e36bafb49abe2a55baf873e0fd84fcd8.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Lord of The Fallen",
+      "description": "Earn all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/d2219fde-9094-4c7f-a01f-0873b05e2ccd.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "A Veil Lifted",
+      "description": "Die in Axiom for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/0203a001-42b9-4513-a263-398ba1bf00eb.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Lost and Found",
+      "description": "Retrieve vigor lost upon death.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/536973d5-d7d3-40a5-9cd5-9c335b8eec9d.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Weapon Collector",
+      "description": "Collect all weapons.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/69a834fb-8a65-4ada-a9d1-7a5b51f522ce.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 4,
+      "name": "Ironclad",
+      "description": "Collect all armour pieces.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/caaa196f-5acb-4165-b91c-7369aaa50a11.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 5,
+      "name": "What Sights Contained Within",
+      "description": "Collect all Umbral Eyes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/e18c167b-4ab5-4c8c-ac15-25bd77ea3ef9.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 6,
+      "name": "Trinket Collector",
+      "description": "Collect all rings and pendants.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/15e30c4a-6dda-44fd-9fb4-e7d933a8a96d.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 7,
+      "name": "Ammunition Collector",
+      "description": "Collect all ammo types.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/0ea2a017-0b08-4faf-a7dd-0aad2ae045f9.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 8,
+      "name": "Inferno Adept",
+      "description": "Collect all Inferno spells.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/4a0ab010-1f13-4422-84a9-12c3635eb51c.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 9,
+      "name": "Radiant Adept",
+      "description": "Collect all Radiance spells.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/d74eb150-e536-4fc6-9809-0bcd8cd86474.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 10,
+      "name": "Umbral Adept",
+      "description": "Collect all Umbral spells.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/58543048-ab72-430a-8b60-cbaa6efb0ee5.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 11,
+      "name": "Throwable Collector",
+      "description": "Collect all throwables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/eeeec58f-ec28-488a-8519-885e858603fc.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 12,
+      "name": "Gesture Collector",
+      "description": "Collect all gestures.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/fc56db4b-aa05-4d5c-ae37-0117650f6f28.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 13,
+      "name": "Salvation in Blood",
+      "description": "Fully upgrade the Sanguinarix.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/2718249a-6185-45ea-91f4-5ce466dc1ba3.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Honed to Perfection",
+      "description": "Fully upgrade a weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/0cfcb425-f3c7-4516-9e2b-b7d189fd001b.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Rune Novice",
+      "description": "Place a rune in a socket for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/fa644401-aab5-4af9-b031-e0b58662b707.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Rune Master",
+      "description": "Fully socket a 3-rune weapon or shield.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/f3cb1830-8a9c-4baf-be31-b256babadd20.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Carving Out Victory",
+      "description": "Fully upgrade the Umbral lamp.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/685bef36-fa94-4790-a84d-291f7f6799a5.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Utmost Insight",
+      "description": "Fully socket the Umbral lamp with Umbral Eyes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/788dc0e3-171e-495e-a765-8df0db91cd2d.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Comrades",
+      "description": "Beckon a co-op partner.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/7c86a458-0509-4546-9900-9ffff254b006.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Shared Triumph",
+      "description": "Defeat a boss alongside a co-op partner.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/e4695f71-6d96-4fa2-8778-b7cd67b6adb9.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Vengeance for the Fallen",
+      "description": "Avenge a fallen lampbearer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/2d7ba5db-9b41-4a75-92e1-74b7b491a46b.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "No Mercy",
+      "description": "Defeat another player in PVP.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/d591ebee-fdb0-4580-b7b3-2a610e0c47e6.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Infernal Offerings",
+      "description": "Donate a total of 10 Severed Hands.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/c8b00a02-d49e-48fa-a3e9-2e4efc06d71a.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 24,
+      "name": "Radiant Offerings",
+      "description": "Donate a total of 10 Pilfered Coins.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/5bb0e258-e484-4c94-9cbc-b4e7e1236af4.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 25,
+      "name": "Umbral Offerings",
+      "description": "Donate a total of 10 Plucked Eyeballs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/93206a47-eb96-4eb8-aa45-35bcc4a93aa1.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 26,
+      "name": "Shades of Violence",
+      "description": "Apply a tinct to a piece of gear.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/63221c4d-fa4c-42c7-a177-609b79789764.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Rise and Fall",
+      "description": "Defeat Pieta, She of Blessed Renewal.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/7e3928cf-655c-4c07-84db-31c9c701931e.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Together in Death",
+      "description": "Defeat the Congregator of Flesh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/bac3ecba-60ca-4c24-9910-14d54d7e5a28.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Burying the Past",
+      "description": "Defeat the Hushed Saint.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/43aed262-02aa-4193-a97a-49a604677d02.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Unwanted",
+      "description": "Defeat the Spurned Progeny.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/658a371e-5161-4ec9-b8e1-0421eab0d512.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Unbroken to the End",
+      "description": "Defeat the Unbroken Promise.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/6a63654e-d9e0-418a-a419-e52a0a3901e8.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Wings of Grief",
+      "description": "Defeat the Hollow Crow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/2ebd947d-54f6-4eea-b98c-a938d5d2b7dd.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Twin Faces of Sin",
+      "description": "Defeat Reinhold the Immured.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/e2231c16-8ae6-48c4-94ae-af550ca46d32.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Judgement",
+      "description": "Defeat Judge Cleric, the Radiant Sentinel.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/fc3c333c-3030-4b57-8d33-0cfb893117ff.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Hunt's End",
+      "description": "Defeat the Lightreaper.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/a7d1294c-8eea-4138-8f6d-939a8d63563c.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "The King is Dead",
+      "description": "Defeat the Sundered Monarch.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/9d985535-4064-4cf9-aaeb-03038c9636cb.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "A Hunger Sated",
+      "description": "Defeat Elianne the Starved.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/f9090fe7-077a-460e-b2e4-def2e00946cb.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Fallen",
+      "description": "Defeat Adyr, the Bereft Exile.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/7b8219fb-0184-45f1-85b6-63fca1dd7b95.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "None Shall be Spared",
+      "description": "Defeat all bosses.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/4a3fa252-c3eb-49c0-b82c-3b225ad1302d.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 40,
+      "name": "The Price of Knowledge",
+      "description": "Exacter Dunmire gains the knowledge he seeks.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/1e9fccc8-02fe-450f-a6a8-03da23cfd52b.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "Part of the Divine",
+      "description": "Damarose the Marked receives her divine reward.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/072cc42c-3132-42ff-ada6-e28ea81c097b.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Travels Resumed",
+      "description": "Sparky is liberated.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/ea0c29c6-da83-44a0-9e7a-5fc167b38f49.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Moving On",
+      "description": "Byron finds a new purpose.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/a9080c4d-f940-43eb-8435-34841d2737b0.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Hero Worship",
+      "description": "Drustan's faith in his brother remains steadfast.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/5b44e4ba-dbe7-4b2b-b74e-6dd9c1947947.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "Antanas' Legacy",
+      "description": "The value of Andreas of Ebb's friendship is made clear.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/87808749-3e26-453f-85ff-fb7ad82ae5ae.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Faithful",
+      "description": "Stomund, Captain of the Fidelis is greeted at the Empyrean.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/b3ec02d1-1da4-4aec-8d59-b513eeaf350c.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Without Purpose",
+      "description": "Thehk-Ihir leaves Mournstead.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/843c2d1b-53ec-4137-acbc-6a8e0929cd49.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "A Queen's Rest",
+      "description": "Sophesia bestows a final favour.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/433d53b3-b890-4e22-a396-ed927049db59.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "The Last Step",
+      "description": "The Iron Wayfarer's journey finally ends.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/053b96f9-4afa-4013-bd72-25ba9fb989a8.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "Vengeful Reflection",
+      "description": "An Umbral imprint of Isaac faces the Lightreaper.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/6f8fb6ba-7edd-45de-98e8-8c9af2d93c4c.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "Lord of the Risen",
+      "description": "Reach the Adyr ending.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/1b941557-ade6-470e-bdec-29d3c51fda6a.png"
+    },
+    {
+      "trophyId": 52,
+      "name": "In Light we Walk",
+      "description": "Reach the Radiant ending.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/e1c047c6-adda-4c57-b54e-5d14c71e8389.png"
+    },
+    {
+      "trophyId": 53,
+      "name": "Back to the Void",
+      "description": "Reach the Umbral ending.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/69c8e553-9fba-444e-9d31-ee89c7f71c6c.png"
+    },
+    {
+      "trophyId": 54,
+      "name": "A Shadow Dispelled",
+      "description": "Defeat the Scarlet Shadow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/3231d52d-152a-4ff3-abca-68b8b267c021.png"
+    },
+    {
+      "trophyId": 55,
+      "name": "Essence of Death",
+      "description": "Defeat an enemy with an Umbral finisher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/90088fb9-22c7-4a9d-a424-06447c36730d.png"
+    },
+    {
+      "trophyId": 56,
+      "name": "Thriving in Darkness",
+      "description": "Use a Vestige Seed.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/1067d6b6-aa89-48b5-a4cf-8cf326987421.png"
+    },
+    {
+      "trophyId": 57,
+      "name": "Seasoned",
+      "description": "Reach Level 100.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/e8d95c46-400f-410d-a50c-335750e06315.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 58,
+      "name": "Wayfarer",
+      "description": "Visit all of the areas in the game.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/c4bb561c-e043-4dcd-b98d-5b93de15fece.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 59,
+      "name": "The Past Shapes the Present",
+      "description": "Offer Molhu the Bowl of Revelations.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/1e0e37ce-7059-461b-9d39-e0a9ed2c8bee.png"
+    },
+    {
+      "trophyId": 60,
+      "name": "Lingering Moments",
+      "description": "View all Umbral stigmas.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/5f9e3048-e463-4002-a60f-51a2597c14fe.png"
+    },
+    {
+      "trophyId": 61,
+      "name": "A Rest Among the Dead",
+      "description": "Reach the Skyrest Bridge interior.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/04ab1833-952b-4828-a038-28a1e89c052f.png"
+    },
+    {
+      "trophyId": 62,
+      "name": "A Trace of Venom",
+      "description": "Kukajin concludes her business in Mournstead.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/28bae9d9-d3e1-402a-adb7-88fcb547ead1.png"
+    },
+    {
+      "trophyId": 63,
+      "name": "Fickle Fortune",
+      "description": "Reach an ending with the Pre-upgraded Weapons and Random Loot modifiers enabled.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/cd466a1d-f54b-4615-843d-2accef90fdf1.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 64,
+      "name": "Inefficient Medicine",
+      "description": "Reach an ending with the Ironman and Withered Health modifiers enabled.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/87e18ae0-0608-4818-8118-89e716fe820a.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 65,
+      "name": "Trail of the Dead",
+      "description": "Reach an ending with the Random Enemies and Withered Health modifiers enabled.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/d0176d89-3159-4737-8157-c9a496b2aa45.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 66,
+      "name": "Making Do",
+      "description": "Reach an ending with the Withered Health and the Random Loot modifiers enabled.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/9a596622-c258-45b5-97e6-679a38b13557.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 67,
+      "name": "Come What May",
+      "description": "Reach an ending with the Random Loot and Random Enemies modifiers enabled.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/b83085c4-8c68-46e5-801a-2802cac5422d.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 68,
+      "name": "A Gruelling Journey",
+      "description": "Reach an ending with the Tremendous Vestige Decay and Ironman modifiers enabled.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/34d68cbf-63cf-4c6c-93d1-4643f42ea6f7.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 69,
+      "name": "Lord of Slaughter",
+      "description": "Reach an ending with the Ironman and Enemy Density modifiers enabled.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/a9d499a4-2c79-4101-a790-02dbb9750304.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 70,
+      "name": "Indomitable",
+      "description": "Reach an ending with Random Enemies and Loot, Enemy Density, Tremendous Vestige Decay modifiers on.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/d0f990ff-afda-4829-ba04-6113dadf907e.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 71,
+      "name": "Altered Prospects",
+      "description": "Start a new game with a modifier enabled.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/7dc0a4b5-d351-4329-a4e3-b3f277ed1710.png",
+      "dlcGroup": "Master of Fate"
+    },
+    {
+      "trophyId": 72,
+      "name": "The Worm Stirs",
+      "description": "Defeat Elianne the Starved on Veteran Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/9775edfd-e05d-4a48-86bb-3b557f5b90c7.png",
+      "dlcGroup": "Conqueror of Hardships"
+    },
+    {
+      "trophyId": 73,
+      "name": "Promise Kept",
+      "description": "Defeat the Unbroken Promise on Veteran Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/5caca499-1941-4e07-8a66-16fbfce0de52.png",
+      "dlcGroup": "Conqueror of Hardships"
+    },
+    {
+      "trophyId": 74,
+      "name": "Brought Low",
+      "description": "Defeat the Bringer Trio (Bringer of Stillness, Bringer of Silence and Bringer of Nullity) in the Cistern on Veteran Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/19028d4c-78a5-4ede-a5b2-412d43120e96.png",
+      "dlcGroup": "Conqueror of Hardships"
+    },
+    {
+      "trophyId": 75,
+      "name": "Adyr's Chosen",
+      "description": "Defeat General Engstrom on Veteran Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/a29faae6-5a09-494f-9983-26ab2cf21821.png",
+      "dlcGroup": "Conqueror of Hardships"
+    },
+    {
+      "trophyId": 76,
+      "name": "Conqueror of Hardships",
+      "description": "Reach an ending on Veteran Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24397_00/48721daf-205f-4aa8-82d0-98fecce865ad.png",
+      "dlcGroup": "Conqueror of Hardships"
+    }
+  ]
+}

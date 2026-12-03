@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "game": "The Surge",
+  "gameId": "thesurge",
+  "commId": "NPWR10860_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR10860_00",
+      "titleId": "CUSA04733_00",
+      "conceptId": 216542
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA04849_00/3/i_4bce5659b79c34f3c1d110314c8a54bcbcd128d23f2576279d3a9cb76d472206/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Surge",
+      "description": "Unlock all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/A66596644A7423FF49EFAF8ED332AE31FE053A36.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "P.A.X",
+      "description": "Defeated the Pacification Automaton X",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/05BF6E86B9571CE167F47E5478A82B7B60CC7097.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Firebug",
+      "description": "Defeated the LU-74 \"Firebug\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/23606651DFEB1DAF1D070A87A704B0E9EBFE3FB0.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Big Sister",
+      "description": "Defeated the Big SISTER 1/3",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F7545F03FDD10F58554CC0AD18292415E04F5A85.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Black Cerberus",
+      "description": "Defeated the security chief of Echelon 9",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/FE264B4A1D89B072E8302D3CC884F6041E86C241.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Brave New World",
+      "description": "Finish the game without corrupting the Utopia protocols",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/8113F48CC9A2A5F49AD07B0B5411A7D967E0D4B1.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "For the Good of Mankind",
+      "description": "Finish the game after corrupting the Utopia protocols",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/5FA32AC8C8CCBEDE0F7C981825862E8351654AFF.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "I'll Be Back",
+      "description": "Died for the first time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/96DB05862397404E5EB97DA78CD78E854B77C3E2.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "On My Own Two Feet",
+      "description": "Acquired your personal CREO Exo-Rig",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/4C095FA3AD0B7C0AE6DC466AE8023831E6A46543.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Sorry, I Dropped This",
+      "description": "Found your lost Tech Scrap after dying",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/89D59B7C45815732F2E2E721AF05D804906D4C53.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Hey Listen",
+      "description": "Acquired your personal CREO companion drone",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F3BC02F50710CD99A4097612DE5C278A8CA200E4.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "CREO Killed the Video Star",
+      "description": "Met Don Hackett",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/ECE465B33603027EA38F945AF6F9EC2DF5F3F8AB.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Gear Up",
+      "description": "Enhanced your Exo-Rig for the first time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F696A331B2295E2F99E9AAAB16C384F95F486867.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Watchman",
+      "description": "Received the security upgrade for your Exo-Rig",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F6E4DDC7E5F7495575C65ED69787A0D8FE655841.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Who's in Charge Here?",
+      "description": "Found the Board",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/C8C5E22B46FDC60A8F77FCD1809454F51EBDA31B.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Turing Test",
+      "description": "Met Sally in person",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/310B05C0EBEFE92A0CAAD537372F799810DAAFF6.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "It Lives! It Sniffs! It Conquers!",
+      "description": "Acquired the Iron Maus gear",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/E9B5CAC2AA9B6DEC6EBC8350ABC54878631392AB.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Sunglasses at Night",
+      "description": "Found yourself some sunglasses",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/244085589E5274C968DB7DBF6F576E1267095F51.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Pusher Man",
+      "description": "Helped someone refill their supply of medicine",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/B7A089A0C691511EBFEFEC40CFF69C1B4EDC549C.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Melting Down",
+      "description": "Defeat all five smelting machines",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/799834C067753DA5C5AFE86385031A1F3C3F62AF.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Repeat Customer",
+      "description": "Gave Jo Tech Scrap three times",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/02855EAD0409CA8DB4D94C12DEBA0E27E715EC72.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Shall Not Pass",
+      "description": "Defeated the guard at the NUCLEUS elevator",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/3A2F0EF2B68D5DC6190C9068CD320FFF6E186BFC.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Right Tool for the Job",
+      "description": "Upgraded a weapon using the Nano Core crafting component",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F766C4810166837D1EA7E8F14A1AF98EC65096ED.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Man of Steel",
+      "description": "Upgraded a full gear set using the Nano Core crafting component",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/2547C79C199A6E00C79BC631D55311C8B5B9B78F.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Core Power",
+      "description": "Reach a Core Power of 80",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/33534B335EED46BD3F152D3FA9D8F605FC055698.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Duty-Bound",
+      "description": "Accompanied a lost soul on her quest to find herself",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/2E5212FED3A1DC28CB928782661B93CCD825AB3F.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Ghost in the Machine",
+      "description": "Accompanied a father and his little daughter on their way through the facility",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/7A856136B2E859B1DB815FB819340340258F11AE.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Follow the White Rabbit",
+      "description": "Found all of Mallory's audio logs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/D1003D13A67FBDF0A0E65932CAB6D3AA5A108A2C.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "First Day on the Job",
+      "description": "Acquired your selected job gear",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/6D6986F14900B499F0824DBB0D60D3FDEE6B90BA.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Liberation",
+      "description": "Found all audio logs about the infamous \"Liberator\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/A1F4053F402538BBF6AD662EFC274CF022A983DA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Raging Drones",
+      "description": "Found all audio logs from and about Ferguson",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/CFF2D6935CC936BD8BC8E9A0C1D5C3BA2EABC114.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Evolution Theory",
+      "description": "Found all of Dr. Murphy's audio logs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/9F7874F8C74CC78B4C008F2F3614188CDFCC8C58.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Butcher's Bill",
+      "description": "Cut each limb from human enemies at least once",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/8F721743120531EFDD3CDB631E0D9847C76A096C.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Jack of All Trades",
+      "description": "Reach level 5 weapon proficiency in each of the weapon types",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/8FB29706F96F0043856BFA0C4AFF53F22ACA4A76.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Most Wanted",
+      "description": "Provoked and defeated the security forces in Central Production B",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/1FCA56201FE1349676C1E9629ECD19C1D3062F31.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Infidel",
+      "description": "Defeated the vending machine cult",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/A90CE95FC73EC93CD30625EC3C08EC8E4606B1E7.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "It's Blue Light",
+      "description": "Killed an enemy in a dark zone using the ASTir SpecterBite",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/22B28D34E61032339E1B3CA340B1E45D18FECD46.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "I Choose You",
+      "description": "Found a BOTECS Power Core for your companion drone",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/6183FA6AF3EF8C16591D967FFA153792E0D0E772.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Homo Machinalis",
+      "description": "Killed Barrett after his transformation into Homo Machinalis",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/45EFAB49EE7765C0552110BFB2BE404EA321F74E.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Was That Yours?",
+      "description": "Defeated a boss with its own weapon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/1F71309A4DD2E3F5D239BE4D318CC685511E6B91.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Guard Dog",
+      "description": "Acquired the complete Black Cerberus gear and the MG Judge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/1D55FC559DE3AD390462E1C9B675F19493F9BC3A.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Nothing to Lose",
+      "description": "Carried more than 50,000 Tech Scrap",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/95E51DA1951AC0C1843D571BE1D400C19E6FA752.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Overconfident",
+      "description": "Defeated a boss while carrying at least 20,000 Tech Scrap",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/43EC91EEE1F1112B67D762C440166012DE749F00.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "GOLIATH",
+      "description": "Acquire a full set of GOLIATH gear",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/9DAAA803DE30B9F9075E70AF278019587722A75D.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "OPERATOR",
+      "description": "Acquire a full set of OPERATOR gear",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/79E6DBF8D2554FBC70C53E92019A76F37DA385B6.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "SENTINEL",
+      "description": "Acquire a full set of SENTINEL gear",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/DE10FCA2F76A0FCBDFE66A96CE2E93152B80BAA3.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Sniffing Around",
+      "description": "Completed your Iron Maus comic collection",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/CEFDD406AB5D39F86B851102F799986D2CAC2CA6.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Squad Chief Helvig",
+      "description": "Defeated S&R Squad Chief Helvig",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/4204BD341210C327A39A965F56E34C00699B777C.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 48,
+      "name": "Carbon Cat",
+      "description": "Defeated Carbon Cat",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/4C0BD5161278B4C074FB358E6E43FE686267DD54.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 49,
+      "name": "Carbon Cat vs Iron Maus",
+      "description": "Defeated Carbon Cat as Iron Maus",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/668EF5ABDFA8B117697B5CAC6861A9FCE88A761D.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 50,
+      "name": "Dress Up",
+      "description": "Collected and crafted all 4 mascot heads",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/B8DE5E38D37431324DA31936A2E0DDE942F45D86.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 51,
+      "name": "New Gear",
+      "description": "Crafted all gear sets found in CREO World",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/A53BE9C12390AF52F4D00FF88DFA27D42490BE6D.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 52,
+      "name": "No More Marching",
+      "description": "Killed all the mascots of the Popcorn Parade",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/984B2A50A670904A60F9C98322BE7EF3B518E041.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 53,
+      "name": "Good Listener",
+      "description": "Collected all audio logs found in CREO World",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/D6970F311053EDA4D1E62E0449E800D4074E32D1.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 54,
+      "name": "Rusty Rat",
+      "description": "Saved Rusty Rat",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/C820E6D2D99D3B8413B83818EA0CE475FE842DF3.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 55,
+      "name": "3-2-1",
+      "description": "Unlocked the Rusty Spring Tower",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F92B70E48946D641BF79A4B481D60ED6CE786B8B.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 56,
+      "name": "Is This Real Life?",
+      "description": "Survived rebooting the network in the Project Resolve Center",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/E3F49FA817A165A3188E67F74A6E40A1CF0D42B2.PNG",
+      "dlcGroup": "A Walk in the Park"
+    },
+    {
+      "trophyId": 57,
+      "name": "One-Armed Bandit",
+      "description": "Cut 42 arms in the Testing Chamber",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/93FE46762CB6DB0549914358CF705A812453DED5.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 58,
+      "name": "Modus Operandi",
+      "description": "Finished an episode with the 4 hardest modifiers turned on",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/C671B09CB4B3367F6A086C0A7E4D73D374C4B1F3.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 59,
+      "name": "Episodic",
+      "description": "Finished every episode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/8EAE0E1B33694B169604E08E80FDC1D71256A49D.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 60,
+      "name": "Suited and Booted",
+      "description": "Crafted all Frontier Gear sets",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/C831EA81FF91ED109366DAEC0DFEDF5C511B5227.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 61,
+      "name": "Tools of War",
+      "description": "Collected all Frontier Weapons",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/F2B24F14BD8DD855206627082B419C8B1DAD309D.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 62,
+      "name": "Bling-Bling",
+      "description": "Acquire all Frontier Gear Western Attire",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/96E776275FEF4A9BA00C6BB28CD884B4EBF5FABA.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 63,
+      "name": "End of Transmission",
+      "description": "Turned off Rischboter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/20A69060CA5B47C766E32AAB159B63340C8256C8.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 64,
+      "name": "Gramophone Enthusiast",
+      "description": "Collected all 7 audiologs found in the Testing Chamber",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/2011AC4DF2A9BDF97029AD75DA09E3C7F23D3697.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 65,
+      "name": "Desecration",
+      "description": "Destroyed all graves in \"Frontier Crypt\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/75F9B96596FF8D11F0E9DDBEBAF63F2356F94DEE.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    },
+    {
+      "trophyId": 66,
+      "name": "Risk Assessment",
+      "description": "Finished an episode with at least 1 modifier turned on",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10860_00_00CB0E6CC226FA809B3D90A9A653AF846AEFA9EBAE/96C1C5B874251253D0469A0A1FA3C3485D8B3746.PNG",
+      "dlcGroup": "The Good, the Bad and the Augmented"
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "game": "MONOPOLY FAMILY FUN PACK",
+  "gameId": "monopolyfamilyfunpack",
+  "commId": "NPWR07054_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR07054_00",
+      "titleId": "CUSA01317_00",
+      "conceptId": 215408
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01337_00/2/i_d68ac12d0ec29365223ab12b8d117198d4cc20cd99ab35fd737ab109957a847c/i/icon0_01.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Good Start",
+      "description": "Own your first property (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/B0ABFE6BA1748DC607892A643924F04C213EA740.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Investor",
+      "description": "Build your first house (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/31627B61F8714D1BA348E7FA7F9F8944DD43325D.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "VIP",
+      "description": "Build your first hotel (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/7173E91CBFDE7D1E2EF6B11BEA11FC536B3B1329.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Pole Position",
+      "description": "Be the first player to start (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/354EC4502FA32900494AB89844CC985D05E425E4.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Lucky Draw",
+      "description": "Get more than 100 thanks to a card (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/5BDC31BE82D6E66C341F3C414FE407D7A5BEEAAC.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Business Master",
+      "description": "Complete two color sets in one trade (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/BCE21A4FBEC3F2F5313F8AE09D44AAD00CE20975.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Out of Stock",
+      "description": "See the bank run out of houses (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/1D4569D3E9FAD9F175A65E0C790F473B12CA09DE.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Collector",
+      "description": "Get one property of each color (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/5C73055454D9CE7C0AC4DF1345C17E80DF61A733.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Champion",
+      "description": "Win a 6-player game (in local multiplayer) (MONOPOLY PLUS)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/C7EEE194DF027C4BCE5495EBC685C0EFC26A3143.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Great Income",
+      "description": "Collect a rent payment of more than 700 (MONOPOLY PLUS)",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/9F38A71CAA433E88613AB4D00233DCA1E4CA9D4C.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "More cards!",
+      "description": "Play three \"Pass Go\" cards in a single turn (MONOPOLY DEAL)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/B803661141F3267CA1BF280C1FA8AFE410C6CFC3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "In a hurry",
+      "description": "Be the first to have a full set (MONOPOLY DEAL)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/CA8E060A18CCD849D72DFC77267EB8C1909FDD59.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "My properties!!!",
+      "description": "Never pay with properties during the game (MONOPOLY DEAL)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/084552F4BD16FA696751E51D2EBC3931B120EA5A.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Gimme money",
+      "description": "Use 5 \"Rent\" cards during a game (MONOPOLY DEAL)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/EBFC1690BA454B9DDFC4E9DF7C13DF126603E50A.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Final no",
+      "description": "Counter a \"Just Say No\" with a \"Just Say No\" card (MONOPOLY DEAL)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07054_00_00B23F830618BA2CD6108F1077BCD7E34D2873AEFF/0CA162FE9DE0FF4B9D5A1D9EDB202F03AF779B98.PNG"
+    }
+  ]
+}

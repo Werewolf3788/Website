@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "game": "Hogwarts Legacy",
+  "gameId": "hogwartslegacy",
+  "commId": "NPWR21175_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21175_00",
+      "titleId": "PPSA01593_00",
+      "conceptId": 232447
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202208/0921/dR9KJAKDW2izPbptHQbh3rnj.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Trophy Triumph",
+      "description": "Obtain all other trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/208a0211-d906-406d-9102-b25852ec8f1c.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "The Sort Who Makes an Entrance",
+      "description": "Complete the introduction and finish the Sorting Ceremony",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/53512b8d-6ca8-4e3a-9aa6-5225a6ab6f88.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Toast of the Town",
+      "description": "Find the Map Chamber as a Slytherin",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/78121095-15dd-4b9b-a83d-f53eeebb59a1.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "The Auror's Apprentice",
+      "description": "Find the Map Chamber as a Hufflepuff",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/9d423af7-43aa-4382-806f-8bb7756501ed.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Gryffindor in the Graveyard",
+      "description": "Find the Map Chamber as a Gryffindor",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/0ef2602a-42a6-4fd5-a71a-8212417c78b4.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "The Wise Owl",
+      "description": "Find the Map Chamber as a Ravenclaw",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/2947acef-6ad6-40e3-aa03-1f46133aa37a.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "First Class Student",
+      "description": "Attend your first class",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/1d8d17cc-2dd1-42ec-a2ab-aa9291054c91.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Troll with the Punches",
+      "description": "Survive the troll attack on Hogsmeade",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/b9542fbb-50e1-4ccf-b6e0-700d3bfbec3f.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "That's a Keeper",
+      "description": "Meet Charles Rookwood in the Map Chamber",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/5534ad05-af1a-4448-8b57-2c3b1cd805c2.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Rising From the Ashes",
+      "description": "Rescue the phoenix",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/3a113b24-efd4-48f5-9e1e-79d5c616957e.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Grappling with a Graphorn",
+      "description": "Subdue the Lord of the Shore",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/31c05208-6546-4bc1-a78c-c3ceb0de97aa.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "The One Who Mastered Memories",
+      "description": "View all Pensieve memories",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/887b503f-62f8-43ab-a63b-a41fc7c9aecc.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Hallowed Hero",
+      "description": "Wield a Deathly Hallow",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/391b55f6-1c34-48af-b54e-ef68c2d655c3.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Hero of Hogwarts",
+      "description": "Defeat Ranrok",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/0d9a5504-5cb5-4c56-81a1-7d1b72efff02.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "The Seeker of Knowledge",
+      "description": "Win the House Cup",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/0f784257-4426-4298-8d88-fa6bd5fb34e9.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Avenging Gazelle",
+      "description": "Complete Natsai Onai's relationship line",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/7f4c84d5-4117-4839-b690-5c2ecf81191d.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Defender of Dragons",
+      "description": "Save a dragon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/3e0172b8-7412-44b6-a9d8-b9c912de539e.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Beast Friends",
+      "description": "Complete Poppy Sweeting's relationship line",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/30270fda-ed1e-45a6-aa8f-1088d7f3a7ea.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "A Sallow Grave",
+      "description": "Complete Sebastian Sallow's relationship line",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/c27bca31-3a31-4daf-b044-62a81263e2c6.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Flight the Good Flight",
+      "description": "Beat Imelda's time in all broom races",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/c5d53615-25fa-4b3c-a3d3-ce818cc0ac14.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 20,
+      "name": "The Good Samaritan",
+      "description": "Complete all side quests",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/17726ea3-9e3b-4b1e-872d-7016fb1facc9.png",
+      "targetValue": 57
+    },
+    {
+      "trophyId": 21,
+      "name": "Challenge Accepted",
+      "description": "Complete all tiers of a challenge",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/3d19fb5c-25b9-49c2-a174-6d3fc9cf7ccd.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Collector's Edition",
+      "description": "Complete all collections",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/c190de30-d1a5-4cec-9f4b-b4b4b1dfbdc1.png",
+      "targetValue": 603
+    },
+    {
+      "trophyId": 23,
+      "name": "A Keen Sense of Spell",
+      "description": "Invoke Ancient Magic for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/45a9cd8b-a17d-4e2e-aee5-00a6c9f663f7.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Loom for Improvement",
+      "description": "Upgrade a piece of gear",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/36f828f5-a91f-4585-9ec8-20c78fcb7eed.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "The Root of the Problem",
+      "description": "Stun 10 different enemies using a Mandrake",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/84fa7afb-fbb6-4b8f-a7b9-5d5c730dce78.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 26,
+      "name": "The Nature of the Beast",
+      "description": "Breed every type of beast",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/e006229b-c77f-46ad-a5e7-945b273eb92a.png",
+      "targetValue": 12
+    },
+    {
+      "trophyId": 27,
+      "name": "Going Through the Potions",
+      "description": "Brew every type of potion",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/e1783f25-493d-468e-bc4e-8e08e0fa4da5.png",
+      "targetValue": 6
+    },
+    {
+      "trophyId": 28,
+      "name": "Put Down Roots",
+      "description": "Grow every type of plant",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/68125b88-41b2-4f91-a87d-f1b61f55be79.png",
+      "targetValue": 8
+    },
+    {
+      "trophyId": 29,
+      "name": "Third Time's a Charm",
+      "description": "Upgrade a piece of gear 3 times",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/de29cb62-04db-4d01-a184-426749ec2b61.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "A Talent for Spending",
+      "description": "Spend 5 Talent Points",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/37762f52-fd4f-4bde-ab27-905b4793009a.png",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 31,
+      "name": "Savvy Spender",
+      "description": "Spend all Talent Points",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/10f99115-a55a-472b-8054-801c3c2a686d.png",
+      "targetValue": 36
+    },
+    {
+      "trophyId": 32,
+      "name": "Room with a View",
+      "description": "Reach the highest point in the castle, the Headmaster's upper study",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/6b702574-baee-48ea-940e-389da23b7ee3.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Spilled Milk",
+      "description": "Use Flipendo ten times – to tip one cow or several",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/798cbc08-16e3-4acd-a84d-c218c070f668.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 34,
+      "name": "Floo Around the World",
+      "description": "Unlock all Floo Flames",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/065c5d67-7db5-4398-861d-e3505b44295b.png",
+      "targetValue": 83
+    },
+    {
+      "trophyId": 35,
+      "name": "Followed the Butterflies",
+      "description": "Follow butterflies to a treasure",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/5442a133-6a1f-4c30-ab0c-631053d3e9a8.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Rise to the Challenges",
+      "description": "Defeat enemies in all battle arenas",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/b6ab3369-813c-492d-b7fd-d1737f1410e3.png",
+      "targetValue": 2
+    },
+    {
+      "trophyId": 37,
+      "name": "Merlin's Beard!",
+      "description": "Complete all Merlin Trials",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/66d5b502-e94b-4586-a549-d3d4ed9bb832.png",
+      "targetValue": 95
+    },
+    {
+      "trophyId": 38,
+      "name": "The Intrepid Explorer",
+      "description": "Discover all cairn dungeons",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/00821eaa-5edc-49c4-b64a-82baf198940a.png",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 39,
+      "name": "Coasting Along",
+      "description": "Visit Poidsear Coast",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/0c49b6f7-7b43-483e-8b79-bd3c2ee16850.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Demiguise Dread",
+      "description": "Find all Demiguise statues",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/20f858ed-fe08-491d-b580-e49d6b18c024.png",
+      "targetValue": 33
+    },
+    {
+      "trophyId": 41,
+      "name": "The Ends Petrify the Means",
+      "description": "Defeat a total of fifty enemies using Petrificus Totalus",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/108ed418-69b7-41bc-befd-cac6e672112e.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 42,
+      "name": "Raising Expectations",
+      "description": "Reach a combo of 100",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/39b55de6-a507-445c-90f3-337c69d33c15.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Finishing Touches",
+      "description": "Use Ancient Magic on every enemy in the game",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/298ffef6-e240-48f4-8c29-af510f5a422f.png",
+      "targetValue": 34
+    },
+    {
+      "trophyId": 44,
+      "name": "The Spell Master",
+      "description": "Learn all spells",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/14d88eb2-897f-45d3-99c9-8c6824eb54ce.png",
+      "targetValue": 26
+    },
+    {
+      "trophyId": 45,
+      "name": "A Forte for Achievement",
+      "description": "Reach Level 40",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21175_00/477ccf20-6dc2-44b4-a13b-cbcaa0e54536.png"
+    }
+  ]
+}

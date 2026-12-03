@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "game": "Return to Moria",
+  "gameId": "returntomoria",
+  "commId": "NPWR38263_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR38263_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/4609ffe6-02cd-4532-b74e-52e0a13f3074.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Decorated",
+      "description": "Unlock every Trophy!",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/ade8391f-f7b4-4cad-8aae-4e14b97ac904.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Speak Friend",
+      "description": "Discover the Elven Quarter",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/5fc409e9-850f-48f1-bd18-6e2a996f1c95.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Delving Onward",
+      "description": "Enter the Mines of Moria",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/34a009d8-58c3-40fc-8869-335087ae45c3.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "To the Mountain's Roots",
+      "description": "Enter the Lower Deeps",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/a65fb0ed-f583-4738-af40-9b3dd5c1198a.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Remains To Be Seen",
+      "description": "Enter the Tomb",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/9db092dd-dfbd-4d94-80ab-7df3850eb2f5.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Risk a Little Real Light",
+      "description": "Enter Dwarrowdelf",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/e60039a4-7071-4afd-85c8-d9b5de16188f.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "A Memory of this Place",
+      "description": "Enter the Highway",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/8734fa66-681a-44a3-94e8-ec402678801c.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Caradhras The Cruel",
+      "description": "Enter the Angry Caverns",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/5c25c12f-dfd1-4e69-8b29-b5a7a6e9a7a4.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Line of Azog, Ended",
+      "description": "Defeat Bolgakh",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/9e9fb218-a931-41dc-bd07-4025ac54212e.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "False King, Deposed",
+      "description": "Defeat the Troll King",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/96ef8fb3-0db3-40e7-8d28-4599f5d1fbf1.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Darkness Is Passing",
+      "description": "Defeat the Shadow Dragon",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/899a9784-ea3c-47b3-b2c2-af8c208ae170.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Baruk Khazâd!",
+      "description": "Reforge Durin’s Axe",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/b09252fa-12ad-4a66-93bd-45040e935eb0.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Shadow's Bane",
+      "description": "Craft the Dragon Spear",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/6f22b5f0-50c9-40b7-8e1d-4c45d26aa031.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Miner's Helper",
+      "description": "Craft a Steel Pickaxe",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/c4123a23-a426-4313-adba-007cdf96c415.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Suit Up",
+      "description": "Craft a full set of Iron Hills armor",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/8f2bb215-0b0d-4865-ad5e-14fbc2b70cb5.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Covered Head to Toe",
+      "description": "Craft a full set of Erebor armor",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/e96ca694-0b85-4ae8-b632-fcdbe02f92c6.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Decked Out",
+      "description": "Craft a full set of Belegost armor",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/1381df1f-d25c-4b9f-b712-f33cac470aed.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Guarded from Despair",
+      "description": "Craft a full set of Durin armor",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/a94ec7f8-8a8d-4e1b-ab69-0caa4d343584.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Battering Ram",
+      "description": "Craft a full set of Khazad armor",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/87ca660d-2661-415a-88c7-f3425f957ab4.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "True-silver",
+      "description": "Craft a full set of Mithril armor",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/fe32c2eb-62db-4bbd-8933-d33bc959e8ec.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Westgate Weaponcraft",
+      "description": "Craft all the weapons of the Western Slopes",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/29a84fb7-0ff2-49b4-8180-2f913f601744.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Deeps Weaponcraft",
+      "description": "Craft all the weapons of the Deeps",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/ba720ccf-881f-49e7-966d-1dc1bdc9a246.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Dimrill Weaponcraft",
+      "description": "Craft all the weapons of the East Slopes",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/3f7f03c6-b8a1-4fec-9a41-6af73c21f805.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Eregion Weaponcraft",
+      "description": "Craft a full Elven set",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/f69de57a-1ac3-4ea3-8dba-c81001056822.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Hard-headed",
+      "description": "Craft all the rare Helms",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/dfb39bcf-bf64-49ec-834d-310af05f9f54.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Shielded",
+      "description": "Craft all the rare Shields",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/ce143e9d-c5dd-4cda-b89d-e6847c3daab7.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Master of All Trades",
+      "description": "Craft all the Dwarven Masterworks",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/0a821f43-a1f5-4e7b-b936-10ff31b646bc.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "We're Gonna Need More Mugs",
+      "description": "Craft a full set of Brews",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38263_00/e6dd5cc1-5e45-4051-b238-062082c806f9.png"
+    }
+  ]
+}

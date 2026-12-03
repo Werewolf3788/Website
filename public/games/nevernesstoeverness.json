@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "game": "Neverness to Everness",
+  "gameId": "nevernesstoeverness",
+  "commId": "NPWR51218_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR51218_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/0ca364c4-8c31-4e6d-b058-ced0b4c94332.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Normal is an Anomaly",
+      "description": "Obtain all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/0ca364c4-8c31-4e6d-b058-ced0b4c94332.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Variation Movement",
+      "description": "Use Skill *300.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/d1fcdad5-39d4-46dc-b56d-49e1ea9fab85.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Affinity Master",
+      "description": "Reach Affinity Level 10 with 5 Characters Total.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/efb92f9d-91c8-4faf-b055-cdfc0dd3f002.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "It said go for it!",
+      "description": "Defeat enemies with Ultimate *500.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/5593c1d8-0fe4-4300-889d-5cce2f62fb04.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Lone Signal",
+      "description": "Complete Anomaly Commission: Deep Blue Sorrow.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/77b0f69b-1beb-47ef-af59-91eac2f03a58.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Fate's Echo",
+      "description": "Reach Divination Level 10.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/84fe0b9b-d2a4-428d-85bb-2d757e134599.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Free Pass",
+      "description": "Unlock a total of 5 Wertheimer Towers.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/befbc5d7-243b-4cb5-aa8d-7ee71a21627e.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "It's Snowing!",
+      "description": "Complete Questline: A Retrograde Poem for You.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/997d7661-3d69-417d-88b2-6f29a26f4954.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Limits of 8-bit",
+      "description": "Upgrade 3 Orange Console Cartridges to Level 20.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/b96dc79f-7042-4e4f-9f36-51d3c361ebd3.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Brawl IV",
+      "description": "Upgrade 1 Arc to Level 80.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/83712544-e325-4107-afa9-f7ef72c474c7.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Ultimate Anomaly Hunter IV",
+      "description": "Upgrade 1 Character to Level 80",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/ac992fb8-a70f-45cc-af54-488ecbd9efee.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Beetle Bounty",
+      "description": "Obtain a total of 10,000,000 Beetle Coins.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/490e53b7-b67e-46d8-8fa4-86421bab1bb5.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Neon Master",
+      "description": "Upgrade Life Skills 50 Times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/15437b3a-51ee-40b9-b880-4046826ce082.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Ultimate Racer",
+      "description": "Obtain 7 vehicles.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/c4b30eb7-de3d-4523-931a-b8896770ac93.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Alea Jacta Est",
+      "description": "Complete Questline: Unforeseen Yet Foretold.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/5370e3df-15a4-40de-bb2c-a34e3fa1768d.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Let's Start a Band!",
+      "description": "Complete Questline: A Legendary(?) Band's First Page.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/17ba708c-76ca-4340-9b53-03d7a9615250.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Hit Me!",
+      "description": "Open 50 \"21's Gifts.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/128bc336-49c6-4127-a8f4-b44d9cee33f4.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Beetle Coin Researcher",
+      "description": "Obtain a total of 1,000,000 Beetle Coins.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/00c2d200-111a-4dc8-9b86-fa278044abfe.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Life-Sim",
+      "description": "Upgrade Life Skills 10 Times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/536631e8-f7af-4c4c-9946-04b5f029d2cb.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Speed Above All",
+      "description": "Trigger Critical Dodge *200",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/d7c74886-93c5-451a-8b76-bd4fecc318d5.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "First Ride",
+      "description": "Obtain 1 vehicle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/b1a73273-7acf-4796-a44f-633d901b650c.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Homecoming Day",
+      "description": "Acquire your first house.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/6051f1f8-dc49-4dd5-a162-9cf8ddc8fd14.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Mhm! Mhm! Mhm!",
+      "description": "Receive 30 Nacupeda's Blessings.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/74e1a137-77d7-4db1-9160-06dd79e16de5.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Mhm? Mhm? Mhm?!",
+      "description": "Receive 30 Nacupeda's Punishments.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/08603e85-a3b1-4b63-bac4-1df508efc142.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "33729",
+      "description": "Unlock 5 ReroRero Phone Booths.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/8cb16e15-693a-4e43-9111-54a6435c7bf7.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Flip-Flopping Future",
+      "description": "Perform 10 Divinations.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/ce26e3af-a6f8-47a7-83bf-0459f70b16ff.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Rising Hunter",
+      "description": "Reach Hunter Level 25.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/575060f8-6216-460c-b1d4-badd2ea0664b.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Hyperdimensional Awakening",
+      "description": "Reach Hunter Level 35.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/3540c110-59e1-41f4-9a08-dab8a331197e.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "OG Legend",
+      "description": "Upgrade 1 Orange Console Cartridge to Level 10.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/cb09a098-6ccd-4f6d-b509-a78d99f29b6f.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Classic Clear",
+      "description": "Upgrade 1 Orange Console Module to Level 20.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/c1dffbe8-11cf-4cda-8488-78844ed68c10.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Brawl I",
+      "description": "Upgrade 1 Arc to Level 20.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/24ba6c81-2705-47c9-b028-557a03e3741e.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Brawl II",
+      "description": "Upgrade 1 Arc to Level 40.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/6f0d8deb-4f9c-43b4-859c-b69c0ce945a4.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Brawl III",
+      "description": "Upgrade 1 Arc to Level 60.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/2d087315-d1b0-427e-8806-f599ba56056c.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Ultimate Anomaly Hunter I",
+      "description": "Reach Level 20 with 1 Character.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/902e14a2-7986-496b-8f6a-b5ca3ed08a85.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Ultimate Anomaly Hunter II",
+      "description": "Reach Level 40 with 1 Character.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/fdab7a84-22c4-4127-839a-c1655a1e34c2.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Ultimate Anomaly Hunter III",
+      "description": "Reach Level 60 with 1 Character.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR51218_00/84495f8e-28d1-4180-a9bd-6cf13e5cfa3b.png"
+    }
+  ]
+}

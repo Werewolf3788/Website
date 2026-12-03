@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "game": "Among Us",
+  "gameId": "amongus",
+  "commId": "NPWR24913_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR24913_00",
+      "titleId": "PPSA03595_00",
+      "conceptId": 10002811
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/img/rnd/202107/0115/D5IIJwm65MLMPENwWzzO7rjd.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "AMONG THE GREATS",
+      "description": "Win all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/cdc7f7cb-4a26-4813-9116-81c7cd2c6360.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "A TASTE FOR IT",
+      "description": "Get your first kill",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/1c39c965-7313-472a-ba31-33f8eef5ca46.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "KILLER",
+      "description": "Get 5 total kills",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/3cf90e8d-8052-4ff9-a70e-d159e55e0515.png",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 3,
+      "name": "ASSASSIN",
+      "description": "Get 50 total kills",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/0b0f13d8-d170-419e-8541-9e97ad360441.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 4,
+      "name": "SCOURGE",
+      "description": "Get 150 total kills",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/4425982c-9215-4fad-a996-3c2d56502165.png",
+      "targetValue": 150
+    },
+    {
+      "trophyId": 5,
+      "name": "INTERN",
+      "description": "Complete 10 total tasks",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/8dcc63fe-87a7-4780-999f-cec953efc29b.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 6,
+      "name": "MANAGER",
+      "description": "Complete 100 total tasks",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/bf8f2518-b4bb-4433-8940-30db02a46216.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 7,
+      "name": "TASKMASTER",
+      "description": "Complete 500 total tasks",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/314c58fa-84f0-4119-bca5-0b111b7c6960.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "A SHIP ADRIFT",
+      "description": "Win 3 games on Skeld",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/3b3f403c-999b-4a92-ab4e-bcb14730555a.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 9,
+      "name": "CORPORATE LOCKDOWN",
+      "description": "Win 3 games on MIRA",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/2a51cf56-cb59-4db6-b0dc-bdf609d13ce7.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 10,
+      "name": "UNEARTHED",
+      "description": "Win 3 games on Polus",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/437cc65c-ea53-408e-84ea-ab99e5f5477b.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 11,
+      "name": "TOPPAT CREWMATES",
+      "description": "Win 3 games on The Airship",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/9850d77e-f867-406f-a793-c2c5d39a40e2.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 12,
+      "name": "NEVER SUSPECT A THING",
+      "description": "Win a 2 Impostor game with both Impostors alive at the end of the game.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/1e95e475-0d49-421e-913e-0ada0a9efc2a.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "A WELL-OILED MACHINE",
+      "description": "Win a game by completing all tasks as a crewmate",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/fceda067-02bd-4f8e-ab2e-100b5b5132b9.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "SABOTEUR",
+      "description": "Win a game by sabotaging a critical system as Impostor.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/86aa491b-8e32-4051-894c-9a5d2136f8de.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "SLASHER",
+      "description": "Win a game by killing all crewmates as Impostor.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/f6dbf608-0c52-415e-9f1d-4a18d0a124d5.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "SURVIVOR",
+      "description": "Survive and win a game as a crewmate",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/14783515-bfc5-4313-b8aa-1d5ab734c328.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "SMOOTH TALKER",
+      "description": "Win a game by vote as Impostor",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/49fb0066-2726-4160-ac57-7751b048875b.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "IMPOSSIBLE TASK",
+      "description": "Complete the card swipe task on your first try",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/0c3fa5db-3a60-40a5-b17a-cc1d9a07e03b.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "LIGHTS OUT",
+      "description": "Get a kill during a lights sabotage",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/99522e83-ff72-4288-b7da-626537639edf.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "WATCH ME SCAN",
+      "description": "Get killed during a medbay scan",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/b2d03547-e085-4b59-bc5a-7c31551fcf7a.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "CREWPOSTOR",
+      "description": "Fix a sabotage that you called",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/f02f22f7-3c0a-46c1-9d5d-e9fe42b7e2c3.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "H U N G E R",
+      "description": "Get 3 kills before a meeting is called",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/147b71eb-fe2c-4fc3-ac8f-018b147c43f9.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "SHERLOCK",
+      "description": "Win a game as crew with your only votes being for the Impostor",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/90ff0454-2f7c-4536-b0b1-d46d75ccb1e7.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "CIRCUMVENTER",
+      "description": "Win a game without using vents as Impostor.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/e3035bdb-04c6-434b-bbab-ce63cedfd5f7.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "HIDDEN TALENT",
+      "description": "Survive a Game as Crew in Hide n Seek Mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/ca0a4841-3362-402f-8a6a-151b7fb8a117.png",
+      "dlcGroup": "Hide N' Seek"
+    },
+    {
+      "trophyId": 26,
+      "name": "NO ESCAPE",
+      "description": "Kill all hiders as impostor in Hide n Seek Mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/a85452f8-5070-4866-bbaa-f9717b1ad6a1.png",
+      "dlcGroup": "Hide N' Seek"
+    },
+    {
+      "trophyId": 27,
+      "name": "PERFORM UNDER PRESSURE",
+      "description": "Do all your tasks in Hide n Seek Mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/4d98a5f4-6488-4eb7-86e3-7faf4be6d1af.png",
+      "dlcGroup": "Hide N' Seek"
+    },
+    {
+      "trophyId": 28,
+      "name": "TRUST NO ONE",
+      "description": "Kill Someone while disguised as them",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/79b4e57d-c049-4939-bccd-4eaa06d3df28.png",
+      "dlcGroup": "Hide N' Seek"
+    },
+    {
+      "trophyId": 29,
+      "name": "I CAN BE YOUR ANGLE",
+      "description": "Block a kill as a guardian angel",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/ccac45e9-258c-46a7-bac7-6b30499b8fca.png",
+      "dlcGroup": "Hide N' Seek"
+    },
+    {
+      "trophyId": 30,
+      "name": "YOU CAN'T RUN",
+      "description": "10 wins as a hider in Hide n Seek Mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/0e8cc403-07a6-4852-86d6-423448dfeed5.png",
+      "dlcGroup": "Hide N' Seek",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 31,
+      "name": "BUT YOU CAN HIDE",
+      "description": "50 wins as a hider in Hide n Seek Mode",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/642037d5-fe87-4f95-99da-36da49856a47.png",
+      "dlcGroup": "Hide N' Seek",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 32,
+      "name": "YOU CAN RUN",
+      "description": "100 kills as a seeker in Hide n Seek Mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/340b502c-e2ed-4549-afac-e5060f4cddf1.png",
+      "dlcGroup": "Hide N' Seek",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 33,
+      "name": "BUT YOU CAN'T HIDE",
+      "description": "200 kills as a seeker in Hide n Seek Mode",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24913_00/4dea24fc-6b66-48f4-83b1-045dfd8a8242.png",
+      "dlcGroup": "Hide N' Seek",
+      "targetValue": 200
+    }
+  ]
+}

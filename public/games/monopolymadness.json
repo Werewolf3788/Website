@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "game": "Monopoly Madness",
+  "gameId": "monopolymadness",
+  "commId": "NPWR25328_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR25328_00",
+      "titleId": "CUSA26329_00",
+      "conceptId": 10002216
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202110/2907/33W7jKlA3MtWC8fNMDQKsa6K.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Mr. Monopoly",
+      "description": "Collect all other Trophies!",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/B6571D749460B3F8756E6E7CB0693C2D76047464.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Construction Worker",
+      "description": "Bulldoze a building!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/61537FBCE6986D05566642E477902EE2B5852CBE.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Master Painter",
+      "description": "Get the Master Painter Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/CF357932F41823FEF92835783F62BAEC866AE753.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Ripped Off",
+      "description": "Get the Ripped Off Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/42CE5FBE53A16F672F8DE7F4160DD7AE28A066D5.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Big Spender",
+      "description": "Get the Big Spender Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/5F47BF92B6CD8DF56F9CB660774E1A688A7FCA02.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Bulldog",
+      "description": "Get the Bidder Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/12EABF7BF159B01D933BEEC5ACB1F2731F8B84D4.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Villain",
+      "description": "Get the Villain Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/ED6F962C5DF0153A0CE65E94BF4FC13950AB43D0.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Powerup Champion",
+      "description": "Get the Powerup Champion Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/C8675F758A0247ECAE36D26205587B2C839847D8.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Renovation King",
+      "description": "Get the Renovation King Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/B6037CAF3BC9B61BCB2C374BECAF87DC03C4D15D.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Slow as a Snail",
+      "description": "Get the Slow as a Snail Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/98375AFEC978200B4E3C60A0C54890E76AB528FB.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Real Estate Magnate",
+      "description": "Get the Real Estate Magnate Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/1D3AEBE64D9B1F419197D5F0AA09D9EB5A326021.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Mermaid",
+      "description": "Get the H2O Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/A7510DFEDE6537E8BB153F93C16AE80D49CAB235.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "High Voltage",
+      "description": "Get the High Voltage Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/B63454033ED1BA09D8F534BE4809FECC16FFBC6B.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Sitting Duck",
+      "description": "Get the Sitting Duck Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/6FD8BEE506E5A29C5FB89A022BC28BB0DA9249FD.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Goat",
+      "description": "Get the Goat Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/F91BFDA573FD3B9206BF2C69145625B402B0AE6D.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Auctioneer",
+      "description": "Get the Auctioneer Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/DD2632D4831F50F665A6AB78EE07AE6B375A8AC3.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Wrecking Ball",
+      "description": "Get the Wrecking Ball Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/F12A99E4724155FD7AC5BEEEE9106ED06F8AFBE0.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Trade Union",
+      "description": "Get the Trade Union Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/7DDD5D1E204EF7B0A83C8642B085198E67E4390C.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Go-Getter",
+      "description": "Get the Mileage Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/ADC734DBF9F1C27CAC06AB0030041C18AF063397.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Runner Up",
+      "description": "Get the Empty Handed Bonus!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/704D272C225AB470878526AF14BFDB92F3161786.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Catwalk",
+      "description": "Win a game with a cosmetic hat on!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/D08443483FD8C78E23C201309157CC0772E9799D.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Thief",
+      "description": "Steal a property!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/68B2A4E53F2C83A8AC21CD5849CAD1CF548129B7.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Mule",
+      "description": "Have a full loadout of maximum resources and more than M100!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/7C4C20422C79280C629EFCB07973A6E811346E5E.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "No-Nonsense",
+      "description": "Play a 5 minute game!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/6B1D04F08CDA1ADB12FB3FFDA3ABC472945DB63D.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Busy Bee",
+      "description": "Play a 15 minute game!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/37CF9AA20AC337C2E02369F554A4582515B9E132.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "First-Timer",
+      "description": "Win an Auction!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/2C5464AF593C31C75262634FC851058F6C6EFBDF.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Bird Tamer",
+      "description": "Hit multiple players with the Magpie powerup!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/505AD07EB3796A904676D958A6A455558A36C0F1.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Full Party",
+      "description": "Play a game with 6 players!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/2F4F7B645915149D838EB053807CE2B7C1F327E3.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Tie Breaker",
+      "description": "Win a draw by having more money (same amount of property medals & properties)",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25328_00_00CB4DE847231ABC1257C0ECB4B813328075A498E4/3D280995F650735F4B271DB5B0987B6BBF463F94.PNG"
+    }
+  ]
+}

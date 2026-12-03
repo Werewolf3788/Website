@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "game": "Bulletstorm: Full Clip Edition",
+  "gameId": "bulletstormfullclipedition",
+  "commId": "NPWR12411_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR12411_00",
+      "titleId": "CUSA07143_00",
+      "conceptId": 228068
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA07188_00/4/i_1fae0651fc66e7b64cdea20046081cb7d7253044423a93f3aed0eb1f4fddfd19/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Dead Echo",
+      "description": "Acquire all trophies in Bulletstorm",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/B8D3D462700C79DBB354BC76F5F0D11DB93E11DC.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Destructive Beat",
+      "description": "Complete the Campaign on Very Easy or Easy Difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/173430A990CBA2CDA2C0818C2223D63D03EBB2DB.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Violent Melody",
+      "description": "Complete the Campaign on Normal Difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/6EEA7404F4C104F1B4A0A9B0AA3F7E1395ED3039.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Brutal Chorus",
+      "description": "Complete the Campaign on Hard Difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/081A434D0DAEA7A4A1CB09D23959170057464F67.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Blood Symphony",
+      "description": "Complete the Campaign on Very Hard Difficulty",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/88D3DC8EA13A12B96D1D991FB89DF4EBA85044DD.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Major Malfunction",
+      "description": "Destroy 50% of the Newsbots in the Single Player Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/D4F6D1C27F7912E744B402A31773A0732D36DBD7.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Total Malfunction",
+      "description": "Destroy all Newsbots in the Single Player Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/59C40185C0CDAF2594CB79282CBFFF119AD530CF.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Insecticide",
+      "description": "Destroy 50% of the Electroflies in the Single Player Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/F3D3ECDE8401FA8C81770109DED53F1E4180725C.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Pest Control",
+      "description": "Destroy all Electroflies in the Single Player Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/60EF94E333B3AC27D39CC2E173832E94DA4BA92C.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Space Pirate",
+      "description": "Drink at least 20 bottles of Nom Juice in the Single Player Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/72F8C0E684E7175D045AC9F1186394DA8B75073B.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Straight Edge",
+      "description": "Destroy at least 20 bottles of Nom Juice in the Single Player Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/9C36D372E5749E637FF062BBD77B6331F885D0A0.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Fits Like a Glove",
+      "description": "Meet your new best friend",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/DB42E9CF4C086A81218F358B63D78B9B7ED0202A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Patched Up",
+      "description": "Receive a software update for your leash",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/BF254734161DB58D998BD5B0D0B2DFA2F59F6621.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "All Bow To Heavy Metal",
+      "description": "Big head, big headache",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/44393C4CAE6200F3AAF300375387D6EAB37B8586.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Size Matters",
+      "description": "Use your biggest weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/C692039427AFA7AB85CD336062CF840130ADC967.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Damsel in Distress",
+      "description": "Rescue the princess",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/64FAB0D2D704B527EFD3A73903AC12F253D80D22.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Destroyer of Worlds",
+      "description": "Cause major destruction",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/94BE79C6DFA71FE0C80FAB8BB4097202393BEBC5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Weed Killer",
+      "description": "Tidy up the back yard",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/4653179BF659C6194572D0E4F1667C90D9BDE42F.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Minced Meat",
+      "description": "Take out the Mall's biggest customer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/730DA8E8614D66D7B10B2ACF6D6189AEB7D0F01B.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Grilled Meat",
+      "description": "Prepare a big meal using an improvised electric stove",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/E17E31B8E88D89FD60139C2515EEEADFEEA8EFA5.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Armed and dangerous",
+      "description": "Grow as a person, experience betrayal. Again.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/5EE5C2E51E606F37F032C765410BA9378802FB3D.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Stowaway",
+      "description": "Catch a ride",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/1430D329817C9DB674049620074C49C8748A543C.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Pointless",
+      "description": "Execute at least 10 Headshots before you find the first DropKit",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/188E8EF0758EDF438E15361232151BEBB1B6936C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Disco Inferno",
+      "description": "Kill all enemies without leaving the dance floor in the city outskirts",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/052F4DF0DC0BD3197D787F94D41B80F940D1E7C3.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Chop-Chopper",
+      "description": "Kill the enemy inside the airborne helicopter in the park",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/DE48674C3DB655BFE5C7B949A944C5456C42E0DD.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Red Barrels",
+      "description": "Explode all the red barrels on the rooftop while in a helicopter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/D7E32CF6FB53F0065BEFBC51103C0053589CD889.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "No Man Left Behind",
+      "description": "Kill all enemies while escaping from the collapsed building",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/900E8E52F02144471702CEEB043C8AD0D60B95C0.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "I might be late",
+      "description": "Kill all enemies during the sprint to the jumpship",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/4DA259A13B23E08BD275047C3A0B3275FB4314D5.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Just one last thing",
+      "description": "Kill all enemies before you reach the escape capsule",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/CEFF5CD4976F25A2BABD956260716B509F464F62.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Om Nom Nom!",
+      "description": "Feed a flytrap with a Nom parasite",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/99D63E8DBF1725267E261AD00B79EEC932265E9F.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Wannabe",
+      "description": "Perform 10 different Single Player Skillshots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/51B44C236D6BCA7972E13305A53F61988EECE944.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Somebody",
+      "description": "Perform 25% of the Single Player Skillshots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/36E5A889616135DB53E4C76A15FCD5F9146C3626.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Big Cheese",
+      "description": "Perform 50% of the Single Player Skillshots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/82A8E6F3AD45E79C725019DA2F0D0D52A0805922.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Celebrity",
+      "description": "Perform 75% of the Single Player Skillshots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/69E7261DEF904B00EDEAEB64E6D37C76CEEDC528.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Golden Idol",
+      "description": "Perform every Single Player Skillshot in the game",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/35EA2E2DC4488D6DE53F19CBB0609979F3710851.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Master of Disaster",
+      "description": "Earn 2,000 points or more at once",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/4073F7BB6E0B635B8D740CE8FC9DE6D5B964F08F.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Remembrance",
+      "description": "Play three different Echoes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/0A6BFC5CA93CCE0219386631FB19EBF918F1A799.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Shooting Star",
+      "description": "Get at least 1 star on each Echo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/5D92C57C277E17EC7C06A28BD385746EA51CF6C2.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Supernova",
+      "description": "Get 3 Stars on 20 different Echoes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/FB73B1E2993EF5FC8AF451B317BEB0C0848BA73D.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Bounty Hunter",
+      "description": "Have a total of at least 125,000 points in Echoes Mode's total high score",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/B653E147EC2A82D8E143E366D599A6790971E245.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Guerrilla Tactics",
+      "description": "Execute at least 25 different Skillshots in one Echo round",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/9E41AF51C8BE5C55E70EDA8012E3571906541B89.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Halfway There",
+      "description": "Get at least 45 stars in Echoes Mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/11F23C556CFAB830CE4C84ED5EC51A0F530C0A6E.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Old School",
+      "description": "Finish an Echo round without executing a single Skillshot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/B736D70F14A973B6301B0459272983F3CE99E268.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Enforcer",
+      "description": "Get at least 15,000 points in one Echo round",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/EAB596E5D2730E4445CBB27BE36ED37D4D40376C.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Star struck",
+      "description": "Get 3 Stars on 10 different Echoes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/BEB7A6556381C8D0E59623E23428071D53DCD964.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Hoarder",
+      "description": "Have a total of at least 250,000 points in Echoes Mode's total high score",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/72B604D9F1442A2335E607625EF6690F32C7F63B.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Like A Boss",
+      "description": "Defeat a miniboss in Anarchy mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/0A6FD3B8DA364BFEF1657125963132C2528F56A8.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Anarchy Master",
+      "description": "Achieve a score of at least 40,000 as a team in Anarchy mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/F8E81E0EAAA078D3491F954D3F67EB8064FB4107.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Team Player",
+      "description": "Complete 50 team challenges in your career in Anarchy mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/654B4621272F7F9CEFADC80CEDD93C0F817200E4.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Veteran",
+      "description": "Achieve level 30 in Anarchy mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/675BAC203569D8EB1E2C81D14D58BE5812D39D6A.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Environment Master",
+      "description": "Perform every Anarchy environmental Skillshot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/65945FBC318474A18F40E5910FEA240259F719B1.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Last Blood",
+      "description": "At the end of Guns of Stygia, kill all the enemies on the walkways before the explosions do",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/99136D6D005F950E867BACB34B498C2BF54BE182.PNG"
+    },
+    {
+      "trophyId": 52,
+      "name": "Hell Razor",
+      "description": "Kill a Burnout using the helicopter that arrives in Crash Site",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/6D313E19FD2272EF60026943C0BB9926D6DB7530.PNG"
+    },
+    {
+      "trophyId": 53,
+      "name": "Heart Attack",
+      "description": "Kill a Boss using the Hot Dog cart in the Hotel Elysium map",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/5C3F4A3B38B6802FF509818192EE328FBB26DE42.PNG"
+    },
+    {
+      "trophyId": 54,
+      "name": "Bell End",
+      "description": "Kill 5 enemies at the same time using \"Dung\" in the Villa map",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/481D86EF987A3EB1D68383D59E9476964A33DDF9.PNG"
+    },
+    {
+      "trophyId": 55,
+      "name": "Extinguisher",
+      "description": "In the Sewer map, kill 5 enemies in 1 wave by setting them on fire then extinguishing them",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/EB0EC3F5D71F21478EB3052D90CF2691BD35BA53.PNG"
+    },
+    {
+      "trophyId": 56,
+      "name": "Fast Track",
+      "description": "On Mean Street, kill all the snipers on the rooftop before the DNA bomb explodes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/7FC4F5373CE2568C87704A0EDE421490B60B53DE.PNG"
+    },
+    {
+      "trophyId": 57,
+      "name": "Up-Lifting",
+      "description": "On Monorail Factory, kill all enemies whilst riding the lift",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/FB5A3F8D419AEB486913D943FDFA63919012C7B7.PNG"
+    },
+    {
+      "trophyId": 58,
+      "name": "Environmentalist",
+      "description": "In the Rock Quarry map, kill an enemy using a Mine Cart, Oven, Fan, Smasher and Lava Cart in one wave",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/119980FD77C78CA2F1115FCA154447EFD08DFF43.PNG"
+    },
+    {
+      "trophyId": 59,
+      "name": "Beat 'em down",
+      "description": "Kill every enemy in a wave using only the Teleportation in the Ulysses map",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/AC48B61B917FC529A6FEB32928112EAEB4E7A92E.PNG"
+    },
+    {
+      "trophyId": 60,
+      "name": "Barber",
+      "description": "Kill an enemy by thumping them into a helicopter in the Mini City map",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12411_00_00690E14685BD45E4332BA53E7F19417426BACB9BC/2715648CF00BEE1AA7B3F5C08165D318CD6321DC.PNG"
+    }
+  ]
+}

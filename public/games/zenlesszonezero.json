@@ -1,0 +1,862 @@
+{
+  "schema_version": 1,
+  "game": "Zenless Zone Zero",
+  "gameId": "zenlesszonezero",
+  "commId": "NPWR41929_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR41929_00",
+      "titleId": "PPSA20549_00",
+      "conceptId": 10009763
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202610/1406/d49402c271539cba203f446395138d5f3689647e2fc30abd.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Welcome to New Eridu!",
+      "description": "Though you live close to disaster, with each day bringing new surprises, life still goes on, and the story doesn't end here. Once again... Welcome to New Eridu!",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ed57a646-4b13-45ed-8772-ad8a1d4d93b1.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Land of Risk and Reward",
+      "description": "Enter a Hollow for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Hello, Master",
+      "description": "Sign an agreement with the Type III General-Purpose AI Equipped With Total Sequential Integration.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Fortune Favors the Skilled",
+      "description": "Board Vision's explosive train.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Happy and Full! (Except for My Wallet)",
+      "description": "After dealing with Vision's explosive crisis, enjoy a buffet with the friends who fought alongside you.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "A Real Beast",
+      "description": "Meet the president of Belobog Heavy Industries for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Concrete Romeo and Metal Juliet",
+      "description": "Witness the touching love story between the boring machine and Mr. White.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "An Absolute Real Bro",
+      "description": "Have a competition between bros with the heavy-duty grappler.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Enlightened Sinner",
+      "description": "Catch the fleeing pile driver.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Call Out That Name",
+      "description": "Awaken the prototype's power and defeat the mysterious monster inside the monument.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "The Great Crisis on Sixth Street?",
+      "description": "Learn about the incident on Sixth Street.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "There Is Only One Truth",
+      "description": "Catch the culprit who used the EMP to trigger a series of incidents.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Return to Rightful Owner",
+      "description": "Help the two Public Security officers retrieve the evidence.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "A Professional Team at Your Service",
+      "description": "Establish a cooperation with Victoria Housekeeping Co.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Generate Power With Power",
+      "description": "Restore power to the Ballet Twins.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Extreme Operation",
+      "description": "Eliminate all obstacles and save the airship.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Melody of Fate",
+      "description": "Find out the actual name of the monster — Sacrifice — from what remains of the recording.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Hollow Detective",
+      "description": "Collect 50 Observation Data.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Bangboo Hand-in-Hand",
+      "description": "Save Little Beetroot in the \"Bangboo Limbo\" commission.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Final Director's Cut",
+      "description": "Reach the hidden ending of \"The Prophecy\" commission.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "221B Sixth Street",
+      "description": "Collect 100 Observation Data.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Detective New Eridu",
+      "description": "Collect 200 Observation Data.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Family",
+      "description": "Complete Phaethon's Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Playing Myself",
+      "description": "Complete the Soldier 11 Agent Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "An Adept Student Requires a Brilliant Teacher",
+      "description": "Complete the Nekomata Agent Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Iron Witch",
+      "description": "Complete the Grace Agent Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Then, I Wish Us...",
+      "description": "Complete the Koleda Agent Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Sweetcakes That Never Expire",
+      "description": "Complete the Rina Agent Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "And You, My Friend, Are the Companion of Justice",
+      "description": "Complete the Lycaon Agent Story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Rookie on the Road",
+      "description": "Reach Lv. 20 with an Agent for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "New Game+",
+      "description": "Reach Lv. 40 with an Agent for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Armed to the Teeth!",
+      "description": "Reach Lv. 60 with an Agent for the first time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Toy Builder Extraordinaire",
+      "description": "Reach Lv. 20 with a W-Engine for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Avid Collector",
+      "description": "Reach Lv. 40 with a W-Engine for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "I Swear I Just Really Like 3D Puzzles",
+      "description": "Reach Lv. 60 with a W-Engine for the first time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Outsourced Investigator",
+      "description": "Complete \"Old Capital Metro: Edge\" in Hollow Zero for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "One Who Gazes Into the Abyss",
+      "description": "Complete any stage in Hollow Zero on Core difficulty for the first time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Encounters of the Third Kind",
+      "description": "Complete \"Withering Garden: Core\" in Hollow Zero for the first time.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Let's Get Down to \"Business\"",
+      "description": "See New Eridu for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Shoppa the Explorer",
+      "description": "Unlock 5 stores in New Eridu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "A Great Manager",
+      "description": "Reach Lv. 6 with the Random Play video store.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "My House Is Pretty Big After All",
+      "description": "Unlock the second floor of Random Play.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "A Legend Reborn",
+      "description": "Complete all Proxy Primers.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Purrfect Partner!",
+      "description": "Reach maximum Trust with Inky.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "A Hero is Born",
+      "description": "Witness Caesar complete the Tour de Inferno.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 45,
+      "name": "Fading to Black",
+      "description": "Witness a professional undercover agent's closing act.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 46,
+      "name": "Bing Bing Bong Bong Bang Bangboo...",
+      "description": "Complete the Qingyi Agent Story \"The Case of a Missing Bangboo.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 47,
+      "name": "I Was Rich Once!",
+      "description": "Complete the Burnice Agent Story \"A Stroke of Luck.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 48,
+      "name": "A Six Star Rating",
+      "description": "Run Cheesetopia and earn praise from all your customers.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 49,
+      "name": "Seedling Raised Wrong",
+      "description": "Clear \"Withering Garden: Seedbed\" at \"Ether Activity: 6\" or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 50,
+      "name": "Part-Time Investigator",
+      "description": "Complete 20 courses in the Investigator Training Course.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Tour de Inferno"
+    },
+    {
+      "trophyId": 51,
+      "name": "Obliterate Despair",
+      "description": "Complete \"A Storm of Falling Stars\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 52,
+      "name": "Brains of Section 6",
+      "description": "Complete Tsukishiro Yanagi's Special Episode \"Virtual Revenge.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 53,
+      "name": "Blazing Fist Frenzy",
+      "description": "Complete Lighter's Agent Story \"The Unsung Champion.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 54,
+      "name": "Per Aspera Ad Astra",
+      "description": "Complete the Harumasa Agent Story \"A Name Written in Water.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 55,
+      "name": "Sweep Master",
+      "description": "Complete a Battlefront Purge commission on Difficulty V in \"Shadows Lost.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 56,
+      "name": "Direct Assault",
+      "description": "Obtain 3 stars in \"Deadly Assault.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 57,
+      "name": "Across the River of Wailing",
+      "description": "Complete all stages of \"Melinoe\" in \"Into That Pale Wasteland.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Storm of Falling Stars"
+    },
+    {
+      "trophyId": 58,
+      "name": "Dead End For Villains",
+      "description": "Challenge the highest-level Dead End Butcher in Notorious Hunt and complete the challenge with full health.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/12f6a720-ee0c-4863-a86d-27455e804cc1.png",
+      "dlcGroup": "ZZZ: Special Challenge Group"
+    },
+    {
+      "trophyId": 59,
+      "name": "Trash Sorting Expert",
+      "description": "Challenge the highest-level Corruption Complex in Notorious Hunt and complete the challenge with full health.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/12f6a720-ee0c-4863-a86d-27455e804cc1.png",
+      "dlcGroup": "ZZZ: Special Challenge Group"
+    },
+    {
+      "trophyId": 60,
+      "name": "This Is the Finale",
+      "description": "Challenge the highest-level Twin Marionettes in Notorious Hunt and complete the challenge with full health.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/12f6a720-ee0c-4863-a86d-27455e804cc1.png",
+      "dlcGroup": "ZZZ: Special Challenge Group"
+    },
+    {
+      "trophyId": 61,
+      "name": "Final Vanquisher",
+      "description": "Challenge the highest-level Corrupted Overlord - Pompey in Notorious Hunt and complete the challenge with full health.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/12f6a720-ee0c-4863-a86d-27455e804cc1.png",
+      "dlcGroup": "ZZZ: Special Challenge Group"
+    },
+    {
+      "trophyId": 62,
+      "name": "The First Page & The Last Page",
+      "description": "Challenge the highest-level Sacrifice - Bringer in Notorious Hunt and complete the challenge with full health.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/12f6a720-ee0c-4863-a86d-27455e804cc1.png",
+      "dlcGroup": "ZZZ: Special Challenge Group"
+    },
+    {
+      "trophyId": 63,
+      "name": "Here Lies Fate",
+      "description": "Complete \"Bury Your Tears With the Past (A)\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 64,
+      "name": "Riding the Wings of Songs",
+      "description": "Complete Astra Yao's Special Episode \"Astra-nomical Moment.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 65,
+      "name": "Not Your Average Cold-Blooded Shark",
+      "description": "Complete the Ellen Agent Story \"It's Me... Leave a Message.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 66,
+      "name": "Last Glance and First Hello",
+      "description": "Complete the Trigger Agent Story \"Out of Sight.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 67,
+      "name": "Silver's Witness",
+      "description": "Complete the Soldier 0 - Anby Agent Story \"Echoes of Silver.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 68,
+      "name": "Nothing a Boo Can't Dance",
+      "description": "In \"The Day of Brilliant Wishes,\" complete all the Refinement stages of Ridu's Got Boo with an S rating.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 69,
+      "name": "Top Seed of the Championship",
+      "description": "Complete the competition in \"Elpis Ultimate Angler Championship.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Among the Forgotten Ruins"
+    },
+    {
+      "trophyId": 70,
+      "name": "Tonight, Past Dreams Be Whole",
+      "description": "Resolve the Waifei Peninsula's crisis alongside the members of Yunkui Summit.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 71,
+      "name": "Valiant Tiger Warrior, Bane of Demons",
+      "description": "Complete the Ju Fufu Agent Story \"Legend of the Tiger Warrior!\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 72,
+      "name": "A New Horizon",
+      "description": "Activate a Perception Technique for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 73,
+      "name": "Fly to That Place of Longing",
+      "description": "Restore the Suibian Temple and hold the Tidefaire.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 74,
+      "name": "Connected Hearts, Chance Encounter",
+      "description": "In \"Gravitational Attraction,\" reach a Gravity Soulmate movie review with 10 friends.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 75,
+      "name": "Exclusive Film Banquet",
+      "description": "In \"Gravitational Attraction,\" reach an S+ rating in 6 \"Light & Shadow Exclusive\" stages.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 76,
+      "name": "This Side Hustle Is Dangerous, But Worth It",
+      "description": "Clear \"Lost Void: Task Force Investigation\" at \"Ether Activity: 5.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Where Clouds Embrace the Dawn"
+    },
+    {
+      "trophyId": 77,
+      "name": "Walking With Dreams",
+      "description": "Complete \"Memories of Dreams Bygone\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 78,
+      "name": "On a Circle in a Sea of Flowers",
+      "description": "Complete the Seed Agent Story \"Flora of the Blooming Valley.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 79,
+      "name": "Like a Shadow, Fading Into the Night",
+      "description": "Complete the Lucia Agent Story \"Tales of the Dreamless.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 80,
+      "name": "Resort's Honorary Partner",
+      "description": "Successfully revive the Fantasy Resort in \"Tales of Midsummer Dreams.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 81,
+      "name": "Mermaid and Surfing Rabbit",
+      "description": "Complete the special stories \"A Mermaid Dream\" and \"Windrider, Wavebreaker\" in \"Tales of Midsummer Dreams.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 82,
+      "name": "End of Unfinished Dreams",
+      "description": "Wake Yidhari in \"When Dreams Remain Unfinished.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 83,
+      "name": "Branching Paths of the Garden",
+      "description": "Clear the easy mode of \"Threshold Simulation: Branching Echoes.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Memories of Dreams Bygone"
+    },
+    {
+      "trophyId": 84,
+      "name": "\"I'll Always Remember You\"",
+      "description": "Complete \"To Be Fuel for the Night\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: To Be Fuel for the Night"
+    },
+    {
+      "trophyId": 85,
+      "name": "Qingming Vagrant",
+      "description": "Gather all three swords required by the trial and gain the approval of the Qingming Sword in \"Sword Seeker Chronicles.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: To Be Fuel for the Night"
+    },
+    {
+      "trophyId": 86,
+      "name": "House Full of Heirlooms",
+      "description": "Obtain all collectibles from Buyan Antique Store.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: To Be Fuel for the Night"
+    },
+    {
+      "trophyId": 87,
+      "name": "Guardian of Shiyu",
+      "description": "Clear all Frontiers with an A-Rank rating in Critical Node of Shiyu Defense.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: To Be Fuel for the Night"
+    },
+    {
+      "trophyId": 88,
+      "name": "Newbie Here! I Have a Question...",
+      "description": "Join an Outpost.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: To Be Fuel for the Night"
+    },
+    {
+      "trophyId": 89,
+      "name": "Peer Support",
+      "description": "Post a commission on the Inter-Knot Intel Board.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: To Be Fuel for the Night"
+    },
+    {
+      "trophyId": 90,
+      "name": "Black Feather Upon the Chessboard",
+      "description": "Complete \"Champions Never Fall to the Past\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: Champions Never Fall to the Past"
+    },
+    {
+      "trophyId": 91,
+      "name": "A New Voyage of \"Delusion\"",
+      "description": "Witness the new wish of the Angels of Delusion.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Champions Never Fall to the Past"
+    },
+    {
+      "trophyId": 92,
+      "name": "Perfect Beat",
+      "description": "In \"A Harmony of Delusions,\" achieve S-Rank on all \"Performance Showdown\" stages.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Champions Never Fall to the Past"
+    },
+    {
+      "trophyId": 93,
+      "name": "Nothing Hot Pot Can't Solve",
+      "description": "Complete all \"Search for Freshness\" stages in \"Chronicle of Simmering Flavors.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Champions Never Fall to the Past"
+    },
+    {
+      "trophyId": 94,
+      "name": "I, King of Hot Pot",
+      "description": "Reach a Deliciousness of 60,000 in any \"Exquisite Tastes\" stage in \"Chronicle of Simmering Flavors.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Champions Never Fall to the Past"
+    },
+    {
+      "trophyId": 95,
+      "name": "Think Outside the Box",
+      "description": "Clear all 9 different themed Operation Matrix stages.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/ce47e160-496d-4946-808e-98dbec571967.png",
+      "dlcGroup": "ZZZ: Champions Never Fall to the Past"
+    },
+    {
+      "trophyId": 96,
+      "name": "Universal View, Activate!",
+      "description": "Unlock Universal Terminal Access in Roscaelifer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 97,
+      "name": "Day of Awakening",
+      "description": "Complete \"A Sleepwalker's Confession\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 98,
+      "name": "Amateur Detective's Record of Trivialities",
+      "description": "Complete all of Crowe and Hobble's commissions in \"Tales of the Hobbling Crow.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 99,
+      "name": "Friendly Neighboohood Helper",
+      "description": "Reach Interboo Lv. 10.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 100,
+      "name": "Then, Onwards to Tomorrow",
+      "description": "Host a wonderful party with the Bangboo in \"Bangbang! The Genius and the Miracle Chip.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 101,
+      "name": "A Good Collaboorator's Good Collaborator",
+      "description": "Clear stage 60 of Data Domain Training in \"Bangbang! The Genius and the Miracle Chip.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 102,
+      "name": "Roaming the Simulacrum",
+      "description": "Clear an Extreme stage within 3 minutes in Annihilation Simulacrum.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 103,
+      "name": "The Rising Winds",
+      "description": "Trigger Wind Attribute Anomaly 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: A Sleepwalker's Confession"
+    },
+    {
+      "trophyId": 104,
+      "name": "With the Past as a Witness",
+      "description": "Complete \"Their Secret Histories\" in Phaethon's Story.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/52814922-c0db-4473-ac6f-06dd62108dc0.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    },
+    {
+      "trophyId": 105,
+      "name": "Waves and Fireworks",
+      "description": "In \"Summer Waves Roll In,\" witness the outcome of the bet between Sigrid and Norma.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    },
+    {
+      "trophyId": 106,
+      "name": "Souvenirs Always Sell",
+      "description": "In \"Summer Waves Roll In,\" accumulate a total of 900,000 revenue at the souvenir shop.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    },
+    {
+      "trophyId": 107,
+      "name": "See Ya!",
+      "description": "Complete your first successful extraction.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    },
+    {
+      "trophyId": 108,
+      "name": "One Small Step for the Research Station",
+      "description": "Upgrade the Porcelloy Hub to Lv. 1.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    },
+    {
+      "trophyId": 109,
+      "name": "Shattered Reflections",
+      "description": "Trigger the Lumiflux attribute Refringe effect 10 times in combat.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    },
+    {
+      "trophyId": 110,
+      "name": "Shattered Gold",
+      "description": "Trigger Maim 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41929_00/b2ac1fb6-b326-4308-ac2f-c1d78da84f83.png",
+      "dlcGroup": "ZZZ: Their Secret Histories"
+    }
+  ]
+}

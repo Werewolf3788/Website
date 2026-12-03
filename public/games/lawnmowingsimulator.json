@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "game": "Lawn Mowing Simulator",
+  "gameId": "lawnmowingsimulator",
+  "commId": "NPWR25833_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR25833_00",
+      "titleId": "CUSA29809_00",
+      "conceptId": 10003583
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202202/2814/ZLcDHm3ugR4RDgFtES8uqt6O.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platimow",
+      "description": "Obtained all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/E2660E8A9BEB9927B486413B363D8389883518BA.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "The dream begins",
+      "description": "Purchase your first vehicle",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D385EED7FF3DDA8F9D1DDE686089ACF7620E3942.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Mo mowers, mo problems",
+      "description": "Own all original mowers.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/F0C5E0C5305BB19D5348A2B8E1B4DEA2F62C9651.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Lawn in the U.S.A.",
+      "description": "Purchase your first American made mower.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D0F1FD5254A72CABB8AAEEDD844A5D377066362E.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Bigger and better",
+      "description": "Part exchange a vehicle for a more expensive one.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/B7A6B13E3A507D4B48749369389264882BBC9F50.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Leaner and meaner",
+      "description": "Part exchange a vehicle for a cheaper one.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/F2775CAD0684BCEABC98E2A033D6F778EACD1376.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Every story has a beginning",
+      "description": "Complete a contract.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/45E482CD1832649AFB32FFB21E0DC057707CB52D.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Lawn & Order",
+      "description": "Complete a striping contract.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/82BAA991C4CAD84E694C2DAD63D7A72F456E8A43.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Where there's muck there's brass",
+      "description": "Complete a litter contract.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D50D886EE9227D90D6C3914B9C39FB69DFBDFB37.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "In it for the long haul",
+      "description": "Complete 100 contracts.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/14A741D4C0A467A5B37E1F2032B7EF7E6EBC2686.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Jack of all trades",
+      "description": "Complete one of every kind of contract.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/746F566E1B3C7E483D6B8710663FE7A568359A47.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Fighting on all fronts",
+      "description": "Complete 3 contracts in a single day.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/5352B7D7DA386E8DF2353D07F82DCAA49A844989.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Mighty Mowing Park Ranger",
+      "description": "Complete your first Park contract.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/780B089635CF2970DD08B21405EFEB6795C890FF.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Lawn on the 4th of July",
+      "description": "Use an American made mower to complete a contract on the 4th of July in Career Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/2360D5C37E61254558D4C6FAB6103C4F1A4A2891.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Size isn't everything",
+      "description": "Complete a career contract with a deck 50cm smaller than the recommended size.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/F45631D88F91B62F2759C50FC60F8E2B725E449E.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Close shave",
+      "description": "Finish a 10 career contract within the recommended completion time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D619173B287C2405F6C74BECBF14CD626B7FBAD2.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Earn your stripes",
+      "description": "Earn a 95% or above stripe rating in a stripe contract and complete the cut.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D2BBE08F2D739ED56C0A7ADD24132CC3F780483B.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The grass is always greener",
+      "description": "Complete a career contract without earning a fine or penalty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/CD740AE5ECE61DE830282578C95D0C6E46F3721E.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Aggressive expansion",
+      "description": "Upgrade a Company HQ.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/1429D54225EC2B983E4BAF77C1C1CC708CBF3C97.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "First step on the ladder",
+      "description": "Purchase the second Company HQ.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/4CEABEB2665F5C6910353D1530E4BBA78B091EC8.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Worked your grass off",
+      "description": "Purchase the third Company HQ.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/CB9A175E1080ACC461D219C4D971444FAA77A519.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "The top of the mountain",
+      "description": "Purchase the fourth Company HQ.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D0609DB775C7B7A356A6E7E0108B36464FD7A24D.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Hard times",
+      "description": "Downscale to a smaller Company HQ.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/B122DC1F163BDCC167CD834B24CFADD339022B76.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Teamwork makes the dream work",
+      "description": "Hire your first employee.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/4B691CA1FA697C221DF796CEE5A732CF80F1FEAB.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Zero to hero",
+      "description": "Train an employee from apprentice to expert.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/18A270C230A51E51152AE35B0FBAC01F39AE034C.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Phoenix rises",
+      "description": "Bring a company on the brink of bankruptcy back into profit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/979994DE674ABBD34279FD090D108A9173DFA6B3.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Blade Runner",
+      "description": "Sprint a total of 1 mile in Career mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/BE11C238C6EDA97CC0D3FC2CCA3FC68F15D09037.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "The first of many",
+      "description": "Drive a total of 1 miles in Career mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/3242EDF82D4F959FB316CB143F69C2116BECF150.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Centurion",
+      "description": "Drive a total of 100 miles in Career mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/B1CD0D0E50483377BC824651E0FB9CBE51E5D28E.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Every good deed…",
+      "description": "Hand in your first valuable.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/3B2625A892DFECE1AD2642BB2AB41B0E3C497B4D.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Lawn Enforcement Officer",
+      "description": "Hand in all valuables",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/799707FDF374856834582CCB2C74712D7B0C59BC.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "All hands on deck",
+      "description": "Pick up 250 objects in ground check phases.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/ECCD477ACB58BED9ADC5CEE683B7F8A829BD120E.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Positive word of mouth",
+      "description": "Earn your first RP rank up.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/E5EC0CCC679FE793E3E7DE6CFA40CB6A78724083.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Credible",
+      "description": "Earn the company RP title of 'Credible'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D88630BC9F4FC2973B4EE5A3FCA29806F3EF720C.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Established",
+      "description": "Earn the company RP title of 'Established'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/AAF069ACA006ABFFE2A6DE805C4C35395C050A05.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Trusted",
+      "description": "Earn the company RP title of 'Trusted'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/79249744FE953806A19D05CB8F67B085B48C4116.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Professional",
+      "description": "Earn the company RP title of 'Professional'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/C7ED628725CC9FC37CF60385568792D964F65321.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Esteemed",
+      "description": "Earn the company RP title of 'Esteemed'.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/3F87DBEC978562494BD2898273203A1EA92B7ED5.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Distinguished",
+      "description": "Earn the company RP title of 'Distinguished'.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/FCADC9F21546975F8D27A190B0DE1243339A9E98.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Cut Loose",
+      "description": "Complete your first challenge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/28F8CB00FA732C56B07D17D7DB42DE7AD675B232.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Amateur mower",
+      "description": "Complete all amateur challenges.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/E32B6277EEBE7555D3688AF26492A24CA5AA40BB.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Professional mower",
+      "description": "Complete all professional challenges.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/E43415289FB8ADD121BBC224EA10273FA4648059.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Expert mower",
+      "description": "Complete all expert challenges.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/F5C44088ED50F93C307E6837D4647FD2D5BBC54B.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "A seat at the round table",
+      "description": "Complete all 4 Ancient Britain challenges.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/D01E4E9A7B2C82E9DA0574F286CEE9A74CCC93C2.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 44,
+      "name": "Home game",
+      "description": "Complete any of the Ancient Britain career contracts with a Knight mower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/BB61114D06E7CDDBDFB3ABB6626507D9383B5CC4.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 45,
+      "name": "Elderly chap, big grey beard, pointy hat.",
+      "description": "Find the valuable on The Ancient Auroch",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/2E459690DF0D2C44EC84A5E88AE00690C04E6385.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 46,
+      "name": "An axe to grind",
+      "description": "Find the valuable on Aurochs Hill",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/10129EADFF6F139473AD4B67846015EA186EDB53.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 47,
+      "name": "Excalibur?",
+      "description": "Find the valuable on Druid Tor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/FA14404282C29E25D3D888B2C595183ED81CA2CA.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 48,
+      "name": "Head of the family",
+      "description": "Find the valuable on The Royal Stones",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/0D145C92076D880C976562B34CD5488E128B721B.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 49,
+      "name": "Welcome to Dino Safari!",
+      "description": "Complete any Dino Safari contract in Career mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/CBC24BD9D2D21B73FF9C17953614766D9A250D9B.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 50,
+      "name": "Don’t go into the long grass!",
+      "description": "Complete an overgrown contract on the Raptor paddock in Career mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/94578315B98B17D253A5A04488DBF394A47969C3.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 51,
+      "name": "We’re going to make a fortune with this place",
+      "description": "Find the valuable in Herbivore Valley",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/69C37D9DFDE11106D46301394B963BFDCE86104E.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 52,
+      "name": "Spared no expense",
+      "description": "Find the valuable in Cretaceous Canyon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/71B70C33A5C2195125EA6B20C9B4852C64EA41CF.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 53,
+      "name": "Clever girl",
+      "description": "Find the valuable in the Raptor enclosure",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/1092EE4902E016CD6E1CCBD4E0EF585E1E74D093.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 54,
+      "name": "We have a T-Rex",
+      "description": "Find the valuable in the T-Rex paddock",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/F455C0681EDAC5E4F158C2267580C54001424B7D.PNG",
+      "dlcGroup": "DLC"
+    },
+    {
+      "trophyId": 55,
+      "name": "Made someone's day",
+      "description": "Find a valuable in Mill View Park or Roskell Quarry Park",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/5702E55CBF9127FB65F62A3B8BF21935DB741591.PNG",
+      "dlcGroup": "Heritage Park"
+    },
+    {
+      "trophyId": 56,
+      "name": "Upstanding citizen",
+      "description": "Find all valuables in Roskell Quarry Park and Mill View Park",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/8648F4DBA3EAEBD2DC0C0213D06092633A262BB0.PNG",
+      "dlcGroup": "Heritage Park"
+    },
+    {
+      "trophyId": 57,
+      "name": "Patterson Vs Park",
+      "description": "Complete a career contract on either Mill View Park or Roskell Quarry Park with the Patterson ZTA XL",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/CE92F129844BB980639FF4C2AEA70503707E8B8E.PNG",
+      "dlcGroup": "Heritage Park"
+    },
+    {
+      "trophyId": 58,
+      "name": "Bigger, Better, and Cheaper!",
+      "description": "Purchase the Patterson ZTA XL",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR25833_00_008DA79AC19D64A5BC8337F545833693C3FF88B7BF/601FF215F3378EEF4B8FD8C0B0231E7A8086D6A0.PNG",
+      "dlcGroup": "Heritage Park"
+    }
+  ]
+}

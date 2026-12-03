@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "game": "Mahjong",
+  "gameId": "mahjong4100",
+  "commId": "NPWR28141_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR28141_00",
+      "titleId": "PPSA06595_00",
+      "conceptId": 218717
+    }
+  },
+  "image_url": "//image.api.playstation.com/cdn/UP4008/CUSA04962_00/e4ucS1bURxopweUGWsmefSVWn6Yxpute.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "CLEAR 1 LEVEL",
+      "description": "CLEAR 1 LEVEL",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/6a3ac782-b027-4a9c-9b2e-47f6ca3a8759.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "CLEAR 5 LEVELS",
+      "description": "CLEAR 5 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/a2b6cd81-f3d0-4a2b-b580-b706b875dd2f.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "CLEAR 10 LEVELS",
+      "description": "CLEAR 10 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/c4cc9e52-45e4-41bd-97a3-d1c270ee71e9.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "CLEAR 15 LEVELS",
+      "description": "CLEAR 15 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/e7c05277-96df-4133-b044-d1d76f07f861.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "CLEAR 20 LEVELS",
+      "description": "CLEAR 20 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/5c335c31-75f7-4194-8867-163a13a15071.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "CLEAR 30 LEVELS",
+      "description": "CLEAR 30 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/6fd426e8-81b3-4b7d-990f-31583f266bf4.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "CLEAR 40 LEVELS",
+      "description": "CLEAR 40 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/de222a3e-5ebb-493c-96ba-a1fe844befa0.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "CLEAR 50 LEVELS",
+      "description": "CLEAR 50 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/86127749-7a5e-4a71-ae20-83bcb08cd044.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "CLEAR 60 LEVELS",
+      "description": "CLEAR 60 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/68c284db-85b4-4d52-ba00-21d5621caa32.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "CLEAR 70 LEVELS",
+      "description": "CLEAR 70 LEVELS",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28141_00/4b6d04d8-59c7-4280-afcf-808d94619e59.png"
+    }
+  ]
+}

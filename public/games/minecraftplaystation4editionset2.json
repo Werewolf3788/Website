@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "game": "Minecraft: PlayStation®4 Edition Set 2",
+  "gameId": "minecraftplaystation4editionset2",
+  "commId": "NPWR20567_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR20567_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/EDE580566744E9734D576CBF7E47FAD7E8EC1CBE.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Whatever floats your Goat",
+      "description": "Get in a boat and float with a goat",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/E156777C2F7C199CC0ADF337B1448C42409BCF2E.PNG",
+      "dlcGroup": "Expansion Pack 14"
+    },
+    {
+      "trophyId": 1,
+      "name": "Wax on, Wax off",
+      "description": "Apply and remove Wax from all the Copper blocks!!!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/1FFB9EEECFCBD0A0C9A3DA9FF8886685F5B0BD07.PNG",
+      "dlcGroup": "Expansion Pack 14"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Healing Power of Friendship!",
+      "description": "Team up with an axolotl and win a fight",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/2B86CF773B3CBD31B80E5B00214525E1411C300D.PNG",
+      "dlcGroup": "Expansion Pack 14"
+    },
+    {
+      "trophyId": 3,
+      "name": "Caves and Cliffs",
+      "description": "Free fall from the top of the world (build limit) to the bottom of the world and survive",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/5435B247FAC2D336A5197DB0C1967C305C3AC90A.PNG",
+      "dlcGroup": "Expansion Pack 15"
+    },
+    {
+      "trophyId": 4,
+      "name": "Star trader",
+      "description": "Trade with a villager at the build height limit",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/600B9BD1173EFA5F29C4C274686419487A674606.PNG",
+      "dlcGroup": "Expansion Pack 15"
+    },
+    {
+      "trophyId": 5,
+      "name": "Sound of Music",
+      "description": "Make the Meadows come alive with the sound of music from a jukebox",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/3F6EA3DAA5414372AF8491BA9F66F30B00A59499.PNG",
+      "dlcGroup": "Expansion Pack 15"
+    },
+    {
+      "trophyId": 6,
+      "name": "Feels Like Home",
+      "description": "Take your Strider for a ride on a lava lake in the Overworld for a distance of 50 meters from the point where the ride starts",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/E1AE5607CE3D8950B21C67F7F3540296F2A88AFA.PNG",
+      "dlcGroup": "Expansion Pack 15"
+    },
+    {
+      "trophyId": 7,
+      "name": "It Spreads",
+      "description": "Kill a mob next to a catalyst",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/3EBF7ACD1F22B70EAA3EB04BBB258CABB18BB196.PNG",
+      "dlcGroup": "Expansion Pack 16"
+    },
+    {
+      "trophyId": 8,
+      "name": "Birthday Song",
+      "description": "Have an Allay drop a cake at a note block",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/A346A5652C6B051C3129B5BBB721E519DA211619.PNG",
+      "dlcGroup": "Expansion Pack 16"
+    },
+    {
+      "trophyId": 9,
+      "name": "With Our Powers Combined!",
+      "description": "Have all 3 froglights in your inventory",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/2EA39D1A4E784E15C02EB7AF005B09ED6AE948C4.PNG",
+      "dlcGroup": "Expansion Pack 16"
+    },
+    {
+      "trophyId": 10,
+      "name": "Sneak 100",
+      "description": "Sneak next to a Sculk Sensor without triggering it",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/F53372EB609E7B7DB5475EF98CCA6AC513CEDC00.PNG",
+      "dlcGroup": "Expansion Pack 16"
+    },
+    {
+      "trophyId": 11,
+      "name": "Planting the past",
+      "description": "Plant any Sniffer seed",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/4B8C0877458E9E56170B0A5B40CAE370571F9F42.PNG",
+      "dlcGroup": "Expansion Pack 17"
+    },
+    {
+      "trophyId": 12,
+      "name": "Careful restoration",
+      "description": "Make a Decorated Pot out of 4 Pottery Sherds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/45A4F5D0208B3B4629192288C82EF04B3838D61A.PNG",
+      "dlcGroup": "Expansion Pack 17"
+    },
+    {
+      "trophyId": 13,
+      "name": "Smithing with style",
+      "description": "Apply these smithing templates at least once: Spire, Snout, Rib, Ward, Silence, Vex, Tide, Wayfinder",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/08CAA86AD732C6EBBC011580904DCFF8F29001FB.PNG",
+      "dlcGroup": "Expansion Pack 17"
+    },
+    {
+      "trophyId": 14,
+      "name": "Revaulting",
+      "description": "Unlock a Vault with an Ominous Trial Key",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/3689338A13274C7C0476AD3027672CE3213C36EE.PNG",
+      "dlcGroup": "Expansion Pack 18"
+    },
+    {
+      "trophyId": 15,
+      "name": "Crafters Crafting Crafters",
+      "description": "Be near a Crafter when it Crafts a Crafter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/BA7A7F155746EA0A13E188ABF2BCA759C9D62C53.PNG",
+      "dlcGroup": "Expansion Pack 18"
+    },
+    {
+      "trophyId": 16,
+      "name": "Who Needs Rockets?",
+      "description": "Use a Wind Charge to launch yourself upward 8 blocks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/C9676FE49E5E554471B2211095BCAC5A28DBEDFC.PNG",
+      "dlcGroup": "Expansion Pack 18"
+    },
+    {
+      "trophyId": 17,
+      "name": "Over-Overkill",
+      "description": "Deal 50 hearts of damage in a single hit using the Mace",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/4B9A287A68416E18F7E1B271E495FDC0730EE040.PNG",
+      "dlcGroup": "Expansion Pack 18"
+    },
+    {
+      "trophyId": 18,
+      "name": "Heart Transplanter",
+      "description": "Place a Creaking Heart with the correct alignment between two Pale Oak Log blocks",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/3F234F511AFB33E0B6B88133AC72664CADE36BC3.PNG",
+      "dlcGroup": "Expansion Pack 19"
+    },
+    {
+      "trophyId": 19,
+      "name": "Stay Hydrated!",
+      "description": "Place a Dried Ghast block into water",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/D44612740AD299EBBDFC564CFA232B77B2D81034.PNG",
+      "dlcGroup": "Expansion Pack 20"
+    },
+    {
+      "trophyId": 20,
+      "name": "Mob Kabob",
+      "description": "Hit five mobs in the same Charge attack using the Spear",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/689E9AA613B5741E4807995F3F59E144FDD71331.PNG",
+      "dlcGroup": "Expansion Pack 21"
+    },
+    {
+      "trophyId": 21,
+      "name": "Uh oh",
+      "description": "Have a Sulfur Cube absorb a TNT block.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/F32D2C5432E8DE9CC660E94C0B713FFDAEF5B919.PNG",
+      "dlcGroup": "Expansion Pack 22"
+    },
+    {
+      "trophyId": 22,
+      "name": "What goes around comes around",
+      "description": "Kill a Frozen using an Ice Ball",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR20567_00_00EB1693CD75B00EF3CAD0D20B219CB4B01629F9EE/DF984CB0730EB9003C982EC94B769257D60F5DD1.PNG",
+      "dlcGroup": "Expansion Pack 23"
+    }
+  ]
+}

@@ -1,0 +1,445 @@
+{
+  "schema_version": 1,
+  "game": "Call of the Wild: The Angler™",
+  "gameId": "callofthewildtheangler6400",
+  "commId": "NPWR28264_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR28264_00",
+      "titleId": "PPSA05725_00",
+      "conceptId": 10003945
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202305/2608/6c58a9c615d04eb34458f961c26beb3f5c05472c5bdcd584.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Any Fin Is Possible",
+      "description": "Earned all other Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/f319de67-aca8-484f-907a-fa7d40bc6929.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Fish Just Got Reel",
+      "description": "Catch a fish.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/52decd29-0ce7-443f-8585-9f03a6fe5857.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 2,
+      "name": "Can You Smell What the Rod Is Hooking",
+      "description": "Catch 3 bronze ranked fish.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/3cdd8890-a349-44ef-b255-21e9db5e3924.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 3,
+      "name": "Hey Good Hookin",
+      "description": "Complete the Golden Ridge Reserve tutorial.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/83609c33-eaa4-422c-99f4-5a86ff335be0.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 4,
+      "name": "Ready to Rod and Roll",
+      "description": "Use the Rod Assembler to put together a tackle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/c1f05f4f-61be-4ce7-a751-17aa55105f3f.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 5,
+      "name": "Fish Out of Water",
+      "description": "Catch a fish in a Lake, River, and Pond in Golden Ridge Reserve.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/2f7507f1-7019-45a7-8f87-eb29e109c497.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 6,
+      "name": "I’m on a Boat!",
+      "description": "Get in a boat for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/bacefc0a-27ee-4027-8b29-420cc50a7a59.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 7,
+      "name": "More Fish in the Sea",
+      "description": "Catch 3 unique fish species in Golden Ridge Reserve.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/ac142e0c-ed28-4b66-94c8-1bf34de90ce0.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 8,
+      "name": "Scaling Up",
+      "description": "Catch a silver ranked fish.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/2fb3af83-51a8-4960-83a5-1acef645c9b4.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 9,
+      "name": "Things That Go Splash in the Night",
+      "description": "Catch a fish at night.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/192006fd-a373-4509-afa2-343fadcfb30d.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 10,
+      "name": "License to Gill",
+      "description": "Reach level 10.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/56277946-ccbb-43e9-bcde-1fcacd82ddc4.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 11,
+      "name": "More Than a Tourist",
+      "description": "Complete the Golden Ridge Reserve Self Guided Tour.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/5807cc33-3784-46d2-a9e3-c5ad16df8347.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 12,
+      "name": "I’m the Captain Now",
+      "description": "Purchase a boat.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/c742069e-6d69-4a1d-9876-230340012160.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 13,
+      "name": "Hook, Line and Sinker",
+      "description": "Set up 4 unique fishing tackles to use from the Quick Menu",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/d27e3562-cee5-47b5-93c2-da9f044a8416.png",
+      "targetValue": 4
+    },
+    {
+      "trophyId": 14,
+      "name": "Goldfish?",
+      "description": "Catch a gold ranked fish.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/929131d7-f4af-4518-b34e-89ff69e249b6.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 15,
+      "name": "Going for Gold",
+      "description": "Catch a gold ranked fish in under 1 minute.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/4a420455-9b61-4129-9cab-4a5f506c82a0.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 16,
+      "name": "School’s Out for Summer",
+      "description": "Catch any 12 unique fish species in Golden Ridge Reserve.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/aeb6afe7-7ecf-48d4-91f9-8afc11642bb1.png",
+      "targetValue": 12
+    },
+    {
+      "trophyId": 17,
+      "name": "Head for Heights",
+      "description": "Reach the highest peak in Golden Ridge Reserve.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/557127b7-33f0-4626-bc4b-0c0f52e1a3a1.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 18,
+      "name": "The Beetles",
+      "description": "Complete the \"Beetle infestation\" Warden Missions in Golden Ridge Reserve",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/52f222c4-4c3c-444c-96f3-994173b7a044.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 19,
+      "name": "Lake Me up Before You Go Go",
+      "description": "Travel 62.2 miles (100km) by boat.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/ff604102-b604-4506-af38-cabeff51d8dc.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 20,
+      "name": "Marathon",
+      "description": "Travel the distance of a marathon on foot.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/0a280e0f-5770-4529-bccb-67e81d273656.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 21,
+      "name": "I’m Hooked!",
+      "description": "Catch 100 Fish.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/8f4ffb6d-3d22-448c-88c0-30045078ff2a.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 22,
+      "name": "Diamond in the Rough",
+      "description": "Catch a diamond ranked fish.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/a17b24d3-4118-4a2e-9bca-f52bea470c7d.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 23,
+      "name": "No Fin Left to Give",
+      "description": "Spend 100,000 credits.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/897aed63-55f5-4c99-9084-17c00c92398d.png",
+      "targetValue": 100000
+    },
+    {
+      "trophyId": 24,
+      "name": "Have Fish, Will Travel",
+      "description": "Find every Point of Interest in the Golden Ridge Reserve.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/b629b66e-8e71-404b-83af-aa115e401f9c.png",
+      "targetValue": 97
+    },
+    {
+      "trophyId": 25,
+      "name": "Taylor Made",
+      "description": "Complete ten of each Shopkeeper mission type in Golden Ridge Reserve.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/2a41ea06-b07b-41fb-940e-36443cad6203.png",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 26,
+      "name": "Big Fish Small Pond",
+      "description": "Reach level 50",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/1bd0efa1-98d3-45e2-a044-8ce648c2a5c4.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 27,
+      "name": "Lost and Flounder",
+      "description": "Find all collectibles in Golden Ridge Reserve",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/6e562ba9-f37d-4301-9ecc-44a64978f2de.png",
+      "targetValue": 74
+    },
+    {
+      "trophyId": 28,
+      "name": "Golden Ridge Ranger",
+      "description": "Max your reputation score in Golden Ridge Reserve",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/959dcbb8-ccb9-4485-ae09-f5134d5c468f.png",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 29,
+      "name": "Buckaroo",
+      "description": "Complete all Warden missions in Golden Ridge Reserve",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/013520ae-6f76-46aa-9a1a-8ce4caba29d0.png",
+      "targetValue": 15
+    },
+    {
+      "trophyId": 30,
+      "name": "Gonna Need a Bigger Boat",
+      "description": "Catch a fish of 44lbs (20kg) or more.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/e81f5042-ccd6-46c1-bb9f-097cbdc8ced1.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 31,
+      "name": "Rod and Troll",
+      "description": "Catch any 14 unique fish species in Trollsporet Nature Reserve.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/40ca7b07-843c-476b-a6bf-52a99caecb7b.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Norway Reserve",
+      "targetValue": 14
+    },
+    {
+      "trophyId": 32,
+      "name": "Norway Jose",
+      "description": "Find all collectibles in Trollsporet Nature Reserve.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/e837b89c-92a8-41af-9e83-b126ffd8416f.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Norway Reserve",
+      "targetValue": 59
+    },
+    {
+      "trophyId": 33,
+      "name": "Trollsporet Tale Teller",
+      "description": "Max your reputation score in Trollsporet Nature Reserve.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/7a1dd131-05c7-45b6-8073-d32ad0630749.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Norway Reserve",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 34,
+      "name": "Fish upon a Star",
+      "description": "Complete all fishing challenges in Trollsporet Nature Reserve.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/68d56f9f-ea55-499e-a29e-3491c4952eb5.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Norway Reserve",
+      "targetValue": 36
+    },
+    {
+      "trophyId": 35,
+      "name": "Cache and Carry",
+      "description": "Complete all Caching challenges and Scavenger Hunts in Trollsporet Nature Reserve.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/3e4004da-5060-443a-bd71-afa0ca13caae.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Norway Reserve",
+      "targetValue": 24
+    },
+    {
+      "trophyId": 36,
+      "name": "Live by the Rod, Diez by the Rod!",
+      "description": "Catch any 10 unique fish species in Aguas Claras.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/29201182-a87f-4af5-b3ab-9987b6f36787.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Spain Reserve",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 37,
+      "name": "Claras Mud",
+      "description": "Find all collectibles in Aguas Claras.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/c0f139ba-a63a-45c0-a541-2561b0d75a20.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Spain Reserve",
+      "targetValue": 62
+    },
+    {
+      "trophyId": 38,
+      "name": "Aguas Claras Conquistador",
+      "description": "Max your reputation score in Aguas Claras.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/8b30c3c8-ecb9-409f-bcaa-afc894a60f67.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Spain Reserve",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 39,
+      "name": "All Good Kings Must Come to an End",
+      "description": "Complete 'The King's Path' mission in Aguas Claras.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/e371bd8d-a416-4745-a3ef-9970a4c9e2d1.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Spain Reserve",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 40,
+      "name": "Three Square Meals",
+      "description": "Complete Taste of Tomatito, Cream of Camarón and Lucía's Day in Aguas Claras.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/cb51d088-53e2-4aac-ac1d-7346d13b8cff.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - Spain Reserve",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 41,
+      "name": "A Rod for your own back",
+      "description": "Catch any 10 unique fish species in Izilo Zasendulo.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/4e87c7dc-9000-415d-978c-5d1805f0ed98.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - South Africa Reserve",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 42,
+      "name": "Izi does it",
+      "description": "Find all collectibles in Izilo Zasendulo.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/e5221ad1-7316-41ad-bd48-1ec9b6b05f6f.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - South Africa Reserve",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 43,
+      "name": "Paleontologist",
+      "description": "Max your reputation score in Izilo Zasendulo.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/c0b9040e-e027-489d-b24e-4d59422ca813.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - South Africa Reserve",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 44,
+      "name": "Snap Happy",
+      "description": "Complete the 'It's a Snap' mission in Izilo Zasendulo.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/def55003-ae44-4958-99fc-60454e70e171.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - South Africa Reserve",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 45,
+      "name": "Club Crawl",
+      "description": "Join all three fishing clubs in Izilo Zasendulo.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/9cb349d3-b7b1-49ce-addf-8d65ae116ada.png",
+      "dlcGroup": "Call of the Wild: The Angler™ - South Africa Reserve",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 46,
+      "name": "Way of the Rods",
+      "description": "Catch any 10 unique fish species in Kamuibetsu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/516844a9-f60d-40aa-93c4-1924e3ba1326.png",
+      "dlcGroup": "Call of the Wild The Angler™ - Japan Fishing Reserve",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 47,
+      "name": "Viking Buffet",
+      "description": "Find all collectibles in Kamuibetsu.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/85a04a4f-d3b0-4e87-b899-eb693f723578.png",
+      "dlcGroup": "Call of the Wild The Angler™ - Japan Fishing Reserve",
+      "targetValue": 42
+    },
+    {
+      "trophyId": 48,
+      "name": "Northern Soul",
+      "description": "Complete 'Hokkaido Forever!' mission in Kamuibetsu.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/59197df6-9f66-4e69-8df2-bf7f8b3ad8bf.png",
+      "dlcGroup": "Call of the Wild The Angler™ - Japan Fishing Reserve",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 49,
+      "name": "All Betsu Off",
+      "description": "Max your reputation score in Kamuibetsu.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/64d4c9fe-e4ec-4b24-85da-ce2c3f450580.png",
+      "dlcGroup": "Call of the Wild The Angler™ - Japan Fishing Reserve",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 50,
+      "name": "Journey's End",
+      "description": "Complete Scale Mail, Railway Fishing and Ainu Adventure in Kamuibetsu.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28264_00/ca9c832e-87be-4e5d-b025-d70ceab25f90.png",
+      "dlcGroup": "Call of the Wild The Angler™ - Japan Fishing Reserve",
+      "targetValue": 3
+    }
+  ]
+}

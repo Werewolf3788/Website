@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "game": "サクラ・サキュバス ～モテ期は唐突に～",
+  "gameId": "game",
+  "commId": "NPWR23335_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR23335_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/6aa7afbe-5c3d-4088-aa6d-92246a4f65f4.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "ラブリーなサキュバス",
+      "description": "そこにあるもの全てを見つけ、サキュバスを知る。",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/b599fbf4-1660-45a6-b421-53f93106ad3f.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "煌めくアイドル",
+      "description": "アユがコンサートを開催中！",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/c4242e98-e3a3-4699-8de5-fbad511ece03.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "美しきキャリアウーマン",
+      "description": "美しい女性とバーで出会う。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/7a19e2af-24ba-426a-aea0-e15c13b2f383.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "謎の猫耳を付けた女の子",
+      "description": "猫耳を付けた女の子と電車の中で出会う。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/66089d5d-37cb-4397-9b18-3558513071ee.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "明かされた真実",
+      "description": "マリナの真の姿を目の当たりにする。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/c3b42bc6-29f8-44f5-90c2-9eaccd26d4ba.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "恋人になっちゃう",
+      "description": "リリーの恋人になる！？",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/c5a8947a-9c7d-41a8-84a2-a3af8a9c8409.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "輝くもの",
+      "description": "再びアユと触れ合う。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/4f12baa8-d225-4ab0-a7b0-3926322e6247.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "こっちだよ、カメラマンさん",
+      "description": "このアングルはどう？",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/0de31f81-a0ce-4d39-b95e-4c4bf542aba2.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "欲望の的",
+      "description": "欲望を満たすことができるのは貴方だけ。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/320b9b64-8453-4925-a337-c266168a1625.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "痛いっ！！",
+      "description": "アユは本当に教訓を学んだかな？",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/61d77e14-c5f7-4873-9f1a-7e877a5bafda.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "3万いいね",
+      "description": "リリーは本当にアユを利用したの！？",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/d4a068e6-7297-4d70-b659-732e1a5ca3af.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "あ～温泉",
+      "description": "温泉に浸かる。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/a173cd5b-7030-4827-b463-80df49afd09a.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "き、きみは、もしかして…",
+      "description": "エンディングに到達する。",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23335_00/9124cc52-2834-4288-892e-4a5181abe01c.png"
+    }
+  ]
+}

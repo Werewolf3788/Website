@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "game": "Deadliest Deep Sea Catch Fishing Simulator",
+  "gameId": "deadliestdeepseacatchfishingsimulator",
+  "commId": "NPWR51841_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR51841_00",
+      "titleId": "CUSA54381_00",
+      "conceptId": 10014937
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202504/0114/05a2920782df529d31ab8485fccc351b1de94b66a317dc3a.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of the Deep Sea",
+      "description": "Unlock all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/57F0450F61257B7FC0604FCA4AD35C7B82FB982A.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "First Cast",
+      "description": "Finish the tutorial — welcome aboard, rookie.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/767EF1549F5C9AE7AAEB9AAB1BA092CFF0F9E136.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Floating Ambition",
+      "description": "Buy 20 floats — every line in the water counts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/8923E9D357FC0A57AA0F42C47CAB7D263B2C50CA.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Sea Scholar",
+      "description": "Learn 2 skills — knowledge is your sharpest hook.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/3B98645AD39A003BA5534A8137B08B53CE1D9ED7.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Ship Shape Start",
+      "description": "Execute your first ship upgrade — a smoother ride awaits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/918C799869A3D739AB225B7B57AB0F9DEF30066D.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Fueling Routine",
+      "description": "Refueled 5 times — keeping the tank full and the engines humming.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/5C4844BE42D3F83A9589AB3E05723C8387AF8929.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Crab Rookie",
+      "description": "Sell 150 crabs — the sea’s starting to pay off.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/7957C8D7555F5AF5EAB628230C5CEA8CEF5D1F1C.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Civic Fisherman",
+      "description": "Pay 5 taxes — the government thanks you for your catch.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/F5F2965C2E338C6CF6B8A80964B66C686FB71162.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Crustacean Beginner",
+      "description": "Collect 300 crustacean — the traps are doing their job.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/D76194ABC77099265FC840B2FF403BAAA53ED82E.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Grids Beginner",
+      "description": "Buy 20 grids — more traps, more treasure.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/A6155D09A3E59AC2211F631B182197DF4A821996.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Float Collector",
+      "description": "Buy 50 floats — a small ocean of opportunity.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/F5C3D4E8F1361B7145381102CFEF1B2B70824B2C.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Deep Sea Expert",
+      "description": "Learn 4 skills — experience pays off in every wave.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/F5280DA9E70A3098B7C0FFA662E503C871DC87FD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Upgrade Enthusiast",
+      "description": "Execute 3 ship upgrades — your boat’s becoming a beast.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/980D5393308725C3E93820B45D1FFBA94BF99D03.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Fuel Strategist",
+      "description": "Refueled 15 times — never stranded, always prepared.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/3441D7157AF19BDD80AC38748DCCC7415A1029C2.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Crab Specialist",
+      "description": "Sell 500 crabs — business is boiling.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/732D02CBDA96E2F759D63BD8BAA726CD6E5E4191.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Reliable Taxpayer",
+      "description": "Pay 10 taxes — the price of prosperity.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/F2CB80A7DB58F0F9D76DD5C1D2B667D3C7A7C3BB.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Crustacean Hauler",
+      "description": "Collect 600 crustacean — you're making serious pulls now.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/0E2C68D635FE79A8B71866AC318DB9E36A8DD10D.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Fleet Starter",
+      "description": "Buy 4 ships — from single boat to fleet commander.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/53621B802A134B6DCB46AE26CB29ABA1CEDC26B5.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Float Tycoon",
+      "description": "Buy 100 floats — you've mastered the art of the bait.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/A47DBCEEC0329E0147339F760A06156114E2EDD4.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Master of the Deep",
+      "description": "Learn 6 skills — you’re a legend beneath the surface.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/23368B344E48527088F0680983BC75E73A24612D.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Shipwright Master",
+      "description": "Execute 5 ship upgrades — now that’s a vessel to envy.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/089A1EC6B7CED9594A5411703FB4637E0E0DE6AE.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Fuel Commander",
+      "description": "Refueled 30 times — running a smooth operation.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/248693C4B2A1DC276E50FEEEAD03C45AF62520AF.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Crab King",
+      "description": "Sell 1,000 crabs — your claws are in the market.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/4A280B1E9438853A4140012426775BD67E9018AA.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Tax Veteran",
+      "description": "Pay 20 taxes — running legit, deep-sea style.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/43A559A08DD8F51F3E86B4809252BB8318E12BED.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Crustacean Tycoon",
+      "description": "Collect 1,500 crustacean — this sea is your kingdom.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51841_00_0011818399CBA2E942FA23BE6E4499C1E926921C51/92E717F4CA19D00337ED8B4A490888C28ECBCC92.PNG"
+    }
+  ]
+}

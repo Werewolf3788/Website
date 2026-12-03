@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "game": "Fallout Shelter",
+  "gameId": "falloutshelter",
+  "commId": "NPWR15324_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15324_00",
+      "titleId": "CUSA11772_00",
+      "conceptId": 231948
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202009/2817/QVvcRaltIkDBdtTjBbpsDeIQ.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Collect all other 34 Trophies for this Trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/8865DDA9FBA6B348ADEDA7A790FC51D32143DA52.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Mattress Stuffer",
+      "description": "Collect 1000 caps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/20D4CC4C9ECB53BA911D44B034E1508E58DB2AE0.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Hard Work is Happy Work",
+      "description": "Successfully complete 50 Room Rushes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/CA9A4198D4A9365FB12B4E1DB42F9001EBBB92EF.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Vault-Tec Architect",
+      "description": "Build 25 rooms",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/4DD9C2507CBF4E7583ABED67705E3DDB162641A1.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Vault-Tec Engineer",
+      "description": "Build 50 rooms",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/98EC5D540AEBA3A397BF8B025D048D4D0412677A.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "A Vault For My Vault",
+      "description": "Collect 10,000 Caps",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/B6AC2107CAA87A4B6E3B80A37060861B50D87021.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Better Settler",
+      "description": "Level up a dweller from Level 1 to 10",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/1EC31D3556B60AF2D8FAE1519514AA90FB49F933.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Higher and Higher",
+      "description": "Level up a dweller from Level 1 to 25",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/482531B9182E6ABED85755A3D4A5CCF89A91E136.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Overseer",
+      "description": "Level up a Dweller from Level 1 to 50",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/B15606E25A3CDCF1E93D394DEF87FC14F8F38AC8.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Home Sweet Home",
+      "description": "Build 1 of every room type",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/F11E8C2AA22E71459B9E87FEEE2A36F27AB31523.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Armed and Dangerous",
+      "description": "Collect 20 Legendary Weapons",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/7675A86EB107A663035BA03A0EB02E07843C729F.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Fashion Statement",
+      "description": "Collect 20 Legendary Outfits",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/668E57D40F70767DC06856E7DC323D9479DD1C76.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Get Off My Lawn",
+      "description": "Successfully stop 50 Raider Attacks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/1BE67EC5D3919FA35C238D7A4FCFCD1EBCE2EE52.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Overachieve Much?",
+      "description": "Complete 100 objectives",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/B3D1933BDFD661F1D1D514D60B141CA57CA31876.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Atom Splitter",
+      "description": "Merge 3 Power Rooms",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/923613A41AF92A8C74B73EBA4914F861E14EDE66.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Dine and Dash",
+      "description": "Merge 3 Food Rooms",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/EA038FAF949D53D9267A344FA9C5F5134B4E8497.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Project Purity",
+      "description": "Merge 3 Water Rooms",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/4FA02ED90A816DFA2930DC667FD537C660936C0B.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Prepared For The Future",
+      "description": "Make 25 Babies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/48D3768614A4494D928E81AF7E60BF99E62F504B.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "A Better Future, Underground",
+      "description": "Upgrade 20 Rooms to Level 3",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/4D31D1B3BCCD34ECD706F524669DC2B71BF6817B.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Smooth Talker",
+      "description": "Make 25 Dialogue Choices on Quests",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/9E1ADDB5D64D199275A868EA7548BF70F2B42368.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "You're Fired!",
+      "description": "Kill 10 Quest Bosses",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/10697136BC2DC030449C008A3A3C84B63639EBA5.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Wasteland Wanderer",
+      "description": "Complete 10 Quests",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/0589455B61D102F804494BE50C6E1D7BF9C0489F.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Urban Ranger",
+      "description": "Complete 30 Quests",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/5BBC0EC169C216DFA7FBA42149BA85BCA204F7DD.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Survivalist",
+      "description": "Complete 60 Quests",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/985A5611C178005F2B187478763E6EED058E48D4.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Legend of the Wastes",
+      "description": "Complete 100 Quests",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/85614AABB7E19DFAF8DA2230479DAE791F0D5E09.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Paint 'n Elbow Grease",
+      "description": "Collect all Fragments of a Theme Recipe",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/A573B1DC5C1F9FDB2949E0F26D94C20F2EC59DC2.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Decorator",
+      "description": "Collect all Fragments of 4 Theme Recipes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/993F102EACEDD394C89348540FE3FB7A0EFF9C3B.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Interior Designer",
+      "description": "Craft every Theme",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/D751C8A733B9C64BF3A4D1FAF492F6564ADEB9BF.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Enemy of the Wastes",
+      "description": "Kill 500 enemies on Quests",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/525A86E65CA4DBE876777C26161BF41AC10FA5A5.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Big Pharma",
+      "description": "Collect 100 Stimpaks and 100 RadAway on Quests",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/9A0AB73ADD7594E0E2A93B2C7A3417CC01A76CDA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Scraptastic",
+      "description": "Scrap 500 items",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/43B25C95AF3D8FEFC545DD8A031752504D30064F.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Weaponsmith",
+      "description": "Craft 10 Weapons",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/301785394881038A065B447F026FB93017738343.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Fashionista",
+      "description": "Craft 10 Outfits",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/A1D475DBB284354742B068363034E9689604CC64.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "More Than Handy",
+      "description": "Craft an Outfit, a Weapon, and a Theme",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/E50CFEAEF5015273B6B7FE7177E0B74642E248C2.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "A Little Off the Top",
+      "description": "Change the appearance of 10 Dwellers in the Barbershop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15324_00_00EECBE1F82C7F6C3118AA1E8958C780BBAFBF8324/6FEAFBB629F56B4C8E197A1190FB461245A6CBBC.PNG"
+    }
+  ]
+}

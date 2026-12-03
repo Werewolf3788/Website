@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "game": "Immortals of Aveum™",
+  "gameId": "immortalsofaveum",
+  "commId": "NPWR32095_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR32095_00",
+      "titleId": "PPSA08236_00",
+      "conceptId": 10005317
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202303/3011/8d91b74b4bcadc659b2c0dc4ccfcef035447be4d7668ee04.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Magnus of the Order Elite",
+      "description": "Get all other trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/ce40c6fa-8272-4ed2-ac50-765e57469294.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Unforeseen",
+      "description": "Completed \"Streetwise\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/0fd52e48-aa84-4987-8127-325d3f461503.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Battlefields Have Memories",
+      "description": "Completed \"The Magnus\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/d3403fcc-9bb5-411a-a543-577b5b5483f5.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Maybe Engage a Little",
+      "description": "Completed \"Yltheum\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/140abdf2-bf8b-49b8-817e-14e8621b94aa.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "No More Names",
+      "description": "Completed \"The Immortals\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/46a20800-4008-4de3-a0d8-853ad8a31696.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Initiate",
+      "description": "Completed \"The Hand of Sandrakk\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/e5e95f9e-f4c7-406c-9306-2bd72c66e229.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Thrada-Kul",
+      "description": "Completed \"Nocea\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/4f23776d-16a2-408b-a7ca-0d57e2022f6b.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Gravity-Challenged Rocks",
+      "description": "Completed \"Exile\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/0c05d298-b296-492c-bdea-bbc092e461e1.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "All the Major Food Groups",
+      "description": "Completed \"The Magic Eaters\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/3b4772fa-618e-40e4-ab0b-b855ac124070.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Beggars Would Ride",
+      "description": "Completed \"Caldera\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/641126a0-c302-4fb9-a61a-c18f23a6bd91.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Control is an Illusion",
+      "description": "Completed \"The Binding Mark\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/8ff3810b-b3bc-47f2-af33-dcca0d5a13a8.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Means to Save It",
+      "description": "Completed \"Colossal\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/ecb16c4c-967b-4712-9488-c893377d63f8.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Resilience to Sin",
+      "description": "Completed \"Ruin\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/d8f8472e-e6d3-4162-a328-40db49877ca1.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "A Familiar Nest",
+      "description": "Completed \"Occupation\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/b235a958-99db-4118-a5ba-55665ce1d126.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Geas Aristeya",
+      "description": "Completed \"Glaivegate\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/53d951d1-d766-40bf-a700-bf968185b947.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "A Perfect Cycle",
+      "description": "Completed \"The Shrouded Realm\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/bc0d1ee8-2848-40d4-adf7-ca4944c79962.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Recruit",
+      "description": "Completed the game on Apprentice difficulty",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/3c668b09-85bb-4f98-9245-b93c729f10e2.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Lights Army",
+      "description": "Completed the game on Magnus difficulty",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/d93dffce-73ee-457f-b0a2-a4c7725b93b1.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Grand Magnus",
+      "description": "Completed the game on Immortal difficulty",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/2a000dc7-0a38-4805-8d7f-ee8687a1e47b.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Socialite",
+      "description": "Spoke to everyone at the party",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/0bff0f68-f797-4dd8-a409-9f364ccfac5c.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Family Business",
+      "description": "Spoke to Silas Mede about every topic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/84cae1c5-8d20-4875-a930-8fd81087c301.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Diplomat",
+      "description": "Spoke to Ambassador Damolie about every topic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/01eb239a-654d-4ace-9150-826e8ff5c018.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Petite Bourgeoisie",
+      "description": "Spoke to Magister Belming about every topic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/c4ab54e6-449a-47a2-98a7-b0ad5c77c1d0.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Witch-Taker",
+      "description": "Spoke to Hauser about every topic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/ec8e3d1d-1c3c-4880-b37e-54e6edc76442.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Out of Time",
+      "description": "Spoke to Orphe about every topic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/69942982-09ed-4072-a211-7c425a3dc456.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Scholar",
+      "description": "Collected 50 Lore Texts",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/b08a2a17-ea1f-44f2-a8a6-365eb0f0bd46.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 26,
+      "name": "Armsman",
+      "description": "Fully Upgraded 1 Legendary Sigil",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/075f4dca-c4d7-46e4-9551-719de983df1c.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Kitted Out",
+      "description": "Fully Upgraded 1 Legendary Totem",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/5fcfe5c5-65dd-42c7-b7a7-fb13df5bbc9f.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Best Dressed",
+      "description": "Fully Upgraded 1 Legendary Bracer",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/4571eb56-1df5-4a99-a349-4adce97c43d1.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Armaments Azure",
+      "description": "Obtained 3 Legendary Blue Sigils",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/2c49302c-65e9-4883-b442-42d94c67ec79.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 30,
+      "name": "Armaments Gules",
+      "description": "Obtained 3 Legendary Red Sigils",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/f21e4edd-1a55-4d68-b1de-b156a4f18cf3.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 31,
+      "name": "Armaments Vert",
+      "description": "Obtained 3 Legendary Green Sigils",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/f6f1d17a-b02a-4771-bdab-ebc1140cb880.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 32,
+      "name": "Periapt Cerulean",
+      "description": "Obtained 1 Legendary Blue Totem",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/227decb9-f1f3-419e-9871-ac52264473f6.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Periapt Alizarin",
+      "description": "Obtained 1 Legendary Red Totem",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/757c8e1c-961d-4dd4-b4e5-dc5d0c143504.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Periapt Viridian",
+      "description": "Obtained 1 Legendary Green Totem",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/e588d919-4d5a-422e-a40c-0572b5608ccb.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Enlisted",
+      "description": "Defeated 100 Enemies",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/d4b5c141-94fb-4acd-af88-750a7a32bdc5.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 36,
+      "name": "Soldier",
+      "description": "Defeated 500 Enemies",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/37991816-8b83-4d03-8208-ece831ba7720.png",
+      "targetValue": 500
+    },
+    {
+      "trophyId": 37,
+      "name": "Veteran",
+      "description": "Defeated 1300 Enemies",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/49935d45-eceb-43a4-a8a1-cae63dcf8d47.png",
+      "targetValue": 1300
+    },
+    {
+      "trophyId": 38,
+      "name": "Master of Ultramarine",
+      "description": "Unlocked all Talents in Blue Magic branch",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/a15c41cc-add6-479e-a6f7-dfa611d97939.png",
+      "targetValue": 27
+    },
+    {
+      "trophyId": 39,
+      "name": "Master of Carmine",
+      "description": "Unlocked all Talents in Red Magic branch",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/5411ad09-c4a9-485c-8828-0ffcd45644e5.png",
+      "targetValue": 27
+    },
+    {
+      "trophyId": 40,
+      "name": "Master of Malachite",
+      "description": "Unlocked all Talents in Green Magic branch",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/fdb87a19-a85e-4a5f-847a-27a1042cdc30.png",
+      "targetValue": 27
+    },
+    {
+      "trophyId": 41,
+      "name": "Shroudfane Explorer",
+      "description": "Completed 10 Shroudfanes",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/2680e238-a2b3-4544-9512-57a1ad60de17.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 42,
+      "name": "Shroudfane Surveyor",
+      "description": "Completed all Shroudfanes",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/97872d6b-cd11-479f-8c46-85da3b709495.png",
+      "targetValue": 26
+    },
+    {
+      "trophyId": 43,
+      "name": "Tip of the Spear",
+      "description": "Defeated All of The Six",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/f96169fb-e2af-4e9c-aeac-87a2a01b1ea8.png",
+      "targetValue": 6
+    },
+    {
+      "trophyId": 44,
+      "name": "Treasure Hunter",
+      "description": "Opened all Golden Chests in the main story",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/4305dcda-3e65-4d67-a034-50297d09e8fe.png",
+      "targetValue": 120
+    },
+    {
+      "trophyId": 45,
+      "name": "Fowl Play",
+      "description": "Found the bird in the Palathon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/0d07ec0c-4b87-4a26-a541-903ab232a1ba.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Backtracker",
+      "description": "While looking for Thaddeus, returned from Kalthus to the Palathon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/e05d00b0-8115-4804-bd33-1eb4fea460c3.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Good Boy",
+      "description": "You pet the Veki",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR32095_00/db7d17fa-277b-4189-82e4-bf3d82ddac69.png"
+    }
+  ]
+}

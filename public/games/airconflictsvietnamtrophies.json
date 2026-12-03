@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "game": "Air Conflicts: Vietnam Trophies",
+  "gameId": "airconflictsvietnamtrophies",
+  "commId": "NPWR04870_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR04870_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/CEFC4684DF15928F287DD8DEE0B45590683B0990.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Awarded for successfully collecting all trophies from Air Conflicts: Vietnam",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/C4470C5A5C57949D2AFA7F8BA64A73167390F0D8.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Vietnam Newbie",
+      "description": "Complete two missions in Campaign Mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/6D701F7357C1843139A782D52C2677F3FCEAAB28.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The First Cut!",
+      "description": "Shoot down a MiG in campaign mode!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/D2F8AB2A098E308B6C1A02B36F8DF243539B149C.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Bad experience",
+      "description": "Complete Action 23rd of August!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/E8B42C88C9E6B33A3CBAEDE3EFE8E6DF80F8D63C.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Team Mate!",
+      "description": "Rescue an MIA pilot!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/7ACE3D0DC7F6DEAEE4FBC3A43987502ECD49352E.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Vietnam Veteran",
+      "description": "Complete the first campaign",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/E06C1E174E3F4E2A5D7544359026545D5CFABB46.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Vietnam Survivor",
+      "description": "Complete Campaign Mode",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/50A20A2DE28256918CC0744B8C614CE0F576A833.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Dogfight Ace",
+      "description": "Shoot down 30 players in multiplayer!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/17249480783C1D1CD7DAAD7770407F6F8EB9484D.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Fleet Admiral",
+      "description": "Reach max rank (Fleet Admiral) with any pilot.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/A632D5A07F1B8B56B42AB98CEEE5722CA605D3D1.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Ship Sinker",
+      "description": "Sink 3 ships in campaign mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/3899221559D6D93D06BF0FE1D5740C495ECCBD97.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Ace",
+      "description": "Shot down 50 MiGs in campaign mode ",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/780EB7DAE67C47C04136C5D7CE7EA3732ED9539D.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Multiplayer Ace",
+      "description": "Perform 3 kills in row in MP",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/7ECE855E27F100525C19170BB716A7792F4D2176.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Good Show",
+      "description": "Place in top half in multiplayer match with at least 6 players",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/350E38400B7C5ED90D2D8C02F945144B4F2A0E43.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Cracking Good Show",
+      "description": "Place first in multiplayer match with at least 6 players",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/0C41957F822DB317F2B14F69AD9BD60B27B4B177.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Multiplayer Veteran",
+      "description": "Play 15 multiplayer matches to the end",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/B865359EF4B32BAA14C7DC90A95426C30EBCCEEF.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "A6M Zero Warrior",
+      "description": "Find A6M Zero crashsite and salvage the airplane!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/FBED8B57E9D3712789CE8871AA29111CB8154321.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "F4U Corsair Warrior",
+      "description": "Find F4U Corsair crashsite and salvage the airplane!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04870_00_00D6ED6C29EC10573554F0E976B24940C1AF18FCB8/17568FD472F1A24E18E353FDD4EE20A613D5C09E.PNG"
+    }
+  ]
+}

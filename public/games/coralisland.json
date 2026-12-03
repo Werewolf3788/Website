@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "game": "Coral Island",
+  "gameId": "coralisland",
+  "commId": "NPWR38950_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR38950_00",
+      "titleId": "PPSA17225_00",
+      "conceptId": 10008698
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202310/3018/578c25e83d7fe754a625ae6910d84e4ce12d420f9771beb1.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Coral Badge",
+      "description": "Awarded to the exceptional farmer who not only tamed the land but delved into the ocean's depths and reached beyond the known.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/0fb3f692-8635-4aa2-be5e-12d52e7b9c20.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "It Ain’t Much",
+      "description": "Earn 20k coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/e8d58682-f672-4f6c-8ef3-c4fc245c05c7.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "But It’s Honest Work",
+      "description": "Earn 50k coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/9b5d1771-ee27-4374-9f96-044a284b11f2.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Learning the Trade",
+      "description": "Earn 100k coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/dfacaccd-a88a-431f-a9de-94056f1c4fa2.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Capital Gains",
+      "description": "Earn 250k coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/86e3670c-94c7-475a-a6c6-7d6bd2b23cbc.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Entrepreneur",
+      "description": "Earn 500k coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/0e7b52f4-42ba-4fcd-b02f-7d553b0c5fbb.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Island Millionaire",
+      "description": "Earn 1000k coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/a4f254c7-f84b-4406-9a68-88d1836225dc.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "High Roller",
+      "description": "Earn 10000k coins",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/c67d90f2-b3d2-4f19-bdbf-6c5d483b3d39.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Memento of the Past",
+      "description": "Complete artifact collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/dcdb6965-81c5-4b78-aa89-b434d3ef9915.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Bejeweled",
+      "description": "Complete gem collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/eb3eca84-618c-4f61-9cae-bc0772c28aca.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Paleontologist",
+      "description": "Complete dinosaur collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/7193c155-6927-4b1d-bf50-82097917bc5f.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Bug Fancier",
+      "description": "Complete bug collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/5bdb3606-5613-45c7-9852-382a94ecca9b.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Fishing Mania",
+      "description": "Complete fish collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/7352ffac-8a69-460a-8f8d-55ba09970451.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Marine Observer",
+      "description": "Complete sea critter collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/0fb3f692-8635-4aa2-be5e-12d52e7b9c20.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Part-Time Curator",
+      "description": "Complete museum collection",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/d8aad31e-736b-4507-bf7e-55fb0801ddb0.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Darkest Cavern",
+      "description": "Clear all the mine gates",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/161d0355-39fb-4ec4-b559-ee5dd312f48d.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Healing the Ocean",
+      "description": "Heal all the sick coral",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/9a79646f-26f9-4cda-8f88-d07da83a7837.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Gulliver’s Voyage",
+      "description": "Gain access to Giants’ Village",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/36e4a305-b7b6-4476-992e-f6c94332385a.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Undersea Mystery",
+      "description": "Gain access to Merfolk Kingdom",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/578e1de1-c36b-47d1-99c7-971e37d36b41.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Let’s Be Platonic",
+      "description": "Reach heart 5 with an NPC",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/f6ef61a8-756a-47a5-9382-6605e6132d92.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Good Friends",
+      "description": "Reach heart 8 with an NPC",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/7226ac81-b9a8-4fb6-a32d-4a6d2b5f2e22.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "The Best of Friends",
+      "description": "Reach heart 10 with an NPC",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/8ee86129-90d3-4dec-a27d-bf418db0cd81.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Popular Newcomer",
+      "description": "Reach heart 5 with 25 NPCs",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/e8129d99-1687-4cd8-82b3-eae7a1713ef4.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Social Butterfly",
+      "description": "Reach heart 8 with 25 NPCs",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/16175ff8-60ac-4333-b147-a1dcbafd66a1.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Charitable Heart",
+      "description": "Give a gift to 25 NPCs",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/6f9c2ee0-c672-433c-9e5f-9d6be2fed088.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Multi-level Gifting",
+      "description": "Give a gift to all townies",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/c719c74b-dbb3-4964-b329-5fd023b03e1d.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "It’s A Date!",
+      "description": "Start dating an NPC",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/0f7904f8-0cab-45a3-b627-2ca431485857.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "A New Chapter",
+      "description": "Get married",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/fdb8696d-a9c9-4b2f-b66a-0cd3b2db427e.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "A Full House",
+      "description": "Have 2 children",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/d9500827-aa35-44a3-9cc7-64b7e279188b.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Home Cook",
+      "description": "Cook 15 recipes",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/e95431d2-794b-4242-b9e8-df43e571c243.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Chef de Cuisine",
+      "description": "Cook all recipes",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/de78a97f-4967-44c1-9e3d-ad61f3db4c26.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Handy Farmer",
+      "description": "Craft 15 things",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/99859dc5-8c9f-4a4f-93a2-f3fd76377f60.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "DIY Expert",
+      "description": "Craft all things",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/634289b2-6bfd-4615-bbda-d75b2fae9b40.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Stylemaker",
+      "description": "Purchase 10 clothing items",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/f4d6db11-a91d-4ecb-852d-514c516aa21a.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Fashionista",
+      "description": "Purchase 50 clothing items",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/430d3c26-04db-46ff-a814-a2bbb503c566.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Fashion Guru",
+      "description": "Purchase all clothing items",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/8f81bb47-6138-4db2-bbf2-7e79ea059ddf.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Ironclad Slayer",
+      "description": "Slay 10 enemy types",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/f9f9c978-4ffa-43ce-8e95-d5330d65f8c3.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Untouchable",
+      "description": "Slay 20 enemy types",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/d7541351-33f6-411f-b438-a52aedbc6463.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "B.O.S. Finest",
+      "description": "Slay all enemy types",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/26d2a4a8-4e5d-46e7-af9b-5a57acf749ff.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Simple Life",
+      "description": "Harvest 100 crops",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/c6b7bd3d-fa99-4877-a968-f7af9e70ef53.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Variety Farmer",
+      "description": "Ship 30 different crops",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/804de419-41cc-4135-9f0e-9bfb73330f66.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "You Name It, We Sell It",
+      "description": "Ship all crops",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/946d0fb7-6df5-410d-aa54-05625036c930.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "New Rancher on the Block",
+      "description": "Ship 2 animal products",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/eb934f73-4d94-4b38-a7cb-81927c4f4f5e.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Fresh from the Farm",
+      "description": "Ship 5 animal products",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/f38eea51-fd79-4906-bad0-52084857ea08.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Operation Trophy Rancher",
+      "description": "Ship all animal products",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/3d822f16-c6e5-40b3-af09-b5c6ab08f1b7.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "Grade A Only",
+      "description": "Ship a golden animal product",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/8d4d88c0-3bcd-4f8f-93ac-809239c7d04c.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Legendary Farmer",
+      "description": "Ship all items in the Produce, Caught, and Found categories in the Journal",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/e955ae83-914f-4274-af33-001ed2cd0f12.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Specialty Farmer",
+      "description": "Ship one crop 1000 times",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/56b2b56b-f6d5-4915-85e6-c29ab4d688a1.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Specialty Rancher",
+      "description": "Ship one animal product 1000 times",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/ca652d75-a407-45c4-8390-da23e3e8e66a.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "This Is Coral Island",
+      "description": "Reach level 10 mastery in everything",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38950_00/3cd76426-8ffd-437a-9dd3-0848b6a2cef7.png"
+    }
+  ]
+}

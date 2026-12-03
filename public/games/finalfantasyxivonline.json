@@ -1,0 +1,2061 @@
+{
+  "schema_version": 1,
+  "game": "FINAL FANTASY XIV Online",
+  "gameId": "finalfantasyxivonline",
+  "commId": "NPWR23141_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR23141_00",
+      "titleId": "PPSA02954_00",
+      "conceptId": 201579
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202010/1213/6BcV9OY6jfWfT6qEL6bDTOpf.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Warrior of Light",
+      "description": "Obtain all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/386fbcc7-15b3-44d4-8584-09bbbe9b149c.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "A Realm Reborn",
+      "description": "Complete the main scenario quest \"The Ultimate Weapon.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/75225076-73c4-4c46-a662-59897e0aad08.png",
+      "targetValue": 3760
+    },
+    {
+      "trophyId": 2,
+      "name": "A Realm Awoken",
+      "description": "Complete the main scenario quest \"Build on the Stone.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/c971746e-dcd0-4931-9541-5c8cc682dc13.png",
+      "targetValue": 4100
+    },
+    {
+      "trophyId": 3,
+      "name": "Through the Maelstrom",
+      "description": "Complete the main scenario quest \"Through the Maelstrom.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b56d3643-73c3-45f6-91fb-6cba6a0f4f73.png",
+      "targetValue": 5140
+    },
+    {
+      "trophyId": 4,
+      "name": "Defenders of Eorzea",
+      "description": "Complete the main scenario quest \"Brave New Companions.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/60e51b51-914e-46e7-b4ba-2a8ea47d1b12.png",
+      "targetValue": 6140
+    },
+    {
+      "trophyId": 5,
+      "name": "Dreams of Ice",
+      "description": "Complete the main scenario quest \"Let Us Cling Together.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0bf6b9a8-c996-42e4-ab1b-7ac2e605d86e.png",
+      "targetValue": 7180
+    },
+    {
+      "trophyId": 6,
+      "name": "Before the Fall - Part 1",
+      "description": "Complete the main scenario quest \"In Memory of Moenbryda.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/26cd2258-ce3a-4484-adec-a4231830fda5.png",
+      "targetValue": 8080
+    },
+    {
+      "trophyId": 7,
+      "name": "Before the Fall - Part 2",
+      "description": "Complete the main scenario quest \"Before the Dawn.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7530f307-5e70-43ed-b74a-ac196afbcba0.png",
+      "targetValue": 8240
+    },
+    {
+      "trophyId": 8,
+      "name": "The Far Edge of Fate - Part 2",
+      "description": "Complete the main scenario quest \"The Far Edge of Fate.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/321707b8-bdb9-4fd1-b789-286f4781ebe5.png",
+      "targetValue": 16090
+    },
+    {
+      "trophyId": 9,
+      "name": "A Requiem for Heroes - Part 2",
+      "description": "Complete the main scenario quest \"A Requiem for Heroes.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/6c434749-1482-48c9-a01f-10c795da6b36.png",
+      "targetValue": 26070
+    },
+    {
+      "trophyId": 10,
+      "name": "Death Unto Dawn - Part 1",
+      "description": "Complete the main scenario quest \"When the Dust Settles.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e47a7f67-d131-4d8a-bef0-f0d81c427d32.png",
+      "targetValue": 36060
+    },
+    {
+      "trophyId": 11,
+      "name": "The Art of War I",
+      "description": "Reach level 50 with any Disciple of War or Magic.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1525fc48-bc0b-4995-955f-380c0fe30555.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 12,
+      "name": "The Art of War II",
+      "description": "Reach level 60 with any Disciple of War or Magic.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/edb8c7bc-b610-4cf2-aae7-c0ae8b2870e4.png",
+      "targetValue": 60
+    },
+    {
+      "trophyId": 13,
+      "name": "The Art of War III",
+      "description": "Reach level 70 with any Disciple of War or Magic.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8fe3c462-59dd-4ccc-b3e2-c59c43d04431.png",
+      "targetValue": 70
+    },
+    {
+      "trophyId": 14,
+      "name": "The Art of War IV",
+      "description": "Reach level 80 with any Disciple of War or Magic.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/071bde92-bc52-4f8a-bac5-4560d1c4a4fb.png",
+      "targetValue": 80
+    },
+    {
+      "trophyId": 15,
+      "name": "You've Got the Touch I",
+      "description": "Reach level 50 with any Disciple of the Hand.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/efa8120d-ae61-498f-b3db-d4a3bb377b34.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 16,
+      "name": "You've Got the Touch II",
+      "description": "Reach level 60 with any Disciple of the Hand.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2462d272-54a5-4f90-8f96-6cb59c675228.png",
+      "targetValue": 60
+    },
+    {
+      "trophyId": 17,
+      "name": "You've Got the Touch III",
+      "description": "Reach level 70 with any Disciple of the Hand.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/11773e64-4f68-459a-9a6f-99ea9b377be0.png",
+      "targetValue": 70
+    },
+    {
+      "trophyId": 18,
+      "name": "You've Got the Touch IV",
+      "description": "Reach level 80 with any Disciple of the Hand.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/abb75c2c-b7d4-41b1-b260-d2f1ea235afd.png",
+      "targetValue": 80
+    },
+    {
+      "trophyId": 19,
+      "name": "Green Thumb I",
+      "description": "Reach level 50 with any Disciple of the Land.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/878428f7-5da3-4c1c-9fad-edb6a4de97ce.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 20,
+      "name": "Green Thumb II",
+      "description": "Reach level 60 with any Disciple of the Land.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2d154797-5a6f-4422-b5ba-2568849d879a.png",
+      "targetValue": 60
+    },
+    {
+      "trophyId": 21,
+      "name": "Green Thumb III",
+      "description": "Reach level 70 with any Disciple of the Land.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e0da2f68-ab8a-46d5-a707-a699bf445e15.png",
+      "targetValue": 70
+    },
+    {
+      "trophyId": 22,
+      "name": "Green Thumb IV",
+      "description": "Reach level 80 with any Disciple of the Land.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b89b95d1-5d72-429a-85b4-247e7ade461c.png",
+      "targetValue": 80
+    },
+    {
+      "trophyId": 23,
+      "name": "Oh Captain, My Captain",
+      "description": "Be promoted to the rank of captain in one of the three Grand Companies.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2cda129b-f8f2-485e-90c6-d56641bbd17e.png",
+      "targetValue": 11
+    },
+    {
+      "trophyId": 24,
+      "name": "Destiny's Cordial Acquaintance",
+      "description": "Complete 100 FATEs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7a22846c-17c1-469c-9443-df76a5813660.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 25,
+      "name": "Destiny's Former Roommate",
+      "description": "Complete 300 FATEs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/c4beee88-8482-4a14-9732-ee3d0c90d3b7.png",
+      "targetValue": 300
+    },
+    {
+      "trophyId": 26,
+      "name": "Destiny's Second Cousin",
+      "description": "Complete 1,000 FATEs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8e081e6c-061f-4474-8e21-a1b42ca673a8.png",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 27,
+      "name": "Destiny's Child",
+      "description": "Complete 3,000 FATEs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/bff04831-249d-4ae4-a123-9dd8ce1ba5bc.png",
+      "targetValue": 3000
+    },
+    {
+      "trophyId": 28,
+      "name": "Thrillseeker I",
+      "description": "Complete 100 instanced dungeon raids or trials.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/c06b805a-02b7-4b22-b979-54d78285c6e6.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 29,
+      "name": "Thrillseeker II",
+      "description": "Complete 300 instanced dungeon raids or trials.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/25404141-2071-4c9a-8358-36af5903d4ee.png",
+      "targetValue": 300
+    },
+    {
+      "trophyId": 30,
+      "name": "Thrillseeker III",
+      "description": "Complete 1,000 instanced dungeon raids or trials.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/535a41d8-eac1-4e33-b805-d127412bba08.png",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 31,
+      "name": "Thrillseeker IV",
+      "description": "Complete 2,000 instanced dungeon raids or trials.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/98204520-a2bf-45fa-9c6b-61a6b721fa9f.png",
+      "targetValue": 2000
+    },
+    {
+      "trophyId": 32,
+      "name": "Made to Order I",
+      "description": "Synthesize 300 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5c1dba2e-e74a-4688-b8a8-9702716d20a6.png",
+      "targetValue": 300
+    },
+    {
+      "trophyId": 33,
+      "name": "Made to Order II",
+      "description": "Synthesize 1,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e5266675-dc7f-45ef-8151-96be2d1b95ab.png",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 34,
+      "name": "Made to Order III",
+      "description": "Synthesize 3,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/89ca95f7-3446-4b63-b6c8-c6dba9d382de.png",
+      "targetValue": 3000
+    },
+    {
+      "trophyId": 35,
+      "name": "Made to Order IV",
+      "description": "Synthesize 5,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/bed5469b-a572-4424-b3ac-c6433879c399.png",
+      "targetValue": 5000
+    },
+    {
+      "trophyId": 36,
+      "name": "Living off the Land I",
+      "description": "Gather 1,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/4217c6a4-2204-41bf-945a-82a6985ab689.png",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 37,
+      "name": "Living off the Land II",
+      "description": "Gather 3,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ce8c77bf-86a5-4606-ad80-a21562bccb05.png",
+      "targetValue": 3000
+    },
+    {
+      "trophyId": 38,
+      "name": "Living off the Land III",
+      "description": "Gather 5,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2387648f-3907-4f28-ad8f-b2f25a3416df.png",
+      "targetValue": 5000
+    },
+    {
+      "trophyId": 39,
+      "name": "Living off the Land IV",
+      "description": "Gather 8,000 collectables.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8f6d3707-8ce1-4588-82d8-333173a44ef0.png",
+      "targetValue": 8000
+    },
+    {
+      "trophyId": 40,
+      "name": "The Binds that Tie",
+      "description": "Complete the Binding Coil of Bahamut.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/72bee701-03db-4145-a0e9-f80c4582889f.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "In Another Bind",
+      "description": "Complete the Second Coil of Bahamut.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0095450a-2c59-4bf9-b002-7493853faad8.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Out of a Bind",
+      "description": "Complete the Final Coil of Bahamut.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2410c9bf-24e1-4777-a407-d046e428530f.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "In Another Savage Bind",
+      "description": "Complete the Second Coil of Bahamut (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/95ac9234-ad18-470e-91c5-2e7d9a8f822f.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Sins of the Creator",
+      "description": "Complete Alexander.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a9f9a579-7fb3-40f3-b3bb-4aeb34c1bfac.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "I Am the Alpha, I Am the Omega",
+      "description": "Complete Omega: Alphascape.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ccf2d976-4aeb-4d13-b363-cb66e766a49a.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Paradise Within Thee",
+      "description": "Complete Eden's Promise.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0d16d2a6-9e04-4c4f-8874-018f9b2f7b2b.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "You Call That a Labyrinth",
+      "description": "Complete the Labyrinth of the Ancients.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/9cb8de60-8b60-49ba-89fa-a52629b5c094.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Life Is a Syrcus",
+      "description": "Complete Syrcus Tower.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/6ec5d56d-4c89-46bc-8ae3-324cedd05c53.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "Let the Sun Shine In",
+      "description": "Clear the World of Darkness.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/08a989d4-1616-4f2e-a8c9-b473928c1ed0.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "What's Dun Is Done",
+      "description": "Complete Dun Scaith.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e9d5ac2b-5a6b-4d01-9c4a-687ded5205b2.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "Orbonne to Pick",
+      "description": "Complete the Orbonne Monastery.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/c6612dfd-78ff-412e-aa41-ba4aa30f4029.png"
+    },
+    {
+      "trophyId": 52,
+      "name": "Witness Me!",
+      "description": "Complete the Tower at Paradigm's Breach.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b2efb7a0-5aa7-466e-90d4-ce850e70c694.png"
+    },
+    {
+      "trophyId": 53,
+      "name": "Heavensward",
+      "description": "Complete the main scenario quest \"Heavensward.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7fc066ef-eab3-4932-bc07-509d3828020e.png",
+      "dlcGroup": "Heavensward",
+      "targetValue": 11480
+    },
+    {
+      "trophyId": 54,
+      "name": "As Goes Light, So Goes Darkness",
+      "description": "Complete the main scenario quest \"As Goes Light, So Goes Darkness.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/50897c19-86bc-4ddb-9fb0-5cdce75a37eb.png",
+      "dlcGroup": "Heavensward",
+      "targetValue": 12080
+    },
+    {
+      "trophyId": 55,
+      "name": "The Gears of Change",
+      "description": "Complete the main scenario quest \"Causes and Costs.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/01d23209-fbb6-4056-92ab-85c450339c5b.png",
+      "dlcGroup": "Heavensward",
+      "targetValue": 13110
+    },
+    {
+      "trophyId": 56,
+      "name": "Revenge of the Horde",
+      "description": "Complete the main scenario quest \"Litany of Peace.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1998488c-06b4-494e-a671-433a679d2883.png",
+      "dlcGroup": "Heavensward",
+      "targetValue": 14060
+    },
+    {
+      "trophyId": 57,
+      "name": "Soul Surrender",
+      "description": "Complete the main scenario quest \"An Ending to Mark a New Beginning.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/25b304e4-be7b-4701-b3a2-2bdaac7c27c8.png",
+      "dlcGroup": "Heavensward",
+      "targetValue": 15100
+    },
+    {
+      "trophyId": 58,
+      "name": "The Far Edge of Fate - Part 1",
+      "description": "Complete the main scenario quest \"Louisoix's Finest Student.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5ed08440-f2e8-49f4-b09b-fd31a896a3fe.png",
+      "dlcGroup": "Heavensward",
+      "targetValue": 16050
+    },
+    {
+      "trophyId": 59,
+      "name": "Sins of the Father",
+      "description": "Complete Alexander: Gordias.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/af014377-0423-4f8f-a7ea-2a2b488c87f6.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 60,
+      "name": "Sins of the Son",
+      "description": "Complete Alexander: Midas.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/30d1032c-2993-4ae8-a185-ec3d4c53c259.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 61,
+      "name": "Sins of the Savage Father",
+      "description": "Complete Alexander: Gordias (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/4c8513bb-bc19-42c3-9069-73d17ea34503.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 62,
+      "name": "Sins of the Savage Son",
+      "description": "Complete Alexander: Midas (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1b2ad706-9da9-4b5c-b6d0-c7874f939cc2.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 63,
+      "name": "Sins of the Savage Creator",
+      "description": "Complete Alexander (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f89bcf51-561b-46ef-9e61-40988c4e3bc2.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 64,
+      "name": "Touching the Void",
+      "description": "Complete the Void Ark.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/c77a060a-7517-45a3-9cdb-210419a0d638.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 65,
+      "name": "Ex Mhachina",
+      "description": "Complete the Weeping City of Mhach.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/451405e7-6c58-4194-a5e9-5c03dc6b4490.png",
+      "dlcGroup": "Heavensward"
+    },
+    {
+      "trophyId": 66,
+      "name": "Stormblood",
+      "description": "Complete the main scenario quest \"Stormblood.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/29fc6703-e178-4359-9ef4-4fbcd2e5df46.png",
+      "dlcGroup": "Stormblood",
+      "targetValue": 21670
+    },
+    {
+      "trophyId": 67,
+      "name": "The Legend Returns",
+      "description": "Complete the main scenario quest \"Return of the Bull.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0ca846a3-4dc7-4528-9674-da59ca03b80a.png",
+      "dlcGroup": "Stormblood",
+      "targetValue": 22110
+    },
+    {
+      "trophyId": 68,
+      "name": "Rise of a New Sun",
+      "description": "Complete the main scenario quest \"Rise of a New Sun.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8991df95-58f0-4cd7-b661-7fbe3fe9059a.png",
+      "dlcGroup": "Stormblood",
+      "targetValue": 23080
+    },
+    {
+      "trophyId": 69,
+      "name": "Under the Moonlight",
+      "description": "Complete the main scenario quest \"Emissary of the Dawn.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7cba80d0-1fc6-4233-86a3-6557dd30163f.png",
+      "dlcGroup": "Stormblood",
+      "targetValue": 24060
+    },
+    {
+      "trophyId": 70,
+      "name": "Prelude in Violet",
+      "description": "Complete the main scenario quest \"Prelude in Violet.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0ebe5f28-49f0-4517-ae42-048010d20c8d.png",
+      "dlcGroup": "Stormblood",
+      "targetValue": 25070
+    },
+    {
+      "trophyId": 71,
+      "name": "A Requiem for Heroes - Part 1",
+      "description": "Complete the main scenario quest \"The Face of War.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ac038ba3-06c6-4cc8-9e8b-fef0eb94003c.png",
+      "dlcGroup": "Stormblood",
+      "targetValue": 26050
+    },
+    {
+      "trophyId": 72,
+      "name": "I Am the Delta, I Am the Omega",
+      "description": "Complete Omega: Deltascape.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/4f6a0c63-8af2-43af-932c-96f549f42190.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 73,
+      "name": "I Am the Sigma, I Am the Omega",
+      "description": "Complete Omega: Sigmascape.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/75c38b25-c864-4ca6-8067-0177b311baf6.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 74,
+      "name": "I Am the Savage Delta, I Am the Savage Omega",
+      "description": "Complete Omega: Deltascape (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ebd597d8-c30b-4434-ab2b-fbff5842c864.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 75,
+      "name": "I Am the Savage Sigma, I Am the Savage Omega",
+      "description": "Complete Omega: Sigmascape (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/09eecb2d-cb19-4672-9cc3-c4138c1a0286.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 76,
+      "name": "I Am the Savage Alpha, I Am the Savage Omega",
+      "description": "Complete Omega: Alphascape (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a30836a7-d4f5-4291-b22f-033e6ad0209e.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 77,
+      "name": "Zodiac Thriller",
+      "description": "Complete the Royal City of Rabanastre.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f2cd5d65-7d0a-4eae-993f-5004735993db.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 78,
+      "name": "Didn't Stop, Made It Pop",
+      "description": "Complete the Ridorana Lighthouse.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/16b945d5-3ddb-49df-8a74-4b33c92fd3ad.png",
+      "dlcGroup": "Stormblood"
+    },
+    {
+      "trophyId": 79,
+      "name": "Shadowbringers",
+      "description": "Complete the main scenario quest \"Shadowbringers.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/acc028d6-fbba-4910-a37e-d641b6933ade.png",
+      "dlcGroup": "Shadowbringers",
+      "targetValue": 31510
+    },
+    {
+      "trophyId": 80,
+      "name": "Vows of Virtue, Deeds of Cruelty",
+      "description": "Complete the quest \"Vows of Virtue, Deeds of Cruelty.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f6f4c71f-e47b-4295-ae27-5ab9b9f5fd92.png",
+      "dlcGroup": "Shadowbringers",
+      "targetValue": 32100
+    },
+    {
+      "trophyId": 81,
+      "name": "Echoes of a Fallen Star",
+      "description": "Complete the quest \"Echoes of a Fallen Star.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0bf86946-dbf8-428e-a89f-f38f5d52000f.png",
+      "dlcGroup": "Shadowbringers",
+      "targetValue": 33100
+    },
+    {
+      "trophyId": 82,
+      "name": "Reflections in Crystal",
+      "description": "Complete the quest \"Reflections in Crystal.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/6ed4ce99-52be-44bb-8b5f-05e8d1248eb4.png",
+      "dlcGroup": "Shadowbringers",
+      "targetValue": 34120
+    },
+    {
+      "trophyId": 83,
+      "name": "Futures Rewritten",
+      "description": "Complete the quest \"Futures Rewritten.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/33b255f4-80f0-46d7-8341-078e324fec39.png",
+      "dlcGroup": "Shadowbringers",
+      "targetValue": 35100
+    },
+    {
+      "trophyId": 84,
+      "name": "Paradise Found",
+      "description": "Complete Eden's Gate.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/bf469d1e-8617-4a60-8d8c-08662b2983ae.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 85,
+      "name": "Trouble in Paradise",
+      "description": "Complete Eden's Verse.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/db2113b7-5bd3-455f-8a2b-0b69d2b1d360.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 86,
+      "name": "Savage Paradise Found",
+      "description": "Complete Eden's Gate (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e6ac919b-1b5d-4a7c-985b-1e5f33425ed8.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 87,
+      "name": "Savage Trouble in Paradise",
+      "description": "Complete Eden's Verse (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5c2193a3-7287-4d29-99f2-8a409f0f390b.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 88,
+      "name": "Savage Paradise Within Thee",
+      "description": "Complete Eden's Promise (Savage).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/be4392aa-6de0-40df-8f87-8028a5c50400.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 89,
+      "name": "The First Law",
+      "description": "Complete the Copied Factory.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7f1c1704-0ef0-4f63-95ab-a6d8495734f7.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 90,
+      "name": "Uncanny Valley",
+      "description": "Complete the Puppets' Bunker.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5f554f7e-ce92-4b37-9e8f-d43e24299b65.png",
+      "dlcGroup": "Shadowbringers"
+    },
+    {
+      "trophyId": 91,
+      "name": "Death Unto Dawn - Part 2",
+      "description": "Complete the main scenario quest \"Death Unto Dawn.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/573e9d0e-2ac8-4756-a2fa-267bd1f7a04f.png",
+      "dlcGroup": "Shadowbringers: Death Unto Dawn",
+      "targetValue": 36530
+    },
+    {
+      "trophyId": 92,
+      "name": "Endwalker",
+      "description": "Complete the main scenario quest \"Endwalker.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e69eec66-5fa4-49aa-8e40-b8e42e952f7b.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 37860
+    },
+    {
+      "trophyId": 93,
+      "name": "The Art of War V",
+      "description": "Reach level 90 with any Disciple of War or Magic.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/748878df-1248-4c6a-9d11-b35d9584cc95.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 90
+    },
+    {
+      "trophyId": 94,
+      "name": "You've Got the Touch V",
+      "description": "Reach level 90 with any Disciple of the Hand.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/952dbde1-40e6-4112-86d8-f4792a046c91.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 90
+    },
+    {
+      "trophyId": 95,
+      "name": "Green Thumb V",
+      "description": "Reach level 90 with any Disciple of the Land.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e517b454-014b-4651-9203-1fa45468bb8b.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 90
+    },
+    {
+      "trophyId": 96,
+      "name": "Bound by Hope",
+      "description": "Reach trust level 90 with all available avatars in Endwalker.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7a453ec8-8c9c-465e-b01c-a127e69a8870.png",
+      "dlcGroup": "Endwalker"
+    },
+    {
+      "trophyId": 97,
+      "name": "Take Your S Game Further",
+      "description": "Slay 30 rank S elite marks in Endwalker regions.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b483c643-02ab-4f8c-8e74-3b250426e1e7.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 98,
+      "name": "Take Your A Game Further",
+      "description": "Slay 100 rank A elite marks in Endwalker regions.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b1ce9e8f-e89c-49eb-9a2d-8c936dd2b707.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 99,
+      "name": "Don't Go Into the Light",
+      "description": "Successfully complete the FATE \"Devout Pilgrims vs. Daivadipa\" with the highest rating possible.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e66ba932-acca-4c0c-8c0f-3db1e39b1b5d.png",
+      "dlcGroup": "Endwalker"
+    },
+    {
+      "trophyId": 100,
+      "name": "Prototypical",
+      "description": "Successfully complete the FATE \"Omicron Recall: Killing Order\" with the highest rating possible.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/97165bdd-7f28-4586-a594-d08755324e7b.png",
+      "dlcGroup": "Endwalker"
+    },
+    {
+      "trophyId": 101,
+      "name": "End in Sight",
+      "description": "Complete entries 1-46 in your Endwalker sightseeing log.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/717c9524-cece-461e-ac47-3087687b4918.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 46
+    },
+    {
+      "trophyId": 102,
+      "name": "Triple-decker",
+      "description": "Obtain 344 unique Triple Triad cards.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b7a4eb0d-817d-4320-a8e1-2b5105a8a07b.png",
+      "dlcGroup": "Endwalker",
+      "targetValue": 344
+    },
+    {
+      "trophyId": 103,
+      "name": "Bat Out of Hell",
+      "description": "Complete Asphodelos.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/71d01777-4b01-412c-a833-c28ff1ff09c7.png",
+      "dlcGroup": "Endwalker"
+    },
+    {
+      "trophyId": 104,
+      "name": "Savage Bat Out of Hell",
+      "description": "Complete Asphodelos (Savage).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/d8d0b2f3-05fa-4239-b527-471c1014d3fc.png",
+      "dlcGroup": "Endwalker"
+    },
+    {
+      "trophyId": 105,
+      "name": "Milk Those Ways",
+      "description": "Raid the Excitatron.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/da099dff-b796-4d97-9dab-95ccd6271082.png",
+      "dlcGroup": "Endwalker"
+    },
+    {
+      "trophyId": 106,
+      "name": "Newfound Adventure",
+      "description": "Complete the main scenario quest \"A Satrap's Duty.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/65017f0a-c35c-4f32-82f0-dcc7659be3a0.png",
+      "dlcGroup": "Endwalker: Newfound Adventure",
+      "targetValue": 37990
+    },
+    {
+      "trophyId": 107,
+      "name": "Silence Is Golden",
+      "description": "Defeat the Endsinger in the Minstrel's Ballad: Endsinger's Aria.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/6a780893-c196-488f-910f-f216ee67f5f3.png",
+      "dlcGroup": "Endwalker: Newfound Adventure",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 108,
+      "name": "Divine Intervention",
+      "description": "Complete Aglaia.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7ee503c5-2f7a-4b56-82fd-6e4f82079a18.png",
+      "dlcGroup": "Endwalker: Newfound Adventure",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 109,
+      "name": "Satisfaction Guaranteed: Ameliance",
+      "description": "Achieve a satisfaction level of 5 with Ameliance.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/6e4a0399-e46b-4b06-9b26-d46301294269.png",
+      "dlcGroup": "Endwalker: Newfound Adventure",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 110,
+      "name": "Buried Memory",
+      "description": "Complete the main scenario quest \"Buried Memory.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/44e70b3e-92d2-45be-adbd-e59874408048.png",
+      "dlcGroup": "Endwalker: Buried Memory",
+      "targetValue": 38080
+    },
+    {
+      "trophyId": 111,
+      "name": "Razor's Edge",
+      "description": "Defeat Barbariccia on Storm's Crown (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ca6d3ddc-2a18-48c8-b752-934acb7c9941.png",
+      "dlcGroup": "Endwalker: Buried Memory"
+    },
+    {
+      "trophyId": 112,
+      "name": "No Mammet Is an Island",
+      "description": "Achieve sanctuary rank 10 in your island sanctuary.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5a90f143-3c92-44bd-b55f-b8f2bfa9cc7b.png",
+      "dlcGroup": "Endwalker: Buried Memory",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 113,
+      "name": "Gaze of the Abyss",
+      "description": "Complete Pandæmonium: Abyssos.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/369a874e-935c-4da6-a854-dfcdfabc9a6a.png",
+      "dlcGroup": "Endwalker: Buried Memory"
+    },
+    {
+      "trophyId": 114,
+      "name": "Savage Gaze of the Abyss",
+      "description": "Complete Pandæmonium: Abyssos (Savage).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b6b3abb0-d0f2-4459-b693-0f274e37ae82.png",
+      "dlcGroup": "Endwalker: Buried Memory"
+    },
+    {
+      "trophyId": 115,
+      "name": "Fully Caffeinated",
+      "description": "Attain rank 7 reputation (sworn) with the staff and patrons of the Last Dregs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ff76faaf-a3d0-401d-9c2f-f8cffa0236de.png",
+      "dlcGroup": "Endwalker: Buried Memory",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 116,
+      "name": "Dig Deep: The Sil'dihn Subterrane",
+      "description": "Unlock all survey records in the Sil'dihn Subterrane.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f027732d-dbb7-444f-b1ac-2055ba3c0471.png",
+      "dlcGroup": "Endwalker: Buried Memory"
+    },
+    {
+      "trophyId": 117,
+      "name": "The Bloodsands Below",
+      "description": "Complete the criterion dungeon Another Sil'dihn Subterrane.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/00223f78-c416-4cc4-b1b8-bbd1488d70c3.png",
+      "dlcGroup": "Endwalker: Buried Memory"
+    },
+    {
+      "trophyId": 118,
+      "name": "Gods Revel, Lands Tremble",
+      "description": "Complete the main scenario quest \"Gods Revel, Lands Tremble.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/3e5c527b-c489-4b68-a302-a67e71c74b98.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble",
+      "targetValue": 38180
+    },
+    {
+      "trophyId": 119,
+      "name": "Ordeal by Fire",
+      "description": "Defeat Rubicante on Mount Ordeals (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/c7606518-7c15-40d7-bfb7-36ed1b281beb.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 120,
+      "name": "Divine Revelry",
+      "description": "Complete Euphrosyne.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b8523065-1f4e-4071-84a1-94b3d417d546.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 121,
+      "name": "Mammet Is the Architect",
+      "description": "Achieve sanctuary rank 12 in your island sanctuary.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/fac2f647-fe6c-49fa-8605-931ecb22686d.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble",
+      "targetValue": 12
+    },
+    {
+      "trophyId": 122,
+      "name": "Satisfaction Guaranteed: Anden",
+      "description": "Achieve a satisfaction level of 5 with Anden.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/d6ff8acd-69eb-4b7e-ba78-dc63e9d76af5.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 123,
+      "name": "Let None but Gymnasts Enter Here",
+      "description": "Conquer the final trial in the Shifting Gymnasion Agonon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/74d9d7e1-3e9b-45a2-812a-7cc8b2653e0b.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 124,
+      "name": "Le Morte d'Allagan Monstrosities I",
+      "description": "Clear the 30th floor of Eureka Orthos.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1f160b59-c241-4e88-aded-f6a9c99722c7.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 125,
+      "name": "Le Morte d'Allagan Monstrosities II",
+      "description": "Clear the 100th floor of Eureka Orthos.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/504ff13e-63a9-4d48-8c83-4606cb2d0b58.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 126,
+      "name": "All by Eurekaself",
+      "description": "Clear the 1st through the 100th floors of Eureka Orthos solo.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/21914187-88f8-4960-80bf-cf5b1f13aec2.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 127,
+      "name": "Every Which Way",
+      "description": "Attain rank 7 reputation (sworn) with the Dreaming Ways.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5086b345-3b9a-45b6-8524-5e76092b8d26.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 128,
+      "name": "Well-oiled",
+      "description": "Obtain an amazing Manderville weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 129,
+      "name": "Crystal Accord",
+      "description": "Obtain a crystalline tool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Endwalker: Gods Revel, Lands Tremble"
+    },
+    {
+      "trophyId": 130,
+      "name": "The Dark Throne",
+      "description": "Complete the main scenario quest \"The Dark Throne.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/71d7cd29-7374-4b3a-80e1-f650fc13fb62.png",
+      "dlcGroup": "Endwalker: The Dark Throne",
+      "targetValue": 38280
+    },
+    {
+      "trophyId": 131,
+      "name": "Shadow's Fall",
+      "description": "Defeat Golbez on the Voidcast Dais (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/3c56f528-aa73-47c4-b7bb-93e17d34f381.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 132,
+      "name": "No Gods or Kings, Only Mammets",
+      "description": "Achieve sanctuary rank 16 in your island sanctuary.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/fac2f647-fe6c-49fa-8605-931ecb22686d.png",
+      "dlcGroup": "Endwalker: The Dark Throne",
+      "targetValue": 16
+    },
+    {
+      "trophyId": 133,
+      "name": "Near, Far, Wherever Fish Are",
+      "description": "Score at least 16,000 points during a single ocean fishing voyage on the Ruby route.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/de2bbe6b-f95c-47d8-b969-90cf6f00880c.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 134,
+      "name": "Apotheosis",
+      "description": "Complete Pandæmonium: Anabaseios.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/04566c0c-dd57-4430-8e32-1da754cb258b.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 135,
+      "name": "Apotheosis Agria",
+      "description": "Complete Pandæmonium: Anabaseios (Savage).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/cae0410b-1ca8-4745-87e2-9d18b03999b4.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 136,
+      "name": "Whose Tool",
+      "description": "Obtain one of Chora-Zoi's brilliant tools.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 137,
+      "name": "Fit for a Gentleman",
+      "description": "Obtain a majestic Manderville weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 138,
+      "name": "The More You Know",
+      "description": "Learn 120 blue mage spells.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/de47a3e2-6a0b-456d-bcfa-b1cfbd973703.png",
+      "dlcGroup": "Endwalker: The Dark Throne",
+      "targetValue": 120
+    },
+    {
+      "trophyId": 139,
+      "name": "Jack of All Trades",
+      "description": "Complete 110 types of routine mission in the Blue Mage Log.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7c1648f9-a5b5-4c8f-a659-f1b529e5c6a2.png",
+      "dlcGroup": "Endwalker: The Dark Throne",
+      "targetValue": 110
+    },
+    {
+      "trophyId": 140,
+      "name": "Mononopeke",
+      "description": "Unlock all exorcism records on Mount Rokkon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f027732d-dbb7-444f-b1ac-2055ba3c0471.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 141,
+      "name": "Spirited Away",
+      "description": "Complete the criterion dungeon Another Mount Rokkon.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7142a9ad-27ef-4006-ba5d-3df87a659f52.png",
+      "dlcGroup": "Endwalker: The Dark Throne"
+    },
+    {
+      "trophyId": 142,
+      "name": "Growing Light - Part 1",
+      "description": "Complete the main scenario quest \"Growing Light.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/aa1675aa-2ae3-4ff1-ab6d-bf30822cf260.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 38360
+    },
+    {
+      "trophyId": 143,
+      "name": "Dusk to Dusk",
+      "description": "Defeat Zeromus in the Abyssal Fracture (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/cff45a30-1c43-4740-bdde-9da049abcb4e.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 144,
+      "name": "Divine Satisfaction",
+      "description": "Complete Thaleia.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b5c86d6e-5acf-4a85-8d93-c3aea41def45.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 145,
+      "name": "Mammet Is the Measure of Most Things",
+      "description": "Achieve sanctuary rank 20 in your island sanctuary.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/fac2f647-fe6c-49fa-8605-931ecb22686d.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 146,
+      "name": "Satisfaction Guaranteed: Margrat",
+      "description": "Achieve a satisfaction level of 5 with Margrat.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/d6ff8acd-69eb-4b7e-ba78-dc63e9d76af5.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 147,
+      "name": "I Found That: Miner",
+      "description": "Mine and record discovery of 260 unique items that can only be gathered as a miner.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/528c919b-d6f3-43a2-bd92-84b4e9dfd457.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 260
+    },
+    {
+      "trophyId": 148,
+      "name": "I Found That: Botanist",
+      "description": "Harvest and record discovery of 380 unique items that can only be gathered as a botanist.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0ae07d23-780a-47ba-8c66-eaf90827d660.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 380
+    },
+    {
+      "trophyId": 149,
+      "name": "I Caught That",
+      "description": "Catch and record discovery of 1,460 unique fish.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5c38b0d4-5387-44b3-87d0-5f92f53b639e.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 1460
+    },
+    {
+      "trophyId": 150,
+      "name": "Pal-less Palace",
+      "description": "Clear the 1st through the 200th floors of the Palace of the Dead solo.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a433b911-72ad-49ab-a602-c25e7e4605ff.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 151,
+      "name": "Heaven Is a Lonely Place",
+      "description": "Clear the 1st through the 100th floors of Heaven-on-High solo.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/21914187-88f8-4960-80bf-cf5b1f13aec2.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 152,
+      "name": "Good-willed Hunting",
+      "description": "Unlock all conservation records on Aloalo Island.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f027732d-dbb7-444f-b1ac-2055ba3c0471.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 153,
+      "name": "Alo, Goodbye",
+      "description": "Complete the criterion dungeon Another Aloalo Island.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2fd6d3a9-e5d1-4b17-b8f5-91f5c8b303e2.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 154,
+      "name": "Identified Flying Gentlemen",
+      "description": "Complete the quest \"Gentlemen at Heart.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f44f0310-89da-4117-a80f-ef3f99ff420c.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 155,
+      "name": "It's Vrandtastic",
+      "description": "Obtain a lodestar tool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 156,
+      "name": "Growing Light - Part 2",
+      "description": "Complete the main scenario quest \"The Coming Dawn.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/aa1675aa-2ae3-4ff1-ab6d-bf30822cf260.png",
+      "dlcGroup": "Endwalker: Growing Light",
+      "targetValue": 38390
+    },
+    {
+      "trophyId": 157,
+      "name": "Capital Gains",
+      "description": "Complete the quest \"More Precious than Gil.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/48a3cf7f-f2ae-4719-818c-b5e8b70a953c.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 158,
+      "name": "Plus Ultra",
+      "description": "Obtain a Mandervillous weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Endwalker: Growing Light"
+    },
+    {
+      "trophyId": 159,
+      "name": "Dawntrail",
+      "description": "Complete the main scenario quest \"Dawntrail.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8d7d3d1f-7cd5-41ff-b291-da2e8c513854.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 39390
+    },
+    {
+      "trophyId": 160,
+      "name": "The Art of War VI",
+      "description": "Reach level 100 with any Disciple of War or Magic.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/754f80f0-b334-4fcc-b3b7-fa493a4fbbb1.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 161,
+      "name": "You've Got the Touch VI",
+      "description": "Reach level 100 with any Disciple of the Hand.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/98fac66e-e354-4e22-84c4-6ea4849e7260.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 162,
+      "name": "Green Thumb VI",
+      "description": "Reach level 100 with any Disciple of the Land.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2b6a605a-8ccb-46a1-98b1-0f8f0ab4f797.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 163,
+      "name": "Bound by Amity",
+      "description": "Achieve trust level 100 with all available avatars in Dawntrail.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/905d0fb0-cce7-4515-bbfd-c944e3c8c618.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 164,
+      "name": "Everkept",
+      "description": "Defeat Zoraal Ja in Everkeep (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/3e088889-8bab-4d2b-a77a-bcbf53b9ddc4.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 165,
+      "name": "Valigarmastered",
+      "description": "Defeat Valigarmanda in Worqor Lar Dor (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/39ba52bd-ac2a-479d-b6bf-365942c8c1ed.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 166,
+      "name": "Happy Trails",
+      "description": "Complete entries 1-45 in your Dawntrail sightseeing log.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/0f87f49f-9511-4b98-b2e7-b716c9593145.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 45
+    },
+    {
+      "trophyId": 167,
+      "name": "Transcontinental Trade",
+      "description": "Achieve shared FATE rank 4 in all Dawntrail FATEs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/4cfdbde1-0d42-4785-9e54-e1796fa09e3c.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 168,
+      "name": "Terrible Ttokrrone",
+      "description": "Successfully complete the FATE \"The Serpentlord Seethes\" with the highest rating possible.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/4cfdbde1-0d42-4785-9e54-e1796fa09e3c.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 169,
+      "name": "Thanks for the Mu-mories",
+      "description": "Successfully complete the FATE \"Mascot Murder\" with the highest rating possible.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/4cfdbde1-0d42-4785-9e54-e1796fa09e3c.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 170,
+      "name": "Dawn of a New S Game",
+      "description": "Slay 30 rank S elite marks in Dawntrail regions.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/94cb25ac-d84a-4d14-bc7e-1e8a3a263f65.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 171,
+      "name": "Dawn of a New A Game",
+      "description": "Slay 100 rank A elite marks in Dawntrail regions.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/7449880f-54a0-4b02-811e-b217fc553ff1.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 172,
+      "name": "Triple-decker Gold",
+      "description": "Obtain 423 unique Triple Triad cards.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/5b268edf-9b1f-40b1-9b7b-ee105b819761.png",
+      "dlcGroup": "Dawntrail",
+      "targetValue": 423
+    },
+    {
+      "trophyId": 173,
+      "name": "Pick on Someone Your Own Size",
+      "description": "Complete the quest \"The Neoteric Witch\" and AAC Light-heavyweight Tier.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/47630c4d-7cb6-47a2-8aff-dda8acd3e1b7.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 174,
+      "name": "Soulshifter's Bane",
+      "description": "Complete AAC Light-heavyweight Tier (Savage).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8da71aab-8bf6-48ca-a1e3-4ebc117823a4.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 175,
+      "name": "Ja-Ja-Jackpot!",
+      "description": "Conquer the final trial in Cenote Ja Ja Gural.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/74d9d7e1-3e9b-45a2-812a-7cc8b2653e0b.png",
+      "dlcGroup": "Dawntrail"
+    },
+    {
+      "trophyId": 176,
+      "name": "Crossroads",
+      "description": "Complete the main scenario quest \"Crossroads.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/12d7ba73-b2f1-4789-9e07-5deb01967951.png",
+      "dlcGroup": "Dawntrail: Crossroads",
+      "targetValue": 39460
+    },
+    {
+      "trophyId": 177,
+      "name": "Long Lived the Queen",
+      "description": "Defeat Queen Eternal in the Minstrel's Ballad: Sphene's Burden.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ad912957-e8d5-44e3-93f0-1c4831ea80f6.png",
+      "dlcGroup": "Dawntrail: Crossroads"
+    },
+    {
+      "trophyId": 178,
+      "name": "Home Away from Home",
+      "description": "Complete Jeuno: The First Walk.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/96471dd7-9a59-488a-b0d5-ff102ed97595.png",
+      "dlcGroup": "Dawntrail: Crossroads"
+    },
+    {
+      "trophyId": 179,
+      "name": "Extra-special Advisor",
+      "description": "Attain rank 7 reputation (sworn) with the Turali Travel Agency.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a7e44b1a-2500-4764-8ccf-ef19f64ff038.png",
+      "dlcGroup": "Dawntrail: Crossroads",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 180,
+      "name": "Trade and True",
+      "description": "Complete the quest \"Appreciated Value.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/bef7f97f-7ea5-4c2e-b22e-687dd6de0e68.png",
+      "dlcGroup": "Dawntrail: Crossroads"
+    },
+    {
+      "trophyId": 181,
+      "name": "Satisfaction Guaranteed: Nitowikwe",
+      "description": "Achieve a satisfaction level of 5 with Nitowikwe.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/d6ff8acd-69eb-4b7e-ba78-dc63e9d76af5.png",
+      "dlcGroup": "Dawntrail: Crossroads",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 182,
+      "name": "Cloud Strife",
+      "description": "Overcome the Cloud of Darkness (Chaotic).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/cdb1468d-eeea-4755-8574-40a0141865af.png",
+      "dlcGroup": "Dawntrail: Crossroads"
+    },
+    {
+      "trophyId": 183,
+      "name": "A Passage Rebound",
+      "description": "Complete the quest \"Bar the Passage.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/8a12b9c6-7648-4cee-81ee-525c1c467b24.png",
+      "dlcGroup": "Dawntrail: Crossroads"
+    },
+    {
+      "trophyId": 184,
+      "name": "Seekers of Eternity",
+      "description": "Complete the main scenario quest \"Seekers of Eternity.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b6873347-7890-4530-8427-2f171eb29127.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 39570
+    },
+    {
+      "trophyId": 185,
+      "name": "Throw Down the Gauntlet",
+      "description": "Defeat Zelenia in Recollection (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/06d62fd3-dec6-4e28-a32f-ec6766d7f198.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 186,
+      "name": "Cruising at the Apex",
+      "description": "Complete AAC Cruiserweight Tier.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/dd7e28ab-b266-4ed1-8403-1d59bec10f9c.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 187,
+      "name": "Cruising at the Savage Apex",
+      "description": "Complete AAC Cruiserweight Tier (Savage).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/d9ba717d-9ca9-493c-8fa8-382c96ea7446.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 188,
+      "name": "Research and Development",
+      "description": "Obtain a cosmic tool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 189,
+      "name": "Crafting in Spaaace",
+      "description": "Earn a cosmic class score of 50,000 points with any Disciple of the Hand.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/dd3e84ed-d9e2-4c68-acc5-4f04a58aefb1.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 190,
+      "name": "Gathering in Spaaace",
+      "description": "Earn a cosmic class score of 50,000 points with any Disciple of the Land.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/dd3e84ed-d9e2-4c68-acc5-4f04a58aefb1.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 191,
+      "name": "Just One More Spin",
+      "description": "Draw 100 cosmic fortunes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/dd3e84ed-d9e2-4c68-acc5-4f04a58aefb1.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 192,
+      "name": "Harvest of Hope",
+      "description": "Attain rank 7 reputation (sworn) with the farmers of Gok Golma.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ab16cef4-9c48-47fb-bf3d-7208e72fe05b.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 193,
+      "name": "Highly Crescentialed",
+      "description": "Complete the quest \"Mysteries Abide.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 194,
+      "name": "Observing the Occult",
+      "description": "Unlock all entries in the Occult Record pertaining to the South Horn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 195,
+      "name": "Phantomastery",
+      "description": "Master 10 phantom jobs.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1c24c56e-558a-4daf-8b2e-66ffe1c49afe.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 196,
+      "name": "The Might Phantastick",
+      "description": "Obtain a phantom weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 197,
+      "name": "Occult Erudition",
+      "description": "Complete 10 FATEs on the Occult Crescent: South Horn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 198,
+      "name": "Critical Thinking",
+      "description": "Complete 10 critical encounters on the Occult Crescent: South Horn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 199,
+      "name": "Horns of Plenty",
+      "description": "Open 100 treasure coffers found during your excursions on the Occult Crescent.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 200,
+      "name": "In Pot Pursuit",
+      "description": "Open 10 treasure coffers revealed to you by persistent pots on the Occult Crescent.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 201,
+      "name": "Where Rabbits Roam",
+      "description": "Open 10 treasure coffers revealed to you by happy bunnies on the Occult Crescent.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 202,
+      "name": "A Fork to Be Reckoned With",
+      "description": "Complete the Forked Tower: Blood for the first time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1c24c56e-558a-4daf-8b2e-66ffe1c49afe.png",
+      "dlcGroup": "Dawntrail: Seekers of Eternity"
+    },
+    {
+      "trophyId": 203,
+      "name": "The Promise of Tomorrow",
+      "description": "Complete the main scenario quest \"The Promise of Tomorrow.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/67211b12-4c88-4b12-aecd-7c415292a2ac.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow",
+      "targetValue": 39690
+    },
+    {
+      "trophyId": 204,
+      "name": "Not Today, Necron",
+      "description": "Defeat Necron in the Minstrel's Ballad: Necron's Embrace.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/ea7a28b8-fa8b-4ab8-9f58-c37398db862b.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 205,
+      "name": "O Brother, Where Zilart Thou",
+      "description": "Complete San d'Oria: The Second Walk.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/13222286-1e60-4219-af73-a1c363156fe7.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 206,
+      "name": "Viva Vault Oneiron",
+      "description": "Clear the final play in Vault Oneiron.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/74d9d7e1-3e9b-45a2-812a-7cc8b2653e0b.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 207,
+      "name": "Research for the Stars",
+      "description": "Obtain a stellar tool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 208,
+      "name": "Phantom of the Umbra",
+      "description": "Obtain a phantom weapon umbrae.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 209,
+      "name": "Peak Performance",
+      "description": "Attain rank 7 reputation (sworn) with the Hands of Zirgorteh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/03f0a673-147b-4478-acda-eb9185b12832.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 210,
+      "name": "Pilgrim's Progress",
+      "description": "Reach traverse stone 100 of Pilgrim's Traverse.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/504ff13e-63a9-4d48-8c83-4606cb2d0b58.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 211,
+      "name": "Solo Traveler",
+      "description": "Reach traverse stones 1 through 100 of Pilgrim's Traverse solo.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/21914187-88f8-4960-80bf-cf5b1f13aec2.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 212,
+      "name": "Unholy Sacrament",
+      "description": "Complete the Final Verse (Quantum).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/b19ef9c5-3425-4dec-a8bc-0b1e3c1b42a9.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 213,
+      "name": "Wilds' Wakening",
+      "description": "Defeat Guardian Arkveld in the Windward Wilds (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a08d307a-81a3-48ba-96ec-ffa188da5df5.png",
+      "dlcGroup": "Dawntrail: The Promise of Tomorrow"
+    },
+    {
+      "trophyId": 214,
+      "name": "Into the Mist",
+      "description": "Complete the main scenario quest \"Into the Mist.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/66bebbdb-79ed-42da-b87a-bd03c92f6141.png",
+      "dlcGroup": "Dawntrail: Into the Mist",
+      "targetValue": 39780
+    },
+    {
+      "trophyId": 215,
+      "name": "Ascension",
+      "description": "Complete the quest \"Glory Incarnate.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/571330f3-1c62-4053-b4db-9d9bb25202cd.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 216,
+      "name": "I Choo-Choo-Choose Doom",
+      "description": "Defeat the Doomtrain in Hell on Rails (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/909e78dd-1e65-4414-aa32-54eb9a2c93ae.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 217,
+      "name": "On Top of the World",
+      "description": "Complete AAC Heavyweight Tier.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a6708bf5-1f8a-4254-bd52-36d4b9b07f03.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 218,
+      "name": "On Top of the Savage World",
+      "description": "Complete AAC Heavyweight Tier (Savage).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/9602b0c9-e6f1-417c-b7ba-402554c52028.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 219,
+      "name": "Groundbreaking Research",
+      "description": "Obtain a hypertool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 220,
+      "name": "Clare Obscurum",
+      "description": "Obtain a phantom weapon obscurum.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 221,
+      "name": "A Storied Collection",
+      "description": "Unlock all folklore records in <i>The Merchant's Tale</i>.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/f027732d-dbb7-444f-b1ac-2055ba3c0471.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 222,
+      "name": "Stranger than Fiction",
+      "description": "Complete <i>The Merchant's Tale</i> (Advanced).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/2930d074-d0fd-4bc1-831e-a447bca97826.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 223,
+      "name": "One Thousand and One Fights",
+      "description": "Complete Another Merchant's Tale.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/00ff4ab3-9742-40fc-bc28-16bf7da77361.png",
+      "dlcGroup": "Dawntrail: Into the Mist"
+    },
+    {
+      "trophyId": 224,
+      "name": "Trail to the Heavens",
+      "description": "Complete the main scenario quest \"Trail to the Heavens.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/86ef6841-35bc-4870-a820-89e502bae92f.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 39840
+    },
+    {
+      "trophyId": 225,
+      "name": "Nothing Out of Nothing",
+      "description": "Defeat Enuo in the Unmaking (Extreme).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a0b365b9-6497-4e1f-957b-dcaa6df543e1.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 226,
+      "name": "The Pursuit of Emptiness",
+      "description": "Complete Windurst: The Third Walk.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d102f4-c36d-496f-a221-43e9df356b25.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 227,
+      "name": "I Found That II: Miner",
+      "description": "Mine and record discovery of 280 unique items that can only be gathered as a miner.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/daf71fcb-ac36-4893-b685-733130d741fe.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 280
+    },
+    {
+      "trophyId": 228,
+      "name": "I Found That II: Botanist",
+      "description": "Harvest and record discovery of 420 unique items that can only be gathered as a botanist.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e9be6e1e-54be-402a-9390-832a728e9884.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 420
+    },
+    {
+      "trophyId": 229,
+      "name": "I Caught That II",
+      "description": "Catch and record discovery of 1,730 unique fish.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1e6aca9c-1bbf-4a97-a26c-6faa44abb4b1.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 1730
+    },
+    {
+      "trophyId": 230,
+      "name": "Master of the Universe",
+      "description": "Earn 500,000 tool mastery points with any Disciple of the Hand or Land.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/dd3e84ed-d9e2-4c68-acc5-4f04a58aefb1.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 231,
+      "name": "The Outer Researches",
+      "description": "Fully upgrade any cosmic tool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/628f3b9b-19e5-4752-920c-4f6ba899997b.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 232,
+      "name": "Satisfaction Guaranteed: Aunt Tii's Tacos",
+      "description": "Achieve a satisfaction level of 5 with Tiisol Ja.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/d6ff8acd-69eb-4b7e-ba78-dc63e9d76af5.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 233,
+      "name": "Hard-boiled Gentleman",
+      "description": "Complete the quest \"Clotted Crime.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/3819704e-1be9-448b-8e77-51222df16957.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 234,
+      "name": "Universally Crescentialed",
+      "description": "Complete the quest \"Wisdom's End.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 235,
+      "name": "Archiving the Arcane",
+      "description": "Unlock all entries in the Occult Record pertaining to the North Horn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 236,
+      "name": "Cut Above the Rest",
+      "description": "Obtain a phantom weapon occultum.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a8d73bb3-a2e0-41a5-8324-50aba4ad2b29.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 237,
+      "name": "Occult Enlightenment",
+      "description": "Complete 10 FATEs on the Occult Crescent: North Horn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 238,
+      "name": "Critical Analysis",
+      "description": "Complete 10 critical encounters on the Occult Crescent: North Horn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 239,
+      "name": "A Show of Fork",
+      "description": "Complete the Forked Tower: Magic for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 240,
+      "name": "Tour de Fork",
+      "description": "Complete the Forked Tower: Magic (Extreme) for the first time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/a322a289-682d-4e51-904a-f16f5dba354a.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 241,
+      "name": "Phantomastery II",
+      "description": "Master 24 phantom jobs.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/1c24c56e-558a-4daf-8b2e-66ffe1c49afe.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 242,
+      "name": "Windborne",
+      "description": "Complete the main scenario quest \"Windborne.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/e3dd2617-9a8a-4e44-a235-eefb5c65d544.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 39880
+    },
+    {
+      "trophyId": 243,
+      "name": "Wild Child",
+      "description": "Achieve beastmaster level 50.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/02fbb097-2b6d-476b-a3bd-0bfe05a38a8d.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 244,
+      "name": "A Beast in the Hand",
+      "description": "Befriend 10 unique beasts.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/02fbb097-2b6d-476b-a3bd-0bfe05a38a8d.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    },
+    {
+      "trophyId": 245,
+      "name": "Friend to the Fierce",
+      "description": "Achieve rank 25 or higher with 10 beasts.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/02fbb097-2b6d-476b-a3bd-0bfe05a38a8d.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 246,
+      "name": "Freeing the Beast",
+      "description": "Achieve Apex rank or above on the Crucible's first three boards and two master's boards.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23141_00/02fbb097-2b6d-476b-a3bd-0bfe05a38a8d.png",
+      "dlcGroup": "Dawntrail: Trail to the Heavens"
+    }
+  ]
+}

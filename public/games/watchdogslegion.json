@@ -1,0 +1,378 @@
+{
+  "schema_version": 1,
+  "game": "Watch Dogs: Legion",
+  "gameId": "watchdogslegion",
+  "commId": "NPWR16685_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR16685_00",
+      "titleId": "CUSA13115_00",
+      "conceptId": 232581
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202007/0200/ohDfr1TcylLqbwva38ONyLHO.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Completionist",
+      "description": "Get all other Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/2FED7D1FADF18460C3CF79E07A02AD665B9280EE.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Brave New World",
+      "description": "Complete \"Operation Westminster\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/FF61AF66A89C2B53D9C21151CD0B4EA61F90AFF0.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Future Is Bright",
+      "description": "Complete the 404 Storyline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/6EDD30D9374A48B7719774FC49AC008C014A4C02.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Long Live The Queen",
+      "description": "Complete the Kelley Storyline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/DEA8F656396702BC172F174633E930D66AE64429.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Hacker, Tailor, Soldier, Spy",
+      "description": "Complete the SIRS Storyline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/C4905781EF35629AAA2B13E3C3947866D5516C6D.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "When Good Men Do Nothing",
+      "description": "Complete the Albion Storyline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/A9B9B7CFD59190DD3732D1F028102A6D1DF7868F.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Divided We Fall",
+      "description": "Complete the DedSec Storyline",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/54266E0317435B3199B88E594584D98480B5F30D.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "The One That Got Away",
+      "description": "Complete \"Finding Bagley\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/88C609454106CFCF147C262B0CB96F6BFAD88807.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "In The Nick of Time",
+      "description": "Complete \"Change of Heart\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/C4C0284743259F90D6ACE003A04ED721E9BFF2BB.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "A Roof Over Your Head",
+      "description": "Complete \"Royal Treatment\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/B0EC016549384798AF47DB058D59B10EDCED77B3.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "England For Everyone",
+      "description": "Complete \"Parks and Reclamation\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/8E6D8D4E2A7BDFAD2CE6A983E02B4817487F2AC9.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "A Dish Best Served Cold",
+      "description": "Complete a Revenge Mission",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/CA20ACA00480EA173C6662E1A9D7C62EBABC085A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Making Friends",
+      "description": "Recruit an Operative in Campaign Mode after completing 'Reporting For Duty'",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/B7A197101D8BCF481FFBCBA998B141827E2A20DB.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Rise Up",
+      "description": "Turn one borough into Defiant state",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/B1B23431AA4C17F69974A946026DFE45F87E1935.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Take Back London",
+      "description": "Turn all the boroughs into Defiant state",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/71B13E826587C247B65E945E8B7B7DFA5C76F235.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "And Stay Down",
+      "description": "Defeat a DedSec Adversary",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/6D6ABB4301BAD0386482D1DEDBFA4C9DC3B50DF2.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Every Walk of Life",
+      "description": "Have a team of 20 Operatives with different occupations",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/AA0519BDB9192B7359BA88377B318DE075112009.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Meta-Gaming",
+      "description": "Recruit a Video Game Designer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/5A8A06170F6DCDB7934E6230B7509C0FE068B597.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Down To The Wire",
+      "description": "Perform 5 stealth takedowns with a Professional Hitman",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/533B329D87F8E39A109EC6E87E21CC4FE12A911B.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Death From Above",
+      "description": "Kill 5 Albion guards using Dive Bomb",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/42575F820D0066C3F547C53C24A1C83431A8A859.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "NO NOT THE BEES",
+      "description": "Neutralize 10 Albion guards using Bee Swarms",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/FC2275D2CCC421D056BCFD1CA46EF7CF6EF93B39.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Hack The Planet",
+      "description": "Propagate a hack across 8 targets at once",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/0D988A09EC28B977793FC6663537E7B4C5D77736.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Shaken Not Stirred",
+      "description": "Disable weapons of 5 Albion guards at once using the Spy Watch Gadget",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/140FE689B05CA6D349159F1E94570DCDBA9C695D.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Power To The People",
+      "description": "Have your followers neutralize a total of 3 Albion guards",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/C2AA380BADE34AF4EF9E3B931A5EBF10D7D9E961.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Paint Me Like One of Your...",
+      "description": "Stun Clan Kelley members 5 times with paintball gun headshots",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/2C22E823D54723B72E47173C6BDDB144C0102B9F.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Throw The Book At Them",
+      "description": "Perform 5 arrest takedowns",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/396C1BDAFADA25F3FB7795E13D5D1BF300709C6B.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "The Royal Tour",
+      "description": "Enter Buckingham Palace's restricted area disguised as a Royal Guard",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/1760E3C4363CE293085FC8A8CDD7A1786A31AE85.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "You Don't See Me!",
+      "description": "Escape a Pursuit Level 5 doing a Statue Emote",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/B5028E7BE27254A6081F32EDE1AF803D6A7B309B.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Could've Made National",
+      "description": "Complete Kick up challenge intermediate 1",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/D5A79591D8F209658CC3F5C8CA6FCE1053B502C2.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Bullseye",
+      "description": "Complete a Darts game in every Darts location",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/CA64DF91577568C8F3BC20777F609A1046328AEB.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Piece de Resistance",
+      "description": "Complete a Paste Up in every Paste Up location",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/A2C62A53AA40D1A6D4DBDF377E1997B424EEF84C.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Bottom's Up",
+      "description": "Drink at least once in every Drink location",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/BF7EECC99DFE9C4D6C14366DFB39B3FE28E0FC6D.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "DedSec Delivery",
+      "description": "Complete 20 Parcel Fox Delivery Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/1C45A981F936CEB5ECE8B365218AFEF2BA0D854A.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "All About Aesthetic",
+      "description": "Buy a Weapon Skin",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/56A44B9269F7E98999D266BA2CFC48BE8F80A982.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Re-Wrap My Whip",
+      "description": "Buy a Vehicle Paint",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/2D25825889D848031C4C4C104A24BB9B1B665BF9.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Fresh Threads",
+      "description": "Spend 100 000 ETO on Clothes in Campaign Mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/86A567375EA7420D6E2AF13E05EE02B66D626E95.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Fully Kitted",
+      "description": "Unlock all Upgrades in Campaign Mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/2B6D961F8B63A33CFD1BBCAE91DE2CEF0D836D2D.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Locked And Loaded",
+      "description": "Purchase all Campaign Weapon Upgrades or all Online Weapon Upgrades",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/6E35D06A713AFD6020C59A79585AB80236191F80.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Oral History",
+      "description": "Collect 50 Audio Logs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/7E64A830C7322CC51A511F73B4D52EDFC11E51E2.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Magpie",
+      "description": "Collect 15 Relics",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/F2D05BFF3EEE2B92B1F92A45A3247AE96F2F16CA.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Breaking The Ice",
+      "description": "Complete \"Acquisition Target\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/D3E6E5341BAC6A4EDB77C8597CF422E835AC6CC8.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 41,
+      "name": "Switcheroo",
+      "description": "Complete \"Fox Hunt\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/7DE416985EAD91BB4ED906D16167FC2A654E069A.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 42,
+      "name": "One Big Happy Family",
+      "description": "Complete \"Face 2 Face\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/18E036626816A8EA24E09ADF2B4B878A612D0C34.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 43,
+      "name": "Fully Kitted 2.0",
+      "description": "Unlock all Upgrades in the Bloodline expansion",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/E8BEA0DF243E29012D50ECCD03ABCA8F701B83E8.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 44,
+      "name": "Packrat",
+      "description": "Collect 50% of Data Drive files in the Bloodline expansion",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/ED23CFCC8FC8F730144D202EE461B02C0F77B85F.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 45,
+      "name": "Vive la Résistance",
+      "description": "Complete all Connie Resistance Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/479551BCCD4F944FABCA68D0BBA2013158C3418E.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 46,
+      "name": "Community Service",
+      "description": "Complete all Angel Resistance Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/5EC26574817F9E0607B8497A04583D51FAE2B2AE.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 47,
+      "name": "Off The Record",
+      "description": "Complete all Claire Resistance Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/BD717F098124E3AA097C92F3EAC630552769910B.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 48,
+      "name": "Supply And Demand",
+      "description": "Complete all Freddie Resistance Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/713D5594381B4C74BCB579BCE9ECE7F5971FD56B.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Bloodline"
+    },
+    {
+      "trophyId": 49,
+      "name": "Long Live DedSec",
+      "description": "Complete all Campaign Missions on Resistance mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16685_00_00294E3876238E443D89DD0FAACFB9E512A36E63AF/EBEEF5D99247E8B58EDE55AB511A131CC26CD9B8.PNG",
+      "dlcGroup": "Watch Dogs®: Legion - Resistance Mode"
+    }
+  ]
+}

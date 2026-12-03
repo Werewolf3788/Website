@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "game": "Saints Row IV: Re-Elected",
+  "gameId": "saintsrowivreelected",
+  "commId": "NPWR07410_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR07410_00",
+      "titleId": "CUSA01164_00",
+      "conceptId": 204433
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01106_00/4/i_42a5e9175cffdb6f1579cbf3001313a699d1fadd710348ffb4975dd63d649d8f/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Kingpin",
+      "description": "Unlock all Trophies in Saints Row IV: Re-elected.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/C71BED2CB7C780A0F445BF0801D487033F9F4025.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Zero Saints Thirty",
+      "description": "Complete 'Zero Saints Thirty'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/925ECDE08D39F0BF9E49E1BB414FCB7FCEA849DB.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Destroyer-In-Chief",
+      "description": "Complete 'The Saints Wing'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/4F19687E000AE99D118200A838A581CEEEE967C0.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "There Is No Pancakes",
+      "description": "Complete 'A Pleasant Day'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/3E1A19B0F2F8E07D41FAB6B93AC8233E3B6B1830.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Woah.",
+      "description": "Get your first Super Powers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/06FEE3A3CAA48A4743FF33A0A02C3D3B781C3BBF.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Don't Panic",
+      "description": "Complete 'The Real World'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/CD8AA9DF9F310F1A0F6CF164247FA3A6CCF61B2B.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Ghost in the Machine",
+      "description": "Download a new ally into a robotic body.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/2292C1257B53F99D5F125087C1C833120340516C.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Didn't Need to See Him Naked",
+      "description": "Complete 'Matt's Back'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/1B3A60DA4DD352971CD769D1A71C5CB55DA6449E.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Blast from the Past",
+      "description": "Complete 'A Game of Clones'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/18F94444964BF86FD6D63FC99053B094DAC22D00.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "About Time!",
+      "description": "Complete 'Welcome Back'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/04F06D45128FF7EB97B2E5E2A1FCA3FDDCB84C1A.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Betrayed",
+      "description": "Complete 'All Hands On Deck'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/89C6E46E7E1D7E0CFECDE519EAC2B577E07FC89D.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Poodle Skirt",
+      "description": "Complete 'Hello Teacup'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/CB12FCAE643F0BDDB974C139E5DB4DD6E5298B39.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Keymaster",
+      "description": "Complete 'Batteries Not Included'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/6B641EBB4C99D1D5179BB16C763F3B71FF9AF777.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Imperator",
+      "description": "Complete 'Grand Finale'.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/EEC609F1B2AB71B06FC80E32C44B8D84B45EDC9D.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Saints & Sensibility",
+      "description": "Complete 'Grand Finale' after completing all Homie missions.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/8395FBCE1AB5170D770AEAEAF297FD96C7261073.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Half Way Home",
+      "description": "Complete all open world gameplay in two districts of the Simulated city of Steelport.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/26FAC2F56320BD825C0B323268E3EDC2CCD915EE.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "How It Should Be",
+      "description": "Complete all open world gameplay in the entire Simulated city of Steelport.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/BB59B19E1870B7785246F2172085E9311AD151A3.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Full Kinzie",
+      "description": "Do everything you can for Kinzie -- Quests, Loyalty Missions... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/36AE52F47FBCF7A7F992CF6054BBE93DE68A9586.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Paranormal Bromance",
+      "description": "Do everything you can for Matt -- Quests, Loyalty Missions... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/14F4E7B3CBFD0ED009204E620BCFA68D056B0B0F.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "The Face of the Saints",
+      "description": "Do everything you can for Pierce -- Quests, Loyalty Missions... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/FF4AC9766002922BA985817763EA74B43253134B.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "The Two Shaundis",
+      "description": "Do everything you can for Shaundi -- Quests and... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/24AE3D711449AE768F0D6A5700684FC4B46D3344.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Machine Man",
+      "description": "Do everything you can for CID -- Quests and... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/AE6BFBCE218525C4D92A31B13A9B712FC6B932FE.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "On Her Saint's Secret Service",
+      "description": "Do everything you can for Asha -- Quests, Loyalty Missions... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/95D788C0FD060AD70CAD9363441A54B0377FF306.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Benjamin [CENSORED] King",
+      "description": "Do everything you can for Ben -- Quests, Loyalty Missions... everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/5DFD6826B589A30320F15AC47123EA5BC164054D.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Actor-Turned-Politician",
+      "description": "Do everything you can for your Veep -- Quests, Loyalty Missions… everything.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/F02F263E736E3244B6C4F4D69CE756286EE60069.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Bouncin' with an Old Friend",
+      "description": "Do everything you can for an old friend -- Quests, Loyalty Missions… everything.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/46474C6334317FAEF29C8D558FEAF08462BEFCC0.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "And I Ran…",
+      "description": "Super Sprint for 250,000 meters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/6D732FC785529183314529696436D962936B50DE.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Don't Look Down",
+      "description": "Be airborne during Super Jumps for a combined 10 minutes of gameplay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/866AF5F9910D3FC5EA118C4D4B10BD739492462F.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Chill Out",
+      "description": "Freeze and Shatter Kill 100 Aliens with the Freeze Blast Super Power.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/1B677607F0014D3E5083ED83D9BF69CE3ADF5ED1.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Pounding the Pavement",
+      "description": "Kill 150 Aliens with the Stomp Super Power.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/0BB8978753068B3C8D19C3BC42A894E72D4C7824.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Here! Catch!",
+      "description": "Kill 100 Aliens with the Telekinesis Super Power.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/C32AB68827725C0606C86818225A2E8E3BA8F581.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Bringin' the Heat",
+      "description": "Kill 100 Aliens using the Fire Buff Super Power.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/BD01ABCD2DEA9D94F30F570FD7C122209A29C65F.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Fist Meet Ground",
+      "description": "Kill 100 Aliens with the Death From Above Super Power.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/0977C43993C1C703D52BE9AF1A6096DC634DDE51.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Experimental Tech",
+      "description": "Kill 25 Aliens with each: Dubstep, InflatoRay, Bounce Gun, Disintegrator, Abduction, and Black Hole.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/18D0A8A15BFAD006C082D757EFA1DD37C0680562.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Maximum Stopping Power",
+      "description": "Upgrade one weapon to the max.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/BAF40A92A96FB666D9E4D2E0370013C9426817C4.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Where's My Cape?",
+      "description": "Purchase all Super Power upgrades.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/7D9D4C69D80CD36422837A5E9D1FC37832EA3C4C.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "I Am Become Death",
+      "description": "Kill 1000 Aliens with any combination of Super Powers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/438CDDE297BCAF5F543B6E2D66F1015322C9AF4D.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "The Challenge King",
+      "description": "Complete ALL of the Challenges.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/26307F143BB670766168A2A088AC13D826E59DB9.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "The Whole Story",
+      "description": "Find ALL Audio Logs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/1FF1AEC5675FD553F638F8B21F9B6692C72808D5.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Better This Way",
+      "description": "Customize the style of all the weapons on your radial.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/F4BD4DB2A697C349823483D5EAF86409966DDBC0.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Back in the Day",
+      "description": "Spend 2 hours outside of missions with past Saints Row characters as your homies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/50662CA8DA860D086978FA0133F6162AA36317D5.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Switch Hitter",
+      "description": "Play for at least 2 hours as a male character AND 2 hours as a female character.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/D36C7CFFD1C77442F09E6CDE8533A5F46A368F9F.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "First of Many",
+      "description": "Buy your first Upgrade from the Upgrade Store.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/56600B3D41ED61389CBD7BD1130BF27DEA61AF20.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Zoo Keeper",
+      "description": "Kill 25 Wardens.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/F255A77CB7871E25AE75629A676FF54FC8EF7357.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "You Chose... Poorly",
+      "description": "Surrender when given the chance.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/03D75CF7190DC01B6674B5235928390F0D08E004.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Ooo A Piece of Candy!",
+      "description": "Find 100 Data Clusters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/2596E7416A9EBC155AE2610D511C7F9D8EFE612E.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "A Real Cluster….",
+      "description": "Find 100% of all Data Clusters.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/77AF129A59C23F416958A0C64FC3C849E258C9DC.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Elementary",
+      "description": "Choose a new element for all of your superpowers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/F2562B4DE82EC322792B092814C027BB21842A63.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Epic Jump Quest",
+      "description": "Jump from the roof of 3 Count to the Nuke Plant, without touching the ground or other rooftops.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/6DAEE0623031C2E4B44B19B157279EA6C73F3BDD.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Fourth and Forty",
+      "description": "Spend over 40 hours in the Simulation.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/4224FB1794746FDBAD66587A13A624AE4732C411.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Saintified",
+      "description": "Create and save a character to your profile.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/25A094A5FE019B025030FCA6C693FAB77487E3F6.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "All Too Easy",
+      "description": "Kill Zinyak in less than 5 minutes in 'Save the Planet'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/07913F16F84F232DE78DAAF95853EA5E267053E0.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 52,
+      "name": "Indomitable",
+      "description": "Complete 'Meet the Dominatrix' without dying.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/2615BAB302930A9256E5380473D2FD6A7286B46B.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 53,
+      "name": "Rigging the Race",
+      "description": "Destroy all the rival pony carts in 'At the Races'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/5DE98005F0001272B6CC1CAC73083690E6DF424D.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 54,
+      "name": "Health Inspector",
+      "description": "Destroy all the green polyps inside Paul in 'Pop His Top'.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/88E6C68FE646A185D3C102C90703BECDCB8E8A31.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 55,
+      "name": "Bow to the Boss!",
+      "description": "Kill the Dominatrix in 'Escape the Dominatrix'.\n",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/E9F354CA68B2492F78C4DB7333E68193F39BA2CA.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 56,
+      "name": "Friend of the Raptors",
+      "description": "Complete all five missions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/C8B0F653DB467238689AC620B59A72993F956329.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 57,
+      "name": "Hello Little Friend",
+      "description": "Get 250 kills with the Minigun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/E2BEA11D9B451AA8C3C128481DBF490DD8A1BB3E.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 58,
+      "name": "OMGWTFBBQ",
+      "description": "Get 100 kills with the Flamethrower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/51061D8EE9C9A3C77FA91E168E55D48B11A1280C.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 59,
+      "name": "Ultimate Hot Potato",
+      "description": "Get 100 kills with the Grenade Launcher.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/145E40E3491957E67798889650927ECE44DA4174.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 60,
+      "name": "Walking the Dinosaur",
+      "description": "Spend 30 minutes with Raptor Ned as your homie.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/9F91959AE48B84A5DA221F831986B7316F55139C.PNG",
+      "dlcGroup": "Enter the Dominatrix"
+    },
+    {
+      "trophyId": 61,
+      "name": "...A Saint Gets a Gun",
+      "description": "Ring all the bells in town in 'Miracle on 3rd Street'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/F47D8B1560ADA83DC86D2595BA5C3357243BCD76.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 62,
+      "name": "Minty Fresh!",
+      "description": "Lick the candy cane barricade all the way through in 'The Fight Before Christmas'.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/E47110AB288815713A2A7D07BC02009DC764AE2B.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 63,
+      "name": "Get that Kid to a Psychologist",
+      "description": "Find all the snowmen vignettes in the North Pole.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/6687901FEF30532DAE56C48FC764C88B631BD5C9.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 64,
+      "name": "He's Still on the Naughty List",
+      "description": "Deliver a present to Zinyak in 'The Santa Clawz'.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/1AA55E2A94D702B8AA0C9E993DB100D3629CA5F4.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 65,
+      "name": "*BEEP* YOU, CLAWZ!",
+      "description": "Complete all three missions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/F8B4A39CBA2F2F1B63647BE49B6790A2F35A86F8.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 66,
+      "name": "Our Gift to You",
+      "description": "Find the present in a holiday mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/7EAAD418FE000CC3B4E3772C4CE766F0FDC56DAE.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 67,
+      "name": "Dear Santa",
+      "description": "Find all the letters to Santa in the holiday missions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/3F423BEDF63C6CA82E00F8A1595F5BF72E550188.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 68,
+      "name": "A World Without Christmas",
+      "description": "Complete the holiday text adventure.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/C3D2B8E3EB7B54F46D1D67E69706206128785844.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 69,
+      "name": "A Very Genki Holiday",
+      "description": "Complete all instances of Genki Holiday.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/8D47B13075AB56B507FE9AE4B2C22788371B97EC.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    },
+    {
+      "trophyId": 70,
+      "name": "Make a List, Check it Twice",
+      "description": "Complete all instances of Naughty and Nice.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07410_00_00032469631F4101B5104C2D219E17C4CABBCDB276/93AC80DE0F0AF0B415E28371AA2C8D2B9E54FBCB.PNG",
+      "dlcGroup": "How the Saints Save Christmas"
+    }
+  ]
+}

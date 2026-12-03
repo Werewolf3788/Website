@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "game": "Fast & Furious: Spy Racers Rise of SH1FT3R",
+  "gameId": "fastfuriousspyracersriseofsh1ft3r",
+  "commId": "NPWR24423_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR24423_00",
+      "titleId": "CUSA25493_00",
+      "conceptId": 10001869
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202109/3012/c5lbBOxHj17DQXhDFhINGLcL.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Spy Racer",
+      "description": "Unlock all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/79321DB8856D522E231AE52B194E959E40EC4390.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Easy Win",
+      "description": "Win 10 Races",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/75D99787D7755FA47A5464724D51F7FC3F6D175F.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "You and Me",
+      "description": "Win an Online Race",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/8FBF27D97CBC7B90136DE76B26C3B85BED754A1E.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Fast as the Wind",
+      "description": "Boost up to 160 mph/260 km/h",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/AD13F660648616017EC930CD379E044B75D0934B.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Let’s Do It",
+      "description": "First Race Win",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/ACDBE7DEF97AD97C95506A4BFE7E23AF6C8BF460.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Sh1ft3r Overdrive",
+      "description": "Win a race with a Sh1ft3r Car",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/DB23FD999FF44A1775263BCC9D9EB947D2C8538F.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Yoka",
+      "description": "Unlock an item in the Yoka Shop",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/2BD05E6996B15D9448519FC8F3A7D95D4DD0DA05.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Garage Expansion",
+      "description": "Unlock a vehicle in the Yoka Shop",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/3C972827A981DA611A4D9DF39780136A7072AF18.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Drop the Beat",
+      "description": "Unlock a music track in the Yoka Shop",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/8EBC66188FF9D6FD206BA883B1E79BAA0DCAC2D2.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Home Sweet Home",
+      "description": "Unlock a gadget in the Yoka Shop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/C21625BF4B9DEB9F2487A13976A7716318D3C9D1.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "My Team",
+      "description": "Unlock all cars in the Yoka Shop",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/08775635C7907000D1F105656C2CF0F181EB5604.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Social Network",
+      "description": "Win 5 Online Races",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/8BA51EE379143204E54216791C843ED533229D9F.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Retro Gamer",
+      "description": "Unlock the Arcade Cabinet in the Yoka Shop",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/CD0B995C4200EF4608EB96B50DDE73CEF4169A9B.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "At Home",
+      "description": "Win a race in SplitScreen",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/53FCF7B78C3600354E7806A7621C7A136B4E267E.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "PaintBall",
+      "description": "Hit someone using the paintball gun for the first time",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/FFA9F1C0366D66926DD367DADB2AEAEF0E704929.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Spy Skill",
+      "description": "Use the Spy Skill of a character for the first time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/45AF92A6662A31E0401D0C85131DE587257DE67A.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "First Mission",
+      "description": "Finish the Tutorial",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/EC6B82F6F7EEC27622F3BCD60788BA021630A7F5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Spy Team",
+      "description": "Win two missions with two different characters in the Spy Tournament",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/7053ADBE23F2DC99E4228AF97E6B99F4453C9D0E.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Fly Away",
+      "description": "Place first, second or third in the 1st Championship",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/D8B2360BFB8C772570BB415479B5A5B42DCC6983.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Travel the World",
+      "description": "Place first, second or third in the 2nd Championship",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/A67D3843F776CBECFF0CFDBEE8443D89E1A8E096.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "All Around The World",
+      "description": "Place first, second or third in the 3rd Championship",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/E3B5B3988959B4FC8B9DF78D99F4B8CC645C1EFA.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Final Event",
+      "description": "Place first, second or third in the 4th Championship",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/059CE937EE80E1C8992A170E635DAE0BC7DBB8A2.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "What’s Next",
+      "description": "Finish the Spy Tournament",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/425AB3FF7E909E8BF33ECF596780F1DC03865872.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Shashi Showdown",
+      "description": "Race in the Final Event",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR24423_00_00E6C46D1DB7BB6C958D739918E20EDBE3D78A72FC/F600CEE88E0736C396A64B7BB7A47B347C14AC9A.PNG"
+    }
+  ]
+}

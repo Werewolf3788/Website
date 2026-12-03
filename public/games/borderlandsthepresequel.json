@@ -1,0 +1,477 @@
+{
+  "schema_version": 1,
+  "game": "Borderlands: The Pre-Sequel",
+  "gameId": "borderlandsthepresequel",
+  "commId": "NPWR07892_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR07892_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/3811B4651E7D8BE4305F08FFF82DACF917A5CEF3.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Borderland Defender Round 1.5",
+      "description": "Unlocked all Borderlands: The Pre-Sequel trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/26B6B1AB7698A0846B967FEC8F52381CE52875B9.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Invaders Must Die",
+      "description": "Completed the mission \"Lost Legion Invasion\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/346481D80CB5F373ED16E92D1F1B603C5E54EE79.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Welcome To The Rock",
+      "description": "Completed the mission \"Marooned\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/56B9DAF636B594AF27784CF118F67F1944EF0CD1.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Dejamminated",
+      "description": "Completed the mission \"Systems Jammed\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/C4CA0DAC5B6F492237D2972B65771C7D3ACAD685.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "I Shot The Meriff",
+      "description": "Completed the mission \"A New Direction\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/47A1229B2779CE67E6FC9C0E54D066D36F3F1F79.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Drakensburg, Schmakensburg",
+      "description": "Completed the mission \"Intelligences Of The Artificial Persuasion\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/C73FFB688ACCB031E4763EDFE2CBC57738310A1E.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Who Constructs The Constructor?",
+      "description": "Completed the mission \"Let's Build A Robot Army\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/C276F8A6FB3F8DC2796478A33B8B8258F06CB4C0.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Helios Rising",
+      "description": "Completed the mission \"Home Sweet Home\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/0D9EDD5CA82E084D24F948AABF475E0F1D647FFF.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Brain Drain",
+      "description": "Completed the mission \"Science And Violence\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/DA9E73FAD77E925CCDA46BBFD68E61833CC8D148.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Guts Of Helios",
+      "description": "Completed the mission \"Watch Your Step\".",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/3562FC35DF9103A483684E17585ADF9DEBB33FC7.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "A House Divided",
+      "description": "Completed the mission \"Eye To Eye\".",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/499E49C6064D7AADA801FB56698AEFCB6CF185B3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Vault Hunter Superior",
+      "description": "Defeated the Opha Superior.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/F690D35CD0B409EED0F4C8BAF61F740D053B3606.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Multi Face-eted",
+      "description": "Defeated the Empyrean Sentinel.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/851D56A28F52B66EEA58468E73A66404EE7A4F37.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Once More With Feeling",
+      "description": "Completed the mission \"Return of Captain Chef\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/A75D30C77FC452C080E50C941CA2DF88272D90BE.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Do Shoot the Messenger",
+      "description": "Delivered Zarpedon's message.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/AFAA8972236C07EB0407954764ACED9703CBC905.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Gun In The Stone",
+      "description": "Removed Excalibastard from the stone.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/0246F6317DB8655FD97A1D9DC5AD956E71F2FFCD.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Who You Gonna Call?",
+      "description": "Completed the \"Sub-Level 13\" missions with 3 other players.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/D7C714822514B7C2A26A6DFA01FDBA9D69966996.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Guardian Guardian",
+      "description": "Saved the Guardians from the Scav Poachers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/706CF4E33DC9A5A076DDFEE762E131534BEE3646.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Modern Fart",
+      "description": "Completed the mission \"To Arms\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/1E298A97916F5F0095403EBB7D88A9C23494C531.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Side Quest Student",
+      "description": "Completed 30 side missions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/5B9C9FB9B56B7DA567CC319FF7A01883DE51A698.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Moon Mission Meister",
+      "description": "Completed all of the side missions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/3C0C659F8115A622CA0C4B6DD9685BCCE44C9898.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Grind 'n' Bear It",
+      "description": "Used the Grinder to create an item.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/9F18C15935BC962EE165327BC8AF64121A182CFE.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "The Bigger They Are",
+      "description": "Defeated the Invincible Empyrean Sentinel.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/6FE128FCA74B0155CAFEAFFCBC374E03153F9ABE.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Mouth To Mouth",
+      "description": "Revived 10 players with oxygen.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/DE0C0CAE92D8B0414658CD2B8DA094498B08F815.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Rocketeer",
+      "description": "Launched 4 rockets from Elpis.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/F42734A3A4CED2D62C99B39AF6E67C1DE4A80B0D.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Super Secret Stash",
+      "description": "Opened Zarpedon's Chest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/9668616CDCE4BDC609F36444AA3B5BA8742BCDED.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Air Supremacy",
+      "description": "Killed 100 enemies with Wolf.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/CC4FAD6AF5D35E32DD1725ABC7907933D1A14488.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "No, I'm Athena!",
+      "description": "Killed 100 enemies with the Aspis.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/651C0A59BEC8CC7B03DB5163DBFFA5AFD59801B2.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "That Helped, Right?",
+      "description": "Experienced all Vault Hunter Modes using VaultHunter.EXE.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/59D4E0AF311B0C90FD789B0A6234232F774BA256.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Executioner",
+      "description": "Killed 10 enemies in a single activation of Showdown.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/B827BF7E8AF9DC97580D26F9ABC94D6975DC9ED4.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "That Tasted Purple!",
+      "description": "Had Purple-rated gear or better equipped in every slot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/94E43542B119BFEE598189534B2CEA069F687AF5.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Challenger",
+      "description": "Completed level 1 of all challenges with a single character.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/CFC6CC73138F14E29776FB41A13A767C0F82272B.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Space Rookie",
+      "description": "Reached level 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/BE8456E0EB31A4CDF644ECDE017D295379777500.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Lunar Lieutenant",
+      "description": "Reached level 10.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/E46ED380EAA7F071B3259F256477C46E94E5B8AE.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Moon Master",
+      "description": "Reached level 25.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/62C63C7F5FEC8EC5B39DD28035CC40956BF56012.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Space Lord",
+      "description": "Reached level 50.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/C5FECB89425ACF3DF7DBC4EF221679BD4F800AE7.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Moxxi's Sampler",
+      "description": "Tried all the Moxxtails in the Up Over Bar in Concordia.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/6CFEF366A259293DF86C6BC1C7DAF7AA357E3A6F.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Lunar Looter",
+      "description": "Looted 10 Moonstone Chests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/E0A88DF2C9C10256DF2CA6C4A36CED078E134A42.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "I Come From The Land Up Over",
+      "description": "Discovered all named locations in Serenity's Waste, Triton Flats and Stanton's Liver.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/20A054BACBB0B381A39AD3E1D3756F55DBF86CE3.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Beam Me Up",
+      "description": "Discovered all named locations aboard the Helios Space Station.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/CCF43E03A4AA9B7ED186189622EC96B73CE39CCD.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Eridian Explorer",
+      "description": "Discovered all named locations in Outlands Canyon, Outlands Spur and Vorago Solitude.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/260F3F2AC6028E38E1BA64FD536B28357A545FA9.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Cosmic Completionist",
+      "description": "Discovered all named locations.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/C9C804EC9F55FF5C26B64ED50F5285AB7C8AF794.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "High Fashion",
+      "description": "Unlocked 10 Customization Items.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/FD0FBE264234447A1A3E53B56593B7501E40DB1E.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "The Duelist",
+      "description": "Won a duel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/ECDF397E7D96DC0DCFB10DF7CFA36B5FFC1F6219.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Collateral Damage",
+      "description": "Had a Lost Legion Eternal kill 3 of his friends.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/3DC9DBB2EC07D41985E5E8687EA4064ECCC96734.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "360 No Scope",
+      "description": "While airborne, spun 360 degrees then got a kill with a Sniper Rifle without using the scope.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/BF186202F9AEF55E7CAB2CAA10DD3D5D4EDEFC36.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Expensive Taste",
+      "description": "Used the Grinder to create a Legendary item.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/A5EE6FB5F1C7401BA409B45A3DA7E747AA333782.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Ice To Meet You",
+      "description": "Shattered 3 frozen enemies with a single slam attack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/DA096D73F77FD7075EFC007EEF723F81C46E88EC.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Elementalist",
+      "description": "Had an enemy frozen, corroded, ignited, and electrocuted at the same time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/A360B5F89188DAD911FA699F10766DD55CC0D667.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Pancake Parlor",
+      "description": "Pancaked an enemy in the Stingray.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/E545B984CD8F0DF15F5DC6B0B6994DFC1D745EB9.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Who Needs Air?",
+      "description": "Suffocated for 5 continuous minutes without dying.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/C3D83EC876E63AEB4463432AE28492DB6660BD14.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Smash the System",
+      "description": "Completed all 5 rounds of The Holodome.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/4244A5CBDC87ECA88E5EB5609D922F122D68EA7A.PNG",
+      "dlcGroup": "The Holodome Onslaught\n"
+    },
+    {
+      "trophyId": 52,
+      "name": "Stronger! Smarter!",
+      "description": "Completed the Badass Round of The Holodome.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/A4EC2FD5B8015703182DE05B3E476E3053DA98F2.PNG",
+      "dlcGroup": "The Holodome Onslaught\n"
+    },
+    {
+      "trophyId": 53,
+      "name": "I Welcome Your Attack, Fool",
+      "description": "Completed the Badass Round without going into Fight For Your Life.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/73B81E29B9FED92F31A87FB26137A5092002B55C.PNG",
+      "dlcGroup": "The Holodome Onslaught\n"
+    },
+    {
+      "trophyId": 54,
+      "name": "Digitize Me!",
+      "description": "Digitized into Claptrap's Brain.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/18A4284AC3BA37DB80C042490C66555F89D3A5DC.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 55,
+      "name": "Smash and Not Grab",
+      "description": "Destroyed the Tassiter Proxy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/B3F0C0EAABA5ADE223C6A07A8D5A9EFDDB3C8250.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 56,
+      "name": "Totally Recalled",
+      "description": "Successfully recovered the Override Key.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/5AF07677673980B40C090E005565A22E4E3194C7.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 57,
+      "name": "Shadow Play",
+      "description": "Gave the H-Source to Jack.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/B7CD90672FCD8770B77CEFB5418DFA127FDF115A.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 58,
+      "name": "Shadow of Your Former Self",
+      "description": "Defeated 5H4D0W-TP.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/E74FAA798428A1444683AA52D2201CA304A0EA08.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 59,
+      "name": "Wheely Fast",
+      "description": "Outran the Wheel in the Temple of Boom.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/B9C187058E17BAAB6D8CE45B290A1305012B4434.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 60,
+      "name": "Sociopathic Networker",
+      "description": "Talked to all of Claptrap's Holographic Projections.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/81599EE0B8FFBC663D0C21B326EA48A739B3A9F0.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 61,
+      "name": "The Gift that Keeps on Giving",
+      "description": "Experienced all 9 Game Modes and all 9 Modifiers of the Mutator.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/92B0469EB244379181D4855454B0F3891F7F57A1.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 62,
+      "name": "It's Raining Cats and Hotdogs",
+      "description": "Completed a round using the Mutator.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/AC7A20004A7BFF5D5E5BD176BC76019EB9C9F390.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    },
+    {
+      "trophyId": 63,
+      "name": "No Photographs, Please!",
+      "description": "Killed 10 SpyBugs before they took your photo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07892_00_003FA51A157327D7CDA564A80FAF1808DFCC3D5111/5D0125AB443EB6D7D74BEAF39CBB8E84B91151CE.PNG",
+      "dlcGroup": "Claptastic Voyage"
+    }
+  ]
+}

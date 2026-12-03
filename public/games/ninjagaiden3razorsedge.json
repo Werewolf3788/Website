@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "game": "NINJA GAIDEN 3: Razor's Edge",
+  "gameId": "ninjagaiden3razorsedge",
+  "commId": "NPWR04317_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR04317_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/0C0EC41D5C3126D932ACDAF2E668105C652E7854.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of the Secret Arts",
+      "description": "Obtained all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/F5F4110CFE816D26F94F6E1CC1FDD45371D2303C.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Falcon Dive",
+      "description": "Successfully mastered the Falcon Dive technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/845EE42FD87047B9A4708DAB8BBF17971CE69EE1.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Sliding",
+      "description": "Successfully mastered the Sliding technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/704648C581EC85219D2D239D7D722FA2E624C5A4.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Flying Bird Flip",
+      "description": "Successfully mastered the Flying Bird Flip technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/E09B9FB68DB6B2FAC888BBC5708B35470FCD47A4.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Kunai Climb",
+      "description": "Successfully mastered the Kunai Climb technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/44B74611E17228E1E04DBA3C0A0973AB2A4D82D9.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Wall Run",
+      "description": "Successfully mastered the Wall Run technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/A3450BD0EFD14EF2FDF6C5F5DDD927FD8EBDC3B4.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Izuna Drop",
+      "description": "Successfully mastered the Izuna Drop technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/FEB64D8CE894EC50109F500141CB8F4B4AE036F6.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Obliteration Technique",
+      "description": "Successfully mastered the Obliteration Technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/172BDDA7CF5CBF384DA5F2C95D26BDFC61C99EEF.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Ultimate Technique",
+      "description": "Successfully mastered an Ultimate Technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/8795D15199E2C3B3E951D42E3A5528FE09D5BE91.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Ninpo Master",
+      "description": "Successfully mastered a Ninpo spell.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/4665C45C9F01AAA2DCF737EB9E4D9A9ABA4BC639.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Steel on Bone",
+      "description": "Successfully mastered the Steel on Bone technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/3BB4C24CAA730F8EC4205C2B9633BAA3E025084C.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Steel on Steel",
+      "description": "Destroyed the Spider Tank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/52E18AA2506823A7044F6E38FFB92B01EA2580BD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Grip of Murder",
+      "description": "Finished Day 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/EFE3C38BC976197B30BB8EAA4D65191B9F6A0D92.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Bumpy Ride",
+      "description": "Finished Day 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/8BF8BA84762CE69CDB2C544E37272D7FD8A62D2F.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Cooperation",
+      "description": "Finished Day 2 - Ayane.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/AAE0A199D0A5239124922A9083BD1E0BCEDB7B9A.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Antediluvian Slumber",
+      "description": "Finished Day 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/81CE97638BA9A04E7C1EDFE326054335401CB822.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Great Escape",
+      "description": "Finished Day 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/44F7FB9C2A1AEA267A009531882EA653489438D5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Karma of a Shinobi",
+      "description": "Finished Day 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/06415273B6922B2234A3FDDD7CF2D129D3B6CCBB.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Waiting",
+      "description": "Finished Day 6.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/BACE8DCE43EF4FD1B92565503A4DD28156D32D1D.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "On Your Own",
+      "description": "Finished Day 6 - Ayane.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/8E474D2A9C0EDA45C229A24A8D79EF10F5CCCC1D.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Advent of the Goddess",
+      "description": "Finished Day 7.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/5DBCE80A803CE4A533DC405357619922450CBACD.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Shinobi",
+      "description": "Cleared the game on Normal difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/8878EABB21A44093F6FC9BC75565D34AED55E326.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Mentor",
+      "description": "Cleared the game on Hard difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/80A7CFD10E8E2120107A4D277DCDF645BADCF6B6.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Master Ninja",
+      "description": "Cleared the game on Master Ninja difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/3798C49E5253D0A1971453DAF2DE981C52440539.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Ultimate Ninja",
+      "description": "Cleared the game on Ultimate Ninja difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/3373D6342185ABB343371E4BCC7AE9C5D01FF182.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Bloody Rage",
+      "description": "Reached the maximum karma multiplier during Bloody Rage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/C5FAD47E9250824B3880FC09F58C68C8F8EE4A24.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Feat of a Hundred Slashes",
+      "description": "Achieved a 100-hit combo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/A118E9D6AEDDA0340DB0611EFB527BB14303078B.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Katana Master",
+      "description": "Defeated 1,000 enemies with the Katana.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/68290B98843388D71D77EE4D8DA3139C9CC0C042.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Dual Sword Master",
+      "description": "Defeated 1,000 enemies with Dual Swords.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/9376350E4E21B6BA3945702BE5E6CA1E80858185.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Falcon's Talons Master",
+      "description": "Defeated 1,000 enemies with the Falcon's Talons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/D6FD8172A737D3EE40D6DFAB28755F158E8339DC.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Lunar Staff Master",
+      "description": "Defeated 1,000 enemies with the Lunar Staff.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/F099E33E6D361439898DBBAA54545CC5B0CC40B6.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Kusari-gama Master",
+      "description": "Defeated 1,000 enemies with the Kusari-gama.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/8DC238F274B4B407842D92E34F2BA623DD28B748.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Eclipse Scythe Master",
+      "description": "Defeated 1,000 enemies with the Eclipse Scythe.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/AB92BFD5B2042FB2488B2BD9F985FB084FC70085.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Fuma Kodachi Master",
+      "description": "Defeated 1,000 enemies with the Fuma Kodachi.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/407AB4E546FDB2DB15FDF9CFA2B6F2FA7F414CC7.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Heavenly Dragon Master",
+      "description": "Defeated 1,000 enemies with the Heavenly Dragon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/E674AC310064D50669C9F87B29684494C2090353.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Shrouded Moon Master",
+      "description": "Defeated 1000 enemies with the Shrouded Moon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/5009797FCCF0565F2CAEB335124B5D9A8228042F.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Crystal Skull",
+      "description": "Cleared all Tests of Valor.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/475B3484CADD8009657CC786CF94B5D7A289263F.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Golden Scarab",
+      "description": "Obtained all Golden Scarabs.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/9405AAF35A525AAB893AA6093C37C3BE1D594A87.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Kunoichi",
+      "description": "Cleared all chapters with Ayane, Momiji, and Kasumi.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/F6F77A64ED808BCE6D8A21994EBB759EB3546BCD.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "You Got Skills",
+      "description": "Unlocked all Ninja Skills for Hayabusa, Ayane, Momiji, Kasumi, and Unknown Ninja.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/604279DE10989DC798DA7FCA04CA9B5327260E27.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Hayabusa Style Grand Master",
+      "description": "Reached Level 50.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/FD5C35543E63A4E4385B1FACF88A0790C98E24CA.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Lone Ninja",
+      "description": "Cleared 10 Solo Trials.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/DD700AFCA8216248CD26929CEFC9B57D740B51D1.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Dark Savior",
+      "description": "Saved an ally.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/CA829DC9443F2EF0AA54ADFC8EF526EA3011B15C.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "I Got Your Back",
+      "description": "Completed a Co-op Ninja Trial.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/E3F907ACC773955FD3FAA5DADB689163031FE4A9.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Initiate",
+      "description": "Cleared 10 Acolyte Trials.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/897C507E69352DF1ADDD43549FB796F4B3F0536A.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Veteran",
+      "description": "Cleared 10 Mentor Trials.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/DB38859519E46E4AEB42A0DF2FE9377DA7A22455.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Prestige",
+      "description": "Cleared 5 Leader Trials.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/DEF06A2B2394E8E4A739397E6694DB5567F14AC4.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Overlord",
+      "description": "Cleared 5 Master Ninja Trials.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/E9893AF728E2957BDFD2A144FD2BE416B4E04275.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Ultimate",
+      "description": "Cleared 3 Ultimate Ninja Trials.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/596D3E8A53B0F9E6C04BAEC981040C477E973727.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Initiation",
+      "description": "Played a Clan Battle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/72F2BC231567EEF884689EB94E582C644EE51E75.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Teamwork",
+      "description": "Won a Clan Battle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04317_00_00FF2F3D5EDAA09CDDB170FF859C4CD3320D4A6B0E/D133EE3A8BB00EC96694E10BAAE16547B309A6D8.PNG"
+    }
+  ]
+}

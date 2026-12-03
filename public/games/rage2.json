@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "game": "RAGE 2",
+  "gameId": "rage2",
+  "commId": "NPWR15607_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15607_00",
+      "titleId": "CUSA10339_00",
+      "conceptId": 229997
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202009/2821/2cFU41hKxJoToqGlcnJof7G9.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Post-Post-Apocalyptic Poster Child",
+      "description": "Collect all other trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/1FAFE75F1F64655307731FA831C7DFA74E133954.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Efficiency",
+      "description": "Use the Assault Rifle to kill 5 enemies in a row without reloading",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/62646495D1BEEED0CEFC92FC5B4F0A0C7F2F89F4.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Unloaded",
+      "description": "Shoot 70 bullets within 16 seconds using the Assault Rifle",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/3FC102D8D83B55BE981EF7EBCD1DC941EF44162A.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Skeet Shooting",
+      "description": "Hit an airborne enemy with the Shotgun's Slug Shot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/2000D326FC88070A58AD3AD07A6B02B4F91D0656.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Hyper-Express",
+      "description": "Kill 2 enemies with the same shot using the Hyper-Cannon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/552CDFBB0069B52F96261CFA08C719C99CCA0622.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Postmodern Picasso",
+      "description": "Rupture a total of 200 enemies using the Rocket Launcher",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/D6566839A43C14A434EF79003F84EA2B93E5C308.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Overly driven",
+      "description": "Reach an Overdrive multiplier of 10",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/F929C2C9A8351B182DB903938B6433D85404B904.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "THIS IS RAGE",
+      "description": "Use Dash Strike kick to kill 10 enemies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/50FDF423E01B682A13BC2C07ECFD70A799B0ABF0.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Come on and Slam!",
+      "description": "Crush 50 enemies using Slam",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/428C28261AA55F8436F430CDD5FCE33AE25D31CB.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Pseudo Post-Mortem",
+      "description": "Kill 3 enemies within 10 seconds after restoring all health with the Defibrillation",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/D1C6BFE5F5F34DB0300FF6436DFBE028AB4B53CD.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Off With Their Heads",
+      "description": "Headshot a total of 100 enemies using the Wingstick",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/1617718C45992390FE8121933E606CE142F796C3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Explosive Ending",
+      "description": "Kill an enemy with a Turret Drone explosion",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/BD454E40454646D9E5A15E55D5DEE6F801FDEB81.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Zipper",
+      "description": "Kill 13 enemies while riding ziplines",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/F0B8E81192E3256AEB2FFE06478E70A890FE59B8.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Bigger They Are...",
+      "description": "Kill 7 Abadon Mutant Crushers",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/D5A2E3447C0E6D87F246A33AC4093E9F9C152FB9.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Hot Potato",
+      "description": "Reflect an enemy's grenade",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/4281B878D967F043EAD28C0752A56CF96CC3844E.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Goon De-leet",
+      "description": "Kill 1337 Goons",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/0E057410003F12FC7E77196921C06624F2DFC115.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Peek-a-boo",
+      "description": "Kill a cloaked Shrouded enemy",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/A6E71901300FF4D3CAE9A95EFD28D4BB92324093.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Enemy Of My Enemy",
+      "description": "Kill an enemy that is trying to kill an enemy",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/E2495981EAF8BBEDACCB1C797E38A8DCDD69F378.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Bytesize Takedown",
+      "description": "Destroy 128 Vehicles while driving the Phoenix",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/1A1C34EB4EB54B80F83DB673505349D37261983B.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Gonevoy",
+      "description": "Take down 1 Convoy Leader",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/22DDF757FC7B5F666B8F36EC1B7BD16E7167A6C4.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Crushed",
+      "description": "Kill an Abadon Mutant Crusher with the Phoenix",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/152F01ED954AD6E5F5F3A5797DD6B3B474E55336.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "On The Limit",
+      "description": "Maintain top speed for 10 seconds with the Raptor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/F01BE061F27525A75763D80981F2DC117AC1D61E.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Over 9000",
+      "description": "Drive over 9000 meters",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/625F611680025E2A8BA9A7746CFA0A8DC54FC2F9.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Hangtime",
+      "description": "Jump over 100 meters with a ground vehicle",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/B7B2083A217F3B776F187100EAE8E1565DFCFECB.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Acid House",
+      "description": "Complete the Torn Plains Race under 3:03",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/61E7CD509B61B0844CE80BB40B4F8BE7D8F4F1D4.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Off Balance",
+      "description": "Knock 19 bikers off their bikes with the Phoenix's Dodge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/9271E983B9417976F170BAA3863CB2F8F4A027CB.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Dozing",
+      "description": "Scoop up an enemy with the Dumper Truck",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/931B87AAFEAA92E6C321B914E217817D27AE4F4A.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Goon Fire",
+      "description": "Blow up a Goon with the Goon tank Booma",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/D84C3D8AE3AC7F1AA5C5439B8CDBEA5021141F8A.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "The Ranger",
+      "description": "Complete mission: The Ranger",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/5467B64FA5959D372BE9026BCE16ADC6E7A5ACDE.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Blackout",
+      "description": "Complete mission: Blackout",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/2ECF20E5971374252B34222A21488F7684EE0D5A.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "The Signal",
+      "description": "Complete mission: The Signal",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/57BC53E2669C9BF460C39D4A5FB3AFD160734E36.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Wasteland Celebrity",
+      "description": "Complete mission: Wasteland Celebrity",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/049BE964812E5CD71498DBDEBD73322347EFD18A.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Beneath the Surface",
+      "description": "Complete mission: Beneath the Surface",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/CACF9B378F5CF6A2DA0F6DFAFE5CA439316A1CB7.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Ground Control",
+      "description": "Complete mission: Ground Control",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/B4F956C49AD9331C30E356FBBFF171664A2C27B1.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Double Cross",
+      "description": "Complete mission: Double Cross",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/4C88300B7A56794939659CC2A3FBD4E942D97125.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Project Dagger",
+      "description": "Complete mission: Project Dagger",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/04D7E5288C5B48CC51444632BE17560D516EEEC6.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "A Noah Lot",
+      "description": "Complete 5 Arks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/69DDDBE17EA7B0FE37B7E5AD568BF3C7A097ED1A.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Can't Stop Pop",
+      "description": "Pop 17 Balloons",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/5A957758AC65C46593FF267F7043176C825FA8D3.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Mata Hari Manners",
+      "description": "Destroy 30 Spy Drones",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/52C3D318D63309A2B515832DE003AFB56CBA8348.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "The Bowels of a Rust Giant",
+      "description": "Venture inside the Dune Sea EcoPod",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/8EB8C29F74E3F94B833EF63D5189796A158DF17B.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Forlorn Watcher",
+      "description": "Travel to the summit of the Broken Tract EcoPod",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/CCB0A1BCF85E861667E54FE3E2AFC770B464AED8.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Sunken Hope",
+      "description": "Visit the Wetlands EcoPod",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/19E367F1FFDCABF4ACF7F09A570C746CD5A7B687.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Reaching out to the Past",
+      "description": "Traverse the bridge to the EcoPod in the Wilds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/8A5A3578ACA5F5BFD3C1CF6DF239ED0F12846FCC.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Wasteland Vagabond",
+      "description": "Visit every Trade Coalition settlement",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/13EF587ACD93C454D842F029DF7DF400232C73B6.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Nightmare",
+      "description": "Complete the game on Nightmare Difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/DE6BECA6D515718825F95DA6C97F5370CEA1AD05.PNG",
+      "dlcGroup": "RAGE 2 New Game + Trophies"
+    },
+    {
+      "trophyId": 45,
+      "name": "I am Death Incarnate!",
+      "description": "Complete the game on Ultra Nightmare Difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/1821B930619283032EC1B08E4E6C0BBF942CD11F.PNG",
+      "dlcGroup": "RAGE 2 New Game + Trophies"
+    },
+    {
+      "trophyId": 46,
+      "name": "Heavy Boots",
+      "description": "Complete the game in Ironman Mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/6A6182A4B48B68962E19C23C95E7D1D71E54C111.PNG",
+      "dlcGroup": "RAGE 2 New Game + Trophies"
+    },
+    {
+      "trophyId": 47,
+      "name": "Captive",
+      "description": "Complete mission: Captive",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/CA93D5881FB1261162F1671193E4E5272A11631A.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 48,
+      "name": "Within the Walls",
+      "description": "Complete mission: Within the Walls",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/49581C96775A666C78AA987605E1B89911E2FD01.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 49,
+      "name": "Slaughter to the Lamb",
+      "description": "Complete mission: Slaughter to the Lamb",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/89362B0E6D4666C759F9E5AE7FEE90AD398445DE.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 50,
+      "name": "Means to an End",
+      "description": "Complete mission: Means to an End",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/BA3866065B32D654810D863934F41C014AA3DEF8.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 51,
+      "name": "EcoLocation",
+      "description": "Visit the Overgrown City EcoPod",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/009F54B38B66D696F58354411613235FAE241F2B.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 52,
+      "name": "Recondite",
+      "description": "Complete the Recondite Ark location",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/4DEA63BFFDAF8A37FE7D5753F8F26B1358612DC3.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 53,
+      "name": "Ringbender",
+      "description": "Complete the Bendring Ark location",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/C41009BF625961143FC41C70F654963E92E0D17E.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 54,
+      "name": "Friend of Ford",
+      "description": "Complete the Reclaim & Rebuild Project",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/C9FFFDF36D9D2131D1DC18518C579A7960911747.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 55,
+      "name": "Air Drop Down",
+      "description": "Activate all Air Drops in Overgrown City",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/9E656FB9F5D2BEE5433DAA4151909F195DAD0612.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 56,
+      "name": "Questionable Sanctity",
+      "description": "Complete all Ghost Sanctuaries in Overgrown City",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/0E0C0F935B96CA008BD698D29FD8168096715BB5.PNG",
+      "dlcGroup": "RAGE 2: RISE OF THE GHOSTS Trophies"
+    },
+    {
+      "trophyId": 57,
+      "name": "Hellspring Bonetower",
+      "description": "Complete Bonetower: Hellspring",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/9AEA70C58C764FACCC5B966EF7E2D5F4E57F21C7.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 58,
+      "name": "Sensus Bonetower",
+      "description": "Complete Bonetower: Sensus",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/856440C22F4CDC2207EB2F3AF3C8A104F63E3889.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 59,
+      "name": "Veritas Bonetower",
+      "description": "Complete Bonetower: Veritas",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/EB7864041AB5E6EFDEB4559367449911B8051B64.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 60,
+      "name": "Tristitia Bonetower",
+      "description": "Complete Bonetower: Tristitia",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/D2905063AAB7EF89439B5817B2B2405985651C34.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 61,
+      "name": "Furorem Bonetower",
+      "description": "Complete Bonetower: Furorem",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/F43C7513DDE63EA01A3F68DEFF583C1A37A96DEB.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 62,
+      "name": "TerrorMania",
+      "description": "Return the NECRODISC and stop the Skeletal Army",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/177FC73900EB1521F3CB604F53690611A260709E.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 63,
+      "name": "Striking Skulls",
+      "description": "Kill 100 Skeletons with the Sword of Transitus",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/F762B6DA2148D1AD76194FFC3CB7D0959A22A373.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    },
+    {
+      "trophyId": 64,
+      "name": "Flying Skulls",
+      "description": "Kill 25 airborne Skeletons with the Sword of Transitus",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15607_00_00D9783688E9324779D45FACD6235D5B43FEAE6952/ED50985B0CDCE0B53FDA3598B780E7122D5B31AB.PNG",
+      "dlcGroup": "RAGE 2 TERRORMANIA Trophies"
+    }
+  ]
+}

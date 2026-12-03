@@ -1,0 +1,282 @@
+{
+  "schema_version": 1,
+  "game": "Undisputed",
+  "gameId": "undisputed",
+  "commId": "NPWR40778_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR40778_00",
+      "titleId": "PPSA21915_00",
+      "conceptId": 10009297
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202404/2409/3c1a52a8c2497b76cbd89813c9f8f0abe5d224a23fbc29ad.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Gloves",
+      "description": "Unlock All Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/1f31687c-26d5-4326-add0-374b63024be2.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Call Me Captain",
+      "description": "Throw 10,000 Hooks",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/5cf23074-10f9-4828-bdbe-c404167d9e49.png",
+      "targetValue": 10000
+    },
+    {
+      "trophyId": 2,
+      "name": "Just Doing My Jab",
+      "description": "Throw 10,000 Jabs",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/c655ddc6-60e7-41f0-9642-2c2123f0c1f1.png",
+      "targetValue": 10000
+    },
+    {
+      "trophyId": 3,
+      "name": "Up and Onto the Next",
+      "description": "Throw 10,000 Uppercuts",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/f4473cd8-0d50-4e0c-bc68-651189b96cbe.png",
+      "targetValue": 10000
+    },
+    {
+      "trophyId": 4,
+      "name": "Saved by the Bell",
+      "description": "Survive a dazed state by the skin of your teeth (Round end)",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/3c17dc16-0fb1-4838-9e6d-fbfcb7a07694.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Committed to the Cause",
+      "description": "Win one prize fight",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/e90be806-a9d1-41a8-b6b6-43276c13b2e2.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "A Real Hitman",
+      "description": "Knock out any AI opponent on pro difficulty in less than a minute",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/7908d3f4-3b2b-4217-9bf9-1525ebf1501f.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Caught Red Handed",
+      "description": "Lose a fight due to fouls/ref stoppage",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/c7f5f412-3831-43fe-8f2f-f9a88b1e214f.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Cheap Shot",
+      "description": "Get a Knockdown with an illegal shot",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/eb57c527-0faa-46f1-ae55-33f766391239.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "I Could Do This All Day",
+      "description": "Win a fight after getting knocked down 5 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/fa2ddc11-3fec-4b00-91f1-8634fc6a6f8e.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Is There a Doctor in the House?",
+      "description": "Win a fight by an injury stoppage",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/8177b510-1906-4b01-b739-a1a1005417a1.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "I Never Miss",
+      "description": "Finish a fight that goes for at least 8 rounds with higher than 65% accuracy and at least 30 punches thrown.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/a8169cc3-5ad0-42a7-a807-97304fcf5bb7.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "A Truly Unanimous Victor",
+      "description": "Win every round of a fight that goes for 8+ rounds",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/b3a6b065-cfe3-4907-a9be-feee9061ab79.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "A Cut Above the Rest",
+      "description": "Win a fight after having sustained a bad cut (8+ rounds played)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/fcb96d08-af85-43db-b418-17cf8fe14322.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Thrilla Not in Manila",
+      "description": "Win an 8+ round fight that has Joe Frazier vs Muhammad Ali",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/611ddeb7-35c1-4fcd-a710-df48aa42e88e.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "It’s Over 80,000",
+      "description": "Win an 8+ round fight that has George Groves vs Carl Froch",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/20a15128-e52e-4193-b206-3846e52dca8f.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "At The Buzzer!",
+      "description": "Win a fight by knockout on the final round (8+ rounds)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/ff0d9c1a-4ed1-4241-abf1-d75ce587cff5.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Best Ever",
+      "description": "Achieve a 51-0-0 career record",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/76628cad-05d3-43c7-ac6d-992e989111d2.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Immovable Object",
+      "description": "Win 10 consecutive title defence fights",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/dee4c090-39ab-4e0d-a339-979d28601752.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Welcome to the Big Leagues",
+      "description": "Unlocked when you go professional in career mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/e3a35867-b3dc-405f-a379-7fc5e652e7ea.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Everybody Wants a Payday",
+      "description": "Earn a purse cut of at least 750,000 from a single fight",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/a7a024b5-0a35-431e-acca-eb489d1a756b.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Every Expert Began as an Amateur",
+      "description": "Win the amateur Tournament",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/3ec6bdf2-bc1e-45ff-9769-ab1acc1c93b4.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Must Have Really Needed It",
+      "description": "Successfully pass a negotiation where you take 70%+ of the purse.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/7636a0b0-c2ea-471a-aab4-9c1d2c0511f6.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Knockout Merchant",
+      "description": "Achieve 80% KO ratio with at least 30 Fights In Career Mode",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/7a085604-ff61-4213-9551-38af04691277.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Undisputed",
+      "description": "Hold all the World belts in a single weight class in career mode",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/fc15ea8c-19ed-443d-ab10-3a8b079887c9.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Peak Fitness!",
+      "description": "Sign up to an A tier Gym",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/86194883-76e9-4503-936a-1e5d0d640154.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "It Begins Here",
+      "description": "Get your first win as a professional boxer",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/8f3002cf-c595-415a-81d7-118233242ec6.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "I Don’t Want to Play with You Anymore",
+      "description": "Break a contract early with a staff member",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/dde03f20-3991-45c2-8beb-d2ad61e522e8.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "A Champ in the Making",
+      "description": "Win a national title (any weight class)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/30c66ab9-774c-4857-bfa8-145e9550831a.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Bigger and Better",
+      "description": "Win a continental title (any weight class)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/8bb47e80-0f43-44c5-b82e-2eff3f0fd147.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Big Shot",
+      "description": "Win a world title (any weight class)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/fd9b992a-defe-458d-be7f-b2621894844f.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Wanna Take This Online?!",
+      "description": "Participate in an online fight for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/c3d1a216-e57e-4037-8201-044b6d9a804c.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Going Worldwide",
+      "description": "Win your first online fight",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/5b2f0768-c750-4836-ab79-9f83ebe54d6c.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Just Warming Up",
+      "description": "Have your 10th online fight",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/be55e35f-c723-4e10-935e-7c77510befd5.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 34,
+      "name": "I’ve Been Around",
+      "description": "Have your 50th online fight",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/568bd587-4097-4854-b408-072627db5818.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 35,
+      "name": "Can’t Be Touched",
+      "description": "Get yourself a win-streak of 5 online matches",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/088ace41-ce36-42b1-b8c4-75c8b3ed796d.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Oh My God, It Even Has a Watermark",
+      "description": "Customise your player card",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40778_00/b38255fe-b2c1-4d1a-b846-154731268c91.png"
+    }
+  ]
+}

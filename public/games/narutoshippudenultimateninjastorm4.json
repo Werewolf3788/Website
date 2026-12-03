@@ -1,0 +1,392 @@
+{
+  "schema_version": 1,
+  "game": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4",
+  "gameId": "narutoshippudenultimateninjastorm4",
+  "commId": "NPWR09367_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR09367_00",
+      "titleId": "CUSA02412_00",
+      "conceptId": 212870
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA02854_00/2/i_312b49d77c370ee1797be4ee74d814909845f4d5c88fe18a6dc79f9c1982bfb4/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Perfect Storm Master",
+      "description": "Acquired all the trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/DFD44336FD596EA42120495E6DFBE9E05935697F.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "A Chain of Battles",
+      "description": "Completed The Creation Chapter.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/22A26EFD55C6D8DB219855744BDA0376FC5A45AE.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Differing Paths",
+      "description": "Finished the Chapter of Two Unparalleled Warriors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/2C00E83EF3016DF3009966F2C12823E366205A18.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "A Never-ending Threat",
+      "description": "Completed the Chapter of the United Front",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/0D6797D23A8806B1A92991F91A601AB93C26BE21.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Sealing the Violent Goddess",
+      "description": "Cleared the Chapter of the Final Showdown",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/233AD3E154BA6E49E18A22CB43BB207F4880259A.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Bonds Rebound",
+      "description": "Cleared the Chapter of New Life",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/C31EF424DD65DBD1F0FBAA93933F8E96A143A24B.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "To the Bitter End",
+      "description": "Completed \"Deathmatch of Creation\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/F3848CD263CB114694A0637D35EDBADF6C14E8A1.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Identity Revealed",
+      "description": "Completed \"Behind the Mask\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/AAB0DAFFA3CBB55ACEDC0BC1AE7B5763C93A620E.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Team Minato's Struggle",
+      "description": "Completed \"The Boys' Battlefield (Part 1)\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/1153CA5B7F73B36C8C1C50582E0396689C1239DB.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "An Unstoppable Duo",
+      "description": "Completed \"The Boys' Battlefield (Part 2)\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/1FF7E348B95E200F8756839C1D1D3E854E5702CE.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Awakening in the Darkness",
+      "description": "Completed \"In Hell\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/C584BA81F424AFECCCC37D96DAD4D873139A3DB6.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Surpassing One's Master",
+      "description": "Completed \"Side Story - A Pitch Black World\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/0B28259B3811E3EC6CFB05BE25B2C43CD60319DD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Conqueror of a Violent Battle",
+      "description": "Completed \"The Battle Intensifies\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/950C114C8A325CD47E548EF3F0DDC61E36026F19.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Orochimaru Surpassed",
+      "description": "Completed \"The Taka Flies Again\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/85C9147EBC88F9C82D2B436AE7AE3D5E83C992D7.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "The Showdown's Victor",
+      "description": "Completed \"Those Who Know All\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/7C9813546FABE84B9D268E05640B947BE287945B.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Taka Flies",
+      "description": "Completed \"To the Battlefield\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/112FCC71667C2BC0E88959E1AA4B12B3FA6F0154.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "A Puppet with Ten Tails",
+      "description": "Completed \"Roar of the Ten Tails\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/E9FEBE3CE5F4B8D10DCC0683DBE42C1E8CCCD123.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Three-Way Deadlock Unleashed",
+      "description": "Completed \"Team 7 United\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/8F6B63DA50DD0D2223EC1B204CADDB0EA5EFB0D7.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "A Lightning Blade Pierces a Friend",
+      "description": "Completed \"A Battle Across Time and Space\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/C28CA59B766FA3F498EE911F07DF55BDA70B88AC.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Standing up to the Threat",
+      "description": "Completed \"The Ten Tails Jinchuriki\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/43D845A0CECE6212B264509A6004A06B0A0C76F1.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Agony and the Future",
+      "description": "Completed \"Side Story - Battle of the Ancestors\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/E9BBF435E59D6763E71D4C5500BD284CD117E801.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Reaching the Light",
+      "description": "Completed \"Filling a Hole of the Heart\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/049F7144D8DF9ECC184C3B3637D728E3BBEA94A3.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "A Fist Toward Great Evil",
+      "description": "Completed \"Madara's Pulse\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/4123F1A32AA5AF472A36FB567EA696114369F1A4.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "The Ultimate Combo",
+      "description": "Completed \"Two\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/8C50597DCA4C0E75B3E6D1AD22D3DDEDD3DD0FE6.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "The Burning Roar of a Hot-Blooded Beast",
+      "description": "Completed \"The Crimson Beast\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/9B5D54BB7126F5C62C7C52A16D37EB91E4D28E5E.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Incredible Skill, Inherited",
+      "description": "Completed \"The Taka Soars Ahead\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/C303797A21ABCF62BFE5D6F63458D95F4AE76769.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Beyond the Cycle of Reincarnation",
+      "description": "Completed \"Side Story - The Man Named Kabuto\" with an S Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/F484147646979679CE69D424C9A2C43538E7D6CE.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Madara, Pulverized",
+      "description": "Completed \"Wind Rages, Thunder Races\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/A5D09EFCEA6C35A65C9770ED8B93BDFDB52A7EA0.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Farewell, Obito",
+      "description": "Completed \"Kaguya, the Violent Goddess (Part 1)\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/AC292FA6EE28CC6BE7CCFFF8B18C228326EB650F.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Surpassing a Goddess",
+      "description": "Completed \"Kaguya, the Violent Goddess (Part 2)\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/F559F80B8035A6C435752D83BFF5EC1053D3D0CB.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "The Last Man Standing",
+      "description": "Completed \"Naruto and Sasuke\" with an S Rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/B87CA8D668897BCE2A4E613E5AB6009DCD40034A.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Trail of the Gale Expert",
+      "description": "Completed all the main events in \"Trail of the Gale.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/D0559D237EFCCC2529C27AD8B73D20B38D744608.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Trail of the Gale Master",
+      "description": "Completed all the sub events in \"Trail of the Gale.\"",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/C9964F509447CBD8E5767E137EA5CB2211A379B1.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "30 Wins in Ultimate Survival!",
+      "description": "Got past 30 opponents in Ultimate Survival.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/5D18A08518EB098F0597806F3FD901E34404CC5B.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Beginner Ability Cap Survival Complete!",
+      "description": "Completed all of the beginner level of Ability Cap Survival.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/0E3C9CD41599FDD8A4E48A3C065D052632128854.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Intermediate Ability Cap Survival Complete!",
+      "description": "Completed all of the medium level of Ability Cap Survival.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/9AEECFFD00007824CF88553F67C62F27EF2FF56E.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Advanced Ability Cap Survival Complete!",
+      "description": "Completed all of the advanced level of Ability Cap Survival.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/2DDAF195D9FDE4D988F2FA86BB77E0CAAED491FC.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Yeah! Beginner Challenge League Beaten!",
+      "description": "You completed all of the beginner level of Challenge League.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/3B309C480299AED2DE66B51B14484905EB84F6A3.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Wow! Intermediate Challenge League Beaten!",
+      "description": "You completed all of the intermediate level of Challenge League.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/D8A7819FF301A60E55A9888ADE3B81E91BE9E065.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Excellent! Advanced Challenge League Beaten!",
+      "description": "You completed all of the advanced level of Challenge League.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/B004531D777B466CD18E1940AD0FF0189BEF6313.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Personal Strength, Released",
+      "description": "Finished with your own personal Finish Cut-In.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/B234D96C0CAE29808C02D55B7E74B745A33F1504.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Dancing to the Same Beat",
+      "description": "Performed a Finish Cut-In with a Combination or Linked Secret Technique.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/A9550106E02F65BC12F668C8A6F4D7FF4207ABF6.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Attacking is the Greatest Defense",
+      "description": "Completed a 50-hit combo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/BACE8464CBD533BF51E74985C45781FF8BF52141.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Masterful Timing",
+      "description": "Connected a Counterattack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/8F806E4987CB12736A332D5DDCF139909F218174.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Forbidden Power Released",
+      "description": "Finished off an opponent while Awakened.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/86C1A216B587631DB9753F90A35CCC80EF0A97DF.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Full Power Teamwork!",
+      "description": "Finished off an opponent during a Linked Awakening.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/4C94665D97D8B4793FF39F8A64369AEBC672D909.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Personal Strengths, Maxed Out",
+      "description": "Landed a hit with each team member's Secret Technique in one battle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/7B2F62FC8471988D24A976E8AF1529BB6FDD0701.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Unscathed",
+      "description": "Won a battle without suffering any costume damage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/91E4E24F9209D2EB1C27B3DFD5BC374B4A0A153D.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Perfect Win",
+      "description": "Won a 3 round battle without losing a single round.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/94948829B74867B4580452382E5DB25E973F73AC.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "The Possibilities of the Next Strike",
+      "description": "Changed leader during a combo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/C705C1BC9D79DA1A6D3439AD8CC9586EEC7EFD23.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Boruto's Tale Expert",
+      "description": "You completed all of the Boruto's Tale main events.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/5788DCAD3ABD029F84E6A36387B876C4C954C3C1.PNG",
+      "dlcGroup": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4 ROAD TO BORUTO"
+    },
+    {
+      "trophyId": 51,
+      "name": "Boruto's Tale Master",
+      "description": "You completed all of the Boruto's Tale side quests.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/003F8F91618881B3965159802A7B91ED194DC0E6.PNG",
+      "dlcGroup": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4 ROAD TO BORUTO"
+    },
+    {
+      "trophyId": 52,
+      "name": "Boruto's Tale - All S Ranks",
+      "description": "You completed all of the Boruto's Tale main event battles with an S rank.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09367_00_003749B4A9292461EBFCDF8776B10A7ABB43963682/AEAD0CCEDAF582B56D88762703CA540DA33CE170.PNG",
+      "dlcGroup": "NARUTO SHIPPUDEN: Ultimate Ninja STORM 4 ROAD TO BORUTO"
+    }
+  ]
+}

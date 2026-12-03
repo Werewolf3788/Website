@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "game": "Agents of Mayhem",
+  "gameId": "agentsofmayhem",
+  "commId": "NPWR09497_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR09497_00",
+      "titleId": "CUSA03132_00",
+      "conceptId": 211321
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA03067_00/5/i_6e187beeefc9c55ff3cbcc3888c53daeee990d39c01a7a029735b04721350616/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Agent of the Month",
+      "description": "Complete all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/99DDBAF000B160EEAD30E2DAD73CD3C6AEDA51E7.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Smells Like Home",
+      "description": "Warp into the ARK for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/77F839E0F429C37668578C81E9ABE373EB11D5EA.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "That Went Poorly",
+      "description": "Complete \"Operation: Spin-off\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/2377A4B94F7748F98D3DFAA35C220CE7709991C3.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Space Laser: OFFLINE",
+      "description": "Complete \"Operation: Heaven Sent\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/B721DB32815F73E1C6DB65F5ED4255977A6E3A47.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "You Got Gaunt!",
+      "description": "Complete \"Operation: Star Power\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/9E80B0758DBFB8F00F2E1AC7B29BA1542E6431BC.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Wedding Crasher",
+      "description": "Complete \"Operation: Machine Man\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/A2371C755C2B2A711988A52E17B6486FF6345E9B.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Broken Hearts Club",
+      "description": "Complete \"Operation: Red Queen\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/AFB959D520F5521082B9B89573290807B6F07DE1.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Through the Looking Glass",
+      "description": "Complete \"Operation: Madhouse\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/138D426BBB630D874F97CB8475BD2EDBB50385C1.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Fall of Babylon",
+      "description": "Complete \"Operation: Damocles\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/552CD299E8FC9097C1723E7FEBA44101814CA4CD.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Fire Up the Wayback Machine",
+      "description": "Use mission replay to replay and complete 3 missions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/0C769A34D154C1B0BB14C8CCAAA7EB1563329530.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Contested Location",
+      "description": "Takeover each type of emplacement location.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/E6106376D0647C1313DAAB045C126AB8347684D8.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Alert Level Wipe",
+      "description": "Complete LEGION Alert Level by defeating the LEGION Captain.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/C4B8F5740C59E7DFD2DA6F047C6E909EBC74EA4C.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Stop the Drop",
+      "description": "Destroy a Drop Pod Launcher Emplacement.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/EC2136CB59856CB3EB47E097FE46ACDADA225C91.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Hate this Thing",
+      "description": "Destroy a Hate Machine Emplacement.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/7C239EE8E11AA1C909064C41BCE65A0788A039C7.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Chill Out",
+      "description": "Destroy a Ice Barrage Emplacement.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/2B60331F6A8D30E61F187650D784F91D55DB6ED5.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Dominator Dominated",
+      "description": "Destroy a Gravity Dominator.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/D60C419E543C3075EE7EDFD534A453A7A92D9E57.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Not this Fracking Thing",
+      "description": "Destroy a Dark Matter Fracking Station.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/CC89324D0AD375F6567E9E8F86BB3816FEDB40DA.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Not Technically a Golem…",
+      "description": "Destroy a Golem in the open world.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/0CB92AB8E76B3B98966C36D36DDB31AEBD4676AF.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Warp Points Acquired",
+      "description": "Unlock 5 Warp Points through open world gameplay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/5CDC133C3A3563D7009F01FD0BFD2367D45BB665.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "District Control",
+      "description": "Take over an Outpost from LEGION.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/F39A575FF3951CD4F259A98009EC629A30636E07.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "What's the Password?",
+      "description": "Enter a secret room inside a LEGION lair.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/A9F06EFCED0FAAB89CC7DCC3141DEFEDD12AD2B7.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Secrets Within Secrets",
+      "description": "Enter a secret room, inside a secret room, inside a LEGION lair.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/2441B915E959064391302F1F368FB5C4AD092371.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Three's Company",
+      "description": "Fully deck out Carnage a Trois in their signature outfits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/FCF770AA258D20F5E826E870AF36CB1A4722C4AD.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Next Up: Action Figures!",
+      "description": "Fully deck out Franchise Force in their signature outfits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/AFE4F654C1D290AFDAE68E21947E2AE0A9734DEA.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Bombshells",
+      "description": "Fully deck out the Bombshells in their signature outfits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/471290D23183BCDFE5F0A6B7949979832B4F1381.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "#SquadGoals",
+      "description": "Fully deck out Firing Squad in their signature outfits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/9FB80BF116E9AE1062E96D3D0D77602D7E24A76E.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Designated Driver",
+      "description": "Call in an agent vehicle for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/65BB83C19ED9D5655E6B3EAC1B67EAA4343C8EA7.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Pimp Your Ride",
+      "description": "Build your first vehicle through blueprints.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/3FDB040778984766882885A80BA8D5D65B79497A.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "LEGION Roadkill",
+      "description": "Run over Legion 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/D44DE3D3B39379AE7D8FB472F5594692CDD04500.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Full Circle",
+      "description": "Complete a 360 in the air while in a vehicle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/CB81854DE6E987ABA6AA234D4B842F5940D8DC2E.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Spreading MAYHEM",
+      "description": "Deploy your first agent to any LEGION region.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/349BE8E75CB33DEF2B858EAA14CE60C2201725B0.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Contract Thriller",
+      "description": "Complete 15 Connected Contracts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/2586D8ED8B1492CD60AB4C02CC17E58A20876ED3.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Contract Killer",
+      "description": "Complete 30 Mayhem & Agent Contracts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/4E30B7E0BDA65D0DB87CDBED508101B3847157B9.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "X Marks the Spot",
+      "description": "Find and open a large loot chest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/81E6F15B8B8627239EE9C8BFF9169E157C1B4951.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Accessories Sold Separately",
+      "description": "Use Gremlin Tech for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/1A8D0464D57E17E40683BCE1D641DFF23E1C73EC.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Go-Go-Gadget!",
+      "description": "Equip your first gadget onto any agent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/FDE1017FEBA87030D497B2000B5472AE17B4DDA9.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Crystallized",
+      "description": "Equip an Upgrade Core to any agent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/58AA00DFF7B8C407979763AB44C673EC5EF83702.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Bling Bling",
+      "description": "Swap out an agent's weapon with a new look.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/5AC49F99557C66C34DA53D7D5E436E6164D0FA62.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Long Jump",
+      "description": "Jump an agent vehicle 50 meters in one jump.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/605E70F0DFC9DABE8BB42168FD87A619F84F7776.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Hack the Planet",
+      "description": "Unlock and complete all standard VR room training programs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/33B0DB4E5146C74645CAE3DFCB172E84119E6B60.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "More Like FUNgeon, Amirite?",
+      "description": "Complete a LEGION lair for the first time in Seoul.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/870736EC76EC1AE6C02E8121579BF1AF2AD0179A.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Jump Around",
+      "description": "Hit 10 jumps in the city.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/D67F706A455819D0364C7252E28568B8642B6ED2.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Status #1337",
+      "description": "Get 15 \"All Perfect\" hacks.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/AD6355D31772DB752F3A08C2454A1D6B5E9745CB.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Shard Shark",
+      "description": "Collect all collectible Shards in game.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/2561A006C827D3A47FA6B427B222EBBBA4E5D7DD.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "All the Bells and Whistles",
+      "description": "Fully upgrade all areas of the ARK.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/C21F47752D13DD6290135ACD92D8CB642469FE64.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Hello, Ladies",
+      "description": "Collect all agent vehicles.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/AAF743CDB466C24D0247EDB29301FF0CE4C8A550.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Hardcore Gamer",
+      "description": "Complete all Operations on Difficulty Level 7+.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/4273272703F27D5FB1C945E1DD6787377C28DD2A.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Globally Offensive",
+      "description": "Complete the Moscow Global Offensive.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/DD22B6EC2F890B8748DC5716E370D3E50CC8889C.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Super Agent",
+      "description": "Reach level 40 on any Agent.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/D8015C5AEFBC15024C066D728554EAB67229A98E.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Get Personal",
+      "description": "Complete all agent personal missions and get all agents to level 20.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09497_00_00D814DC99147DB70C4B75C941116A494736D8B643/5C098E2E332C88DB2C994486D1AF19C0628FD6BC.PNG"
+    }
+  ]
+}

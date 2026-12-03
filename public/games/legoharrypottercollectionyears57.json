@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "game": "LEGO® Harry Potter™ Collection: Years 5-7",
+  "gameId": "legoharrypottercollectionyears57",
+  "commId": "NPWR11610_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR11610_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/A523113038FA35C930D6C53949447341AE0E0CBC.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "10 Points to Gryffindor",
+      "description": "Collect all Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/D71BAE9477D9859818B04974C2049A16E4EA6B50.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Albus Percival Wulfric Brian",
+      "description": "Complete \"Dark Times\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/7FF375BC10ADD62993ED0C397CF40A3353054D7A.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Off the Beaten Track",
+      "description": "Complete \"Dumbledore's Army\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/9FE4A575DDCAE412D0AEBA40BF129562597EC673.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Attempt to Resist",
+      "description": "Complete \"Focus!\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/04407E060CCDB17CFED9170195B4C1E3822D4EB9.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Did Santa Eat That Cake?",
+      "description": "Complete \"Kreacher Discomforts\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/3B0D4B2A82F28086235B2BA2C4D24FF8F92BB196.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Accordion to Grawp",
+      "description": "Complete \"A Giant Virtuoso\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/1EE92269A0C0DCA15D527200120C4C50D5A8E1BB.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "He's Back!",
+      "description": "Complete \"A Veiled Threat\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/EA71BE076E7A4FF24D390D9F299DC6A6833862E2.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Phoenix Rising",
+      "description": "Complete Year 5",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/A8DD4603621EB44649A614FD2185D526585375D8.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Chair-ismatic",
+      "description": "Complete \"Out of Retirement\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/A9023704BB8521A683563776209F2D62DFC32AD4.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Slug Club",
+      "description": "Complete \"Just Desserts\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/983C3312D87283B2565DEB84006977D47B4550A7.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Weasleys' Wizard Woes",
+      "description": "Complete \"A Not So Merry Christmas\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/E01EF1023E7EF2C5682683F6A4C86BD6A134C7F2.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Sectumsempra",
+      "description": "Complete \"Love Hurts\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/0EEFFFCE0F925B29A7EF0C964E55792C60088388.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "A Riddle Revealed",
+      "description": "Complete \"Felix Felicis\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/3C00A0D661605990CBB6BB1D390C5C6D6DB56BC9.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Dumbledore's Demise",
+      "description": "Complete \"Horcrux and the Hand\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/6A8087F8902981D12BB2BBAA79B4375F656B2DD4.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "I am the Half-Blood Prince",
+      "description": "Complete Year 6",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/2E6E7AB5D0BA8AD7FECEBC1463077510844DC5DE.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Cake or Death Eater?",
+      "description": "Complete \"The Seven Harrys\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/C00B7922664069C0341C3464BE671A2FC42DA420.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "A Wise Disguise",
+      "description": "Complete \"Magic is Might\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/5FD89B5D8ED9F9AB135CCB0A5079363464A5B92A.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Shedding Skin",
+      "description": "Complete \"In Grave Danger\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/DDFD2D133E7B445EC789734383F0A8D065503B16.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Soul Searching",
+      "description": "Complete \"Sword and Locket\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/2DD4848886C018D132BE4037FEEC3608B0279FFD.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "The Tale of the Three Brothers",
+      "description": "Complete \"Lovegood's Lunacy\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/5F9CE57FEBA7B95EEA1C03BE19DAA61A1B8F33DE.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Here Lies a Free Elf",
+      "description": "Complete \"DOBBY!\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/F3F429B0EA9593B0001CCDC28EDD03B055DF054F.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "To Be Continued",
+      "description": "Complete Year 7",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/8514A1085ABC325D944E9205BFD61D0D38D14ABC.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "\"That's Unfortunate\"",
+      "description": "Complete \"The Thief's Downfall\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/3BFD3DBD5A9D07DF3E7677E2A323B7B421787C39.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Undesirable No. 1",
+      "description": "Complete \"Back to School\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/CF22B031EC2F18843B2492D4C8405AFEF1DB090C.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "You and Whose Army?",
+      "description": "Complete \"Burning Bridges\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/A2F194F233A1B0EBB23504852ABF7B06EAF494B4.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Wit Beyond Measure...",
+      "description": "Complete \"Fiendfyre Frenzy\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/68B9E7250D489F30F74CE28E2229C12B2629D16B.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Kick the Bucket",
+      "description": "Complete \"Snape's Tears\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/21EE5B42111865C6979EE1177D2C667E9F254328.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Voldemort's Demise",
+      "description": "Complete \"The Flaw in the Plan\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/13A4BC2092B24E0A55EC109572D4EF4C3D9AADB3.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "All Was Well",
+      "description": "Complete Year 8",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/64ECEDB2314E6F6A392EA9010945927448ED8B85.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Collector's dream",
+      "description": "Complete the Bonus Level",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/3A4189E08A748D1A7B4F19D03AD3CCD4AF1E87B7.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "But... I Am The Chosen One",
+      "description": "Complete the game to 100% (Single Player Only)",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/55265A89B78EEF614BAFC1DB3178501719E54A4F.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Hogwarts has Changed",
+      "description": "Visit the Hogwarts Foyer in Year 7/8",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/4633E7A692D5D9262C7049B1D56715BE9AF15BF6.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Halfway There",
+      "description": "Unlocked on hitting 50% game completion (Single Player Only)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/EEA4EAA87EF0B8B6290B55CCD726BC44F59F12C6.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Avid Reader",
+      "description": "Use a Quibbler dispenser 25 times",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/8FB8C501B74CCEB95911736BFE1595AF87EBD45C.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Lessons Learned",
+      "description": "Complete all lessons (Single Player Only)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/DC31A6C557E3E1E6C85CBBBA68299D16038043E7.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "We are the D.A.",
+      "description": "Unlock all of the members of Dumbledore's Army (Single Player Only)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/9191E853C9BF4BA9C1182A88CCDBA230369AD6D5.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Weasley Does It",
+      "description": "Use a Weasley box with every Weasley",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/C470DB192FE3F01565FD7B4B1C66821ACA433B48.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "O Children",
+      "description": "Complete the scene where Hermione and Harry dance in the tent",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/F8EA86E9125AE64AA78508664D4F6D2163C7470D.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Knuts and Vaults",
+      "description": "Collect 1 billion studs (Single Player Only)",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/E91C670098A8DD26514F787D92F13B550370C9E2.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "What if?",
+      "description": "Defeat every Harry freeplay variant as Lord Voldemort",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/786CD6E6B5981648AE842B666A67C7C833231971.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Tall Order",
+      "description": "Unlock ALL of the Order of the Phoenix character variants (Single Player Only)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/3EA9E34E5CD95852F4A4D9C5EB8B0F038536D1DF.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "A Minifig's Best Friend",
+      "description": "Unlock every character with a pet (Single Player Only)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/1E6B37A4E971A561E5A880C1A441C9782E2CF728.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Witch!",
+      "description": "Unlock all witch characters (Single Player Only)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/CCC479DC2879DA346B7A7AF6D716277C3055B8EA.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Pyjama Drama",
+      "description": "Unlock every pyjama character variant (Single Player Only)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/E60DA5A91C212B65DBFBB634251C4E5FB62F2C5B.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "A Dish Best Served Cold",
+      "description": "Defeat Bellatrix with Neville (Waiter) in a duel",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/F0A518921AD55853DB90525D266F894CC43A1115.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Not \"Fun Guys\"",
+      "description": "Defeat 30 Red Caps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/0A2EAC2F37E79CD5B08E1D08E82A230529EFBD44.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Dark Times Ahead",
+      "description": "Unlock every bad wizard (Single Player Only)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/C9A510AB8A2FB5B661AA59FC0E7BF82E19B361D2.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Lighten Up",
+      "description": "Use the Deluminator",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/7CFD5A94D3A4C000D9D5A464955E4160C1B85D01.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "A Sirius Family Issue",
+      "description": "Defeat Bellatrix as any Sirius Black character variant in a duel",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11610_00_006350FAC8B3770B3C7D7308EDF44269F9E9678F47/9B53B0E96BCEB23B144C96449F68231877A93311.PNG"
+    }
+  ]
+}

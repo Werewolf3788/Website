@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "game": "Monster Jam: Steel Titans",
+  "gameId": "monsterjamsteeltitans",
+  "commId": "NPWR17512_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR17512_00",
+      "titleId": "CUSA13279_00",
+      "conceptId": 232689
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA13260_00/5/i_ba41662fba9440f7ce7c3c9f4aa0bd51d6d0afa6749a8c4a679c83f6704baccc/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Steel Titan",
+      "description": "Earn all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/C7D7283F2E3C9D259068256E3E42E641AEBA4019.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "No More Training Wheels",
+      "description": "Complete the tutorial",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/A01D425BB76217188EBB3E3B60BD88571A3052BA.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Outdoor Series",
+      "description": "Place 3rd or better in the Outdoor Series",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/CC6038A459F1DCDDDB4354E1EFC920B0F80D657F.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Arena Championship Series",
+      "description": "Place 3rd or better in the Arena  Championship Series",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/8EBD64EA77224446F81F6F2EFDBF7ADCF2376DD1.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Stadium Championship Series",
+      "description": "Place 3rd or better in the Stadium Championship Series",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/B3C987005C61D3B2CEFC98948858BDB7EF00A399.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "World Championship Series",
+      "description": "Place 3rd or better in the World Championship Series",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/07D332935D35792BD5DABA81CC4C680A53458C06.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Speed Demon",
+      "description": "Reach a speed in excess of 99.1 mph (159.49 km/h)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/B36DBF832A25A0E4EB08F8920ECCB0A2F241FE99.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "On the Right Track",
+      "description": "Finish a race without going off track",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/AC9B772704C71D59E60F065C7B67DBF029AFF1B0.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Legendary",
+      "description": "Place 1st in any race on Steel Titan difficulty",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/5A5B60B0EB3DFE98B26A42BFAE0DF473AD6E3883.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Total Destruction",
+      "description": "Complete a Destruction Combo greater than 35x in Timed Destruction",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/AB4417696A9FF8432B67B4A2CDCA114331E18EAB.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Gone Shopping",
+      "description": "Purchase an upgrade part or Monster Jam Truck",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/ACC6C8BAC053907AA1741E110097549F4BF9DC64.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Tricked Out",
+      "description": "Purchase all tier 5 parts on a Monster Jam Truck",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/5298806CBB110B3300ECC0EF0B5607C743EDEE6F.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Full Garage",
+      "description": "Unlock all Monster Jam Trucks",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/37151FF917C2D8FF827A6221A1909D35D8CE1860.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "High Miles",
+      "description": "Drive for over 100 miles (160.934km)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/A792165431897517280D2727C4685963DC510659.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Long Jumper",
+      "description": "Jump a distance greater than 237.7 feet (72.42m)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/4078896CFF990BCCFD3236C3E1A4E26B6269A24F.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Sky High",
+      "description": "Jump higher than 40 feet (12.19m)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/0C5F566492918DFE213F6182D3073C9D6665EFF3.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Collector",
+      "description": "Find all 50 collectibles",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/30842D3A84F58D488555093401692A35506B2E96.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Wheelie King",
+      "description": "Hold a Wheelie trick for 150 feet (45.72m) or longer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/EED42034BD13A996959882809F168C32502BF5B5.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Stoppie Master",
+      "description": "Hold a Stoppie trick for 75 feet (22.86) or longer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/4B57E12587F99B8574C6836C1C7EAD6DB7E440E8.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Showtime",
+      "description": "Successfully perform 100 combos",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/53F0F2EF573CFEE14BD13649BDD841F73CD0C8AD.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Stunt Man",
+      "description": "Successfully perform an 11x stunt combo in Freestyle",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/B29EC9D392822AFF856346C5813B7482E73FA500.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Can't Stop Me",
+      "description": "Finish an event with a broken tire",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/26BDC3EAF1C57CC4D5DDF5E29601813843999115.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Go Big Or Go Home",
+      "description": "Break two or more tires",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/31DB6ACCFB1DCF3DACA8B6D7AAB4EAF304FA2299.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Keeping It Clean",
+      "description": "Finish a race in first with no panels broken",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/3E7EEF529EFAA129DFC04DF8685886A38DF214DA.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Skeletal Remains",
+      "description": "Finish a race in first with all panels broken",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17512_00_00BD2D4ECF7C4C11B8443A8CE2692D9443D3B1F521/9323A9EAFE552B77E80AF06C873A697018588775.PNG"
+    }
+  ]
+}

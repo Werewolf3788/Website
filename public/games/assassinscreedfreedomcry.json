@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® Freedom Cry",
+  "gameId": "assassinscreedfreedomcry",
+  "commId": "NPWR06071_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR06071_00",
+      "titleId": "CUSA00416_00",
+      "conceptId": 200098
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00435_00/1/i_22fd08ba55dffe7d490ddeb52ee140dbcad92b61bf44369e45700236533c53e4/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Liberation Day",
+      "description": "Free your first slave.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/E91CBB4EAC5F6409EE25063B057F250D749D91FC.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Seeds of independence",
+      "description": "Liberate 500 slaves.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/0012DDAA2FAD633E7C5402B1AFAF8312613B6DB7.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Firepower",
+      "description": "Kill 5 guards at once with a blunderbuss.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/F145FC327E672834A6384F6AF51D040A5E8EEAD8.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "His Own Medicine",
+      "description": "Disarm the Gouverneur and kill him with the branding iron.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/912393D04433CC795729C873FDF97C60650DE37B.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "His Word Was “Perhaps”",
+      "description": "Complete all missions",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/0A259617F8B2DFB73894E5D719137AF147CD3AB8.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "His Full Attention",
+      "description": "Achieve 100% synchronization",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/C3E9AE674D1B3BB6D5C0480E8E0C5AF2802CE718.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Silence, Fool!",
+      "description": "Kill a guard ringing a bell.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/712375639435BBEE56DD27E8F63D232B4AD25EA7.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Killer Killer",
+      "description": "Harpoon a killer whale.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/E642CB66C6132B908796438B6B7664760C5882F3.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Mer-man",
+      "description": "Swim a total of 1 nmi.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/454300A14B65FA41720FFDE1ED17C3896E2D2BD4.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Thug Life",
+      "description": "Plunder 30 ships.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/5D34FB02C960817BD0264E80F1222C45D2269EBA.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Roped In",
+      "description": "Perform 5 air assassinations from a swinging rope.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/645F4AEBCC2C377EE06A5BD034AE746BF5254539.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "All Aboard!",
+      "description": "Board a ship without losing any crew members.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06071_00_006E1635FD20EC4AEE9E66952B4E502807D90C353B/2C021C52A53CB04DAB9A4DB20F8EE081420E9710.PNG"
+    }
+  ]
+}

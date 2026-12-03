@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "game": "Core Keeper",
+  "gameId": "corekeeper",
+  "commId": "NPWR40949_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR40949_00",
+      "titleId": "PPSA19417_00",
+      "conceptId": 10009534
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202403/2510/0453d14e7b057b8d721a5aa9ba8fa169915445ff610ff467.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Obtain all Core Keeper trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/d2d57220-136f-40fc-b019-5b6fd50a57a8.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "A Slimey Encounter",
+      "description": "Defeated Glurch the Abominous Mass",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/f5c16731-2dc4-4216-8a4b-5dace57e8513.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Bugging Out",
+      "description": "Defeated Ghorm the Devourer",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/bb60d760-e426-4b8d-97d4-9785a6e30c13.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Watch Your Step",
+      "description": "Defeated The Hive Mother",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/de9108d1-412f-4426-a6e4-179d3ad12697.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "From the Skies!",
+      "description": "Defeated Azeos the Sky Titan",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/9b180060-e2e7-4856-8256-754bd23fbf75.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "You're a Wizard",
+      "description": "Defeated Malugaz the Corrupted",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/abcaf5fe-86af-4742-81b4-c947e6977c81.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Toxic Personality",
+      "description": "Defeated Ivy the Poisonous Mass",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/104109a5-d64c-4663-9e14-dc12dc98ce48.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "From the Depths!",
+      "description": "Defeated Omoroth the Sea Titan",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/d9f4094e-879e-43c5-9818-8555d15f8d2e.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Slippery When Wet",
+      "description": "Defeated Morpha the Aquatic Mass",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/cfcacd67-dfad-43e0-bbd5-ece355209ba8.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Just Deserts",
+      "description": "Defeated Ra-Akar the Sand Titan",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/86be3d02-2d16-43c7-84d2-fa6623af2789.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Burning Through",
+      "description": "Defeated Igneous the Molten Mass",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/80eb995d-55d8-4ec8-827d-53fbbbefd862.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Slippery Shinobi",
+      "description": "Defeated King Slime",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/56724773-3c1d-498b-84b5-c52a86f97455.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Diggy Diggy Hole",
+      "description": "Gained 100 skill points in mining",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/aaf636b8-7cd6-4cc2-9f21-be61368f6c08.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Cheese it!",
+      "description": "Gained 100 skill points in cooking",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/6da51c68-86f8-4c51-bc15-eff13907579b.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Completely Hooked",
+      "description": "Gained 100 skill points in fishing",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/4bfde9c4-c336-4889-bac7-e8128b503081.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Nature Nurturer",
+      "description": "Gained 100 skill points in gardening",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/9c86d488-be67-4b23-87c4-aac5f708280e.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Sting like a bee",
+      "description": "Gained 100 skill points in melee",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/c84d371d-2f09-46eb-aa15-65fe88d0bacc.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Robin Hood",
+      "description": "Gained 100 skill points in range",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/12ab147a-f608-482b-8c44-fe4d45863b9f.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Health Conscious",
+      "description": "Gained 100 skill points in vitality",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/69348bb9-bebf-4bc3-822a-4088f9d1b0f0.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Float like a butterfly...",
+      "description": "Gained 100 skill points in running",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/f5e8d93d-8c48-4a20-9f16-0ec60764bdfb.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Crafty Explorer",
+      "description": "Gained 100 skill points in crafting",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/9d8d2eee-4dfb-493e-9d1f-b0231b5c8f51.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "The Heart of the Cards",
+      "description": "Obtain the Oracle Card deck",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/ad3b3fb0-879b-44ea-80d0-871cd98fe8b9.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "The Rune Song",
+      "description": "Obtained Rune Song",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/6a424304-6edb-4d6d-ab05-f5b206298e36.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "The Phantom Spark",
+      "description": "Obtained Phantom Spark",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/357a48da-88a5-42b4-b5ee-d6097292b79c.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "The Soul Seeker",
+      "description": "Obtained Soul Seeker",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/af8618f0-2040-4dff-9bee-890269031b7e.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Gossip Group",
+      "description": "Talked to a Big Larva",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/71c407f8-19a9-416a-a6ba-a6e2d2767c46.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Legendary Fossil",
+      "description": "Caught a Starlight Nautilus",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/6eda0082-5aa8-4769-ac48-67094c202c04.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "In a Rush",
+      "description": "Gained over 200% movement speed",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/4b97326e-5ab1-418c-b981-65e5f449a001.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Certified Chef",
+      "description": "Discovered 100 recipes in the cook book",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/39b0d4c7-b489-4a26-9d67-996c93d505af.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Farmer Midas",
+      "description": "Harvested a golden plant",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/322fa180-ece4-4c5f-9f49-afda21dae416.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "A Throne Fit for a King",
+      "description": "Sat on a Caveling Toilet while wearing a crown",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/d6d54e95-e47a-43fd-b84c-c293ddff6592.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Rock and Stone!",
+      "description": "Equipped the Ring of Rock and Ring of Stone",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/ae899dd1-3b1e-4f4c-851d-a538a05583f5.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Impersonator Syndrome",
+      "description": "Dress like a character from the official illustrations",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/caedf73c-ba69-4e5f-bdf6-ef33b60dbadc.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "5 Centimeters Per Second",
+      "description": "Planted 10 Cherry Trees",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/2a2e36e4-1cc8-40de-9636-b6b821463132.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "A Strange Song",
+      "description": "Play the Tune of Tempest",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/b06817a5-2e13-452a-b7ce-cd0ad6464519.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Your Very First",
+      "description": "Hatched your first pet from an egg",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/7e6772ac-6fc7-47cf-a924-550df9570498.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Thalassophobia",
+      "description": "Defeated an Atlantean Worm",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/0d7b3826-4aa4-45ed-8562-ace56276ed1f.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "I want ’em all!",
+      "description": "Stored all color variations of one pet type in a chest",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/8459d6be-722e-40ba-830c-043844faf65f.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "A Good Life",
+      "description": "Fed cattle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/dd521ed2-b180-45b6-83b6-886b76724ff6.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Pet Prodigy",
+      "description": "Reached max level on a pet",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/2f97505b-6467-4262-8fe5-5c516c1c0195.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Song of the Woods",
+      "description": "Defeated Druidra the Wild Titan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/b134e0c1-5f0e-4d08-ad19-af2c48bb14e2.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 41,
+      "name": "Howl of the Sea",
+      "description": "Defeated Crydra the Ice Titan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/49ed8bfb-85e0-425e-8467-e7c5c6005a3d.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 42,
+      "name": "Roar of the Flames",
+      "description": "Defeated Pyrdra the Fire Titan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/afceea6d-c40f-4f0c-90c9-bcada96e3d6c.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 43,
+      "name": "Visitor From A Dying World",
+      "description": "Defeated the Core Commander",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/2d01214e-7fab-425a-bb31-685cca0f7496.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 44,
+      "name": "Cambrian Behemoth",
+      "description": "Defeated Urschleim",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/ac304847-8361-4bf8-adaa-b4174c1b295b.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 45,
+      "name": "A Wizard Is Never Late",
+      "description": "Gained 100 skill points in magic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/86f4e781-cc8a-4178-acb2-e351c70dcb20.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 46,
+      "name": "Stay Away From The Summoner!",
+      "description": "Gained 100 skill points in summoning",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/7378087c-91d2-4998-bc96-8b17663bb950.PNG",
+      "dlcGroup": "Extended Base Game trophies"
+    },
+    {
+      "trophyId": 47,
+      "name": "Legion Commander",
+      "description": "Had 8 or more active minions",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/6e5a5012-2f0b-4d11-aeb9-b743ae8294a1.png",
+      "dlcGroup": "Bags & Blasts"
+    },
+    {
+      "trophyId": 48,
+      "name": "Wielder of Legends",
+      "description": "Obtained Stormbringer",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/1a91b353-e4d7-47ca-858c-22d021f509d5.png",
+      "dlcGroup": "Bags & Blasts"
+    },
+    {
+      "trophyId": 49,
+      "name": "Beam Me Up",
+      "description": "Used a waypoint",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/ffd72273-ff2d-4275-86eb-51345120602a.png",
+      "dlcGroup": "Bags & Blasts"
+    },
+    {
+      "trophyId": 50,
+      "name": "Explosion Mastery",
+      "description": "Gained 100 skill points in explosions",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/736a4c9c-ea4e-4fa2-bb12-8c897239ab24.png",
+      "dlcGroup": "Bags & Blasts"
+    },
+    {
+      "trophyId": 51,
+      "name": "Silence the Symphony",
+      "description": "Defeated Nimruza, Queen of the Burrowed Sands",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/c9a3f054-aa21-42cd-a5ba-b099127e1fa4.png",
+      "dlcGroup": "Bags & Blasts"
+    },
+    {
+      "trophyId": 52,
+      "name": "Calculated Prophecy",
+      "description": "Defeated S.A.H.A.B.A.R.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/fb48a0e8-e72b-4a0b-8998-a76b871d1edb.png",
+      "dlcGroup": "Void & Voltage"
+    },
+    {
+      "trophyId": 53,
+      "name": "Whisper of the Void",
+      "description": "Defeated Oblidra the Void Lord",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/08f6d90b-5a46-49aa-a022-b86115f8cb9d.png",
+      "dlcGroup": "Void & Voltage"
+    },
+    {
+      "trophyId": 54,
+      "name": "The Titan Breath",
+      "description": "Obtained Titan Breath",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/98bc52e1-918b-4724-ac75-cdf8d0aa6fe2.png",
+      "dlcGroup": "Void & Voltage"
+    },
+    {
+      "trophyId": 55,
+      "name": "The Credence of Ruin",
+      "description": "Obtained Credence of Ruin",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/3ee0085b-f2f9-47ba-9446-897419440ec5.png",
+      "dlcGroup": "Void & Voltage"
+    },
+    {
+      "trophyId": 56,
+      "name": "The Veil Crux",
+      "description": "Obtained Veil Crux",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/201f6a76-fa3e-47f5-8ffd-93ad4c4b969d.png",
+      "dlcGroup": "Riders of the Underground"
+    },
+    {
+      "trophyId": 57,
+      "name": "Giddy Up",
+      "description": "Saddle-straddle-skedaddled cattle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/819b1d1c-c4be-4e5e-b336-8a5aed65fbe8.png",
+      "dlcGroup": "Riders of the Underground"
+    },
+    {
+      "trophyId": 58,
+      "name": "Racer's Garage",
+      "description": "Stored 3 different kinds of Go-Karts in a chest",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/0dbf89f8-dd09-4141-8e97-211a86f5c5ff.png",
+      "dlcGroup": "Riders of the Underground"
+    },
+    {
+      "trophyId": 59,
+      "name": "Fortune and Glory",
+      "description": "Equipped a Hookshot and the Explorer's vanity set",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40949_00/2277a271-e0f9-4c6a-bb78-91bf94815990.png",
+      "dlcGroup": "Riders of the Underground"
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "game": "Wo Long: Fallen Dynasty",
+  "gameId": "wolongfallendynasty",
+  "commId": "NPWR27198_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR27198_00",
+      "titleId": "PPSA08772_00",
+      "conceptId": 10004116
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202210/2609/lgPM04qlLofxYamtlfMfqkHZ.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Wo Long",
+      "description": "Obtained all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/0fdb9b8c-5d1c-43eb-a294-89184e38e5c5.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "At Fifteen I Joined the Army",
+      "description": "Reached Level 15.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/acdcaa7a-8b61-4dab-b4de-c460f88b7507.png",
+      "targetValue": 15
+    },
+    {
+      "trophyId": 2,
+      "name": "Only at Eighty Did I Finally Return",
+      "description": "Reached Level 80.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4c440d91-d918-424a-b96a-359289ad59c4.png",
+      "targetValue": 80
+    },
+    {
+      "trophyId": 3,
+      "name": "Journey's Beginning",
+      "description": "Awakened from the sleep of death at the sound of the Blindfolded Boy's voice.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/27406313-6d1c-46d2-ab2c-f1f3529789e2.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Vow of the Stalwart",
+      "description": "Swore an oath with Zhao Yun.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/7c1e51c5-3b51-4473-9121-f5fa1f1b89dc.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Will of the Loyal",
+      "description": "Swore an oath with Guan Yu and Zhang Fei.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/58668f82-c1b1-41ab-b7f5-be706cfcd02f.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Ambition of the Tiger ",
+      "description": "Swore an oath with Sun Jian.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/0137bc71-1a94-4150-aac9-4e43e4eb1585.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Guardian of Peace",
+      "description": "Swore an oath with Zuo Ci.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/3190942b-3ee2-41fc-a881-a83b1c2155ea.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Awakening of the Unscrupulous Hero",
+      "description": "Swore an oath with Cao Cao.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/9c768c44-76bf-493c-9242-4dac3526f0da.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Mightiest of Men",
+      "description": "Repelled Lu Bu's forces.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/2bd659c6-f285-4534-a719-429b6f56c550.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Guidance of the Constellations",
+      "description": "Swore an oath with Lady Zhen.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/5cfa4099-e564-4dcc-8f5e-d284f76f179a.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Succession",
+      "description": "Swore an oath with Sun Ce and Sun Quan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/21ff78f2-fc59-44f4-9d00-13de6a13aa79.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Familial Ties",
+      "description": "Swore an oath with Hong Jing.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/17629b2b-be26-4b15-89f6-905f46541fd2.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Steadfast Duo",
+      "description": "Swore an oath with Xiahou Dun and Xiahou Yuan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/739dae23-943c-4c95-b97b-112041f92a24.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Fearless Warrior",
+      "description": "Swore an oath with Zhang Liao.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/e73816ff-7bbf-4a9f-b417-fd67503bd76f.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Entrusted Legacy",
+      "description": "Swore an oath with Lu Bu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/b0d77653-a00b-4b55-9e6e-655b342d17c7.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Aspiration and Amity",
+      "description": "Swore an oath with Liu Bei.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/cb75ea2c-742e-441a-b6de-c08295951c00.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Dreams of Unity",
+      "description": "Swore an oath with Yuan Shao.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/7c66dca1-5c3e-489f-8c19-4a01a9d05647.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Annihilator of Evil",
+      "description": "Defeated Yu Ji.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/236d6651-8585-4f0a-a7a4-9281fd579fd3.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Open Eyes",
+      "description": "Heard the Blindfolded Boy's decision.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/1afc8198-f583-40e3-9aa1-001012a87ca1.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Battle-hardened",
+      "description": "Dominated 15 sub battlefields.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/fcb7bb24-a9d5-4086-b683-a1b0aae92aa9.png",
+      "targetValue": 15
+    },
+    {
+      "trophyId": 21,
+      "name": "Hunting the Great Deer",
+      "description": "Dominated all main and sub battlefields.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4d5412f3-fb48-45f0-9ba8-853fc270ffcd.png",
+      "targetValue": 46
+    },
+    {
+      "trophyId": 22,
+      "name": "Craftsmanship",
+      "description": "Upgraded your first piece of equipment.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/3138fc6b-2350-4429-b96d-3d28c91569e8.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Keen-edged",
+      "description": "Upgraded a weapon to its fullest capacity.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/73c398c1-bca4-4b15-9065-04e91a134c21.png",
+      "targetValue": 9
+    },
+    {
+      "trophyId": 24,
+      "name": "Adamantine",
+      "description": "Upgraded a piece of armor to its fullest capacity.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/c59f0116-39b5-40db-b00c-83bd5cf9a6fb.png",
+      "targetValue": 9
+    },
+    {
+      "trophyId": 25,
+      "name": "All That Glitters",
+      "description": "Embedded your first jewel at the Forge.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/9dba94c9-9a77-4867-9517-1e882a7a453d.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Decor Maketh the Man",
+      "description": "Decorated your first item at the Forge.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/1b259f5c-998e-4890-befb-c5ba58b4c2be.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Wizardry Beginner",
+      "description": "Learned your first Wizardry Spell.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/b44dd431-92a3-4ee0-acb6-b0b1d7ce9f67.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Wizardry Master",
+      "description": "Learned all Wizardry Spells.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/39460f3f-5770-4d2d-876b-1673e17b8515.png",
+      "targetValue": 70
+    },
+    {
+      "trophyId": 29,
+      "name": "First Phase",
+      "description": "Interacted with the Five Phases for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/7c738538-d544-441e-9ba8-7b3ecc1a1be9.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Unstoppable",
+      "description": "Raised Morale Rank to 20 for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4388e791-3627-45d5-926f-a0cf34f13cc5.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Merit beyond Measure",
+      "description": "Received a sworn brothers' boon for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/51e37076-1495-40a2-9ed5-056b6738add3.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Great Gatherings",
+      "description": "Joined forces with all available warriors.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/515fbbeb-40d2-49ec-94c7-ae037109d7f1.png",
+      "targetValue": 17
+    },
+    {
+      "trophyId": 33,
+      "name": "Fantastic Form",
+      "description": "Equipped a full 4★ set consisting of: melee weapon, ranged weapon, accessory, and 4 armor pieces.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/dcdc5fe8-711c-41a4-9578-bb5e45cd0657.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Pots and Potions",
+      "description": "Upgraded the Dragon's Cure Pot to its greatest capacity and effectiveness.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/bdce22fd-1b36-4a94-9ce5-2ec1b2b6f134.png",
+      "targetValue": 22
+    },
+    {
+      "trophyId": 35,
+      "name": "Well-read",
+      "description": "Collected all tablets.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/016f6c13-78c0-4898-8146-66dd118043b2.png",
+      "targetValue": 31
+    },
+    {
+      "trophyId": 36,
+      "name": "Best Flag Forward",
+      "description": "Raised your first Battle Flag.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/b3e49355-ad22-42c9-b80e-f7cfb0279703.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Fly It High",
+      "description": "Raised all Battle Flags.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/0205c07e-3e6c-477d-a962-ff77a4bbd1e7.png",
+      "targetValue": 145
+    },
+    {
+      "trophyId": 38,
+      "name": "How Cute!",
+      "description": "Fed your first Shitieshou.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/0f7b2ef4-4520-4fc9-ab5f-9d1b12b1c58a.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "How Precious!",
+      "description": "Fed all of the Shitieshou.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/f569767f-fbf2-4691-b0d5-6c8efff014bd.png",
+      "targetValue": 23
+    },
+    {
+      "trophyId": 40,
+      "name": "Sharp Reflexes",
+      "description": "Successfully deflected 10 critical blows.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/127dbf40-e9e1-4e3c-8ec7-a957f0331f2a.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 41,
+      "name": "Vulnerable Moments",
+      "description": "Landed 50 Fatal Strikes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/623b5af9-03c9-499d-b869-ac6af75de21e.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 42,
+      "name": "Side by Side",
+      "description": "Dominated 10 battlefields with a companion.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/896a0fdd-2c92-4638-ac57-8a433d47b8ef.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 43,
+      "name": "Eye for an Eye",
+      "description": "Fended off invaders 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4473223f-f110-4676-9de5-cecd5f4344b2.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 44,
+      "name": "Righteous Judgment",
+      "description": "Exacted vengeance 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/1f1efd6c-1aee-4d3d-80b8-bdb5cb493341.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 45,
+      "name": "Call to Arms",
+      "description": "Used 10 Tiger Seals.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/12a518d3-db51-462f-85a7-65b6e407e03f.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 46,
+      "name": "Heroes Will Rise",
+      "description": "Repelled Xielong in \"Centuries of Glory Burned Away.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/ee2b0066-338e-4b61-a966-f8f40900d87b.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Staunching Heresy",
+      "description": "Defeated all Warlocks performing the ritual in \"The Valley of Crying Wraiths.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/f5e10836-bdff-4239-83ae-1baf36429ac3.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Dogged Justice",
+      "description": "Saved the captured Hermits in \"Fall of the Corrupted Eunuch.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/9bc7e71f-e1b7-4593-b496-7d3e8a4172b4.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "Strung Bow",
+      "description": "Defeated 5 foes with a ballista in \"The Battle of Hulaoguan Pass.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/b407b5df-92cd-46dd-a2c1-4dcd37e04c99.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "Ascension",
+      "description": "Gave a certain someone the maximum amount of Golden Cicada Shells.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/5f925b82-b1dc-42c3-81c7-b19bd3336c54.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 51,
+      "name": "Paragon of Brute Strength",
+      "description": "Remedied Xu Chu's misunderstanding.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/d218a919-c04f-44a8-956d-79f9d83e8e4b.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 52,
+      "name": "The Hour of Advancement",
+      "description": "Quelled the Yellow Turban Rebellion in Qing Province.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/a4b41edd-b666-4138-a6ba-7718b699b012.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 53,
+      "name": "Death of Elai",
+      "description": "Swore an oath with Dian Wei.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/9cbc92a7-b8a9-4a45-8d84-828f6a945daa.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 54,
+      "name": "The Guileless Tiger",
+      "description": "Tested Xu Chu's worthiness to be Dian Wei's successor.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/98fdf66e-a236-482e-92c9-401a7bdeab7e.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 55,
+      "name": "Illusions of Taiping Taoism",
+      "description": "Eliminated the phantoms of the Yellow Turban leaders.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/44c9b719-6bfa-4123-a813-a665e156c005.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 56,
+      "name": "Tactical Prodigy",
+      "description": "Conquered 5 main and sub battlefields of Battle of Zhongyuan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/de64e99f-ced5-43bd-8ff7-417d87274268.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 57,
+      "name": "The Unscrupulous Hero",
+      "description": "Conquered all main and sub battlefields of Battle of Zhongyuan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/a34d011b-4865-43a3-aada-b797b626f937.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 58,
+      "name": "Dominator of Zhongyuan",
+      "description": "Raised every Battle Flag in Battle of Zhongyuan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/a1473d9c-2d8e-47fb-b35a-4860aaed75a2.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan",
+      "targetValue": 23
+    },
+    {
+      "trophyId": 59,
+      "name": "Don't Think, Feel",
+      "description": "Defeated 100 enemies using cestuses.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/80ec9bd4-dc87-47a2-be52-ceea487687ac.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 60,
+      "name": "Chasing the Wind",
+      "description": "Summoned Feilian for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/462660e8-6afa-4985-8950-24c6739747ea.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 61,
+      "name": "The Sage Pauses when Guests Call",
+      "description": "Swore oaths with all of the new allies in Battle of Zhongyuan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/7c3b3252-f060-40b4-ba2a-fc9623f72ec6.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan",
+      "targetValue": 2
+    },
+    {
+      "trophyId": 62,
+      "name": "Fan of Shitieshou",
+      "description": "Fed every Shitieshou in Battle of Zhongyuan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/1aa8d63a-a808-408a-ab03-714b19e56526.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 63,
+      "name": "Beware of Fire!",
+      "description": "Struck 3 enemies with a single Oil Pot explosion in Yuan City.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/00994824-e1c4-4ce2-8b70-182471aabbea.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Battle of Zhongyuan"
+    },
+    {
+      "trophyId": 64,
+      "name": "Avast Ye!",
+      "description": "Repelled Gan Ning.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/58ccbf4b-d7f6-4a06-ac24-ffe52c88a9be.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 65,
+      "name": "Sharpen Your Sword",
+      "description": "Crossed swords with Taishi Ci.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/6ddbeba1-ec98-48f9-810e-63e34bf7c6cb.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 66,
+      "name": "Ambition of the Brave",
+      "description": "Swore an oath with Taishi Ci.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/dc58adb3-ad60-487a-8bde-e706e544e224.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 67,
+      "name": "The Tiger Roars",
+      "description": "Defeated Yan Baihu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/07ec6eea-af54-40bb-a506-21d583b42570.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 68,
+      "name": "Eyes of Blue and Beard of Red",
+      "description": "Listened to Sun Quan's resolution.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/9d392840-16c1-4c4c-89c7-555b402fe857.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 69,
+      "name": "Inheritor of the Tiger's Blood",
+      "description": "Conquered all main and sub battlefields in Conqueror of Jiangdong.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/b956c51b-87f5-409c-b112-c6757f9c43fe.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 70,
+      "name": "Overlord's Achievement",
+      "description": "Raised every Battle Flag in Conqueror of Jiangdong.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/74650c89-d2bd-44ca-a45f-dc1504d6d954.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong",
+      "targetValue": 29
+    },
+    {
+      "trophyId": 71,
+      "name": "Art of Swordsmanship",
+      "description": "Defeated 100 enemies using long swords.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/0ba26afb-7168-4f0c-a78f-50fd0deaede0.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 72,
+      "name": "Kunpeng's Flight",
+      "description": "Summoned Kunpeng for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/bbcbbb66-458a-499c-96b2-5887fb52f390.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 73,
+      "name": "Tiger's Subordinates",
+      "description": "Swore oaths with all of the new allies in Conqueror of Jiangdong.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4ea2cc75-d6f5-4c95-9dd7-bc55c59cf111.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong",
+      "targetValue": 2
+    },
+    {
+      "trophyId": 74,
+      "name": "Shitieshou Maniac",
+      "description": "Fed every Shitieshou in Conqueror of Jiangdong.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4a079c4a-37ad-42d2-9548-92bce4a61d76.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 75,
+      "name": "Fireship Attack",
+      "description": "Sank all enemy ships by sending out fireships in \"A Dark Tide Rolls In.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/ad1b3f9b-4335-47d0-8180-fa0e86c6a624.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong"
+    },
+    {
+      "trophyId": 76,
+      "name": "Watchful Tiger",
+      "description": "Defeated 5 enemies while hiding in the grass in the Shentingling Hills.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4b8b5b6e-84a9-4445-aaec-d7a1677ed661.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Conqueror of Jiangdong",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 77,
+      "name": "Full of Youthful Vigor",
+      "description": "Fought alongside Guan Ping.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/6ba5ca9b-b353-4065-9382-e1c268c65cc9.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 78,
+      "name": "The Forlorn Swordsman",
+      "description": "Proved your worth to Danfu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/dcf95964-beed-4d5b-85ce-c1c76bd4f9c9.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 79,
+      "name": "Rotten Bones in the Crypt",
+      "description": "Defeated Yuan Shu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/ac832075-7101-4c48-b51a-1982c3fbc329.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 80,
+      "name": "Once an Unruly Girl",
+      "description": "Kept Lady Mi's habits in check.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/4a7b16ce-8cd2-45c8-9760-226d3cb90c4f.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 81,
+      "name": "The Preeminent Warrior",
+      "description": "Emerged victorious in a duel against Guan Yu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/321477e6-74b9-4615-b962-721fe803566e.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 82,
+      "name": "Lord of Benevolence",
+      "description": "Conquered all main and sub battlefields in Upheaval in Jingxiang.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/68f2295a-5f2b-4e04-949b-b70aa3ecfdb8.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang",
+      "targetValue": 12
+    },
+    {
+      "trophyId": 83,
+      "name": "Benefactor of Jing Province",
+      "description": "Raised every Battle Flag in Upheaval in Jingxiang.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/76657a1e-f04e-41cf-a428-a30a6849d9a0.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang",
+      "targetValue": 29
+    },
+    {
+      "trophyId": 84,
+      "name": "Whip of the Heaven",
+      "description": "Defeated 100 enemies using whips.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/7f0df194-9fab-478d-96cf-bf323e69aa33.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 85,
+      "name": "A Meteoric Rise",
+      "description": "Summoned Chenghuang for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/d256f6ae-78bf-48ef-a4d3-31466a386294.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 86,
+      "name": "Heroes Gather",
+      "description": "Swore oaths with all of the new allies in Upheaval in Jingxiang.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/dc68a487-da0b-4b85-99d1-cc24d0b4e5f8.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang",
+      "targetValue": 4
+    },
+    {
+      "trophyId": 87,
+      "name": "Maniac of Shitieshou",
+      "description": "Fed every Shitieshou in Upheaval in Jingxiang.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/35569f05-168e-4ce1-a3cf-59f91ee35dd6.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang",
+      "targetValue": 8
+    },
+    {
+      "trophyId": 88,
+      "name": "Premonition of War",
+      "description": "Defeated all Shrimp Soldiers polluting the water in \"Desolate Waterside Village.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/a6079147-15e5-4eb0-9a75-7bbb377043e1.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    },
+    {
+      "trophyId": 89,
+      "name": "The Dark Clouds Part",
+      "description": "Destroyed all resonating crystals in \"The Rampant Demon Emperor.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27198_00/ad272f71-de62-4a0b-9d4a-52f2c40ec28e.png",
+      "dlcGroup": "Wo Long: Fallen Dynasty Upheaval in Jingxiang"
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "game": "LEGO® Jurassic World™",
+  "gameId": "legojurassicworld",
+  "commId": "NPWR08142_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08142_00",
+      "titleId": "CUSA01513_00",
+      "conceptId": 202450
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01519_00/2/i_ea3e909586597ea1251820b35d0306cfdff8673462298620d69b92489861d830/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Life Finds A Way",
+      "description": "Collect all of the Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/F8892DF918B87E08061A4DB24D9727166490D883.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Welcome To Jurassic Park",
+      "description": "Complete Prologue",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/B8D8BBDF4282C57F377807C8A0A5A0AE3344DB0A.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Calm Before The Storm",
+      "description": "Complete Welcome To Jurassic Park",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/37206DD96329BCA150B85493DE88076C41727ED3.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Objects In The Mirror",
+      "description": "Complete Park Shutdown",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/134D4D7D56AFD67E9CD0E614CF7AA194285F1F00.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "We're Being Hunted",
+      "description": "Complete Restoring Power",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/0F885174E3DC68E9393A8644FB0E084C497F7E99.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Decided Not To Endorse Your Park",
+      "description": "Complete The Visitor Center",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/928AFF8CB330E94DBB480384C7EF3E523E64B1CE.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "That's How It All Starts...",
+      "description": "Complete Isla Sorna",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/E5F422724F9E163229DA1178EFAF42EB07C8ECFA.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Mommy's Very Angry",
+      "description": "Complete InGen Arrival",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/841B298227CDB616E6360F7817A72C1B6D7BF74B.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Don't Go Into The Long Grass",
+      "description": "Complete The Hunted",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/E4C68221ADE3EAD70C51BE0FD950EE38A9FE7944.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "What About The Others?",
+      "description": "Complete Communications Center",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/1E3A9C6D7475225A5C60968750352D05AACF40C3.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Just Follow The Screams",
+      "description": "Complete San Diego",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/FA881D1905C7E366F43A36FD90EF8F616922F7F1.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Not On InGen's List",
+      "description": "Complete Landing Site",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/EED87671FB46DB5EF419B624348FC2453FCC9B7C.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Nobody Move A Muscle",
+      "description": "Complete The Spinosaurus",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/924EDA29B3FBF96357ADB67837CE6A3F295F3963.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Is This How You Make Dinosaurs?",
+      "description": "Complete Breeding Facility",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/4DFFBF5E11D0AC8D85821EAC88A25367191305BF.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Family Reunion",
+      "description": "Complete Eric Kirby",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/8CAA8B22A8752FF0C2831460E260DF264699BB17.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Going Home",
+      "description": "Complete The Bird Cage",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/E554BACC9781A446E8F31B3CBB1295597CA2C4D1.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Park Is Open",
+      "description": "Complete Welcome To Jurassic World",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/CF0E7B5AEF893C1DE68FDE435F706BFCD6179436.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Full Jurassic World Experience",
+      "description": "Complete Gyrosphere Valley",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/2D74BEEE49B9BE9E9F8CC9F6CF89FDCA1F5139B9.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Are You Following The Dinosaur?",
+      "description": "Complete Out Of Bounds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/71C74C91EA29E9D72093285CD4DD70028D5E6F4E.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "A New Alpha",
+      "description": "Complete Under Attack",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/4133F4BD03439D1E4AFEC1A4338651FA71FA4315.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "We Need More Teeth",
+      "description": "Complete Main Street Showdown",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/78DDD2BB731EE2B18D25F59572DA8279C7E9C4FC.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "65 Million Bricks In The Making",
+      "description": "Complete All Story Levels",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/02DDA63CA4B82292F25457015EDB3E108FCA8483.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Something Has Survived",
+      "description": "Obtain ''True Survivor'' in any level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/B35FDBEE1332B60EA1870EF1FD599AA46B2FE82C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "We're Out Of A Job…",
+      "description": "Collect all Minikits in any level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/75E9490EE85C0AFAB04C9AD2A2ADB99B54C10B41.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "… Don't You Mean Extinct?",
+      "description": "Collect all Minikits in the game",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/1436122990E5683E7523C8C2DF2AD394D9591CF2.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Went And Made A New Dinosaur",
+      "description": "Create a custom dinosaur",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/86CC4D1D5FC7310EEED65995FB32A9897F95ADA4.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "All I Got Was This T-Shirt",
+      "description": "Create a custom character",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/D263F9F1FA8BA47090125AAB1A0DD61CA0AB2D06.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Spared No Expense",
+      "description": "Collect 65,000,000 studs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/914707FB23ACF8B9DA1DE8B944294DC456357C48.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Bingo! Dino DNA!",
+      "description": "Collect an Amber Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/1E0F3359C1B2095BD658CB81C2776BF99026CB75.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "The Legacy of John Hammond",
+      "description": "Collect All Amber Bricks",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/27A3FDD9315DD61104A694A4CB27299A6208911A.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Send The Helicopters",
+      "description": "Rescue all Workers in Peril",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/30EF72906149DCDDEEB0304E47E0DA035D964A35.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "What Lysine Contingency?",
+      "description": "Heal all Dinosaurs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/AAE25B05C9DB6DE70CDE8D130222249CC1FE6490.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Must Go Faster",
+      "description": "Complete All Races",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/759729169CF0016BD2890EF0F2B7AF6E3F1F07E4.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Observe And Document",
+      "description": "Complete All Photographs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/1CBFB0E598645CEDE29D9BDD28AB042BF402C444.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Next Time It'll Be Flawless!",
+      "description": "Achieve 100% Completion",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/A33FE2AB815653702F59F200AE5F093049B7D657.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "One Big Pile Of Bricks",
+      "description": "Collect All Red Bricks",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/7044704373932B6916A4CFE7002AC88AA3D98458.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Helping Hand",
+      "description": "Heal A Dinosaur",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/EF4EE3DD62DBD99020B8AC7D11BC8047BF2D3AE7.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Survival Expert",
+      "description": "Collect ''True Survivor'' on all levels",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/E691DA42C0A5F53B2A13D522A974A60DFFAA077B.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Reason To Fear Man",
+      "description": "Defeat 50 Compy Goons",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/C70DD947DFEAB12C4A34FFE47A6408A0CA5C62DC.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "We Want To Be Thrilled",
+      "description": "Place a custom Dinosaur in a Paddock",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/D6BA6167D51B5BE3E83B9562EDB3B10D79550E5B.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "The Concept Of Attraction",
+      "description": "Enable Attract Studs Red Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/920989944CAB221FB0189FEB0483D3B4053B7E19.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Not Machine Compatible",
+      "description": "Try to use a hacker terminal as Alan Grant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/41958BAF5F21B640BDF184FDB9735D5F7A401E93.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Pack Hunter",
+      "description": "Set both Free Play characters as Raptors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/31301ABA36DD334999C6F639466BFB750B380657.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Anybody want a Soda?",
+      "description": "As Dennis Nedry, throw a soda can at another character",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/C64B06632594AD6C8062A3B650A6ED807FD45D53.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Remember To Wash Your Hands",
+      "description": "Complete a Dropping Rummage",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/19D0434EF78509EA99424446025D3154CA8A3965.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Do-You-Think-He-Saurus?",
+      "description": "Sneak past a Dinosaur using Camouflage",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/4776387506FF818B86F34655BDA16B3436047EFA.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Clever Goal",
+      "description": "As a Velociraptor, score a goal in the Jurassic World Petting Zoo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/23A0F2D7ED609993C63E1098100D81BD98E2A435.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Hello John!",
+      "description": "Set both Free Play characters as John Hammond (or variant of him)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/4BBCCE85E9EEF7788469526F79B3EBE8BD3588CD.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Building Blocks Of Life",
+      "description": "Build a LEGO object using Mr. DNA",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/4507A2189CCEAB08C983D61B757745C1D76A2F9F.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "The Human Piece Of Toast",
+      "description": "Give Timmy a shock",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08142_00_003D563207D426EE2C1EE01C4653A61E17BDA2D40E/0F22AB50FB4729EC56F9C9A046FCDA8F58CB4669.PNG"
+    }
+  ]
+}

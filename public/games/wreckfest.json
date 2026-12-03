@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "game": "Wreckfest",
+  "gameId": "wreckfest",
+  "commId": "NPWR13335_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR13335_00",
+      "titleId": "CUSA08548_00",
+      "conceptId": 227252
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/img/rnd/202010/1411/SkZZUr3taWJ7pb0LGpm7OaMf.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of Crashes",
+      "description": "Collect All Trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/3CC60D2DF5D2FDE62C0D6A6033F0EBD22D736B36.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Dirty Roller",
+      "description": "Reach Player Rank 10.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/83284F0AA6CD2DA2FDE9B7A72DB45E1E95C8F786.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Trashing Around",
+      "description": "Reach Player Rank 25.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/A0485B6D0EDB3CA7997EE8937C97CD56BF88367B.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Showing Some Dedication",
+      "description": "Reach Player Rank 50.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/09228801FB8F255C745A6FF996E935E95774CA87.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Wheeler Dealer",
+      "description": "Collect 10 Vehicles.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/9D8341DA584EEE595085FAF11A5200FED45A0644.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Junk Collector",
+      "description": "Collect 20 Vehicles.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/0579E228CDA6CA8F62AC4E5077E495B280305C0B.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Regional Juniors Champion",
+      "description": "Complete Regional Juniors Championship.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/90F137DAAD648621B45B5B40B482F2F7414987AE.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "National Amateurs Champion",
+      "description": "Complete National Amateurs Championship.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/6B42A7705E84B8592EE2FDF5E8F603CA319B58A7.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Challengers Champion",
+      "description": "Complete Challengers Championship.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/A48A2439303709BBA08EA4D8B879CB2D4F2A0807.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Pro Internationals Champion",
+      "description": "Complete Pro Internationals Championship.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/BB133506F862F38DDDE3FD923C05E1A82DFD3111.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "World Masters Champion",
+      "description": "Complete World Masters Championship.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/AD5B6E2E2CE39BC81798E9DDB43A3313AB8C59FD.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Highballer",
+      "description": "Complete All Career Challenges.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/BD74EE5D15111933713F2E5E1D2C1CAB8C6868C1.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Storm Warning",
+      "description": "Win Your First Career Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/F6B2FC4D2FD343BFB3719932EC255323A92066B3.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Human Lover",
+      "description": "Win 20 Events In Multiplayer.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/A2FBC3951441084815DFFF3B782B3DE6DC10E8FD.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Hating Them Tin Cans",
+      "description": "Wreck 100 Opponents.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/986873101AAC56D974A8CE919A5B0126E34EE178.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Glutton For Punishment",
+      "description": "Get Wrecked 100 Times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/454C722F6B3B5556FA1B4B652FF5EF276FE20639.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Look Mom, I Can Fly",
+      "description": "Spend 5 Minutes In Air.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/A8140ABCF8FC67781FA2D3CAC80158FCB11C626F.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Garden Variety",
+      "description": "Drive 1 Hour With Lawn Mower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/0ACBCBF3D60B966095AEC12932410CDC2B65F9F5.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Maniac Driver",
+      "description": "Wreck 50 Opponents With School Bus.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/6A00F5C8E9DA5DAFFA4B08923B85692264B2DDA4.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Rocketeer",
+      "description": "Reach 210 Km/h (130 Mph) With Rocket.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/A1431221EAB34081F2E6E1B0FA7C2D878AF27EE6.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Cash For Crashes",
+      "description": "Earn 50 000 Credits.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13335_00_00ABD81555C00BD51AA0CB540C3BCCD8A326DA55CC/BEB59C3869CC051C922BED552E065C52A8A4A27A.PNG"
+    }
+  ]
+}

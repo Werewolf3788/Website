@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "game": "Avatar: Frontiers of Pandora™",
+  "gameId": "avatarfrontiersofpandora",
+  "commId": "NPWR21143_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21143_00",
+      "titleId": "PPSA01576_00",
+      "conceptId": 235179
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202306/0113/38ad0cc5b92af440d46ccebf5d1f271213d656684fce3385.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Song of the Sarentu",
+      "description": "Acquire all other trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/dd2f42a2-ea33-4367-b945-5b256a95fc99.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Our Reclamation",
+      "description": "Complete the main campaign.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/193aa291-d2c7-4026-bceb-dbdd27f2c822.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "No Easy Prey",
+      "description": "Defeat a thanator (non-feral).",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/c88ad594-ab31-4764-ba31-0b94db270da9.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Talk to the Ancestors",
+      "description": "Unlock three Ancestor Skills.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/b5310c31-49d5-4dfa-921f-329b4fd4aa68.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 4,
+      "name": "Sprouting Potential",
+      "description": "Touch 20 tarsyu saplings.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/46a62bcf-da02-49dd-9d28-815b1c592877.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 5,
+      "name": "Full Bloom",
+      "description": "Touch 20 bellsprigs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/5354bc41-d3bd-40d9-bcf0-53281ae60e3e.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 6,
+      "name": "Tethered Kites",
+      "description": "Collect all windswept kites.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/3223e2c4-2cf1-44bb-ae47-84eb66986a85.png",
+      "targetValue": 9
+    },
+    {
+      "trophyId": 7,
+      "name": "First Strike",
+      "description": "Complete the quest Becoming.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/2c48d820-b994-465e-91fa-3b79fe117878.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Aranahe Alliance",
+      "description": "Complete the quest Pushing Back.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/5964a2e3-fd1c-466f-bb14-3bdd26299d36.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Stronger Together",
+      "description": "Complete the quest Combined Forces.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/2a026524-58e7-42d2-91fa-f7d16f5a15aa.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Clearing the Mist",
+      "description": "Complete the quest Revelations.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/82a00e5e-2fba-4fd4-8c63-a87acc7376f2.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Eco Warrior",
+      "description": "Complete the quest Rising Pressure.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/6dec0157-d572-4286-9af3-f238184dc506.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Doll Collector",
+      "description": "Collect all windswept dolls.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/b9665c3a-63e5-4221-9bfd-39614770330f.png",
+      "targetValue": 9
+    },
+    {
+      "trophyId": 13,
+      "name": "Data Retriever",
+      "description": "Complete all recon retrievals.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/4b380c0f-1262-4f53-8e45-164fd1638a4d.png",
+      "targetValue": 9
+    },
+    {
+      "trophyId": 14,
+      "name": "Wildlife Expert",
+      "description": "Unlock 20 Hunter's Guide entries for gatherable wildlife.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/a8e0aa0c-a021-495c-b163-fc956d2ba798.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 15,
+      "name": "Great Gatherer",
+      "description": "Unlock 30 Hunter's Guide entries for gatherable plants.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/39cf9d9f-b346-453c-8fc3-4749e69cba62.png",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 16,
+      "name": "A Good Listener",
+      "description": "Collect 30 Audio Logs",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/41a6e0bf-e238-4987-abef-fe6f0a582e30.png",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 17,
+      "name": "Peak Performance",
+      "description": "Unlock an Apex Skill.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/af2896bd-f372-4109-b391-b1942ee1d360.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Little by Little",
+      "description": "Defeat 10 RDA installations.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/8d6ae5a0-e4d4-4b0f-86bf-c7f7c2a34183.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 19,
+      "name": "Hit Them Where It Hurts",
+      "description": "Defeat five RDA Outposts.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/1258eccb-71c9-4067-8eca-38135e0cee8c.png",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 20,
+      "name": "Story Guardian",
+      "description": "Collect 30 Notes",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/fd68adb0-e210-4602-bda9-fa96b3886eb3.png",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 21,
+      "name": "Cooking Pot Pro",
+      "description": "Unlock three recipes for specialty dishes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/417b1728-7c6c-4293-bb1a-05a57bf569da.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 22,
+      "name": "Apprentice Crafter",
+      "description": "Craft a weapon or gear piece of 'superior' rarity or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/c46ff62b-bb8c-4d69-a286-eb984483517b.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Father and Son in the Stars",
+      "description": "Collect all treasure hunt comics.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/e9270b14-9aa6-40b3-a133-8e64a5dc7039.png",
+      "targetValue": 11
+    },
+    {
+      "trophyId": 24,
+      "name": "Reclaim Pandora",
+      "description": "Reach an air quality level of 100%.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/e61443ee-eeed-47b6-b587-333fd8ace17f.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 25,
+      "name": "In Harmony",
+      "description": "Tune all aeolian wind flutes.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/a2e665d6-d6b8-49dd-ae93-c45eb7db1cc0.png",
+      "targetValue": 13
+    },
+    {
+      "trophyId": 26,
+      "name": "Vision of the Ancestors",
+      "description": "Complete all Sarentu Totem interactions",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/c27dbd29-e307-46f4-b8f9-00e4101387af.png",
+      "targetValue": 12
+    },
+    {
+      "trophyId": 27,
+      "name": "Mushroom Navigator",
+      "description": "Complete 10 mycelium network activities.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/e4151002-16ab-43c0-bf1b-eaa8132adf59.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 28,
+      "name": "Fleet-Footed",
+      "description": "Follow all the bladewing moths to their nests.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/7613325e-e4f2-44e4-b3a4-0b4e58d17ca4.png",
+      "targetValue": 11
+    },
+    {
+      "trophyId": 29,
+      "name": "One with the Clans",
+      "description": "Complete part 3 of the Aranahe Community, Zeswa Community, and Kame'tire Community side quests.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/decc1b02-396e-4411-90f0-55998d472d99.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 30,
+      "name": "Kinglor Carer",
+      "description": "Complete the final Steady Wings side quest.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/c78d75e5-e1f3-404a-b03a-09c139598a75.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Becoming Na'vi",
+      "description": "Unlock 3 skills in each skill tree.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/1c31c84b-cd08-484f-812f-866a72bc1602.png",
+      "targetValue": 15
+    },
+    {
+      "trophyId": 32,
+      "name": "End Song",
+      "description": "Complete the quest - The Bitter End",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/252f090d-5303-4ce5-a144-4fe46be4f81c.png",
+      "dlcGroup": "The Sky Breaker"
+    },
+    {
+      "trophyId": 33,
+      "name": "Legendary Artisan",
+      "description": "Craft a weapon or gear piece of legendary rarity",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/a062b495-d8ed-4eea-80c5-c32b4f7c7df9.png",
+      "dlcGroup": "The Sky Breaker"
+    },
+    {
+      "trophyId": 34,
+      "name": "Resistance Researcher",
+      "description": "Activate all Resistance Research Points",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/3f473e7b-565a-470f-96af-4eec6b2bca59.png",
+      "dlcGroup": "The Sky Breaker"
+    },
+    {
+      "trophyId": 35,
+      "name": "Rain of Fire",
+      "description": "Complete the quest - The Sky Breaker",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/e122020d-4be7-47fa-9f98-4f26dbe2fcdd.png",
+      "dlcGroup": "The Sky Breaker"
+    },
+    {
+      "trophyId": 36,
+      "name": "Migration",
+      "description": "Complete the quest - When the Zakru Walk",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/76bfa656-8ef6-459c-b560-97a021ad5b4d.png",
+      "dlcGroup": "The Sky Breaker"
+    },
+    {
+      "trophyId": 37,
+      "name": "No Easy Path",
+      "description": "Complete the quest - Skybound",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/99fbc4f8-5eba-4daf-bdd6-bbf8ae7b574c.png",
+      "dlcGroup": "Secrets of the Spires"
+    },
+    {
+      "trophyId": 38,
+      "name": "Reconnection",
+      "description": "Complete the quest - Into the Mountain",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/c13d31ba-42a5-4069-8072-6d3dca7181ef.png",
+      "dlcGroup": "Secrets of the Spires"
+    },
+    {
+      "trophyId": 39,
+      "name": "A New Future",
+      "description": "Complete the quest - The Fight for Home",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/05e39c25-a4f8-4629-93b6-58bfd2f5ce6c.png",
+      "dlcGroup": "Secrets of the Spires"
+    },
+    {
+      "trophyId": 40,
+      "name": "Lifelong Learner",
+      "description": "Unlock all skills in the Memories of the Sky Hunter skill tree.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/e1bca060-a950-4eb7-82f7-bea2ee30d5ef.png",
+      "dlcGroup": "Secrets of the Spires",
+      "targetValue": 11
+    },
+    {
+      "trophyId": 41,
+      "name": "Unstoppable",
+      "description": "Smash 20 objects with the Ikran Smash skill.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/231350b0-ae3c-4d08-b445-7e763630c2c0.png",
+      "dlcGroup": "Secrets of the Spires",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 42,
+      "name": "First of Many",
+      "description": "Perform a Stealth Finisher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/f1e76f08-5fe4-4984-95ec-88a9880976ee.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 43,
+      "name": "Path of Temrey",
+      "description": "Unlock Warrior Senses.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/9cabae75-2dcb-4369-bc8a-fe8d09746e88.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 44,
+      "name": "In Case of Emergency, Break Glass",
+      "description": "Eliminate 50 AMP Suits using the \"One Shot\" skill.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/76175e6b-9e3a-4ee2-92de-79b237da6ea9.png",
+      "dlcGroup": "From the Ashes",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 45,
+      "name": "Eywa's Blessing",
+      "description": "Find and collect all Zeykoma Fruit.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/983f7430-3e95-477c-83bf-8f21316be179.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 46,
+      "name": "Fashion-Forward",
+      "description": "Unlock all gear sets in From the Ashes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/8e1eaeef-8de3-47ff-b361-6891bc75a9b6.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 47,
+      "name": "We See You",
+      "description": "Complete all From the Ashes content to 100%: Save Your People and Sabotage RDA Operations.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/68992aaf-60ef-452c-8c27-cb2b0e8fa0eb.png",
+      "dlcGroup": "From the Ashes",
+      "targetValue": 5
+    },
+    {
+      "trophyId": 48,
+      "name": "Out-of-Body Experience",
+      "description": "Import your custom Sarentu character from Avatar: Frontiers of Pandora.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/b4e17734-5a4e-4fa9-9198-a67ac78956bd.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 49,
+      "name": "Just Like You Remember It",
+      "description": "Use a dapophet pod to heal.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/44e74c67-9954-4f93-a0c5-305e61ca3b5d.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 50,
+      "name": "You Never Stood A Chance",
+      "description": "Lose the race against the Sarentu.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/9751870d-18bf-41b0-b93c-df51d349799b.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 51,
+      "name": "Unexpected Friends",
+      "description": "Soothe the Fireback Mastodon hiding in the Ravines.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/961495c4-b74c-46a5-881d-73c5c50f50fd.png",
+      "dlcGroup": "From the Ashes"
+    },
+    {
+      "trophyId": 52,
+      "name": "Return to Eywa",
+      "description": "Defeat the leaders of the Mangkwan warband: Rakx, Zari, Ka'sem, and Wukula.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21143_00/ac1c6c97-6db3-44d3-89b6-2a9c8a1caed2.png",
+      "dlcGroup": "From the Ashes"
+    }
+  ]
+}

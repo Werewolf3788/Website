@@ -1,0 +1,529 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty®: Black Ops",
+  "gameId": "callofdutyblackops",
+  "commId": "NPWR59811_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR59811_00",
+      "titleId": "PPSA34501_00",
+      "conceptId": 10017657
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202606/2618/ee7d4a20243804f08a3c4a4eb1b4346dbe29dbce0fb59751.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Awarded when all other trophies have been unlocked",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/2f7e346c-9c2f-46e7-af0a-f1ea29172778.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Death to Dictators",
+      "description": "Take down Castro with a headshot.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/33484a39-8759-42e1-b103-b2f16865b03b.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Sacrifice ",
+      "description": "Ensure your squad escapes safely from Cuba.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/96496bf0-9e7c-4207-a351-f51c16839779.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Vehicular Slaughter",
+      "description": "Destroy all enemies on vehicles during the prison break.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/e2fec198-1c25-4c96-a23a-1545b57ef719.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Slingshot Kid ",
+      "description": "Destroy all slingshot targets in 3 attempts.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/93ef16e8-ed19-4246-a07e-5bfac8384b26.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Give me liberty, or give me death",
+      "description": "Escape Vorkuta.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/5c0300f8-50a4-4aae-9a14-4b71d7a7cccc.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "VIP",
+      "description": "Receive orders from Lancer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/36d45829-cbe0-440e-8d08-361cfa41d4f1.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "A safer place",
+      "description": "Sabotage the Soviet space program.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/69915511-50b4-427b-aba4-f9df6c2427de.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Tough Economy",
+      "description": "Use no more than 6 TOW guided missiles to destroy the tanks in the defense of Khe Sanh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/d95baf6b-b6dc-465c-914c-181d862246e3.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Looks don't count",
+      "description": "Break the siege in the battle of Khe Sanh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/2bcbabb1-c3be-4876-b2df-6282a6c5da19.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Raining Pain",
+      "description": "Rack up a body count of 20 NVA using air support in Hue City.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/094997d9-78db-4651-9134-ae26d1745c7e.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Dragon Within",
+      "description": "Kill 10 NVA with Dragon's Breath rounds.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/fbc8bd56-68e8-4cb4-b7f4-a1a30929571b.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "SOG Rules",
+      "description": "Retrieve the dossier and the defector from Hue City.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/ca3e5caa-c8a7-4b6a-86aa-c5641502484a.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Heavy Hand",
+      "description": "Use the Grim Reaper to destroy the MG emplacement.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/c73a762f-045f-44a6-bc4f-7315a57efb12.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Up close and personal",
+      "description": "Silently take out 3 VC.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/0bceea39-143c-4411-ae54-83bff714a3cf.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Double Trouble",
+      "description": "Use only dual wield weapons to escape Kowloon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/f3fbc974-9673-4855-a49d-fe6bb4bd6db5.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Broken English",
+      "description": "Escape Kowloon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/601a1453-3907-46b8-9ec3-961df52865b7.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Lord Nelson",
+      "description": "Destroy all targets and structures while making your way up the river.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/e94b2b18-8a36-42e3-a26f-0d99f457441a.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Never get off the boat",
+      "description": "Find the Soviet connection in Laos.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/23acdac9-88ae-4790-be16-1fa42c0d28d9.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Pathfinder",
+      "description": "Guide the squad through the Soviet outpost without them getting killed.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/1f012827-a840-404d-befb-8515da614a82.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Mr. Black OP",
+      "description": "Enter the Soviet relay station undetected.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/86e8fbe5-1422-4e30-9361-c280d9df2097.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "With extreme prejudice",
+      "description": "Get to the POW compound in the Hind using only rockets.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/28777c31-6773-4af1-a525-2a804276a8b0.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Russian bar-b-q",
+      "description": "Incinerate 10 enemies with the flamethrower attachment in the POW compound.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/124cced1-ff0a-4e8b-b873-abfa2f95a1dd.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Light Foot",
+      "description": "Escape the ship with 2:15 left on the timer in Veteran.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/4f4b05ae-da6d-4c06-8386-6839e5dafa28.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Some wounds never heal",
+      "description": "Escape the Past.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/14f55c18-9a09-4cf6-af58-943ba3ef0ce6.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "I hate monkeys",
+      "description": "Kill 7 monkeys in under 10 seconds in the Rebirth labs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/59e5854b-338d-4702-8d93-3d1d1c0248b1.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "No Leaks",
+      "description": "Make it through the NOVA 6 gas without dying on Rebirth Island.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/eacf6662-5eed-478e-a4dc-013c7124e5cb.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Clarity",
+      "description": "Crack the code.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/d0f3b199-5ed3-4e4d-b892-cbf1aa26f3e3.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Double Whammy",
+      "description": "Destroy both helicopters with one Valkyrie rocket from the deck of the ship.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/9a4642a1-477e-4b13-a118-7313f5c855b1.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Stand Down",
+      "description": "Complete the campaign on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/56bea366-e7ce-4a22-9157-62ab3ddc9439.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "BLACK OP MASTER",
+      "description": "Complete the campaign on Hardened or Veteran difficulty.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/a8641594-c226-4248-99ce-664a07860101.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Frag Master",
+      "description": "Kill 5 enemies with a single frag grenade in the campaign.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/d28a1c68-60c2-40f9-8140-266ebabf2830.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Sally Likes Blood",
+      "description": "Demonstrate killer economic sensibilities by taking down 3 enemies with a single bullet.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/de3ef629-5b35-4459-b659-37e9169dbbf3.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Unconventional Warfare",
+      "description": "Use the explosive bolts to kill 30 enemies in the campaign.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/720aaf9f-0633-4add-b3ca-1e37695d7cab.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Cold Warrior",
+      "description": "Complete \"Operation 40,\" \"Vorkuta,\" and \"Executive Order\" on Veteran difficulty.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/9dcfaa78-6865-4f01-a869-8d5155e9c550.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Down and Dirty",
+      "description": "Complete \"SOG\" and \"The Defector\" on Veteran difficulty.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/de87224d-ea8d-471a-96a8-42764e85aa65.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "It's your funeral",
+      "description": "Complete \"Numbers,\" \"Project Nova,\" and \"Victor Charlie\" on Veteran difficulty.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/f291c6b6-3622-4fc7-b3ef-c62f48ca2637.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Not Today",
+      "description": "Complete \"Crash Site,\" \"WMD,\" and \"Payback\" on Veteran difficulty.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/8a0c5f8b-5565-4e15-8d61-28a41ca2849d.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Burn Notice",
+      "description": "Complete \"Rebirth\" and \"Redemption\" on Veteran difficulty.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/135e9cf2-ce1d-45b8-ad9d-b261c9e3dee4.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Closer Analysis",
+      "description": "Find all the hidden intel.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/18355926-5b79-440c-aad2-6e3c34b83602.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Ready For Deployment",
+      "description": "Reach rank 10 in Combat Training.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/5ddd783c-dd1f-4608-b30e-3a8073a1ee1b.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "The Collector",
+      "description": "Buy every weapon off the walls in a single Zombies game.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/0b1ed47c-f673-4a3b-a6a4-93642ba44421.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "See Me, Stab Me, Heal Me",
+      "description": "Fire a Pack-a-Punched Ballistic Knife at a downed ally to revive them from a distance.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/5538ec00-76de-41c0-ae40-5f2880a3dcc2.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Hands Off the Merchandise",
+      "description": "Kill the Pentagon thief before it can steal your load-out.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/10d4153e-ee5b-4b4b-8987-2cf2c2c7e20f.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Sacrificial Lamb",
+      "description": "Shoot at or be shot by an ally with a Pack-a-Punch crossbow and kill six zombies with the explosion.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/e3375754-1cc4-4d47-83dc-f50d5f04cd42.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "Insert Coin",
+      "description": "Access the terminal and battle the forces of the Cosmic Silverback in Dead Ops Arcade.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/1dd3d763-363c-49af-8be8-d1e1e32a91d2.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Easy Rhino",
+      "description": "In Dead Ops Arcade, use a Speed Boost to blast through 20 or more enemies at one time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/5cec2166-1e85-4be3-949d-9f38423aee04.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Just ask me nicely",
+      "description": "Break free from the torture chair.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/783755a3-242b-4807-b703-4049c0634af6.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Eaten by a Grue",
+      "description": "Play Zork on the terminal.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/1cdf8a6b-ec6b-49a9-8366-df9e8c2a33c5.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "The eagle has landers",
+      "description": "In Ascension, escape on all 3 lunar landers.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/6b1c5164-a778-4882-95ae-78d4a4fd184e.png",
+      "dlcGroup": "Call of Duty®: Black Ops - First Strike"
+    },
+    {
+      "trophyId": 50,
+      "name": "They are going THROUGH!",
+      "description": "In Ascension, kill at least 5 zombies with 1 Gersh Device.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/e94a9c39-6049-4042-a4d1-e0ef1b63d794.png",
+      "dlcGroup": "Call of Duty®: Black Ops - First Strike"
+    },
+    {
+      "trophyId": 51,
+      "name": "Space Race",
+      "description": "In Ascension, Pack-a-Punch a weapon before round 8.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/19707f0d-0f24-4928-b36f-077ce2764667.png",
+      "dlcGroup": "Call of Duty®: Black Ops - First Strike"
+    },
+    {
+      "trophyId": 52,
+      "name": "Chimp on the barbie",
+      "description": "In Ascension, kill a space monkey with a fire trap.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/3b4f9fd2-ae03-4b7e-839e-d63fcf1db89f.png",
+      "dlcGroup": "Call of Duty®: Black Ops - First Strike"
+    },
+    {
+      "trophyId": 53,
+      "name": "Stand-in",
+      "description": "In Call of the Dead, send the crew to Paradise in solo or co-op.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/5324268b-df82-4a3d-9323-673b9b3e8568.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Escalation"
+    },
+    {
+      "trophyId": 54,
+      "name": "Ensemble Cast",
+      "description": "In Call of the Dead, send the crew to Paradise in co-op.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/f2fb78cc-dd96-4929-852c-328c5c1e4af3.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Escalation"
+    },
+    {
+      "trophyId": 55,
+      "name": "Stuntman",
+      "description": "In Call of the Dead, make a zombie explode using the V-R11.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/ef328126-8340-4757-ab5b-1174f9f444a7.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Escalation"
+    },
+    {
+      "trophyId": 56,
+      "name": "Shooting on Location",
+      "description": "In Call of the Dead, kill 10 zombies with one Scavenger shot from over 100 feet away.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/bc57659b-17aa-4cdb-a20c-ce0fb2849fd5.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Escalation"
+    },
+    {
+      "trophyId": 57,
+      "name": "Quiet on the Set",
+      "description": "In Call of the Dead, cut the lights on the Director.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/c8441f43-c7ea-4739-9a56-49a6f8c648c3.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Escalation"
+    },
+    {
+      "trophyId": 58,
+      "name": "Time Travel Will Tell",
+      "description": "In Shangri-La, acquire the focusing stone.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/e41dae34-31f4-4a07-9d29-f5a2024f20ed.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Annihilation"
+    },
+    {
+      "trophyId": 59,
+      "name": "Blinded By the Fright",
+      "description": "In Shangri-La, kill a Shrieker zombie while blinded by it.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/8f7226a1-d5e9-4997-86e3-95f938704d25.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Annihilation"
+    },
+    {
+      "trophyId": 60,
+      "name": "Zomb Disposal",
+      "description": "In Shangri-La, dispose of a Napalm zombie without it harming any players.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/f31b8ee0-8123-4d47-8288-ccfb531ec218.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Annihilation"
+    },
+    {
+      "trophyId": 61,
+      "name": "Monkey See, Monkey Don't",
+      "description": "In Shangri-La, get something from the monkeys.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/6d093a9a-262a-4cfd-8b98-4bb364dc0068.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Annihilation"
+    },
+    {
+      "trophyId": 62,
+      "name": "Small Consolation",
+      "description": "In Shangri-La, use the 31-79 JGb215 on each type of zombie.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/855477c9-6ad4-4133-8d4b-c2ad541be44b.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Annihilation"
+    },
+    {
+      "trophyId": 63,
+      "name": "Cryogenic Slumber Party",
+      "description": "In Moon, complete Richtofen's grand scheme.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/48f6b1fc-c7fc-466b-b4e3-5fd97973ad43.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    },
+    {
+      "trophyId": 64,
+      "name": "One Small Hack for a Man...",
+      "description": "In Moon, hack something.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/0eb7d44c-c322-465c-979f-35f02413aee2.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    },
+    {
+      "trophyId": 65,
+      "name": "One Giant Leap",
+      "description": "In Moon, become trapped in the Receiving Area and free yourself through resurrection in co-op.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/d783f668-71fa-48e4-a44e-5a0b0ef0e615.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    },
+    {
+      "trophyId": 66,
+      "name": "Perks in Spaaaaace!",
+      "description": "In Moon, purchase every perk in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/324a8c30-309b-44ea-a613-c1fc84c2fb46.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    },
+    {
+      "trophyId": 67,
+      "name": "Fully Armed and Operational",
+      "description": "In Moon, acquire 3 pack-a-punched weapons at the same time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/0143b6a7-dc3a-4d15-9038-b17888619753.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    },
+    {
+      "trophyId": 68,
+      "name": "Ground Control",
+      "description": "In Moon, prevent each excavator from breaching the base in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/d1255cb7-d139-4544-a494-72b1b6a07226.png",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    },
+    {
+      "trophyId": 69,
+      "name": "Big Bang Theory",
+      "description": "In Moon, gain sweet, sweet, revenge.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59811_00/79e65595-49e7-47bc-8e12-452e9a661c16.PNG",
+      "dlcGroup": "Call of Duty®: Black Ops - Rezurrection"
+    }
+  ]
+}

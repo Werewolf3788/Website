@@ -1,0 +1,307 @@
+{
+  "schema_version": 1,
+  "game": "Marvel Rivals",
+  "gameId": "marvelrivals",
+  "commId": "NPWR44165_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR44165_00",
+      "titleId": "PPSA21669_00",
+      "conceptId": 10010451
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202609/1008/3d85937370ce5d1fe39c9541e7cdc14455798fed56dc2390.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Collector",
+      "description": "Collect all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/d35ac913-5496-47cb-ac7a-ca7d0c831508.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Rising Star",
+      "description": "Reach level 20.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/512548f1-01c3-445d-a275-49336b53041e.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Inevitable!",
+      "description": "Win 100 matches.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/f228864a-81fb-46eb-9136-eb26cfee4f49.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 3,
+      "name": "Assemble!",
+      "description": "Team up with a friend for a match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/5ce49184-c363-4bc3-b90f-cb8f9da07a33.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Onslaught!",
+      "description": "Land a 3-player KO streak.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/22e13077-47e9-41f7-a4c3-4b8fa44334de.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Thumbs Up",
+      "description": "Upvote 1 player.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/0952c715-71ba-479e-81c1-32a3a896a4a3.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "You Do You",
+      "description": "Use the customizable wheel once.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/31edb193-a0f8-471f-87bf-b22048460257.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Master of Modes",
+      "description": "Complete 1 Arcade match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/c4b14a24-1918-42f5-8744-df7980ce6c1e.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 8,
+      "name": "Smart Is New Smash",
+      "description": "As Bruce Banner, land 1 KO within 3 seconds of calming down from the Hulk to Banner.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/2c430c26-5faf-4122-bfdd-6a4a1e498789.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Smoke Screen",
+      "description": "As the Punisher, land 3 KOs amidst the smoke of Scourge Grenade in a single game.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/ccb2d0fe-564e-4e19-9b66-9ba66b607214.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "To Me, My X-Men!",
+      "description": "As Storm, assist X-Men members 10 times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/65ed99db-7339-4867-a323-fa99853fe8dd.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "God of Treachery",
+      "description": "As Loki, land one KO by stabbing from behind.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/5fe9cff3-1cae-49db-9718-e321c30711c1.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Perilous Portal",
+      "description": "As Doctor Strange, land 1 terrain KO with the portal.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/3ac83934-4987-4b73-8ade-d93eacecf23b.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Victory in Bloom",
+      "description": "As Mantis, assist allies in achieving a team wipe.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/6da31084-7b77-40cc-a7ec-db42efc755d7.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "West Coast, Best Coast",
+      "description": "As Hawkeye, partner with the Avengers to land 10 KOs.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/146df491-aa31-4a0d-b7b2-cc5ca88f0da6.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Justice for All!",
+      "description": "As Captain America, land 3 KOs with a single use of Freedom Charge.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/5ea4005a-b4da-4e45-9ac1-9e0d16ab2486.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Go Get 'Em, Guardians!",
+      "description": "As Rocket Raccoon, revive the Guardians of the Galaxy members 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/83fb71b1-3e1a-473e-8418-1df206667203.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Terror of the Ten Realms",
+      "description": "As Hela, land a 3-player KO streak in Yggsgard: Yggdrasill Path.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/02d1e521-533c-4681-ac3b-eba6fec16eda.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Symphony of Light and Dark",
+      "description": "As Cloak & Dagger, assist allies in achieving a team wipe.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/16077049-b09b-4f7d-9503-dc7f5648990d.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "King of the Dead",
+      "description": "As Black Panther, land a 3-player KO streak in the Intergalactic Empire of Wakanda: Hall of Djalia.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/f05eaecd-7fba-48e5-b9d0-f603c4bfbc13.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Vicious Vines",
+      "description": "As Groot, imprison 4 enemies with a single use of Strangling Prison.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/bb4e00c2-c900-4dfc-8a19-4b089ff3de13.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Demon's Roar",
+      "description": "As Magik, land 3 KOs within a single tranformation into Darkchild.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/e780b50d-a4e9-4c8b-ad00-f062ad533798.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Punishment of the Moon",
+      "description": "As Moon Knight, hit 4 enemies with a single use of Hand of Khonshu.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/fcb3f019-4af7-41ee-ba66-f22aee9835d8.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Multiverse Tour",
+      "description": "As Luna Snow, complete a match on 5 maps with different themes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/2791746e-31ab-452f-88c2-ed50e625b002.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "\"Ahhh, those tiny claws!\"",
+      "description": "As Squirrel Girl, land 3 KOs with a single use of Unbeatable Squirrel Tsunami.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/06d20000-fee5-4c54-8c6c-ce7e76f5e52f.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Deadly Bites",
+      "description": "As Black Widow, land 3 KOs with critical hits in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/91496d7f-7384-4780-b5a2-1aa8f698827b.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Flawless Design",
+      "description": "As Iron Man, hit 4 enemies with a single use of Invincible Pulse Cannon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/6c437937-52d6-4f43-a7b9-4863da494459.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Grip of Hunger",
+      "description": "As Venom, snare 4 enemies with a single use of Cellular Corrosion.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/50535232-5e59-4b2b-b355-3ea7c67f834b.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Spider-Sense Tingling!",
+      "description": "As Spider-Man, detect an enemy with Spider-Sense and land a winning counterattack.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/9f6c5a92-7ad8-41c5-aa9d-1b586bdda58c.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Homo Superior",
+      "description": "As Magneto, assist Mutant allies 10 times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/23131806-f31b-45a5-96f4-ac2d9db3fd24.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "No More Mutants",
+      "description": "As Scarlet Witch, take down Mutant enemies 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/d304a679-6457-4bd9-8aa6-906d74ba3fd7.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Divine Justice",
+      "description": "As Thor, strike down 4 enemies with a single use of God of Thunder.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/12afe8e2-aee5-4b15-bcb2-867b60356959.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Arm Race",
+      "description": "As Winter Soldier, land 3 KOs with a single use of Kraken Impact.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/ffc8c44a-3615-4149-a1b9-c71883e65ffd.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Watch Your Step!",
+      "description": "As Peni Parker, blast 3 enemies with a single use of Arachno-Mine.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/f6530a17-5508-4b0c-b905-4622923a6342.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Vengeance for the Milano!",
+      "description": "As Star-Lord, land 10 KOs with assists from the Guardians of the Galaxy.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/57671ce2-fbdc-4604-b977-50f855192ff3.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Aquatic Assault",
+      "description": "As Namor, summon Monstro Spawn to land 10 KOs in a single game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/21ac5502-fd75-46c7-853a-b273edbf389b.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Family Ties",
+      "description": "As Adam Warlock, forge a soul bond with 3 allies from the Guardians of the Galaxy.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/580d3ebe-3448-42ff-b058-323551d7b10d.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Snack Attack!",
+      "description": "As Jeff the Land Shark, swallow 4 enemies with a single use of It's Jeff!",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/620e83d2-9359-4d48-b04f-86ab2352bc4f.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Way of the Butterfly",
+      "description": "As Psylocke, contest the mission area for 60 seconds in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/128cff9c-5e51-4637-a2bf-4b8fd58f0743.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Rage Uncaged",
+      "description": "As Wolverine, land 3 KOs with a single use of Last Stand.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/e095d146-d549-4c0a-89a6-29c2c025be3d.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Might of Fuxi",
+      "description": "As Iron Fist, land 3 KOs with a single use of Living Chi.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44165_00/004e62f0-6302-48ac-bc29-98a0ae7a3971.png"
+    }
+  ]
+}

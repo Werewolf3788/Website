@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "game": "FIFA 23 Trophies",
+  "gameId": "fifa23trophies",
+  "commId": "NPWR28403_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR28403_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/8eda0c07-7ba3-4ea9-9445-6450608f29ec.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Accolade Collector",
+      "description": "Unlock all other trophies (excluding additional content trophies)",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/491daeef-6b37-46d6-8a59-84950718ddc7.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Volta's best",
+      "description": "Reach 90 OVR with your Avatar in VOLTA FOOTBALL",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/2591fac7-6c96-4be5-9ca6-51035411dad1.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Teamwork works",
+      "description": "Win a VOLTA SQUADS match with 3 friends",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/4a947e77-d4bb-42e2-8dbf-f310f3210c71.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Fresh Fit",
+      "description": "Change an item in the \"Outfits\" tab",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/68beaabd-bf8e-4e81-a584-02ba30ae3c2e.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Full wardrobe",
+      "description": "Unlock 50 different vanity items",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/e5b53c99-1cae-47e7-8236-d2fb7f751a6a.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Shop till you drop",
+      "description": "Purchase an item from the VOLTA Shop using VOLTA Coins",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/b475d72b-be93-4d0c-be66-fed05b908498.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "On the way up",
+      "description": "Reach Level 7 in a Season in VOLTA FOOTBALL or Pro Clubs",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/fd95656e-f525-474f-994f-89f520b2951b.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Sharing is Caring",
+      "description": "Purchase a shareable item in the VOLTA Shop",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/8cb56683-cd73-4bb6-8087-9e76c6d429e1.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Dead-ball specialist",
+      "description": "Score a goal from a Free Kick",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/8c7ff8c1-c698-4b37-8b78-2e3a55bac300.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Intuition and Execution",
+      "description": "Win a penalty shoot-out without missing",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/b22253db-114a-4d6f-a595-9aea13f1503f.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Training Addict",
+      "description": "Complete all Main Menu Skill Games",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/695b86e9-8261-4518-ac34-a181ed5280b3.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Power Shot",
+      "description": "Score a goal using the power shot mechanic",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/04caefbc-44cb-4b5a-a68f-a0c60666f2cb.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Bring it on",
+      "description": "Play/Win a match with the competitive settings turned on during any offline mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/347f981b-392a-4919-b6ed-619aa49b563b.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Squad Building Connoisseur",
+      "description": "Complete 10 Squad Building Challenges in FIFA Ultimate Team",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/33bdaca0-e4d2-4757-a676-a06d38b05218.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "The Winning Formula",
+      "description": "Build a squad with 33 Chemistry Points in FIFA Ultimate Team",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/dec2d3d6-fe3c-4565-bf65-bc1ad3f62ab0.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Tactical Tinkerer",
+      "description": "Create your own custom tactic in FIFA Ultimate Team",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/48f91a1c-60c5-468e-b277-8a672068b8a7.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Safe House",
+      "description": "Play a game using any House Rule in FUT Friendlies",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/219775e5-4610-4ef5-8cca-0e5a189280f8.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Parking the Bus",
+      "description": "Keep 10 clean sheets in FUT Squad Battles",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/c5e39039-5bbc-46d7-aada-c9e5fcb8d0f3.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "In Cahoots",
+      "description": "Win 10 Co-Op games with online friends in FUT Squad Battles or FUT Division Rivals",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/ecbe0a5c-00eb-4a6b-91da-4702cdae8114.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "A Moment of Your Time",
+      "description": "Complete 1 FUT Moment",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/92046fd8-154b-450e-bca6-32922353116e.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Momentous Achievement",
+      "description": "Earn 100 Stars in FUT Moments",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/d273338f-beb8-4ada-968b-cde9e3aaa3a8.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "I Played Them All",
+      "description": "Reach Milestone 3 in a FUT Division Rivals Season",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/484baac9-b5d1-407d-abe8-94afdd5e68e0.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Let the Games Begin",
+      "description": "Earn enough FUT Champions Qualification Points to qualify for FUT Champions Play-Offs",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/e5cc3b84-19d4-4403-b080-dd690d977e59.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Tune Your Club",
+      "description": "Play at least a match with 3 different goal songs in FIFA Ultimate Team",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/91b950b4-484a-4884-aa48-d9cb1e621b52.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "The Chosen One",
+      "description": "Reach 200 club appearances with a player in FIFA Ultimate Team",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/ec3614b0-9ffa-470c-bbaf-a102ab6d131a.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Becoming Unplayable",
+      "description": "Unlock all the traits within a skill-tree in Pro Clubs",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/c0de1e10-7cc9-45c2-beea-60e334fa1dab.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "First of Many",
+      "description": "Complete and win your first Pro Club Seasons league match",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/e08aba23-b1f8-44ff-8bab-9770d203703d.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Full-House",
+      "description": "Play and Complete a Cup House Rules Match in Pro Clubs",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/3f2adc31-6ee7-4eae-b5d5-459a3d478455.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Specialist",
+      "description": "Unlock an Archetype in Pro Clubs",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/730e0b1c-1e2e-4617-83bb-12f92cc9f5d1.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Make the Grade",
+      "description": "Receive an A grade in a Pro Clubs Skill Game",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/1df2b4da-30d5-4470-b28d-1558dd51d80a.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Dazzling Personality",
+      "description": "Have a personality trait being over 75% dominant",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/6f614d69-b92a-46d3-8dc1-7fc41709a682.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Balanced Path",
+      "description": "Reach 40% Personality Points in two personalities of your choice",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/1ac4633e-e18a-446a-8c28-c2512bdf923c.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Girl Power",
+      "description": "Win a tournament with a team from a women's league",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/b5ba3afc-f9f7-4614-b96c-326b27b3e2d9.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Multitasking",
+      "description": "Complete 10 or more activities during a season",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/248a44c1-1a56-4fa2-bd20-1c0b70de86ea.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Life-Like",
+      "description": "Complete a season with a real manager and his original team",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/c93abaff-4011-4da2-9766-367c58b93f62.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "High Grades",
+      "description": "Get an \"A\" rating for a transfer negotiation",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/917ea474-bd0b-4fd8-bb8c-c36a61e2e155.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Aiming High",
+      "description": "Complete 10 enhanced objectives across all matches",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/956c4612-c69a-46f0-9599-67301bf7e3bc.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "European Legend",
+      "description": "Win the UEFA Champions League Final",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/1d6e1623-98f2-4392-bebb-78ace86092f2.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Best of Five",
+      "description": "Play 5 H2H matches with a friend in Kick Off",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/faf48b23-b14c-4ab1-8697-8c059916db74.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Football is Everything",
+      "description": "Play a women's football match",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28403_00/fa45c593-568d-4335-842a-a4b51a3f69d3.png"
+    }
+  ]
+}

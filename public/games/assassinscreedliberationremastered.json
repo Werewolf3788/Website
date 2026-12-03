@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® Liberation Remastered",
+  "gameId": "assassinscreedliberationremastered",
+  "commId": "NPWR16633_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR16633_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/D5DC222FB18539383BA022A52E993EB0CDF05920.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Julius Caesar",
+      "description": "Earn every Trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/BAF443C314D4A4407D21E80385D4B69A90EED95D.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Sequence 1",
+      "description": "Complete Sequence 1.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/60C76EE6A3C99169B6F3CFAFBD7C815E18ADC3B5.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Sequence 2",
+      "description": "Complete Sequence 2.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/A730868F2D767C50AB97644A4180705CED8E6913.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Sequence 4",
+      "description": "Complete Sequence 4.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/723D71AC39FD133EA2E17D5EF87DACDFC9972D47.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Sequence 6",
+      "description": "Complete Sequence 6.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/DAC9E400F1D0138FC5B9535D431F4B94AC73EBA8.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Sequence 8",
+      "description": "Complete Sequence 8.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/990081F0E073CF97DDE3D061B2578679CEF95FA3.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Complete Aveline's Story",
+      "description": "Complete the game (fake ending).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/A8B4AB74D571633A88543D7F54A4EB346526E459.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "The Truth",
+      "description": "Kill all Citizen E and experience the true ending.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/8A74043BFD05D191C46E7044CBC5ECFA044CC294.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Complete all Mission Constraints",
+      "description": "Achieve 100% Synchronization in all Sequences.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/FE68976BE59F13F8526E46F16A61F83341512A38.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Human Shields",
+      "description": "Block 10 shots or firing lines with a human shield.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/A38B98AF4527E4DD6350EBA20C8F1A96B98A1FAD.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Collector",
+      "description": "Collect all diary pages, alligator eggs, Mayan statuettes, and mushrooms.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/3CE50BC7E0D18E684762DC7C16854A0291944744.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Persona Collector",
+      "description": "Collect every persona-specific collectible.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/447B28773B018BCE1324EEBA5F37B447CF30C19C.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Machete",
+      "description": "Kill 5 guards in 15 seconds using only the Sugarcane Machete (without using the Chain Kill).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/9200E204B0382A5F42CE0A40041121D3B9D4712D.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Survivor",
+      "description": "Survive 10 animal encounters.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/A3112DF773F49CBB88092D76A876FB3480B6E41E.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Shipmaster",
+      "description": "Buy the maximum number of ships (8).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/7620D817DC218CE6AACE18554C8AFCFC91D95F64.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Swamp Queen",
+      "description": "Tree run for 10 branches without touching the ground.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/B81B088E9FCF19F0924E4EEB056CEA47397054C6.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Death by Poison",
+      "description": "Kill an enemy with a poison dart.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/38B5249ADFFD9048E14F41E8CDB6B23501601158.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Secret Lives",
+      "description": "Complete all persona-specific side missions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/F6A09C5EB54B3CC96338D4A063324732270422C2.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Umbrella",
+      "description": "Kill 25 enemies with the Parasol Gun.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/CF0AAF8B2FF21B40CE67A7A061BE03F2AD886FBF.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "My 1st Dressing Chamber",
+      "description": "Buy your 1st Dressing Chamber.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/767E068652D0C886B62B0CE9ABF70D949D47F548.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Buy All Dressing Chambers",
+      "description": "Buy every Dressing Chamber.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/B0DCD1974283AB5C70687CFE793DF70EB8E5261A.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Thief",
+      "description": "Pickpocket 5000 écu.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/979B129B31FB4D1A6B20AD50377BA1ECA4DA8635.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Hangman",
+      "description": "Perform 10 predator moves using the Whip.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/D9A0DAAEC2245275153C23A3C45B4D95FAE6B5A1.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "One Watch is not Enough",
+      "description": "Collect all the pocket watches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/E34C940318CFA64C2111302F91B046FACD98BEC6.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Poison",
+      "description": "Use berserk poison to force an enemy to kill 5 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/34460353E30460372B61718DBDF618E8C618AA0B.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "RHP Master",
+      "description": "Synchronize all viewpoints.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/37C6A032E0B97C8D1B5AEDA5E1D73B106F95A7AC.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Business Woman",
+      "description": "Complete every Business Rivals mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/4A1EC9264F0CD1C2BF6A1FDD46AC5E1B63C76D59.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Ship Crew",
+      "description": "Complete every Ship Crew mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/A1CB3D4BD52D86A0123FF11625E08DA9F1987901.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Bayou Fever",
+      "description": "Complete every Bayou Fever mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/8609A939EA3C98720AC341C89C3A66A5F0E2389E.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Liberation",
+      "description": "Complete every Free Slaves mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/9000B272E49637D1442542B6A7626969BB6381CA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Predator",
+      "description": "Kill an enemy from a tree, with the blowpipe, while using eagle vision.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16633_00_00A31AE68788AAB69A7FFED0B33EA1D4785CF4A065/0A8B0C35901201B9A6C7905BA2AF198B68924FCA.PNG"
+    }
+  ]
+}

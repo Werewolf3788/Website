@@ -1,0 +1,719 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® Odyssey",
+  "gameId": "assassinscreedodyssey",
+  "commId": "NPWR13822_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR13822_00",
+      "titleId": "CUSA09311_00",
+      "conceptId": 229601
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA09303_00/3/i_d6b485c473b4b3d739197a5f020aeb7428f69d6c29e0dda514f6db41916dc3b6/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Epic Cycle",
+      "description": "Earn every trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/B5B878FE7C5CBEE4A4139DD84633B106B105EF85.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "This is Sparta!",
+      "description": "Complete the Battle of 300.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/4A3C36EBE6C1854AA323054BCFAD74DC35A1E8AA.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "An Odyssey in the Making",
+      "description": "Complete Episode 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/01201C79A470ABD1098F2B97659CD4D09B0D6A2D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Past Mistakes",
+      "description": "Complete Episode 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/BAC48203F70EF9703D7CA688CE740FE08EA6E8DE.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Evil Unearthed",
+      "description": "Complete Episode 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/CBC2F28F0E8492C6F2B098230FAD6384BE4E4797.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "The Bright Minds",
+      "description": "Complete Episode 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/327C624CD277EEE3D1857FF9888D8558BECC93C5.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "From the Ashes",
+      "description": "Complete Episode 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/048D6C1E88ABB1F1ADD19518D601BF9AE32E98B8.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Democracy Falls",
+      "description": "Complete Episode 6.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/ABE1BB368849685EF3E420B70346081B91AD23FD.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Legend in the Making",
+      "description": "Complete Episode 7.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/C37310EEA0FF80F0BCE90A36965A1D8C826A60E4.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Taking Back Athens",
+      "description": "Complete Episode 8.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/DA784EAF85B12BFEBEF3ADB376DE016310B75B55.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Odyssey's End",
+      "description": "Complete Episode 9 + Epilogue.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/5F71E90B1C46998E52792CEEE08D54E59BFA9576.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Child of Poseidon",
+      "description": "Complete all underwater location objectives.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/8E6FEF81862096398743630491F7A9F5FEB37349.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Make It Your Own",
+      "description": "Engrave your first item.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/6B1BA4B4052E3F63840648E927029E713DE5C99E.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "You Work for Me Now",
+      "description": "Recruit and assign a Legendary NPC for your ship.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/F1B5B26E376D6EDE5AFA0DE01B83D549F2C80072.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Shiny!",
+      "description": "Acquire and equip your first Legendary item.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/B2EE087DAE4A77345EB9101CDD397B829A5DD00B.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "I am Legend",
+      "description": "Equip 1 Legendary melee weapon and 5 Legendary armor pieces.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/E4CF402924FF2E4F0F5C2B295B57D70E09D98ED2.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Are You Not Entertained?",
+      "description": "Become Champion of the Arena.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/67C58BF98468DDA3127FE27F3BAF23CE662CBDC8.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Demigod",
+      "description": "Reach Level 50.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/54B1FE2AAC070ED6F42DB1E63C20312DECDC54CF.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Godly Power",
+      "description": "Acquire a Tier 3 active Ability.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/4147D4521479C7A6BBDC353411DC579C18BB170C.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Legacy Restored",
+      "description": "Upgrade your Spear to Tier 6.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/3CFFCB3DF3BC9480CF14B676ACBB0B37241F331A.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Top of the Food Chain",
+      "description": "Become the first Mercenary.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/5D474BB6100BE3632A23EA807B8AC107FFA31CD3.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "The Cult Unmasked",
+      "description": "Defeat all the Cultists of Kosmos.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/227DE62BA3AA54F420A6925774839E49737BF97C.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Stink Eye",
+      "description": "Recover the Cyclops's eye from a goat on Kephallonia.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/1AA3EE57652980FC9C5C698685E50201BC461684.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Hermes's Homie",
+      "description": "Unveil all sub-regions of Greece.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/C1C30480855A9ADD10A024040666450C90110135.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "In Perseus's Image",
+      "description": "Defeat Medusa.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/4BE1E3B8B66330ADFB861413F7936E7ABC0A4313.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "A-maze-ing Victory!",
+      "description": "Defeat the Minotaur.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/6F01895141A0E90EDC934FA4347990F53867D886.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Eye on the Prize",
+      "description": "Defeat the Cyclops.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/ADAF764C73A5E654D3E489088F56445C70C57F16.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Riddle Me This",
+      "description": "Outwit the Sphinx.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/969F6ACD830E9FDF163F252E55E8F85BB140942D.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Lord of the Seas",
+      "description": "Upgrade the Adrestia to Legendary Status.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/C3B86CD1DEF52EF2C0DE76250A1A1952B4BCD003.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "The Argonauts",
+      "description": "Fully crew the Adrestia with Legendary Lieutenants.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/62B0ABE8584FB4212560B2A0D454ACC33CE361D4.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Master of the Hunt",
+      "description": "Complete the Daughters of Artemis questline.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/220141095CF418556304E7A0BD938C0887B6C029.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Everybody Benefits",
+      "description": "Complete Markos's questline.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/F0F2BC1F92FC4A81FEA8796D463A462987A1BF00.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Trust Me, I'm a Doctor",
+      "description": "Complete the Hippokrates questline.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/070E2D5A6701F74D5CC1551397B2A0C8B1EBA514.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "A Pirate's Life for Me",
+      "description": "Complete Xenia's questline.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/FE25C46D956407DC0E83A71C743BCB36CC8F02D6.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Going For Gold",
+      "description": "Complete the Olympic questline.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/E6F6E49BD766F9C771D74DD322B77EBC8581395B.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Scourge of the Aegean",
+      "description": "Sink your first Epic Ship.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/6160F263B9A256A4E2376D56B83ACB92FFFC70C9.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Blood Sport",
+      "description": "Defeat a Mercenary in the Arena.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/50559F9B1E342FAA32810F4CFEBFC6C68A778266.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Harder, Better, Faster, Stronger",
+      "description": "Upgrade the Adrestia for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/1D3191BABD1D9FC5A660304C93EADF4457EDD748.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Fashion's Creed",
+      "description": "Equip a Legendary Armor set.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/094C961EBFDE70B6EA61664C410FE0E452E0B3AB.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Aphrodite's Embrace",
+      "description": "Spend the night with another character.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/BD769915762280E5519F832DF23301B98B05C548.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "One Head Down…",
+      "description": "Defeat a full cluster of Cultists of Kosmos.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/B8C6BED0214EEE4000376012C738DADFA0662CC6.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Birthright",
+      "description": "Discover Atlantis and speak with Pythagoras.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/8DEB1DE5492784C21F544818B6D279BF2CF4CC1C.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Ramming Speed",
+      "description": "Cleave a ship in half.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/3429C9BA646BE2BF231D3BC7D5603A45A579E381.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "I Have the Power",
+      "description": "Perform an Overpower Attack with every weapon type.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/45A9F79AC30CD9B790E30570BACB0F1C16125EDE.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "War Master",
+      "description": "Kill the Leader of any Region with Low Resources, other than Megaris.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/06C1AED493CD76683B18FD0F2383C36151C9E800.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Misthios in Training",
+      "description": "Complete 20 Bounties, War Contracts, or Naval Quests from Message Boards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/8A0CF302425CCC7916092D3182F0A42B7FB5A23E.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Island Hopper",
+      "description": "Complete 20 Quests on Pephka, Obsidian and Abantis islands.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/8796C6659E378C4BA7B5C297301BE2B88559F8B6.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Infamous",
+      "description": "Raise your Bounty to the maximum level.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/2C779BD822F234D3ECAEEE4A5AF3668C4DDCA63C.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Hero for Hire",
+      "description": "Win your first on land conquest battle in any region (excluding Megaris in Hero's Journey).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/E304EBBE36E9A6BC28D96AE9F43B9643F3C24E7A.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Wrath of the Amazons",
+      "description": "Cleave a ship while having an all-women crew.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/410A5ADBEEFF9B384750312611BDB8886E3776F0.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "The Midas Touch",
+      "description": "Engrave a Legendary Item with a Legendary Effect.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/FE691ABA24A51463DE78CFE283FBB7BBCAD26830.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "The Show Must Go On",
+      "description": "Complete The Show Must Go On.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/46E0C65854C76F5B97A74FCE5A2DE49171D076A4.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 52,
+      "name": "Lightning Rod",
+      "description": "Defeat Steropes the Lightning Bringer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/B38289F08889C6DF4A25B4F63CEA894400740C79.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 53,
+      "name": "Divine Intervention",
+      "description": "Complete Divine Intervention.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/E43D794846311481753F80675956A8790D570483.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 54,
+      "name": "Volcanic Sunscreen",
+      "description": "Defeat Arges the Bright One",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/1B70541A23B996296CFB005F89ED28DDA4535716.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 55,
+      "name": "The Image of Faith",
+      "description": "Complete The Image of Faith.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/F2FD39AB21FF1889CD99279FAA38C55032B19992.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 56,
+      "name": "The Daughters of Lalaia",
+      "description": "Complete The Daughters of Lalaia.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/2657A409074EC63207D110A4A1D8DC80AA6E35FF.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 57,
+      "name": "A Poet's Legacy",
+      "description": "Complete A Poet's Legacy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/1358EB4996533D8D05A5B3BF27BFD983EC1F98A2.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 58,
+      "name": "A Brother's Seduction",
+      "description": "Complete A Brother's Seduction",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/A6D95501AB05D28D9E7248735D3267335E2B7501.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 59,
+      "name": "A Friend Worth Dying For",
+      "description": "Complete A Friend Worth Dying For",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/9F539938602DD077A26FEF76759BB11D5EA667A6.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 60,
+      "name": "The Heir of Memories",
+      "description": "Complete The Heir of Memories",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/3F792C6F08A96D5DEF4C87EDFEA467F8228E8B55.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 61,
+      "name": "One Really, Really Bad Day",
+      "description": "Complete One Really, Really Bad Day",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/74DB0F05F04FD8C6AA62AF00B4ED2BC37CBCE795.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 62,
+      "name": "Every Story Has an Ending",
+      "description": "Complete Every Story Has an Ending",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/1D2256EACBA215F474157CBEB528BF51406471B6.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 63,
+      "name": "Old Flames Burn Brighter",
+      "description": "Complete Old Flames Burn Brighter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/E4CA28B6E59A65FD87846074E01E7638E0C89CFE.PNG",
+      "dlcGroup": "Assassin's Creed® Odyssey: Additional Feats"
+    },
+    {
+      "trophyId": 64,
+      "name": "Lone Lion",
+      "description": "Kill the Makedonian lion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/53D0C1BBA0552F8192964F4F494BF47E4E7FB2A9.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 1"
+    },
+    {
+      "trophyId": 65,
+      "name": "Without a Trace",
+      "description": "Kill 10 enemies using the Death Veil ability.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/DA590CDF54851CFE4748E52EAAAE9D333A304728.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 1"
+    },
+    {
+      "trophyId": 66,
+      "name": "The Start of a Legacy",
+      "description": "Discover the truth about Darius's past.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/9A1EEED5246BE9D0A870AF465D11399F57FEDD02.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 1"
+    },
+    {
+      "trophyId": 67,
+      "name": "Breaking the Limit",
+      "description": "Land a Rush Assassinate that chains 4 times with the Pride of the Lion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/BA84866AEB6FDE22BBE4D4A07B94040D31149D9D.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 1"
+    },
+    {
+      "trophyId": 68,
+      "name": "Predator and Prey",
+      "description": "Kill all of the Ancients in the Order of the Hunters in Makedonia.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/C531BE87DCC2A4BBDABE380475262942B8F12063.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 1"
+    },
+    {
+      "trophyId": 69,
+      "name": "Rain of Arrows",
+      "description": "Kill 10 enemies using the Rapid Fire ability.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/6E3EF7647417C9D26259DCFA46C0B559277B0F32.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 2"
+    },
+    {
+      "trophyId": 70,
+      "name": "Fire on Water",
+      "description": "Set 10 enemy ships on fire.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/2F0C27B1CE741CB56344AA5C6C628E91E22AED52.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 2"
+    },
+    {
+      "trophyId": 71,
+      "name": "Parry to Carry",
+      "description": "Heal by parrying 10 times with the Judgment of the Lion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/0864A3BD091BBFA9C3695CECAD406C2E4FDDC96E.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 2"
+    },
+    {
+      "trophyId": 72,
+      "name": "Blood of Leonidas",
+      "description": "Continue the bloodline.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/F6423805202FA4D4BF2FE5B176BF149F80A726A7.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 2"
+    },
+    {
+      "trophyId": 73,
+      "name": "Stormculler",
+      "description": "Kill all of the Ancients in the Order of the Storm in Achaia.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/B8A66C0B07B0C08E80FDBB69412E9B5A507784B0.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 2"
+    },
+    {
+      "trophyId": 74,
+      "name": "Seeing Red",
+      "description": "Kill 10 enemies using the Fury of the Bloodline Ability.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/BD0CDF285A5A7CF217DA1C3D442606A5B43537FA.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 3"
+    },
+    {
+      "trophyId": 75,
+      "name": "Bittersweet Beginnings",
+      "description": "Secure your bloodline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/402947A4E5AC79861BF95AA7F435C22AF79863CF.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 3"
+    },
+    {
+      "trophyId": 76,
+      "name": "Surgical Sniper",
+      "description": "Heal by getting 10 headshot kills while you have the Golden Harbinger equipped.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/4E2E42EBB3140D0AE27BADBFAAD548DF13060F75.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 3"
+    },
+    {
+      "trophyId": 77,
+      "name": "Kingmaker",
+      "description": "Acquire the Sword of Kings",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/6E77F9776FEFD068BA866B273ADDB5090A804BBC.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 3"
+    },
+    {
+      "trophyId": 78,
+      "name": "For Love of Persia",
+      "description": "Kill all the Ancients in the Order of Dominion in Messenia",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/03D598349111E4B2648886C6842DF2C87FC34138.PNG",
+      "dlcGroup": "Legacy of the First Blade: Episode 3"
+    },
+    {
+      "trophyId": 79,
+      "name": "No More Rulers",
+      "description": "Kill all Overseers in Elysium.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/8757C3B159F3F66CFC1CF5D9F5E260D599AD3EE9.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 1"
+    },
+    {
+      "trophyId": 80,
+      "name": "In the Face of the Gods",
+      "description": "Remember who you are.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/C49A0D09A2264C5FC535D4DE4DA4A0D5D8915942.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 1"
+    },
+    {
+      "trophyId": 81,
+      "name": "Blasphemer",
+      "description": "Destroy all of the Marble Maiden Tributes.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/51B6F9B6B4E82D605644A640F9608F66349843E5.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 1"
+    },
+    {
+      "trophyId": 82,
+      "name": "Gathering Strength",
+      "description": "Collect all the Keeper's Insights in Episode 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/8A6648D74CCBEE9B7D7F29E667945A32CBCF930B.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 1"
+    },
+    {
+      "trophyId": 83,
+      "name": "The Conqueror",
+      "description": "Win the conquest of Elysium with freed humans from the 3 main regions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/D0BD9908E2AA003566B808958CAC6BA89EF6EA87.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 1"
+    },
+    {
+      "trophyId": 84,
+      "name": "Bad Dog!",
+      "description": "Defeat Cerberos.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/10035FF5364F5999A860B18DFEF3283C0FEA8E94.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 2"
+    },
+    {
+      "trophyId": 85,
+      "name": "Guardian of the Underworld",
+      "description": "Close all Tartaros Rifts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/23D704149FEE143853534C5815048D3416DDD0C1.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 2"
+    },
+    {
+      "trophyId": 86,
+      "name": "The One",
+      "description": "Defeat all of the Fallen.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/02591C161488E843E13AAC1E2A90FB33AA6105C0.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 2"
+    },
+    {
+      "trophyId": 87,
+      "name": "Gathering More Strength",
+      "description": "Collect all the Keeper's Insights in Episode 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/DE25428FD3FE54A77878D2855CB89FFEE2C21D62.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 2"
+    },
+    {
+      "trophyId": 88,
+      "name": "A True Ruler",
+      "description": "Dethrone the king.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/5011566AFB365E8382FDC8F6A1294758362674E9.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 2"
+    },
+    {
+      "trophyId": 89,
+      "name": "Your Own Medicine",
+      "description": "Kill 10 Isu Soldiers with the Blessing of Kronos enhancement.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/97463FA3980E2FDA794D48DD9FDB6809BD3240BD.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 3"
+    },
+    {
+      "trophyId": 90,
+      "name": "Isu Bloodline",
+      "description": "Completely fill the Knowledge Sequence.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/488921CE6A9C42CB88117369E707388E96386209.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 3"
+    },
+    {
+      "trophyId": 91,
+      "name": "Hephaistos's Apprentice",
+      "description": "Forge the 3 Legendary Weapons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/AED08AA7E9C3D80074CD6B559DA9D6247CA9E0D6.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 3"
+    },
+    {
+      "trophyId": 92,
+      "name": "Gathering Full Strength",
+      "description": "Collect all the Keeper's Insights in Episode 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/790F8E9643540D0417E31F1FA168AB96F176C9F5.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 3"
+    },
+    {
+      "trophyId": 93,
+      "name": "1 Versus 100",
+      "description": "Defeat the Hekatonchires.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13822_00_00E63FD8AB71E35431D284C875D26290C020A6ED1A/1E8259EA97CD22BC6F34B57B4B62D32DD3F35CD3.PNG",
+      "dlcGroup": "The Fate of Atlantis: Episode 3"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® III Remastered",
+  "gameId": "assassinscreediiiremastered",
+  "commId": "NPWR15386_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15386_00",
+      "titleId": "CUSA11711_00",
+      "conceptId": 231856
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA11560_00/2/i_1f66fe8962ba359e0b0472732030643d8296fb427dd6b227dc67a966fab122ac/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master Assassin",
+      "description": "Get every trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/4446D90365E9D093FC07BC1B5540D3A4714E764B.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Rude Awakening",
+      "description": "Re-Enter the Animus.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/8A55383BFB92C8C3116088F4624FD281B510E059.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Daddy Dearest",
+      "description": "Complete Present - Stadium.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/E6774FDAA5BA93108C01BDBE0AE2D0C47C97B68D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Criss Cross",
+      "description": "Complete Present - Skyscraper.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/8B2C1388E0EE069450674B394B010493CE1F019A.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "The End is Nigh",
+      "description": "Complete Present - Abstergo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/009018FE4CF9047A6AFC60827E57839EA6BF2FEB.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "No Good Deed Goes Unpunished",
+      "description": "Open the Temple Door and learn Desmond's fate.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/C5D13D929052D353F87AC481CEF419BC6A7BC247.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Mystery Guest",
+      "description": "Complete Sequence 1 & 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/58A3681714AAFBE5BCF055D986431D521D21B548.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "How D'ya Like Them Apples",
+      "description": "Complete Sequence 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/CC17DA412D417EA1105CB3C8CC0AA7D700FE156A.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Heroes are Born",
+      "description": "Complete Sequence 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/C88730626EEA7F9B0A018D4A2682612C91158804.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Day the Templars Cried",
+      "description": "Complete Sequence 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/D91FF1AC0E8D85FCBBE54AD4630F60BDB9B466B2.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Tea is for Englishmen",
+      "description": "Complete Sequence 6.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/FCA0E3815EA3D38605ECC6E93FD4D4C9A2CAEAF4.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Whites of Their Eyes",
+      "description": "Complete Sequence 7.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/F542E14EB492B763D14345EC1EA6C59A56E145C7.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Caged Wolf",
+      "description": "Complete Sequence 8.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/4A9E02B23FF67EAE293B6E89EC015BB8361725EA.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Two if by Sea",
+      "description": "Complete Sequence 9.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/E230DB49CD2275B616F6E30690F12B879EA2747C.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Grim Expectations",
+      "description": "Complete Sequence 10.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/E1196D8A16A3CC98B338A1A0A421C703697B3FBB.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Difficult End",
+      "description": "Complete Sequence 11.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/1681F276F447317726220BE3DC382071BB0BD3DC.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Sum of Truth",
+      "description": "Complete Sequence 12.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/2FC513D98DF45614F01C1670A6B07A5B7BDA40AF.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Perfectionist",
+      "description": "Complete 100% of all main mission constraints.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/B7C33F1D82AE4AD1A285757612B591F33C0F606F.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "An Extraordinary Man",
+      "description": "Complete the Encyclopedia of the Common Man.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/1EB7E0B9AF709577956C3DB7171EC8C463121B67.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Patent Not Pending",
+      "description": "Craft one of Franklin's inventions to decorate your Manor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/BE939E9373E7A8A4169C7BB21244D387EE940B1A.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "House Party",
+      "description": "Recruit any of the Artisans and see them settled on the Homestead.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/1E6C9263CB96E36AC5338ACFA2535BB443B4A3FE.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "A Complete Set",
+      "description": "See all the optional characters settled at the Homestead.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/2B0A155257172A77BF2E60F4F48BA4E8AB995415.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Original Gamer",
+      "description": "Win a game of Fanorona, Morris and Bowls on the Homestead.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/6DAB3DDEE88AD1358F07EA70806C2777C4428D14.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Bring Down the House",
+      "description": "Explore Fort Wolcott.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/A04F5EAEFDF1257EED7BD2DFC922EC63A7A3146D.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Kidd Gloves",
+      "description": "Uncover the mystery of Oak Island.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/42474C83CA6AD04133CD7C8C5111F81F799DD4C2.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "All Washed Up",
+      "description": "Complete all Naval Missions aboard the Aquila.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/CB55E1022A4B188617C1DA01D4C862D52EC73954.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Entrepreneur, not Pirate!",
+      "description": "Complete all 12 Privateer Contracts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/7ED4F15B53542611C24883E9FFF04A01A8FA0B94.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Tumblehome",
+      "description": "Upgrade the Aquila.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/E96850393F1A7C732D413292F4D2F3987EE50882.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "By Invitation Only",
+      "description": "Be invited to join a Club.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/3059CD105E2BBD0459400A9528E11CD9262F225F.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "In Good Standing",
+      "description": "Complete all challenges for any of the Clubs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/1EA6E40E39BFC165FBF6D75F6582402791CDE6C5.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Man of the People",
+      "description": "Liberate all districts in Boston OR New York.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/5C742D677705F39E7BE54D51B0CBEAA3E71BDC85.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Monopoly Man",
+      "description": "Send a convoy to Boston, New York and the Frontier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/09D8870B3639136EA069D0028DB23107378DFC2D.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Blowing in the Wind",
+      "description": "Retrieve every page for one of Ben Franklin's Almanacs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/F57C5122463A24A2CFA984DCB1A2813185D43AA2.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Completionist",
+      "description": "Complete ALL progress tracker grid entries.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/964E625AD65B27C093966FCFA5705FC2E28059F2.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Multitasking",
+      "description": "Complete 50% of the Progress Tracker entries.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/456EECC92899DF6C0958AE28B489B26B0A5BB07F.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Spit Roast",
+      "description": "Perform a double assassination using a musket.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/E0668142022F1AB9A5496444FA116F93830A0D4D.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Circus Act",
+      "description": "Kill 15 guards with a single cannon shot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/65CA3F9B06BDD2A7A0C97B5649C83A2A6D4106A8.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Predator",
+      "description": "Hang 5 enemies by using rope darts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/4679824689E6409A093EF1A46C620778EAEC075F.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Prince of Thieves",
+      "description": "Loot a convoy without killing any of its guards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/DED6D6D1D26ABF6580CAFAB07E69F580BE7D707B.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Whit's fur ye'll no go by ye!",
+      "description": "Block a firing line 5 times by using a human shield.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/E46C5901B52FCCB94E358831E8642479571FB955.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Jager Bomb",
+      "description": "After becoming fully Notorious, kill 10 Jagers before losing your notoriety.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/C61E2A063FD198EC860428CBCDB77FF404AF6527.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Magna cum Laude",
+      "description": "Have a Trainee reach the Assassin Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/6FBDFA4E4DB6F2539EF87114DF7FF01E69C07682.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Coureur des Bois",
+      "description": "Exchange undamaged pelts at all different general stores.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/AB90E44AEE4D09154D4E0A5E236CD3787463D382.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Eye Witness",
+      "description": "Witness a predator killing an enemy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/F3C081F55E84EABECF9E540B16B54BF4540B3CF3.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Fin",
+      "description": "Complete each of the epilogue missions unlocked after the credits roll.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/8433A60CAD92FD99110EB585C42CD7385CE71F3D.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Uniquely Familiar",
+      "description": "Receive an unexpected gift. (TOKW: Infamy)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/EA50CEE08DA5855CF7545F87F2EF59CB1DD1AB32.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "A Wolf in Sheep's Clothing",
+      "description": "Kill 25 enemies while staying cloaked. (TOKW: Infamy)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/47953EF9E0C85A51F18BAF7C4D556FEA30C19E8C.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Frontiersman",
+      "description": "Reach 100% synchronization in the Frontier. (TOKW: Infamy)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/4B5BCB0EAF6D96040A6C1BCAE7D7CEA6D8AF974A.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "West Point Payback",
+      "description": "Defeat Benedict Arnold. (TOKW: Infamy)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/2F0BED748D54818FD2077951A31494F53B62E1EA.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Frequent Flyer",
+      "description": "Use Eagle Flight to travel 1 km. (TOKW: Betrayal)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/7B1BA3336D7A345491AEC63A0C02A0D42F57445B.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "The New Tea Party",
+      "description": "Reach 100% synchronization in Boston. (TOKW: Betrayal)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/5E31B7CCFAA1F137885F1F308E5E564E44C786A9.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Blindsided",
+      "description": "Defeat Putnam. (TOKW: Betrayal)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/6FEDE40D0559C03D14E9A2980A71B19476F5759F.PNG"
+    },
+    {
+      "trophyId": 52,
+      "name": "Aftershock",
+      "description": "Kill 125 enemies using Bear Might. (TOKW: Redemption)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/83FD17F77382712A4BA28467117A6ECFB17D82BF.PNG"
+    },
+    {
+      "trophyId": 53,
+      "name": "If I Can Make It There",
+      "description": "Reach 100% synchronization in New York. (TOKW: Redemption)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/A91B6303DFE90CF2C0A4F256162D6653E067DCCC.PNG"
+    },
+    {
+      "trophyId": 54,
+      "name": "First in the Hearts",
+      "description": "Defeat George Washington. (TOKW: Redemption)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15386_00_0064D75EBEAF65A7023B745B7AD7E2BA9558E1BDA4/8B4D8CC9FFEA05F7A83E622DC88005DD29431AFB.PNG"
+    }
+  ]
+}

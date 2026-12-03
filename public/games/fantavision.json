@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "game": "FantaVision™",
+  "gameId": "fantavision",
+  "commId": "NPWR08569_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08569_00",
+      "titleId": "CUSA01724_00",
+      "conceptId": 201538
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01949_00/1/i_4d7ac3058416e345d8bc7a6503ff90a23a092ee91fd3cb4db95c79dbdc5ded01/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Blast Off",
+      "description": "Complete the \"City Lights\" stage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/CC4D193D37D159EA53A8B50B170696C157F7E599.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Make a Wish",
+      "description": "Complete the \"Shooting Stars\" stage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/DD653D528984D25E98B6EA0718A1C371C08747A8.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Chain Prodigy",
+      "description": "Earn a chain of 30 during a 1P (Regular) game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/14F7F7C4426D7814CB82DA8380F945F347000BC6.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Where Credit's Due",
+      "description": "Watch the staff credits until the end.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/BD475A6D0023CC7B071C588043FD672F78E1F53A.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Far Out!",
+      "description": "Activate a Psychadelic effect during a replay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/F90C9ACC32DB28BF2D960FC10CA8C0A11AD5C988.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Underdog",
+      "description": "Win a versus game as Player 1 with the handicap set completely to the right.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/74C879F3DC9DE6BE5C0D33520538BA5743CDBA5A.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Back 2 Back",
+      "description": "Activate two Starmines during a 1P stage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/89C7826CCF38E41FF381701C1D628FAA35FDDF89.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "That's Mine Now!",
+      "description": "Steal an opponent's Starmine using a Reverse in a versus game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/D3AA7CB83EB982D6B456D544A07434568DDAA931.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "One Small Step",
+      "description": "Complete the \"Snow on the Moon\" stage.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/C98BF9DB85409FB866FEB50D5EDFACC5ED6020C8.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Perfection",
+      "description": "Finish a stage with 100% success.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/6BB2577C16CC0C1DF0C8EC09A668F40C283AC13F.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Another Dimension",
+      "description": "Complete the \"Beyond the Infinity\" stage.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/EEB665A9BF9D6B93AE209C3A18FEBFA42A98FBA3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Chain Onslaught",
+      "description": "Earn a chain of 150 in Chain Attack mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/1CFB6FBAF689A0273AC38A102D0C9F9506A6FE65.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Monochromatic",
+      "description": "Flash a 10+ chain of only one color, outside Chain Attack mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/F8058769395BB0DFB10F6E9483A3A089E952FD39.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "To the Victor",
+      "description": "Watch Ultra Play Movie 2.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/825E7946E79164A653BEAB46A660F2E2CF94E1B5.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Star Power",
+      "description": "Score 10,000,000 points in a 1P game.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08569_00_0081698C3829510B03EDA9BCE6D7E74EFCE40FBBCB/35B73EBB58B2C931DAA00DF304BEE9127A5DDF38.PNG"
+    }
+  ]
+}

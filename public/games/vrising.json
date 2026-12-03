@@ -1,0 +1,333 @@
+{
+  "schema_version": 1,
+  "game": "V Rising",
+  "gameId": "vrising",
+  "commId": "NPWR41946_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR41946_00",
+      "titleId": "PPSA16263_00",
+      "conceptId": 10007965
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202402/0115/9e8384d0e664e73faf8ae0e4af2d834074875d9d172b0043.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "V Risen",
+      "description": "Acquire every trophy in V Rising.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/0c0cf2f2-26a2-4251-9b24-fafab6ce5781.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Larger Pockets!",
+      "description": "Equip a bag",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/f7b111a2-658c-4e63-bae5-e55354315c04.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Symphony of the Night",
+      "description": "Interact with a music station.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/a9a44553-823a-4cb5-a539-c183cfd76bd7.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Exquisite Blood",
+      "description": "Drink blood from a 100% blood quality source.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/5ace1e1e-c8ed-423f-a1b2-7a9512c53ae2.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "A Whole New World",
+      "description": "Venture into the Farbane Woods area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/aa22bc32-d6fc-4156-9649-0b4de3e3b83b.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "A Fox in the Hen House",
+      "description": "Venture into the Dunley Farmlands area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/0b43d971-939f-4a51-8c3e-3ccd3f2fb062.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Footsteps in the Snow",
+      "description": "Venture into the Hallowed Mountains area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/b9265757-8960-4678-a3ef-29e825f83cd6.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Godless Intrusion",
+      "description": "Venture into the Silverlight area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/e745a5fc-50db-4bec-94b3-983cb3ca4182.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Forbidden Footsteps",
+      "description": "Venture into the Cursed Forest area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/2349cdff-6d52-4384-bfcd-5f0fd2e7b6b0.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Don't Drink the Water",
+      "description": "Venture into the Gloomrot South area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/bafd44f1-65f7-4d1f-9683-0a589b499aec.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "March of the Machines",
+      "description": "Venture into the Gloomrot North area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/6b6e1c04-6ca2-48ed-b3e7-bf34b27e2f71.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Forgotten Reaches",
+      "description": "Venture into the Ruins of Mortium area.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/6af4b11e-6e47-4bf6-936e-cbf74b28f966.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "A First Taste",
+      "description": "Feed from a living creature.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/49899788-f930-497f-b593-7293da6c269a.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Gone Fishing",
+      "description": "Catch a fish using a fishing rod.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/74efaa44-0a8e-4500-a043-314f82678d88.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Your number one fan",
+      "description": "Fully equip a servant.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/861b0394-7fcc-47b3-88a4-df7a2b78d181.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Blood donor",
+      "description": "Extract blood from a prisoner",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/fc7d6905-bb8b-4b98-8f1b-7023ed74cd2d.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Upon a pale horse",
+      "description": "Ride a horse.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/8a4431ea-4fae-45b1-babe-ee2d18c11116.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Vampire Rising",
+      "description": "Place a staircase.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/51778bf1-fd3c-471b-a8fe-dd5358a2f54d.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "The Allure of Coin",
+      "description": "Trade with a Shady Merchant in the Farbane Woods.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/92eb50e5-9c27-43cf-80ab-21ce488f6ccf.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "A Vampire with a Hobby",
+      "description": "Plant a seed in a planter.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/a116206d-9905-4ede-a4c1-ded39c66b89a.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Ultimate power",
+      "description": "Cast an ultimate ability.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/43b5404d-683b-4671-8bc0-304418552eb1.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "First of Many",
+      "description": "Drink the blood of a VBlood.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/06c73519-a3ee-407f-8cca-f85e98b3a0db.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Lord of the Land",
+      "description": "Place a Castle Heart and claim an unoccupied territory.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/2cf4fada-2b4e-4024-88ce-7ffa2da7ddec.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Master of Disguise",
+      "description": "Trade with a merchant as a very ordinary human.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/cf6053d3-06fd-45a9-9570-983c1e00e74a.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "It's a Tight Squeeze",
+      "description": "Use Rat Form and traverse through a small hole.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/e1f142c0-d6cb-42c3-a0e8-fc06d813ce7e.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Oh no!",
+      "description": "Eat the wrong mushroom.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/edf910f6-5984-4754-8572-1de29fe61056.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Work Smart, Not Hard",
+      "description": "Interact with a work station that has the room and floor bonus active.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/7159f64e-22b2-4f34-954c-9b633659ce0c.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "A weapon from a more civilized age",
+      "description": "Reforge a shattered weapon at the Ancestral Forge.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/e5728a2c-cd35-40b6-849a-d8b22d984cbf.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Riftslayer",
+      "description": "Participate in closing a rift to the Shadow Realm.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/c102a61d-15e9-4715-9f06-4a421beac5de.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Dressed to Impress",
+      "description": "Equip an item in a Cosmetic Slot.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/4fcb78e5-7d94-4fe3-9237-6e7d8c829805.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "To the skies",
+      "description": "Find a way to fly",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/a47d8cce-8a89-418a-b73c-8d6c69bee45f.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "A creature of many forms",
+      "description": "Use your Vampire powers to shapeshift into another form.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/8b4017cd-3dbf-44ea-a9dd-024434c4eb31.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Instant Gratification",
+      "description": "Teleport using a Vampire Waygate.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/2293e713-3680-4e30-b4f0-badfd905197c.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Every Corner of the World",
+      "description": "Venture to all major regions",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/3cde388b-b344-4d8d-9925-c5b2f7422a2d.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Complete Act 1",
+      "description": "Defeat Quincey the Bandit King and complete Act I.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/78686ad9-90b2-45ba-953f-6dd96955f21d.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Complete Act 2",
+      "description": "Defeat Octavian the Militia Leader and complete Act II.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/4103dacf-ff2e-416a-820d-5499230d413d.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Complete Act 3",
+      "description": "Defeat Cyril the Cursed Smith and complete Act III.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/eb855553-32b1-4e3b-a672-6669fc747a50.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Complete Act 4",
+      "description": "Defeat Solarus the Immaculate and complete Act IV.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/72ee420f-2aee-45a9-8023-ff73043e22de.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Collector of Forgotten Lore I",
+      "description": "Interact with a Research Desk that has all technologies unlocked.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/7ced7954-aac5-4bd4-85ac-8d47ab487dd3.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Collector of Forgotten Lore II",
+      "description": "Interact with a Study that has all technologies unlocked.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/2d5e897e-b079-40a5-a441-37fdd76662d2.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Collector of Forgotten Lore III",
+      "description": "Interact with an Anatheum that has all technologies unlocked.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/297c784a-61e2-453d-8182-fef20ec67ed5.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "A Perfect Test Subject",
+      "description": "Feed a prisoner with Irradiant Gruel and have them reach 100% blood quality as a result.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/76d84877-fcca-4daa-8a4a-10ee6feecc81.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "An Eye for Quality",
+      "description": "Successfully charm a human that has 100% blood quality.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/b8e99b80-3259-4e99-99af-5018f6287684.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Slayer of the Immortal King",
+      "description": "Defeat Dracula, The Immortal King.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/eb8fd92d-9a2b-4dd5-a665-3a7ed1590f28.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Master of All",
+      "description": "Defeat and drink the blood of every V Blood.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR41946_00/e320c1ab-d9bd-439f-acf9-a90e6575106d.png"
+    }
+  ]
+}

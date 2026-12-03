@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "game": "Far Cry® 3 Classic Edition",
+  "gameId": "farcry3classicedition",
+  "commId": "NPWR15055_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15055_00",
+      "titleId": "CUSA10357_00",
+      "conceptId": 231486
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202606/2413/d1b2bc237dc9b35e0d592a994ef8c7c3b9697680f8e410e1.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Mastered the Jungle",
+      "description": "Obtain all the Trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/93B3089EEDEC796253CB68FB905C197C92464C38.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "First Blood",
+      "description": "Escape the pirates and survive in the wilderness.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/C9AD636E6D25C15A1A37524054D47AB921B07A9D.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Magic Mushroom",
+      "description": "Return to the doctor with the cave mushrooms.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/E7FC5340EB88CC566BEF18AA914052B964A77444.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Worst Date Ever",
+      "description": "Rescue Liza from the burning building.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/C4E60A4DFA7852B1AEBCB1FADA2E224FC0673A5A.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "One of Us",
+      "description": "Complete the Rakyat initiation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/C0E1C8CF563682AEF103ADD735EFF773AEC1AF4F.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Hands Off My Stoner",
+      "description": "Rescue Oliver from the pirates.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/1B40E9F674FBBAC5224FD5D8093AD3482D29E104.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Retake Wallstreet",
+      "description": "Rescue Keith from Buck.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/B16A6DBFE4D013FF1DDDD8F196CF4661F79FBE0A.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Have I Told You?",
+      "description": "Survive the encounter with Vaas and escape.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/C699C93FA54CCBE1A8B7A676230BC206B731963C.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Taken for Granted",
+      "description": "Kill Vaas.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/5A09B295CB4953AFE6CDF36EE7EC5BC066059259.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Higher Than a Kite",
+      "description": "Use your wingsuit to reach the Southern island.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/33A605E87FD8D6357E0DB7CA03BC011372201114.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Deep Cover",
+      "description": "Complete Riley's interrogation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/6A280AED5D5D33B7A47C995092CC6B484C8122F7.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Poker Night",
+      "description": "Kill Hoyt.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/480DE3985386EF9F21E88EC5039D1CDB6746DCEF.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "What a Trip",
+      "description": "Attend the final ceremony.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/46BFCF5D531FE9A19683244EA31A155615315085.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Free Fall",
+      "description": "Freefall more than 100m and live.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/C49A9AF5CFDCB7C8AA84DED8D8392B4BFC0715EB.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Inked Up",
+      "description": "Earn 5 skill tattoos.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/4FE573B3311C55A72FDFE0B4292EE0E7CE044B0E.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Fully Inked",
+      "description": "Earn every tattoo by learning all the skills.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/419828C61544A2092C7BC7C81DA0969FFF754939.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Money to Burn",
+      "description": "Spend $5000 at the shop.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/09F90AD9724A45FCF338C02A606C8671B452B2F9.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Aftermarket Junkie",
+      "description": "Buy all attachments and paint jobs for one weapon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/E1FB4C03F8244A0E8C7236D2B4DBE72E77C50B2F.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Rebel With a Cause",
+      "description": "Liberate 3 outposts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/523AE637056D823A09322878913E77E6DE6295C9.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Island Liberator",
+      "description": "Liberate all outposts.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/E2A7A28FA35E78F42A6A21BA7222B22200455130.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Unheard",
+      "description": "Liberate an outpost without triggering an alarm.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/56A68791F0D08E120992BB5174DEC66933CC8F28.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Full Bars",
+      "description": "Activate 9 radio towers.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/BA0CF3907ABDB5AD3BDED4233B7F47E4F227762C.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Archeology 101",
+      "description": "Gather a total of 60 relics.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/9EDFE4EBA138A6FE4A909F64BC97B68A0780E269.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Dead Letters",
+      "description": "Gather all \"Letters of the Lost\".",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/532FC0F50489A71D08DB135C0F24910937EC03AE.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Memory to Spare",
+      "description": "Gather all the memory cards.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/14A6C938D5EAE1D6199F7E368B37DE882CC62326.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Jungle Journal",
+      "description": "Unlock 50 entries in the Survivor Guide.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/36F6197734DEC6F5AD96425AFF84D4C73AD46822.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Bagged and Tagged",
+      "description": "Complete a Path of the Hunter quest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/A9B163DC168CC72D9A6C6D1EB588BFF477F5F914.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Road Trip",
+      "description": "Complete a Supply Drop quest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/58E158F8A30A236318A6818E2FA22CA25B58EFC5.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "In Cold Blood",
+      "description": "Complete a WANTED Dead quest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/D388A82787A2202A478824AA99F69BE0B25CA80D.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Poker Bully",
+      "description": "Win $1500 playing poker.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/B6AF8F6BC7BA865683C099B484BD38BA11ECC01E.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Hunter Hunted",
+      "description": "Lure and kill a predator.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/0077B79D39430A614D403CAD3C1BB5E367472181.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Poacher",
+      "description": "Hunt and skin a rare animal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/C532D4A39CA5161B79DF2575532262BD2724A454.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Artsy Craftsy",
+      "description": "Craft 5 upgrades for your equipment.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/EB5A06AAD60DFF7BE5F1F3787C30D66CE1C4D5EA.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Needle Exchange",
+      "description": "Craft 25 syringes.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/6941FD08F2F16E220DBA7F2240DD6676041B6CD3.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "The Good Stuff",
+      "description": "Craft a special syringe.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/72975DA89E272DB81130C69FE666FE15F1E6F3AA.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Say Hi to the Internet",
+      "description": "Find the lost Hollywood star.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/13E5BE75CA60050EB0932272DCDB7CABF2499B2F.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Heartless Pyro",
+      "description": "Kill 50 enemies with the flamethrower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/F417AAE44AACD313DEDDD0DF7B52E9A9982921F6.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Love the Boom",
+      "description": "Kill 4 enemies simultaneously with one explosion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/1EBB60611A3D407714847680D4439BA9ED6B612D.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Rock Always Wins",
+      "description": "Fully distract 25 enemies with rocks.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/64AD7D0011C5769B861F9A8806B170F1B0E88FEF.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Never Saw it Coming",
+      "description": "Kill an enemy with a takedown from above from a glider, zipline or parachute.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/B7AC7567B6C284B819D370F0ADB1EB9B161B8110.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Improper Use",
+      "description": "Kill an enemy with the Repair Tool.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/671D89AD347AB9D2DE90EC6B5F035AA8041A66ED.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Toxophilite",
+      "description": "Kill a target from 70m or more with the bow.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/084D8EE6B2CE19961193264FA2B040E5A6CB8C68.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Island Paparazzi",
+      "description": "Tag 25 enemies using the camera.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/1171AD5E3B2E7274C1680CE98694F36D5BAEA7CB.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Fearless or Stupid",
+      "description": "Dive more than 60m.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15055_00_00DD9DF8496BB96F23870991DFCE71EB6079372CC1/76B235D3BEED237D78DAC63E164036446959199F.PNG"
+    }
+  ]
+}

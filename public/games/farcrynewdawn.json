@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "game": "Far Cry New Dawn",
+  "gameId": "farcrynewdawn",
+  "note": "Collectibles only so far. The trophy list is filled in automatically once the PSN sync has the game.",
+  "collectibles": {
+    "treasurehunts": {
+      "quest_name": "Treasure Hunts",
+      "region": "",
+      "description": "",
+      "total": 10,
+      "items": [
+        {
+          "id": "for-whom-the-bear-tolls",
+          "name": "For Whom the Bear Tolls",
+          "region": "Hope County",
+          "location": "FANG Center (Fowler's Crypt)",
+          "guide": "Head to the church roof at the FANG Center. Shoot the bell inside the belfry to lure the hostile bear. Eliminate the bear and loot its body for Fowler's Crypt Key. Locate the ground opening southwest of the church to enter the crypt."
+        },
+        {
+          "id": "going-haywire",
+          "name": "Going Haywire",
+          "region": "Chop Shop Area",
+          "location": "Parker's Vault",
+          "guide": "Climb onto the roof of the main structure. Shoot the interior door latch through the opening in the roof. Enter through the unlocked door and clear the inner room. Flip the breaker switch to kill the live electrical current blocking the bunker hatch."
+        },
+        {
+          "id": "high-art",
+          "name": "High Art",
+          "region": "Central Hope County",
+          "location": "Atelier Zilon",
+          "guide": "Grapple to the water tower outside and zipline through the upper barn window. Crouch through the storage loft and drop down to the main floor. Turn the first hydraulic valve underneath the upper catwalk to elevate the first vehicle. Climb back up, leap across the elevated vehicle, and turn the second valve to clear the bunker door."
+        },
+        {
+          "id": "riddle-me-fish",
+          "name": "Riddle Me Fish",
+          "region": "Broken Forge Area",
+          "location": "Skylar's Riddle",
+          "guide": "Break the wooden barriers to enter the upper cabin and activate the electrical generator. Observe the exact sequence of moving fish trophies (Standard: Green, Orange, Purple, Black, Blue, Yellow / 2-4-6-1-3-5). Drop through the shed hatch into the underground chamber. Trigger the fish trophies in the matching sequence before poisonous gas causes lethal burn damage."
+        },
+        {
+          "id": "target-practice",
+          "name": "Target Practice",
+          "region": "Signal Point Area",
+          "location": "Nadine's Junkyard",
+          "guide": "Locate the barricaded hole in the junkyard and drop to the lower level. Pull the primary gear release lever to start the track machinery. Shoot all kinetic targets as they slide across both left and right tracks. Ensure both bucket counterweights drop to release the reinforced vault gate."
+        },
+        {
+          "id": "rescuers-go-under",
+          "name": "Rescuers Go Under",
+          "region": "Near Signal Point",
+          "location": "Misery Falls",
+          "guide": "Locate the climb trail starting at the base of the falls using grappling anchor points. Dive into the mountain sinkhole pool and swim underwater through the flooded tunnel. Grapple swing across the high cavern stalactites to reach the survivor ledge. Release the handbrake on the stranded vehicle or climb the ledge to access the cache."
+        },
+        {
+          "id": "light-em-up",
+          "name": "Light 'Em Up",
+          "region": "South-Central Hope County",
+          "location": "Toothchapel Church",
+          "guide": "Enter the boarded chapel through the damaged perimeter. Locate the wolverine nest high on the church rafters. Use fire (Molotov, incendiary ammo, or torch) to destroy the nest. Eliminate the agitated wolverine, retrieve the Highwaymen Shed Key, and unlock the yard bunker."
+        },
+        {
+          "id": "burning-souls",
+          "name": "Burning Souls",
+          "region": "New Eden Territory",
+          "location": "Eden's Pyre",
+          "guide": "Locate the unlit central bonfire pit before the barricaded cave entrance. Scour the abandoned settlement to locate all 5 bodies. Carry and drop each body into the central bonfire pyre. Ignite the pyre using a torch, Molotov, or flaming arrow to trigger the vault door."
+        },
+        {
+          "id": "go-with-the-flow",
+          "name": "Go With the Flow",
+          "region": "River Valley",
+          "location": "Doris's Turn",
+          "guide": "Locate the hillside cave along the river gorge and read the stash note. Follow the river current and ziplines downstream toward the falls. Locate the key caught in the stranded debris by the water's edge. Unlock the sealed drainage container stash on the bank."
+        },
+        {
+          "id": "the-best-laid-plans",
+          "name": "The Best Laid Plans",
+          "region": "Near Prosperity",
+          "location": "Channelling Substation",
+          "guide": "Read the note at the base of the collapsed railway trestle bridge. Grapple upward through the broken bridge trusses. Swing and leap across dangling railcars and support beams. Reach the final cargo car perched on the bridge edge to collect the prepper stash."
+        }
+      ]
+    }
+  },
+  "collectibles_total": 10
+}

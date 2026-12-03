@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "game": "Dungeon Defenders II",
+  "gameId": "dungeondefendersii",
+  "commId": "NPWR08449_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08449_00",
+      "titleId": "CUSA01340_00",
+      "conceptId": 201148
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01418_00/4/i_e75e739f1e0c6fa1f1991b380abd07c72aa3c7b2fff69de229319387bc811c54/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Forgot to Heal",
+      "description": "Happens to everyone once",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/A48E84E1E25E01DE572486F48F30FA0B2DA400F0.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Bomb Squad",
+      "description": "Defeat 100 Kobolds before they light their fuse",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/55BFAD05C1E185F462C4558ABDB2BD82C390A3D0.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Dig Dugged",
+      "description": "Defeat 50 Witherbeasts before they finish burrowing",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/7FC36D37618E32ED61230E1E5C87735C56DCF206.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Triggered My Trap Cart",
+      "description": "Activate 100 Environmental traps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/587EF1D2E6DE679E7686804D59FA1A3ACEFB1F7D.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Talon Guard",
+      "description": "Reach Level 25 on four heroes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/798E4C9D884858CFE066675C783C3739191288A8.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Etheria Defense Force",
+      "description": "Reach Level 50 on four heroes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/FF7BDBEECD4535826619920B5FCB6937ADE6AB7A.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Zapper",
+      "description": "Deal 5,000,000 damage with Lightning Auras",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/782293255DBFE59C5FB078474D0F7754F7701B82.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Shoots Da Fire",
+      "description": "Deal 5,000,000 damage with Flamethrower Towers",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/B13D930B43EAA17D71B9C2272A047B9330B8D54F.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Clever Girl",
+      "description": "Deal 5,000,000 damage with Explosive Traps",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/B3F3905E7ABD445A9A9CE86776236371EFE774E7.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Buster Cannon",
+      "description": "Deal 5,000,000 damage with Cannonball Towers",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/3A48657DD896831801107D722E89341272F5B756.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Defender of Etheria",
+      "description": "Defeat the Harbinger!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08449_00_00FA44F24EB88A5FFDEBF3FA1C9D5B58ABB28FF906/BE2F84E766A8CE6F6DC6C32746CBA670DD044F33.PNG"
+    }
+  ]
+}

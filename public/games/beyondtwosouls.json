@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "game": "Beyond: Two Souls™",
+  "gameId": "beyondtwosouls",
+  "commId": "NPWR06302_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR06302_00",
+      "titleId": "CUSA00495_00",
+      "conceptId": 200599
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00267_00/7/i_1256bd04612dfada764ffaef182b137b074e933ae7ea280f0d6584b5e2c8f2f9/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "BEYOND: TWO SOULS™ MASTER",
+      "description": "Collected all trophies!",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/11770D65E3BD0450B352C1447B006D60D9D979A4.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Somebody Else?",
+      "description": "Played as Aiden for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/8487E9437537C5FF7521A03116177EA9FCB98BA2.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Obedience",
+      "description": "Stopped the experiment voluntarily.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/9A11EAE9E699CABBF3E16E44579893EE64E122E9.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Teammates",
+      "description": "Did 3 mischievous things with Jodie and Aiden.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/E7E9898CC70929564753AD89AE483B5ED33F547F.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Entities Apprentice",
+      "description": "Vanquished the entities with Aiden.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/70E3EEF3DC824F0B924C048924D24C0490BD64AE.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Sorry",
+      "description": "Forgave Jodie's father.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/858F4BFD8BEBFF5E79768C614EBE055AA0D0AAB6.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Not My Father",
+      "description": "Choked Philip with Aiden.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/B2EBD4327D64D4B8F759CA4E9E50CD2B198F2ABF.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Revenge",
+      "description": "Taught 3 or more of the teens a lesson, or started the house fire, with Aiden.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/D895209888A5645A5F4BEF8C4AC21F7A07CCECB4.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Cold Blood",
+      "description": "Did not impress or scare the teens with Aiden.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/97C855D07FDFDABB8D43F28881174EE7A3662642.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Together Forever",
+      "description": "Protected Jodie from her attackers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/C25D9491BA16657CAD4F1A0034BBE40216AE024E.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Portal Shutdown",
+      "description": "Successfully shut down the condenser portal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/985C4C31CCEC6037D921999DBCE9F98D5CE8B577.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Channeling Master",
+      "description": "Channeled all dead bodies in the condenser compound.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/4FD9610B425312DF3308859463AAF782145CE57A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Perfect Soldier",
+      "description": "Completed most of the physical training successfully.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/198909C84F7668A835134A4CA94B6FDEC4CF5E7D.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Fight Apprentice",
+      "description": "Won every fight whilst taking less than 5 hits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/80AF0D149B36A4CE9EFAE7F41CAA2D555555110F.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Stealth Apprentice",
+      "description": "Completed all stealth training without being spotted.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/BE79E6666FE9A5DC5E4ABA80B91C9209DC6024F4.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Clean Job",
+      "description": "Shut down the monitor and finished the mission using only Aiden.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/5FA26EA71283E6C1CE28F3FF50601F6A9EE8C896.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Possessive Spy",
+      "description": "Finished the mission using only the Sheik.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/862CEFDD332488FDE3A0ABC3F55922D4503F3B0F.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Perfect Lover",
+      "description": "Cooked a meal, cleaned the apartment, took a shower, wore the elegant dress and put on some music.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/3E43D05C908A7C7A65192906029F63CA04145ECA.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Casual Girl",
+      "description": "Ordered a pizza, watched some TV and wore something casual.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/F856E53C2A145D4C5B7127B270A451CC07B10D0D.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "In Love with Ryan",
+      "description": "Slept with Ryan.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/C9C351120C2347F05FED3BC561119D6B5C929BE3.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Stealth Master",
+      "description": "Made it to the cathedral without being spotted.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/7E7D94F03BAEC20D8E11FFB19CE822175C6B5934.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Catch Me if You Can",
+      "description": "Escaped the train without being arrested.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/611F5B0CB9871338746533957F67346F856E1DCB.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Aiden's Apocalypse",
+      "description": "Destroyed the gas station, the church, the gun store and the helicopter.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/781754881A4851B69A359696CD0237F7F98E1678.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Houdini",
+      "description": "Got arrested three times and escaped each time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/89B2AC51BFFE5933C46133ABD1C70FC1E6BF9B98.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Money to Eat",
+      "description": "Earned enough money to have some chocolate during dinner.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/5F2F2472327A89880EB9E4307F679B054019A340.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Smart Thief",
+      "description": "Deactivated the supermarket's camera.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/7E6ECBFAEC85AA8769776CEF9242C7C1E7887C9C.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Miracles",
+      "description": "Looked after Tuesday's baby, healed Jimmy and channeled Stan.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/3126641A08702DF16477C4F74FECB891A47A6C7B.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Medicine Girl",
+      "description": "Successfully performed the entire ritual.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/B76FF426F2D2874698CDEF3730401BB5401D5184.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Not Just Sand",
+      "description": "Ran from the sandstorm and took less than 3 hits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/127A12518DDF6758DF8D3FD4AE655CDC4CE3795B.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Eye for an Eye",
+      "description": "Didn't speak during the interrogation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/B6CA7012480E1E2D774C76E6094F2FD52140E1C9.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Agent 894732",
+      "description": "Told the truth during the interrogation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/03C2FD85956E91264C57BB415A6477F6A14F7049.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Almost Too Easy",
+      "description": "Went to the containment shield with the General.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/57A3C7A898F304744BCEABE26B194DFD62C46AA8.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Chose Afterlife",
+      "description": "Entered the Infraworld.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/00C0D37AE1D7F289A0DAEF8A857145A59CB9728F.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Chose Life",
+      "description": "Stayed in reality.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/9AEA5C824FF0E5D6EDF965D996540D427E84573A.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Convince Dawkins",
+      "description": "Helped Dawkins see the truth.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/CDE4B4D4DFD3C87FC8E933E6F3533D67DADB2AE5.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Black Sun Down",
+      "description": "Deactivated the Black Sun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/D6B015A43D7182C18BB32E09469A25CDF9504CF5.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Two Souls",
+      "description": "Launched a scene in Duo mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/B9507F17007BDEA567109EBD835F8E45A88DDD01.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "The End",
+      "description": "One possible reality has been uncovered...",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/A4C3A73C47C3A553622755FBC7A3231ECD183E90.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Uncontrollable",
+      "description": "Took every opportunity to be evil as Aiden.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/DFC3D7ED5448443C541AC00A81D8D9E64EA9CF3E.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Never Alone",
+      "description": "Started at least one romance.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/76B9AA3FBCE5E9F2244E62421FB5CDD300E21E58.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Entities Master",
+      "description": "Was victorious in every battle with the evil entities.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/183ABABFE95D6AB975789E858C4A3AC460F63BB3.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "A Better World",
+      "description": "Let every possible character die and chose to go with them to the Infraworld.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/1557D0AAEDACCC488C06EC0176B4BE59B5453447.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Explorer",
+      "description": "Found all the bonuses.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/4A9CE048264B852FF49E82471456791E0CBF68CC.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Together Till the End",
+      "description": "Finished the game in Duo mode.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/2B696B4FEC10C9AE778EAADCB8F8163A1A02743D.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "All Endings...",
+      "description": "Saw all endings.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/7BA4838611DAA367744F173E437842A54EA5CAF2.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Saved All",
+      "description": "Saved every character that could be saved.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06302_00_000FD67BBE3B3A789A3FCBB8271D46A9D7B8A1F32B/677C106B357BEEE4A814D013D34D442520820673.PNG"
+    }
+  ]
+}

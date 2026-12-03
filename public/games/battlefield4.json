@@ -1,0 +1,519 @@
+{
+  "schema_version": 1,
+  "game": "Battlefield 4™",
+  "gameId": "battlefield4",
+  "commId": "NPWR05424_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR05424_00",
+      "titleId": "CUSA00110_00",
+      "conceptId": 200449
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00049_00/3/i_3836dd7afcf43e5ec1e276f0db327ada1fc7d63fbda8e701aebc73fa29446b54/i/icon0_01.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Collect all other Battlefield 4™ Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/363CD43919ADD86A5A50120CCB0E9DDF8C32A291.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Storm bringer",
+      "description": "Obtain 20 000 points in the Singapore mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/1C6458746E6F5350E6F122398F80BADF1E419FFB.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "A one-man riot",
+      "description": "Obtain 11 000 points in the Shanghai mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/FC962F84E2D5038A3B9EC040DDDDAB022AAE0E23.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Terror of the deep",
+      "description": "Obtain 11 000 points in the South China Sea mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/BD4996E1E503D03E7F50C47B2B11925291B68A8F.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Gladiator",
+      "description": "Obtain 12 000 points in the Kunlun Mountains mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/026B964B824C0D6768B5831CE20EBC356A7C2F77.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Above and beyond the call",
+      "description": "Complete all Assignments in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/6708393F182F42AB12381EE8F7620E67B970C218.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Demolition man",
+      "description": "Obtain 15 000 points in the Tashgar mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/2DC8E48B83F63059BCE2CC076A6CAF205B421193.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Guardian of the fleet",
+      "description": "Obtain 6 000 points in the Suez mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/7957059AEE676689674827EC9FBE18B535478BFF.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Full arsenal",
+      "description": "Unlock all assignments and collectibles in the Campaign",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/DDEA4B3A7E6C84002AA064A2FDA9F931801DB4D3.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Fish",
+      "description": "Complete the Campaign on Easy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/5F4CBCC7B5AA41EE44F766579CB954C875981E0E.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Dunn's pride",
+      "description": "Obtain 7 000 points in the Baku mission in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/2724550B2BE8CF4D46CAF293B3C416B73B7102EB.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Braving the storm",
+      "description": "Complete the Singapore mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/A0CD9E1DA4F4BB0A979740AAEFC80CE5018AF606.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Wolves in sheep's clothing",
+      "description": "Complete the Shanghai mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/812DD51B18B5CA671AA036F1033AC304EAD21089.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The fall of a Titan",
+      "description": "Complete the South China Sea mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/DEC2B08A69ACFEB0622654E82C70EDEC3D044E69.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Dead by dawn",
+      "description": "Complete the Kunlun Mountains mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/47EDD4703C835F3866003E835322126A2CBF7054.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Guns at dawn",
+      "description": "Complete the Suez mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/C5988C3286D8C6DFA5EF8C266D9B8704331519D2.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Fishing in Baku",
+      "description": "Complete the Baku mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/8E8F298DDE8552E5504EA950EE996868C2427E88.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Antediluvian",
+      "description": "Complete the Tashgar mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/A7F9C1082896B8B656633BB9BA0449891DA764DA.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "It was on the way...",
+      "description": "Find 6 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/74BD5AC450F608D9F692BA957F6933820DA2E917.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Took a casual look around",
+      "description": "Find 9 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/0D90C07E3688A74EA7D9CD93CB9613FB162D8007.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Methodical search",
+      "description": "Find 15 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/A651B49EE75BDC02E9D463B633EF92A927F078A9.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Done some searching",
+      "description": "Find 12 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/CB22AC9DFC4F13A37F925852D532FBEA6BB6B8C9.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "No stone left unturned",
+      "description": "Find 18 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/09222672CE8A7C7950BF90FD13B6057EA9EA565C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Every nook and cranny",
+      "description": "Find 21 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/2B9C72F98858E8106BC1C5536EDB0612B702764A.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Stumbled over it",
+      "description": "Find 3 collectibles in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/65C43BA27F19ADEB213BC0CDE8103D3E42F634BA.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Wolf",
+      "description": "Complete the Campaign on Normal",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/6F3F010E60CA7E084672CF00E12134B78EFB9CFE.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Tombstone",
+      "description": "Complete the Campaign on Hard",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/4D94224BDA2A16593E7DD670029BBFACE52D3E82.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Recon",
+      "description": "Find 28 collectibles in the Campaign",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/B606091D212EDDDFDDA6FC0DC1A3A078F62E610F.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Well placed",
+      "description": "Get 10 kills with C4 in the Baku mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/E297DEE33BF1AB37D66C545C071E40ED7CFC6817.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Wrecker",
+      "description": "Get 10 multi-kills in the Shanghai mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/FDD583E1F8AE6760C3CC47B3C9A8964ABAB16B73.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Blood wake",
+      "description": "Get 30 headshots in the South China Sea mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/DB9950D3A59319E7330024248D87D81999BB8D01.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "War turtle",
+      "description": "Get 15 kills with RPG in the Singapore mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/2ABF742B23614E26D374CE563BD70F3DF7CE786D.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Infiltrator",
+      "description": "Get 10 adrenaline kills in the Tashgar mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/34A61434C619A9B06BFFCB5A2A1D1839E7CE4999.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Shawshank",
+      "description": "Get 5 kills with Shank in the Kunlun Mountains mission in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/15FA278FF747DD9C34159AFF8D65933D2744FD72.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "For tombstone",
+      "description": "Let the Valkyrie be destroyed in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/EC8BB1E1C9A2D13FE9043E94591539E19CC8DF43.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "For the people",
+      "description": "Sacrifice Irish to save the Valkyrie in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/0315D1C0E0318ABF6EB9884BF6EEC647264D8271.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "For the cause",
+      "description": "Sacrifice Hannah to save the Valkyrie in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/214C2A3116CECA2F88B229F0B64F484E58FBA7EA.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Patience is a virtue",
+      "description": "Experience all 3 endings in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/5397DF43FBDC26EF06767856FAAA59B03685F84F.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Turn around...",
+      "description": "Perform 5 dog tag kills in Multiplayer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/7A3ADB61C77F7A3FC975BF843D135606F657DD66.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Won them all",
+      "description": "Win a round of each game mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/1C7A308FDDA78803A4EDFA63CFA56A8573AD9848.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": ".45 old school",
+      "description": "Perform 45 kills with the M1911 Handgun in Multiplayer",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/209E031E7EC9E8135E58853DDAB981D3F0A1845F.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Bomb squad",
+      "description": "Deliver 5 bombs in Obliteration",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/B2E63B349EAAB79999F74E90C340C48083D06D9E.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Call me \"Sir\"",
+      "description": "Reach rank 25.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/69267DE07C92DFDA986CBF3808D30304A84F4180.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Fledgling",
+      "description": "Play a round of Air Superiority",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/00351E211B20CD1D25386E2230802F139555C61F.PNG",
+      "dlcGroup": "Battlefield 4™ China Rising Trophies"
+    },
+    {
+      "trophyId": 44,
+      "name": "2 Wheels",
+      "description": "Get a kill with the Dirtbike",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/73A6B1F5DB6719BB79F84BCE8571F4D640400B58.PNG",
+      "dlcGroup": "Battlefield 4™ China Rising Trophies"
+    },
+    {
+      "trophyId": 45,
+      "name": "Mini Kamikaze",
+      "description": "Kill an enemy with the SUAV",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/CE59829F21EC00C8032771A2B7BD4DC9775BD8C9.PNG",
+      "dlcGroup": "Battlefield 4™ China Rising Trophies"
+    },
+    {
+      "trophyId": 46,
+      "name": "Death From Above",
+      "description": "Get a kill with the bomber",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/F6FA1AF7BE747B87E5CB6171BB2448BE39FC99AB.PNG",
+      "dlcGroup": "Battlefield 4™ China Rising Trophies"
+    },
+    {
+      "trophyId": 47,
+      "name": "New Superpower",
+      "description": "Complete all China Rising Assignments",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/2530AD71DA3EE911B32ACB5A28DEDA3145D03B5D.PNG",
+      "dlcGroup": "Battlefield 4™ China Rising Trophies"
+    },
+    {
+      "trophyId": 48,
+      "name": "Falling Down",
+      "description": "Kill an enemy with a ceiling collapse in Operation Metro",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/D2F913C3BB11CBC53FCC1F9F8A3DEC01D0F5715F.PNG",
+      "dlcGroup": "Battlefield 4™ Second Assault Trophies"
+    },
+    {
+      "trophyId": 49,
+      "name": "Dirty Job",
+      "description": "Find the hidden tunnel in Caspian Border",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/CFE234E27270CFD65B61BD545576FB2C00053E5B.PNG",
+      "dlcGroup": "Battlefield 4™ Second Assault Trophies"
+    },
+    {
+      "trophyId": 50,
+      "name": "Torched",
+      "description": "Ignite a brush fire using the repair tool in Operation Metro or Caspian Border",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/07279AA024EF4A709236168451D8DD737F36E38E.PNG",
+      "dlcGroup": "Battlefield 4™ Second Assault Trophies"
+    },
+    {
+      "trophyId": 51,
+      "name": "Risky Business",
+      "description": "Kill an enemy flag carrier while carrying their flag in CTF",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/A3027F6B18905E07FEFCE3D09B581FB59F3B736F.PNG",
+      "dlcGroup": "Battlefield 4™ Second Assault Trophies"
+    },
+    {
+      "trophyId": 52,
+      "name": "Blind Bomber",
+      "description": "In a round get 5 kills with air vehicles in Gulf of Oman",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/53FEB1FC7F1F77A23F18386AE0D3D801A3572CD4.PNG",
+      "dlcGroup": "Battlefield 4™ Second Assault Trophies"
+    },
+    {
+      "trophyId": 53,
+      "name": "The Big Leagues",
+      "description": "Play a round of Carrier Assault",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/EE409656B0A081335499B6C4F0F28662A66EB7DA.PNG",
+      "dlcGroup": "Battlefield 4™ Naval Strike Trophies"
+    },
+    {
+      "trophyId": 54,
+      "name": "Killing Me Softly",
+      "description": "Get a kill in the ACV",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/06B3C2458382D107A52633BB15A0F132DD85FC70.PNG",
+      "dlcGroup": "Battlefield 4™ Naval Strike Trophies"
+    },
+    {
+      "trophyId": 55,
+      "name": "Spotted",
+      "description": "Climb the highest point in Naval Strike",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/87BFD62D9FA8F6A7A3C68069A43E19E9A9428C91.PNG",
+      "dlcGroup": "Battlefield 4™ Naval Strike Trophies"
+    },
+    {
+      "trophyId": 56,
+      "name": "Fly Swatter",
+      "description": "Kill an enemy with the AA Mine",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/B2D857ADF593103A37704E53D02A050268485D1B.PNG",
+      "dlcGroup": "Battlefield 4™ Naval Strike Trophies"
+    },
+    {
+      "trophyId": 57,
+      "name": "No Parley",
+      "description": "Get a kill with the old cannon",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/365688D3A72722E21AB63B81E43F438461F7717C.PNG",
+      "dlcGroup": "Battlefield 4™ Naval Strike Trophies"
+    },
+    {
+      "trophyId": 58,
+      "name": "Link Repeater",
+      "description": "Win 2 rounds of Chainlink",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/2F474B459CD29C99A685B9DEA485CEBD04A74865.PNG",
+      "dlcGroup": "Battlefield 4™ Dragon's Teeth Trophies"
+    },
+    {
+      "trophyId": 59,
+      "name": "Bulletproof. Sort Of...",
+      "description": "Spend 5 minutes using the Ballistic Shield",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/29D6D9B7E519127D3B351D781739482E9464ED10.PNG",
+      "dlcGroup": "Battlefield 4™ Dragon's Teeth Trophies"
+    },
+    {
+      "trophyId": 60,
+      "name": "The Metropolitan",
+      "description": "Play a round on all Dragon's Teeth maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/7D79487B5DE6BAC6838E0B098BBE765D7C54E290.PNG",
+      "dlcGroup": "Battlefield 4™ Dragon's Teeth Trophies"
+    },
+    {
+      "trophyId": 61,
+      "name": "RC Assassin",
+      "description": "Get 5 kills in a round with the RAWR",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/4290A303037C2525299C1AAE2DE7D7705B2FD897.PNG",
+      "dlcGroup": "Battlefield 4™ Dragon's Teeth Trophies"
+    },
+    {
+      "trophyId": 62,
+      "name": "Street Fighter",
+      "description": "Complete all Dragon's Teeth Assignments",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/750D19B1402F628BA6008BFF52B529C63FE601E0.PNG",
+      "dlcGroup": "Battlefield 4™ Dragon's Teeth Trophies"
+    },
+    {
+      "trophyId": 63,
+      "name": "Snowbound",
+      "description": "Play all Final Stand maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/621036EBF1882A1299BA6AC348CF5D618B5E15A1.PNG",
+      "dlcGroup": "Battlefield 4™ Final Stand Trophies"
+    },
+    {
+      "trophyId": 64,
+      "name": "Your Titan is Ready",
+      "description": "Get a kill by activating the Titan Engines",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/0B9FAE660F1655D6D46F3CE49377B5FA617DB07C.PNG",
+      "dlcGroup": "Battlefield 4™ Final Stand Trophies"
+    },
+    {
+      "trophyId": 65,
+      "name": "Cold Blooded",
+      "description": "Get a kill with an icicle",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/3156B7DF96D91ACF2A166346A13EC94E57D1BE71.PNG",
+      "dlcGroup": "Battlefield 4™ Final Stand Trophies"
+    },
+    {
+      "trophyId": 66,
+      "name": "Has science gone too far?",
+      "description": "Get a kill using the HT-95 Levkov, XD-1 Accipiter, Rorsch Mk-1, and Schipunov 42",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/C117D75159EAD3B2A7CBC15B9534F9AF4E7BC9AF.PNG",
+      "dlcGroup": "Battlefield 4™ Final Stand Trophies"
+    },
+    {
+      "trophyId": 67,
+      "name": "King in the North",
+      "description": "Complete all Final Stand Assignments",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05424_00_0079D3A7D09DC0290E8C4768B457E1E74B3187007B/169E9F1F9125325E0E6ACDEB6AC9F2353367EC93.PNG",
+      "dlcGroup": "Battlefield 4™ Final Stand Trophies"
+    }
+  ]
+}

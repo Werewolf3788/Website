@@ -1,0 +1,714 @@
+{
+  "schema_version": 1,
+  "game": "Back 4 Blood",
+  "gameId": "back4blood",
+  "commId": "NPWR22726_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR22726_00",
+      "titleId": "PPSA01695_00",
+      "conceptId": 233064
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202011/1900/sSZEg1DFAUrfWsA7ltLwpCdu.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "All Cleaned Up",
+      "description": "Earn all other Trophies in Back 4 Blood.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/24cdf595-45bc-4453-bc00-f551d7904a66.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Welcome to the Apocalypse",
+      "description": "Good luck out there, you're gunna need it.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/a1fe0b46-8944-4acd-95b0-10830e45a289.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Paid the Toll",
+      "description": "Complete The Devil's Return",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/ffaf9c7a-923c-4100-8a98-f0254c91a48c.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "This Round's On Me",
+      "description": "Complete Search & Rescue",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/2a11abd1-c93f-4078-a78d-9ea2bec5787d.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Breakfast Can Wait",
+      "description": "Complete The Dark Before The Dawn",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/db84ce46-f31f-4c41-abca-4ff74f4f1b14.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Enemy Of Mine",
+      "description": "Complete Blue Dog Hollow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/fd8ed5c8-3736-4416-b776-000eafc8c7f4.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Act 1 Recruit",
+      "description": "Complete all Act 1 maps on Recruit difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/66cbb67a-ebbc-4835-8d13-e567765b8500.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Act 1 Veteran",
+      "description": "Complete all Act 1 maps on Veteran difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/71024c10-81e0-4f3e-aafd-1589d678ab42.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Act 1 Cleaner",
+      "description": "Complete all Act 1 maps on Nightmare difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/5e5add1b-0eb2-411f-a606-718d777b55ba.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Bob's Your Uncle",
+      "description": "Complete The Armory.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/91fc2f24-0d26-4e56-8572-c9dd23944e0e.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Down the Drain",
+      "description": "Complete Plan B.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/0120a38e-35ac-40d4-b515-4c3b56819942.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Of Biblical Proportions",
+      "description": "Complete Job 10:22.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/da9ab080-5a00-426a-a31f-7399680c99f8.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Act 2 Recruit",
+      "description": "Complete all Act 2 maps on Recruit difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/865079f0-83fc-496e-a1c2-9b0baa243178.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Act 2 Veteran",
+      "description": "Complete all Act 2 maps on Veteran difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/0fa0c845-5978-47c7-b415-b755e11bf8b7.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Act 2 Cleaner",
+      "description": "Complete all Act 2 maps on Nightmare difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/08bff10e-3393-4fe8-b59c-ff0ac49ec937.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Don't You Eat My Neighbor",
+      "description": "Complete Dr. Rogers' Neighborhood.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/1ff23fa9-4c60-405c-8313-09b72c76f7ce.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Paved With Good Intestines",
+      "description": "Complete Remnants.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/73d486d6-9896-4204-969d-8d98c163a99e.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Act 3 Recruit",
+      "description": "Complete all Act 3 maps on Recruit difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9ff25d8c-c78b-48aa-be5a-bcf618f4d041.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Act 3 Veteran",
+      "description": "Complete all Act 3 maps on Veteran difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/2ebcbf30-f3e6-497c-850c-cfe15a6c1d30.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Act 3 Cleaner",
+      "description": "Complete all Act 3 maps on Nightmare difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/13c36b1e-2d59-407a-8b52-1db2302fe134.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Act 4 Recruit",
+      "description": "Complete Act 4 on Recruit difficulty or higher.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/59662cd5-ced5-4943-a35b-071f28320026.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Act 4 Veteran",
+      "description": "Complete Act 4 on Veteran difficulty or higher.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/5ce99309-61f6-4ecb-ab7b-d365a0cf5f33.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Act 4 Cleaner",
+      "description": "Complete Act 4 on Nightmare difficulty",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/292b4799-36a3-49e5-a686-082920f77444.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Snitches Get Stitches",
+      "description": "Kill a Snitch without it alerting the horde.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9413075c-dcb7-4604-8d9d-ff11b8f5cf30.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Good Riddence!",
+      "description": "Kill 53,600 Ridden over your career.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/8cd67ecb-99bb-4fac-8500-4e409e4d4c5d.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Breakfest",
+      "description": "Kill a Monstrous Breaker after removing all of its armor.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/bcddc30f-4af4-4f77-867b-75f8703dd7c2.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Jugger-not",
+      "description": "Make a Breaker hurt itself.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/3b933c1c-adef-492c-a820-cc3f7ab94b3c.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Brute Force",
+      "description": "Kill an Ogre with the Howitzer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/707dff3f-67a7-4f7c-8522-ada604c0f11b.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "No Time for a Nap",
+      "description": "Revive a fallen teammate.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/f8146602-85b4-4532-8e4b-c400fcd9f894.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Hippocrates Would be Proud",
+      "description": "Heal a teammate.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/97919be5-07bf-4300-9f87-12820456bdc2.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Share the Load",
+      "description": "Drop some ammo for a teammate.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/c24a0105-d5a9-4bc2-ad20-3fb9dda8ebb8.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Don't Ask…",
+      "description": "Rescue a teammate from a cocoon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/2742c5d2-6280-43d2-b7de-4a4010082fac.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Cleanup Crew",
+      "description": "Complete a mission without any players being incapacitated or killed.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/4ed2297a-3fbd-4d93-b463-e9990d3d7aed.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Expanding the Arsenal",
+      "description": "Spend your first Supply Point.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/144b6a06-8aee-4e8c-ace4-d0aec3e73c3c.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Grateful Eight",
+      "description": "Complete a mission with each of the original Cleaners.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/a10ef154-5be3-4b3b-8a11-236ea2eb8d88.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Squad Up",
+      "description": "Form a party in Fort Hope.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/1ecac8c2-962d-4289-9ca4-95a364588ddc.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Apocalypse Pacifist",
+      "description": "Complete a map without any players on the team killing a single Ridden.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/43922bf6-09aa-4a4e-88c1-854033f32abe.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Dead Quiet",
+      "description": "Complete a map without ever triggering a horde from Reekers, Birds, Snitches, or alarms.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/8bfbaf96-7147-49b5-a31c-ad82ca82beec.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Stacked Deck",
+      "description": "Play 25 cards in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/c058e353-3140-4596-a198-e96a7cae2c9f.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Jukebox Hero",
+      "description": "Defend the jukebox in Bar Room Blitz without it breaking.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/1a89895b-74ed-446b-84d3-1a532011a9a0.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Nemesis",
+      "description": "Safely descend the ladder in the construction zone in Resurgence.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/1e37f8c5-3705-4062-a720-53d3e2ce88f5.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "Swarmed",
+      "description": "Win a game in Swarm Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/3133bd46-8957-4465-8bed-0b521a945b8d.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Brought a Knife to a Gunfight",
+      "description": "Complete a level while getting at least 50 kills with melee weapons.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/e8a67596-1ef6-4007-95f9-c6d343f49db7.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Smörgåsbord",
+      "description": "Kill at least one of each non-boss Mutation.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/a795b2e1-b5d9-4175-8bf0-6e9ab80f4253.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Down, But Not Out",
+      "description": "Kill 15 enemies while downed.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9b24d3eb-0782-48b9-9e4e-23679ff23169.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "A Humerus Weapon",
+      "description": "Kill 10 Ridden with Bob's Arm.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/4820da8d-b840-444e-8193-c101635d173d.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Port Man Toe?",
+      "description": "Find the secret in The Devil's Return.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/b7c3eb33-814b-49a0-b2e5-4726d0f7d465.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Bell Hop",
+      "description": "Find the secret in Search & Rescue.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/619c234e-2ff0-4124-a8cc-ac8a713041c9.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Pallet Cleanser",
+      "description": "Find the secret in The Dark Before the Dawn.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/3a18b81c-2716-4c9f-8978-9464556f098f.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "Easily Mist",
+      "description": "Find the secret in Blue Dog Hollow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/bb4f8b61-cfa6-4300-ad57-1c9172ab88ce.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "Cooped Up",
+      "description": "Find the secret in The Armory.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/68d07e60-9016-49e8-b17b-3a3775f05e98.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "Dangerous To Go Alone",
+      "description": "Find the secret in Plan B.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/50182f45-c8df-411a-b2cc-0545f464cb78.png"
+    },
+    {
+      "trophyId": 52,
+      "name": "Cryptozoologist",
+      "description": "Find the secret in Job 10:22.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/73132f32-2be2-4b6f-b3a4-32986ddafe74.png"
+    },
+    {
+      "trophyId": 53,
+      "name": "Night of the Living Hedge",
+      "description": "Find the secret in Dr. Rogers' Neighborhood.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/0769fd23-26cd-445c-b590-47b56e4eeb9f.png"
+    },
+    {
+      "trophyId": 54,
+      "name": "Extra Credit",
+      "description": "Find the secret in Remnants.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/ddc8464b-36ad-4d55-97e4-eafe57cb36fb.png"
+    },
+    {
+      "trophyId": 55,
+      "name": "Mind Your Step",
+      "description": "Find the secret in The Abomination.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/83091021-3ee5-418b-911b-5fb7d7fca89b.png"
+    },
+    {
+      "trophyId": 56,
+      "name": "Master Spelunker",
+      "description": "Complete All Ridden Hives.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/11c01586-cf4e-411b-aaea-948f15c04e71.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 57,
+      "name": "Overwhelming Power",
+      "description": "Get a kill with a Legendary Weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/b67d5076-5a80-4be1-a3b7-2eba1b004c38.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 58,
+      "name": "Totem Toter",
+      "description": "Earn some Skull Totems.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/b1139458-e21e-44ee-bc1a-20ef88fde0c9.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 59,
+      "name": "Using Your Noggin",
+      "description": "Kill 10 Ridden with a Skull Totem.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/b4f4d305-90ff-4c93-976d-1ae8f7289a78.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 60,
+      "name": "Unnatural Selection",
+      "description": "Kill each of the Warped Ridden.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9a302338-b000-4370-ae38-11d00df63882.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 61,
+      "name": "Left Ventricle",
+      "description": "Find the Secret in The Nursery.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/c03d389a-ac4e-4316-b41e-de0cca295000.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 62,
+      "name": "Nook, or Cranny?",
+      "description": "Find the Secret in Sunken Passages.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/f8fd5eb4-3764-4010-9691-063888a5e40c.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 63,
+      "name": "Unholy Grail",
+      "description": "Find the Secret in The Cut.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/5e8b9152-6a9c-469f-acf4-07d9074bed9c.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 64,
+      "name": "Precarious Perch",
+      "description": "Find the Secret in Brood Lair.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/90096f93-c7d5-447d-910b-e4579bc08f44.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 65,
+      "name": "Backtrack",
+      "description": "Find the Secret in 300 Below.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/91a52ac0-d7ef-4418-9acf-9a23e0c9061a.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 66,
+      "name": "Round the Riverbend",
+      "description": "Find the Secret in Blood Stream.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/f499a235-9cfe-4dd2-bb7b-617e40cd5c61.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 67,
+      "name": "Pipe Dream",
+      "description": "Find the Secret in Caustic Cesspool.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/c0ffa978-6f69-46c0-a41a-49def2e7d8d9.png",
+      "dlcGroup": "Tunnels of Terror"
+    },
+    {
+      "trophyId": 68,
+      "name": "Act 5 Recruit",
+      "description": "Complete all Act 5 maps on Recruit difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/5893d385-d3c0-4482-b612-17350373c8f7.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 69,
+      "name": "Act 5 Veteran",
+      "description": "Complete all Act 5 maps on Veteran difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/67f4e4f1-ff7c-43bf-bb40-b156ebc10239.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 70,
+      "name": "Act 5 Cleaner",
+      "description": "Complete all Act 5 maps on Nightmare difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/89ac61ce-90b2-4a63-ae19-0aa39f7fdc14.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 71,
+      "name": "Act 5 Ace",
+      "description": "Complete all Act 5 maps on No Hope difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/a5197670-96cc-42a6-9cbc-2a4c222beb80.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 72,
+      "name": "Left Fork Dead End",
+      "description": "Find the Secret in Act 5.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/d3c93162-f65d-4d14-899a-16c06d95f3e9.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 73,
+      "name": "Jar Jar Bonks",
+      "description": "Hit a Pusflinger with a Bait Jar.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9619078e-5e18-412b-a3cd-fa8c46f1efb7.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 74,
+      "name": "Force Majeure Claws",
+      "description": "Kill a Slasher with Iron Claws.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/4f7e1b0c-e1c6-4a2a-ad83-41f7ab75a11d.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 75,
+      "name": "Who Snipes The Snipers?",
+      "description": "Kill a Sniper with a Sniper Rifle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/040fe937-577a-4ddc-bd83-0b4197341d2e.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 76,
+      "name": "Take A Bow",
+      "description": "Kill a Crone with the Bow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/2cf4a303-8d43-44b8-b95c-acf90776831a.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 77,
+      "name": "Smoke And Mirrors, But Without The Mirrors",
+      "description": "Use a Smoke Grenade to become hidden while at Critical Health.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/135ed502-cfbd-47f1-b245-670a7fea5d9e.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 78,
+      "name": "Barely Made It",
+      "description": "Jump over a Cultist Bear Trap without triggering it.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/26000066-1dca-4e88-b609-0f15fb2fb07e.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 79,
+      "name": "Duffel Brothers",
+      "description": "Bring 11 Duffel Bags to Saferooms.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/7f29cb31-96ab-4421-9718-23425dc70d55.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 80,
+      "name": "Balanced Meal",
+      "description": "Have at least five different Food Buffs active at one time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/f14f9d7d-3679-42a6-bc91-547fe8e58ec0.png",
+      "dlcGroup": "Children of the Worm"
+    },
+    {
+      "trophyId": 81,
+      "name": "Act 6 Recruit",
+      "description": "Complete all Act 6 maps on Recruit difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/08ddb98f-1dd8-4522-bdde-f3b3a6111cd2.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 82,
+      "name": "Act 6 Veteran",
+      "description": "Complete all Act 6 maps on Veteran difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/64baec10-f1dc-4900-9432-69aef9f39a5e.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 83,
+      "name": "Act 6 Cleaner",
+      "description": "Complete all Act 6 maps on Nightmare difficulty or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/0e45a00e-33d4-4f2e-a415-4cbae5d0d587.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 84,
+      "name": "Act 6 Ace",
+      "description": "Complete all Act 6 maps on No Hope difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9119e3a4-faf2-4be8-9065-9606915b97c3.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 85,
+      "name": "TR's Secret Stash",
+      "description": "Find the Secret in Act 6.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/2b83c3a4-5791-4329-a3bc-f71cfc7a6c52.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 86,
+      "name": "And The LAW Won",
+      "description": "Land a final blow on a Boss Mutation with the LAW.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/733f54eb-0eae-49b5-abac-9fb49fe82d23.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 87,
+      "name": "This Is Fine",
+      "description": "Set an enemy on fire with the Flamethrower, while also being on fire.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/9476b7e9-eb97-4d2e-aab0-524e74c385b8.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 88,
+      "name": "A Can Of Worms",
+      "description": "Play Trial of the Worm for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/0dfccd33-c76b-4037-b4cc-58b3db581f5a.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 89,
+      "name": "Going For Broke",
+      "description": "Earn a score of at least 100,000 in Trial of the Worm.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/14f39da0-78ec-426e-abe6-55b792939358.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 90,
+      "name": "The Path To Glory",
+      "description": "Complete a map in Trial of the Worm with a total modifier of at least x20.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/111c587e-7457-4ab1-b731-e4a222fa7fec.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 91,
+      "name": "Constant Vigilance",
+      "description": "Kill all variants of the Sentinel.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/6147f229-20b2-47bf-92ce-1be46774e910.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 92,
+      "name": "Hard-Boiled",
+      "description": "Defeat The Harbinger without using the LAW.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/ec1ab914-31ba-4244-aac2-afb234be543f.png",
+      "dlcGroup": "River of Blood"
+    },
+    {
+      "trophyId": 93,
+      "name": "LAW and Hors D'oeuvres",
+      "description": "Blow up a Food Item with the LAW.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22726_00/8670316a-7dc3-44cd-bdca-46fe7fbb19cc.png",
+      "dlcGroup": "River of Blood"
+    }
+  ]
+}

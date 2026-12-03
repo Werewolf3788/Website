@@ -1,0 +1,368 @@
+{
+  "schema_version": 1,
+  "game": "Guitar Hero Live",
+  "gameId": "guitarherolive",
+  "commId": "NPWR08716_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08716_00",
+      "titleId": "CUSA02188_00",
+      "conceptId": 201769
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA02188_00/2/i_4399a0f1cf5ea14e1927d87fe8a577def756abcfcb58e9bf85a0ad336c08bb12/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Collect all Guitar Hero Live trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/AC265737D4A2734CC9F257B8620FE38488C86735.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Triple Down",
+      "description": "Complete 3 songs in Quickplay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/FA6D0BA7BD48693D3A52B890F14398405AA8728D.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Posi",
+      "description": "Finish every song of a single set with a positive crowd in GH Live.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/B58E4AD01A41B85CCB1B5597284ECEF8FF8EA138.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Encore...",
+      "description": "Complete a set in GH Live.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/C067AF1AD3D50B8DB0ED45FA56F14F89A35E525F.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Nose To The Grind Stone",
+      "description": "Play GHTV for 10 hours.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/E564E5B9F7B2788924A472B608248C48182D9B85.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Pointdexter",
+      "description": "Score 100,000,000 points in GHTV.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/75F9937A22F57EC115C98E6F4B379961B1BDBB81.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "OHHHH, Pretty",
+      "description": "Acquire a Player Card in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/70C63F70580A3CA615E98803ABCAD54A409D5E8D.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Partial Universe",
+      "description": "Get 1,000 stars in GHTV by playing songs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/D2D5E04892E12FA1C8E91C6A353B654B6702ED3B.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Replay King",
+      "description": "Score 20,000,000 points in Quickplay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/7B60A99852F4298760E5E036BDE41AF33E3A5488.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Credit Is Due",
+      "description": "Watch the credits. Twice. To completion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/E288204D47DEFFC17AF6321FD520DF0E407ADE6D.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "The Stranger",
+      "description": "Play any On Demand song in GHTV with Lefty Flip turned on and get 3 Stars.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/29DF2A55994353F08986625098AB71D61E439F02.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Right Combination",
+      "description": "Get a Full Combo in a song in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/34980761BA2E461F7B57F83B96E04FCE64FF40A7.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Not Bad",
+      "description": "Get 100% in two songs in Quickplay on Regular difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/B6F48553464E652361450F904F66174BF1555281.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Toppest Of Top Drawers",
+      "description": "Get to Level 20 in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/E29A47496B548233DA3F40D19D9F6F73D2B1EB07.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Centurion",
+      "description": "Use 100 Plays in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/C206F4C9F0FF3B57B8F8D5EB0AD4AB7788568E51.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Do It You Won't Do It",
+      "description": "Switch the crowd from negative to positive in the last ten seconds of a song in GH Live.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/0E376E1E8E5766E7E58664C1E844772DAB94E1E4.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Whoa!",
+      "description": "Finish every song in Quickplay or GH Live on any difficulty with 5 stars.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/1395685EF2494457DD7061CF39F74FB076294CF1.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Rising Star",
+      "description": "Get 150 stars in GHTV by playing songs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/4FB949571075C193D167CF93AF2B2FF7A573C94F.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "All The Notes",
+      "description": "Hit each type of note in a single song in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/860C22AB188092AA3AA1ACBCBEA4BBB2B11C560E.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Session Musician",
+      "description": "Play with 8 different bands in GH Live.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/26449E7BD122B637C713754A70C3929B88366564.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Ooooh, You Fancy",
+      "description": "Get 100% in 4 songs on Expert difficulty in GH Live.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/0379FB6530EC046F80D5895DF4989554CA7E0068.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Touch Of Style",
+      "description": "Acquire 4 Player Cards in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/A074C8D038F4FF2F05B452F09932C8E0512288FB.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Animal Magnetism",
+      "description": "Log in to GHTV 5 days in a row.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/D29C08B819F81EBDA2074C5E218EAA30280B55BC.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Excellent Constitution",
+      "description": "Finish in the top 5 of 18 consecutive On Demand songs in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/9F29CE4652010D1C075E508C2DF087BA88447471.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Let's Do This!",
+      "description": "Complete the GH Live tutorial.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/AF5D034C91C5E41DC41BD138D2CBFEB715E9569A.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Just A Bit",
+      "description": "Score over 30,000 points in 50 songs in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/140F43A6E8B5C07EF8B08C1BC33EE1FF8C0F9FA8.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Loitering",
+      "description": "Connect to GHTV 10 days in a row.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/08943A9A29DD6D33E7FBB34825C51B6A7C827765.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Power Crazy!",
+      "description": "Use a Hero Power 6 times during a song in GHTV.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/6736721F9B621B7A487EEE1ECDEB0A1BFE758BE4.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Hero Power-ful",
+      "description": "Use Hero Powers 1,000 times in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/2C1519231C3623C66786F8550468C60524D798D6.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Meet The Bands!",
+      "description": "Unlock and watch all of the band profile videos in both festival galleries in GH Live.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/089520EF3A7A473D7A5A102C37C4CFCB88E45F48.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Bling Of The Road",
+      "description": "Equip 5 different Highways in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/AEED66DB02E7EDB9580D466E828514A3BED7441B.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Rock Expert",
+      "description": "Get 50 stars in GHTV by playing songs on Expert difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/F44D2F4A0965FCF3AD4970D63FD8F8D317F8D78C.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Specialist Shredder",
+      "description": "Fully upgrade a skill on your guitar in GHTV.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/BC8393F82ACF07C3CC1260D1638BC32659BAD25B.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Power Hour",
+      "description": "Play GHTV for 60 minutes without changing the channel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/D7B6E06AADBD2D779D2176A7EA27B3F430D9F860.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Nailed It",
+      "description": "Score over 500,000 points in a song in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/C19A530CEEEE68EE606BDFBED8D1F4150ED859B7.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Stars Upon Stars Upon Stars",
+      "description": "Get 5 Stars in 50 songs in GHTV on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/FF657930D16003F00AD9C82BF4CCC6B67F27890B.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "3rd Place Ain't Bad",
+      "description": "Place 3rd or above 30 times in the free GHTV channels.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/48BDCC9BDDF6E5BF2F0AFA9A1612E8EF54713C68.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "No Need For A Hero",
+      "description": "Score 420,000 points or more in a song without using a Hero Power in GHTV.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/8FF470289A7E7E44E3E84D27B2D38F0C4224918E.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Consistent",
+      "description": "Get a total of 25 Stars in 5 consecutive songs on free GHTV channels.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/B7F6464038990CE50C81BFAC939E1CEA4BB33A76.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "I Have The Power",
+      "description": "Use 5 unique Hero Powers in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/0F16E5AE5254A3C6C6496C28A788C205911B4F7B.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Really, Really Good",
+      "description": "Give an \"Awesome\" performance in all sets in GH Live on Regular difficulty or harder.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/541C18B386F6B28477BD49F9B7E3C6F53325FC3B.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "The Great Compromise",
+      "description": "Get a 50 note streak 50 times while playing GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/C24CFA17E1325324153ECB923A53006A222A6D07.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "You Rocked The Block",
+      "description": "Complete all of the Rock the Block stages in GH Live on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/9E3255CA5941E9CA35B666D3481D2B357E27769D.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Sound Dialed In",
+      "description": "Complete all of the SoundDial stages in GH Live on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/18861CFD5899B91C3037834C8243E36083BC9894.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Now With More Awesome",
+      "description": "Complete 7 sets in GH Live, each with an overall \"Awesome\" rating, on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/294B0E1BFBF277EDF475A887986757FEDA81FBCA.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Piece Of Cake",
+      "description": "Complete all of GH Live on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/713073DA8A8C4488589F3F9129D5E042DE34085D.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Day",
+      "description": "Play GHTV for 24 hours.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/F6543995C496D3B0410C92FD4551FBD0A9125D2A.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "All The Points!",
+      "description": "Score 50,000,000 points in GHTV.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/989045C957658F006F11B010D934CC09FEFED0CE.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Strumillionaire",
+      "description": "Strum 1,000,000 times in GHTV.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/514B481566FD71878B26DDC4BD063081FC716D87.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Amazing!",
+      "description": "Earn a 1,000 note streak in GHTV.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08716_00_00778FDA83C56DFB0625E9C9F6B3DCD3B726AE7C94/644EAB8B44F5A77BA25C8B6F86A41BAA0B281958.PNG"
+    }
+  ]
+}

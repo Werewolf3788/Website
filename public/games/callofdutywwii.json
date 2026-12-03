@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty®: WWII",
+  "gameId": "callofdutywwii",
+  "commId": "NPWR11595_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR11595_00",
+      "titleId": "CUSA05969_00",
+      "conceptId": 227115
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA08630_00/2/i_35cd932aef94645fe0612672cd98b4a8cdd31918627571069b99491d30ba781c/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "VE",
+      "description": "Earn all available trophies for Call of Duty®: WWII",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/620D05F6362E5F16A2656E3E3C94FF07C6D13D1E.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Friend in Need",
+      "description": "Request Zussman to toss you First Aid Kits 30 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/28422BEFB60FFB3210E91298663217E133CD0D2A.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "I See Movement!",
+      "description": "Request Pierson to spot enemies 25 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/787716670FEDF7650AA4C988E261CCFDC9F8E164.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Praise and Pass",
+      "description": "Request Turner to toss you ammo 20 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/382229CACAC5D7C5F7C38406C03182B0030A12B3.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "School of Hard Knocks",
+      "description": "Request Stiles to toss you grenades 15 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/A8F807FF17D85A4B162FE9BAF1D0B0A92B5CF0E9.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Who Needs a Pendant?",
+      "description": "Request Aiello to toss you signal smoke and call in mortar strikes 10 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/4A1657DDE45AC8A1E27EBA15AA365CA8B83E3524.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Potato Masher",
+      "description": "Save 5 allies by throwing away a live enemy grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/3CF635BC3EE708B197B0EA9DFFE3E9614C6D6A58.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Chain Smoker",
+      "description": "Disable 50 enemies using smoke grenades.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/87285BD36386C049594B0352B42303F4A9C989D1.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "I've Got You!",
+      "description": "Drag 9 unique allies to safety.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/3E19CDFB6E4DAAE524FF9160B9C42264D1BD6158.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Quarter Given",
+      "description": "Get 4 unique groups of enemies to surrender.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/F0BF24231977CAEBD4FB8576ED3BD5AB9A0E78E6.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Rescuer",
+      "description": "Save 10 unique allies locked in struggle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/64883DC4F875BB8FA7B5B2B026EE7516A2E4E7B5.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Pieces of History",
+      "description": "Collect all 33 mementos.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/1582460F926E476497081DCB2BE9EB71F82BB1D0.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Slow and Steady",
+      "description": "Spend 3 minutes using Focus in the campaign.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/DD69F170EF53C08442DB0B51B04007E16FB7B3C1.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Distinguished Service",
+      "description": "Complete the game on Veteran difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/1CD30E12CAB6A781ECA0C9F2D4098C0DF5BBDA0C.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Long Way from Texas",
+      "description": "Complete D-Day.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/04D8B68141FA797E78FC0AA575D69BA64BD662A8.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "One of the Lucky Few",
+      "description": "Breach the seawall in under 2 minutes without taking MG fire.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/74EC904374870969273DD0F4977D386F0D144029.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Paddle",
+      "description": "Complete Operation Cobra.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/E8698C1CF5E1FD02399B4DB26082609C32DB2CB5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Ack Ack",
+      "description": "Protect your tanks by shooting down all planes in Operation Cobra.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/D06B9534354F81D1F23CA82F0D9F27DEA61E1C36.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "No Sanctuary",
+      "description": "Complete Stronghold.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/EC42BDBBC2BDF432B9F2C1B51F164F7411DA83FD.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Marksman",
+      "description": "Cover Zussman from the church without missing a shot in Stronghold.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/E4E5FB3BF245E20C0142494BFA3206A2195C0E76.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Last Stop",
+      "description": "Complete S.O.E.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/F664A0BBB76D41651EBD86A88AFBFDBCD7DB82D0.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Sunday Driver",
+      "description": "Complete the driving portion of S.O.E. without hitting any obstacles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/ECC8027F295842B556CAE13B99C87513122FD400.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Champagne and Caviar",
+      "description": "Complete Liberation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/99678ABCBB843DA90E2049C5678C2E962B290AE4.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Silent Night",
+      "description": "Sneak through the courtyard undetected in Liberation.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/AC713F14BCD9CDFFFF335FE0DEB02101372F3086.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Human Cost",
+      "description": "Complete Collateral Damage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/1A1611A0609F340EA339C178866FBFD6500A1B35.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Gasoline Cowboy",
+      "description": "Rescue your allies with the Sherman while keeping your armor above 80% in Collateral Damage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/35BD05E51819B92BDDE301C717A6D94FA8CD0090.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Death Factory",
+      "description": "Complete Death Factory.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/F24438E17E5431157C747761C1A124CE671474C0.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Fog of War",
+      "description": "Sneak through the Dragon's Teeth undetected in Death Factory.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/C976724EE0186CF12BEC207660963CEFB90092B3.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Our Men",
+      "description": "Complete Hill 493.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/ED10F0F3AD0C7DD92DAD505A32FB93D349608029.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Suppressive Fire!",
+      "description": "Successfully escort the pole charge engineer to the pillbox in Hill 493.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/E588A2956F63BCD0EE5DE114A8EB681F9826B604.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Worst Christmas Ever",
+      "description": "Complete Battle of the Bulge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/9806027E8C6FD49B9619E6BF39DA9BB44C6AB709.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Flyboy",
+      "description": "Protect the bombers by personally shooting down 12 enemy planes in Battle of the Bulge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/878014347F7C63997DB4BB2908A9C6A7B14712C9.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "No Sacrifice Too Great",
+      "description": "Complete Ambush.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/157AC82650D070A653628571570287AF6307F5D1.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Infiltrated",
+      "description": "Reach the sniper perch without being detected in Ambush.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/ABAD06962A1008C0B2B4C519C8AA39ECE97EAFD6.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "To the End",
+      "description": "Complete the campaign.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/83EE8F9E265C58857444E0C7FC59D67F1E988D80.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Defender",
+      "description": "Protect the convoy by shooting down all the planes in The Rhine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/A3B008EA4CE3B2FDD613C01CCE8A724F6E52FE77.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Buck Private",
+      "description": "Get 10 kills in Multiplayer while playing online.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/A7050B8F2959915C7756BBE2738EE988F3CD4B7F.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Ricky Recruit",
+      "description": "Complete 21 daily challenges in Headquarters.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/D79C901CF849FA87B65F32A48681CBBD91627D2F.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "General of the Army",
+      "description": "Enter Prestige 1 in Multiplayer while playing online.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/07F90D97E3D54EBBF682E776CE72812D882F7E69.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Tour of Duty",
+      "description": "Win 5 War matches in Multiplayer while playing online.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/99C38262AC3584099037F797DE94188D3FD720FD.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Divisional Commander",
+      "description": "Prestige a Division in Multiplayer when playing online.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/DD18B9F2E1E20AB6E800032D0A01EE78EC0A8364.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Fireworks",
+      "description": "In The Final Reich, retrieve the artifact.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/D898FD7D3A78AD75EEA2E4ADF5280FFEA33A541E.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Dark Reunion",
+      "description": "In The Final Reich, save Klaus. ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/77EA573A19D3E4FAB87DBDF32E3144E733C5484C.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Pressure Cooker",
+      "description": "In Prologue, survive until wave 20.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/AF0A2323FF98D6866AE6CCEAA8D0F35256EF9EE1.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Red Mist",
+      "description": "In The Final Reich, get 10 kills from a single Bomber’s explosion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/668053F19FF8C07F3759C99228AE4EEC0308A863.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Dark Arts",
+      "description": "In The Final Reich, build all variants of the Tesla Gun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/775390EE9047B00A60C28B2CE21A37CCBC597618.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Strike!",
+      "description": "In The Final Reich, knock over 10 zombies with a Wüstling charge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/423D23310517103558C4C1E3BFADCE2D20D057A6.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Lurking Around",
+      "description": "In The Final Reich, find and shoot Dr. Straub.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/3A43E8DC0DA806B1CECB90280983237D03ABE8F6.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Undertaker",
+      "description": "In The Final Reich, kill the Bomber with the shovel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/5516D81FCDFBA486BFAFD37BFE9E7A13886A03AF.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Lightning Handler",
+      "description": "In The Final Reich, build a Tesla Gun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/AD12FB5AC721FB132418DEC224E11CD1448F2E99.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "White Knuckles",
+      "description": "In The Final Reich, survive 3 Pest waves in a single match without getting hit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/4BD79707230F14B5C76DE28D41F604E8B94BBF38.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Making History",
+      "description": "In The Darkest Shore, escape from the island before the bombing starts.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/06510897B74BAC7AFF368F007D4B0B62755C5AB7.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 52,
+      "name": "Black Winds to Darker Lands",
+      "description": "In The Darkest Shore, retrieve Barbarossa's pommel.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/AA2A0E1C1C428480BA925E66252C2EA7E634310B.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 53,
+      "name": "Severe Pommeling",
+      "description": "In The Darkest Shore, kill 250 zombies with Barbarossa's pommel in one match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/629D8846A12F9936FDBEAA5901AE416EBF8907BF.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 54,
+      "name": "Own the Fog, Be the Fog",
+      "description": "In The Darkest Shore, kill a Meuchler in the fog",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/F33F7AEBF05536C138FC83CA2A3BB593ABC83787.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 55,
+      "name": "The Bakers Dozen Massacre",
+      "description": "In The Darkest Shore, line up and kill 13 zombies with one Ripsaw shot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/8BCEF001DF0392772A2092C82904BC7CE4C266A0.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 56,
+      "name": "Going Up…",
+      "description": "In The Darkest Shore, unlock the Ubersprengen.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/71EC528C3A60C021A8807C64C067101D3635807C.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 57,
+      "name": "Still Lurking",
+      "description": "In The Darkest Shore, find and shoot Dr. Straub.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/B2980FE887D8E06D70BCD708ECF993E6AD73E20C.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 58,
+      "name": "Always on Spine",
+      "description": "In The Darkest Shore, rip out the spine of every Zombie type.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/4DB245412332F06C6DFAFBDF956D63BFB5D53DF1.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 59,
+      "name": "I Got This",
+      "description": "In The Darkest Shore, survive the initial beach rush without using any machine gun turrets.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/7FBF5E58FE832C76159DD7BD4B0B63BC80D58C54.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 60,
+      "name": "This Damn Island",
+      "description": "In The Darkest Shore, explore the entire island.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/D63FAF8B55E1EF1388ED67A6C243659A5D4F6E0B.PNG",
+      "dlcGroup": "Call of Duty®: WWII - The Resistance"
+    },
+    {
+      "trophyId": 61,
+      "name": "Stadtjäger Down",
+      "description": "In The Shadowed Throne, defeat the Stadtjäger.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/D8713DB3F23586F825866E6E480DEA3DA3B4B8A4.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 62,
+      "name": "Das ist gut",
+      "description": "In The Shadowed Throne, find the Ubersprengen.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/02E840382C372D99C26F514A0DA1D06C07589ECF.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 63,
+      "name": "Ballistics Be Damned",
+      "description": "In The Shadowed Throne, reach wave 15 using only melee weapons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/7FCEAD9D3FB1D4A4FEB30048CCDE4BCC4F62B309.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 64,
+      "name": "Something Wunderful ",
+      "description": "In The Shadowed Throne, kill 50 Gekocht with the special weapon in one match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/559DEDE0423ABD0C36C7FC3E56DEF5EB0E99FF46.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 65,
+      "name": "Putting on a Show",
+      "description": "In The Shadowed Throne, keep a Gekocht alive on the stage for 1 minute.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/B15A1CD22028582474B4AC3C17D23F8FE9D99AA9.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 66,
+      "name": "Ammo Conservation",
+      "description": "In The Shadowed Throne, obtain the Blade without firing a gunshot.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/BB94AED5590DAEAB7C3A86A24E7BA69165CD4D8D.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 67,
+      "name": "Not a Prayer",
+      "description": "In The Shadowed Throne, after round 20, survive at least two full rounds without anyone leaving the church.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/A3BD5952E6B626914BD092D0CADDB0C94FBB659C.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 68,
+      "name": "This Belongs in a Museum",
+      "description": "In The Shadowed Throne, while inside the museum, kill 250 zombies with the Blade in a single match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/CE0452AAB350D34F28D58B2DB04553CCFC557339.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 69,
+      "name": "Equal Opportunity Destroyer",
+      "description": "In The Shadowed Throne, collect geistkraft from each zombie type in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/6D11776FC62BF061409E147ACA5EB6770F9ED6CF.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 70,
+      "name": "Lumberjack",
+      "description": "In The Shadowed Throne, kill a Wustling using each melee weapon in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/9AE601FE1A73E1603E2F46A10EA22E4A3968349C.PNG",
+      "dlcGroup": "Call of Duty®: WWII - War Machine"
+    },
+    {
+      "trophyId": 71,
+      "name": "Ride of the Century",
+      "description": "In The Tortured Path, complete 100 objective waves.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/4922315EB5EEDC121EC7B9B3BE634118A73AA43D.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 72,
+      "name": "I Have the Power",
+      "description": "In The Tortured Path, assemble the Sword of Barbarossa.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/B09825E24E270BE70355C8847582893FE903D359.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 73,
+      "name": "I'll Be Home for Christmas",
+      "description": "In The Tortured Path, successfully escape from Beneath the Ice.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/4DE5C6343932C28334573417B01FA9231B0F62C3.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 74,
+      "name": "Over Engineered",
+      "description": "In The Tortured Path, collect 25 Engineered Parts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/6F6F88D56C06B3321C1669774F50A70128328F2E.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 75,
+      "name": "Sea Sick",
+      "description": "In The Tortured Path, successfully escape from Across the Depths.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/7C20759E8CB7E67D33FE5D45FF51A27047723B4F.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 76,
+      "name": "We've Only Just Begun",
+      "description": "In The Tortured Path, successfully escape from Into the Storm.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/FB331BD79BB5CDDB280589CC5367EE6648C7C332.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 77,
+      "name": "David, Meet Goliath",
+      "description": "In The Tortured Path, defeat the Guardian solo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/1741DE7BAA459DDB5F9C0835C4C391E1180CAB0E.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 78,
+      "name": "Uber Lurker",
+      "description": "In The Tortured Path, find and shoot Klaus.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/4BF90CC3DEDA142338EC8AE60F0E19AD56D42081.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 79,
+      "name": "B.A.T. Elite",
+      "description": "In The Tortured Path, reach the max Bureau ranking.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/DD81B68B93BA89862F1321B1623CC3517A9A3375.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 80,
+      "name": "Extra Tortured Path",
+      "description": "In The Tortured Path, successfully escape from every map without using Blitz",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/2696D335881878474B7318877E7C33E91E78144A.PNG",
+      "dlcGroup": "Call of Duty®: WWII - United Front"
+    },
+    {
+      "trophyId": 81,
+      "name": "The Final Descent",
+      "description": "In The Frozen Dawn, enter the lost city of Thule.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/9210A9C123B756B0BD221931FC105E83CAE08D79.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 82,
+      "name": "Superior Thulian Technology",
+      "description": "In The Frozen Dawn, unlock the Ancient Ubersprengen",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/B08969532F1C94725EF631A5F130D4B15A09E9A4.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 83,
+      "name": "Blood Transfusion",
+      "description": "In The Frozen Dawn, traverse through the Thulian Transport with each type of zombie.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/05221AF5121F6A96B92F2E382D9EF3641D66BD6C.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 84,
+      "name": "Go Long!",
+      "description": "In The Frozen Dawn, instantly traverse to the Bridge from the Caves",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/84AD8B14D15865F903FD6DB2DEBBAE76864BCDA5.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 85,
+      "name": "Moonraven's Chosen",
+      "description": "In The Frozen Dawn, survive the trials of the Moonraven.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/67D6B736D166632127C2A42A9D3FA4167042F43E.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 86,
+      "name": "Bloodraven's Chosen",
+      "description": "In The Frozen Dawn, survive the trials of the Bloodraven.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/BA7DC93BABAC394B875B310777307ACA482F3F6A.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 87,
+      "name": "Deathraven's Chosen",
+      "description": "In The Frozen Dawn, survive the trials of the Deathraven.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/0B968C323B9A214BA92ED16093D2697D581C58D0.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 88,
+      "name": "Stormraven's Chosen",
+      "description": "In The Frozen Dawn, survive the trials of the Stormraven.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/CCDB1AFEB375FDE21CA833698D4A1AC0C37C3266.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 89,
+      "name": "Weapon Lord",
+      "description": "In The Frozen Dawn, kill 100 zombies with each Raven Weapon in a single match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/5AD5094FDDFAE4A37AE00370A7533557C3C8DA5E.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    },
+    {
+      "trophyId": 90,
+      "name": "Kingfall",
+      "description": "In The Frozen Dawn, defeat the ancient evil.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11595_00_00F101528D668EF21B72E363608FEB3858F77AD165/0639B0476EC7CA369F215A773FE09755341F616C.PNG",
+      "dlcGroup": "Call of Duty®: WWII - Shadow War"
+    }
+  ]
+}

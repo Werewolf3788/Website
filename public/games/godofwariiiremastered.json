@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "game": "God of War® III Remastered",
+  "gameId": "godofwariiiremastered",
+  "commId": "NPWR08268_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08268_00",
+      "titleId": "CUSA01623_00",
+      "conceptId": 228618
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/img/rnd/202011/0711/p8JCvA8692BICXAPoyylh7ed.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "King of the Hill",
+      "description": "Unlock all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/055236001EA8400EB718963BB3A5B10732C03364.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Releasing the Floodgates",
+      "description": "Kill Poseidon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/E24C966A4DA794F54C2EE37804D28BB698711C63.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Burnt to a Crisp",
+      "description": "Acquire the Bow of Apollo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/E1F6F00A4E6FD46FE663B3F3D8A9BDC9FF1BAB9D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Mr. Hand",
+      "description": "Discover the secret 'Hades Arm' room",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/9A4B3C94CDA023D2D1C3BA6089E8E9B5088FD989.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Shine Lord",
+      "description": "Kill Helios",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/CBF7949AED29305094EDF0D25995551088FE42FF.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Shoe Delivery",
+      "description": "Kill Hermes and acquire his Boots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/774B4BCC569C95CE603468386F3A2D7CAAB2AFAD.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Ladies Man",
+      "description": "Successfully entertain Aphrodite",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/4918D96814A539C73913F128D26657FA43069649.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Handy Man",
+      "description": "Sever Gaia’s hand",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/AABFE996545554A363112710029681ACEC272556.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Open Sesame",
+      "description": "Open the Gates of Tisiphone",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/2A41615CBF367D58FF961AE4BFCDC3CA8994AEBA.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Rescue Me",
+      "description": "Save Pandora",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/DF1F2755716583FBC12E7A66CC0515CDB84CB22D.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Three Wise Men",
+      "description": "Solve the Three Judges",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/1303D00CBFE99BCEE36B315B8EF418B86CB46395.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Hit Man",
+      "description": "Perform a 1000-hit combo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/9D9F8AF38D39D8987ECAA42FBE307DDEDBEF708B.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Torn Up",
+      "description": "Rip apart 1 Olympus Sentry",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/762B96D365D0CC61A48D11B1990CBC40E647CF46.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Nice Tan",
+      "description": "Blind 100 enemies with the Head of Helios",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/9D412F7791A0C34EE92E7537FEBB85F78602BDD2.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Obedience School",
+      "description": "Deliver 50 kicks to Hounds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/22736E8B87132DEE74979B370D5BB290BFF978FF.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "It’s getting hot in here...",
+      "description": "Burn 100 enemies with the Bow of Apollo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/D0BE359DDF66B9A36B3E46CEFF1420CCB706D9E8.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Souled Out",
+      "description": "Summon every Soul with the Claws of Hades",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/3085735D9B35E6DCFD7877D46E9BBF13265E94D2.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Bloody Hell",
+      "description": "Cover Kratos in 500 buckets of blood by killing the enemies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/0AF02040EFD0DCC2C964494BA8286F411773A339.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "No Guts, No Glory",
+      "description": "Gut 3 Centaur Generals",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/FECBCC4E8C985E387A0567B437A541273524EDBE.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Hitting Your Stride",
+      "description": "Upgrade any weapon to the next level",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/D1EF21EF71BC07DEC61534EE1CFEFDA3B2252AA2.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Sibling Rivalry",
+      "description": "Kill Hercules",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/AE6ACF37CDF27291FE95B3FC1814B3B94BFFCF2A.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Titan Slayer",
+      "description": "Kill Cronos",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/CFEC1258BDC4ED2F382D2A5D07F198BE31006C92.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Retribution",
+      "description": "Kill Zeus",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/145BD9525D4336F3AEFB0335FD9A3517156BE919.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Depths Below",
+      "description": "Kill Hades",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/5A1EB6A5FA84E62ED967AF0110707F923B455F1B.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Freezer Burn",
+      "description": "Acquire the Boreas Icestorm",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/77C79548C57E6FE3CBCD223FD6F3DDF97160C11E.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Seeing things from a different perspective",
+      "description": "Solve Hera's Gardens",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/18AF597FF4E817415399D1444FAC0F53D814377F.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Eye Candy",
+      "description": "Collect all of the Gorgon Eyes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/9A0EE153C737B276B28788853792A025F0A4363F.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Feather Plucker",
+      "description": "Collect all of the Phoenix Feathers",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/1DF5645999CCEBC9FB4965308ADE7C1BE0949AB8.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Horn of Plenty",
+      "description": "Collect all of the Minotaur Horns",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/15AFAD0A8C43CFE523C2D9D9421CFD2C9FC75C72.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Maxed Out!",
+      "description": "Completely upgrade all weapons",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/69C11E66E3CB0A1A7CF00D204124A2B508924B2A.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Vengeance Complete",
+      "description": "Beat the game",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/AD0081CB0931224E4793AC9A8A6B818965914ECB.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Up to the Challenge",
+      "description": "Beat the Challenge of Olympus",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/35188ED8FF75728BC6804125119B780F56D3CB32.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Unhuman",
+      "description": "Beat Titan Mode",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/3D8994118838645AF75122806BE5ECAD01690854.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Priceless",
+      "description": "Collect all of the ‘Godly Possessions’",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/A590071DD5EAF1A89CD9C12FB645471F603661F1.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "aMAZEd",
+      "description": "Beat the Labyrinth without dying or failing",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08268_00_007C6460B26BBD12317E647A8F311FBF91DD928D4A/CD974615149C481F5DD81D07A4CFD07C5141E769.PNG"
+    }
+  ]
+}

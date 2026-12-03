@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "game": "20th Century Beauties",
+  "gameId": "20thcenturybeauties",
+  "commId": "NPWR51660_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR51660_00",
+      "titleId": "CUSA54394_00",
+      "conceptId": 10014949
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202504/1608/e5fac0a2a9562a0a1ff18dc4af8e5eb465dc7050b47bbcab.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "21st Century Beauty",
+      "description": "Earn all other trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/95F0C8C61302027D1B701F1A0C78DDA69E547FB1.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "First Steps",
+      "description": "Earn your first star.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/8A45845BFDD6D4B3A7EB64E9E75645729D6F9146.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Basics learned",
+      "description": "Earn 3 stars.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/937949E627595901FDBAEDF1F30F3CAA354A8EAB.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "It's a good puzzle!",
+      "description": "Complete jigsaw without loosing the power up progress.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/083B4480976119DC25E05845409624CB5727A931.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Puzzle Apprentice ",
+      "description": "Earn maximum score for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/3E073D47F12712914AF1667BE0EA5BB2C95E1AE0.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Nice to meet you",
+      "description": "Complete all easy levels of the set.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/8C01145F43C8D09CE0676D049ABB50A660CE2A71.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "No mistakes",
+      "description": "Complete any jigsaw puzzle without making a single mistake.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/999007816D3A37789F09178D6E2711E3C843263E.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Puzzle up!",
+      "description": "Use power up 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/564345F5306EDF9DCAF558A0FA6CDC65A33EF9AA.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Relax",
+      "description": "Play the Relax mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/643D08652D5213E14C19674125603D82D871336C.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Let me see it",
+      "description": "Use Preview 10 times",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/4209D8B256E414D1F26B6B3F8C1E34BABB62705C.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "So many puzzles",
+      "description": "Use the power up 20 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/69ECCB8866102E704DCF2D78CFE80DAC5F13CA6F.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "True Master",
+      "description": "Earn maximum score 3 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/EF2A6DA5385B2CAD424638C7C5B0C0819C5BE2F3.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Sky is the limit",
+      "description": "Complete every medium level.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/72BF28BB665D4D22081255F9EEA6F6D0E6C27D7B.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "This is just the beginning",
+      "description": "Complete 3  jigsaw puzzles without making a single mistake.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/2ACC77146C7BB7DB790F65C893C73889BB8E53E3.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Basics mastered",
+      "description": "Complete 5 jigsaw puzzles earning three stars.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/73994E776BCBB42B564D8BF282D4B291E84CEC2C.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "On time!",
+      "description": "Complete 3 jigsaw puzzles without loosing the power up progress.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/B10427BD81A138141BAD554A74D1BF725FC91258.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Don't distract me!",
+      "description": "Complete jigsaw puzzle without pausing.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/6F2E131BE43475AF2B65BCF30C5E4B801DC72AD3.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Beauty Collector",
+      "description": "Complete your first hard level.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/0732CA860D216CD2A0DB18924EA2B0CE085F8087.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "So beautiful",
+      "description": "Earn maximum score 5 times.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/F98614B7C8C6FA5829C2DCDBA129A9DC8D3CE8BE.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "It is really usefull",
+      "description": "Use the power up 70 times.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/2C6EF5BF41745856D78B01CD4B02E52431BF1B7E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Perfectionist",
+      "description": "Complete 5 jigsaw puzzles without making any mistakes.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/6B9AC20C1F61D7DFBB716E989C8EA62D84D7AC66.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Fast Hands",
+      "description": "Complete 6 jigsaw puzzles without loosing the power up progress.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/EC9D0250F6908BD6FDADDA83EE1AA5FDD2AA5849.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Puzzle Star",
+      "description": "Earn every star in a decade set.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/23B1F1E2FCDB1B408130318654D7A628B49884BA.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "(Jig)Saw them all!",
+      "description": "Complete all jigsaw puzzles in a decade set.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR51660_00_002A3D05033A20723AEC1F7F74CB6AED5B2D094ABC/3CDB35593B99E55DF3324969A49B6198D9E5FB5C.PNG"
+    }
+  ]
+}

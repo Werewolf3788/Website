@@ -1,0 +1,268 @@
+{
+  "schema_version": 1,
+  "game": "World War Z",
+  "gameId": "worldwarz",
+  "commId": "NPWR16741_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR16741_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/647B54BCA668FBD7C78C777ABCCF2CBD0794EFE2.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Came back haunted",
+      "description": "Earn all other trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/0439AAC43C312E7489E5BAD854E12C1959DA7169.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Specialist",
+      "description": "Open and buy all perks in one specialization",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/59936CEA5684E1BFED9658F52B44453CBDD6DB42.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Handyman",
+      "description": "Open and buy all perks in game",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/8693FD32CF349D452BC6DD6C86E2D959516DED81.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "There are many guns but this one is mine",
+      "description": "Open and buy final version of any weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/EA33FD8488A0EE69D8361E5C7789775FB0B6F295.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Imposing arsenal",
+      "description": "Open and buy final versions of all weapons",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/26A60EF7CE8EC14F2663F45BD3D2931010764A5B.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Escape",
+      "description": "Finish episode \"New York\" on any difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/AF39AD3A7F3F0065460320CD1D02B32FBC5E47D4.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Hope",
+      "description": "Finish episode \"Jerusalem\" on any difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/88313DB982C5B5F95BF13F7029979DE2148F23F9.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Salvation of the Motherland",
+      "description": "Finish episode \"Moscow\" on any difficulty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/2DE21D360996E14ED05ED3C0AFD167417A65E334.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "This is just the beginning",
+      "description": "Finish all episodes on any difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/8AE45F9888EE8D463FB72B505DAC0393458E16F8.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Well, what did you achieve?",
+      "description": "Finish all episodes on insane or extreme difficulty",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/CA84B70EE4A393B0A2257505DC8880F49240AE19.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "High caution",
+      "description": "Finish any level without dealing friendly damage",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/B4424160A590AB3A1D0AAFAC42AC5F13B7CABE1D.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Strong immunity",
+      "description": "Finish any level without using health packs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/AC14BD448EAE4177CADDF5AD95656841E4ACC2E3.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "The most effective way",
+      "description": "Finish any level using just pistol",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/5D2E360C50640936A4230626FD7630FEE271AFDB.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Teamwork",
+      "description": "Finish any level with full team",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/B625D990596877220991481E73B448FBDFA11760.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Genocide",
+      "description": "Kill 10,000 zombies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/8F07D26B43C53134F1D34D53BF8EAD8A443C699C.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Sport kills",
+      "description": "Kill Lurker midair",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/714605DB30E867B43FBFAD5E337E90C23EDA8CCE.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Torero",
+      "description": "Kill Bull during charge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/A6B4CB847F96614A233F8AE7C4AA8B007487FC6D.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Can't fool me",
+      "description": "Kill 20 lying zombies before they get up",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/D07271E062D343027DD209D907C11FEC386BDAA7.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Chain reaction",
+      "description": "Hit 10 zombies with one Stun Gun shot",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/160D5BB0A8C3AF07AF8ED3DA6DD4F85C39E1363D.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Toxicomaniac",
+      "description": "Walk into toxic cloud 100 times",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/F8BE21C2C3F5B998A931DDC61F2790DA9A33EAF0.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Burglar",
+      "description": "Open 15 rooms or containers with breaching charge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/2E294AB48B8CED7828DD8FD3B856447BB5C01362.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Friend of machines",
+      "description": "Capture 15 turrets",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/3400D6B52E5892D8338E7608B0BD2D91A9BBC8CE.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Explosive",
+      "description": "Kill 10 zombies with gas cylinder explosion",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/DF1BFC768BD0B5AFA70BEBE91C126173806EEB08.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "The floor is lava",
+      "description": "Burn 10 zombies with one gasoline puddle",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/B8D27EBC05DEB797F134695CE0E45C5413413C88.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Builder",
+      "description": "Build 100 defences",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/DF5220D2BB8E9730AF7036C1EACADE3CCE1710B7.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Waste of time",
+      "description": "Defuse 10 mines",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/EECEBE39197C2DAA2C077A74E7EBE7FCF061FAB0.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Veteran",
+      "description": "Finish 25 PvP matches in any mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/4C9F973185D2F2D5CEF170164FD5E42CE6795B67.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Winner in life",
+      "description": "Finish PvP match with highest score in any mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/07054559D584964E3591AD422EBB39E75AF3659D.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Owner",
+      "description": "Capture the point and hold it until the end of the match in \"Swarm Domination\" mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/F5D52905BFCE20796675147152120B25C76CD7C9.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Walking bank",
+      "description": "Gather 200 resources during single match in scavenge raid mode",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/27414B58C94B808FF25AFD008F38E74D201D5211.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "First Aid",
+      "description": "Rescue 30 incapacitated teammates",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/99BA526E79BEFF10F4905F3665D49046E1A5268B.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "What the doctor ordered",
+      "description": "Heal 30 teammates with health lower than 20% with Medkits or Stim Pistol",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/CE7F0BCE2FA44E183FB0EDAF9A1E65164E02F4C7.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Dispenser",
+      "description": "Dispense 10 explosive ammo packs to teammates",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/C1474BB65552CF793325F56A2AD46F8D50F2F24D.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "I am safe!",
+      "description": "Use masking grenade on 3 teammates with zombies near",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/F9E9CB86C819144E344601B80FA44198D3C1FBF2.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Effective communication",
+      "description": "Mark special zombies 50 times",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/7520C2BE0B5339946B9D4DB8888289E0B7B2948F.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Madman",
+      "description": "Finish 100 games in PvE",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16741_00_0013CA5609332275F74E6B9F27A4CDE2C90A808741/635C4AF537BC40DE9620048745DAA59905145C7D.PNG"
+    }
+  ]
+}

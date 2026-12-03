@@ -1,0 +1,751 @@
+{
+  "schema_version": 1,
+  "game": "FINAL FANTASY XV",
+  "gameId": "finalfantasyxv",
+  "commId": "NPWR10877_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR10877_00",
+      "titleId": "CUSA01633_00",
+      "conceptId": 201597
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA01615_00/5/i_d0fdf4ae434e480b9536662f48df7f7180a4c75a96f410c97c76e3bd5f4ef27e/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The World Wanderer",
+      "description": "Collected all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/076017B564CBDA6EC369010AAD154B0B4540E7A3.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Insomnia's Waking Nightmare",
+      "description": "Completed the Prologue.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/4C918815BCACE42F33F8BEA568B0C786E9033EFA.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Departure",
+      "description": "Completed Chapter 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/EEFA9FE9DEDFC330E794B80D4BD05C27F175D140.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "No Turning Back",
+      "description": "Completed Chapter 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/49812620BA87DC312F3A72B14DEAED67727A61BD.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Open World",
+      "description": "Completed Chapter 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/57613FF111346C0BD6B2CBAA4028519730841348.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Living Legend",
+      "description": "Completed Chapter 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/F01FEB8510641B9830B90168C84DC07E24D0581A.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Dark Clouds",
+      "description": "Completed Chapter 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/6DB89D53DA03BECEA15E11F47B93AEFC4E157C9C.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "A Way Forward",
+      "description": "Completed Chapter 6.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/332BA1C63FD84E05EDC8E69B95A11972DEA5C312.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Party of Three",
+      "description": "Completed Chapter 7.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/1D3E74C50EF35C7867E7B7CF66042104C9AB589F.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Seaworthy",
+      "description": "Completed Chapter 8.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/D0B7C01DA782EE498ADA8600F076F207DAC747EC.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Callings",
+      "description": "Completed Chapter 9.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/5EC0A3350D7372293D0A9DF5C5DF5934A5F5833A.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Heart of a King",
+      "description": "Completed Chapter 10.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/C7F84B5885033FC0681408EFBF9B632E30E60F9B.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "In the Dark",
+      "description": "Completed Chapter 11.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/263633085347D7E62847887479E7D0BD15AD8AA2.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "End of Days",
+      "description": "Completed Chapter 12.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/6603DB79BE8648B87F48BB91BC4671014F24C838.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Redemption",
+      "description": "Completed Chapter 13.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/99869A0215DCF6C70C31CF26859254DB4E5C9056.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Homecoming",
+      "description": "Completed Chapter 14.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/DF33B164C76CE256E482AB94483DF524E64A9EDD.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Chosen King",
+      "description": "Defeated Ifrit on Normal difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/8AA956E463C0363AF5AADAB5B917777C7B95A36C.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Learner's Permit",
+      "description": "Drove the Regalia.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/C4AD45A6A5CF63B6C1B921F7600D75A2C2622923.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Chocobo Jockey",
+      "description": "Rode a Chocobo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/9B2CA6E2CED3BC8C0C4D74B37146FFFC8970989F.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Regalia Pilot",
+      "description": "Flew the Regalia Type-F.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/BBF37D3B70511A70D73A05D65B126CB0B2C1A05C.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Quadruple Threat",
+      "description": "Equipped four weapon slots.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/5D28C05C4902B7495B1C2D8EDDD9286D7E256C43.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Faithful Heir",
+      "description": "Collected thirteen royal arms.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/FA4095EDECF9DC282B9B8F093B9F193927CB779B.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "New Power",
+      "description": "Learned first ability.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/EC3CCDBAF79C9A612F76CB4D5EC57E76B00BBF55.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Self-Improved",
+      "description": "Activated 20 ability nodes.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/7AAE8EC4EB7E10F3A7E18A776574186CC30BE35A.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Self-Mastered",
+      "description": "Activated 50 ability nodes.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/DEAB848180638F0681384C74A1E77CE9E0461341.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Angling Rookie",
+      "description": "Improved fishing level for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/7FDE65137F3AE72F4FE89D5F37414C1F8E6E05BA.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Survival Rookie",
+      "description": "Improved survival level for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/FBE3F10DE5457B162568D475D7D32D545DD43390.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Photo Rookie",
+      "description": "Improved photography level for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/922929A50BA3730A5C1FE8E553BF3336D3EA958A.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Cooking Rookie",
+      "description": "Improved cooking level for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/3D15B7FB3E28010150FCE20D05A53E4DB51C910C.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Angling Expert",
+      "description": "Reached maximum fishing level.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A25A18EA7305E7E792AF0C0CA987882D99401DFF.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Survival Expert",
+      "description": "Reached maximum survival level.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/169963C503D48682F86062E2377A4B510AE9C907.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Photo Expert",
+      "description": "Reached maximum photography level.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/E9C6378E4444A5FF14F10D3017484603FA214C28.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Cooking Expert",
+      "description": "Reached maximum cooking level.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A7CFFF6E65F37DD6049ACBE8EB57A85F535EDF4E.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Just Hangin' Around",
+      "description": "Performed first point-warp suspension.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/CD2ECB9B33FA0564C08CB704B349EDD9934AE584.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Brother-in-Arms",
+      "description": "Issued first ally command.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/E12FA22ABA95059D61F3C1A1ED9628892C221E4D.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Blind Spot",
+      "description": "Performed first blindside link.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/94EF23FCD2E2C4E2F7D09D6F18D1EDF3FE7D5255.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Noct You Like a Hurricane",
+      "description": "Initiated first link-strike after parrying an attack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A1106FFDAB73806B232792970747266CCFF385A6.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "The Power of Kings",
+      "description": "Called forth the Armiger for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/36C7C9D03D8216C8D646310F17634552C641AA4F.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Magical Worker",
+      "description": "Crafted a spell for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/AA60A84D3F712EB1B7B4A2412EA3E8F7300EA995.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Black Mage",
+      "description": "Used magic for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/25A789484FA057E16243ACD110D3130446D1D630.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Divine Intervention",
+      "description": "Summoned one of the Six for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/384824F222455759EBA4FA9EB073EABE30FF87C2.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "High Five for Justice!",
+      "description": "Played JUSTICE MONSTERS FIVE for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/6D1EE303A1AFF24E7DF9A72DE4203C6BF6158455.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Immortal Photobomb",
+      "description": "Caught an image of Gentiana in a photo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/E3716449B69F01428A639FDCD91CE932DFC7F3F5.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Spinning a Yarn I",
+      "description": "Completed first sidequest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/133FECFA784F92C2FE93008EF5B75C0AD0B1139E.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Spinning a Yarn II",
+      "description": "Completed 5 sidequests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/30D644587CAAF280AB07D5BA77B60EABA37FB0C8.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Spinning a Yarn III",
+      "description": "Completed 10 sidequests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/0C52CDBF167FABCB07E7F1C3CF3567FAD99023DD.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Spinning a Yarn IV",
+      "description": "Completed 20 sidequests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/4390E2C473EA0126D0C238774552DC24F159C3D4.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Spinning a Yarn V",
+      "description": "Completed 40 sidequests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A87288C5492FEA5E57C9EBA322D54F5864CF4783.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Weaving a Tapestry",
+      "description": "Completed 80 sidequests.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/99CFE5184860401E290BCD3C65A3B1F0DF668726.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "My First Hunt",
+      "description": "Completed first hunt.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A3C24F0F0906B23B2C3B9B48EB0CE4AC3F5262E7.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Tortoise Toppler",
+      "description": "Defeated the adamantoise.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/BB50AD5CADE61DD485BA8228803B3AC0EA33C9AD.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Picker-Upper",
+      "description": "Picked up all items.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/824D373DBD7E69E756DB1B7C2ED8F3165D189DC1.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 52,
+      "name": "Column Colossus",
+      "description": "Uprooted all columns.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/8CCEF3EEF471A37D32F4E2DC1FB753FEA26CC783.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 53,
+      "name": "Master and Pupil",
+      "description": "Performed 5 link-strikes with Cor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/692FCC2D05B29D219B71DDDC3FE56599C759EC76.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 54,
+      "name": "Shield of the Chosen King",
+      "description": "Completed the trials on Normal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/F6DDC8438850F3792C84A39D10CAEB53F8967690.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 55,
+      "name": "Transcendence",
+      "description": "Defeated Cor.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/78450CE06D47C330AC9AFC8B4929414BC8423BC6.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 56,
+      "name": "No Pain, No Gain",
+      "description": "Scored 500,000 or more points in Score Attack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A872B02772C55FDF2B675070B73A477FC00F660C.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 57,
+      "name": "A New Blademaster",
+      "description": "Scored 1,000,000 or more points in Score Attack.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/6AC5F4CBA85E6E34E53D30E418BD2A542BE3A15A.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE GLADIOLUS"
+    },
+    {
+      "trophyId": 58,
+      "name": "Unseen Assassin",
+      "description": "Stealth-killed 3 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/071E2CD1778E2895A6B350BAC35299B2D3B2285A.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 59,
+      "name": "Sharp Shooting",
+      "description": "Took down 30 enemies with crackshots.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/34B6188ECB2F2CBD6EC3C737397465011CA6D647.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 60,
+      "name": "Field Photographer",
+      "description": "Took 10 photos mid-battle using Selfie Shot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/5B72D66AB70B0DA233FE0BEE99C45D044812051C.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 61,
+      "name": "Unbreakable Bonds",
+      "description": "Completed EPISODE PROMPTO on Normal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/F0D247D48A0F57A9A84D804BA3C97CD3DF57B3C7.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 62,
+      "name": "An Emperor Deposed",
+      "description": "Defeated the kaiser behemoth.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/5D54D8937AF5CE65D0406F0E69151F6CAB38911E.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 63,
+      "name": "The Dragoonslayer",
+      "description": "Completed Aranea's intensive training.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/90A2331DACC94054EC20DE357958DC3E41B97F01.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 64,
+      "name": "Dogged Rider",
+      "description": "Earned the top ranking on all three Time Trial courses.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/1B94D479D6A0CAC183E9A9C98064840311AEDC68.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE PROMPTO"
+    },
+    {
+      "trophyId": 65,
+      "name": "Seize the Moment",
+      "description": "Performed 10 full-hit cross chains.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/144E791C19D38D060033331140E9785DF50D8B4F.PNG",
+      "dlcGroup": "FINAL FANTASY XV: July 2017 Update"
+    },
+    {
+      "trophyId": 66,
+      "name": "Love Turned Tragic",
+      "description": "Defeated Melusine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/3A3FD223DF1F30629D42B6B8F66DE55DA81CB77F.PNG",
+      "dlcGroup": "FINAL FANTASY XV: July 2017 Update"
+    },
+    {
+      "trophyId": 67,
+      "name": "Beacon of Hope",
+      "description": "Powered up all facilities in Lestallum.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/D3B93AE1B339647328D96A75344EFD39530BAB3F.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 68,
+      "name": "Kingly Blessing",
+      "description": "Received a Royal Sigil.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/AAB8DF639C17BC8C5C7DE62BFEFFD6B0EC524693.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 69,
+      "name": "One with Your Blade",
+      "description": "Crafted a weapon of Level 30 or higher.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/56CBF77EC615277289AA40573E24C94B20A09F4D.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 70,
+      "name": "Come Back, Kenny!",
+      "description": "Met the owner of the Crow's Nest Diner.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/E68F9758C5FC4EA70567DC8D401F8C3E4D1E3465.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 71,
+      "name": "Royal Retinue Rumble",
+      "description": "Bested the Chosen King's companions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/162EF8A90F7F1ABB4E4E16EC58F4DCDA2B87CEB8.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 72,
+      "name": "Cleaving a Path",
+      "description": "Witnessed the awakening of King Noctis.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/19E6F1648B16CBDCBBF322A13F472CFC1C79F23B.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 73,
+      "name": "Let There Be Light",
+      "description": "Amassed an output of 999,999 kW.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/6D832C4F791588330AF9245B45C1EE97CF2A9825.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES"
+    },
+    {
+      "trophyId": 74,
+      "name": "Hidden Power",
+      "description": "Took down 10 enemies using the spelldaggers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/3828F521B45F7F381497302FE146B2F120FE9922.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 75,
+      "name": "Swift Retaliation",
+      "description": "Took down 10 enemies with counterstrikes.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/D5AD808AB63EE0E915CA15E96717AA8F7AFCC54D.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 76,
+      "name": "Master of the Elements",
+      "description": "Took down 100 enemies using Total Clarity.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/8396A15596517DC8D1B74D1C789F6CD72439B3A6.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 77,
+      "name": "A Noble Sacrifice",
+      "description": "Completed EPISODE IGNIS on Normal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/5A0A27491F064923A60486C38744AB4F3B742FA2.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 78,
+      "name": "Altissian Ambassador",
+      "description": "Collected all documents.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/A5D6F03724C12D81080AE46FDC0742FF18AA3C72.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 79,
+      "name": "Another Path",
+      "description": "Defeated Ardyn in Chapter 3, Verse 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/F05FBF0C54B394D03386A89F13E34C659EB0A8E9.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 80,
+      "name": "A New Protagonist",
+      "description": "Earned the top ranking in the Friendly Match.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/13A24EACAEE624572B776505C1C3E85913E78C0B.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE IGNIS"
+    },
+    {
+      "trophyId": 81,
+      "name": "Maiden Voyage",
+      "description": "Captained the royal vessel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/ECCE38AB74A095217F02F5612795140601A75757.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 82,
+      "name": "Narwhal Watching",
+      "description": "Encountered Bismarck.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/2837482BDF14A15498EB2FDA19156485B6CB22A0.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 83,
+      "name": "Pursuit of Knowledge",
+      "description": "Filled 80% of the Datalog.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/59B655EE1CE7ACE798BB08D3D520C1EA7BCDC64B.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 84,
+      "name": "Speed Daemon",
+      "description": "Posted excellent times in all cross-country test drives.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/4F732D63639CC100F9BF131A9A54525FED793329.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 85,
+      "name": "The Power Within",
+      "description": "Awakened to the True Power of Kings.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/5E4BD1AEE83A161F3EF6DC8B4DFACCEB65EB58FB.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 86,
+      "name": "Tri-Headed Triumph",
+      "description": "Defeated Cerberus.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/52FB0EC1F306F22737C18ECF8E7B477EE8130E07.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 87,
+      "name": "Through the Dimensional Rift",
+      "description": "Defeated Omega.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/B0679EEA5613FD449E0FB1A94A8A40EB494F22E3.PNG",
+      "dlcGroup": "FINAL FANTASY XV: ROYAL PACK"
+    },
+    {
+      "trophyId": 88,
+      "name": "Blessed by All",
+      "description": "Collected all the Royal Sigils.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/21B643416DD04D5F1D574BF846820FEF2A1A2B28.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES March 2018 Update"
+    },
+    {
+      "trophyId": 89,
+      "name": "Chocobreeder",
+      "description": "Raised a chocobo to Level 99.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/90B062DD26EDCDF4C6997F8A9663F835DBAFC0E3.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES March 2018 Update"
+    },
+    {
+      "trophyId": 90,
+      "name": "Beacons of Hope",
+      "description": "Completed the Comrades quest with all four characters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/DE16D7B02283B1CA6D039D409A088E938D6BF0CC.PNG",
+      "dlcGroup": "FINAL FANTASY XV MULTIPLAYER EXPANSION: COMRADES March 2018 Update"
+    },
+    {
+      "trophyId": 91,
+      "name": "Fallen Savior",
+      "description": "Unleashed a spectral assault 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/552373CB1F88B6C1C51354EB2BCD9602F2037ED4.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    },
+    {
+      "trophyId": 92,
+      "name": "The Pyreburner's Keeper",
+      "description": "Used Ifrit's techniques 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/7D45004A853E53A826344073033E0FC6DE71D308.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    },
+    {
+      "trophyId": 93,
+      "name": "King of the Daemons",
+      "description": "Daemonified 100 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/B9582898E4DF5F21B040845973BE9A680A4B0797.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    },
+    {
+      "trophyId": 94,
+      "name": "The Nightmare Ends",
+      "description": "Completed EPISODE ARDYN on Normal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/B3C9A203B7147E55EC7038DECB3355813FCAD0EE.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    },
+    {
+      "trophyId": 95,
+      "name": "Mastering the Darkness",
+      "description": "Unlocked all of Ardyn's abilities.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/586700EE48BDA761DCDA4F1EC15C18485F1E9F12.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    },
+    {
+      "trophyId": 96,
+      "name": "Insomnia Insurgence",
+      "description": "Overtook all sectors of Insomnia.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/6B64A4E4223EA5886F905E5A787F023E1223D41D.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    },
+    {
+      "trophyId": 97,
+      "name": "Return of the Founder King",
+      "description": "Earned the top ranking.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10877_00_00DD1A23FA873DDA9A58A6C6D3032764E77E2BDD65/65DED7648E3F7E95278090A784EB5DF8082D862F.PNG",
+      "dlcGroup": "FINAL FANTASY XV: EPISODE ARDYN"
+    }
+  ]
+}

@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty®: Black Ops Cold War",
+  "gameId": "callofdutyblackopscoldwar",
+  "commId": "NPWR17407_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR17407_00",
+      "titleId": "CUSA15010_00",
+      "conceptId": 233407
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202112/0618/cFLNC3xYfEdDl7D1Wvu4MVb1.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Awarded when all other trophies have been unlocked",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/39B53968A913A3E00AA19DCC524BF8E2C73C7951.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Fowl Five Piece",
+      "description": "Get a chain of 5 chickens strung together in Dead Ops Arcade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/CA4856A34ADC79CDAAB59442055A8B13C577D1B6.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Dungeon Diver",
+      "description": "Visit every corner of a Deadly Dungeon.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/DC6D0BDD74ADD348B399EF37FC1DD17095CD4B84.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Survive the Wild",
+      "description": "Escape from the deep dark Wild.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/4945E431E68FD5346EF370F4CB8DE56D469D03AA.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Forever Fated",
+      "description": "Find your destiny in the Room of Fate.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/2CE7427FE185226E71C84E477D352911750CB157.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Reunited with Fidolina",
+      "description": "Defeat the Mamaback and save your dear friend.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/0A5265B3F9AA54372B6C4322EBAD010E7F85EFF7.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Keep Your Friends Close...",
+      "description": "Perform Body Shield five times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/BA7788C50269CAD3934E9084467F41A0082E5845.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Combat Hardened",
+      "description": "Complete the Campaign on Veteran or Realism difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/B1C3B6E4E1F90CB529B6571CB17829C00BECA461.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Combat Recruit",
+      "description": "Complete the Campaign on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/E0DA991781E57BF66DCFDA55EAE97C3C7FDB9BA4.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Brick in the Wall",
+      "description": "Complete Brick in the Wall in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/61D426306BE2482FAB9D18296199E7ABDD27C411.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Fracture Jaw",
+      "description": "Complete Fracture Jaw in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/2211326455AB105A8128BB748B2C56469CD0075A.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Break on Through",
+      "description": "Complete Break on Through in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/E3D5802F70E48A74249DE31794250EC00E2354F7.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "End of the Line",
+      "description": "Complete End of the Line in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/807860797F540C7DE342417B084DC34236C2BCDF.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Redlight, Greenlight",
+      "description": "Complete Redlight, Greenlight in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/268AF8E284E993AA971B33F6487C64330E108D84.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Ashes to Ashes",
+      "description": "Complete Ashes to Ashes in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/87F8DF703775A339B3A47A42048259ED43C9191E.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Desperate Measures",
+      "description": "Complete Desperate Measures in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/FFCD9359FDB0730DC11F866964278B1405D05444.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Final Countdown",
+      "description": "Complete The Final Countdown in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/78236409DC5D0E1C24C2F4810E49B69FFA162A5F.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Echoes of a Cold War",
+      "description": "Complete Echoes of a Cold War in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/C2B952DA025D9BD278DB7B92619F964DDC84A350.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Operation Chaos",
+      "description": "Complete Operation Chaos in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/AB23BBF37A42146DB0F2D217C155A8F7A97FA7A9.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Operation Red Circus",
+      "description": "Complete Operation Red Circus in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/6AC3046190F965872A0B88CD9B4F3952F884B767.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Nowhere Left to Run",
+      "description": "Complete Nowhere Left to Run in Campaign on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/F16F6E1E2FC28823351A2DA0517762EAC77F3BCE.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "EVERYONNNNNNEE!",
+      "description": "Kill 25 enemies with the AC-130 while defending the rooftop in End of the Line.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/62BB74D9FACA16C7A3F67A43E9B6C70931555AD0.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Explosive Finish",
+      "description": "Kill 12 enemies with explosive barrels while riding the server lift during Echoes of a Cold War.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/81D988E18924D50A8C6B7BCCCB0B04CDC4807B94.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Firing Range",
+      "description": "Knock down 15 metal targets on Main Street in Redlight, Greenlight.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/71B804C208430802F39B635FDABB38CDA6C9EBF1.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Jack of All Trades",
+      "description": "Get five kills each with an LMG, SMG, AR, and Shotgun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/B9AC53CCF45810D9BAAB1F2D6570DCBC4D5A694B.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Mind Trip",
+      "description": "See all seven memory endings and play through all four path ends in Break on Through.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/908605C337E0BCB57A29ED64C09594C68C7D7895.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Old Faithful",
+      "description": "Kill 200 enemies with an AR.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/C46A86D6DA01FF6DF2A380C3AD6E9689BC5EFEE3.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Patriot Arrow",
+      "description": "Kill an enemy with the bow while ziplining in Echoes of a Cold War.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/3AAE7831AEEAB3A860588B57D569BAEF61215105.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "The Red Door",
+      "description": "Disobey Adler’s order to go through the door in Break on Through.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/423B0C11B2D3A57C7C0529311BD9D2848A600047.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Scorched Earth",
+      "description": "Destroy all enemy vehicles and mortar teams while defending Firebase Ripcord in Fracture Jaw.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/0F8154CD227CE494D1FE0D40E6B537161CB7BECF.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Scorched Earth II",
+      "description": "Blow up all trucks and guard towers on the approach to the monastery in The Final Countdown.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/4C437AFA9A7CADEE9A6AA7FD729238EB17D08815.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Craftwork",
+      "description": "In Die Maschine, craft 14 different types of items in one match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/D526151061A6DD20890BA58E95CD9418A17A2548.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Two Birds, One Stone",
+      "description": "In Die Maschine, kill the two split Megatons with one shot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/8316C261DB12516B301678B413E5A76482709401.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Seal the Deal",
+      "description": "In Die Maschine, close the rift.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/E4EC7083269C1EE5D3095832141D5E81E780A500.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Heavy Metal",
+      "description": "In Die Maschine, forge the Pack-A-Punch machine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/22B99E70AFE5459A1CF5188704F22A59C715A093.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Six Pack",
+      "description": "In Zombies, upgrade 6 Perk Skills to Tier III.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/8DFC79DA15686AB16B212681AE0EC07C19FA9F6C.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Entamaphobia",
+      "description": "In Die Maschine, stay in the Yard for 15 rounds.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/6829DC7713F546B690044DBFDC41147705BBE4D6.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Socket-to-me",
+      "description": "In Zombies, upgrade a skill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/86169AB037D629E80FF96B7BEBA7D9D52AF376EF.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Nightmare at 20 Feet",
+      "description": "In Die Maschine, kill 100 enemies without leaving the top of the crashed plane wing.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/CCAF10031BC7A6E571069CA06476F383489D5EAA.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Carpe D.I.E.M.",
+      "description": "In Die Maschine, free the lost Decompressive Isotopic Estrangement Machine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/DE793CBD3331F17D467FA1D2B31CDE807E91F278.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "The Fixer",
+      "description": "Get 200 Eliminations in Multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/7E4E1018855705042EC094A6D1BBC0BCFB81EF68.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Go the Distance",
+      "description": "Win 50 matches of Multiplayer.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/249695F467242FEAD7475B5F1EF8A15CBD1A3E24.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Calling It In",
+      "description": "Get 50 kills with lethal Scorestreaks in Multiplayer.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/59C9BD4D4052AA965DB656734B792DE61354DCAE.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Party Patrol",
+      "description": "Get 10 squad wipe medals in Fireteam.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/3DED348A18C2A20AC70D64E7F28C3E2A1D242556.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Mean Machine",
+      "description": "Get 100 Kills as the driver, pilot, or passenger of a vehicle in Multiplayer.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/95F4962C898C8481BD3271875F12DF37E3C54601.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "World Traveler",
+      "description": "In Onslaught, kill an Elite in each map",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/DAA6FA751D2EDD8AA7D4EF2E784885008162F2BC.PNG",
+      "dlcGroup": "Onslaught"
+    },
+    {
+      "trophyId": 46,
+      "name": "Go for Gold!",
+      "description": "In Onslaught, acquire seven gold chalices",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/3E1FF76D2305009054F9544DF3E995FAC0B24677.PNG",
+      "dlcGroup": "Onslaught"
+    },
+    {
+      "trophyId": 47,
+      "name": "Overpowered",
+      "description": "In Onslaught, kill an Elite with a support",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17407_00_005C7A653E289DB76858517F05529649FF1DAFBD12/7ECE849DF7E6BB8E79A6D066E3281F9D282EDB2B.PNG",
+      "dlcGroup": "Onslaught"
+    }
+  ]
+}

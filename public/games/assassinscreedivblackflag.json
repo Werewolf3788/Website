@@ -1,0 +1,455 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® IV Black Flag",
+  "gameId": "assassinscreedivblackflag",
+  "commId": "NPWR04841_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR04841_00",
+      "titleId": "CUSA00010_00",
+      "conceptId": 200089
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00009_00/2/i_bb56e3087ed420e514ddd26c731396aac8cd65aaa26a4d6247d013f417bfae55/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Prizes, Plunder, and Adventure! ",
+      "description": "Win every trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/DFFD3E05F42E08516C5F0D16542AA1AD5340B865.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Heroes Aren't Born",
+      "description": "Complete memory sequence 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/09C394DE43E0CC7E1A1C059C7156106CDC5D31AE.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Good While It Lasted",
+      "description": "Complete memory sequence 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/218C1643DFC344E0187DA3FAACBFFD1C65C0EF9C.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "A Pirate's Life For Me",
+      "description": "Complete memory sequence 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/9E31571D702573515C4C099EC67E7200D6A2AC09.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "No Apologies",
+      "description": "Complete memory sequence 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/9AF0C0486116F16EA05C33F374772EAD89B99B32.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Death Of A Salesman",
+      "description": "Complete memory sequence 5.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/F265A77E676864C5CD97CE20AA27396F1883F5AF.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Mixing Up The Medicines",
+      "description": "Complete memory sequence 6.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/63055750EFA096058F95D4C9C313AC0D68DBE2FE.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "The Hammer Falls",
+      "description": "Complete memory sequence 7.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/08B0D8CFB25BA5C40DA24BEA33A71A54D2E9F94A.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Adrift",
+      "description": "Complete memory sequence 8.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/36DB0A947B6E1056EC439970227EA4E5D6A43232.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "A New Hope",
+      "description": "Complete memory sequence 9.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/01C4463FA70C2C5D6A9804D1D2A0A9BD6EAD86F3.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "My Elusive Fortune",
+      "description": "Complete memory sequence 10.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/8F0CC9E9F955EBBF25370AC0A8D4993C29F2FE38.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Been Down So Long...",
+      "description": "Complete memory sequence 11.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/88645464E4D25A80DF709DAF682345A7A0ED6FF2.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Just Like Starting Over",
+      "description": "Complete memory sequence 12.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/A67E5F6E54E83616608E3CFC23B2D5611E41DBEF.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Saw That One Coming...",
+      "description": "Complete memory sequence 13.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/DD1036A98405BA5C5F11A021EFAD4A45DC066380.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Routine Hacking",
+      "description": "Complete present day mission 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/80FD10EAF3E78D7B45384D244D2174E6C1912603.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Getting Weird Around Here",
+      "description": "Complete present day mission 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/F0CDB5C9BE42662EB9A0460F04E67621A8D34BF5.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Bunker Buddies",
+      "description": "Complete present day mission 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/5EB1D1846CFB841B984C7208F156E56C8A20CD4C.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "It's All Good",
+      "description": "Complete present day mission 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/89035C2CA36325CB1AF524A7E0AE4375B5AE88A4.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "By The Book",
+      "description": "Complete 100% of all main mission constraints.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/96BEC287F40EAF65B2D576FDAAD091B710E61AFD.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Hungover",
+      "description": "Wake up in a haystack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/679F8AD982FC6B229B48C83375A49E9601C503CE.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Silence, Fool!",
+      "description": "Kill a guard ringing a bell.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/F14122D30710302466DBA209DB2EFE17DC0AF761.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Owned",
+      "description": "Complete every activity in a single location.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/1B54B0F3DDE79423BA0094CCF825C7A8F5FB04EE.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Vault Raider",
+      "description": "Unlock the secret door in Tulum.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/E85473F523A0911FC1DD4E28D8135B7EACE44F11.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Killer Killer",
+      "description": "Harpoon a killer whale.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/54F94A54AB4488EEF1DD0939B68E663A33F829AC.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Help A Brother Out",
+      "description": "Complete a Templar Hunt sequence.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/9BBB2CA7FDA8647B274D8B84C4801AF0231DF80E.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Sea Legs",
+      "description": "Complete all naval contracts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/4514687FA456DB457B62A46E85AB904DC6471881.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "King Of The Castle",
+      "description": "Capture all forts.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/847746AA4A5381D8529A7D24A7C0147D68214E2D.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Employee Of The Month",
+      "description": "Complete 25 Abstergo challenges.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/71F3BAA15281EB54C27D5E458BE05425C7F9200A.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Business And Pleasure",
+      "description": "Earn 50,000 reales.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/4BA230CBD10F99580D56FDE02DBD4F0CBCD690CE.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Mer-man",
+      "description": "Swim a total of 1 nmi.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/178C5E9DD4BD7B6EC5270E8DFB65363F7372B5A8.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Redingote Up!",
+      "description": "Craft the Hunter outfit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/505ABC1DC41D93B137938ECB5F581E500E14DF4B.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Thug Life",
+      "description": "Plunder 30 ships.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/F6BF25E021984704CC6C210BEA9BBED805779F25.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Devil Of The Caribbean",
+      "description": "Defeat all 4 legendary ships.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/D32E2B52B4AC83CD7015FEF4EB3533F81286D4DD.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Destroyer",
+      "description": "Fully upgrade the Jackdaw.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/7905A85C7C4729DA667B05BFC3225DB98BA1246D.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Seven Deadly Seas",
+      "description": "Explore all underwater shipwrecks.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/BA83A4407DF6966209F503C7F44C49239526F633.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Barfly",
+      "description": "Unlock all taverns.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/A0D07382BD31A078B750068E7B6578BE4DA4570C.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Cannon fodder",
+      "description": "Recruit 500 crew members.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/C374B8E325705DE06CD1C8EF9A4F2E0AD72AA90F.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "FTFY",
+      "description": "Fully upgrade your hideout.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/D5DA153A0A07F8065EC548899801B291DFC01C47.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Cartographer",
+      "description": "Visit every location of the game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/5DC878D3C5C7B2E0D9F514511D14F6F62CDA14AF.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Ghost In The Machine",
+      "description": "Hack 15 computers in Abstergo Entertainment.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/6D50E52284545D0A007DA6F084367394661FF2DA.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Roped In",
+      "description": "Perform 5 air assassinations from a swinging rope.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/F3C81758633AA57100E5CA2F0E70F7F94227EF74.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Sharing Is Caring",
+      "description": "Share each type of discovery with friends once.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/22FAED0BA2F6A5736A132908191A33EAA469517F.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "All Aboard!",
+      "description": "Board a ship without losing any crew members.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/C70C846F837883CA45E04C024AD80DDEE9D30FB9.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Siren Song",
+      "description": "Rescue pirate hostages by distracting enemies with \"dancers.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/1C45E557F67229D3A51D42F4144999A8C2FF4E88.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Wild West Indies",
+      "description": "Kill 4 enemies in a row using multi-pistols.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/FA0EBF4683F9B14D276B98B358B19304479C62E0.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Excavator",
+      "description": "Find a buried treasure.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/5CF5A8EC736A6C763DD872BE37AD3860D720B4D2.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Committed To The Cause",
+      "description": "Reach level 55 in Multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/62FDB173131AA4B4A09B6FBB2C0D3433A09315F5.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Personal Bag Of Tricks",
+      "description": "Finish a game session with an ability set that you customized in Multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/B280C0A80D616D4545AE1D42C4F5BC15CE79A824.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Master Of The Caribbean",
+      "description": "Complete the Discovery Mode of Wolfpack in Multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/E14C4B92E0065B63638D731B1F2F32ED08FB2336.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Lab Technician",
+      "description": "Play and complete a game session of Game Lab in the Multiplayer Public playlist.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/61BA0F0981F68FBA777CF208BD5847302C5073DE.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "All Rounder",
+      "description": "Play on every game mode, and use every ability and ranged weapon once in Multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/4D1113C8B0FF4D3A333D8F7AD17D7845D20B98E6.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Sacred Land",
+      "description": "Playing as The Jaguar, be the highest scoring player of a Domination game session.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/21225D5A12ABADA30F6DA1ED49AC0A60130A76D9.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Blackbeard’s Wrath"
+    },
+    {
+      "trophyId": 52,
+      "name": "Queen Anne’s Revenge ",
+      "description": "Playing as Blackbeard, perform an acrobatic kill and a gun kill in less than 10 seconds.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/AEEC10BC9BCD53D5B3E95A489B873D0979AF9B2A.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Blackbeard’s Wrath"
+    },
+    {
+      "trophyId": 53,
+      "name": "Preemptive Strike ",
+      "description": "Playing as The Orchid, block 10 abilities from opponents with Sabotage.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/4DC6B1E79C16F4D71B5866B7EBD6693264877D48.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Blackbeard’s Wrath"
+    },
+    {
+      "trophyId": 54,
+      "name": "Elevator to the Gallows ",
+      "description": "Kill a player using a lift that has been trapped with Booby Trap.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/8FDA4DF0EDE6259E798CA795ACA69C83B19B695C.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Blackbeard’s Wrath"
+    },
+    {
+      "trophyId": 55,
+      "name": "Liberation Day",
+      "description": "Free your first slave.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/5C13110BD983600C5C6DB7E7A1F373A3E71473D8.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Freedom Cry"
+    },
+    {
+      "trophyId": 56,
+      "name": "Seeds of independence",
+      "description": "Liberate 500 slaves.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/4A79F1581F5717E4729DCA17DC18C2DE49318C83.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Freedom Cry"
+    },
+    {
+      "trophyId": 57,
+      "name": "Firepower",
+      "description": "Kill 5 guards at once with a blunderbuss.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/A29E0C518FD5DD7EB396BA816BC2F815546BEAB4.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Freedom Cry"
+    },
+    {
+      "trophyId": 58,
+      "name": "His Own Medicine",
+      "description": "Disarm the Gouverneur and kill him with the branding iron.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/B0CEE25341C4725FD8AE04EB62518088BDD33F4B.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Freedom Cry"
+    },
+    {
+      "trophyId": 59,
+      "name": "His Word Was “Perhaps”",
+      "description": "Freedom Cry - Complete all missions",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/052225FCEEE11955575D4E06E8BF47F9E915CE63.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Freedom Cry"
+    },
+    {
+      "trophyId": 60,
+      "name": "His Full Attention",
+      "description": "Freedom Cry - Achieve 100% synchronization",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR04841_00_000EE7F1FDF43739F6E655FA7E2D6B5D0D90B5587B/EB8AE29FE94DB7DFD3A0597EFA86DAE48BF85EA7.PNG",
+      "dlcGroup": "Assassin's Creed® IV Black Flag: Freedom Cry"
+    }
+  ]
+}

@@ -1,0 +1,605 @@
+{
+  "schema_version": 1,
+  "game": "Tom Clancy’s The Division®2",
+  "gameId": "tomclancysthedivision2",
+  "commId": "NPWR15895_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15895_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/1171667E4233C7C2972D811CD7783B47A5FE4D62.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Agent",
+      "description": "Unlock every Trophy in Tom Clancy's The Division®2.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0009BC1A15B7B7CA9DAAFD77F4179986DA25F2D2.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Checking In",
+      "description": "Rescue Eleanor Sawyer from the Hyenas in the Grand Washington Hotel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/3241C34A2C3CEABBA31B55D9F1065DE202DFA140.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Opening the Vault",
+      "description": "Discover what the Hyenas stole from Air Force One.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/4E922007833D491DDB2DFA1DDFEC37FF9DF0BC46.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Bunker Buster",
+      "description": "Recover essential SHD Network equipment from the Federal Emergency Bunker.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/E2AEC81897A60647D1E8C8665FC1A8E62FC2EECF.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Sick Note",
+      "description": "Shut down Outcast activity at the DCD Headquarters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0722A34BB94B6FE7C0B7190111835200EAE8E610.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Jailbreak",
+      "description": "Recover interrogation data from the American History Museum.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/F93C0C5D51BCEE31F589569A423212C465D867EB.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Global Communications",
+      "description": "Reestablish the SHD Satellite Network at the Space Administration HQ.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/B01FB4C6DC12E7160326F4A32D6373301D0B1C2A.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Getting the Word Out",
+      "description": "Seize control of the ViewPoint Museum from the True Sons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/8C9AB6BF79A1E24A437CD03795C0FAD4089B8CE7.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Season Ticket",
+      "description": "Eliminate the Hyena council in the District Union Arena.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/FF735C54959D96DE6C6707A6E001845924DA86F3.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Strategic Extraction",
+      "description": "Capture the Outcasts' Chief Strategist at the Potomac Event Center.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/2BCA77E508C0FF82396B9D99880424D9914A7C88.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Into the Wilderness",
+      "description": "Take down the Outcast stronghold on Roosevelt Island.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/CB789655C80A0C3B1A41A288CCDC39BF2324C970.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "State of the Union",
+      "description": "Drive the True Sons out of the Capitol building.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/8522A7968D81AA032856E461D486D4BEBEDFECFD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Hard as Nails",
+      "description": "Finish all missions on hard difficulty or above.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/320C821A37A80D0EB6CD1DC3A0164BB6D18EA46F.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Rebuilding DC",
+      "description": "Fully upgrade all settlements.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/3112A27487D2626E29FC33B1953FD5FCFF097D47.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Undressed to Kill",
+      "description": "Destroy every piece of a tank's armor, then eliminate the tank.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/6682419FE24115375C23DB9984CFCC7729ECE5B9.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Command and Control",
+      "description": "Discover 20 control points in DC.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/9AABBA1891CCD6772A7746B72551F4DAF4F0DDE8.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Group Therapy",
+      "description": "Take over a control point in a group without anyone being downed.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/12640E60E2639AA75D680A8E70F59499DF04DE6E.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "A Friend in Need",
+      "description": "Respond to a call for help and revive the agent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/38F43707710E1699DE5AF345F2E6A7EEA315FB63.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Help Me!",
+      "description": "Put out a call for backup.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/9FB9EB722082A8C91812A673E12A9483AD199C13.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Suits You, Sir!",
+      "description": "Collect any suit of cards in the open world.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/856A8064ED4A329970F7F1FF5B8E5AC3E8857F71.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "TV Cop",
+      "description": "Perform a slide across the hood of a car.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0F35371AFB08756AC4DB5A6922F2E777A0C46DC9.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Negative Ramos!",
+      "description": "Shock enemy medics by shooting their defibrillator.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/05722390E965ED53C17904D95F462DCE2FC1B110.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Patchwork",
+      "description": "Get 10 patches from commendations.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/ECEC283AAD45E98EFEEC07A02657A8170AF7B193.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Resourceful Agent",
+      "description": "Help friendlies in resource gathering.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D7004D7C5DCC76DF50B6787B8CCA512513D3041C.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Dark Zone: Safe House",
+      "description": "Access a Safe House in a Dark Zone.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/9ADA170FBD26CB84A076C71D0C7613BC1BFFD35C.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Dark Zone: Extraction",
+      "description": "Extract an item from each dark zone.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D0D6039B7E95A6C6A7F980A32F9C9CFE9121121C.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Dark Zone: Takedown",
+      "description": "Eliminate a rogue agent in each Dark Zone.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/05D0ADE2F8C5BDBA761D94B013068257717585A0.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "First Among Equals",
+      "description": "Win a match of skirmish or domination.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/2EC378C3721776ABB5B4499B48DD668652C2AEBC.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Clan War",
+      "description": "With your clan, face off against another clan in conflict.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0C0E22184C92733D87B80E560F923DA459F637BE.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Big Game Hunter",
+      "description": "Complete a bounty from each safe house.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D613FCC0B5A8BF514D71C2496029C2737A6AFBA3.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Autograph Hunter",
+      "description": "Kill one enemy with each of the signature weapons (crossbow, sniper rifle & grenade launcher).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/998EFA28A80D969BEA84C2414B57CDCE146876A4.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Arrow to the Knee",
+      "description": "Shoot 10 enemies in the leg with a crossbow.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/6568F1574DA945E7FEE2D5DD3472C4E2C2AD7A29.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Next Level Operative",
+      "description": "Reach Level 30.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/87D39640736CAA7508E1C1C5D8A323DCEEE4DCEF.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Strength in Numbers",
+      "description": "Create or join a clan.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/96649385ED9A76348D55F2B5999FE81901FFAEE6.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "For Posterity",
+      "description": "Photo mode: take a photo of a group of 4 agents.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D62576DD7F00E2DD633C7B72B35D1060DD7956DA.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Crafty Collector",
+      "description": "Collect 20 blueprints.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D96643E154AA8A96FA363EF4966223CBE1BD1AAC.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Taste of the Exotic",
+      "description": "Craft an exotic weapon or item.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/95E79A495A7340A12451A34F1338A36288FAC3A4.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Specialized",
+      "description": "Equip your first specialization.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/DA682DE132B22785AD44130124639C0F426755B7.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Best of the Best",
+      "description": "Invest in each type of upgrade available for a specialization.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/682CEDFB67091A9C5863628C034FCD4AFC4C858A.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Project Management",
+      "description": "Complete a project for both the Theater and Campus settlements.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/C7DDDE9685678D34B965DB592F2603FECB706BE8.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "King of the Skill",
+      "description": "Equip and use each skill.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/91E8AA2766B2F0D49382E87118BA96875D419D42.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Dress to Impress",
+      "description": "Equip high-end gear (or above) in each slot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/577081D858565B7535F9413388B0111D311B0665.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Dark Zone: Occupied Hijack",
+      "description": "Hijack an extraction in any occupied dark zone.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/07E750C74F6F6950AF2343BF4C0C37687C7DDC86.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Washington Raiders",
+      "description": "Complete the full Operation Dark Hours raid in a group of eight players.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/3529BB2D3929E1C409B355BAC5DFFDB576A15403.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Operation Dark Hours"
+    },
+    {
+      "trophyId": 44,
+      "name": "Caged Animal",
+      "description": "Put an end to Emeline Shaw at the Manning National Zoo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D95E63B3D93050882158B70A5A2BD5C1EE3D0123.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 DC Outskirts"
+    },
+    {
+      "trophyId": 45,
+      "name": "Country Retreat",
+      "description": "Take part in the operation at Camp White Oak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/17F0B5070BB5D3B329D34BD883D8632FC6D89418.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 DC Outskirts"
+    },
+    {
+      "trophyId": 46,
+      "name": "Drilling Down",
+      "description": "Discover the Black Tusk's purpose at the Pentagon and thwart it.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/68B3DC14EB778FEF4BA19AF393676671944D431D.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 The Pentagon"
+    },
+    {
+      "trophyId": 47,
+      "name": "Reactor Heist",
+      "description": "Secure the perfusion bioreactor from the DARPA labs below the Pentagon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/9F0F1F3E9341AA03BBD6146F8D4FFF37BAC07D71.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 The Pentagon"
+    },
+    {
+      "trophyId": 48,
+      "name": "To Sum It All Up",
+      "description": "Successfully extract Tchernenko after confronting and defeating Elijah Sumner.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/EA83CA71A5D91387792AE8AFB97BF83374FD24C1.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Coney Island"
+    },
+    {
+      "trophyId": 49,
+      "name": "You Can't Have Him",
+      "description": "Prevent Dolores Jones from capturing or killing the rogue Division agent Aaron Keener.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/93289CAECCE03A981AFED526D382400D790488F8.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Coney Island"
+    },
+    {
+      "trophyId": 50,
+      "name": "Jail Break",
+      "description": "Survive all of Theo Parnell's traps and defeat him.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/9ED261ABEEED0BA4C36A4B142D91B162F1E7DB69.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 51,
+      "name": "Deep Underground",
+      "description": "Shut down the Cleaners' drill and eliminate Javier Kajika.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/820C319383C4C06A79A74CBE014522C3F48C1EF0.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 52,
+      "name": "Plummeting Stock",
+      "description": "Defeat James Dragov at the NYC Stock Exchange.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/030BF3E9C4997A3AA50BB23B1CCD577778925882.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 53,
+      "name": "Boiling Point",
+      "description": "Shutdown the Cleaners' oil refinery and defeat Vivian Conley.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/8E6CA817A6B7E3C193B17B5672F607E4ECFC4EB7.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 54,
+      "name": "Liberation",
+      "description": "Prevent the missile launch and defeat Aaron Keener.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0B83E9E69B865F6FCD2C567C613DFC41C1B4F536.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 55,
+      "name": "Almost a band",
+      "description": "Complete a Main Mission in New York with at least one directive active.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/DA3373E7CEABEED184F92E72D4E88C6741198387.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 56,
+      "name": "Under Lady Liberty's Gaze",
+      "description": "Complete the manhunt and eliminate Aaron Keener.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/24FF787B5EC82C296C8543110A6F320EA83F145B.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 57,
+      "name": "Extreme Manhunt",
+      "description": "Complete a Seasonal Manhunt mission on Challenge difficulty or above.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/F91204B8E76E66A2E6AF527EAC4B7C8899F3F627.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 58,
+      "name": "Shut that door (again)",
+      "description": "Shut two car doors while in cover.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/A8F377D14866BC0B0187B2F8AEBD8814504775AC.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 59,
+      "name": "Over The Hill",
+      "description": "Reach Level 40 with an agent.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/6C94028C3BB107FE337EA293DDDB5D2343577153.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Warlords of New York"
+    },
+    {
+      "trophyId": 60,
+      "name": "Iron Breakers",
+      "description": "Complete the full Operation Iron Horse raid in a group of eight players.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/4D8CDEA037A2E028E064532E3A22814B1A0E529F.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Operation Iron Horse"
+    },
+    {
+      "trophyId": 61,
+      "name": "Brooklyn Brains",
+      "description": "Unlock and use the Smart Cover skill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/6E895150A45676B71DDC7AEE0CEA5BABF281137B.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 62,
+      "name": "Brooklyn Controller",
+      "description": "Discover 4 Control Points in Brooklyn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/2D6B7F1B010F81FF7E891C31511FD5F133EEC531.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 63,
+      "name": "Brooklyn Bounty Hunter",
+      "description": "Complete a bounty from each Safe House in Brooklyn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/7F9E424337EA6B539169AA47EE7B3A3774385AFF.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 64,
+      "name": "Brooklyn Local",
+      "description": "Access a Safe House in Brooklyn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/D5722282607F33B4927E492398E47BCB90D2C494.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 65,
+      "name": "Brooklyn Buddies",
+      "description": "Put out a call for backup in Brooklyn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/A23B8648702F7368C03DCF78D982B9A21CE2C481.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 66,
+      "name": "Brooklyn Backup",
+      "description": "Respond to a call for help and revive a fellow agent in Brooklyn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/897E6AE06991C492C29031223DBC4EABA88648E5.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 67,
+      "name": "Hometown Hero",
+      "description": "Liberate all of Brooklyn's Main and Secondary locations.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/2A7AB8D90FDB910E4CE8392BBFD6380EE3B92957.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Battle for Brooklyn"
+    },
+    {
+      "trophyId": 68,
+      "name": "All Along The Tower",
+      "description": "Complete the intro mission in Upper West Side.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/120131DDE3C6EAFFC3A883D5129E3C5ED41382D3.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 69,
+      "name": "The City Means Manhattan",
+      "description": "Complete all the main missions in the Upper West Side.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/7D032B4C846B9E8B4A191833DA145C91C26C673B.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 70,
+      "name": "I'll Be There For You",
+      "description": "Complete all the side missions in the Upper West Side.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/650EFC56DF61095F5EB760AE939425A5D4EDBB24.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 71,
+      "name": "Home Sweet Home",
+      "description": "Access a safehouse in the Upper West Side.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/44806F9036D742B49C92ECF0D85690797D2154AA.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 72,
+      "name": "Who Are You Gonna Call?",
+      "description": "Put out a call for backup in the Upper West Side.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0D0CB899D854B9C28ECC0E178D95FC1B22448F35.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 73,
+      "name": "Tools of the Trade",
+      "description": "Equip and use your newly unlocked Howl skill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/F86A3FDBCD6432F58040ECE97662531584167C05.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 74,
+      "name": "Who Let The Dogs Out?",
+      "description": "Complete the One Columbus Circle mission and defeat Cerberus and his Warhounds without using a single armor kit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/274C08860E2122D95BF223143AA241378D321DB2.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 75,
+      "name": "Done Within a New York Minute",
+      "description": "In The Majestic mission, defuse the bombs within a minute.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/0EF72DF4F27F0A6ED13DC9DB987AD72BC662C1A0.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 76,
+      "name": "From FiDi to SoHo...",
+      "description": "Discover all Control Points in the Upper West Side.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/02D941DC4D4549868AB3D221F7ED86CDA2757FFD.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 77,
+      "name": "Full Potential",
+      "description": "Unlock the last tier for one of your companions' signature abilities.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/955BAB59D745E36150314C1B06EE4F1B3E03EDC6.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    },
+    {
+      "trophyId": 78,
+      "name": "Talent Show",
+      "description": "Unlock all talents for one of your companions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15895_00_006A250E088FDBA0DBBBF7E1289A630DDD59E23B3B/23E5678810AB8B5D42993E8E97A496CD85DC81D2.PNG",
+      "dlcGroup": "Tom Clancy’s The Division®2 Echoes of Central Park"
+    }
+  ]
+}

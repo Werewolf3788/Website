@@ -1,0 +1,1074 @@
+{
+  "schema_version": 1,
+  "game": "Genshin Impact",
+  "gameId": "genshinimpact",
+  "commId": "NPWR22724_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR22724_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/83d540c2-0f83-4c5d-980c-e9d8195a3c10.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Path of Discovery",
+      "description": "You have collected all the trophies for Genshin Impact in the current version. May you always maintain the courage and spirit to traverse the world and conquer all its challenges!",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/3637cd02-875b-47db-b42e-91b6c52d7f02.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Geo: Of Mountains High",
+      "description": "Obtain the power of Geo.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/32e60c72-0516-44a3-aaa2-c6cbfcd9c84b.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Onward and Upward (I)",
+      "description": "Ascend a character to Phase 2 for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/6ade6b7c-d403-4a7d-ab1a-971be4ba4909.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Onward and Upward (II)",
+      "description": "Ascend a character to Phase 4 for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/58d7f491-56ef-4283-9106-e1732f9bfbcb.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Onward and Upward (III)",
+      "description": "Ascend a character to Phase 6 for the first time.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ca515c73-ea04-47e6-8359-9a429863ba77.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Re-Armed, Re-Forged (I)",
+      "description": "Ascend a weapon to Phase 2.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/85af63b2-ad5a-4081-bd4d-8e9c448503f4.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Re-Armed, Re-Forged (II)",
+      "description": "Ascend a weapon to Phase 4.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c2a9aa1a-4038-4f08-a51e-686c39881817.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Re-Armed, Re-Forged (III)",
+      "description": "Ascend a weapon to Phase 6.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/80da8d61-70da-40e9-a213-0de13097968f.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Wind-Chasing Treasure Hunter (I)",
+      "description": "Open 100 chests in Mondstadt (excluding Dragonspine, Windrest Peak, and the Temple of Space).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/2d262236-a599-4fb6-928c-c9c575be22bf.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Wind-Chasing Treasure Hunter (II)",
+      "description": "Open 200 chests in Mondstadt (excluding Dragonspine, Windrest Peak, and the Temple of Space).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ab6a6c92-5b72-4875-85cd-f2e420b2d55c.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Wind-Chasing Treasure Hunter (III)",
+      "description": "Open 400 chests in Mondstadt (excluding Dragonspine, Windrest Peak, and the Temple of Space).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/74874830-6a44-4ee2-94de-f68783a704f0.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Rock-Steady Treasure Hunter (I)",
+      "description": "Open 200 chests in Liyue (The Chasm and Chenyu Vale are counted separately).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/d863f233-e3d8-4e28-b7c8-cf2ed303b02c.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Rock-Steady Treasure Hunter (II)",
+      "description": "Open 400 chests in Liyue (The Chasm and Chenyu Vale are counted separately).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/5de455e9-aaa9-4eec-be03-7e755cc1272b.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Rock-Steady Treasure Hunter (III)",
+      "description": "Open 800 chests in Liyue (The Chasm and Chenyu Vale are counted separately).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/a40124bf-6dd6-45b5-87ac-d2fdf5587517.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Explorer: Unswerving",
+      "description": "Open the chest in the middle of the heart-shaped rock formation.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/eff0fc24-b135-4303-bc1e-515d365925d7.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Explorer: Beloved of the Anemo Archon",
+      "description": "Take a seat in the hands of the God Statue in Mondstadt.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/eac69cb8-03e4-4808-a871-6b559353f12d.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Marksmanship: Nothing Special, Just Practice",
+      "description": "Hit a falcon mid-flight with your bow.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ebc85b2a-226c-42b4-b222-04e1dba9a9e9.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Journey: The End of the Beginning",
+      "description": "Complete the Mondstadt Archon Quests.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/49c6ea59-52e0-4d9b-a2e1-5fb386d8a817.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Mountain of Treasure (I)",
+      "description": "Open 40 chests in Dragonspine.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/34b32558-d77b-4d12-ae4e-de876bc6c0f9.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Mountain of Treasure (II)",
+      "description": "Open 80 chests in Dragonspine.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/4ea7030b-1c7f-4e1a-916a-26267aa5b1e9.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Mountain of Treasure (III)",
+      "description": "Open 160 chests in Dragonspine.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/3d5ac769-4677-4a50-a3eb-5f5b3769c562.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Scarlet Sprouts (I)",
+      "description": "Raise the Frostbearing Tree to Lv. 4.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/6a392481-79f4-401a-82f0-9d4a0435e1db.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Scarlet Sprouts (II)",
+      "description": "Raise the Frostbearing Tree to Lv. 8.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/714e2330-2988-4da5-ae64-bbf9f95f5e76.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Scarlet Sprouts (III)",
+      "description": "Raise the Frostbearing Tree to Lv. 12.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/66566b28-60e8-4e8c-a730-9136d0878b7f.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Journey: A New Star Approaches",
+      "description": "Complete \"A New Star Approaches.\"",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/b50383cf-fc99-44ec-9adf-d8d5565151e5.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Mondstadt: Continental Explorer",
+      "description": "Light up the entire Mondstadt map (excluding Dragonspine, Windrest Peak, and the Temple of Space).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/5284f099-328f-4c45-ae0a-03ea17afc149.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Mondstadt: Brush of a Thousand Winds",
+      "description": "Unlock all Teleport Waypoints in Mondstadt (excluding Dragonspine, Windrest Peak, and the Temple of Space).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0d8c5d30-aa01-4125-a11f-1713c2953f26.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Mondstadt: Let the Wind Lead",
+      "description": "Upgrade the Statues of The Seven in Mondstadt to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/84f424a6-0024-4261-ba0d-b2be1406e1e6.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Dragonspine: Skyfrost Nail",
+      "description": "Raise the strange column.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/fee7b6c6-05d7-4777-9f34-b0ef7f92de20.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Mondstadt: Megastar in Mondstadt",
+      "description": "Reach Reputation Lv. 8 in Mondstadt.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/1c94aa50-0b67-4ab4-a199-a7c27a8fb4a3.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Liyue: Continental Explorer",
+      "description": "Light up the map in the following zones: Bishui Plain, Qiongji Estuary, Minlin, Lisha, Sea of Clouds.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/adc3aad9-2329-459c-9bde-e66ee87f6544.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Liyue: Surveyor of Stone",
+      "description": "Unlock all Teleport Waypoints in Liyue (The Chasm and Chenyu Vale are counted separately).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/3a0a090e-5340-4021-a882-5c4a372d150d.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Liyue: Unmovable Mountain",
+      "description": "Upgrade the Statues of The Seven in Liyue to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/17eab8ca-7c55-4046-9438-f34c7950f8ca.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Liyue: Legend in Liyue",
+      "description": "Reach Reputation Lv. 8 in Liyue.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/f04d8107-fb0c-4b75-a3a0-3147f8c1ce54.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Down We Go (I)",
+      "description": "Clear Floor 4 of the Spiral Abyss.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0721fefe-09c0-4b3a-871e-0d2cfe1772a9.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Down We Go (II)",
+      "description": "Clear Floor 8 of the Spiral Abyss.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/085f51ea-010e-44bd-afbe-75723079026f.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Down We Go (III)",
+      "description": "Clear Floor 12 of the Spiral Abyss.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/710b7128-618d-48d0-9f78-4657c2efa936.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Abyss: Abyssal Crusader",
+      "description": "Obtain all Abyssal Stars in the Spiral Abyss.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0ed87b6c-8f89-4ad0-977f-dea1ef9368d8.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Continental Explorer: Land of Surging Thunder",
+      "description": "Light up the Narukami Island, Kannazuka, and Yashiori Island areas of the Inazuma map.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/bdab5517-9501-44e8-a524-8531a7a9d61e.png",
+      "dlcGroup": "Genshin Impact Trophy: Series II"
+    },
+    {
+      "trophyId": 39,
+      "name": "Thunderbolting Across the Land",
+      "description": "Unlock all Teleport Waypoints in the Narukami Island, Kannazuka, and Yashiori Island areas of Inazuma.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/a55181ef-9d11-4f17-aa24-c7664a9a39f1.png",
+      "dlcGroup": "Genshin Impact Trophy: Series II"
+    },
+    {
+      "trophyId": 40,
+      "name": "Inazuma: Eternal Thunder",
+      "description": "Upgrade the Statues of The Seven in Inazuma to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/fce7859d-637c-4042-bad3-3d68e3e11891.png",
+      "dlcGroup": "Genshin Impact Trophy: Series II"
+    },
+    {
+      "trophyId": 41,
+      "name": "Lightning-Riding Treasure Hunter (I)",
+      "description": "Open 100 Chests on Narukami Island, Kannazuka, and Yashiori Island in Inazuma.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/992537b8-647a-46eb-bb59-1713da447554.png",
+      "dlcGroup": "Genshin Impact Trophy: Series II"
+    },
+    {
+      "trophyId": 42,
+      "name": "Lightning-Riding Treasure Hunter (II)",
+      "description": "Open 200 Chests on Narukami Island, Kannazuka, and Yashiori Island in Inazuma.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/74930e78-3e7f-4421-894e-80562467a5fc.png",
+      "dlcGroup": "Genshin Impact Trophy: Series II"
+    },
+    {
+      "trophyId": 43,
+      "name": "Lightning-Riding Treasure Hunter (III)",
+      "description": "Open 300 Chests on Narukami Island, Kannazuka, and Yashiori Island in Inazuma.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e6c5b4e9-e689-4bb8-946d-6cd78dc9d882.png",
+      "dlcGroup": "Genshin Impact Trophy: Series II"
+    },
+    {
+      "trophyId": 44,
+      "name": "Inazuma: Divine Roots",
+      "description": "Reach the Max Level of Sacred Sakura's Favor.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/40dbbc88-df7f-4e13-b362-4d70a759c109.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 45,
+      "name": "Inazuma: Illustrious in Inazuma",
+      "description": "Reach Reputation Lv. 10 in Inazuma.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/f1d72b9c-236f-460f-8bd9-19cea70abc89.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 46,
+      "name": "Exploration: Tales of Monstrous Madness",
+      "description": "Collect the entire \"Toki Alley Tales\" series.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/f7e84aae-7196-4908-81be-f9b46b903427.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 47,
+      "name": "Inazuma: Yamada Go's Wooden Mallet",
+      "description": "See through the illusions of the Tanuki several times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/d9d710e6-6ac6-4a29-9c39-e5b9a403e746.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 48,
+      "name": "Inazuma: Second Blooming",
+      "description": "Obtain Hanayama Kaoru's gift.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8020f0b-5029-43ab-81a1-f3d0b6d6cd0b.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 49,
+      "name": "Inazuma: Jackpot",
+      "description": "Use the Kamuijima Cannon to reveal a treasure trove.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/93c3a5a5-ffd0-4e3f-9303-1a7007c35b11.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 50,
+      "name": "Electro: Unlimited Power!",
+      "description": "Obtain the power of Electro.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/b4a223b7-2d9f-405e-bf38-d8e01b7f1c73.png",
+      "dlcGroup": "Genshin Impact Trophy: Series III"
+    },
+    {
+      "trophyId": 51,
+      "name": "Sumeru: Forest Roamer",
+      "description": "Unlock all Teleport Waypoints in the following areas in Sumeru: Avidya Forest, Lokapala Jungle, Ardravi Valley, Ashavan Realm, Vissudha Field, Lost Nursery, and Vanarana.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/486e6946-6eae-405b-9160-7ac8512bb333.png",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 52,
+      "name": "Journey: \"The Forest Will Remember\"",
+      "description": "Complete \"Aranyaka.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ecabe484-ac59-4826-a037-50447f6619ba.png",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 53,
+      "name": "Sumeru: Continental Explorer (I)",
+      "description": "Light up the maps of the following areas in Sumeru: Avidya Forest, Lokapala Jungle, Ardravi Valley, Ashavan Realm, Vissudha Field, Lost Nursery, and Vanarana.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/5a57690a-d84c-4f4d-a026-945fd45b0204.png",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 54,
+      "name": "Greenwood Treasure Hunter (I)",
+      "description": "Open a total of 100 treasure chests in Avidya Forest, Lokapala Jungle, Ardravi Valley, Ashavan Realm, Vissudha Field, Lost Nursery, and Vanarana.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/67271300-809b-407c-b090-2241cfcf10fc.png",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 55,
+      "name": "Greenwood Treasure Hunter (II)",
+      "description": "Open a total of 200 treasure chests in Avidya Forest, Lokapala Jungle, Ardravi Valley, Ashavan Realm, Vissudha Field, Lost Nursery, and Vanarana.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/94953656-c7d2-496a-b4dc-698e6869bdda.png",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 56,
+      "name": "Greenwood Treasure Hunter (III)",
+      "description": "Open a total of 400 treasure chests in Avidya Forest, Lokapala Jungle, Ardravi Valley, Ashavan Realm, Vissudha Field, Lost Nursery, and Vanarana.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e313541a-bcf5-4a3a-9678-0dfd4e3454e4.png",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 57,
+      "name": "Dendro: The Essence of Flora",
+      "description": "Obtain the power of Dendro.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/f70239b6-389b-4220-adf0-18833dbba4ff.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 58,
+      "name": "Journey: \"...Let Me Fade With Memory\"",
+      "description": "Complete \"Vimana Agama.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 59,
+      "name": "Journey: \"The Jasmines Whisper, the Pomegranates Are Glad\"",
+      "description": "Complete \"Agnihotra Sutra.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/323685ae-2d07-4f99-9576-06c1d5aede45.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 60,
+      "name": "Journey: \"The Rain Seeps Into the Soil\"",
+      "description": "Complete \"Varuna Gatha.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ec62edab-1b2c-4060-8a7b-1edf444a0601.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series IV"
+    },
+    {
+      "trophyId": 61,
+      "name": "Sumeru: Nature's Infinite Wit",
+      "description": "Reach Reputation Lv. 10 in Sumeru.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/832be9c4-12e7-48a5-b533-01761b5f008d.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 62,
+      "name": "Sumeru: Continental Explorer (II)",
+      "description": "Light up the maps of the following areas in Sumeru: Hypostyle Desert, Land of Upper Setekh, and Land of Lower Setekh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/a4e3eb00-9401-445b-b395-2ec4692d0645.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 63,
+      "name": "Sumeru: Over Sandstorms and Mirages (I)",
+      "description": "Unlock all Teleport Waypoints in the following areas in Sumeru: Hypostyle Desert, Land of Upper Setekh, and Land of Lower Setekh.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ca829cb1-b594-47ce-bb32-aa9e7bf33745.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 64,
+      "name": "Quicksand Treasure Hunter (I)",
+      "description": "Open a total of 60 treasure chests in Hypostyle Desert, Land of Upper Setekh, and Land of Lower Setekh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/21c1d7ac-6657-4887-bc29-7acc8c2dd84a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 65,
+      "name": "Quicksand Treasure Hunter (II)",
+      "description": "Open a total of 120 treasure chests in Hypostyle Desert, Land of Upper Setekh, and Land of Lower Setekh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0d7d87aa-4490-4f4e-8edf-52a93fcdd9f9.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 66,
+      "name": "Quicksand Treasure Hunter (III)",
+      "description": "Open a total of 240 treasure chests in Hypostyle Desert, Land of Upper Setekh, and Land of Lower Setekh.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/62a39f64-5434-4e62-88ee-594af7caca30.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 67,
+      "name": "Journey: Slumber, the Brother Of...",
+      "description": "Complete \"Golden Slumber.\"",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/d092a855-9101-4018-8a5c-10182a4c6595.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 68,
+      "name": "Journey: Fata Morgana",
+      "description": "The way to the throne has finally been revealed.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/26772079-f102-4fc6-bd1a-c40db766404b.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 69,
+      "name": "Journey: The Path to Enlightenment",
+      "description": "No one knows how these great monuments were built or why they were lost to time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/4708a05c-4f6a-40c0-998d-d3dd46b9bb37.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series V"
+    },
+    {
+      "trophyId": 70,
+      "name": "Sumeru: Fluorescent Bloom",
+      "description": "Upgrade the Statues of The Seven in Sumeru to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/80a8e18a-0456-48d2-a4f6-5739bf93d342.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VI"
+    },
+    {
+      "trophyId": 71,
+      "name": "Sumeru: Culmination of the Great Dream",
+      "description": "Reach the Max Level of the Tree of Dreams in Vanarana.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/80a8e18a-0456-48d2-a4f6-5739bf93d342.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VI"
+    },
+    {
+      "trophyId": 72,
+      "name": "Fontaine: Continental Explorer (I)",
+      "description": "Light up the maps of the following areas in Fontaine: Court of Fontaine Region, Belleau Region, and Beryl Region.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 73,
+      "name": "Fontaine: Font of All Waters (I)",
+      "description": "Unlock all Teleport Waypoints in the following areas in Fontaine: Court of Fontaine Region, Belleau Region, and Beryl Region.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 74,
+      "name": "Waveriding Treasure Hunter (I)",
+      "description": "Open 60 chests in the Court of Fontaine Region, Belleau Region, and Beryl Region.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 75,
+      "name": "Waveriding Treasure Hunter (II)",
+      "description": "Open 120 chests in the Court of Fontaine Region, Belleau Region, and Beryl Region.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 76,
+      "name": "Waveriding Treasure Hunter (III)",
+      "description": "Open 240 chests in the Court of Fontaine Region, Belleau Region, and Beryl Region.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 77,
+      "name": "Journey: \"Ann in Wonderland\"",
+      "description": "Complete the tale of the Narzissenkreuz Adventure Team.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 78,
+      "name": "Journey: \"Limner, Dreamer, and Robotic Dog\"",
+      "description": "Discover the secret to be found within Elynas.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 79,
+      "name": "Hydro: Land of Fair Springs",
+      "description": "Obtain the power of Hydro.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/f4f41a10-79e1-412d-a36c-93a5053f87be.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 80,
+      "name": "\"Aesthetics of Ugliness\"",
+      "description": "And thus does Fontaine take two steps further toward beauty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 81,
+      "name": "\"These Are a Few of My...\"",
+      "description": "...Favorite Things.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 82,
+      "name": "\"Truly Mouthwatering!\"",
+      "description": "Help Henri change his fate.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VII"
+    },
+    {
+      "trophyId": 83,
+      "name": "Fontaine: In Search of Frittered Time",
+      "description": "Reach Reputation Lv. 10 in Fontaine.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 84,
+      "name": "Fontaine: Continental Explorer: Land of Harmonious Springs (II)",
+      "description": "Light up the maps of the following areas in Fontaine: Morte Region and Erinnyes Forest.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 85,
+      "name": "Fontaine: Font of All Waters (II)",
+      "description": "Unlock all Teleport Waypoints in the following areas in Fontaine: Morte Region and Erinnyes Forest.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 86,
+      "name": "Waveriding Treasure Hunter (IV)",
+      "description": "Open 40 treasure chests in the Morte Region and Erinnyes Forest.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 87,
+      "name": "Waveriding Treasure Hunter (V)",
+      "description": "Open 80 treasure chests in the Morte Region and Erinnyes Forest.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 88,
+      "name": "Waveriding Treasure Hunter (VI)",
+      "description": "Open 160 treasure chests in the Morte Region and Erinnyes Forest.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 89,
+      "name": "Journey: Semnai Sans Shadow",
+      "description": "Meet a mysterious fairy on Erinnyes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 90,
+      "name": "Journey: Narzissenkreuz Notes",
+      "description": "What left its name behind? What lies spread all over the valley? What reflects itself in the mirror-water? What symbolizes the lonely, world-saving sacrifice?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/ed0c281b-d91b-4728-aa33-52ead89c21b1.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 91,
+      "name": "Journey: An Immortal Emperor in a Mundane Universe",
+      "description": "Defeat Narzissenkreuz.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series VIII"
+    },
+    {
+      "trophyId": 92,
+      "name": "Fontaine: Like Waters Clear",
+      "description": "Upgrade the Statues of The Seven in Fontaine to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series IX"
+    },
+    {
+      "trophyId": 93,
+      "name": "Fontaine: Dew Song",
+      "description": "Reach the Max Level of the Fountain of Lucine in the Court of Fontaine.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/e9442494-9f38-4f1b-9d8e-fd9ff2dd8418.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series IX"
+    },
+    {
+      "trophyId": 94,
+      "name": "Natlan: Continental Explorer (I)",
+      "description": "Light up the maps of the following areas in Natlan: Basin of Unnumbered Flames, Tequemecan Valley, Coatepec Mountain, and Toyac Springs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 95,
+      "name": "Scaling the Scorching Sacred Mountain (I)",
+      "description": "Unlock all Teleport Waypoints in the following areas in Natlan: Basin of Unnumbered Flames, Tequemecan Valley, Coatepec Mountain, and Toyac Springs.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 96,
+      "name": "Ignited Treasure Hunter (I)",
+      "description": "Open 80 chests in the Basin of Unnumbered Flames, Tequemecan Valley, Coatepec Mountain, and Toyac Springs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 97,
+      "name": "Ignited Treasure Hunter (II)",
+      "description": "Open 160 chests in the Basin of Unnumbered Flames, Tequemecan Valley, Coatepec Mountain, and Toyac Springs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 98,
+      "name": "Ignited Treasure Hunter (III)",
+      "description": "Open 320 chests in the Basin of Unnumbered Flames, Tequemecan Valley, Coatepec Mountain, and Toyac Springs.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 99,
+      "name": "Journey: \"The Feat of Ancestral Reminiscence\"",
+      "description": "Helped Titu liberate the souls of the tribe's ancestors.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 100,
+      "name": "Journey: \"The Ancient Phlogiston Code\"",
+      "description": "Failed to find the \"panacea.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 101,
+      "name": "Journey: \"The Relic Left by the Sage\"",
+      "description": "Obtain the token needed for the pilgrimage to the volcano in the ruins of the Sage of the Stolen Flame.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/539da03a-2470-491b-ae5c-6195831eefb0.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 102,
+      "name": "\"Offering to Nothingness\"",
+      "description": "Collect all the Shattered Night Jade and combine it into the sacrificial \"Night Jade\" offering.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 103,
+      "name": "\"Into the Painting...\"",
+      "description": "Enter the world behind the mural.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 104,
+      "name": "\"For the Fairest One\"",
+      "description": "Help the roots of the Flamegranate Tree absorb enough liquid phlogiston such that the Mountain King Flamegranates ripen.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series X"
+    },
+    {
+      "trophyId": 105,
+      "name": "Natlan: Radiant As Fire",
+      "description": "Upgrade the Statues of The Seven in Natlan to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/759826a1-edca-4346-bbaf-f1c5180c44c5.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XI"
+    },
+    {
+      "trophyId": 106,
+      "name": "Natlan: The Fiery Hue of the Scorching Sun",
+      "description": "Raise the Tablet of Tona in the Basin of Unnumbered Flames to the maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/759826a1-edca-4346-bbaf-f1c5180c44c5.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XI"
+    },
+    {
+      "trophyId": 107,
+      "name": "Pyro: Memory of Fire",
+      "description": "Obtain the power of Pyro.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/33de653b-c1fe-486d-8b5d-62f371109697.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XI"
+    },
+    {
+      "trophyId": 108,
+      "name": "Moondust Treasure Hunter (I)",
+      "description": "Open 60 chests on Lempo Isle, Hiisi Island, and Paha Isle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 109,
+      "name": "Moondust Treasure Hunter (II)",
+      "description": "Open 120 chests on Lempo Isle, Hiisi Island, and Paha Isle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 110,
+      "name": "Moondust Treasure Hunter (III)",
+      "description": "Open 240 chests on Lempo Isle, Hiisi Island, and Paha Isle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 111,
+      "name": "Nod-Krai: Continental Explorer (I)",
+      "description": "Light up the maps of the following areas in Nod-Krai: Lempo Isle, Hiisi Island, and Paha Isle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 112,
+      "name": "Frosty Groves Beyond the Darkness (I)",
+      "description": "Unlock all Teleport Waypoints in the following areas in Nod-Krai: Lempo Isle, Hiisi Island, and Paha Isle.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 113,
+      "name": "Journey: \"Final Night Cemetery\"",
+      "description": "Reach maximum Construction Level at the Final Night Cemetery.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 114,
+      "name": "Journey: \"Clink-Clank Krumkake Craftshop\"",
+      "description": "Reach maximum Construction Level at the Clink-Clank Krumkake Craftshop.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 115,
+      "name": "Journey: \"Frostmoon Enclave\"",
+      "description": "Reach maximum Construction Level at the Frostmoon Enclave.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 116,
+      "name": "\"The Weaver in the Ossuary\"",
+      "description": "Explore the sanctum sealed off by the first Moonchanter.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 117,
+      "name": "\"The Sins of the Fathers\"",
+      "description": "Complete the adventure at the Kuuvahki Experimental Design Bureau.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/c8406e8b-185d-4445-bcf7-50bd16e70bbf.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 118,
+      "name": "\"The Moon Is Bright Tonight\"",
+      "description": "Complete \"Selenic Chronicles: Part I.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XII"
+    },
+    {
+      "trophyId": 119,
+      "name": "Nod-Krai: Shine Bright Like the Moon",
+      "description": "Upgrade the Statues of the New Moon in Nod-Krai to their maximum level.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/4886dcb8-bbda-4df0-be89-726e203c674f.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 120,
+      "name": "Moonmist Treasure Hunter (I)",
+      "description": "Open 45 chests in the Dunanna Pit and the Frost Moon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/bfdb5c53-639a-494a-bc7d-bb01fd0ccc0b.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 121,
+      "name": "Moonmist Treasure Hunter (II)",
+      "description": "Open 90 chests in the Dunanna Pit and the Frost Moon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/bfdb5c53-639a-494a-bc7d-bb01fd0ccc0b.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 122,
+      "name": "Moonmist Treasure Hunter (III)",
+      "description": "Open 180 chests in the Dunanna Pit and the Frost Moon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/bfdb5c53-639a-494a-bc7d-bb01fd0ccc0b.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 123,
+      "name": "6EQUJ5",
+      "description": "Witness Ninnin launch Project Moongazer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/bfdb5c53-639a-494a-bc7d-bb01fd0ccc0b.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 124,
+      "name": "One Small Step for Paimon",
+      "description": "Successfully land on the moon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 125,
+      "name": "Immaculate Eternity and Threefold Transience",
+      "description": "Board all the ships that have landed on the Frost Moon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIII"
+    },
+    {
+      "trophyId": 126,
+      "name": "Snezhnaya: Continental Explorer (I)",
+      "description": "Light up the maps of Everfrozen Earth, Volkodlak Tundra, Flamefeather Valley, White Birch Snowgrave, and Fellfrost Peak in the Snezhnaya region.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 127,
+      "name": "Across the Icebound Snowscape (I)",
+      "description": "Unlock all Teleport Waypoints in Everfrozen Earth, Volkodlak Tundra, Flamefeather Valley, White Birch Snowgrave, and Fellfrost Peak in the Snezhnaya region.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 128,
+      "name": "Glacial Treasure Hunter (I)",
+      "description": "Open 65 chests in Everfrozen Earth, Volkodlak Tundra, Flamefeather Valley, White Birch Snowgrave, and Fellfrost Peak.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 129,
+      "name": "Glacial Treasure Hunter (II)",
+      "description": "Open 130 chests in Everfrozen Earth, Volkodlak Tundra, Flamefeather Valley, White Birch Snowgrave, and Fellfrost Peak.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 130,
+      "name": "Glacial Treasure Hunter (III)",
+      "description": "Open 260 chests in Everfrozen Earth, Volkodlak Tundra, Flamefeather Valley, White Birch Snowgrave, and Fellfrost Peak.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 131,
+      "name": "Journey: Tidesong Cavern",
+      "description": "Reach maximum Construction Level at the \"Meeting Point: Tidesong Cavern.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 132,
+      "name": "Journey: Huntsman's Cabin",
+      "description": "Reach maximum Construction Level at the \"Meeting Point: Huntsman's Cabin.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 133,
+      "name": "Journey: The Korolevskiy Theater",
+      "description": "Reach maximum Construction Level at the \"Meeting Point: The Korolevskiy Theater.\"",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 134,
+      "name": "Journey: Rankova Zorya",
+      "description": "Complete the restoration of Rankova Zorya.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/54375a90-9474-40b9-97f7-b86acd643544.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 135,
+      "name": "\"The Last Rose of Winter\"",
+      "description": "...Perishing like a moth to the flame.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    },
+    {
+      "trophyId": 136,
+      "name": "\"The Iceberg Sinks, Never to Rise Again\"",
+      "description": "Witness the end of the colossal Snegovik.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22724_00/0b2fb8d8-81bd-44d9-8723-bd3a2d7a3c0a.PNG",
+      "dlcGroup": "Genshin Impact Trophy: Series XIV"
+    }
+  ]
+}

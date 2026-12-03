@@ -1,0 +1,296 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty® Modern Warfare® III",
+  "gameId": "callofdutymodernwarfareiii",
+  "commId": "NPWR35350_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR35350_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/9941E6610680E41E578FFB61DE468A991DE96EDC.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "A Soldier's Purpose",
+      "description": "Collect all the Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/DFD943629C2C3B9AC9E2D51302E7778A821FE4AF.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "The First Step",
+      "description": "Reach Level 55",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/5BC844538197809128A065A7F486850818A1CF66.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "And So It Begins",
+      "description": "Successfully Exfil in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/0497B1575CF3F8C7D41AED31BEEF3151A3B11355.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Write Off",
+      "description": "Kill 500 Enemies using an Insured Weapon in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/447D3364F35943B09795F60A93E4D17E7290864F.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Perkaholic",
+      "description": "Have 9 perks active at the same time in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/4D239BD8E1EEA02C3DB65FC8727E13976D06975B.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Gravestone",
+      "description": "Kill 100 Zombies with a vehicle in a single deployment in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/ABCE736F5DA927B1E9D53028F01D97F2E1B1F151.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Back From The Dead",
+      "description": "Reclaim your gear from a Tombstone in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/B000ADF90DD090465760D7CE302A22DE85866735.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Helpful Stranger",
+      "description": "Revive a player from a different Squad in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/0023980035D6911102624F61A58CF72DCCFC489B.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "You Can Pet The Dog",
+      "description": "Pet a Hellhound in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/E3099613C403669985D92BBC28F6AB7DA5258621.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Hired Gun",
+      "description": "Complete 20 Contracts in MWZ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/F5F8E2D17570FE6009C04FBB755CBC8EB6DBEED4.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Seeing Red",
+      "description": "Complete 5 Contracts in the High Threat Zone in a single deployment in MWZ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/D67E4FC76DD27D8D66DC1CB0DD2DA2EA81C8A8B0.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The End?",
+      "description": "Complete Act III in MWZ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/C4E9BC088AF546BE5E1800766A1003982C51CB4D.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Slaughterhouse",
+      "description": "Kill 50,000 total Enemies in MWZ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/C32E41D38BC0AD8CC2145C77F3C0EF2618CBC17D.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Conqueror",
+      "description": "Defeat a Warlord in MWZ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/03FD92443C03ABDDEEAE72BB94EA97FAA3E99F74.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "One Against All",
+      "description": "Kill Orcus while in a 6 person squad in MWZ",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/D790D8211A6E8267FE78CF123E7446CD0786D729.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "No Such Thing as Too Many",
+      "description": "Find and use all Armaments in Open Combat Missions",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/1C01B609815464A1473E53EC5B7AA756A06222EB.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Dialed In",
+      "description": "Customize your loadout in every Open Combat Mission",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/C8F5FF67BF5DDF207D05377CB1DC4F71B3D83DF2.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Gearhead",
+      "description": "Collect all Weapons and Field Upgrades from Supply Boxes in Open Combat Missions",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/6555B153F84B1BE16B0DD537FC4447D764DB8EA9.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Sample Platter",
+      "description": "Use 5 different Armaments in Open Combat Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/4E7EFCE0639269AF8B1A6B152D019A2058FA7CEE.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "I Call Shotgun!",
+      "description": "Drive a vehicle with a Sentry Gun on the back and have it kill 5 enemies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/D2D32A64377E0360395532A0ED085CFEF263B8F5.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Tag, You're it!",
+      "description": "Use the Spotter Scope to tag 60 enemies or items in Open Combat Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/80417462621A7F1761A4D34DE48762C91CE2F643.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Bulletproof",
+      "description": "Find all Plate Carrier Upgrades in Open Combat Missions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/4EBF22C815CD94BAEF14E6A475E90D4E10FF9390.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Have You Tried Turning it Off and On?",
+      "description": "Use a Shock Stick to disable an enemy Sentry Gun",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/1E7F83159B51F7E045B2BDD4913044883BAE45BB.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "That's One Way to Do It...",
+      "description": "Destroy an airborne enemy helicopter with a Mortar Strike",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/17D967790C891DAB80D1E6A5E170C0D822244164.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Hey, Catch!",
+      "description": "Throw and hit an enemy directly with a Flammable Cannister then blow them up with it",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/45F0BB0F0F59137A7BED5B95A0A9BF8DD9DC6585.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Frequent Flyer",
+      "description": "BASE jump and travel more than 150 m with your parachute",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/C8E9E1447AC866BE6FE35411DDE9DD6B2DEAC5BE.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "High Wire Act",
+      "description": "Kill 10 enemies while using a zipline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/A3F4891474EEEEFB5C3CB78F079C8E69DDFF8C7D.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Never Bury Your Enemies Alive",
+      "description": "Complete the campaign",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/B1ECCED41666CF4A3412B3C2F26E6470CE2CC005.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "141 Ready",
+      "description": "Complete the campaign on Veteran",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/33E53292C30F8A25695668A149C96F89D67657C8.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Death Row",
+      "description": "Kill 12 enemies while descending in the panopticon in 'Operation 627'",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/4A74D1626B99AD86ABFA5ACA7DAEA972ACD45CA8.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Floater",
+      "description": "Parachute off a Gantry Crane onto the roof of the Harbormaster's Building in 'Precious Cargo'",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/E1397CC5CE6D1075895BC2C8109AE0EFF78C3BF7.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Helo Hat Trick",
+      "description": "Destroy each objective helicopter in 'Reactor' with a different Armament",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/7A0EB79F589DF71F55BDCE8ABDB73F4550A76FFB.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "2-fer",
+      "description": "Using the EBR-14, kill 2 enemies with 1 bullet 5 times in 'Payload' without sounding the alarm",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/0EBDEE41AB3E1F32E67E9FA294762495E65D4B02.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Back in the Field",
+      "description": "Acquire the Major's keycard in 'Deep Cover' within 90 seconds without being detected",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/D44A32528A104FED72B2E300F8EB13C6C7A8911A.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Shot Blocked",
+      "description": "Shoot the gun out of the air in 'Flashpoint' before a terrorist catches it",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/9733A490C6EA8AEBC2CAD20381706DA2D5705A85.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Think She'll Notice?",
+      "description": "Destroy all of the cars in the mansion garage in 'Oligarch'",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/D0C7C61C9E27781329BA29A0C9C26F07D53ABD0A.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Elevator Out of Order",
+      "description": "Reach the roof in 'Highrise' under 45 seconds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/4D621592FFDE96F2E095A20EDBEBC0342763BEE2.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Snow Angel",
+      "description": "Execute the forest sniper in 'Frozen Tundra' with a takedown",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/390AB347AF07D756ABE536AF07FB5C2BEE00D158.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Hitchhiker",
+      "description": "Defuse the bomb on the truck in 'Gora Dam' while it is in motion",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/6B84ABFDA7EA9405B0CB5C2D9C5FB452D79D1AA3.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Your tax dollars at work",
+      "description": "Use a missile to take out a single enemy in 'Danger Close'",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR35350_00_003B18D4616010AFAF2BF0D15FC28B06F043779317/A892D92B8CD72602714DECD5C0123D86C6354821.PNG"
+    }
+  ]
+}

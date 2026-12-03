@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "game": "Far Cry 6",
+  "gameId": "farcry6",
+  "note": "Collectibles only so far. The trophy list is filled in automatically once the PSN sync has the game.",
+  "collectibles": {
+    "mythicalanimals": {
+      "quest_name": "Mythical Animals",
+      "region": "",
+      "description": "",
+      "total": 4,
+      "items": [
+        {
+          "id": "mamutito",
+          "name": "Mamutito",
+          "region": "Isla Santuario",
+          "location": "North of Cayo Seguro in a stone arena",
+          "guide": ""
+        },
+        {
+          "id": "venodiente",
+          "name": "Venodiente",
+          "region": "Valle de Oro",
+          "location": "Hazardous Waste Disposal pool in Balaceras",
+          "guide": ""
+        },
+        {
+          "id": "sanguinario",
+          "name": "Sanguinario",
+          "region": "El Este",
+          "location": "Southern coast of Sierra Perdida (Spawns only at night)",
+          "guide": ""
+        },
+        {
+          "id": "black_demon",
+          "name": "Black & White Demons",
+          "region": "Madrugada",
+          "location": "North of Aguas Lindas near the reservoir",
+          "guide": ""
+        }
+      ]
+    },
+    "criptogramachests": {
+      "quest_name": "Criptograma Chests",
+      "region": "",
+      "description": "",
+      "total": 2,
+      "items": [
+        {
+          "id": "cripto_01",
+          "name": "Criptogramachests 1",
+          "region": "Isla Santuario",
+          "location": "Armonia settlement",
+          "guide": ""
+        },
+        {
+          "id": "cripto_02",
+          "name": "Criptogramachests 2",
+          "region": "Madrugada",
+          "location": "Poesia coastal pier",
+          "guide": ""
+        }
+      ]
+    },
+    "roosters": {
+      "quest_name": "Roosters",
+      "region": "",
+      "description": "",
+      "total": 2,
+      "items": [
+        {
+          "id": "el-rata",
+          "name": "El Rata",
+          "region": "Madrugada",
+          "location": "Montero Farm (near the cockfighting arena cage)",
+          "guide": ""
+        },
+        {
+          "id": "el-dorado",
+          "name": "El Dorado",
+          "region": "Madrugada",
+          "location": "Cat Sanctuary bunker during 'Spur of the Moment' Yaran Story",
+          "guide": ""
+        }
+      ]
+    },
+    "usbsongs": {
+      "quest_name": "Usb Songs",
+      "region": "",
+      "description": "",
+      "total": 2,
+      "items": [
+        {
+          "id": "usb_01",
+          "name": "Hitboy",
+          "region": "Isla Santuario",
+          "location": "Viviro Nueve Plantation office desk",
+          "guide": ""
+        },
+        {
+          "id": "usb_02",
+          "name": "Pulpa De Tamarindo",
+          "region": "Madrugada",
+          "location": "Olympo Hideout table in Costa Del Mar",
+          "guide": ""
+        }
+      ]
+    },
+    "triadarelics": {
+      "quest_name": "Triada Blessings Relics",
+      "region": "",
+      "description": "",
+      "total": 3,
+      "items": [
+        {
+          "id": "triadarelics_1",
+          "name": "Ida's Triada Relic",
+          "region": "Madrugada",
+          "location": "La Triada / Dos Monjas Mohote",
+          "guide": "Scale cliffs using grapple swings and ziplines across cavern shafts."
+        },
+        {
+          "id": "triadarelics_2",
+          "name": "Oku's Triada Relic",
+          "region": "Valle de Oro",
+          "location": "Fort Santa Maria (Villa / Haunted Estate)",
+          "guide": "Visit estate at night. Press piano button, push switch behind mirror, press room switches in sequence, and retrieve key to enter the well."
+        },
+        {
+          "id": "triadarelics_3",
+          "name": "Mimo Abosi's Triada Relic",
+          "region": "El Este",
+          "location": "Catalina Ridge / D'Silva Quarry",
+          "guide": "Grab keycard from dead worker, shoot out electrical generator lock, turn off flooded generator switch, dive through flooded tunnel to the shaft."
+        }
+      ]
+    }
+  },
+  "collectibles_total": 13
+}

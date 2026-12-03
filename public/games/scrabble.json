@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "game": "Scrabble",
+  "gameId": "scrabble",
+  "commId": "NPWR07893_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR07893_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/C94E844506EE9DD28EC183263B3B713A03D31126.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Welcome Aboard",
+      "description": "Complete one match in any mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/A9BAF4479709F348BBD17C034BCE137ADE9A2E50.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "B-I-N-G-O",
+      "description": "Score a Bingo with valid word from Scrabble Dictionary.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/F46F2A749A0A6DE5E8AB7050A19B779BA1D01A67.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Child's Play",
+      "description": "Beat the Very Easy AI.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/DD90A65F8B30BC06C51FC2FD4394CFB2B9B98CEA.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "House Rules",
+      "description": "Win 5 matches in Quick Play (Unlock in Automatic Scoring Mode only).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/ABDE6CB9EB2EFF28EEC6614839748BB244510EAF.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "I'm On Fire",
+      "description": "Score over 225 points in any mode (Unlock in Automatic Scoring Mode only).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/C1B025031CD80033648BFE908EE144A9A4D23A59.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "You Can't Beat Me",
+      "description": "Score over 325 points in any mode (Unlock in Automatic Scoring Mode only).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/7C546992D16A7908AB0E53A6987D872C05481CB7.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "\"Not a Coincidence\"",
+      "description": "Spell at least two words in a turn (Unlock in Automatic Scoring Mode only).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/FCBA663E5306F54E4ED7F01D5341665624B0E4ED.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Combo",
+      "description": "Use at least 2 types of Premium Squares in one turn (Unlock in Automatic Scoring Mode only).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/2A765D0071691C15CED277C93A748259D19286F4.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Word Scholar",
+      "description": "Score over 50 points with valid word from Scrabble Dictionary in a single turn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/30B2BEA8AAEF62E1747065DC983B2FD0A6001F2D.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Float like a Butterfly",
+      "description": "Beat the Hard AI.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/ED31C083818A3483EAF16BB2FCA40C7B998F9FDB.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Whew",
+      "description": "Make a word in the last 5 seconds remaining in your turn (Unlock in Automatic Scoring Mode only).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/1F6C252239A2603EA910218ADD39166AC9EFEF02.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Socializer",
+      "description": "Use an Emoji in Multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/4D9D43D891E499412E2FE33F29E8E239B1492126.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "We Like You, Too",
+      "description": "Spell the word \"SCRABBLE\" on board.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/594E6C6509048F79CE62956954A2876F42A9E1E0.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The New Star !",
+      "description": "Unlock all other Scrabble Trophies!\n",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07893_00_00A50C9A0217BA30CFCA3E93CE019EB6ABA46FD6E7/2BBFCFFD5AF91F773946390DAA8E4946A82C5142.PNG"
+    }
+  ]
+}

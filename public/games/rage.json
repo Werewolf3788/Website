@@ -1,0 +1,453 @@
+{
+  "schema_version": 1,
+  "game": "RAGE®",
+  "gameId": "rage",
+  "commId": "NPWR00830_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR00830_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/8E53DD313250C6EF5970AA6AF62EEA3257A1623D.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of the Wastelands",
+      "description": "Earn all 50 Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/6BA035BFFBA57D35C09C612F91C78F6283AC4D6D.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Arts and Crafts",
+      "description": "Construct 10 Engineering Items",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/D2D55E77D6B390F13035CBBAD9738D750BDAD034.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Tinkerer",
+      "description": "Construct 50 Engineering Items",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/B8871BA1246F618CFCEF4B637EEA9AEF29AF53A2.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Passive Aggressive",
+      "description": "Get 3 kills with a single Sentry Bot",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/5F5446E51A5F4308FC1256267106DFDDC23581E8.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Three Birds, One Bomb Car",
+      "description": "Kill 3 Enemies with one RC Bomb Car",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/4AF2F02009AEC3882602634173F20DE7A98540EF.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Keep 'Em Coming",
+      "description": "Get 5 kills with one deployed Sentry Turret",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/BDE5F91AC4BFFC3A6C31F08DBEF223FEA5909810.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Mechanocide",
+      "description": "Kill 100 Enemies with Sentry Bots, Sentry Turrets, or RC Bomb Cars",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/B0F54D471CB74B8B8B0C9F16D130D1FB0ABB7C3B.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Jetpacker",
+      "description": "Kill an Authority Enforcer during Jetpack descent",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/EC408AC2BE0DAE6A0EB18BFDB9D34CA396BA0E2F.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Silent But Deadly",
+      "description": "Stealth kill 10 Enemies with the Striker Crossbow",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/A08C0B255A79DD65C81736C4A45A4B2447D1799E.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Hat Trick",
+      "description": "Kill at least 3 Enemies with a single Mind Controlled Enemy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/F38F253DA8BB9401B467DC1A04035D4D5AAF8F61.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Decapathon",
+      "description": "Get 10 Headshot kills with the Wingstick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/E7C80F8B0870719B784D111D3D8244DFA7035B59.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Open Minded",
+      "description": "Get 10 Headshot kills with the Sniper Rifle",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/563BB46FCC7426B468FAFCCB055EFDAFE393768C.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Jumper",
+      "description": "Perform all 18 Vehicle Jumps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/60A70EA13E6233EC91F620F3307CA6706B7F8D97.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Gotta Have 'Em All",
+      "description": "Collect all Playing Cards on one play-through",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/8C13AA852F8C3592AB54519EA82FAFA9879ECDBC.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Master Chef",
+      "description": "Collect all Recipes and Schematics in one play-through",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/6EC071CF77CFBB71086BEDFCA8E3C70D837D3EE2.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Hardest Deck",
+      "description": "Beat Teague's hardest Deck",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/02D0EC82EE166D87AC8E2FA3608451342EFCC68F.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "JACKPOT!",
+      "description": "Roll 4 Targets in the first round of Tombstones",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/406EB9791B1649836F5836E24FCEE625BAC82054.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Just a Flesh Wound",
+      "description": "Complete the final round of 5 Finger Filet",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/21F9979A8E208554306049ACB967D9290B0FCF4B.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Deliverance",
+      "description": "Complete the final round of Strum",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/7325871B2E8958F16B269D397B68A0ACC2B33D21.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Minigamer",
+      "description": "Win all Minigames",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/193876AEE86744FF72A8BD3DF2FEC880AD07893D.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Lead Foot",
+      "description": "Win a Race in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/E3BC944E328E052AB68F594C6FC862797568D2D8.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Rage Cup",
+      "description": "Win all Races in the Campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/6382D379ADCB4E017A57585AE3628A3FDFEA7911.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Demolition Man",
+      "description": "Destroy 100 Enemy Cars",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/790A09B53A7876C8EFBF7C049EB6E92A8AA0EA23.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "It's Good!",
+      "description": "Score each of the 3 Field Goals from the ATV",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/5978C8B4B9E64F33DE62FBE1C3F934B3FE51B068.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Roadkill",
+      "description": "Run over 10 Mutants",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/9062D952D4A34BB243368E6F4099215B8AE2BE2D.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Ghost Buster",
+      "description": "Complete Ghost Hideout in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/D851A71883FFA2FDBCDF7E1C79F6F827B03CFAF5.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Waste Management",
+      "description": "Complete Wasted Garage in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/20AB5BD068E710541FB0A9735AA5EEA4A1EFC618.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Gladiator",
+      "description": "Complete Mutant Bash TV in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/36A6935A5E2264E4B00546375876FD4D0CB9066D.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "It's Alive!",
+      "description": "Complete Dead City in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/53681E58E7116ACD6C45012BC8FC43DF89365B0F.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Wellness Plan",
+      "description": "Complete The Well in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/07D8206FD9B6D8D2049F19F1BAF7126EAC404016.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Debunked",
+      "description": "Complete Shrouded Bunker in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/997C468F8CA9649F1150C243DB2FF7484E15C73E.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "ytiC daeD",
+      "description": "Complete Dead City Reverse in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/25BF528205473D721EEC4AF58D59504E8EBDE311.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Jail Break",
+      "description": "Complete Authority Prison in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/7E99F74C8903653BBB1B2BEF0A7EFA4D61256701.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Vault Assault",
+      "description": "Complete Gearhead Vault in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/92A19F17CFB89D731CDED2A88AB61EC1C4E870FB.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Power Struggle",
+      "description": "Complete Power Plant in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/F9C0B141D995304C2990FF10F48FCDEB3E70AF65.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Decrypted",
+      "description": "Complete Jackal Canyon in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/DE109A0566785920587F96C13579D2D42EDE5C58.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Mutie Blues",
+      "description": "Complete Blue Line Station in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/CC867944995CEEA5F1E18DFDE1AEB1065E08CB58.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Bringin' Home the Bacon",
+      "description": "Earn 750 Dollars in one episode of Bash TV in the Campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/9B606ADB0B0EC48AA432A28D67029A5A44572EE2.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Mr. Oddjob",
+      "description": "Complete 5 Job Board Quests in one play-through",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/C1E163BD61BBA06CF54C4D2A21CCF7F8CA1AEF9F.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Dev Graffiti",
+      "description": "Find the secret Developer Graffiti Room",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/CCB4CB5FD11FF44F785D24FE8E09AF7D644523AB.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Hey, not too rough",
+      "description": "Finish the Campaign on any difficulty",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/1AB88A27739A3D364F6001714A6502538B61B5D4.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Hurt me plenty",
+      "description": "Finish the Campaign on at least Normal difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/6D58149B90DEE550417BC7A9C03D8AB522A0B972.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Ultra-violence",
+      "description": "Finish the Campaign on at least Hard difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/33860EEC092BEAB394923D87FB7DA9F183A69D55.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "RAGE Nightmare",
+      "description": "Finish the Campaign on Nightmare difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/EF2281D8B32652870DE37BCB64EDEEE7AF0905E3.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Obsessive Compulsive",
+      "description": "Reach 100% Completion in the Campaign",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/8E913F90E98083CB458B3891D9D24C398B06AD49.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "The Legend Begins...",
+      "description": "Complete a Legend of the Wasteland",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/F33935EF720287BE2BC55866ED9F3AD3BCA900D0.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Anthology",
+      "description": "Complete all Legends of the Wasteland",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/32CAD6E34E7EB6C66F0CE66676EDC22AACBF83D8.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "A True Legend",
+      "description": "Complete a Legend of the Wasteland on Nightmare difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/ABFFDB099FCF138C95C805AAB12677E753425261.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "No Room for Sidekicks",
+      "description": "Complete a Legend of the Wasteland without any player(s) becoming incapacitated",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/35EE1499250256C91A268B0DA06F278DBE52480A.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Fresh Meat",
+      "description": "Complete a public Road RAGE match",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/8074E991D07682C1958F388015EFEDB1CA701C23.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "MVP",
+      "description": "Get first place in a public Road RAGE match",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/F76919DE3D41C1C1035A73711B4EAB326244C218.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Night Terrors",
+      "description": "Finish the Campaign on Ultra Nightmare difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/65A4E8706C5FF4111A7FBDA7D517CD5784869F1A.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 52,
+      "name": "Cavernous Stumble",
+      "description": "Complete Hagar Caves in The Scorchers job path",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/0B813E57CC1FC62CE423C02FB4DEED54825DFE91.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 53,
+      "name": "Plans Refined",
+      "description": "Complete Refinery in The Scorchers job path",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/44166689201CD3D7D34F7C96701B1026F08EBEE4.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 54,
+      "name": "Thrash Canyon",
+      "description": "Complete Bash Canyon in The Scorchers job path",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/3A75B31051883BA850C348AEB1C62F8B5175B44F.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 55,
+      "name": "Fired Up!",
+      "description": "Complete Scorcher Base in the The Scorchers job path",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/E2F7D8AF192FA7F2754ADB74D632640DC974A154.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 56,
+      "name": "Lucky Charms",
+      "description": "Bet and win on Green in the Roly-Poly minigame",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/5C82D2C722A804531017C72A0DBC2C8FD9919E43.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 57,
+      "name": "Foursome",
+      "description": "Win with a Four of a Kind in the Video Poker minigame",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/EC243FADBFEF3B87FC95C4190F7DE43FDDE7BD7B.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 58,
+      "name": "Wall Hack",
+      "description": "Kill 2 enemies with one Railgun Slug shot through a wall",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/3DB48AACE77EC8FFB1B99EE8AA8DAAA83D26A42B.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 59,
+      "name": "Rebar Pie",
+      "description": "Pin an enemy to a surface with a Rebar ammo shot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/FB141B22ABD33D9D12E092CBFD6765B0E4289CF4.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    },
+    {
+      "trophyId": 60,
+      "name": "Rite of Passage",
+      "description": "Complete Wellspring Tunnels in The Scorchers job path",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00830_00_00BF1A76DB265ADCA6DB4ABA10032A7C7FA8C42AE7/0CF69461BDF8627922056760A69DCCA39DCD7AE8.PNG",
+      "dlcGroup": "RAGE® The Scorchers"
+    }
+  ]
+}

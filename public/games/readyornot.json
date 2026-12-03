@@ -1,0 +1,537 @@
+{
+  "schema_version": 1,
+  "game": "Ready or Not",
+  "gameId": "readyornot",
+  "commId": "NPWR40072_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR40072_00",
+      "titleId": "PPSA18605_00",
+      "conceptId": 10009213
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202504/0914/ccad4abd77d40d3b3c7d77b8e4c9024fae86df781334ed93.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "You Were Ready",
+      "description": "Unlock all the trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/aad8caf0-9364-4ec6-93ca-76f3eedbc45a.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "The War",
+      "description": "Complete ‘Thank You, Come Again’, ‘Rust Belt’ and ‘Twisted Nerve’ at C+ on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/73960757-e832-433f-9f77-91dbdb80a3ba.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 2,
+      "name": "The Decaying City",
+      "description": "Complete ‘Elephant’, ‘Relapse’ and ‘Neon Tomb’ at C+ on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/5f164682-ee6a-4074-8744-55f5b057a600.png",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 3,
+      "name": "The Left Behind",
+      "description": "Complete ‘Carriers of the Vine’, ‘Sins of the Father’, ‘Ides of March’, and ‘A Lethal Obsession’ at C+ on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/70120024-79ca-4c53-a38e-b69507d13316.png",
+      "targetValue": 4
+    },
+    {
+      "trophyId": 4,
+      "name": "The Abducted",
+      "description": "Complete ‘Buy Cheap, Buy Twice', ‘Hide and Seek', 'Ends of the Earth’, and 'Greased Palms’ at C+ on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/dc75c072-26f0-4d18-87fd-b67a21cf1afb.png",
+      "targetValue": 4
+    },
+    {
+      "trophyId": 5,
+      "name": "The Exploited",
+      "description": "Complete ‘The Spider’, ‘Valley of the Dolls’, ‘Sinuous Trail’, and '23 Megabytes a Second' at C+ on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/af60e6bd-6f60-41ec-9ed5-50794297eaf8.png",
+      "targetValue": 4
+    },
+    {
+      "trophyId": 6,
+      "name": "Medal of Valor",
+      "description": "Complete all base game missions at S on 'Standard' difficulty or higher",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/ebd4a884-5384-4b6d-a055-0c5b264377ad.png",
+      "targetValue": 18
+    },
+    {
+      "trophyId": 7,
+      "name": "The World",
+      "description": "Complete Ready or Not in ‘Ironman mode’ on 'Standard' difficulty or higher",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/d0a102aa-e160-4512-ba6f-63429c045274.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "The Hermit",
+      "description": "Complete Ready or Not in ‘Ironman mode’ without losing a single officer on 'Standard' difficulty or higher",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/5eae30f6-7ae0-48b8-bba2-8cb1e3656693.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "I'm Too Old For This...",
+      "description": "Complete all base game missions on 'Hard' difficulty in any game mode",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/aa85a00c-7f28-4d7f-9a78-0364416ddd80.png",
+      "targetValue": 18
+    },
+    {
+      "trophyId": 10,
+      "name": "The Emperor",
+      "description": "Unlock each unique officer trait at least once",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/8aab9c11-8674-4fc9-ae02-5d0f264d8c9a.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Practice Makes Perfect",
+      "description": "Complete 'Training'",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/2c114272-978d-42cc-ade4-e7796e199ff2.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Dress to Impress",
+      "description": "Unlock all base game customization items",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/cfcb7147-34dd-4bda-bedf-83de89292fb5.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Temperance",
+      "description": "Drink one too many coffees",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/fc31eebb-308d-4746-a449-c29a78b68dd5.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "The Fool",
+      "description": "Be killed by a civilian",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/291f2c95-5f71-4ab5-8725-b13d7e7c37ff.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Hanged Man",
+      "description": "Complete ‘Hide and Seek' using only a taser, flashbangs, and bash on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/ec969f5b-148a-4df2-8224-5b7c0213091e.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Way Out West",
+      "description": "Complete ‘Rust Belt’ using only the .357 Magnum as a weapon on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/7d005abc-d1cf-4705-a630-c795dd25f395.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Toxic Fumes",
+      "description": "Complete 'Twisted Nerve' using only VPL-25, CS gas, gas mask, and bash on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/ef198218-53dc-4c84-b17a-c4d4d6e050cc.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Off Duty",
+      "description": "Complete ‘Thank You, Come Again’ without armor and a helmet on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/4bc236fa-d466-4659-b50d-a42e7569205b.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Who is Pepe Silvia?",
+      "description": "On 'A Lethal Obsession' play all of the audiotapes that can be found in the mission",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/3b25dbb2-fd3a-41f7-a91b-fecfe2ebb232.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Fool Me Once",
+      "description": "On 'Elephant' defuse the second bomb within 2 minutes after defusing the first bomb on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/0398040a-3c89-4031-9185-b01835a3c970.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Fool Me Twice",
+      "description": "On 'Relapse' defuse the second bomb within 2 minutes after defusing the first bomb on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/76d7fb91-4045-47a0-9bae-47070369f6dc.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "The Devil",
+      "description": "Use the secret command for your SWAT team (kill me command)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/b66efecf-f034-4407-85c4-669396bf3b92.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "The Magician",
+      "description": "Arrest a downed suspect only to find out they were faking it",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/d5a751b6-fc91-42d4-8809-101f62366e33.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "First Arrest",
+      "description": "Make your first arrest",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/e55f52fe-7a2c-4ad2-9d64-35e40ca8cb95.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Due Process",
+      "description": "Incapacitate a suspect with a C2 charge",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/64a42984-2bf9-4d2e-8137-3441a5331728.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Walnut Warrior",
+      "description": "Command your squad to breach a door, 20 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/f5c9f7d3-f437-4db5-b374-4e0c9eb6aaab.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 27,
+      "name": "Mahogany Masochist",
+      "description": "Command your squad to breach a door, 50 times",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/4073fbf3-37fd-45cc-b6e3-a3883bb07d91.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 28,
+      "name": "Arrest Warrant",
+      "description": "Arrest 50 suspects or civilians",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/fb9c1620-d85a-462f-a5c6-e1f4a861db8f.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 29,
+      "name": "A Rest For The Wicked",
+      "description": "Arrest 100 suspects or civilians",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/d40de460-efe5-48d0-a315-bade19a2abe1.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 30,
+      "name": "What's In The Box?!",
+      "description": "Inspect any evidence item from the 'Evidence locker' in the 'Headquarters'",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/bfcd7046-20b8-4a13-b48a-5fe8c8e27467.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Here's Johnny",
+      "description": "Breach 20 locked doors with the 'Battering Ram'",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/f87896fc-f56f-476b-92f7-ed9abbf1b713.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 32,
+      "name": "Peeping Tom",
+      "description": "Use the 'Mirrorgun' 30 times under a door",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/6b0ae0e2-f717-4ebf-aeb8-4e64e7e306ed.png",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 33,
+      "name": "Say Hello To My Little Friend",
+      "description": "Stun enemies with any 'M320' 30 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/7ab31a15-596e-4e27-a054-ab74c8a7955e.png",
+      "targetValue": 30
+    },
+    {
+      "trophyId": 34,
+      "name": "Click From 3, 4 Is Binding",
+      "description": "Unlock 20 doors using the 'Lockpick Gun'",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/e6602d06-fade-4576-841d-1f4ac039c5d2.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 35,
+      "name": "Door Kickers",
+      "description": "Have 2 officers with an active “Kicker” trait assigned to the roster and kick a door open in any mission",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/17be8e36-9c1f-4b0f-b3f1-b872b37a67bf.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Silly String",
+      "description": "Disarm 10 tripwires",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/aa6f576a-2904-4e00-90e4-3fc0e818200e.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 37,
+      "name": "The Tactician",
+      "description": "Complete a mission without using a weapon and only relying on deployables, tactical gear, and bash on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/acd6e303-48a7-4eb3-aa69-74ea962ea8a9.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "By the Book",
+      "description": "Complete a mission while only commanding your officers and not using anything from your loadout on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/c2113bb6-c71f-4995-afef-9a2e06e219f5.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Cut To Pieces",
+      "description": "Complete ‘Narcos’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/fdc64ddc-100b-4ad2-9986-a97e07effe82.png",
+      "dlcGroup": "Home Invasion"
+    },
+    {
+      "trophyId": 40,
+      "name": "Panic Room",
+      "description": "Complete ‘Lawmaker’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/8ab2c2d4-ae2b-4b42-b2c0-da1bcd758e93.png",
+      "dlcGroup": "Home Invasion"
+    },
+    {
+      "trophyId": 41,
+      "name": "Back To School",
+      "description": "Complete ‘Dorms’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/ea679d4d-bed4-4abd-b7a4-3d3d702bd883.png",
+      "dlcGroup": "Home Invasion"
+    },
+    {
+      "trophyId": 42,
+      "name": "After The Storm",
+      "description": "Complete all Home Invasion levels at S on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/f93c62d1-a216-41ad-b98f-d3ebb8d5fa8a.png",
+      "dlcGroup": "Home Invasion",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 43,
+      "name": "Beat Cop",
+      "description": "Complete ‘Narcos’ using only lethal pistols but without using grenades or launchers on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/b40a47d4-8136-409e-9187-e657dfd6a991.png",
+      "dlcGroup": "Home Invasion"
+    },
+    {
+      "trophyId": 44,
+      "name": "Hidden and Dangerous",
+      "description": "Restrain all civilians in ‘Lawmaker’ without neutralizing any suspects on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/55b67eb5-f7bf-41be-8667-a9e47977d6c3.png",
+      "dlcGroup": "Home Invasion"
+    },
+    {
+      "trophyId": 45,
+      "name": "Meldonin",
+      "description": "Complete all ‘Dorms’ main objectives in five minutes on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/0ce82d39-af12-4eeb-8e85-1547a680a629.png",
+      "dlcGroup": "Home Invasion"
+    },
+    {
+      "trophyId": 46,
+      "name": "From House to Home",
+      "description": "Get all Ready Or Not Home Invasion DLC trophies",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/7b61a3f2-f060-4157-81b1-e5fff061160f.png",
+      "dlcGroup": "Home Invasion",
+      "targetValue": 7
+    },
+    {
+      "trophyId": 47,
+      "name": "The Dogs Heads",
+      "description": "Complete ‘Mirage at Sea’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/654abd57-9819-4825-b883-bd026729242a.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 48,
+      "name": "The Meek & The Earth",
+      "description": "Complete ‘Leviathan’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/74efe1a5-3cb6-49dd-83fc-4d58ec169ab8.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 49,
+      "name": "The Margay",
+      "description": "Complete ‘3 Letter Triad’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/59541145-28ae-40a7-9de6-d93ac85deae6.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 50,
+      "name": "From Land to Sea",
+      "description": "Complete all Dark Waters levels at S on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/d0f1b17c-a51a-45a1-83a4-dde9f5ebb220.png",
+      "dlcGroup": "Dark Waters",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 51,
+      "name": "Big Shell Specialist",
+      "description": "During ‘Leviathan’, successfully hit two long-range headshots, on two different active Suspects, located over 30m away from you on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/a41a9035-c562-47df-be2f-1f429643b8da.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 52,
+      "name": "Sleeper Agent",
+      "description": "During ‘3 Letter Triad’, apprehend or incapacitate 15 suspects consecutively, within 15 seconds of one another on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/9b1d6611-6e7a-4a01-8487-0b63d9bf7755.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 53,
+      "name": "Smile, You're On Camera!",
+      "description": "In any mission, see yourself on the Helicopter camera feed",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/0538909a-fe87-44d4-83ec-4457be57ceae.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 54,
+      "name": "Justice Uncovers Depths Ghosts in Elysium",
+      "description": "Discover the location of the secret MLO meeting room",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/83712c67-7adc-4f27-b552-61191d59edba.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 55,
+      "name": "Party Crasher",
+      "description": "During ‘Mirage at Sea’, apprehend Sah’id before the order is given to murder civilians, and no civilians are killed on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/4c56f8ba-5ecf-4654-b3fd-8c9967727dcc.png",
+      "dlcGroup": "Dark Waters"
+    },
+    {
+      "trophyId": 56,
+      "name": "Getting Your Sea Legs",
+      "description": "Get all Ready Or Not Dark Waters DLC trophies",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/b0d72295-bc65-45d2-91cb-958a1a2d72e7.png",
+      "dlcGroup": "Dark Waters",
+      "targetValue": 9
+    },
+    {
+      "trophyId": 57,
+      "name": "The Flash Point",
+      "description": "Complete ‘No Good Deed’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/dd5fab39-58e5-4b0d-ba13-8a6d9c48c5a7.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 58,
+      "name": "The False Idol",
+      "description": "Complete ‘All Gods Burn’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/418746de-c1f8-4fbd-9eeb-6a314c8b1382.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 59,
+      "name": "The Final Directive",
+      "description": "Complete ‘A New America’ at C+ on 'Standard' difficulty or higher",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/5fe76745-58bb-47c1-8308-4f6a4bb873e9.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 60,
+      "name": "Nosce Te Ipsum",
+      "description": "Complete all Boiling Point levels at S on 'Standard' difficulty or higher",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/04395f3b-1dbf-44bd-b0a4-1f52b35ffe0e.png",
+      "dlcGroup": "Boiling Point",
+      "targetValue": 3
+    },
+    {
+      "trophyId": 61,
+      "name": "My Eyes, It Burns!",
+      "description": "During any Boiling Point mission, while you are actively taking damage from toxic gas, incapacitate three different active Suspects within 5 seconds of one another on ‘Standard’ or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/b6041d99-f1f9-4e1f-9459-c64ac4b4d8c0.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 62,
+      "name": "The Heat is On",
+      "description": "Complete ‘All Gods Burn’ without Armor or a Shield equipped and without using grenades, on ‘Hard’ difficulty",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/5ed15448-89ef-4c6a-994e-659ea08f9d0a.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 63,
+      "name": "Programmed Psychosis",
+      "description": "Complete ‘A New America’, alone in a multiplayer lobby, on ‘Hard’ difficulty",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/4413bf08-ddf0-416d-9967-c19ae0885644.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 64,
+      "name": "All Secrets Safe",
+      "description": "Answer the phone call in the bank vault. It’s for you.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/6d3a61e4-d492-4b09-9e0b-a551c5171acf.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 65,
+      "name": "Targeted Manipulation",
+      "description": "Detonate the explosives in ‘A New America’ yourself. You are a part of ‘A New America’. Bring it all down, just as you were told.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/66781c1c-97ba-446c-a766-0c851708345b.png",
+      "dlcGroup": "Boiling Point"
+    },
+    {
+      "trophyId": 66,
+      "name": "Eye of Providence",
+      "description": "Find and use all major world interactables in every Boiling Point level.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR40072_00/b3893ec1-3aaf-4f8e-ae71-4cb5072d960b.png",
+      "dlcGroup": "Boiling Point",
+      "targetValue": 13
+    }
+  ]
+}

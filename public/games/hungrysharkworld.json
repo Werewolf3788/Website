@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "game": "Hungry Shark® World",
+  "gameId": "hungrysharkworld",
+  "commId": "NPWR15794_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15794_00",
+      "titleId": "CUSA12408_00",
+      "conceptId": 232286
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA12378_00/2/i_76e6739b66ebf17c06000c05384a373ea3e2849e8567bff31bdbcfaad852bf51/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "That's very Pacific",
+      "description": "Lifetime Score 30,960,000 in the Pacific Islands",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/977C154281742C881D9E5EB1D06F5EBDF8453C97.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Arctic point pressure",
+      "description": "Lifetime Score 61,920,000 in The Arctic Ocean",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/60385389FDB5F455052A1E99158C3B024E635E70.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Arabian Score Smash",
+      "description": "Lifetime Score 92,880,000 in The Arabian Sea",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/85832ED3197D5260AD6FD6CF8EDD6EA2FFDD867E.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "The Big One.",
+      "description": "Lifetime Score 123,840,000 in The South China Sea",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/5359FC2FD497D83BA3884D5A23E1AD794F2C5C3D.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Whale of a migration",
+      "description": "Lifetime Swim 2,200,000m!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/4E245BA32A4C47A2EB82C8A8F2FF853517625BDA.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "End of an era!",
+      "description": "Lifetime Eat 1000 Dolphins",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/49B54FA6A44D74A567443C4194744F6DED1B0A21.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "There's Gold in them thar seas!",
+      "description": "Trigger 250 Gold Rushes in your lifetime",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/F7CCBD44A15AEE507DFF2B45E9D2489DF2A7A6F5.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "A Shiver of Sharks",
+      "description": "Unlock all the sharks",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/E8457C0F373C52884802804EC13657C517830EE6.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Sunken treasure",
+      "description": "Buy all the Accessories, Gadgets and Pets",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/0043CC58D1F7FB9C924E6EAB098C2CFDBD9D9FCA.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Once upon a time...",
+      "description": "Complete your first mission! Go eat! ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/7B83CCA4FFB9A8EF31299005EBA232A386380688.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Nothing I can't Do!",
+      "description": "Finish all the missions",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/B8CFF142F8EC6489B1DA04014D2BDB50D1CF0F7E.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Suit Up",
+      "description": "Equip a full set to your shark",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/9BBDEE1B1CF259CCD174DC1D197FB947BD2D1607.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "About $150",
+      "description": "Spend 500,000 Gold",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/2E20A3DE67DEB31D1020B2F22EAE6942D803D16A.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Feeding Frenzy",
+      "description": "Lifetime eat 10,000 Humans",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15794_00_00F23ACC94CA7D44ABFF04445AC595B9167592C7E5/0B736A9936D4B6AF3209339BB342304ABBD2F593.PNG"
+    }
+  ]
+}

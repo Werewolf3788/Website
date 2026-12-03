@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "game": "Mass Effect™ Legendary Edition",
+  "gameId": "masseffectlegendaryedition",
+  "commId": "NPWR21469_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21469_00",
+      "titleId": "CUSA19500_00",
+      "conceptId": 10000606
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202101/2517/xK2b8gY5A5oyYlc1pnUUVEm5.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Insanity I",
+      "description": "Complete Mass Effect 1, 2 or 3 on Insanity without changing difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/A10B8C171FE3D5A82BCCA5F34A5DACE37520C743.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Insanity II",
+      "description": "Complete two games in Mass Effect Legendary Edition on Insanity without changing difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/E7E2CA2B94661E83F9BCBE22A3BE1FEDE7CA7D52.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Insanity III",
+      "description": "Complete all three games in Mass Effect Legendary Edition on Insanity without changing difficulty",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/6C5F370994A8A8ECA94ADB6E93E8A56B0355A6F5.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Paramour I",
+      "description": "Establish a romantic relationship in Mass Effect 1, 2 or 3",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/C4C5F446C1141585772544C69FE17B21F516F12A.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Paramour II",
+      "description": "Establish or rekindle a romantic relationship in two games in Mass Effect Legendary Edition",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/206005BE4C0B35378CF2BEF65B39C70BF55DB113.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Paramour III",
+      "description": "Establish or rekindle a romantic relationship in all three games in Mass Effect Legendary Edition",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/4ECA1F61CBAD460F75A322EA1433C4E2E6337130.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Long Service Medal",
+      "description": "Finish Mass Effect 1, 2 and 3 with the same character",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/0788CD3BDD9190E02BCA70C92A1C7DCDD5F52230.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Recruit",
+      "description": "Kill 250 enemies in Mass Effect 1, 2 or 3",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/5BD648F99849262BB9F0EF1ED7146F9985B97CB9.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Soldier",
+      "description": "Kill 1,000 enemies in Mass Effect 1, 2 or 3",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/164747CE49FD3AC7293C1E0F1D3997A57D19BF6D.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Veteran",
+      "description": "Kill 2,000 enemies in Mass Effect 1, 2 or 3",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/9F2C1AAE6EEC0E93872DECA942BCB6A37D744327.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Bruiser",
+      "description": "Kill 100 enemies with melee attacks in Mass Effect 1, 2 or 3",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21469_00_00BE1FBC03372D65F652DB5567CEA962DBB056BE68/A402BD3A6B70F257F611D7A82FA4DF41F104CC6C.PNG"
+    }
+  ]
+}

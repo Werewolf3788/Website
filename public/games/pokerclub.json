@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "game": "POKER CLUB",
+  "gameId": "pokerclub",
+  "commId": "NPWR22138_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR22138_00",
+      "titleId": "PPSA01960_00",
+      "conceptId": 10000299
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202010/2814/RrlqKHVEVx3KedhOIRjiyVEm.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Nuts",
+      "description": "Collect all the trophies in Poker Club",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/66fb4273-1e12-4ee5-b9d8-31ae129ebdf6.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Blindman’s Bluff",
+      "description": "Win a hand without ever looking at your cards",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/9bc59df8-43a0-4243-9bf1-ff001c59afa3.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Risk It For A Biscuit",
+      "description": "Go all-in and win a hand",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/59ee0ddf-9855-4237-83f6-bdcbf26cbec1.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Backdoor",
+      "description": "Hit your needed cards on the turn and the river to make your hand, and go on to win",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/f0ee62ce-5bd2-4f23-b10d-072f72ff15f8.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Handy",
+      "description": "Win your first hand",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/30ee5d74-9c62-4d80-8dad-064f0615286f.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Deadly Assassin",
+      "description": "Win a pot when 3 or more people are all-in",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/d21902ed-3670-467c-ac0c-775e8562bd62.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Cold Caller",
+      "description": "Call two or more bets on your turn",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/17576e59-b36c-4a4d-b313-aa79fbcd434a.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Gutshot",
+      "description": "Complete an inside straight",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/28355183-7368-4df3-9535-68b9dcba6171.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "A Bit On The Side",
+      "description": "Win a side pot",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/a70c42aa-214b-4e37-b177-d539a94bdf30.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Poker Joker",
+      "description": "Complete all targets in any Poker Tour event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/ddb4651a-1df6-4e64-bca6-1f109c768afd.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Dress To Impress",
+      "description": "Spend 20,000 chips on apparel",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/7ada2fac-7073-4bfd-b4cb-3e5744df25ce.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "How I Roll",
+      "description": "Win a career total of a million chips",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/8494fdeb-ece5-4613-863d-70dc7a75abc9.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Give Your Regards To Broadway",
+      "description": "Hit a 10 through ace straight",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/6104fc6e-a8cc-4fa5-ba18-ba2e748fdbcf.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Showoff",
+      "description": "Perform a chip trick",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/7ac97330-b2fe-4acb-93cc-0866d6ad25a7.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Quack Quack",
+      "description": "Have pocket twos in the hole",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/53185de4-4221-4095-8750-cb48ea0f81ba.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Never Give Up",
+      "description": "Rebuy into a game",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/daf1cef2-a5b0-45a9-b440-a7d9a19c52fd.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Bring It On",
+      "description": "Create a public custom tournament",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/c69be2a5-d709-4c10-b702-25ec44dd8c49.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Check Yourself",
+      "description": "Check 100 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/a8acf0e9-f15d-4608-9483-6babff59feb1.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Before You Wreck Yourself",
+      "description": "Fold 100 hands",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/1930e731-6f50-4496-8c8c-a934bc658cf0.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Keep Your Heads Up",
+      "description": "Go head-to-head with any opponent 100 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/b9fcdde7-e0a5-4826-a20f-d934a50dba93.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Three Way",
+      "description": "Win with three of a kind",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/3d11bcc7-3d8f-47c6-87ee-08bba0bb6456.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Go For It",
+      "description": "Raise 100 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/80d45295-d564-42dd-b748-09652b798633.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Rank Amateur",
+      "description": "Reach level 5",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/70c19690-359c-49bb-8cf6-2c2c5ed5699b.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "In The Gang",
+      "description": "Join or create a Poker Club",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/0a9af9d5-d05c-49b5-8977-23d387825da3.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Holding Your Own",
+      "description": "Reach level 20",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/8e08d7a7-9048-41fa-a128-2d2d75b48a66.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Bluffing Eh?",
+      "description": "Muck one or both cards face up",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/31573730-7f45-4624-892b-db9f08e9851d.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Pro Creation",
+      "description": "Create a poker pro",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/48bc257e-f738-4ae1-8d7e-3606cbbef8a3.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Dog Eat Dog",
+      "description": "Win a tournament",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/e86a1791-ec6c-42a3-862e-251f12aadbbf.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Regular Punter",
+      "description": "Collect your Daily Bonus 7 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/d1c88aa9-5f1e-4351-8523-642a565a52fb.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Moneymaker",
+      "description": "Win a hand with 5 and 4 offsuit as your hole cards",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/61165710-b8bf-49ed-a290-1f70276ffe4d.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "On The Button",
+      "description": "Win a hand in Win The Button",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/26681f6c-b26a-4186-93d6-18798ea0e508.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Rock & High Roller ",
+      "description": "Win a career total of ten million chips",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/91549385-f2ee-45ae-af63-4e599cc4c97f.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Rounder",
+      "description": "Reach level 50",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/59f935b2-d107-4776-a643-072d56f7f5a5.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Bet Bet Bet",
+      "description": "Make a 3-bet and win",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/df6cb640-b0f9-484f-b181-b3503e4de96b.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Philanthropic",
+      "description": "Contribute 50 million chips to a club",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/73535e17-514c-4703-8e79-63f5a7a68bc6.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Total Knock Out",
+      "description": "Knock out 5 opponents in a cash game",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/6836e78e-b332-46a8-a721-be0f0bb764f7.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "The Bigger They Are",
+      "description": "Beat a star player",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/26a34190-0438-403d-90c1-c27a01862fe4.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Club Legend",
+      "description": "Own or be a member of a level 25 club",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/ca72bd5a-5a0c-4f0a-8181-8da6ba23bbff.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Bounty Hunter",
+      "description": "Collect 50 bounties",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/3701dcde-8096-45dc-bb14-2014bef37353.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Choke A Dozen Donkeys",
+      "description": "Win a career total of 100 million chips",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/f84cf870-1b93-4827-88dc-d06d885773fd.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Poker Showdown",
+      "description": "Win the PCC Showdown Finale",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/17bf2824-3327-49cf-90d9-858ab6d4d500.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "Pro Player",
+      "description": "Reach level 100",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/9067b005-56ba-4de9-b975-39ebe501f314.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Poker Ace",
+      "description": "Complete all targets in Poker Tour",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR22138_00/80b53f6c-6951-44af-907a-1b4d4d1a0ef0.png"
+    }
+  ]
+}

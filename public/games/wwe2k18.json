@@ -1,0 +1,382 @@
+{
+  "schema_version": 1,
+  "game": "WWE 2K18",
+  "gameId": "wwe2k18",
+  "commId": "NPWR13187_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR13187_00",
+      "titleId": "CUSA08357_00",
+      "conceptId": 229397
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA08385_00/8/i_b58d03f645740d1d9151d3662759eb4e9276a2bddccce1f5f01bc690667345e2/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "All Trophies Earned",
+      "description": "Earn all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/A112F30B19C30BA8E64101F0149420E0E1728A2C.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "You just made the List",
+      "description": "Win a match against Jericho. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/CB4F64DF4B7222CA2303C639747253AB4E6B7C29.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "This way please!",
+      "description": "Throw an opponent out of the ring using Grapple Carry. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/2D608713EBDA1EB9FC5F5AA7391137F709326ADC.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Shane? Is that you?",
+      "description": "Make an opponent fall off the Trailer in the Parking Lot. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/F4E98BC62C1BC48666CCF9B3884706D443F5399A.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Legit Boss",
+      "description": "Win a match as Sasha Banks. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/7E828D453436326A2DF493CAF87F675F32A05D41.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Jim",
+      "description": "Use all 4 carry positions in a single match. (PLAY mode against A.I.)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/0C18D241769EEF78D596020C515DE13A8B7F93DD.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Chiro appointment",
+      "description": "Slam your opponent onto the steel steps. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/EAFFB4448E5841FA34622DD98712933903A345DD.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Take it Backstage",
+      "description": "Finish a match backstage. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/5A3A568934A4F0A785229070B970C6BF2F097432.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Title shot",
+      "description": "Attack your opponent using the Championship Title. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/29598BC45A59EB18592113C1525A1EE45DBCD677.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "MADE THE HARD WAY",
+      "description": "Perform 3 major reversals in a Single Match. (PLAY mode against A.I.)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/D321DE19F2C8A8555C16E9027184CB4576BBF3C7.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Show-Off",
+      "description": "Perform a Crowd or Opponent taunt. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/4C438FC48FF5BA8BCD31B436E5A3F8F65215FD30.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Pay attention!",
+      "description": "Successfully pin a distracted opponent using a Leverage Pin. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/D562968108F332231462FDA59E1BF16EDFF487BD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "#FinishIT with truth",
+      "description": "Win a Normal One on One match in less than 60 seconds (PLAY mode against A.I.)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/AA83D60702596B27832E6DD16BD5F31B1FDC049F.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Beating the odds",
+      "description": "Escape an elimination attempt by 2 Superstars. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/1443DCA5C2421AE79A6FE4A954BAD875DC3B314B.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Stronger and stronger",
+      "description": "Receive 3 rollout buffs during a Royal Rumble match. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/32C10F3B069677C6F925EC66569D137BAFD9E33D.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Food fight",
+      "description": "Slow your opponent by throwing something from the catering table. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/74E902274EADD9FEFCA1417925733C8DA3F290F0.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Forklift operator",
+      "description": "Perform a successful diving attack from the forklift. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/8EBEA80D6866494ED9547760DDE3BDF09B3C1304.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Hope you have insurance for that",
+      "description": "Perform a Car OMG! (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/1D312EDE41D19701B63F32C83BCA50170D9D4BD9.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "By any means",
+      "description": "Successfully knock your opponent off their feet using an Equipment Box. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/AD2AE8AE18525E9B22C27391658AEF008074A3AB.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Hot! Hot! Hot!",
+      "description": "Perform a Hot Tag. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/7BC68DB13BA540133E58937210782D0F0342E38E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Catch & release",
+      "description": "Catch and carry a diving opponent. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/D6DFAFED1F37F513B16B63782159DCFC32EEF839.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Who's next?",
+      "description": "Eliminate all opponents in an Elimination Chamber match. (PLAY mode against A.I.)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/8FD54DBD75604D79680C7C086141BE5798FC9D57.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Glorious",
+      "description": "Win a match as Bobby Roode. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/13D6A14BD2A0397188142D464F0492A621FF18FF.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Monster among us",
+      "description": "Win a match as Braun Strowman. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/484F3FF892B505C5FE6B8A02FB8D03F88664A9B9.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Ashes to ashes",
+      "description": "Win a match as Goldust. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/CE7637AB9A6E4695FC48F0407588443518F82AF7.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Go go Hideo",
+      "description": "Win a match as Hideo Itami. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/EFD775F1F0F2135F8F2233B2758C9C71C37D57CC.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Modern day Maharaja",
+      "description": "Win a match as Jinder Mahal. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/1E7CB1BA05E45A830AD34233F29FA1FD9B2B7EF8.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "I'm not like most girls",
+      "description": "Win a match as Nia Jax. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/56FBBB702F188C30C0B34ECBA5D6609A6627731C.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Kingslayer",
+      "description": "Win a match as Seth Rollins. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/EAD8B03E44DB4F16E54F182E55FA20202C1AE46B.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Road to WrestleMania",
+      "description": "WWE Universe - Win the Royal Rumble and get a World title at WrestleMania.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/52CCBD7B9B7F72E9D2F7A97CCA880B0568F0EEE7.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Future of the WWE",
+      "description": "WWE Universe - Cash in Money in the Bank at WrestleMania and win the Championship.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/6AFF5206BD74AACF3464BBA8BBC4A5886A3E8772.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Woman of the year",
+      "description": "WWE Universe - Win or defend the WWE Raw Women's Championship at WrestleMania.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/1916F111B2584DC88FC612DA545B294F40D872AF.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Control freak",
+      "description": "WWE Universe - Play and complete each match on a show's match-card.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/55AEAEF2EB134A2727BF0C77EEC1957406CDFF93.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "SNICKERS. Hunger to Win > Hunger",
+      "description": "WWE Universe - Play and win 50 matches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/688C202D26EA26007629796FB92A26BA60FF3A5A.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "2 Badd",
+      "description": "Win a match as Karl Anderson. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/FA90A030EC476E26BD2A773B06536887E2CF1B88.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "YES! YES! YES!",
+      "description": "Win a match as Daniel Bryan. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/203B2A38C0EB7A878DB19B5E02AE7600E5C46582.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Thank you, Taker!",
+      "description": "WWE Universe - Play as Roman Reigns, beat Undertaker at WrestleMania.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/5DC0B5ADD9FBEC2EB0C6C8635B2F1AE986875AAF.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Fashion leader",
+      "description": "Use a custom Championship and win a match. (Single play)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/2004081F2576FD6804DB56CBDFF6925E722780A0.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "My path starts here",
+      "description": "MyCAREER - Complete the tutorial.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/4C4FDF30CB4F0DA80CEBED450F0B185C92247B8C.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Welcome to the main roster",
+      "description": "MyCAREER - Complete your first match in RAW or SmackDown.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/2022E3E0AB271CFF9379C16780CCBE4829808AC6.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "No autographs please",
+      "description": "Win a match as The Miz. (PLAY mode against A.I.)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/146398C8B6F3DCC7FB1F5DBCF3CBE96E8CED5D7F.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Locker room rookie",
+      "description": "MyCAREER - Complete one side quest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/BB5FA49356A026B8359EE7555817458491A34A55.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Locker room leader",
+      "description": "MyCAREER - Complete 20 side quests.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/F0A9ACB402F6B3685CD846B8FC7FCE4DF9F4D3D2.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "On the right track",
+      "description": "MyCAREER - Reach level 2 on a career track.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/3AA2872A403C8FA468660C6265FE5F66611AB2CD.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "The face that runs the place",
+      "description": "MyCAREER - Reach level 10 on a career track.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/DF0A8A4A1D3D3A48E2281000BA17EC9B7311951A.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "WWE Veteran",
+      "description": "MyCAREER - Complete the main story.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/163C2D05541F06FD8CAF5FDA8262DEA0CFCA44CF.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Ringmaster",
+      "description": "ROAD TO GLORY - Win 100 matches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/08FD2E518D274EAA442506880D119D1F28AD47B5.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Star collector",
+      "description": "ROAD TO GLORY - Qualify for a PPV Event.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/22D7B6B5AD134AD92FE3333112E324119B554543.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Big draw!",
+      "description": "ROAD TO GLORY - Win a Main Event.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/215599C13CD32F246769898A2AD9D2691E62C0DB.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Gauntlet runner",
+      "description": "ROAD TO GLORY - Complete 10 Challenges.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/B947B68656A5A11574ACD13C56C7571F394CAA7F.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "On my way to the top!",
+      "description": "ROAD TO GLORY - Reach level 10 in Prospect.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/AA24EB9DD43475A95D47FF03F64C46101B46E910.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Teamwork is fun",
+      "description": "Win a Team Up match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13187_00_00C1079CF132FE37997E2501A2E0036E3EFAE1BA4E/C081527FA1AD900E4AC6FB8D69D3593B55CA00E2.PNG"
+    }
+  ]
+}

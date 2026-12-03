@@ -1,0 +1,589 @@
+{
+  "schema_version": 1,
+  "game": "Grand Theft Auto V",
+  "gameId": "grandtheftautov",
+  "commId": "NPWR21647_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21647_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/26efdb55-9e6d-4de9-943f-6b95768ae607.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Los Santos Legend",
+      "description": "Congratulations! You're Vinewood's biggest star!",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/8f7cad12-95b0-4040-a320-700466ca64d8.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Welcome to Los Santos",
+      "description": "You repo'd a car and raced it through the heart of a sun-soaked metropolis.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/ccb0b394-e930-4637-83c0-c4e0e7e0f156.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "A Friendship Resurrected",
+      "description": "With friends like this who needs enemies?",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/c082b3cb-30e0-415b-87e2-10ada7a695bb.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "A Fair Day's Pay",
+      "description": "It's time for a little getaway.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/21a106d7-d179-44a4-a27f-b744f9acfa31.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Moment of Truth",
+      "description": "You have uncovered the truth about Brad.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/35a662f0-6455-4911-a5e0-e6f86a2c225f.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "To Live or Die in Los Santos",
+      "description": "Completed the final mission.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/c76535a6-a757-43f1-900d-5caac79eea8f.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Diamond Hard",
+      "description": "You cleaned out Vangelico to pay back Martin Madrazo.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/63497dad-fb86-4a40-bdb9-86f7db09124b.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Subversive",
+      "description": "You stole an experimental super weapon from Merryweather... and gave it back.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/dae889f3-2b0b-4ac6-afaf-c9e41c7f7bfd.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Blitzed",
+      "description": "You performed a classic blitz play.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/d313c61c-ddc6-4c76-b51e-8c5fbdb2fbce.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Small Town, Big Job",
+      "description": "You made a big impression at the Paleto Bay Chicken Festival.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/b3d4eac7-fe14-4ac9-bbb5-646418d7abe7.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "The Government Gimps",
+      "description": "You recovered sensitive information from a highly defended federal building.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/af0ef1d1-728d-4dd2-97b8-a76508055574.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Big One!",
+      "description": "This ain't no dream no more.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/d44686dd-d943-45f3-93ec-efc96b161600.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Solid Gold, Baby!",
+      "description": "Earn any 70 Gold Medals on Missions, Strangers and Freaks.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/d9df8fb4-56dd-4a69-996a-2919eb340f81.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Career Criminal",
+      "description": "Attain 100% Game Completion.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/ffe6219d-a628-4979-a564-3c4bcbaa1c0a.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "San Andreas Sightseer",
+      "description": "Explore all of Los Santos and Blaine County",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/f46e02fa-baa3-4bdc-8171-9d9b5d9019c1.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "All's Fare in Love and War",
+      "description": "Purchase Downtown Cab Co. and complete a private fare.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/407f8f2f-7573-4d3a-b2ed-70c60505eb09.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "TP Industries Arms Race",
+      "description": "Purchase McKenzie Field Hangar and win the arms race.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/b7fa74bb-ff56-40ba-b431-5a35180a7009.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Multi-Disciplined",
+      "description": "Attain a gold medal in all applicable hobbies and pastimes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/21ee5d53-e1a6-4fde-9dfa-8e75a11fb4ab.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "From Beyond the Stars",
+      "description": "Collect and return all spaceship parts.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/1dd4b0c9-91b8-4927-9804-f5fa2ce17721.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "A Mystery, Solved",
+      "description": "Solve the mystery of Leonora Johnson.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/47b1c89b-ed56-4de0-b4ee-5a60615d37d5.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Waste Management",
+      "description": "Purchase the old dock and collect all nuclear waste.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/330c6215-17fc-4c2e-9104-5cad5116a234.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Red Mist",
+      "description": "Complete all Rampages.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/02a1fa47-eef1-4f49-8153-c58eadf35ca7.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Show Off",
+      "description": "Complete all Stunt Jumps.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3b02e2f9-31bc-49c5-a9c4-4446efc49e5b.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Kifflom!",
+      "description": "Complete your path to enlightenment... or not.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/4a1fe249-6049-4a09-a129-ddfb7893294c.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Three Man Army",
+      "description": "Survive 3 minutes on at least a 3 star Wanted Level with all three characters together off mission.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/54c70347-4d07-40b5-9ce6-68b8455f3099.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Out of Your Depth",
+      "description": "You're gonna need a bigger boat...",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/5a5b4506-e41f-42b1-8278-5707e7aa8e58.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Altruist Acolyte",
+      "description": "Deliver an unsuspecting victim to the Altruist Cult.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3980c235-c092-40d2-ada4-884153336720.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "A Lot of Cheddar",
+      "description": "Spend a total of $200 million across all three characters.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/0e658cb6-fda4-4a01-9a8b-5a5503e8919c.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Trading Pure Alpha",
+      "description": "Make a profit over your total investments in the stock market.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/a9b7f362-7a6c-4ea1-a4d9-d93b19457b5c.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Pimp My Sidearm",
+      "description": "Fully mod a weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/00ccca7f-19d2-4dd3-aff3-c06f7f391bca.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Wanted: Alive or Alive",
+      "description": "Deliver a bail bond target alive.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/e554e088-23ac-4e85-aed5-82d3262af11f.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Los Santos Customs",
+      "description": "Fully mod a vehicle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/ba518752-81f3-43e8-8dc1-28dc5eb8cc3e.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Close Shave",
+      "description": "Complete all Under the Bridge and Knife Flight challenges.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/9cab1938-414a-420c-9605-c9011510e514.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Off the Plane",
+      "description": "GTA Online: Complete the Introduction.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/5db1c774-34af-44cb-a2b7-2ae55b781ec3.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Three-Bit Gangster",
+      "description": "GTA Online: Reach Rank 25.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/1185e5ad-7117-4d09-8371-30a7c8eda2e6.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Making Moves",
+      "description": "GTA Online: Reach Rank 50.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/bad0a512-df77-4f44-b41e-6c810db3c99a.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Above the Law",
+      "description": "GTA Online: Reach Rank 100.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/bcb13829-8341-47b6-9cf0-4de5a9a8da96.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Numero Uno",
+      "description": "GTA Online: Obtain first place in all competitive game types.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/af382248-6e89-4174-88c8-4d095753fc85.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "The Midnight Club",
+      "description": "GTA Online: Use custom vehicles to win 5 races.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/f6e54ad8-baaf-4700-99d2-2e1211d1b8a1.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Unnatural Selection",
+      "description": "GTA Online: Complete all 10 waves of a Survival.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3b8aa2c7-5942-4d38-ae24-b144a5c224b0.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Backseat Driver",
+      "description": "GTA Online: Direct a driver to 1st place as co-driver in Rally Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/cb18180a-42f9-4409-8012-06db0f74adef.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "Run Like The Wind",
+      "description": "GTA Online: Survive with a Bounty on your head.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/0842e88f-49e9-4d69-a5f8-0e512057aead.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Clean Sweep",
+      "description": "GTA Online: Finish a Gang Attack without dying and kill at least 10 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/9d4390c2-7688-44b8-aaa5-ff6fe1828a83.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Decorated",
+      "description": "GTA Online: Earn 30 Platinum Awards.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/36f36a57-e3e7-4c33-9914-b9e462aaa58e.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Stick Up Kid",
+      "description": "GTA Online: Hold up all 20 Stores.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/39749c5e-9981-4547-9166-ba143ce56974.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "Enjoy Your Stay",
+      "description": "GTA Online: Participate in everything Los Santos has to offer.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3f11179e-721f-4b46-bab5-46ebec2ff694.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Crew Cut",
+      "description": "GTA Online: Complete a Job as a member of a Crew.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/df83cb3e-9508-452d-9cf9-e12d049fa182.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Full Refund",
+      "description": "GTA Online: Kill the thief that mugged you.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/66d261cd-37f5-4201-b587-8ece8e044c2f.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Dialling Digits",
+      "description": "GTA Online: Call for a Backup Helicopter for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/5101d345-6515-4b20-9eda-2195adbcddea.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "American Dream",
+      "description": "GTA Online: Own an Apartment, Garage and an Insured Vehicle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/53dfd2f4-20b0-4474-8c11-be1cc87c3ec8.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "A New Perspective",
+      "description": "You played GTA V in first person mode for 15 hours.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/22b4725a-fe3f-446a-b30b-221114625d86.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "Be Prepared",
+      "description": "GTA Online: You completed a Heist Setup mission.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/2c5f9523-c8a5-47f2-bb92-b905158f019f.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 52,
+      "name": "In the Name of Science",
+      "description": "GTA Online: You completed The Humane Labs Raid and Series A Funding as Heist Leader or Crew.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/56f35ca1-784e-4bc2-99e2-da7065538435.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 53,
+      "name": "Dead Presidents",
+      "description": "GTA Online: You completed The Fleeca Job and The Pacific Standard Job as Heist Leader or Crew.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/089c98e8-f8ae-4014-8166-1201f7f2094f.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 54,
+      "name": "Parole Day",
+      "description": "GTA Online: You completed The Prison Break as Heist Leader or Crew.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/21bd824f-c7eb-408b-8ed6-7fc00ab9c371.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 55,
+      "name": "Shot Caller",
+      "description": "GTA Online: Invest your hard earned cash to set up a Heist.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/5b55f68b-feaa-48e0-bae7-b1e40e460099.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 56,
+      "name": "Four Way",
+      "description": "GTA Online: As Heist Leader set the finale cut as 25% across all players.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/a49d5abe-8e78-43aa-ad30-ac1e21c36733.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 57,
+      "name": "Live a Little",
+      "description": "GTA Online: Spend a total of $8,000,000 purchasing vehicles included as part of The Heists Update.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/2fd2bf5d-dac3-48b8-8117-93f9c3b02e15.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 58,
+      "name": "Can't Touch This",
+      "description": "GTA Online: Complete a Heist finale without taking any damage.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/2626a548-4fc2-46a7-96be-73b2ceb0d068.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 59,
+      "name": "Mastermind",
+      "description": "GTA Online: Earn 25 platinum medals across Heist Setups and Finales.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/a4de49db-bdb6-4bd1-93b4-623c64c856f2.png",
+      "dlcGroup": "Grand Theft Auto Online: Heists"
+    },
+    {
+      "trophyId": 60,
+      "name": "Vinewood Visionary",
+      "description": "Create and export a video using the Rockstar Editor or enter Director Mode 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/a9e1a4dc-0eeb-4fa2-9ff3-5a9f60fda39c.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 61,
+      "name": "Majestic",
+      "description": "Create and export 10 videos using the Rockstar Editor or enter Director Mode 10 times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/f562afb6-2620-4d3c-be6b-d4172c3d6eb6.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 62,
+      "name": "Humans of Los Santos",
+      "description": "Unlock all Special Characters and enter Director Mode as an actor from this category.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/d8a79b66-810b-468f-9d5f-19b396db9f6a.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 63,
+      "name": "First Time Director",
+      "description": "Enter Director Mode for the first time as an unlocked actor.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/b1a55eac-82b9-45c8-aaf3-e1646654f340.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 64,
+      "name": "Animal Lover",
+      "description": "Enter Director Mode as an unlocked animal actor for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3399b70a-85c6-44bf-be5f-c699378a5d8c.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 65,
+      "name": "Ensemble Piece",
+      "description": "Unlock all Story Characters and enter Director Mode as an actor from this category.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/878d3a77-39ba-4ff1-9c7b-8efeaddecbde.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 66,
+      "name": "Cult Movie",
+      "description": "Enter Director Mode as Cris Formage.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3a7c420c-5a8e-477b-b082-2af8620215a1.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 67,
+      "name": "Location Scout",
+      "description": "Visit all Locations in Director Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/510a70e0-01a5-407c-920f-974ddf1bc5c9.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 68,
+      "name": "Method Actor",
+      "description": "Enter Director Mode using any of your own GTA Online characters.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/e0acccdc-a817-4d14-9106-0adf8acd47e7.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 69,
+      "name": "Cryptozoologist",
+      "description": "You unlocked all animals for use in Director Mode...  or did you?",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/9ffba69b-d45a-4ea7-93aa-61853af8a331.png",
+      "dlcGroup": "Grand Theft Auto V: Rockstar Editor"
+    },
+    {
+      "trophyId": 70,
+      "name": "Getting Started",
+      "description": "GTA Online: Set up The Doomsday Heist.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/42e7e485-c547-4f9d-878d-f6b2253960d4.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 71,
+      "name": "The Data Breaches",
+      "description": "GTA Online: You completed Act I of The Doomsday Heist as Leader or Crew.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/97d86b5c-b1f4-4c84-91cb-30bd7ddb6dc5.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 72,
+      "name": "The Bogdan Problem",
+      "description": "GTA Online: You completed Act II of The Doomsday Heist as Leader or Crew.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/7f483395-beb7-4fd5-9c65-735b9b4d6e16.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 73,
+      "name": "The Doomsday Scenario",
+      "description": "GTA Online: You completed Act III of The Doomsday Heist as Leader or Crew.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/bc84cae6-bbb9-4a28-9cb3-95f135dbf72a.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 74,
+      "name": "A World Worth Saving",
+      "description": "GTA Online: You completed The Doomsday Heist as Leader or Crew.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/79baf833-7a10-4cc7-9971-2ef77319c122.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 75,
+      "name": "Orbital Obliteration",
+      "description": "GTA Online: Kill another player with the Orbital Cannon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/974b2ee7-668e-4502-89de-fadc6c433ce8.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 76,
+      "name": "Elitist",
+      "description": "GTA Online: Complete all 3 Elite Challenges in The Doomsday Heist.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/1fbc03fe-32c2-4571-bc29-24e42d35e0ab.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    },
+    {
+      "trophyId": 77,
+      "name": "Masterminds",
+      "description": "GTA Online: Complete all 3 Criminal Mastermind challenges in The Doomsday Heist.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21647_00/3b3bb9df-8f39-4d2b-9058-30163a80861c.png",
+      "dlcGroup": "Grand Theft Auto Online: The Doomsday Heist"
+    }
+  ]
+}

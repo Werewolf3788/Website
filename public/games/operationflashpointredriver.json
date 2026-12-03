@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "game": "Operation Flashpoint®: Red River™",
+  "gameId": "operationflashpointredriver",
+  "commId": "NPWR01323_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR01323_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/BE53EBDAC451310A09AD12F565F86F22C6F4AEB5.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Obtain all Trophies in OFP:Red River",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/CF52D81FE7B4CBEB43D131CD2C9C32E8CD42D425.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Rule #1",
+      "description": "Don't get shot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/C8B52357C497634E193AAF7F256222BFC56F1F6B.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Rule #2",
+      "description": "Short, controlled bursts",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/F16AF82BD3FAD1939CA3C6860EFE4596818EBF02.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Rule #3",
+      "description": "You discovered what Knox's Rule #3 is",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/9F4F19B9FBB819C850BB6A5212A08D7005D86812.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Rule #4",
+      "description": "Watch your bullet drop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/6BAF91B4A9DC1B6F609945B93ACE67EA2B545C63.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Rule #5",
+      "description": "Patch your wounds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/C812874D0DD3C794579E55D72312234C9808106F.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Rule #6",
+      "description": "Keep a full mag",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/777AEB3E7A00DE1B9DC6F03A0E876D51F9CBD52C.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Rule #7",
+      "description": "If in doubt, fall back",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/1A3B3CD7F563E5F9F1AF261BB86F4491337B9F10.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Rule #8",
+      "description": "Keep the enemy suppressed",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/604BC71D0B11759070425412752630A44D8CFF4C.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Rule #9",
+      "description": "Orders",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/BC28AE2AE80BB76CB8870C8869896A09057F2533.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Rule #10",
+      "description": "Beware of confined spaces",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/5B4E9FE8920C88C67D3289224EC58A3653DF8006.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Welcome To Gissar",
+      "description": "Complete Welcome To Tajikistan",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/0844F6E53AB9E4AFB7A013C66C153C1D745FF788.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Protection Detail",
+      "description": "Complete Meet The Neighbors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/20C4B6015B1F0CC43CA7CB175861B781CDD3CC6A.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Venomous Bite",
+      "description": "Complete The Human Terrain",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/FA9B2ADD66D6712593E87FE96ECDDFD99BB31185.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Doing It The Hard Way",
+      "description": "Complete Almost Too Easy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/F412827CFDEFF2F74B3A1B0C28AD157154341404.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Work Your Bolt",
+      "description": "Complete The Wrong Way ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/65083EF4211D9328393BA41A372E0D9B1DB67BEF.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Devils At The Crossroad",
+      "description": "Complete Careful What You Wish For...",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/93DF867C991FBAB747185032EECC6E076867385F.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Alamo, Vahdat",
+      "description": "Complete Line In The Sand ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/ABBCA05B809FB4F445861B1AE11394B85D25FA07.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Keeping It Simple",
+      "description": "Complete 1st & 10, Let’s Do It Again",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/F911B099523C40C48DCBBFA4770211C0E7173A62.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Freeing The Eagles",
+      "description": "Complete Vantage Point",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/B865F057DBC649D2E4243550EB5A47E2A1E547EC.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Shock And Ore",
+      "description": "Complete End Of The Beginning",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/2D8B0F521740AC7134A1E4C218042E22036EEFD8.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Sweeper",
+      "description": "Complete one of the Combat Sweep FTE maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/CBFB4C9F14C55AF0A8B15E321F1C5BC6862FFB6A.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Defender",
+      "description": "Complete one of the Last Stand FTE maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/FA181300F2FEA0CAB5A0BB5C08DF7DE6472A1D06.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Rescuer",
+      "description": "Complete one of the CSAR FTE maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/ED560DBB792C51BAFDDDBB26DD5B129E060535B5.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Protector",
+      "description": "Complete one of the Rolling Thunder FTE maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/9258BAF5A5BCB2102D88110251A6E68D885E0709.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Peacekeeper",
+      "description": "Complete and survive a Combat Sweep mission having killed all enemies and destroyed all caches",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/20BD990FFCF96C8A3DAEE81868D277549A17C2D6.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Get To The Chopper!",
+      "description": "Complete a Last Stand mission to stage 4, wave 4 and escape alive",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/C7AFA84D0B49F4E51ABEF4810FD93409E199AAA8.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Package Delivered",
+      "description": "Complete and survive a CSAR mission, rescuing both pilots",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/3F1F330D7EEB537AF552F6189C964543B3CFC4B4.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Thunder Run",
+      "description": "Complete and survive a Rolling Thunder mission with the entire convoy surviving",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/E0EB79C2990BBAC1B45DDFD0E194335D61D3B531.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Operation Enduring Shield",
+      "description": "Complete Act 1 of the campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/35F8FA4F273F51BB36941600D166339E45D3AD07.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Operation Unbroken Resistance",
+      "description": "Complete Act 2 of the campaign",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/830605F4F56E52E7BD5709E363028D1F152F904D.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Operation Dragon Slayer",
+      "description": "Complete Act 3 of the campaign",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/DAA520C986F4EA25B448D5274697EF96EE2A28EA.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Hardened",
+      "description": "Max out one core soldier skill",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/74AC03092811F6A91D58CBA2D6EDEB624244B7B7.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Veteran",
+      "description": "Max out three core soldier skills",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/4355E76D080AA8784BC608A658445DECDF3B7016.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Lifer",
+      "description": "Max out all core soldier skills",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/8353BF5834E5EB0FC669EC4519A0853E560C206B.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Outlaw 2's Brave",
+      "description": "Obtain the highest level for one character class",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/A705B8B78B733A77DA404158267B42F6968E48B2.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Outlaw 2's Finest",
+      "description": "Obtain the highest level for two character classes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/A82118723FD46002980A82EDA756FE734633D576.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Outlaw 2's Hero",
+      "description": "Obtain the highest level for all character classes",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/7E88DDD2B3105A26D5C5699D2DA72D788EB7533F.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "With A Little Help",
+      "description": "Play Red River with three other friends",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/6154C66E3BA02E486A6657BDE7C8E9690C16A41D.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Catch This!",
+      "description": "Destroy an enemy vehicle with the FGM-148 Anti Tank Weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/EB0D651F8C2E647C396F192F4D5F17479CB837DD.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Buzz Kill",
+      "description": "Destroy an enemy aircraft with an anti aircraft weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/02A301D597FB1B47573BA7CFB1B3003AEA35F47F.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Driver's Ed",
+      "description": "Drive a humvee",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/49F0712343A5059FDCC75E796A4559C2DCFE1305.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Danger Close",
+      "description": "Call in Combat Support within 300m of your location",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/429B775F562AF470BE915F5252897483DC90B0BA.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Pride Of Balletto",
+      "description": "Complete a mission as the Auto Rifleman",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/856A2BF60B56D1875EBB1C73F5FCC140693CF4E6.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Pride Of Kirby",
+      "description": "Complete a mission as the Rifleman",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/B6798CFA4730F4EB0AB0D51ADBFC3DCBC1C7D14B.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Pride Of Soto",
+      "description": "Complete a mission as the Scout",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/6044F75B6E4E101FA801A4C28F4E670A1E1A8146.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Pride Of Taylor",
+      "description": "Complete a mission as the Grenadier",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/296ACDFED328D0B15A78B22BECEBA5AAEEA1DD06.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Weaponsmith",
+      "description": "Customize a weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/E03072B5EA2D44D2AA03845584E33E2FA385E2FE.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Of The People, For The People",
+      "description": "Pick up an enemy AK",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/CE76C72763191EC2A59EDD00A18E8A7DB00B989D.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Old Enemies Die Hard",
+      "description": "Kill your first PLA soldier in Red River campaign",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/A074B160D29BDAF37E8772E147BCBAAFBDDCB7F3.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "VOD Master",
+      "description": "Obtain a Gold rating on all VOD FTE Maps",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/35677E0D1D1DD821C806EAAD3430F6EACE39E832.PNG",
+      "dlcGroup": "Valley Of Death"
+    },
+    {
+      "trophyId": 51,
+      "name": "Unstoppable",
+      "description": "Complete a VOD Rolling Thunder map without the convoy ever stopping",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/6BC1F0E86283E99514DFA8B197909E018BDCB60C.PNG",
+      "dlcGroup": "Valley Of Death"
+    },
+    {
+      "trophyId": 52,
+      "name": "Millionaires' Club",
+      "description": "Complete a VOD Last Stand map with over 1 million points",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/FB3BFAF24F52060CEAB8B8CC5FC2526A05409E70.PNG",
+      "dlcGroup": "Valley Of Death"
+    },
+    {
+      "trophyId": 53,
+      "name": "More Speed, Less Haste",
+      "description": "Find the pilots & destroy the chopper in under 5 minutes on a VOD CSAR map",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/FE1076B4913A65BA1A29BC371BC3B4D3705EC468.PNG",
+      "dlcGroup": "Valley Of Death"
+    },
+    {
+      "trophyId": 54,
+      "name": "Lethal Modelling Clay",
+      "description": "Destroy an enemy tank with C4 on any of the VOD maps",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01323_00_0093648F9B743EE4CDF69D1B4DE2E236AF94A70678/4222AF88D73E9AE78A90F1B63D0DDF01994989DB.PNG",
+      "dlcGroup": "Valley Of Death"
+    }
+  ]
+}

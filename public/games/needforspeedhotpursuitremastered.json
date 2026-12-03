@@ -1,0 +1,507 @@
+{
+  "schema_version": 1,
+  "game": "Need for Speed™ Hot Pursuit Remastered",
+  "gameId": "needforspeedhotpursuitremastered",
+  "commId": "NPWR21229_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21229_00",
+      "titleId": "CUSA23264_00",
+      "conceptId": 10000781
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202209/2916/rqxVOS10A7YYdpHE2LwYgbAU.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "NFS Hot Pursuit Elite",
+      "description": "Awarded for successfully collecting all Need for Speed™ Hot Pursuit Remastered trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/A1554758F386F9A34575D3535F41E80F69777BA5.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Settling the Score",
+      "description": "Select a Friend Autolog Recommendation and beat it",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/5DBCBC2C5C010A3ACE4C2BE436EB64CF38016F16.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Tour de Seacrest",
+      "description": "Complete the race \"Seacrest Tour\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/6A6129C6BC929C0DE8221AE0D9D6E0B24C645912.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Gotcha!",
+      "description": "Bust a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/DBE1E9169B46C7CFFC2732E9745ED469727AC6CD.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Officer",
+      "description": "Reach rank (3) Officer as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/9382DB3D61341660A0970EB20648E50F152174C1.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Patrolman",
+      "description": "Reach rank (5) Patrolman as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/8F544949840D5C0CF5DC5F5F770552D0B387FC0B.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Trooper",
+      "description": "Reach rank (8) Trooper as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/80FC701F456079198AAD3507884E421AD68A74DA.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Sergeant",
+      "description": "Reach rank (11) Sergeant as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/CD7690A036755E265032ED6380F5C87555F560FB.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Lieutenant",
+      "description": "Reach rank (14) Lieutenant as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/2215A055342A8AAFC6083739C822234111B2370F.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Undercover",
+      "description": "Reach rank (17) Undercover as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/ADDEE97A2E4C12813EE74B221F1639E32A656977.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Captain",
+      "description": "Reach rank (18) Captain as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/0B782BB592ED69FEB6049377C9C3734391EBD737.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Pursuit Agent",
+      "description": "Reach rank (19) Pursuit Agent as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/CD3359445DA092DEC2377272BAA321C43AA7D97B.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Ultimate Enforcer",
+      "description": "Reach rank (20) Ultimate Enforcer as a Cop",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/C966600C0D45D5B789DEFBEDF4705C4ADBD71437.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "True Blue",
+      "description": "Earn a Distinction in every single-player Cop event",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/2225C7D74014036DEC8B3E97B4E3110897D19FAD.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Chase",
+      "description": "Play 10 Online Hot Pursuits as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/90C17EAC080EA911258BD4D90297E0B7534BCF94.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Bounty Hunter",
+      "description": "Play 10 Online Interceptors as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/7A51946D10C52F8E2BF476B5504C831167EBFEC7.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Vengeance is Mine",
+      "description": "Wreck a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/CA381CC074F7121CF403F54479760327594F4353.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Suspect",
+      "description": "Reach wanted level (2) Suspect as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/A60EFB44B8271B2122E8D86EB1C4718E6CFA3573.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Target",
+      "description": "Reach wanted level (4) Target as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/A966548A135C18243AEF43AD587F9D4AB933385C.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Felon",
+      "description": "Reach wanted level (6) Felon as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/8E5F7AF1593690984BCF61D94506D61C53BB204D.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Offender",
+      "description": "Reach wanted level (8) Offender as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/D0FEA3268A6F78A54E99F5BCE427F0BA40B435D8.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Outlaw",
+      "description": "Reach wanted level (11) Outlaw as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/D3C16F6256D2CE7BAF3C524E8138B516996C91D2.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Wanted",
+      "description": "Reach wanted level (14) Wanted as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/42FF6BAEEB72C3716491FA6C60007630B2F4037C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Fugitive",
+      "description": "Reach wanted level (17) Fugitive as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/C92916918C8872B498398DE5A3AB661BF9644437.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Notorious",
+      "description": "Reach wanted level (19) Notorious as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/60432D2B1E4269977B81891F0940236652972286.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Most Wanted",
+      "description": "Reach wanted level (20) Most Wanted as a Racer",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/0F00C2B4001F975E1F4A191F07E4C4C29A5B178B.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Golddigger",
+      "description": "Earn a Gold Medal in every single-player Racer event",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/BE9B41334D476CD98E86497A8DA08B282F035976.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Festival of Speed",
+      "description": "Play 10 Online Races",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/D6C8B077AD93274CCB1450089BDCD455940728A2.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Race",
+      "description": "Play 10 Online Hot Pursuits as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/2BF097A8972C48F4A0450DB48056483D9ACA2140.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Escapologist",
+      "description": "Play 10 Online Interceptors as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/ADD555894FC3FBF246B62B2D5C45A780BA5349E5.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Burnout",
+      "description": "Fill the Nitrous bar then use it all in one go without hitting anything",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/2EE86B99E3F7C9C5607F1A387B528A71645E1811.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Wall of Steel",
+      "description": "Deploy a Road Block which then gets hit by a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/81B67E675DF981B427587DC6D4BFC22F2AF560AE.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Shock to the System",
+      "description": "Get a hit with an EMP",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/3E5E06EAB191771581DA0309472B72A53D423CC3.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Hit Confirmed",
+      "description": "Get a hit with a Spike Strip",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/CFC2E9ADFFFD557A9B1667CE8820618548B1623F.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Aerial Assistance",
+      "description": "Call in a Helicopter which then hits a Racer with a Spike Strip",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/E6D0984869025D040E0DDFC9381C374EE187E428.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Denied",
+      "description": "First Jammer use that affects a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/4ECDFFD28A17993FDB5A48A5696B4C259CC0F655.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "In the Zone",
+      "description": "Use a full Turbo without hitting anything",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/C4F7599CD5C4A01B885E855508E7691ECE9110B8.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Power Spike",
+      "description": "Spike strip a car that is targeting you with an EMP",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/893CCBEB6BFF8162619CDBC58D3008C06325E78A.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Eye of the Needle",
+      "description": "As a Racer, drive through an undamaged Road Block without hitting it",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/E606EC36927E426DC4C94BF089F5E91AA4C526B4.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Imprezive",
+      "description": "Accumulate 2,000 yds of drift in a single event using the Subaru Impreza WRX STI",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/44BB04563AA36D32F6A3A977A50EE376E235AF2D.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Flight of the Bumblebee",
+      "description": "Win the 'Muscle Reflex' race in a Bee Yellow Chevrolet Camaro SS",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/F002273A1AABC30DF29A0C29B8A3CAE4B0048E7A.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Shaken, Not Stirred",
+      "description": "Win any Hot Pursuit in an Aston Martin",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/302B8B001373DAEC95C9FAA2FCEE588527AB2BDD.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Wet in the Vette",
+      "description": "Drive any Corvette in the wet",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/0721E36A6167D4782265BD7151514EA8B1E34E33.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Godzilla",
+      "description": "Get any medal in 'Run to the Hills' driving the Nissan GT-R SpecV without using any weapons",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/951659D7C72DF12FA5E30A43A94D3E2A1BA5E133.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Iron Man",
+      "description": "Get Distinction in a Hot Pursuit, Interceptor and Rapid Response using the Audi R8",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/97DDCF9E1975BF1279D072B8C362EA5428FA1833.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Electrically Charged",
+      "description": "Bust the 918 Spyder using an EMP in 'Porsche Patrol'",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/2BC1A355D70458BB40F2987872E7DADD058C2E6F.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Snakebite in Black",
+      "description": "Spike a cop while driving a Black Dodge Viper SRT10 ACR or Ford Shelby GT500 Supersnake",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/9C929084C222DADB2ABE19379F74277C11D47417.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Fender Bender",
+      "description": "Wreck 5 cops in the GUMPERT apollo s",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/BC81BF0621D520BD908E8E8A639DBB04926A0C54.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 48,
+      "name": "Biteback",
+      "description": "Beat a friends recommendation in the Bugatti Veyron 16.4 Super Sport",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/BBD7C9A40E1F2DC7304DEE80BDB795B20AE8378A.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 49,
+      "name": "Blast Off",
+      "description": "Complete 5 online races in the GUMPERT apollo s",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/F987B7B461A4C380D85A8296B79F2449B51274A9.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 50,
+      "name": "Slip and Slide",
+      "description": "Do a 1000 yard (915 metres) drift in the Porsche 911 GT2 RS",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/99B11DBF9D2A37856B23BE631A43B68322B91255.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 51,
+      "name": "Land Speed Record",
+      "description": "Hold the Bugatti Veyron 16.4 Super Sport at top speed for 2 seconds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/DADBE954E5345F971C24015AE5EAED6FFB50B85F.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 52,
+      "name": "Moon Shot",
+      "description": "Bust a racer in the GUMPERT apollo s Interceptor at night, online or offline",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/FDEEB701A1E2B4FE0EFBBD04FAF73B0C557283C1.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 53,
+      "name": "Sting in the Tail",
+      "description": "Get 5 spike strip hits with the Porsche 911 GT2 RS Interceptor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/208182A68E73E7E7084B67E8E6D31C37DA44154B.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 54,
+      "name": "Hotshot",
+      "description": "Win an Online and an Offline Interceptor event in the Bugatti Veyron 16.4 Super Sport Interceptor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/A8FC7791A893EE0D5EDC1338BD6B37F3ADB61E63.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 55,
+      "name": "Untouchable",
+      "description": "Get gold in all the Super Sports Racer events",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/93A53C005C7502C91E8B7D0CA8E85D93627C45FB.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 56,
+      "name": "Swift Justice",
+      "description": "Get distinction in all the Super Sports Cop events",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/7A416055BF16059DB14A740FCD65C0B6D1AC1661.PNG",
+      "dlcGroup": "Super Sports Pack"
+    },
+    {
+      "trophyId": 57,
+      "name": "Top of the Range",
+      "description": "Win an online event in the Porsche 911 Turbo",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/AE6DACECD2BF07B1235F8F56D975D5A3301AB544.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 58,
+      "name": "Offroad Innovation",
+      "description": "Drive for a mile (1.6 kilometres) on shortcuts in a race and win it in the Porsche 959",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/F92E8086B42E0C10B19731CDAEE79B0C7CE26F0E.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 59,
+      "name": "Street of Dreams",
+      "description": "Drive the Porsche 911 Speedster for 20 miles (32.1 kilometres)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/EB6E3D00C9A70D901CCDD9EC90482B5A0F973EFC.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 60,
+      "name": "The Diablo You Know",
+      "description": "Reach top speed in a Lamborghini Diablo on a coastal road",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/87743FAD34CA1366581F4A7A4287B6436996CDE9.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 61,
+      "name": "Flame Grilled",
+      "description": "Use a full bar of nitrous in one go in the Lamborghini Sesto Elemento",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/3E5E63A82B1FEA40D1E0268E6C37F067BEF38620.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 62,
+      "name": "Rubbing is Racing",
+      "description": "Take down another racer in Arms Race",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/C5C2400559304FD42503BB2C1EE95F1F878E8366.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 63,
+      "name": "Chase the Ace",
+      "description": "Play 5 games of Most Wanted as a Cop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/A03BE7A6861B887736AB98BEC3B9D075C7C290A1.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 64,
+      "name": "Priority Target",
+      "description": "Play 5 games of Most Wanted as a Racer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/0793F2275FAF236B8E18595FDFEF61DF8ABDDF73.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 65,
+      "name": "The Porsche Principle",
+      "description": "Get Gold or Distinction in all Porsche Pack events",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/60065FCA298B0FB4B01F11466E4C4ABCCE8B9F98.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    },
+    {
+      "trophyId": 66,
+      "name": "Masterpieces",
+      "description": "Get Gold or Distinction in all Lamborghini Pack events",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR21229_00_00327AEE49464F2E22937420C56FF77D444AD90135/E70FFE7C474AEDE7674D96345B283990DF9AB1F2.PNG",
+      "dlcGroup": "Porsche vs Lamborghini Pack"
+    }
+  ]
+}

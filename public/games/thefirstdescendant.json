@@ -1,0 +1,193 @@
+{
+  "schema_version": 1,
+  "game": "The First Descendant",
+  "gameId": "thefirstdescendant",
+  "commId": "NPWR37258_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR37258_00",
+      "titleId": "PPSA13465_00",
+      "conceptId": 10005318
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202608/2007/e1261f08c8722cadb4f52177b1de3ad1b558d1a47ca54ee7.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The True Descendant",
+      "description": "Obtain every trophy in The First Descendant",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/63398277-965a-4c19-b9dd-0f5313a6a737.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Ready to Move On?",
+      "description": "Complete Retrieve the Ironheart operation and return to Albion",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/496aad3a-93eb-4df8-bd52-d914c7663846.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "First Sweep Operation",
+      "description": "Complete all available missions and Descendant duties in Kingston",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/95641086-ccdb-490a-87ce-12829a94edb0.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Hope Within the Dust",
+      "description": "Complete all available missions and Descendant duties in The Sterile Land",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/78c69e27-6c14-4502-8271-537769e5eac1.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Knock, Knock! Who is it?",
+      "description": "Complete all available missions and Descendant duties in Vespers",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/3d219412-0704-4ed4-bb81-f4c03a54f511.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Pre-emptive Strike for the Future",
+      "description": "Complete a Void Intercept Battle for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/b71e6911-6000-4a13-a4d9-48715e11049e.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "I Can See the Future of the Colossi",
+      "description": "Complete 10 Void Intercept Battles",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/83c5f33a-1069-4db7-8caf-3f6c7a1555af.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Power! O, Infinite Power!",
+      "description": "Reach Mastery Rank Level 10",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/15541017-ab70-46f3-b7f6-644e05b33b72.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Is This How You Insert it?",
+      "description": "Equip a module for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/cc5e95ca-7d8d-47d3-b973-bf406c604513.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "This Is Great, Sevenfold",
+      "description": "Enhance any module to +7",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/a3788684-9f45-42aa-8a72-40db619d55ed.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "And Combining, to Boot",
+      "description": "Combine modules 7 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/9d3e877d-a95e-47d7-be79-c2c72de8ca30.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Execute Order 77",
+      "description": "Dismantle modules 77 times",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/bc8df779-8581-4714-a2fa-853f825da007.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Slot Maketh Module",
+      "description": "Assign module socket types 10 times",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/1459a9f7-4a74-4f90-84e4-88b261a277fa.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Place for Something Special",
+      "description": "Expand the module capacity of a weapon that uses Special Rounds",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/cd1ae022-44e5-41db-88d5-d5266faf46f8.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Modules Maketh Descendant",
+      "description": "Expand a Descendant's Module Capacity",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/a64d4f1e-1396-4607-a388-d6e0c53c32b7.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Ready, Extract, Complete",
+      "description": "Level up a weapon through Weapon Transmission",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/bba2cb37-4de6-4ff6-954f-d94564dee147.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Growing Possibility",
+      "description": "Enhance a weapon's Unique Ability for the first time",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/dd8e9ac4-d5e7-407b-80a3-48f3aa3d5129.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Out of Weapons",
+      "description": "Dismantle weapons 50 times",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/68f58452-6f3f-4e2e-a838-569b9e231396.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "This Reaction's a First",
+      "description": "Enhance a Reactor for the first time",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/d376ca8b-290b-4b3b-9a7f-abbdad08fb34.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "The Sensible Life of Research",
+      "description": "Complete research for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/5b3a8388-351e-4d83-a0e7-e704dcfc15ea.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "No Hope for the Vulgus",
+      "description": "Obtain an Ultimate tier weapon",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/c5bece43-681c-461d-83a1-ac68bc786295.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Descendants, Assemble",
+      "description": "Own 5 Descendants",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/6e609e55-b8eb-4e76-9448-72ff040740a7.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "What Was Always Expected",
+      "description": "Reach Level 40 with any Descendant",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/68832bfa-0621-422c-b67b-10c445964ce7.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Special Operation Task Squad",
+      "description": "Clear up to Wave 7 in the Kingston Albion Resource Defense mission",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/1eb0b661-2f9d-43b8-a19c-36609c0b5c00.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Good Things Happen Twice",
+      "description": "Successfully remove Colossi parts 2 times (excluding Retrieve the Ironheart operation)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR37258_00/e833043d-ef95-40e4-bfe3-a9839c494644.png"
+    }
+  ]
+}

@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "game": "ELEX",
+  "gameId": "elex",
+  "commId": "NPWR12568_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR12568_00",
+      "titleId": "CUSA04317_00",
+      "conceptId": 217046
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA04462_00/3/i_cd9d2dbb74d69da2157464ec5803ddacdddf55bb5d5d3382e591f25b10b33214/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Unlocked all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/687D298B08EB1799660D31E15A20AD6690FB9A73.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Survival",
+      "description": "Completed - Survive.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/18E34F256BF8E8405E38D5068CB79E1D25B6DAB3.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Butcher",
+      "description": "Killed 50 people",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/185CC350D4A7EC44928EF1E5D46C48FC27AC7AD4.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Safecracker",
+      "description": "Cracked 50 safes.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/8923F71DF81095E9FC8FDEEF96B7909F56BE0A35.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Pilferer",
+      "description": "50 successful pickpockets.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/DE844000E39CB4A123480306CD6562797EA7CE7C.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Calaan",
+      "description": "Calaan discovered.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/AE68807F980FA7DF7F4A324CDC9EDDDBDBF678A2.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Atombouncer",
+      "description": "Teleported 20 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/1C4241D96541E7421E79C897D445BA139EAD6CEB.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Fencing master",
+      "description": "Completed - Stolen Equipment.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/2C163C6E8B1266DC8FF3AA98D0FFF51168525AA4.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Leader",
+      "description": "Completed - Origin - The Power of the Center.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/D975A1EFB30EFEF3E55468429888507A7565CEF0.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Earner",
+      "description": "Completed - Tramp Confederacy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/09BE40ED324BC03C18114C5FC87DB8F421E89FC8.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Detective",
+      "description": "Completed - Decaying Powers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/93B060F229D56F4406A07A253452E63D1232FB2A.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Flashback",
+      "description": "Completed - Chaos of Emotions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/9F869997ED3A3D7F69708E3980A51439E96AAE87.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Cultivator",
+      "description": "Joined the Berserkers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/54B6991F119BC0E267D6F61FF3F2CC2CD297590A.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Acolyte",
+      "description": "Joined the Clerics.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/2D5D5D2C3DD1B42FE19CC3FBBD16B524D89D43AD.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Runner",
+      "description": "Joined the Outlaws.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/7F2A3CA59C0752442CDE31F3D90FCA119226229A.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Prepared",
+      "description": "Completed - Zardom's Battle Plan.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/49B2999ADA31501FFFE868AF1440A9E5AA220FAA.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Romantic",
+      "description": "Started a relationship.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/320070D8855F407355ED8E376988D25DCF713086.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Sewer Rat",
+      "description": "Completed - The Claws.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/22803AECDB4E586D099AF50619D3EE3D1C30042A.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Turned the World Upside Down",
+      "description": "Completed - Old Obligations.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/3F801BB709D430AB5862A3B7144D13C3E196D695.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Thicker than Water",
+      "description": "Completed - Showdown with Kallax.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/BEF4E19A97F0339684E3820DC6766CBD7A59558E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Balance of Power",
+      "description": "Sealed the fate of Abessa City.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/4FADED75A954A3AB163194E59174EF030FEE1E12.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "The Third Way",
+      "description": "Fed Mana to the Hybrid.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/43B9E7F26CBA516410A7A1608B5A07D8628B267F.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Pure Rebel",
+      "description": "Sided against the Hybrid.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/6D87C86872051EA1A090F707D7C6F0B76D28B515.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Beast of Xacor",
+      "description": "Served the Hybrid.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/826E376C52FFF0089AD57BC6264A58E4187D1852.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Careerist",
+      "description": "Completed 300 missions.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/DDB642F22968DBE29DCE849635ADA580D47E7B2B.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Fightmaster",
+      "description": "Learned all fighting skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/D42ACD2251A1CB7B516AD37BFC4D2CA409CF2424.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Natural Survivor",
+      "description": "Learned all survival skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/87ADAFDABC3FC63CBB657EC7EE8399A8EB9D95FA.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Flexible Friend",
+      "description": "Learned all dexterity skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/825B82FE56E00AAC9E743B020BDAE4CEC67A1F68.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Hero",
+      "description": "Learned all character skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/0BA8D8E0EDBA8823454EE32E6F1DE249513E4F47.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Nature Lover",
+      "description": "Learned all Berserker skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/5CF547DDA37A16892D9490BC03ADB50F95BC76CA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Master Criminal",
+      "description": "Learned all Outlaw skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/781C6DB14CCFF59D539E3DC9D0BF14F2D868E86B.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Beacon of Faith",
+      "description": "Learned all Cleric skills.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/D44B94B282B58395B04454C434F47D1E48DFD3D6.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Luminary",
+      "description": "Reached level 20.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/D5E6117B57790019979B847639EE0C21A34954CF.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Pack Leader",
+      "description": "5 companions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/92CECE90AE36BDA9B8F8405151A6B01DD033CFC8.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Splattermaster",
+      "description": "Fallen to death 20 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/CFB093781864CF5135E31B6380268133517C5836.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Tinkerer",
+      "description": "Modified weapons 20 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/4EF208E9879908F8979EA37CFEE9316D7625BDFF.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Locksmith",
+      "description": "Picked 100 locks.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/0B3CC76F18420997AE5884079A622659CAEE3C96.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Honorary Citizen",
+      "description": "Played 80 hours of Elex.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/51C3C079D9FFA47832FE5933F07816211D6A581B.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "The Big G",
+      "description": "Earned 1000 Elex shards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/86561110DB8A22021D87DA1E99407D7256B0C51B.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Shard hoarder",
+      "description": "Earned 10,000 Elex shards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/2DFF5B9859873E33DF8DB980B56BBEE53A9C742E.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Big Earner",
+      "description": "Earned 100,000 Elex shards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/11F2972F340181805BF697335211C76E0E154635.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Up and Away",
+      "description": "First jet pack flight.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/DBCE2D131001CBEB468DAC6141C33687B47ECB48.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Picture Album",
+      "description": "Collected all 20 paintings.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/D13CB8BE5497581359A4854D78BDA31EE9883A36.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Human",
+      "description": "Cold is 10 or lower.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/589304D7257901B0E5EE9CA7E56460B61D57AC09.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Coldhearted",
+      "description": "Cold value has reached 90.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/1BA5ABC4AB505841146D04E60C660AEF162FFBFD.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Hunter",
+      "description": "Killed 20 monsters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/7D551223AF4A19E87612882F66450BB8FC350A57.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Slayer",
+      "description": "Killed 300 monsters.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/374780A2CC419DD9C9D4700141AAD8AC336972D9.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Big Game Hunter",
+      "description": "Killed 1000 monsters.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/9A22E0F7873A25C215A17E1CE1B7811BBB359916.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Friend or Foe",
+      "description": "Killed 20 Albs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/58C8984979AC14F699BCDE08166AF77816E389BA.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Thief taker",
+      "description": "Killed 20 bandits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/F1A24C9791859E9E178C02BD19ADE9BAA8E4A350.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Visionary",
+      "description": "Completed ELEX.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12568_00_00DFD2E43AD9B1502F408F70E1660BB5D53A70B0EE/0065A853E76B645B66CA6E7A2A851194FE5C84BE.PNG"
+    }
+  ]
+}

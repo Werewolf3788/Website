@@ -1,0 +1,959 @@
+{
+  "schema_version": 1,
+  "game": "Pinball Arcade",
+  "gameId": "pinballarcade",
+  "commId": "NPWR05356_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR05356_00",
+      "titleId": "CUSA00081_00",
+      "conceptId": 203447
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00105_00/3/i_336825f34bc62a0281991cfda6f99e773fd523e5e894438602939b44ebacb0fd/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Tales High 5",
+      "description": "Achieve a top 5 local high score on Tales of the Arabian Nights®",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D3D96550453350BE7CEC9B71CC8222FCFB84A563.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Tales Master",
+      "description": "Complete the Standard Goals on Tales of the Arabian Nights®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/26F9BAAE2948EB2B8201D41E6C08EAC97323C130.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Tales Wizard",
+      "description": "Complete the Wizard Goals on Tales of the Arabian Nights®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/335DB1A1C51FAE6DFC7F6514AFBA1EB7C810E868.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Ripley's High 5",
+      "description": "Achieve a top 5 local high score on Ripley’s Believe it or Not!®",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/296798A28146CAC4CACD4EE6DF11B13857B35E15.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 4,
+      "name": "Ripley's Master",
+      "description": "Complete the Standard Goals on Ripley’s Believe it or Not!®",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/B6B1571D41EE04568D82A78B0F4729187F55ADAF.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 5,
+      "name": "Ripley's Wizard",
+      "description": "Complete the Wizard Goals on Ripley’s Believe it or Not!®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/15C0A05D9A4D99AB1766C41A6D0BF93F2C6D8FD3.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 6,
+      "name": "Theatre High 5",
+      "description": "Achieve a top 5 local high score on Theatre of Magic®",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/26531B6BE3F31A8C07D41BA249703AE1A27EB7A2.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 7,
+      "name": "Theatre Master",
+      "description": "Complete the Standard Goals on Theatre of Magic®",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/700CEE16C03E3DC9FB27677FE1CB68AD42AF0C0F.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 8,
+      "name": "Theatre Wizard",
+      "description": "Complete the Wizard Goals on Theatre of Magic® ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/DF0EE00997D13A255AE91DB63D79653D2714756A.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 9,
+      "name": "Black Hole High 5",
+      "description": "Achieve a top 5 local high score on Black Hole™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/9E7243A16F0CA63634AA54D0E12BD5C742B1A3E2.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 10,
+      "name": "Black Hole Master",
+      "description": "Complete the Standard Goals on Black Hole™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/982CEA865F03E7A46776BF6783DBACE60C2A7E87.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 11,
+      "name": "Black Hole Wizard",
+      "description": "Complete the Wizard Goals on Black Hole™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/64A35DF2BC3FCAC1AF997898B3AA08A2F7AC7083.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 0"
+    },
+    {
+      "trophyId": 12,
+      "name": "Bride High 5",
+      "description": "Achieve a top 5 local high score on The Machine: Bride of Pin•Bot™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/355D194A4F0744C6DA273E1F43CF55724696A310.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 1"
+    },
+    {
+      "trophyId": 13,
+      "name": "Bride Master",
+      "description": "Complete the Standard Goals on The Machine: Bride of Pin•Bot™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/6145A84EB6B7542E8FC783DE61CB5D7DB619CE99.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 1"
+    },
+    {
+      "trophyId": 14,
+      "name": "Bride Wizard",
+      "description": "Complete the Wizard Goals on The Machine: Bride of Pin•Bot™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/53E61B8ECC2355E9CD64D99EED9F1953B495090B.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 1"
+    },
+    {
+      "trophyId": 15,
+      "name": "Medieval High 5",
+      "description": "Achieve a top 5 local high score on Medieval Madness™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/DC37661CF82A3B05E3E97E04DF48DE0FB378933F.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 1"
+    },
+    {
+      "trophyId": 16,
+      "name": "Medieval Master",
+      "description": "Complete the Standard Goals on Medieval Madness™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/4B9140C4579089852979DC99D484F7978955BF6F.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 1"
+    },
+    {
+      "trophyId": 17,
+      "name": "Medieval Wizard",
+      "description": "Complete the Wizard Goals on Medieval Madness™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/AD26DA605791B00B4E0713488B6CC6B097178CC8.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 1"
+    },
+    {
+      "trophyId": 18,
+      "name": "Cirqus High 5",
+      "description": "Achieve a top 5 local high score on Cirqus Voltaire™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/814566F063284707C584ECAF56B5ACA0AE475942.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 2"
+    },
+    {
+      "trophyId": 19,
+      "name": "Cirqus Master",
+      "description": "Complete the Standard Goals on Cirqus Voltaire™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/3A240926C87DE7A6373B325E3E863FBFCABE4ECF.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 2"
+    },
+    {
+      "trophyId": 20,
+      "name": "Cirqus Wizard",
+      "description": "Complete the Wizard Goals on Cirqus Voltaire™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/C44ED05760569B126B26323E38F2C179420B7E17.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 2"
+    },
+    {
+      "trophyId": 21,
+      "name": "Funhouse High 5",
+      "description": "Achieve a top 5 local high score on Funhouse™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/34EE09F992275C29F01595688A5882F44AA2F64F.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 2"
+    },
+    {
+      "trophyId": 22,
+      "name": "Funhouse Master",
+      "description": "Complete the Standard Goals on Funhouse™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D6926F178454ACB83118510D62F68F32FF6EC501.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 2"
+    },
+    {
+      "trophyId": 23,
+      "name": "Funhouse Wizard",
+      "description": "Complete the Wizard Goals on Funhouse™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/10DD0820E87F9B4FC5D3FA340F419F1E3777962F.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 2"
+    },
+    {
+      "trophyId": 24,
+      "name": "Gorgar High 5",
+      "description": "Achieve a top 5 local high score on Gorgar™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/77B6D54A50606646431144973F9C615C0E9856D2.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 3"
+    },
+    {
+      "trophyId": 25,
+      "name": "Gorgar Master",
+      "description": "Complete the Standard Goals on Gorgar™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/86DE07FB17769CAACED613F095D2A90E460B622C.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 3"
+    },
+    {
+      "trophyId": 26,
+      "name": "Gorgar Wizard",
+      "description": "Complete the Wizard Goals on Gorgar™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/3BF13A41098A7B8EB617B5B94293C8FB500A7157.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 3"
+    },
+    {
+      "trophyId": 27,
+      "name": "Monster Bash High 5",
+      "description": "Achieve a top 5 local high score on Monster Bash™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/AC073B62A2E49BE9BB64EBD8ECA719E994F893CC.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 3"
+    },
+    {
+      "trophyId": 28,
+      "name": "Monster Bash Master",
+      "description": "Complete the Standard Goals on Monster Bash™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/14AB68CB0A06D0E9F868F76E606CAC2B7A689016.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 3"
+    },
+    {
+      "trophyId": 29,
+      "name": "Monster Bash Wizard",
+      "description": "Complete the Wizard Goals on Monster Bash™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/CFCF5353A3E1054D2C4A47034C06AA37E3511FC6.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 3"
+    },
+    {
+      "trophyId": 30,
+      "name": "Creature High 5",
+      "description": "Achieve a top 5 local high score on Creature from the Black Lagoon™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/3EA8C36BEFEF9F152747CD728E7E9DBDBEB7434E.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 4"
+    },
+    {
+      "trophyId": 31,
+      "name": "Creature Master",
+      "description": "Complete the Standard Goals on Creature from the Black Lagoon™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/37CED62E0DEF19AC789949FA8FE2D2E2D4B5A339.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 4"
+    },
+    {
+      "trophyId": 32,
+      "name": "Creature Wizard",
+      "description": "Complete the Wizard Goals on Creature from the Black Lagoon™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/9A16160D82BBBF52E8376D345633DE0864C358A9.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 4"
+    },
+    {
+      "trophyId": 33,
+      "name": "Knight High 5",
+      "description": "Achieve a top 5 local high score on Black Knight™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/04C2B8BBD3857C7769C234EE67D0BCB92F0CE836.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 4"
+    },
+    {
+      "trophyId": 34,
+      "name": "Knight Master",
+      "description": "Complete the Standard Goals on Black Knight™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D10C9B63435C5E7CA54D276E76276414F2C746DE.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 4"
+    },
+    {
+      "trophyId": 35,
+      "name": "Knight Wizard",
+      "description": "Complete the Wizard Goals on Black Knight™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/9768A528139B07490EAC07D7C55CFB7A99E8F37B.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 4"
+    },
+    {
+      "trophyId": 36,
+      "name": "Harley High 5",
+      "description": "Achieve a top 5 local high score on Harley Davidson®",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/E7A8548BAEB015540E04033120A14B0D4C934030.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 5"
+    },
+    {
+      "trophyId": 37,
+      "name": "Harley Master",
+      "description": "Complete the Standard Goals on Harley Davidson®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/013394D3DE385EE8BB34C4F7F78C0EDF8397B720.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 5"
+    },
+    {
+      "trophyId": 38,
+      "name": "Harley Wizard",
+      "description": "Complete the Wizard Goals on Harley Davidson®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/B75A07375809411D138233CE7AEF5CE38021F3C7.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 5"
+    },
+    {
+      "trophyId": 39,
+      "name": "Taxi High 5",
+      "description": "Achieve a top 5 local high score on Taxi™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/217E2A04CC837DCFF7D049DAF7ADDF4606666A1E.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 5"
+    },
+    {
+      "trophyId": 40,
+      "name": "Taxi Master",
+      "description": "Complete the Standard Goals on Taxi™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/25F93B15FEC577E0963F2BA35DC709D0F8FAD92C.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 5"
+    },
+    {
+      "trophyId": 41,
+      "name": "Taxi Wizard",
+      "description": "Complete the Wizard Goals on Taxi™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/DE0DADD4BEFC8586187B9E2A3BC407D411F38A12.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 5"
+    },
+    {
+      "trophyId": 42,
+      "name": "Elvira Party High 5",
+      "description": "Achieve a top 5 local high score on Elvira and the Party Monsters™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/B4E555ECBF87936E662A26AC059D726CC841C9AE.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 6"
+    },
+    {
+      "trophyId": 43,
+      "name": "Elvira Party Master",
+      "description": "Complete the Standard Goals on Elvira and the Party Monsters™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/49ACE1C31AF4F5F1A39711CE6F05256C8C4784B7.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 6"
+    },
+    {
+      "trophyId": 44,
+      "name": "Elvira Party Wizard",
+      "description": "Complete the Wizard Goals on Elvira and the Party Monsters™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/674C88B714561B0B94056603399C50616D23C2CD.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 6"
+    },
+    {
+      "trophyId": 45,
+      "name": "Gofers High 5",
+      "description": "Achieve a top 5 local high score on No Good Gofers™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/BCF1C8F09FD56FD72C7546D9FAD7EFB512F111CB.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 6"
+    },
+    {
+      "trophyId": 46,
+      "name": "Gofers Master",
+      "description": "Complete the Standard Goals on No Good Gofers™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/5E45907AEFC97D76DBD44105C75B3B55BC84CA82.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 6"
+    },
+    {
+      "trophyId": 47,
+      "name": "Gofers Wizard",
+      "description": "Complete the Wizard Goals on No Good Gofers™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D04612D3772B84C1438F5A98A857565B4D1A286F.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 6"
+    },
+    {
+      "trophyId": 48,
+      "name": "Scared High 5",
+      "description": "Achieve a top 5 local high score on Scared Stiff™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/812732A0D77D6D23D5127AD2911B78606C741646.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 7"
+    },
+    {
+      "trophyId": 49,
+      "name": "Scared Master",
+      "description": "Complete the Standard Goals on Scared Stiff™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/8CD4507A50B61B4D6A28A205C92D27179D95F18A.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 7"
+    },
+    {
+      "trophyId": 50,
+      "name": "Scared Wizard",
+      "description": "Complete the Wizard Goals on Scared Stiff™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/A3A2453DC4FD9632C92FFBB718DBAA17D5934484.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 7"
+    },
+    {
+      "trophyId": 51,
+      "name": "Big Shot High 5",
+      "description": "Achieve a top 5 local high score on Big Shot™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/98FC72F70F70E3B290A7DBF553834189CBAAAB15.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 7"
+    },
+    {
+      "trophyId": 52,
+      "name": "Big Shot Master",
+      "description": "Complete the Standard Goals on Big Shot™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/417EA347206817CCA8EF3B8BB47D7F2468D2EEEB.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 7"
+    },
+    {
+      "trophyId": 53,
+      "name": "Big Shot Wizard",
+      "description": "Complete the Wizard Goals on Big Shot™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/3E9139FD4CA1BF05FFCFAC2BFE8730BF451F831A.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 7"
+    },
+    {
+      "trophyId": 54,
+      "name": "Twilight High 5",
+      "description": "Achieve a top 5 local high score on Twilight Zone™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/ADD0C6B8117EB868126EEBF2E3127CBB31090A57.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 8"
+    },
+    {
+      "trophyId": 55,
+      "name": "Twilight Master",
+      "description": "Complete the Standard Goals on Twilight Zone™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/AE76C9BE1049BCC72F8AF1A5D60DFB9FB4C6CDCA.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 8"
+    },
+    {
+      "trophyId": 56,
+      "name": "Twilight Wizard",
+      "description": "Complete the Wizard Goals on Twilight Zone™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/78748DCCDC44243631271A71BFE762AFBDDD1949.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 8"
+    },
+    {
+      "trophyId": 57,
+      "name": "Star Trek: TNG High 5",
+      "description": "Achieve a top 5 local high score on Star Trek: The Next Generation™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/4A2C0A457CB5F6F8B10AC2751C52F120E41ACB0C.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 9"
+    },
+    {
+      "trophyId": 58,
+      "name": "Star Trek: TNG Master",
+      "description": "Complete the Standard Goals on Star Trek: The Next Generation™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/6F0516F6F7CFEF0228BB15072ED6BAEB707705E0.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 9"
+    },
+    {
+      "trophyId": 59,
+      "name": "Star Trek: TNG Wizard",
+      "description": "Complete the Wizard Goals on Star Trek: The Next Generation™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/993F7DFD1D21A5882353B5F67954B09D6AA173C5.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 9"
+    },
+    {
+      "trophyId": 60,
+      "name": "Attack From Mars High 5",
+      "description": "Achieve a top 5 local high score on Attack From Mars™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/387FDFC212D7BB144EE07E37D1DC06A2D42A9A04.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 10"
+    },
+    {
+      "trophyId": 61,
+      "name": "Attack From Mars Master",
+      "description": "Complete the Standard Goals on Attack From Mars™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/56BAA450D757F56595D5458D148CFCD41696BE00.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 10"
+    },
+    {
+      "trophyId": 62,
+      "name": "Attack From Mars Wizard",
+      "description": "Complete the Wizard Goals on Attack From Mars™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/7A48C7E440CC9E6A9D0DD09B804E428CD151BE63.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 10"
+    },
+    {
+      "trophyId": 63,
+      "name": "Genie High 5",
+      "description": "Achieve a top 5 local high score on Genie™",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/2A822B2847C0C21514DE1A2523D7D75DE50446FC.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 10"
+    },
+    {
+      "trophyId": 64,
+      "name": "Genie Master",
+      "description": "Complete the Standard Goals on Genie™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/E8F1872DDC8CD50F109301AB37A09CE5038A5C78.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 10"
+    },
+    {
+      "trophyId": 65,
+      "name": "Genie Wizard",
+      "description": "Complete the Wizard Goals on Genie™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/8973EB4D29947B423B07DFC64E1B500E042BA0EA.PNG",
+      "dlcGroup": "Pinball Arcade Table Pack 10"
+    },
+    {
+      "trophyId": 66,
+      "name": "Dr. Dude Wizard",
+      "description": "Complete the Standard and Wizard Goals on Dr. Dude™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/7D9617DC756DFE5019B5B4E27926587C70F9D42A.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 1"
+    },
+    {
+      "trophyId": 67,
+      "name": "Firepower Wizard",
+      "description": "Complete the Standard and Wizard Goals on Firepower™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/E6E0B19F6B46B4C317A3101618797793FECC3C6A.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 1"
+    },
+    {
+      "trophyId": 68,
+      "name": "Central Park Wizard",
+      "description": "Complete the Standard and Wizard Goals on Central Park™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/59C379FA45C9C52DC1B75C1A402C7CC8F3C07BA4.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 1"
+    },
+    {
+      "trophyId": 69,
+      "name": "Cactus Canyon Wizard",
+      "description": "Complete the Standard and Wizard Goals on Cactus Canyon™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/17D83EC4D40E8025A6833E444093C70F63EA750A.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 1"
+    },
+    {
+      "trophyId": 70,
+      "name": "Space Shuttle Wizard",
+      "description": "Complete the Standard and Wizard Goals on Space Shuttle™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/8E122ADB33894F776A87212ED39A0DF0CC13C18A.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 1"
+    },
+    {
+      "trophyId": 71,
+      "name": "White Water Wizard",
+      "description": "Complete the Standard and Wizard Goals on White Water™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/6EAB5E75DC23EC60B845E2E662CA4C38FF95674E.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 1"
+    },
+    {
+      "trophyId": 72,
+      "name": "Pin*Bot Wizard",
+      "description": "Complete the Standard and Wizard Goals on Pin*Bot™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/C4031651232BE9B3B4D77CAE7F97C80F04F6B0EE.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 2"
+    },
+    {
+      "trophyId": 73,
+      "name": "Centaur Wizard",
+      "description": "Complete the Standard and Wizard Goals on Centaur™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/91BAD07246CFED2F6EA35CAC87029E801F3B6372.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 2"
+    },
+    {
+      "trophyId": 74,
+      "name": "Whirlwind Wizard",
+      "description": "Complete the Standard and Wizard Goals on Whirlwind™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/9F9AA8377AEF87F8EE7383B4B30F7996103241B4.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 2"
+    },
+    {
+      "trophyId": 75,
+      "name": "The Champion Pub Wizard",
+      "description": "Complete the Standard and Wizard Goals on The Champion Pub™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/6683C7ABFCF352F93DB02A64D9DFFD744E762F6D.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 2"
+    },
+    {
+      "trophyId": 76,
+      "name": "Goin' Nuts Wizard",
+      "description": "Complete the Standard and Wizard Goals on Goin' Nuts™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/3D061D26DF1DC83BE3EB9044C9CE378861A47E30.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 2"
+    },
+    {
+      "trophyId": 77,
+      "name": "Flight 2000 Wizard",
+      "description": "Complete the Standard and Wizard Goals on Flight 2000™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/2D83775F2114EDCDE9B3C09EF64AACFC36F62A0B.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 2"
+    },
+    {
+      "trophyId": 78,
+      "name": "Terminator 2 Wizard",
+      "description": "Complete the Standard and Wizard Goals on Terminator 2®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/76E36E865BB9DB316D304FB1DD9146590A19F579.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 3"
+    },
+    {
+      "trophyId": 79,
+      "name": "Tee'd Off Wizard",
+      "description": "Complete the Standard and Wizard Goals on Tee'd Off™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/7F48F746CDFC28049A3E8D37428372C681599651.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 3"
+    },
+    {
+      "trophyId": 80,
+      "name": "Haunted House Wizard",
+      "description": "Complete the Standard and Wizard Goals on Haunted House™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/3E7568388709721FD4D3BE64DD1D42826162D204.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 3"
+    },
+    {
+      "trophyId": 81,
+      "name": "Victory Wizard",
+      "description": "Complete the Standard and Wizard Goals on Victory™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/1FCB6ED8134D597474507F902DC2C9930654CCBE.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 3"
+    },
+    {
+      "trophyId": 82,
+      "name": "Class of 1812 Wizard",
+      "description": "Complete the Standard and Wizard Goals on Class of 1812™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/F347C64602FBA4C783BED0DEB862B58A7D3A5595.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 3"
+    },
+    {
+      "trophyId": 83,
+      "name": "El Dorado City of Gold Wizard",
+      "description": "Complete the Standard and Wizard Goals on El Dorado City of Gold™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/465EE9F25493EA09432A45D4059F53C6BAAE90AD.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 3"
+    },
+    {
+      "trophyId": 84,
+      "name": "Cue Ball Wizard Wizard",
+      "description": "Complete the Standard and Wizard Goals on Cue Ball Wizard™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D5A0E5C721F037CE1F2C8693B43ACE5A4A491C44.PNG",
+      "dlcGroup": "Pinball Arcade Season 2 Part 4"
+    },
+    {
+      "trophyId": 85,
+      "name": "Fish Tales Wizard",
+      "description": "Complete the Standard and Wizard Goals on Fish Tales™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/35C5B2759082A03AE9C2BBB1A3DD2DD637361AC0.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 1"
+    },
+    {
+      "trophyId": 86,
+      "name": "Black Rose Wizard",
+      "description": "Complete the Standard and Wizard Goals on Black Rose™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/B1846F82493BCB8EFE808778E9E6B58DE3EE6D9D.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 1"
+    },
+    {
+      "trophyId": 87,
+      "name": "Black Knight 2000 Wizard",
+      "description": "Complete the Standard and Wizard Goals on Black Knight 2000™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/43583D6FF942AF8AE9EF1A550DC26CFF644EC12A.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 1"
+    },
+    {
+      "trophyId": 88,
+      "name": "Who Dunnit Wizard",
+      "description": "Complete the Standard and Wizard Goals on Who Dunnit™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/FA34E77D46E5DD91DC3FF8BF11D7A33CB4D9732F.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 1"
+    },
+    {
+      "trophyId": 89,
+      "name": "High Speed Wizard",
+      "description": "Complete the Standard and Wizard Goals on High Speed™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/63FAA436C64CF474035B2FAF7BAA46F71EA8E0DA.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 1"
+    },
+    {
+      "trophyId": 90,
+      "name": "Junk Yard Wizard",
+      "description": "Complete the Standard and Wizard Goals on Junk Yard™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/1EB1121AB6385C572C5F6FE7C2483F9B232977E8.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 1"
+    },
+    {
+      "trophyId": 91,
+      "name": "Lights Camera Action! Wizard",
+      "description": "Complete the Standard and Wizard Goals on Lights Camera Action!™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/8E848F9E7DB9B2050A9A2C13BB987404055C6E84.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 2"
+    },
+    {
+      "trophyId": 92,
+      "name": "High Roller Wizard",
+      "description": "Complete the Standard and Wizard Goals on High Roller™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/AEC3B244EC55A006A5DE55DACC68907A645B0B92.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 2"
+    },
+    {
+      "trophyId": 93,
+      "name": "Diner Wizard",
+      "description": "Complete the Standard and Wizard Goals on Diner™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/F82775287B5DE0872B68E8C238B22D5C8785833F.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 2"
+    },
+    {
+      "trophyId": 94,
+      "name": "Dracula Wizard",
+      "description": "Complete the Standard and Wizard Goals on Dracula™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/A6D5203EDB06A6DEA7D275111D80F2E5E9093ED0.PNG",
+      "dlcGroup": "Pinball Arcade Season 3 Part 2"
+    },
+    {
+      "trophyId": 95,
+      "name": "The Phantom of the Opera Wizard",
+      "description": "Complete the Standard and Wizard Goals on The Phantom of the Opera™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/8971F1BA2EFB8C992FD486C4B3E141D15394646E.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 1"
+    },
+    {
+      "trophyId": 96,
+      "name": "The Party Zone Wizard",
+      "description": "Complete the Standard and Wizard Goals on The Party Zone™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/83E8F2FFB52EAAC2B8831A6BF57988033C4E0F22.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 1"
+    },
+    {
+      "trophyId": 97,
+      "name": "Earthshaker Wizard",
+      "description": "Complete the Standard and Wizard Goals on Earthshaker™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/E4F6DCB59B991F1865EFFC3FB05EF14F4D256D88.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 1"
+    },
+    {
+      "trophyId": 98,
+      "name": "Starship Troopers Wizard",
+      "description": "Complete the Standard and Wizard Goals on Starship Troopers™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/9208B3643DBD2D30E168AE1647332A2014514650.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 1"
+    },
+    {
+      "trophyId": 99,
+      "name": "The Addams Family Wizard",
+      "description": "Complete the Standard and Wizard Goals on The Addams Family®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/01057AE5F3D3B455810BF11990A51C1B90B93BBC.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 1"
+    },
+    {
+      "trophyId": 100,
+      "name": "Cyclone Wizard",
+      "description": "Complete the Standard and Wizard Goals on Cyclone™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/20B68979043F2BD50FB7C7F0DC2E538C4F748CA2.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 1"
+    },
+    {
+      "trophyId": 101,
+      "name": "Jack*Bot Wizard",
+      "description": "Complete the Standard and Wizard Goals on Jack*Bot™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D841E0A5AA750B38CD28BC69C6FF21E204211D29.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 2"
+    },
+    {
+      "trophyId": 102,
+      "name": "Xenon Wizard",
+      "description": "Complete the Standard and Wizard Goals on Xenon™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/BC1071F4BCEEC381DF6C6495A10AA5E59DE88757.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 2"
+    },
+    {
+      "trophyId": 103,
+      "name": "Road Show Wizard",
+      "description": "Complete the Standard and Wizard Goals on Road Show™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/58EB28F5986D3315052DAF2DF42796A61152FEE1.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 2"
+    },
+    {
+      "trophyId": 104,
+      "name": "Safe Cracker Wizard",
+      "description": "Complete the Standard and Wizard Goals on Safe Cracker™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/E72FF2D22FFB9071595915FF6443A2D121B0529F.PNG",
+      "dlcGroup": "Pinball Arcade Season 4 Part 2"
+    },
+    {
+      "trophyId": 105,
+      "name": "High Speed II Wizard",
+      "description": "Complete the Standard and Wizard Goals on High Speed II™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/D38D98DCA245833F3051641BB75CDB5B887A87EA.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 1"
+    },
+    {
+      "trophyId": 106,
+      "name": "F-14 Tomcat Wizard",
+      "description": "Complete the Standard and Wizard Goals on F-14 Tomcat™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/DE37FF57F59FD8A5F3D9DA1254C164D6E64BF0CA.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 1"
+    },
+    {
+      "trophyId": 107,
+      "name": "Frankenstein Wizard",
+      "description": "Complete the Standard and Wizard Goals on Frankenstein™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/FE2163DF9CB62F1CBBA2B7E02FF81BB74DEE84DC.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 1"
+    },
+    {
+      "trophyId": 108,
+      "name": "No Fear Wizard",
+      "description": "Complete the Standard and Wizard Goals on No Fear™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/A7727999048FA649489BECEE4EB1160B2AEC85CA.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 1"
+    },
+    {
+      "trophyId": 109,
+      "name": "Judge Dredd Wizard",
+      "description": "Complete the Standard and Wizard Goals on Judge Dredd™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/468BFB246FDC91E794CB8148A9A80F76F437DA00.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 1"
+    },
+    {
+      "trophyId": 110,
+      "name": "Fireball Wizard",
+      "description": "Complete the Standard and Wizard Goals on Fireball™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/5F603EBCF7F1931E2C657EE83CF3319EE4A4171E.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 1"
+    },
+    {
+      "trophyId": 111,
+      "name": "El Dorado Wizard",
+      "description": "Complete the Standard and Wizard Goals on El Dorado™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/5C485EC62231446BE4106285D4FEA996F59F9758.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 2"
+    },
+    {
+      "trophyId": 112,
+      "name": "Hurricane Wizard",
+      "description": "Complete the Standard and Wizard Goals on Hurricane™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/EBC8DE4B424C17164298861325198FF2F2A3A695.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 2"
+    },
+    {
+      "trophyId": 113,
+      "name": "Rescue 911 Wizard",
+      "description": "Complete the Standard and Wizard Goals on Rescue 911™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/F376B863E3058823B9151D1A41CC4AC69D5CCAB4.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 2"
+    },
+    {
+      "trophyId": 114,
+      "name": "Last Action Hero Wizard",
+      "description": "Complete the Standard and Wizard Goals on Last Action Hero®",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/14770DD9006AEC6AF25FEE3DB10073D0FA59C8B9.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 2"
+    },
+    {
+      "trophyId": 115,
+      "name": "TX-Sector Wizard",
+      "description": "Complete the Standard and Wizard Goals on TX-Sector™",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/0B30605DAAB04E1A1CE6168D3B11DE67940AEB5C.PNG",
+      "dlcGroup": "Pinball Arcade Season 5 Part 2"
+    },
+    {
+      "trophyId": 116,
+      "name": "Season 6 Wizard",
+      "description": "Complete all the standard goals and wizard goals on every season 6 table",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/59BB961461E576E41AE350E7A43B6FE445641E0A.PNG",
+      "dlcGroup": "Pinball Arcade Season 6"
+    },
+    {
+      "trophyId": 117,
+      "name": "Season 7 Wizard",
+      "description": "Complete all the standard goals and wizard goals on every season 6 table",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05356_00_004934698B100525CF27470AE38DF0402A55D7D0A6/470990D80D0866BF7617E85757894CCF6DF0FC11.PNG",
+      "dlcGroup": "Pinball Arcade Season 7"
+    }
+  ]
+}

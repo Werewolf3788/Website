@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "game": "The Surge 2",
+  "gameId": "thesurge2",
+  "commId": "NPWR15857_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15857_00",
+      "titleId": "CUSA12564_00",
+      "conceptId": 232357
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA12567_00/2/i_2be020b37790920c1bc5d844f82277e17e46c3495efe89a349f78a953dbeb5d6/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Surge 2",
+      "description": "Unlocked all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/97D4711FB6B4E364E767D0B0422604EE7522311A.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "A Little Banged Up",
+      "description": "Survived the plane crash in NG+",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/30031F632091C2B2829F515C97636A982F6BD2DF.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Jailbreak",
+      "description": "Defeated Warden Garcia",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/32817CC3887A3B333E04651CAB8139E829BA63EE.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Dead Again",
+      "description": "Defeated Brother Eli twice",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/8D3DC97ADC2CC2BAC06A58A5A96EE1C762B15FA3.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Overheated",
+      "description": "Defeated Little Johnny",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/11A23C44444BE65D5DB82196F1A50EF080234F29.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Studied The Blade",
+      "description": "Defeated Captain Cervantes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/DDD9416C9725225A9A792742472A906A0190252E.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Home Invasion",
+      "description": "Defeated Delver",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/A18045185D9E1D1FC0BE81CD5EDC9C12928C6F74.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Court Martial",
+      "description": "Defeated Major General Ezra Shields",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/33B7AE6D8D32DA9528BD0C1109287F6F2A04D53B.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Mommy Dearest",
+      "description": "Defeated Matriarch Celeste",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/60FBDBA7783F20CD7B2200C07DB5EB8EB9F63823.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Bad Dog",
+      "description": "Defeated H.A.R.O.L.D",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/5719368878D4666CBDC1F905A348552CDD0902FA.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Corrupted Beauty",
+      "description": "Defeated Goddess Helena",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/85057F93FA62904CF62CAA649D392F8169CD900D.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Denying Prophecy",
+      "description": "Defeated Archangel Eli",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/C266B1FCEEAAB3B885A8629DB01E6C4FF138CEA2.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Reverse Engineering",
+      "description": "Killed a Gideon's Rock statue with its own weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/9CAE37A7B60AC2985A67BAF2A5076293ED8BCC36.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Own Medicine",
+      "description": "Killed a Delver Echo with the Helix of the Delver or Helix of the Delver V2.0",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/482B5A46937480E1CEE6FCC0D5471C2823DDF741.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Reborn",
+      "description": "Be purified by Athena, cleansed of all imperfections.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/84A0941644F1FD63E421128B74CA67A2D82053F0.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Hello Darkness My Old Friend",
+      "description": "Be transformed by Athena into a dark avenger, ready to reshape the world.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/C56229551D53CF050DC2206596D8496C1017BEA8.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "It Lives! It Sniffs! It Conquers!",
+      "description": "Equipped the IRONMAUS set and the Justice of the Iron Maus weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/7958D84DD7DAC2685A59DEAFC8848F292E172992.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Following In Their Footsteps",
+      "description": "Collected 10 Strange Visions",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/5A56A10384F492A413C2C1148B2322C4B6869BD2.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "True Survivor",
+      "description": "Met Warren",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/67637B48566958394D6A3DA14E4C7F817149574C.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Defense in Depth",
+      "description": "Upgraded all gear pieces in a set to maximum level",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/18F9FCFDD79B5F91069274D18104FF7C34CD5CB9.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Marked For Success",
+      "description": "Upgraded a weapon to maximum level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/216B42F3B605216CE8D02C365E199F6FFB7DAA85.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Stimulating The Local Economy",
+      "description": "Spent 50,000 tech scrap at vendors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/5E7D283215EAEF9FE7FFAFB17DA310CCBEDF08C4.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Offensive Defense",
+      "description": "Performed 30 directional blocks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/01ED5D4E19741901BEA943E3A01277FBD26B4E21.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "HEADSHOT!",
+      "description": "Killed an enemy with a headshot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/77C2E012F1793E23D65B85F182BEFBFBF9872F74.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Gotta Craft 'em All",
+      "description": "Crafted 20 Gear Sets",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/6ABEA1D7A3335931EEC9034D9DAA99FB096B0EC4.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Full Arsenal",
+      "description": "Collected 50 weapons",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/BF42DB1CDCBE38E49D8F52754B7A1921AAE818C5.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Rigged And Ready",
+      "description": "Acquired an Exo-Rig",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/46F2A380F0AFFF834B7764160FD086FFED6B5A4A.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "High Performance",
+      "description": "Received a special reward from a boss",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/7BE54571BBF0C9BF82903159F283A8DE4A03C1B6.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Clean Cut",
+      "description": "Cut an enemy's limb with the follow-up to a backstab kick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/543D95A0A9E05A22DB4443A0BD937759AFE33E2C.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Triplets",
+      "description": "Defeated all Delver Echoes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/D5EAB18363CBFEE53639CD0C1CD942CF44033CFF.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Powered Up",
+      "description": "Reached Core Power 50",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/3F4D641C8EE93A234E33CDF4AF9BE7613FE64226.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Where It All Began",
+      "description": "Revisited the Detention Center",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/72137AB56AB2D8D41D80BF8A7D35CD5AE2B2F219.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Remote Surgery",
+      "description": "Cut off each limb of a humanoid enemy using your drone",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/DE55F87D9C1FD0C489A36D3D6EF99802D6CB45C0.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Swiss Army Drone",
+      "description": "Acquired all combat drone modules",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/3D2736A0F5EE2243A63A5471458DB229E639AC5D.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Shocking",
+      "description": "Used the EMP-44 'Starfish' on an enemy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/57BCFC1865CD9454875689506896DFFF09ECF080.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Sleeping With The Fishes",
+      "description": "Drowned an enemy in deep water",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/3BE00349E1406F16D311562271F94BC4E75302A1.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Can't Trust Banks",
+      "description": "Carried 100,000 Techscrap",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/B4E0CE14710346D7069086C51C5EB87C6B830EC7.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Luminary",
+      "description": "Met Guttenberg",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/42500805D51F7DB164D4F4C2187EED725E3FC52A.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Risk Tolerant",
+      "description": "Killed a boss while carrying 30,000 Tech Scrap",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/F70537E73B6921C12A79447619417B1EA6125939.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Don't I Know You...?",
+      "description": "Helped Benjamin Burke",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/DA330538261C3F540C708132B6058481F30E0A3C.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Three Birds With One Stone",
+      "description": "Killed 3 enemies at once using the homing missile",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/5BD51223CD979EBE0F820ADF63E91D38B4447495.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Suited and Booted",
+      "description": "Equipped a full gear set",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/0A575E0DDE811462B5F567E27D36728B5934D696.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Sorry, Didn't See You There",
+      "description": "Killed a cloaked Hunter",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/9EB87640FB40C702E0B0995EACAA9868ED25DDC2.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "What A Catchy Song",
+      "description": "Activated the Ops Center in the CREO Institute of Technology",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/0D054345CE851464D3FF4278BD9046D8FC36A9A8.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Counter-Sniper",
+      "description": "Killed all enemies operating sniper turrets",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/89EA9E4D4774FB7CD24396D04CFB4ED0EC82B519.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "It's a Trap",
+      "description": "Disabled a A.I.D. checkpoint scanner gate without triggering its alarm.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/D902E08B99B0824106BF0226D28197C4E73A85D2.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Unforeseeable Consequences",
+      "description": "Discovered the Utopia rocket crash site",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/F0B0BCE011571D455234FB58D92008F1F4D1E461.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Geronimo!",
+      "description": "Fell into the Underground",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/08DC50CE7FE132D176D626B26A9840B32657CED7.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Turbo Booster",
+      "description": "Completed plan B in the drive-in theater\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/F123FC5C31154F33290B65FB556127B302095E0D.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 49,
+      "name": "Box Office Smash",
+      "description": "Entertained Proto by completing 25 enemy waves in the drive-in cinema",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/CB2C6BCA7A2DB369269A66B9B8883366C3EDE1B0.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 50,
+      "name": "Shrimp Cocktail",
+      "description": "Kill 30 robotic crabs (any type).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/FD5DD984B36C83A46A693D5CB047D30D83A748E7.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 51,
+      "name": "Homebreaker",
+      "description": "Completed Norm's Sidequest",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/E68410D27CF4B15CFC76AFD176B0482821308F63.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 52,
+      "name": "Juiced Up",
+      "description": "Completed Proto's Sidequest",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/69814FD488E6AE12E69B226EB771364A7FBA8CB1.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 53,
+      "name": "Going Postal",
+      "description": "Destroyed all Mailboxes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/BB21F08CFF51B82DE166F809920EBFF18DE3B4F7.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 54,
+      "name": "The Easy Way Out",
+      "description": "Used the plank to jump off the ship",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/31CE7315E361E1F7F8326D919F94617A9DBD4F6A.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 55,
+      "name": "Plank of Wood",
+      "description": "Pushed the pirate attacker from the plank",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/D4F29D88BBEC41F0929666D753B3A7D9F9100E19.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 56,
+      "name": "Squid Pro Quo",
+      "description": "Defeated CAIN - Core Protector",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/CC566D8C6AD9C8AD5060C48916689FC95548DF74.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    },
+    {
+      "trophyId": 57,
+      "name": "Loot, Pillage & Craft",
+      "description": "Crafted all gear sets of the Kraken DLC",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15857_00_00B23771725F8FADE33363B5B60DAADF5B9F9A9032/DF999737981417DC792F8657CF32EDAADD5438C5.PNG",
+      "dlcGroup": "The Kraken Expansion"
+    }
+  ]
+}

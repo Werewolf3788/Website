@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "game": "WET",
+  "gameId": "wet",
+  "commId": "NPWR00251_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR00251_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/EF00692871C3110EB61ACDD438812A96E56F8428.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "WET Platinum Trophy",
+      "description": "Congratulations! You are the Ultimate Fixer!",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/BC15B82061561E9DDEE8863D8C1BD7FF4D58AC6A.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Chinatown Rundown",
+      "description": "Complete Chapter 1 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/77943A770CCCB03DCC0A0C6319778765B8523D33.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Vehicular Carnage",
+      "description": "Complete Chapter 2 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/4491AB265C6AFCC0BE65E98E929FE6E45739BF97.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Boneyard Workout",
+      "description": "Complete Chapter 3 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/69119783FB0DD02EB111B07F8E4204E2D7DBA6E8.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "You Dirty Rat",
+      "description": "Complete Chapter 4 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/94861CEA7F0A4451B03A31D6C2F77E92C0BA312F.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Everybody Runs",
+      "description": "Complete Chapter 5 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/4D4A0125F237F89002913CBD4AE799DE91FBE649.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Falling for Kafka",
+      "description": "Complete Chapter 6 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/7D71E9B13A6E542BD292EE5F280FAA8EB24F14EB.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Uninvited Guest",
+      "description": "Complete Chapter 7 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/288D1F6448DC0B4F6304D7E55D7AD8A0ADB664A1.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Breaking the Ice",
+      "description": "Complete Chapter 8 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/CFAEDB1D2EBB7F6B2D81C82BBC886A1485D02439.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Opera House",
+      "description": "Complete Chapter 9 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/552434983BD62D6063E64EDA6B035AB878EE54EF.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Shock Therapy",
+      "description": "Complete Chapter 10 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/27DF10A75C024F583BEADF40320E4944E1B8FE71.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Road Rage",
+      "description": "Complete Chapter 11 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/34CEADC80B9C8A2C250258E1578BAFB3B48EF496.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Head to Head",
+      "description": "Complete Chapter 12 on any difficulty setting (Story Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/5A791828C0F4CA7C0D440250663C2878234B5EFA.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "No Sweat!",
+      "description": "Finish Story Mode on Cake Walk (Easy) difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/4C1BD2FFE5AFB6A43C03DCA530159C065DCEC8BD.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Business as Usual",
+      "description": "Finish Story Mode on Hired Gun (Normal) difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/2762AD71C7DEF073E6AD0379168A97279C16E90C.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Hard Time",
+      "description": "Finish Story Mode on Fixer (Hard) difficulty. ",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/90EA508A1DA774215983C0AE12E4935B3783A198.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Blood, Sweat and Tears",
+      "description": "Finish Story Mode on Femme Fatale (Ultra Hard) difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/5F5F7BAA80E29C9FF8273E054300757A6E7C2DFE.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Quick Kills",
+      "description": "Finish Story Mode on Golden Bullets difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/98DC6BFD4D73A75FE3283DACD2D64D4D83C609C1.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Monkey Curious! ",
+      "description": "Collect 1 Monkey Toy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/7862FBE0A547DFE5CF3F538EE9D65E6A7758AA94.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Monkey Addict!",
+      "description": "Collect every Monkey Toy in a single Chapter.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/3B48FA7ABFF39623EDF2652FAE8A46BE975C7796.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Monkey Obsessed!",
+      "description": "Collect every Monkey Toy in the game.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/73AFE70E2ABBA7BBBB53AA6A7E89B0E11A2633BB.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Keep Your Balance",
+      "description": "Get a balance of 50,000 Style Points (Story Mode).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/CF82936205156D1AF7793EA4678A20C0DF9D0938.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Scorpio",
+      "description": "Kill every Scorpion in Rubi's Boneyard.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/430D7304860DC8B1F6C76C7203351CDF0DFB183A.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Impulse Buyer!",
+      "description": "Purchase any 3 upgrades.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/A0B2D5AC32FC2870F1D1C88D8063CF4CD346E266.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Fully Capable!",
+      "description": "Purchase all Rubi Ability Upgrades.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/DE14F7758E8641028831D0F69B9D616D99244312.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Fully Loaded!",
+      "description": "Purchase all Rubi Weapon Upgrades.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/6915857299C0127BAD827C83E8CC6D818B7F601F.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Hey Big Spender!",
+      "description": "Purchase all Upgrades.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/E432DDB7A39426A61686D94B40C44060F139EE29.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Bonafied!",
+      "description": "Earn a Bronze Medal in every Challenge (Boneyard Challenges).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/07FB75F32D9D6A47F317DD1CDE15A958E82C63A2.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Bone-Head",
+      "description": "Earn a Silver Medal in every Challenge (Boneyard Challenges).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/A19B90AF45DB6D13886E19ADD29425F532E0B976.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Total Bone-Head",
+      "description": "Earn a Gold Medal in every Challenge (Boneyard Challenges).",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/885D445C350B3B794284FC1272228103903C550C.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Target Score Sampler!",
+      "description": "Beat the target score in any Chapter (Points Count Mode).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/B2A9E8B3D6CBC5218F791C341A802803875227FD.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Target Score Needy!",
+      "description": "Beat the target score in any 3 Chapters (Points Count Mode).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/77531C48D15FD3F7A76246CC7428DE70604BD2F2.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Target Score Junkie!",
+      "description": "Beat the target score in every Chapter (Points Count Mode).",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/BE36E35774CF8646C54D51BC3104E3E163A013C6.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Revolver Onslaught!",
+      "description": "Kill a total of 200 Enemies using Rubi's Pistols during acrobatic slow-mo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/A3838667433CE8757B76CFF72F96AED6885312DC.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Shotgun Wallop!",
+      "description": "Kill a total of 200 Enemies using Rubi's Shotguns during acrobatic slow-mo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/A5D66E6609707F2B25B9C6E45D71EBB95A09077C.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Full-Auto Frenzy!",
+      "description": "Kill a total of 200 Enemies using Rubi's Sub-Machineguns during acrobatic slow-mo. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/44E42E775D7C390B15897A28361D296B1CA68DA5.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Crossbow Blitz!",
+      "description": "Kill a total of 200 Enemies using Rubi's Dart Bows during acrobatic slow-mo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/2D4187F36099DE6C4280E28E9F4C077459E459B3.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Cutting Edge Combat",
+      "description": "Kill 200 Enemies with acrobatic Sword attacks.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/A13F22421015754826204240C97F1E501F21DF56.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Guns don't kill people...",
+      "description": "Kill 30 Enemies with environmental objects or explodables.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/339E7B28FE2C1BB99D24F9C38480D2EF0B6A226B.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Group Therapy",
+      "description": "Kill 3 Enemies at the same time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/3E99172912B304556DB4BB859FF53D31FE1CBAFD.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Turret-Syndrome",
+      "description": "Kill a total of 100 Enemies while using stationary gun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00251_00_00E4E36230A55FF3B04401FEBA8AB03A69D892DB6B/89EAF476576FA54D071FD512865BE9BF01F6E9AE.PNG"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "game": "World of Tanks",
+  "gameId": "worldoftanks0500",
+  "commId": "NPWR23105_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR23105_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/81d1299e-142d-4e5d-beab-1be0e4763662.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Victorious",
+      "description": "Collect all trophies in the base game.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/e301c2ea-f9df-4394-a629-fb55dca1af7a.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Absolute American",
+      "description": "Research a tier X American tank.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/2a907afd-46a1-491c-8cb9-23a6635dc696.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Absolute German",
+      "description": "Research a tier X German tank.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/611be264-1c67-4de3-92ee-bf781c25d2e3.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Absolute Soviet",
+      "description": "Research a tier X Soviet tank.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/0e9edd68-48d3-4d2e-aaea-0ab1361242d3.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Legendary",
+      "description": "Research a tier VII tank.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/3d056f6a-3e94-4078-bbe1-eaf893a42d1d.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "War",
+      "description": "Destroy 500 tanks. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/1f960cb6-0e26-48c6-b40e-ad0d537d5470.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 6,
+      "name": "Top Gun",
+      "description": "Destroy more enemy vehicles than any player in your team during the battle (at least 6). MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/bbef2689-50fa-4008-8da4-16cf6fe12785.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "David and Goliath",
+      "description": "Destroy a tank at least two tiers higher than your own. WWII mode only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/0620d67d-9278-4500-9aa2-c3e6e0a7dfa9.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Murica",
+      "description": "Destroy 4 enemy tanks in a single match while using an American tank. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/8b75518e-1784-4857-b300-2f0362894bc1.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Der Rhine Time",
+      "description": "Destroy 4 enemy tanks in a single match while using a German tank. MP Only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/6e5182bc-4598-4367-838e-727f0859002c.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "For Mother Russia",
+      "description": "Destroy 4 enemy tanks in a single match while using a Soviet tank. MP Only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/a06a31ae-9e8e-43f7-b77f-1d1631815492.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "One Man Army",
+      "description": "Survive a match and earn 2x more XP than the 2nd best player on your team, before bonuses. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/e34ac0b8-478a-4c62-b9ba-374dfb0c5fb3.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "I am a Super Man",
+      "description": "Block more damage than 2x the hitpoints of your tank. MP Only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/4a7b08f9-362e-46ac-9ab2-12adbf5d3516.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Tank Ace",
+      "description": "Earn the Ace Tanker Mastery Badge and survive.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/f91085ce-3cf1-4cf1-8bc9-ae69a828801b.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Steel Wall",
+      "description": "Block more damage than your team after surviving at least 11 hits for 1,000 potential HP. MP Only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/bc53d418-4830-43d5-adff-9eeb9a8ea5b8.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Don't scratch the paint",
+      "description": "Finish a match with 100% health with a potential damage taken of 1000 or more. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/1413e7bd-6ee0-4284-9184-29266a70fd2b.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Sniper",
+      "description": "Hit at least 85% in 10 or more shots fired and a potential damage of at least 1,000 HP. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/c99c3427-afb2-474f-8805-e0d58e6ef1ab.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Ranger",
+      "description": "Destroy all enemy light tanks during a match, must be 3 or more. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/d09087e7-7592-42e5-8b56-eb9b87a5785e.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Tanks With Benefits",
+      "description": "Fully train a Commander to max out all skill slots.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/f6884c0a-0ce8-44f6-b3d7-86d904264f7c.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Invader",
+      "description": "Capture the maximum number of points from the enemy base, but not less than 80, 3 times. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/f4e94d67-18bb-4b0c-a86c-9f6d5409ec2b.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Defender",
+      "description": "Reduce the amount of enemy capture points on a friendly base by 70 or more, 3 times. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/b4d85d1c-daa3-4994-8f15-4c8b767f6c0b.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Right Where I Want You",
+      "description": "Immobilize 100 enemies by destroying their treads. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/d72334c3-b80e-441c-b7ab-334f906009b2.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 22,
+      "name": "Medium",
+      "description": "Research a tier V tank.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/c6b64be6-8378-4d27-8d45-ca82ec3e91ca.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Light Captain",
+      "description": "Play 100 matches as a light tank.  MP only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/cfa9429d-dbff-4ddb-a719-b5b44e502c3a.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 24,
+      "name": "Medium Captain",
+      "description": "Play 100 matches as a medium tank.  MP only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/6893b5db-84f4-469c-b50b-0d2517643695.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 25,
+      "name": "Heavy Captain",
+      "description": "Play 100 matches as a heavy tank. MP only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/d82271ba-4a7a-4b5e-90e5-db675b4b1a53.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 26,
+      "name": "TD Captain",
+      "description": "Play 100 matches as a tank destroyer. MP only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/7c97ac2a-1556-428b-8a91-272a34e43b35.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 27,
+      "name": "Artillery Captain",
+      "description": "Play 100 matches as artillery. MP only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/62db7990-fbda-4961-a5de-605dd25522fe.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 28,
+      "name": "Skilled Commander",
+      "description": "Earn the second skill slot on a Commander.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/19c39666-ae51-4220-a863-f34d54da1c64.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Chain of Command",
+      "description": "Earn a total of 240,000 Commander XP across all owned Commanders.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/4d2d8bc0-932e-4581-bded-3c5422be37c5.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 30,
+      "name": "Seasoned Player",
+      "description": "Complete 8 Season Challenges.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/dbed2c0d-6ce4-4477-8862-f45e20ccb5fe.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 31,
+      "name": "Up to the Challenge",
+      "description": "Be on the winning team in four matches.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/7e56dc27-997d-4633-8290-7bf537e6216e.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 32,
+      "name": "For Her Majesty",
+      "description": "Destroy 4 enemy tanks in a single match while using a British tank. MP Only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/c72b7cc4-f5a5-4885-83e0-8f81bf3d0ce1.png",
+      "dlcGroup": "The Motherland"
+    },
+    {
+      "trophyId": 33,
+      "name": "The Muscle",
+      "description": "Cause the most damage in a winning Team Destruction match and survive. MP Only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/c0ecad5e-f3d5-4aab-957f-cb8d514f205d.png",
+      "dlcGroup": "The Motherland"
+    },
+    {
+      "trophyId": 34,
+      "name": "Show Me The Money",
+      "description": "Earn 100,000+ silver in a single match (gross earnings before Challenges) and survive.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/d1087aae-38f2-4bd5-a534-c02f65bfab71.png",
+      "dlcGroup": "The Motherland"
+    },
+    {
+      "trophyId": 35,
+      "name": "Distinguished Service",
+      "description": "Earn a fifth skill slot on a Commander.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/4b92455c-1d6a-46e7-8a6e-082597f289c7.png",
+      "dlcGroup": "The Motherland"
+    },
+    {
+      "trophyId": 36,
+      "name": "Veteran At The Helm",
+      "description": "Destroy 3 or more enemy tanks in a match with an Elite Commander equipped and survive. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/65e53e4b-86d4-4b70-a21f-91890db7105f.png",
+      "dlcGroup": "The Motherland"
+    },
+    {
+      "trophyId": 37,
+      "name": "Not in MY house!",
+      "description": "Destroy 2 enemy tanks trying to capture a friendly base. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/c9d9b87d-4335-48aa-9158-030e5488902d.png",
+      "dlcGroup": "The Motherland"
+    },
+    {
+      "trophyId": 38,
+      "name": "In My Sights",
+      "description": "Destroy an undetected enemy tank.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/adb8fa26-4683-4d36-9985-8e7c71f0d365.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 39,
+      "name": "A God Among Men",
+      "description": "Survive for one minute while remaining spotted as the last member of your team. MP Only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/42d44c08-5ccb-4deb-a991-0f3dcc986e95.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 40,
+      "name": "Dressed to Impress",
+      "description": "Play in one of each camo locale with camo equipped. MP Only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/f2774ccd-71c5-4b28-96f4-35128d1c5a56.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 41,
+      "name": "Call the Ball",
+      "description": "Request Fire on a target and have it destroyed by an ally within 30 seconds. MP Only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/c5f62713-f124-48e0-a0d1-638cdf8666bd.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 42,
+      "name": "Preparing for War",
+      "description": "Enter a battle with 3 types of Equipment on a tank. MP Only.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/f604df58-99f8-4b75-b943-581c692c3321.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 43,
+      "name": "MVP",
+      "description": "Have the highest XP of your team and survive. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/326d279b-4233-4a3d-9e6d-d1401eedaa53.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 44,
+      "name": "Stand By Me",
+      "description": "Survive and win a battle along with one or more platoon mates. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/2a1c63c6-e7a1-45f6-88ba-d4dc1b3bc5d8.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 45,
+      "name": "Friends and Enemies",
+      "description": "While in a platoon, destroy an enemy tank that is in a platoon. MP only.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/9ef13405-a97c-4540-8375-53bb4e559335.png",
+      "dlcGroup": "Heavyweight"
+    },
+    {
+      "trophyId": 46,
+      "name": "World War",
+      "description": "Destroy 1000 tanks in multiplayer.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/baf66ae7-1793-4835-b7af-c991011fefe6.png",
+      "dlcGroup": "Tank Heroes",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 47,
+      "name": "Vive la France",
+      "description": "Destroy 4 enemy tanks in a single multiplayer match while using a French tank.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/0db404d8-f0ab-486e-94cf-0f3bfff6281f.png",
+      "dlcGroup": "Tank Heroes"
+    },
+    {
+      "trophyId": 48,
+      "name": "Top Shelf",
+      "description": "Research a tier X of each class.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/e65b84b1-4302-47e3-b285-569e6ec4eb5c.png",
+      "dlcGroup": "Tank Heroes"
+    },
+    {
+      "trophyId": 49,
+      "name": "Eyes Peeled",
+      "description": "Earn 15 or more spotting assist ribbons during a multiplayer battle",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/75a4440b-10a6-4256-a386-6e91e51d160c.png",
+      "dlcGroup": "Tank Heroes"
+    },
+    {
+      "trophyId": 50,
+      "name": "Ten by Ten",
+      "description": "Win and survive ten battles in a tier X.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23105_00/78a0e3c2-cb5b-4077-8813-4ba273d355e7.png",
+      "dlcGroup": "Tank Heroes"
+    }
+  ]
+}

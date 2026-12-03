@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "game": "ROMANCE OF THE THREE KINGDOMS XIII",
+  "gameId": "romanceofthethreekingdomsxiii",
+  "commId": "NPWR11037_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR11037_00",
+      "titleId": "CUSA05071_00",
+      "conceptId": 214004
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA05056_00/3/i_2e5f0cab91031125e2dc4926cfb5000971beffc1ab579654bfbf458b09502492/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of the Three Kingdoms",
+      "description": "Achieved all records in Romance of the Three Kingdoms XIII",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/A10F28E68F1F78126655C44A1A9FE5267BFDB084.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Opener of Ages",
+      "description": "Cleared all main scenarios in Romance of the Three Kingdoms XIII",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/1B3A62753F994142F010672CC6361658737F486C.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Witness of History",
+      "description": "Viewed all history events in Romance of the Three Kingdoms XIII",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/2C73A0759A9A91321D7797468402979BD8DFDCC2.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Cleared Yellow Turban Rebellion",
+      "description": "Cleared the scenario \"Yellow Turban Rebellion.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/A18631908FB7199F47CB741C316D24BC0C357C15.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Cleared Anti Dong Zhuo Coalition",
+      "description": "Cleared the scenario \"Anti Dong Zhuo Coalition.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/932DD55211F1D4FA2E63F56982708D1EC3326CEB.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Cleared Warlords",
+      "description": "Cleared the scenario \"Warlords.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/0AE6EF2AFD186F62B3351DEE51233FB580A91D87.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Cleared the Battle of Guandu",
+      "description": "Cleared the scenario \"The Battle of Guandu.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/BF1BC8ACA063BE89419C35CADB0D0D9E0D32E079.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Cleared the Three Visits",
+      "description": "Cleared the scenario \"The Three Visits.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/A4BDE0D276454834D0A24CC4CAD68626227F6678.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Cleared Yi Subjugation",
+      "description": "Cleared the scenario \"Yi Subjugation.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/61AAAA93028C10FBE2FDB0CACD69F5DD3BB95407.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Warriors Past and Present",
+      "description": "Won 100 duels.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/371343E06908B15E1B9C1B6CBE3B22FC68648B24.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "The Greatest Orator",
+      "description": "Won 100 debates.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/0C70FE0E5E6DCA842E0C05ADBFBBD518F1ADBFAD.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Masterpiece Collector",
+      "description": "Assembled 50 Specialties during one time through the game.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/C34C02B1D42B716DFC113AB8A8CFC18305832D54.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Path of the Conqueror",
+      "description": "Cleared all stages of the Hero Mode in Romance of the Three Kingdoms XIII\n",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/592E5D886DB80B7DB78B1B1D0EA42B8AB3F077F5.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Way of Advancement",
+      "description": "Advanced from a free officer to 1st Rank for the first time.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/5B9B3B105B099CEA0EA369876D12AFB6996032EF.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "True Leadership",
+      "description": "Achieved a Clan Mission at \"Very Difficult\" as a Ruler.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/D74CBA80FDEA36DB3911472377A2A05531C725F3.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Competent Viceroy",
+      "description": "Achieved a Province Mission at \"Very Difficult\" as a Viceroy.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/BE021BA190FD112B667659E7C5D93DE4947A8FE0.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Good Governor",
+      "description": "Achieved a City Mission at \"Very Difficult\" as a Governor.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/6EB421FF8634CB0DB5BA90EB3E453F04ED7FBED2.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Scenario Cleared",
+      "description": "Cleared a scenario for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/3657D9B0A8B03CD45627C53EDEA13B80635FB0D6.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Testimony of a Warrior",
+      "description": "Won a Duel for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/805E05023AECEA0C22CA07FD857F753F7F76CC85.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "First Step to Debating",
+      "description": "Won a Debate for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/DBFB814B1BEAE75BC98380CAA5CD15E2E79FA3F7.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "The Path of the Warrior",
+      "description": "Cleared a stage in the Hero Mode for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/F6569C10065EA8F3779CB837A31A5765F38C163C.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Forged Bonds",
+      "description": "Created a Bond for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/2D889D9393C96365E375606DEE2D09F6ED8D4F54.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Testimony of Friendship",
+      "description": "Obtained an Invitation for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/106950EA0E43F318F1B86A5989712435D3776D8C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "The First Assignment",
+      "description": "Completed a mission for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/2A46532C4F44E5DC9EC326AF3EF2C8EB7F69CF27.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "#1 Deeds",
+      "description": "Achieved the first place in deeds for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/AA30A18165B9CD02D467DCF6624624CBE0C4C873.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "To Lead the Charge",
+      "description": "Achieved First Strike honors for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/2CF2B748E59FEF547C04837D327F4C2EFC7421A1.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "#1 Achievements",
+      "description": "Achieved highest honors for short term force merit for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/5527004B4875A94EBD8209B75A6A3C0278CD36DB.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Signs of Friendship",
+      "description": "Gave a Gift for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/72FA97E03F44D5716B98CD732DD5FD225ECFE4FC.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Absolute Trust",
+      "description": "Appointed as a Viceroy for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/D359307BF36D143DAD59232DA7CFFC333664E0AB.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "One Well Trusted",
+      "description": "Appointed as a Governor for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/58F7222947A30AD8893ED4BB311977AC5684CEF7.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Testimony of Trust",
+      "description": "Appointed as a Minister for the first time. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/AABEEF7BBB58576858BD235BCDB58FD3481F9E99.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "An Offering of Thanks",
+      "description": "Induced another officer into the \"Gratitude\" state for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/D06825520283A1E571C93B812EC5A01B58A1D233.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Making Friends",
+      "description": "Induced another officer into the \"Interest\" state for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/7E4AB49A8CCC63E2184F4B4CA0767CFAE4402B7A.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "To Treat with Awe",
+      "description": "Induced another officer into the \"Respect\" state for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/58FED7E9C87D04A9623B9E2A4186A5EB5176283C.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Charmer",
+      "description": "Induced another officer into the \"Charmed\" state for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/07A9ADCBE3C7BF5FFECB4B7566477BDCF9A1133A.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Matchless Strategist",
+      "description": "Successfully completed \"Spy\" mission as an agent for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/C3A304FC6B84A759B13FC1CBA35B39ED70701D74.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Peerless Negotiator",
+      "description": "Successfully created \"Alliance\" as an agent for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/89556FF5E9CD554C76D6BD58E110238C1A11C1F6.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Superior Negotiator",
+      "description": "Successfully completed \"Placate\" as an agent for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/12F83F8F57E342C547CF4FD735C27C4F843E7A89.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Negotiating Basics",
+      "description": "Successfully completed \"Endorse\" as an agent for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/FCF65935284FEF2FCDE1C2246613AA3439D0ED14.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Officer Collection",
+      "description": "Collected over 50 people in the Officer List.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/9489EAE91C19A8891E0F9DC05B0C393D108C92FD.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Witness to the Birth of Heroes",
+      "description": "Viewed the \"Battle of Hulao Gate.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/E7D67EB6000CF9CE5D6AC2EE91209A7EB31BE105.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Witness to the Final Battle",
+      "description": "Viewed the \"Deadlock at Guandu.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/D84919FBD27BF45B5BA868A52D72A08EED9226A3.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Witness to Chibi",
+      "description": "Viewed the \"Battle of Chibi.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/A81DC06796C9286646F7658D6D99F21DA7C0F4C3.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Cleared Rise of the Little Conqueror",
+      "description": "Cleared the scenario \"Rise of the Little Conqueror.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/63F40D10B9BC6FC8786F9A35C58C65C4862B34B8.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 44,
+      "name": "Cleared The Huarong Road",
+      "description": "Cleared the scenario \"The Huarong Road.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/9A8510A460B0A8EAEACB45B32E73E318C7BC8398.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 45,
+      "name": "Cleared Battle of Tong Gate",
+      "description": "Cleared the scenario \"Battle of Tong Gate.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/261BF6E67A35688B45138FF4A2484F6A9220753F.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 46,
+      "name": "Cleared Chu Shi Biao, a Declaration of War",
+      "description": "Cleared the scenario \"Chu Shi Biao, a Declaration of War.\"",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/C1239EF80E29D6BFE40E56A9586D459B58415331.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 47,
+      "name": "Master of Prestige",
+      "description": "Obtained the final prestige title of any prestige route",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/9159A9F5DBFB1BD41918FD35EA32B12D3FB39785.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 48,
+      "name": "Dawn of a New battle",
+      "description": "Cleared all of Hero Mode and Hero Mode Side Story\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/088A4941221879B6DF2FD1CF74E9F2F0FB470819.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 49,
+      "name": "Inklings of Legend",
+      "description": "Raised fame and cleared with Patriot type prestige for the first time. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/61DF8B440FFDA2B1FA8FFE4163EDB98624515301.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    },
+    {
+      "trophyId": 50,
+      "name": "Great Merchant",
+      "description": "Raised fame and cleared with Merchant type prestige for the first time. ",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11037_00_00E267DE63AA44E7D3A8FD20D9FF8016BB1F88884A/015711431C23E3A6F7DA186977B2A3B9391F9F78.PNG",
+      "dlcGroup": "Romance of the Three Kingdoms XIII: Fame and Strategy Expansion Pack"
+    }
+  ]
+}

@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "game": "King's Quest",
+  "gameId": "kingsquest",
+  "commId": "NPWR07905_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR07905_00",
+      "titleId": "CUSA01447_00",
+      "conceptId": 202341
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA02014_00/2/i_3d94fa4667f1032c95ff667f402f0ff055ff972df9f06f596d5b92a6fd2b656d/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Misteak",
+      "description": "Fed a steak to a Wedzel Wolf.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/7F52210C9DCB9DA511F076067F486719834CD51D.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Opening Knight",
+      "description": "Opened door to Achaka three times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/CE8BF6F7535C77C7B09BEFF8CBE024BE3E611594.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Purple Badger Don't Care",
+      "description": "A Dyed Badger ate Bees.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/2CEA57CAA2CE33DE854CA08CBD168961A286A100.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "A Secret Entrance",
+      "description": "Found a Mysterious Cave Entrance.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/427554E83F3D363BE16F23A8B2D77BC62B9A56BE.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "In The Mouth of Danger",
+      "description": "Walked into a Dragon's Mouth.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/269F787ED242A1D414EB3201E50C6F521C543F26.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Napping on the Job",
+      "description": "Took a Brief Nap.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/B9431247AD25F2390D5CC84428124754C0A9822C.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "That's the Ticket",
+      "description": "Presented an Eye to enter the Tournament.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/851E64177B4D77FDE9C292BB78700229BB7CC85C.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Strong Minded",
+      "description": "Defeated Acorn in the Duel of Strength.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/64648528DE14CC6F1F6E4434C09CF0A52838E0F8.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Fast Feather",
+      "description": "Defeated Whisper in the Duel of Speed.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/F3EE3766F41FDBE76384AE6B3DB6BD89644EACC8.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The End?",
+      "description": "Told the Story about becoming a Knight.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/33D0467FA358BC3224AF88CF9F83B724AB0BE4ED.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Unicorn Snack Food",
+      "description": "Was a Snack for a Majestic Unicorn.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/55D5623FFA2E96752623D2E1A84DEA0EB04FB4C3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "A Prickly Situation",
+      "description": "Walked into the Spiniferous Thornweeds.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/EFC322418CBBCC7A0C7084EE1FC2241C5C650F5D.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Helping Hat",
+      "description": "Saved a Picnic, Got a Wedzel Patch, Completed the Potion.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/C97863AC9DA981FDFBDF32301A572DE2EC527258.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Dead End Dancer",
+      "description": "Danced in the Dark.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/870EE66697AFCFBEFD6D9DCE79EA790F5215EBDF.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Horn Blower",
+      "description": "Blew on many Horns.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/7E5C909F474319058BE413CA71B22529DA02C5B8.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Froggy Throat",
+      "description": "Tried to Catch a Toad, Got a Frog in Throat.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/CAD4D8554A8AC1FF18977A53A45E5D56E32E43F8.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Graham the Basilisk",
+      "description": "Walked on Water.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/70D9EADACA6E57CC3E663F6D8CF9330E82C5316C.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Distressed Out",
+      "description": "Got some air.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/D5E2D8B843EDC439F4C647EC99A2515DC2D07BEA.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 18,
+      "name": "The King is in a Cent",
+      "description": "Found all gold in Chapter 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/A76B5923C9BC7F7C782214796B4B5D5C741F1A4B.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 19,
+      "name": "Booked Em",
+      "description": "Found all pages in Chapter 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/8F990DDBBCB6A2582A38C1832C3B65E8ED60721C.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 20,
+      "name": "The Lost Unicorn",
+      "description": "Reunited two best friends.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/032BDD5322EA6DA1CAA9AC9EA179DF5EBF5C68D0.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 21,
+      "name": "Rubble Yell",
+      "description": "Escaped the goblin prison.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/5089B90D7CCB445B9029DAB7B8578B57CF309406.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 22,
+      "name": "A Royal Pain in the Rear",
+      "description": "Tummy troubles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/2CB1105E50DD00CF3B74342861A4A5965B9C5062.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 23,
+      "name": "Cell-ebration!",
+      "description": "Escaped without any townspeople taken away.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/EAE9130D917FE47BC24D24DB433BEE011A89718C.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 24,
+      "name": "Medicinal Majesty",
+      "description": "Healed Bramble.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/EE7DCFEFE8455EBF163E630836448AC19FECB175.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 25,
+      "name": "The Reign is Just Beginning",
+      "description": "Completed Chapter 2.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/EEBBAE0315B47167C97ED91987BAF5F617F9F0F4.PNG",
+      "dlcGroup": "King's Quest: Chapter 2"
+    },
+    {
+      "trophyId": 26,
+      "name": "A Poisonous Snake!",
+      "description": "Watch out, Graham!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/EFF98B9563B0192FD52E49C90F61504CDC3123A3.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 27,
+      "name": "Girls in the Tower",
+      "description": "This tower was built to scale.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/E33A9EE9A515E3038C43AD64E3C8659A8BE139A0.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 28,
+      "name": "Moral Quarreler",
+      "description": "Won a game of Moral Quarrel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/A90AB73AC180FFC2A0767046A2009B66F00A67E4.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 29,
+      "name": "Wedzel Wolf Watch Waiver",
+      "description": "Spared the life of a Wedzel Wolf.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/BEE2C4A1A7A833F4897C51176096646EF0B0CD8D.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 30,
+      "name": "Gears of Shore",
+      "description": "Solved a puzzle on the beach.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/6F538BE5DDC73458CB3683D290499BE0A87984E8.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 31,
+      "name": "Teenaged Townspeople",
+      "description": "Discovered 3 portraits of younger townspeople.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/C044196ADC9C898628D4B0C8258391AB8B73FD9D.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 32,
+      "name": "Harmonious Husband",
+      "description": "Gave the perfect present to Neese.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/9F94C8EDC9E47140AE3A6D7621D64F0A087C16CC.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 33,
+      "name": "Perfect Puzzle Partner",
+      "description": "Gave the perfect present to Vee.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/C0FB3496FD24A94C8F8F053367DED0494F2A67FD.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 34,
+      "name": "And They Lived...",
+      "description": "Completed Chapter 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/1B525B3E5BF15D1BB3611FA4C7203661A335781A.PNG",
+      "dlcGroup": "King's Quest: Chapter 3"
+    },
+    {
+      "trophyId": 35,
+      "name": "Staring Superstar ",
+      "description": "Lasted as long as I could in staring contest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/0A50BAC29A885FDAF400139F96C7CB4938D57CFE.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 36,
+      "name": "Road Trip Warrior ",
+      "description": "Won the road trip game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/1B8E440F8A82B3D3129FCCE69C552ADA7B5D16DD.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 37,
+      "name": "Disobedient Dad",
+      "description": "Don't make me turn this story around!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/2DB59919B8219605E4DA82FCE383C3996756D116.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 38,
+      "name": "Line Stepper",
+      "description": "Solved first Ice Palace puzzle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/3C513A93D76B30D888C1F6C08D69333B8A6C3C09.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 39,
+      "name": "Pestering Padre",
+      "description": "Pestered the Prince.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/B8B35E18446E392904F9085F833F414645A20C39.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 40,
+      "name": "Fostering Father",
+      "description": "Heard everything Alexander had to say.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/C963E40FF5CC0FF312ECAC03DBF8DD6CE71CDCB9.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 41,
+      "name": "Labyrinth Legend",
+      "description": "Solved the Ice Labyrinth.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/F975627FD89C728E3AAE72EE740EDCF46CF35AF1.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 42,
+      "name": "Ice Shaver",
+      "description": "Shot an arrow at Ice Guard.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/4A26B282F76F1C10EF287ACEA1CFDC07C6F37563.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 43,
+      "name": "#1 Daventry Dad",
+      "description": "Completed Chapter 4.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/0A842E6F2A9DEFB5D98D7FF5C6424306E584ECE2.PNG",
+      "dlcGroup": "King's Quest: Chapter 4"
+    },
+    {
+      "trophyId": 44,
+      "name": "Golden-Ager Graham",
+      "description": "Sought treasure as an aged adventurer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/B5106469F28334D125BA777861EC66FFEC248680.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 45,
+      "name": "Treasure Trolled",
+      "description": "Honored the bridges of the past.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/B5783E2E66FBC26F9DF5AE2FADEE2F669832B19F.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 46,
+      "name": "Music Minded",
+      "description": "Remembered a forgotten tune.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/2E5C9BD17D832CD77E55224AE3129EFAD7B20C89.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 47,
+      "name": "Escaped Elder",
+      "description": "Escaped the Tournament Theater.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/8F746E1D25B6314ABE5F6C2F18449728E56B2220.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 48,
+      "name": "Quick Minded",
+      "description": "Proved your mind is still quick.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/6B61A75EDBC7DEA702077B1A5D3203DF6E36747C.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 49,
+      "name": "Raisin the Dead",
+      "description": "Found some very old pastries.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/B00B760D5D3A120CB0BE23A13A9F5A4204AF8D35.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 50,
+      "name": "Dancing Dead",
+      "description": "Tickled the ivories of a bone xylophone.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/B6F5BB1A1F8CCB68BE97808C8BFD4D170CC201B6.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 51,
+      "name": "Still Strong Minded",
+      "description": "Proved your mind is still strong.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/1AB317472252074C073426EF725B6106B95A982C.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    },
+    {
+      "trophyId": 52,
+      "name": "Papa Puzzler",
+      "description": "Defeated all the puzzles on The Floating Island.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07905_00_00EE50D8D1333434E434E9645C48B944EF83E2A0CE/EF5A5EDFAB2417042A54779E0D3A4B093C707D9C.PNG",
+      "dlcGroup": "King's Quest: Chapter 5"
+    }
+  ]
+}

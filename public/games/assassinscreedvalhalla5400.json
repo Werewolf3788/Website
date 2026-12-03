@@ -1,0 +1,711 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® Valhalla",
+  "gameId": "assassinscreedvalhalla5400",
+  "commId": "NPWR20954_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR20954_00",
+      "titleId": "CUSA18522_00",
+      "conceptId": 10000237
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202006/1520/EDtkdijFRwbmGKk1G9lrDoEF.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Viking Legend",
+      "description": "Win Every Trophy",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/cd91fbbe-d032-4210-973a-e22b5b0b68fe.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "The Saga Begins",
+      "description": "Complete the Prologue",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/46153caf-5dcc-4045-aaa3-f2ee421ae4a4.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "To England!",
+      "description": "Leave Norway",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/1725f54e-5aef-4491-b072-0fcb61bbc103.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Hard Choices",
+      "description": "Complete the Grantebridgescire Arc",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/5c6d05de-69cb-48a9-ae53-8649dcb0c393.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Order Is Revealed",
+      "description": "Complete the Lunden Arc",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/68e86a87-5abe-4ec6-b343-14aaed659c30.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "The Good Saxon",
+      "description": "Complete the East Anglia Arc",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/e9f4c890-8a4c-4aba-86c4-febca41a65cc.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Take My Hand",
+      "description": "Complete the Cent Arc",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/235428f1-f022-48f7-9707-67f882453136.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Calling in a Favor",
+      "description": "Complete the Suthsexe Arc",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/68686010-1613-42aa-aa46-b7b9fafd9631.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "The Enemy of My Enemy",
+      "description": "Complete the Wincestre Arc",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/38657318-1f8d-4b7c-99f0-bfad6882e1d7.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "In the Footsteps of the Gods",
+      "description": "Complete the Asgard and Jotunheim quests",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/b2f11cd5-fecd-4112-b20c-3e45c9f56de7.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "As It Was Foretold",
+      "description": "Complete \"The Prophecy\" storyline",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/9375bbc0-05d5-444f-a4f1-7956fa47236d.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "England Subdued",
+      "description": "Complete Hamtunscire Arc",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/5fe07b4c-4ac7-46f9-8c58-5510e441cdce.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Disorder of the Ancients",
+      "description": "Eliminate all targets of the Order of Ancients",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/b98ff6e2-2520-40d7-a193-234c54562990.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Rampage",
+      "description": "Complete your first raid in England",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/0657f928-1231-4bc0-a2f2-c95d18692292.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "It's Alive!",
+      "description": "Create a Jomsviking",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/b9cbdd9d-c849-43e1-a858-66350a520f2c.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Tranquility",
+      "description": "Complete a Standing Stone puzzle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/5de5d97b-a953-40ce-ac8e-e3f6b51b6d7f.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Equilibrium",
+      "description": "Complete 3 Cairn challenges",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/7a30f033-9b39-42e3-99ef-9e562b3c2608.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Old School Treasure Hunt",
+      "description": "Collect 5 Treasure Hoard rewards (Base game only)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/c44a2689-aa2c-4279-b415-39f8817c7b31.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Skadi's Hobby",
+      "description": "Perform a 150m slide in the snow",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/afd35adc-83d9-42fe-9de8-88a3c7d8c829.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Witch Hunter",
+      "description": "Defeat one Daughter of Lerion",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/cc98a82a-724e-436f-995a-80038072928f.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Equine Attack",
+      "description": "Assassinate an enemy from your horse",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/c81514f4-1bea-47e2-ae47-038b70cd2172.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Silent Viking",
+      "description": "Assassinate 10 enemies in a row without triggering a conflict",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/e16b1958-ecdc-442f-a039-cae2c3b549be.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Everyday Life",
+      "description": "Complete 10 World Events",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/135a6213-e245-4921-b0fe-abf0e4c78e56.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Overdesign II",
+      "description": "While on fire during a fight, kill 3 hard difficulty soldiers without breaking their shields",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/6af58d1f-d3ec-4b9a-93fd-2583d4079495.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Completionist All the Way!",
+      "description": "Complete all territories",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/84721723-b725-4cda-9088-9c6659bb308a.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Row Rage",
+      "description": "Ram and destroy 5 boats in under 2 minutes with your longship (Base game only)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/9ac3f988-8075-4173-94ea-5dc39f7bf1b7.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "We're in the End Game Now",
+      "description": "Reach Power 280",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/34ace13a-0a35-4623-b8d6-02ecfa3e7e62.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "A Picture of Grace",
+      "description": "Run through 30 breakable objects",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/ae2e6dee-88bc-477d-8e2f-4b10f51a2ea2.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Builder",
+      "description": "Reach settlement level 3",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/8c640d24-f098-43c2-8f10-7acd0ee77617.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Home Sweet Home",
+      "description": "Reach settlement level 6",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/2fefe658-401d-4390-b40c-42bf97a7a94a.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Pioneer",
+      "description": "Reach Vinland",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/8f56d8c8-da59-40e7-b30f-0c776c8a1442.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Home Decor",
+      "description": "Place an item on each settlement cosmetic spot (Base game only)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/8efa8445-6805-436d-839b-c9f300f7e607.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Not the Norse You're Looking For",
+      "description": "Successfully pass close to a guard in a distrust area by blending with a group of monks",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/76e65f51-cc3a-4952-9a7a-90eb6fbc2122.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Face My Might!",
+      "description": "Equip 8 abilities",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/417a36ac-95b2-4298-89de-a693aff835c7.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Ultimate Refinement",
+      "description": "Fully upgrade and enhance a piece of gear",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/c5589957-a70a-40b2-87dd-a1b331267db4.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Flying Eivor",
+      "description": "Get thrown 30 meters away by a destroyer or a housecarl",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/57313006-3672-47fb-8e4b-073f8fb26b40.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Twinkle Twinkle",
+      "description": "Release a firefly in your settlement",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/1fbc206d-82f9-42f0-ae85-1636dca8fe63.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Archaeologist",
+      "description": "Complete all Roman collector challenges",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/6072356a-fad9-4081-bc97-2230ef2b49d7.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Orlog Champion",
+      "description": "Beat all the Orlog players",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/732636c1-15c5-4f85-b30e-0695f4d8118d.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Good Catch!",
+      "description": "Catch a fish of each type using the fishing line",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/e765be94-1d19-46f3-99b5-697317e5a343.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Full Mastery",
+      "description": "Spend your first Mastery point",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/8b2c7693-6f2a-43a5-88ee-fed7595b4c79.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "Is There Anybody Out There?",
+      "description": "Light the unlit braziers on Hadrian's Wall",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/06d925b5-6c72-4d0f-b824-a6b91e7a17d7.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Slam Master",
+      "description": "Complete all the flytings",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/1585e93c-8cac-49c6-9c7c-5fad2bb74472.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Caladfwlch",
+      "description": "Draw Excalibur from the Stone",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/3d10c629-60a5-4254-8715-9e12ce9d5d5c.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "It's Not a Bug, It's a Feature!",
+      "description": "Complete your first Animus Anomaly",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/a7fc6481-7a81-4208-b361-3713919f60c5.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "Seahorse",
+      "description": "Swim a total of 3km with the horse",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/a329db0f-d686-4743-9e16-f16091ea0439.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "The Hidden Truth",
+      "description": "Obtain all video fragments and watch the hidden truth video",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/1a3e3428-f922-42e1-b6c2-df0fd661c0be.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "Master Hunter",
+      "description": "Defeat all Alpha animals (Base game only)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/fbfc57ef-96b3-4d55-8c69-9378dae30b6c.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Dreamcatcher",
+      "description": "Destroy 10 Curse Symbols (Base game only)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/56394b3c-6c48-41a6-85ac-b89af16b1513.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "Godly Reward",
+      "description": "Obtain Thor's Helmet",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/cd3dc44b-939f-4ede-a054-fbcad68fba62.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "Worthy",
+      "description": "Wield Mjolnir",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/f4061338-4374-4260-8dc8-77a89d582ae1.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "Irish Legend",
+      "description": "Complete all territories of Ireland (Wrath of the Druids).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/4829cd12-8ae6-4746-86ba-8ad1f283ae6b.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 52,
+      "name": "Ireland's Deliverance",
+      "description": "Complete the Wrath of the Druids campaign (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/7ed35446-5ebc-47a3-a1ce-2e209df6b1b6.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 53,
+      "name": "Dawn of the Druids",
+      "description": "Collect all the amber shards for Deirdre (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/591c2c5f-ae4e-4764-aae4-7ff920883c3b.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 54,
+      "name": "Like a Druid",
+      "description": "Complete a Trial of the Morrigan (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/ef2a88b9-6d54-4edb-bdc0-58475e43640b.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 55,
+      "name": "All Roads Lead to Dublin",
+      "description": "Reach the max level of Dublin Renown (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/0161d515-2ab0-4ad6-9791-9d97bd281369.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 56,
+      "name": "The Legend of St. Patrick",
+      "description": "Kill the only snake in Ireland (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/9a790bc9-cb7a-4c1b-bdc2-fbdb84c1deb4.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 57,
+      "name": "King’s Maker",
+      "description": "Complete 10 Royal Demands (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/e25524a0-dfc1-412d-ab3e-24a944ab3675.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 58,
+      "name": "Double Trouble",
+      "description": "Equip a Sickle in both hands (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/cdf8c895-a368-4546-b298-bb043d34bada.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 59,
+      "name": "Decked Out",
+      "description": "Find the full Dublin Champion armor set (Wrath of the Druids).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/2bd9406d-64bc-4eab-b959-0a65aa9bfcf2.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Wrath of the Druids"
+    },
+    {
+      "trophyId": 60,
+      "name": "All That Glitters",
+      "description": "Get your first Gold Medal in Mastery Challenge (Part 1)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/2a70dfef-d319-49a2-863d-2dd03b503871.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: Mastery Challenge (Part 1)"
+    },
+    {
+      "trophyId": 61,
+      "name": "A True Master",
+      "description": "Earn all Gold Medals available in Mastery Challenge (Part 1)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/227dc3f5-4fd4-421f-b932-6a55aa990d98.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: Mastery Challenge (Part 1)"
+    },
+    {
+      "trophyId": 62,
+      "name": "Do What Is Right",
+      "description": "Complete the Siege of Paris campaign (The Siege of Paris).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/2b49f22a-0e71-4a71-b8ab-6b7d4369481b.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 63,
+      "name": "Know What Is Right",
+      "description": "Complete all territories of Francia (The Siege of Paris).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/b6c74de6-e3b1-4d35-b92d-1ac236c88a15.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 64,
+      "name": "We Nobles Three",
+      "description": "Defeat all three Frankish Nobles (The Siege of Paris).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/898e88f2-0b8a-4f0f-8ca0-a9a5dd942ffc.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 65,
+      "name": "Vive la Résistance",
+      "description": "Reach maximum Infamy in the Rebel Missions (The Siege of Paris).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/e237ec50-20f8-46b8-ba59-7c893e711ba0.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 66,
+      "name": "Future Past",
+      "description": "Enter the Assassin Bureau in Francia (The Siege of Paris).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/99e0edc2-0277-4bef-8807-52bb5d90e8f0.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 67,
+      "name": "Bad Bull",
+      "description": "Defeat the Ghost Auroch Boss (The Siege of Paris).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/0ecf15df-ebde-4aa1-beed-3396a6c841aa.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 68,
+      "name": "Vendange",
+      "description": "Kill an enemy with a scythe while wearing the full Reaper armor set (The Siege of Paris).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/d4f570a5-36ce-4a09-9f51-4b879cc19f92.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 69,
+      "name": "Pat the Cats",
+      "description": "Pat all the cats in Evreux (The Siege of Paris).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/67f95c46-f79b-4e40-b852-bf2f9f602afd.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 70,
+      "name": "Lèse-majesté",
+      "description": "Complete 10 Rebel Missions (The Siege of Paris).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/fa16f12e-ff8d-4bf9-87aa-14efca811a9b.png",
+      "dlcGroup": "Assassin's Creed® Valhalla The Siege of Paris"
+    },
+    {
+      "trophyId": 71,
+      "name": "Spelunker",
+      "description": "Complete one Tomb of the Fallen",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/f97c0daa-05da-45de-ada8-0da4d987423e.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: Tombs of the Fallen"
+    },
+    {
+      "trophyId": 72,
+      "name": "Crypt-ologist",
+      "description": "Complete three Tombs of the Fallen",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/d4055826-e935-45b7-81f1-e5c80c780010.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: Tombs of the Fallen"
+    },
+    {
+      "trophyId": 73,
+      "name": "Over the Hills…",
+      "description": "Complete all territories of Svartalfheim (Dawn of Ragnarök)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/c570ca7b-caf1-476b-9031-f12a2c119c2b.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 74,
+      "name": "Ashes of Svartalfheim",
+      "description": "Complete the Dawn of Ragnarök campaign (Dawn of Ragnarök)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/8eeae9a3-30b1-40ef-93b6-723987c1b88d.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 75,
+      "name": "Hugr Incarnate",
+      "description": "Fully upgrade the Hugr-Rip (Dawn of Ragnarök)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/0454d5f1-e6c9-4ce1-ae28-050c1b91e55f.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 76,
+      "name": "Expert Storyteller",
+      "description": "Tell Kára a Tale with at least four Boasts (Dawn of Ragnarök)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/70b26b46-4045-4477-b607-13333b03b275.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 77,
+      "name": "It's All in the Wrist",
+      "description": "Kill 30 enemies with an Atgeir (Dawn of Ragnarök)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/4da314d5-9063-405b-a528-1a02ee450637.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 78,
+      "name": "Aesir Spelunker",
+      "description": "Discover all Shelters (Dawn of Ragnarök)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/10599197-2b2c-4ce1-b365-640bc7b6503e.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 79,
+      "name": "Motsognir's Blessing",
+      "description": "Purify Hreidmar's Cursed Armor (Dawn of Ragnarök)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/3aa83db8-2251-4657-8634-769530b54f3f.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 80,
+      "name": "See No Evil",
+      "description": "Teleport-Assassinate two enemies and fly away without being detected (Dawn of Ragnarök)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/1d37cf30-3e16-4676-a627-e7baeb30f227.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 81,
+      "name": "Flying Fortress",
+      "description": "Reach a Muspelheim Monolith (Dawn of Ragnarök)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/7790d803-11c2-45bc-bfb9-fa991c565675.png",
+      "dlcGroup": "Assassin's Creed® Valhalla Dawn of Ragnarök"
+    },
+    {
+      "trophyId": 82,
+      "name": "Full Master",
+      "description": "Earn all Gold Medals available in Mastery Challenge",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/ea3047aa-b710-4a75-9e85-223011d9a7a8.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: Mastery Challenge The Reckoning (Part 2)"
+    },
+    {
+      "trophyId": 83,
+      "name": "Sacrificial Victory",
+      "description": "Defeat Hel with the Draugr's Toll Outfit equipped (The Forgotten Saga)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/56b67637-8869-4aba-9803-1e8ad6ae5e8d.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 84,
+      "name": "Freedom Fighter",
+      "description": "Reunite the dead within Kaldstad, Døkkerland and Nidheim (The Forgotten Saga)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/d3f876b9-ad28-4696-846d-3c0d735998c3.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 85,
+      "name": "Pure of Heart",
+      "description": "Defeat Nidhogg without using an Elk Shrine (The Forgotten Saga)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/df3c238c-4cd7-4a99-916c-f4702d51aa5e.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 86,
+      "name": "Crossing Dókkerland",
+      "description": "Complete all encounters in Dókkerland (The Forgotten Saga)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/ec046b3e-41a2-469c-ba85-5e41ebf8ea5f.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 87,
+      "name": "High Kick",
+      "description": "Knock 10 enemies off of ledges using the Kick of Tyr Ability (The Forgotten Saga)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/049740c8-8dfd-4044-9fe8-b4feda3f499e.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 88,
+      "name": "Royal Treatment",
+      "description": "Find Hel's Majordomo (The Forgotten Saga)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/ac1ff085-8e8f-4b5d-aef7-4e38ce0ba94c.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 89,
+      "name": "A Favored Customer",
+      "description": "Buy all of Nar's Favors at least once (The Forgotten Saga)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/82bcf8be-1db2-4a24-8ffb-573687d28a98.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 90,
+      "name": "The Queen's Fall",
+      "description": "Defeat Hel, ruler of Niflheim (The Forgotten Saga)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/05f697cf-9eb5-4a92-96db-41cfb8fc6966.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 91,
+      "name": "Returning to the Roots",
+      "description": "Return to Odin's Camp for the first time (The Forgotten Saga)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/52fac76b-f442-4b09-938c-cc9dd1c7176a.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: The Forgotten Saga"
+    },
+    {
+      "trophyId": 92,
+      "name": "Heroes of Ancient Britain",
+      "description": "Complete all Tombs of the Fallen",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR20954_00/1e2505ff-5f62-44ff-b1d0-de0f7b50144c.png",
+      "dlcGroup": "Assassin's Creed® Valhalla: Tombs of the Fallen: Buried Knowledge"
+    }
+  ]
+}

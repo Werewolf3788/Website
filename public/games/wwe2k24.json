@@ -1,0 +1,459 @@
+{
+  "schema_version": 1,
+  "game": "WWE 2K24",
+  "gameId": "wwe2k24",
+  "commId": "NPWR38397_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR38397_00",
+      "titleId": "PPSA16306_00",
+      "conceptId": 10007978
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202401/0902/8ef9ab648b8b46461778764d6942c44a1c485abd7879e7ce.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "All Trophies Earned",
+      "description": "Earn all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/2a0f403a-59c6-4d88-8c1b-41ee8db1e797.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Where it All Begins… Again",
+      "description": "Complete One Objective in Showcase Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/0d19b9fe-638d-41c6-b4bb-2ec5fed52353.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Bigger. Better. Badder.",
+      "description": "Win One Match in Showcase Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/3fb1ef80-e8e9-43a8-9e38-d5c6bf32075a.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "What the World is Watching",
+      "description": "Complete All Objectives in One Match in Showcase Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/5bf8c82f-2e6b-470f-ae0b-77a853cef2ea.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Ragin' Climax",
+      "description": "Crown \"Champion of WrestleMania\" in Showcase Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/11e275da-dada-4c91-a2f5-b9441768d779.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "All Grown Up",
+      "description": "Win All Matches in Showcase Mode.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/df1a37ff-9776-405d-8a35-ae6a7623de9b.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Ultimate Challenge",
+      "description": "Complete All Objectives in All Matches in Showcase Mode.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/d1fcdd1e-13b0-4942-919c-6ab532aee50a.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Square Up",
+      "description": "Complete a Rivalry Match using any Brawl category Rival Action (Universe Classic or Superstar Mode).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/0ddf3be5-554f-4955-bb65-4a5c7fdc5272.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Trail Blazer",
+      "description": "Choose and apply any option from the Manage Superstar menu (Universe Superstar Mode).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/1e0869a7-4e77-439f-adc7-7922e156d481.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Cash-In Ringer",
+      "description": "Win a championship through a Money in the Bank cash-in (Universe Classic or Superstar Mode).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/e1b1b50f-fc20-4bfe-888d-47baf8c45984.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "On a Roll",
+      "description": "Spend a total of 50 Momentum or more in a single rivalry (Universe Superstar Mode).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/a526d095-abc1-4052-9a4a-454d3453cdc4.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Get Lost",
+      "description": "Force a Superstar to leave via a Loser Leaves Town Rivalry Outcome (Superstar Mode).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/cc6ad3e9-83f4-424b-8234-ee96ef582241.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Fore!",
+      "description": "Throw any weapon (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/eb3eadf9-2fff-4ca6-9757-5f598ca6ecc5.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Red Light, Green Light",
+      "description": "Stop an opponent via Freeze and follow up with a successful attack (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/4fcc9812-bf26-4efa-bca8-fa9d384a6946.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Gold Medal Sprinter",
+      "description": "Successfully run through a 30-Person Turmoil Gauntlet match on Legend difficulty (Play Mode vs AI).",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/a626883a-1b0e-47ba-9f87-829ca3a7ae81.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "2,803 Days",
+      "description": "As Bruno Sammartino, pin or submit Roman Reigns without using any Paybacks on Legend difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/1cbf2d94-57d1-4a6a-b91e-c9bc74a1eb04.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Down the Middle",
+      "description": "Fairly officiate a Special Guest Referee match without being ejected (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/21dc795a-f2a8-44a5-a9eb-239824930377.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Not Another Montreal",
+      "description": "As referee, call for the end of the match before a superstar taps out (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/1cd0f776-e0c9-4e8d-8359-7f52bee15820.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Closed Casket",
+      "description": "Defeat Undertaker in a Casket match on Legend difficulty (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/9b9ede99-1ce2-4ab0-a14d-9a8237c69586.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "No Visiting Hours",
+      "description": "Win an Ambulance match without losing the match ending mini-game on Legend (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/aeafeed3-a290-4ef9-be8a-9f5991e77025.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Super, Indeed",
+      "description": "Perform a successful Super finisher and win the match (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/f160df43-4ae2-4510-a622-ecf236d54b1d.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "True Resilience",
+      "description": "Win a Normal 1-On-1 match after kicking out of a Super finisher on Legend (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/49a36381-1192-453e-bb05-1d833139db1f.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Flame Thrower",
+      "description": "Win a Normal 1-on-1 match via pinfall after having thrown a successful Fireball (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/b054dbe5-5cc5-4f7e-87ee-77e112a8ed58.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Rise of the Megastar",
+      "description": "As LA Knight, beat Finn Bálor in a normal 1-on-1 match on Legend difficulty (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/dd46ba0f-cc3e-4b1d-ab05-cbe8d9ce660c.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "Trades No Longer Accepted",
+      "description": "Win the Trading Blows mini-game by hitting the Instant-Win target zone (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/42e6a6aa-9962-4fdd-94d7-5bbd3dab0910.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Where is that Referee?!",
+      "description": "As the Special Guest Referee, end the match via pinfall with a fast-count (Play Mode vs AI).",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/906d72ef-a39a-4c8d-8088-c2d752ec097e.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Faction Wars Champion",
+      "description": "Defeat 30 Faction Wars Bosses in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/52e9bae4-4c2b-446d-a58a-bbcaa69b276a.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Rise Through the Ranks",
+      "description": "Earn a Leaderboard Reward from a Ranked Play Season in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/f5aedd1e-f442-4f84-bd18-6a7c08dc0705.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Loyalty Confirmed",
+      "description": "Earn a Loyalty Reward in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/335325cb-1aad-4556-b961-1411d0df795f.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Taste of Victory",
+      "description": "Win a match in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/4b73a663-ce05-4f97-b3b1-93acfbc78fd2.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "A Promising Start",
+      "description": "Complete a Lifetime Challenge in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/1e4f4235-b586-4ee8-9088-9235ebac8ee9.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Journey of a Lifetime",
+      "description": "Complete 15 Lifetime Challenges in MyFACTION.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/53b5bf8d-7ae4-4ca4-b320-c62b99db418f.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "A Good Start",
+      "description": "Complete a Proving Grounds Tower in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/135ef2dc-301d-4cd0-81c2-df982e84165b.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Weekly Winner",
+      "description": "Complete a Weekly Tower in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/5ddc3d0c-8768-4f89-a5fc-32bc49e80853.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Daily Progress",
+      "description": "Complete a Daily Challenge in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/6cc16fa0-05eb-42b7-a2f0-14d44c8b4776.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Chapter and Verse",
+      "description": "Complete a Proving Grounds Chapter in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/8c3d3ad9-8e8d-48e1-a1ed-8bdfa8394eda.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "Champion For A Day",
+      "description": "Complete all 3 of a day's Daily Challenges in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/87aab8ca-94ae-4c77-ba56-8a000dc62485.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Never Felt More A-LIVE",
+      "description": "Complete 10 LIVE Events in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/a79cd240-3090-49d3-a578-43d9f2fc6425.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Beginner's Luck",
+      "description": "Complete ALL Intro Challenges in MyFACTION.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/a40f01a9-b0e3-4e13-b16d-63319c214ebc.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Universal Success",
+      "description": "Undisputed - Win the Undisputed WWE Universal Championship.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/7c7490b3-280f-4772-b2a4-2d3ea49dfb3d.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Team Extreme",
+      "description": "Undisputed - Train with Lita.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/ee51b0db-002b-40f5-8505-5cea485bd093.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "Getting Dirty with Dom",
+      "description": "Undisputed - Make a deal with Dominik.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/dca8c5bd-9c08-4240-9b73-5cd1aeebd45a.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "The Gold Standard",
+      "description": "Undisputed - Defeat Cody Rhodes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/d99d3f08-5343-4f91-8047-b19d3340af07.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "Disputed No More",
+      "description": "Undisputed - Complete Undisputed MyRISE story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/12981303-d2d6-41a7-b92d-bfc619515b34.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "An Awesome Decision",
+      "description": "Undisputed - Team up with The Miz.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/d96d60ff-2d09-4a43-aa15-912eee91e393.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "A Trip To Orlando",
+      "description": "Undisputed - Go to NXT.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/4a13eec8-f037-43ff-9e5c-20bc33a9eb3e.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Sign on the Dotted Line",
+      "description": "Unleashed - Sign to WWE Raw.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/5d8e8096-0ec1-46f5-a07d-93cf49325312.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "The Gripe Bomb",
+      "description": "Unleashed - Stand up for yourself in front of the WWE Universe.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/578ee85a-a0a7-43c8-a850-60e88f1ca234.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Bad Times Don't Last, Bad Guys Do",
+      "description": "Unleashed - Defeat Rhea Ripley.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/5f4f6468-521d-4a7d-aee2-872f82d43d60.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "Manifest Destiny",
+      "description": "Unleashed - Defeat The Manifestation.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/35868b31-4b89-40b0-b67f-82a4f01e2975.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "The A-Lister",
+      "description": "Unleashed - Get Cast in a Major Motion Picture.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/5fb81c75-134b-4b28-86d7-4c3d44d711ec.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "A Real Psycho",
+      "description": "Unleashed - Complete All 4 Psycho Sally Optional Storylines.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/0e60401c-2123-4ca2-adb8-02ce6ae600ae.png"
+    },
+    {
+      "trophyId": 52,
+      "name": "It's a Woman's World (Championship)",
+      "description": "Unleashed - Win the WWE Women's World Championship.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/38e28357-331b-4bf0-9a58-f5f38f503f7a.png"
+    },
+    {
+      "trophyId": 53,
+      "name": "The Beginning of the Future",
+      "description": "Unleashed - Complete Unleashed MyRISE story.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/8bc7e8ed-572f-4835-b06b-67bf5eab620b.png"
+    },
+    {
+      "trophyId": 54,
+      "name": "Undeniable",
+      "description": "Complete both \"Undisputed\" and \"Unleashed\" MyRISE stories.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/0942b7e3-9569-4a45-a9df-b1a199a8ad69.png"
+    },
+    {
+      "trophyId": 55,
+      "name": "Zero to Hero",
+      "description": "MyGM, Level up a single talent to level 25.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/abdf065f-6424-47ef-bd30-35dbba9d993e.png"
+    },
+    {
+      "trophyId": 56,
+      "name": "Logistic Liaison",
+      "description": "MyGM, Boost a tier 7 crew, special effects, or advertisement logistic.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/d665196f-04da-4fe3-a8f9-822fe26c135e.png"
+    },
+    {
+      "trophyId": 57,
+      "name": "Immortal Combat",
+      "description": "MyGM, Book a fatal 4 way title match, only using Immortal talent.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/7c1b01ae-96cb-44e9-883d-e5e6d571e722.png"
+    },
+    {
+      "trophyId": 58,
+      "name": "Trade Secrets",
+      "description": "MyGM, Make 25 successful trades with CPU opponents.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/c1b1507a-03c1-4bd6-b3a8-e0824e7a98be.png"
+    },
+    {
+      "trophyId": 59,
+      "name": "Extreme Rules",
+      "description": "MyGM, ENTER THE HoF in FIRST PLACE, playing as ECW with EXTREME AI and GAME difficulties activated.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/baab45c4-02dd-4ac1-9a0f-cf1674cb29d9.png"
+    },
+    {
+      "trophyId": 60,
+      "name": "It's AsSIGNed",
+      "description": "Create A Sign and assign it to a Superstar.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/3f06d0b0-afa7-4d99-9352-b1901bd0746c.png"
+    },
+    {
+      "trophyId": 61,
+      "name": "Under Construction",
+      "description": "Create an arena and have a match in it.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/21c942d5-798c-477a-85ce-d6a3f8cd130e.png"
+    },
+    {
+      "trophyId": 62,
+      "name": "Can't Call What You Can't See",
+      "description": "Create and Assign a Referee outfit in CAS.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR38397_00/d012b877-0430-40d9-af9f-a7c43eec2956.png"
+    }
+  ]
+}

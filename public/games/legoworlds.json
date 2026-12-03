@@ -1,0 +1,532 @@
+{
+  "schema_version": 1,
+  "game": "LEGO® Worlds",
+  "gameId": "legoworlds",
+  "commId": "NPWR09552_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR09552_00",
+      "titleId": "CUSA02985_00",
+      "conceptId": 202508
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA02979_00/3/i_d38f9cbc8fec7c7a46f5905841846f01a194778f5d550a6e6b2a88a3e37adc50/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master of Master Builders!",
+      "description": "Collect all the trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/37691DE046BDC9CAA517F44D7ABC98DD3EB2CFE0.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Pirate Playground Professional",
+      "description": "Complete the Pirate Playground World",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/CF2803ECC8AE14D6E8A74B96E28E1C79F8327570.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Prehistoric Protector",
+      "description": "Complete the Prehistoric Peril World",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/25231E6F61F6F1C9AC3A0E44BFD9891B2B54A8A0.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Candy Custodian",
+      "description": "Complete the Candy Construction Capers World",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/D38F2381B7DBE86C3BBBFB914B9F372F677F4B67.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Champion of Companions",
+      "description": "Tame and have two pets following you at the same time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/D3093D605036736B87385F33481EA22EEF867D95.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Tremendous Vehicular Terraformer",
+      "description": "Use the terraforming abilities of  all capable vehicles",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/E94E9EB7AFDD91D65FF89BB8561B105EAA889CB8.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Insane stunts!",
+      "description": "Get 5 seconds of continuous vehicle air time (not including off the edge of the world)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/842E91133F2F428239D1EDEBFFB79F42DB916718.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Proficient Parkour Prowess",
+      "description": "15 seconds of consecutive climbing, jumping or back-flipping",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/51AF8810F2FA5A6B8FC4677515EF09322198A5A8.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "The Great and Grand Grappler",
+      "description": "Accumulate 10+ seconds of consecutive zip time with the grapple gun in one grapple session",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/06DB59C50B153D53DC78D238F0934E182832DECE.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Creature Comforts",
+      "description": "Ride 4 different creatures within 60 seconds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/FE90A7A616E91EBB5947AD994C335F5D425FC59E.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "All Biomed Out",
+      "description": "Find all the Biomes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/156B62B49BDF3377EDAED869DC64CFD61A83E04B.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Ravenous Stud Collector",
+      "description": "Collect 60,000+ studs in a single streak (no more than a 2 second gap between each stud collected)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/EF3216350318BD8456A5ABA409D836D4C8C8B064.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Champion of Combat Capers",
+      "description": "Defeat 7 enemies in a streak (with a maximum 12 second gap in between)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/978B1175698F253E340548D79F5A7E7A0C90A23A.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Ultimate Skydive!",
+      "description": "Skydive uninterrupted from the highest point possible to the lowest point possible!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/CEEF8E72DB4C536B75BE8A5F94EED4884CD055AC.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Into the Abyss",
+      "description": "Dive continually for 3+ minutes",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/784A96079CFD54E4FCD870AD0CB5A0017C67F525.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Flying Paintbrush",
+      "description": "Splat a seagull with the paint-ball gun while it's mid-flight",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/0021A32B70C21A949BD4405C3EC616371F5D4A06.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Duet",
+      "description": "Play an instrument next to another player, who's playing a different instrument",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/91FE042943D883D38CAA09DB48DCF8814107B8F5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Highland Coo!",
+      "description": "Play bagpipes to a brown bull",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/08B2B3446704D41377BA652A33D02544F5E39157.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Trumpet Trunk Trumpeter",
+      "description": "Play the trumpet to an Elephant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/FE637901573AFFA41985729DE93AFCBBFBA44958.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Pied Piper of Squirreldom",
+      "description": "Have 5 squirrels following you around at the same time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/8285A5D4B16D374586844F69433DCA5FF13BCB6E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Pink Steed",
+      "description": "Chase down and ride a Pig",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/7CB8E31F45F3E0839E881289EE8F3FFEEBD1F06F.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Fluffy Steed",
+      "description": "Chase down and ride a Sheep",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/14B9FF3519C3584FCA98D2F6961DAFF57C4F3BFC.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "A Well-Trained Dragon",
+      "description": "Blow up another player with a ridden Dragon fire ball",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/C0A44DF917ABC461F6FDAA9F72B18B0BA3EBBC96.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Rank - Learner Builder!",
+      "description": "Start your Adventure!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/0D29D9C6F3C009A58A586DFA5C3FAAA5B5F975E2.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Rank - Discoverer Builder!",
+      "description": "Collect 3 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/5A283D960A64AE50B0852968E4FF25726520F8D8.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Rank - Explorer Builder!",
+      "description": "Collect 10 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/E7E45CD04548519B5776BAD80B5E8E692550BEC2.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Rank - Observer Builder!",
+      "description": "Collect 15 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/5FA6C042AA278A5C4FBF68541EF3543DBB25B34E.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Rank - Finder Builder!",
+      "description": "Collect 20 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/3E33BC1A1E00C3C56010572EB6AA59156C61D64C.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Rank - Traveler Builder!",
+      "description": "Collect 25 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/DD32D5707A323F53B81B202EB33E3E3518C704DA.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Rank - Navigator Builder!",
+      "description": "Collect 30 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/5BC5DF07B75111E8A6F3C4259229467D9AE8BFC5.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Rank - Collector Builder!",
+      "description": "Collect 40 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/3BE0FD5CEA3A4DDC61CA296E3E6DFFD4C4109A1E.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Rank - Adventurer Builder!",
+      "description": "Collect 50 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/B159182A304E04DE8F5723F22A805A32F0126BAF.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Rank - Advanced Builder!",
+      "description": "Collect 65 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/192644D7E8AFF03EF5526FCAC4A4489A5EF29D16.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Rank - Expert Builder!",
+      "description": "Collect 80 Gold Bricks",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/D350247C65DA8B38018AEE7BDAAADE1447A6D438.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Rank - MASTER BUILDER!!!",
+      "description": "Collect 100 Gold Bricks",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/4527CA98A8F1E2C6BED609868FC85AE1602D5EC3.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Civilization!",
+      "description": "Find and walk around a Town",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/252B593500DD49809B3F27210C16A27A1AB7E47C.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "It's Dangerous To Go Alone!",
+      "description": "Find an item in a chest",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/C672FB4F42AE4A75C7B127D90D413EA03D337740.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Photogenic",
+      "description": "Take a picture of a posing character",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/E23E2BF5A4FF22B8D390F1E2D746047E9FB693FC.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Legendary 1x1 Brick",
+      "description": "Find the Legendary 1x1 Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/035D9B8B9D3E799B458DD268D3C677A93BABC954.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Legendary 1x2 Brick",
+      "description": "Find the Legendary 1x2 Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/C439F5BCC2B0A09086F97812DDF83EB563B2F630.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Legendary 2x2 Brick",
+      "description": "Find the Legendary 2x2 Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/2F2A9D6CEC6049602D2C70025224FF3FB8D40F51.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Legendary 2x3 Brick",
+      "description": "Find the Legendary 2x3 Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/435C4B7436CCA6DE39627ADB15E03AF5C21AE0C8.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Legendary 2x4 Brick",
+      "description": "Find the Legendary 2x4 Brick",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/1CC03374CA9C629D94E7BAE65CA765D0C9EA977B.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Legendary 1x2 Slope Brick",
+      "description": "Find the Legendary 1x2 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/A383AFEC8429F35F0D8CAE9520ED010274EB877B.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Legendary 2x2 Slope Brick",
+      "description": "Find the Legendary 2x2 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/E85BFB776E6D7C9025EEE1A8F87236C95FE8923C.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Legendary 1x3 Slope Brick",
+      "description": "Find the Legendary 1x3 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/76A8531F5B610CDB5C67F464259FB3AE42000C9C.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Legendary 2x3 Slope Brick",
+      "description": "Find the Legendary 2x3 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/F447C8D5190AF1295C8577CF44E61ECDEBD39F5D.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Legendary 1x4 Slope Brick",
+      "description": "Find the Legendary 1x4 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/9A25C0ECB8A09004548F40B2D3E26975A088C758.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Legendary 2x4 Slope Brick",
+      "description": "Find the Legendary 2x4 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/852B6975922B2FAED39A4FC4FA3DE879756A40A2.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Legendary 1x2x3 Slope Brick",
+      "description": "Find the Legendary 1x2x3 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/A5E02BA91F1C32FEA9FE6DBD23FC13A15B451153.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Legendary 2x2x3 Slope Brick",
+      "description": "Find the Legendary 2x2x3 Slope Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/5EB4C4ECE1BD1AA262717EE3ADFC5269339D5AC0.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "Legendary 2x2 Corner Brick",
+      "description": "Find the Legendary 2x2 Corner Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/D03340EB80282CCF5A4082039302B07D7A0086EE.PNG"
+    },
+    {
+      "trophyId": 52,
+      "name": "Legendary 3x3 Corner Brick",
+      "description": "Find the Legendary 3x3 Corner Brick",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/2BDACBD40F056D91C632B1F0F616C9B97EB77A4A.PNG"
+    },
+    {
+      "trophyId": 53,
+      "name": "Hopping Hot and High",
+      "description": "Bounce on Lava 7 times consecutively",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/57D9E32FD6B231655987A36CEF0617BF873F9AAE.PNG"
+    },
+    {
+      "trophyId": 54,
+      "name": "Full Scale Musical",
+      "description": "Play all the musical note bricks within 10 seconds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/18E1C13A4311F6E30151172B4BA70EE672A867F1.PNG"
+    },
+    {
+      "trophyId": 55,
+      "name": "Dark, Dank and Dangerous",
+      "description": "Find a Dungeon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/19A0E52C1EA945809395ACCEA52F396F88D9B8E4.PNG"
+    },
+    {
+      "trophyId": 56,
+      "name": "Land Shark!",
+      "description": "Ride a Shark on land",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/A8E216C7EB73F057383955F0992E27AE07E526EB.PNG"
+    },
+    {
+      "trophyId": 57,
+      "name": "Designer's Delight",
+      "description": "Collect all the brick elements",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/2E8313A811BB5154758F3480E14B249C4CC9D6BF.PNG"
+    },
+    {
+      "trophyId": 58,
+      "name": "Troublemaker Takedown",
+      "description": "Catch a Troublemaker",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/8F58AAEE6ADB55A960D40EEB89FD8C174318D86E.PNG"
+    },
+    {
+      "trophyId": 59,
+      "name": "Bartering, Banter and Balloons!",
+      "description": "Buy something from the night Trader",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/EF59AFF47C95564F3269CB0FC9FCF4E338CB7334.PNG"
+    },
+    {
+      "trophyId": 60,
+      "name": "Billionaire!",
+      "description": "Collect a billion studs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/1B0A851BF2BEBC6D9B5C455932703A314FE43A31.PNG"
+    },
+    {
+      "trophyId": 61,
+      "name": "BADGER!",
+      "description": "Ride a Badger",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/56B97D4E8238120BE8D1F04201717778B6B1DD93.PNG"
+    },
+    {
+      "trophyId": 62,
+      "name": "...One Giant Leap for LEGO-kind!",
+      "description": "Driving the Space Buggy, launch it into the air for 3 seconds",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/19F966631C6DB011CD080FE12F096CD68C67948F.PNG",
+      "dlcGroup": "Classic Space Pack"
+    },
+    {
+      "trophyId": 63,
+      "name": "No Space For Spiders",
+      "description": "Defeat 8 Large Space Spiders within 40 seconds. Watch out for pincer attacks!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/BB81303DA0C8DC05CBBBDF47CFA17D258D32BDFF.PNG",
+      "dlcGroup": "Classic Space Pack"
+    },
+    {
+      "trophyId": 64,
+      "name": "Space Jam",
+      "description": "Play some lunar tunes on the moon with another player whilst using a different musical instrument",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/9F341C2101F50780BEA8A44E963DF33CFCD994CB.PNG",
+      "dlcGroup": "Classic Space Pack"
+    },
+    {
+      "trophyId": 65,
+      "name": "No Space Like Home",
+      "description": "Take Intergalactic Girl to the Classic Space Biome (Moonwalking optional!)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/10D04A0C01F581942D7F8D897D848C3E3A31011A.PNG",
+      "dlcGroup": "Classic Space Pack"
+    },
+    {
+      "trophyId": 66,
+      "name": "What Does This Button Do?",
+      "description": "Shoot 10 rockets from the mobile Rocket Launcher",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/FBE6CA85178DCEE411A8CDF73B68B40F8888F8B2.PNG",
+      "dlcGroup": "Classic Space Pack"
+    },
+    {
+      "trophyId": 67,
+      "name": "It's Alive!",
+      "description": "Create a single custom character, using a part from each of the new monster characters",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/1167F009321919864F7E0E5B7F2FD44311329277.PNG",
+      "dlcGroup": "Monsters Pack"
+    },
+    {
+      "trophyId": 68,
+      "name": "The Mayor of Monsterville",
+      "description": "Stake a claim to Monster Town by playing as the classic Vampire character in the Monsters pack",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/C57A6023761AFAA6B36BBDC45EDA17D709D2595F.PNG",
+      "dlcGroup": "Monsters Pack"
+    },
+    {
+      "trophyId": 69,
+      "name": "Monster Mash",
+      "description": "Play a guitar solo in the Monster Biome stage area in front of the crowd",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/34E7F68F8B7109564ED8CD0D70F92BDBB6F7F3FE.PNG",
+      "dlcGroup": "Monsters Pack"
+    },
+    {
+      "trophyId": 70,
+      "name": "Colour me Spooked",
+      "description": "Use the paintball gun to splatter paint on all the new monster characters",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/13B461B87D6ED7D97ED9D7285ACDAB2AA3276BBE.PNG",
+      "dlcGroup": "Monsters Pack"
+    },
+    {
+      "trophyId": 71,
+      "name": "Sucker For Love",
+      "description": "Collect Vampire & Lord Vampyre's Bride, then place them together in the Monsters castle",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09552_00_000BFD9328289682108939214D651B055CD8605F8E/47930CA3B9B04A157B24F18DC4020FB64C60B038.PNG",
+      "dlcGroup": "Monsters Pack"
+    }
+  ]
+}

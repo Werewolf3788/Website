@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "game": "Megadimension Neptunia VII",
+  "gameId": "megadimensionneptuniavii",
+  "commId": "NPWR09488_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR09488_00",
+      "titleId": "CUSA03133_00",
+      "conceptId": 202663
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA03124_00/3/i_55da6d1cc088dd295fad7f540c9af5412c0339092e647bb57618de86a929c88b/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Megadimension Master",
+      "description": "Completed Neptunia VII!",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/C96E61C93DD355AE5323135541913DE140764CC8.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Neptune Activated",
+      "description": "Started a New Game.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/27BBFA9C24579C15E94E94641B8CBDF2685D7EB1.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Zero Dimension Master",
+      "description": "Cleared [Zero Dimension Neptunia Z: Twilight of the Desperate CPU].",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/E0BB56A6869716A7807A5502BC61979347789F6C.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Hyper Dimension Master",
+      "description": "Cleared [Hyper Dimension Neptunia G: The Golden Leaders, Reconstructors of Gamindustri].",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/60A3155101739F028D337E88B6E301BC05D92F80.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Ascension Ending",
+      "description": "Achieved Ascension Ending in [Heart Dimension Neptunia H: Into Legend].",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/F5667DB40028050FAB12FFFE7FD65552A5E392F7.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Revival Ending",
+      "description": "Achieved Revival Ending in [Heart Dimension Neptunia H: Into Legend].",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/530AF504060467E99752F8DE439760F405BB9884.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Slice Through!",
+      "description": "Used Route Building for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/8A1A9FD27014F975E90BC920817C495194E441FD.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Investor",
+      "description": "Invested for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/BF61C0ADC34EF2C16553D9B3F89C542C3A900C98.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Owner",
+      "description": "Invested in either Commerce, Industry, or Public Relations to max level.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/7B418417C897C9B0451A70430B951F8CF9DBBDE5.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Mayor",
+      "description": "Invested in Commerce, Industry, and Public Relations to max level for all cities.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/85EEE3ADF01BD923E44BB1D24EBECFD99B79F2EC.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Trader",
+      "description": "Connected two cities and traded between them.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/1136AC472F0108464535131B5CBFD9FA37ABA52A.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Lovey-Dovey",
+      "description": "Maxed a Lily Rank.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/4ACA3EF42E9AED4577B6024CA5D4EB0AA57B01BB.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Harem",
+      "description": "Maxed all Lily Ranks for a single person.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/87AC0EE349F871DB77315C1ED6F894BD0686E1DA.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Godly Game Creator",
+      "description": "Produced 10 \"Godly Games\" within Disc Dev.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/7CC346AC40C8A140F4675A0BA3FC12079A63FFB3.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Sucky Game Creator",
+      "description": "Produced 10 \"Sucky Games\" within Disc Dev.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/F79155BA97C764334CC31034BAC83405B969D7E2.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Got Rare Item!",
+      "description": "Acquired a rare item for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/19D9C80C20CF6CF0D18519AB0856EFB6C6972CF0.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Got Super Rare Item!",
+      "description": "Acquired a super rare item for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/4F091DD45AF18BDCE95240949FECEF07579636C2.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Figure Collector",
+      "description": "Collected all figurines from Chocolate Eggs.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/64ACEAB630C5E9230A53C941F5B4D0E810A3BF77.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Card Master",
+      "description": "Collected all cards from CPU Chips.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/97217FC8E722B2FE6A8C64578EF05076A24406A0.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Treasure Hunter",
+      "description": "Found all of the hidden Treasure Boxes.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/B971967B1613D7092171518C5DC0CDBC990D344E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Scavenger Novice",
+      "description": "Acquired 50 items from dungeon objects.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/824125DB65D22146E7B58D17C6C0C3BA5DBEED1A.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Scavenger Master",
+      "description": "Acquired 100 items from dungeon objects.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/29E9FC14E7515F08A63ECAC2E8BC2F759A28B59A.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Item Meister",
+      "description": "Developed 100 different item types.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/5E2F290670DDA4A34A31E6D9088F7A74D6F5C801.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Millionaire",
+      "description": "Earned a total of one million credits.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/D0247C554F59D8AA5337826676E0D08D216ACBC8.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Battle Veteran",
+      "description": "Fought in 300 battles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/32D40C8E60155E0064D4935414B9FDBADF25C924.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Battle Master",
+      "description": "Fought in 1000 battles.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/BBA882C7ED3550A6D6C89E8336E14ABB48560BB2.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Hit Combo",
+      "description": "Achieved 100 Hits.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/1A0F62722025AC32B98CD808E68C6B3B3F7DD360.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Maximum Firepower",
+      "description": "Achieved maximum damage of 100,000.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/A2486BDAFDD7F0524D842CEA1BA88D84C2934F95.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Ultimate Evolution",
+      "description": "Changed into Next Form for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/DE367E0014313162772C3C194E067A1C2C969C22.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Pinch Coordination",
+      "description": "Used a two person Formation Skill for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/BF50E5FB9EB6E22B265AACE45A9A34EB5300DAAA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Surround Coordination",
+      "description": "Used a three or four person Formation Skill for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/2CB98C81E64825CDD6DA72F3E8ACAC325F84D7CE.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Coordination Expert",
+      "description": "Used Formation Skills 100 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/C4CFB89DF22FDE62200052AE3464B5CB3A5CAE87.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Parts Remover",
+      "description": "Caused a Parts Break 100 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/8EF6224C9079B98EC42927BC5A688E19D05EFB39.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Max Level Attained",
+      "description": "Got one person to Level 99.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/67EEE0D0097B0950BB7029A0D2DEE63AC97F3272.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Quiz King",
+      "description": "Answered all \"Quiz! Millionep\" questions correctly.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR09488_00_0052DB4DDDDB655425418C63F54901901D5F1D4867/BA977F512118D38396AC4D0956A27731EB43507D.PNG"
+    }
+  ]
+}

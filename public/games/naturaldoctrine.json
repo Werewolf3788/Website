@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "game": "NAtURAL DOCtRINE",
+  "gameId": "naturaldoctrine",
+  "commId": "NPWR06992_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR06992_00",
+      "titleId": "CUSA00705_00",
+      "conceptId": 203071
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00721_00/4/i_8713eabdeeb8a0ade5efe7ea16f25ba379ac8d2f21fc1e9e5f8d20216096ca2b/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "NAtURAL DOCtRINE",
+      "description": "Earned every other trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/EDA9BD13C0077B6954B28CFCF7821B23594AA084.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Adaptation!",
+      "description": "Switched equipment during battle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/6D990587ABC240BBEC7EF9939B58DC8D2EE2C33D.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Vasily...!",
+      "description": "Vasily has left the party...",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/D2C09CE7FE3B3144CE9CA9FB34A8E44DCC2C16BE.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "War Veteran",
+      "description": "Zekelinde left the party, and joined up once again...",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/5B67AE9D1D3E4377BEE4730D9A10B7DBE7A67599.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Meet the Bergman",
+      "description": "Signed a contract with Anka.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/1E26F96D4EC66EAAFE62434873A170873939E351.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Pompous Apprentice",
+      "description": "Nebula joined the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/E07111F9FA5B734DE225D955729507798009F374.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Free and Easy",
+      "description": "Tatyana joined the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/572F4FC63F3E69CE3A3E95DA500670802D04F16E.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Leaving the Ritterorden Behind",
+      "description": "Erna joined the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/9BC6244D8BF5B9E27C754ED03BE5F9D94FD740CA.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Unrelenting Sage",
+      "description": "Ingbert joined the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/D3C0EBCB1A9561244F4CD888668365F6DBE5379F.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Li'l Golem Lover",
+      "description": "Mel and her iron giant joined the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/DC6B7157D611B4749763396FDA2B92878DAF5E92.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Dragon Priestess",
+      "description": "Gomori joined the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/09357FE07FDB4B192843263EA769B651FFE5AAF1.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "King of the Orcs",
+      "description": "Met Aslan, the Lion of Legend.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/D2CAA87F618CCC4CB93F48FF7D1D6C61EB3C9C66.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Master of the Undying Army",
+      "description": "Met Gomorrah, the Undying King.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/E876B8118AB7F6801E9094B44FAA10A8E7D592BF.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Treasured Ultranium",
+      "description": "Borrowed a rare treasure from the kingdom of the lizardfolk.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/6411756488217D4293B93D9D5F1A3FD88E3A9505.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Breath of the Ancient",
+      "description": "Encounter the ancient dragon Onatu, secluded deep within the Sacred Mountain.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/331E0B4FAC9B63E5EC2630544902E0604CDA74A7.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "To the Burning Castle!",
+      "description": "Entered the fortress of Feste.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/B9AD196A45CE384D3DE2DEB8AC583111DC214774.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Bosom of the Enemy",
+      "description": "Stepped foot in the lair of the gorians.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/AE7338A8A1CF876221803F7592ACF4F1DA6E0864.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Labyrinth Domination",
+      "description": "Defeated the minotaur.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/2E4F49C21A002E7613F34CBDBB881DA2CBAFFD9D.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Releasing Mom and Dad",
+      "description": "Defeated Tatyana's parents.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/4BAEA3DB4AA8F5C114934EB756D438D8A15B3D47.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Revenge!",
+      "description": "Defeated a gorian sentry.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/C2350CE40846B080734E9F3B76CBB15AADCAAB53.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Defeating the Big One",
+      "description": "Defeated a gorian dreadnought.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/E2B827A91BA9258D74B2ABB7615AC12CE8B395B7.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Overcoming a Challenge",
+      "description": "Defeated a gorian ultron.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/F623C3DDA23F548104D645FAC40B4D8DEEB59E75.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Survival of the...",
+      "description": "Defeated the gorian queen.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/F8091D9952D23843AB4259354609A4098A541256.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Bergman Explorer",
+      "description": "Collected a total of 10g of Pluton.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/E84C6CB5F8E9DD104D138AC5B2100522AC2F891E.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Vogeljaeger Bodyguard",
+      "description": "Defeated 100 goblins.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/B61598FDB3221327F54FC792A7143C3C7003E955.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Next Initiative",
+      "description": "Defeated an enemy who had the next Initiative, leading to consecutive Initiatives.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/43B5C7D990C2DB26C7E6E3CA0494965F37695C54.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Return Fire!",
+      "description": "Defeated an enemy with return fire.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/93BF6F4A883FAA35E378DB78AE98AA502398824D.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Pluton Destruction",
+      "description": "Used 'Pluton Arrow' for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/75E07BCB65093565CCA59DA01F0D494E3F990E5E.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Waves of Anger!",
+      "description": "Linked with all 9 allies.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/AAEBF6AFAFC21B6313B0AF679A2731369E5D124E.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Death of an Undying King",
+      "description": "Defeated the Undying King that reigned over the abandoned city of Sodom.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/D3766F0CB1FA82DA2B948A100BF51274BEEDB25B.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Complete Victory",
+      "description": "Cleared the game without losing a single ally.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/A1DFA23E346F461048E413ADF562D913C732DBB8.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "[Multi] Victory",
+      "description": "Won a competitive multiplayer match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/C28C6326CE9694681C8DF92F42B9F817727D210D.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "[Multi] Co-Op Victory",
+      "description": "Won a cooperative multiplayer match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/DA5AE111F4117427888BBE8361A09581AC5EF4E3.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "[Multi] The First Step",
+      "description": "Switched out a card in a registered multiplayer deck.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/3254D0B79BA32897914F550A84D1C86BC4EBE06E.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "[Multi] Rank Up!",
+      "description": "Increased your multiplayer rank for the first time.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/FC0777251B5A61548977F5EEB2F76430B0791EE8.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "[Multi] Dominating Superiors",
+      "description": "Defeated a higher ranked player than you.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/A57E1B183D380143846638AD2F662157530C6D0F.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "[Multi] Beginner Collection",
+      "description": "Obtained 5 cards.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/32F987055E60F16B45CAF161915209ABCDE6A2A1.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "[Multi] Super Size!",
+      "description": "Obtained a card with a maximum size of 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/F7D80DCBAFE952AACCB306230665F939E0ED0B88.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "[Multi] Shining Star",
+      "description": "Obtained a truly superlative card.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/19298AE6B64FA12F03910B19947E66A76F9A09A3.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "[Multi] Top Rated",
+      "description": "Created a deck of rating A or higher.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/0B26A198ACC9759A8E3046780C6ADBCBA40EDBA2.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "[Multi] The Chosen One",
+      "description": "Reached A rank.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/23D8AB9F768AE43CCAC7B72144A62C8690DC66FE.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "[Multi] Card Collector",
+      "description": "Earned 50 cards.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/E05E9369BCB829A7B36AC793C7F5EFAB53456C67.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "[Multi] Duel Master",
+      "description": "Won 100 times.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/3021D5CB54B85B6B37488F14708294C215864B79.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "[Multi] Card Master",
+      "description": "Earned 300 cards.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/7A0D3A7614CD7B14C6556F91185E878B8154615E.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "A Precious Thing",
+      "description": "Found Vasily's ring.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/D3F77B5D440BA429881CE2C8E2859995E9AD2642.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Together Forever",
+      "description": "Saved Vasily.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06992_00_0001E43A9295E20EA74313A0ECD1AFF07697C8D16C/6C4351481748EC4E9ADE4C378A0A28A5C0E32D8A.PNG"
+    }
+  ]
+}

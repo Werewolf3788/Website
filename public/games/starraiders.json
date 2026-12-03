@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "game": "Star Raiders",
+  "gameId": "starraiders",
+  "commId": "NPWR01525_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR01525_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/A42D5322B3B516A5FDEA2C7EBF33F6096A14A03B.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Pilot",
+      "description": "Obtain the rank of Pilot",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/109066C7C2ABB50DAC77D2FCAB188F52E43E592A.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Warrior",
+      "description": "Obtain the rank of Warrior",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/6008D2408EC0BDE207E219C45DD9F9F23AAEE969.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Commander",
+      "description": "Obtain the rank of Commander",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/EFFD14BC695BA821A0EC666DA3342F0AE9E3042A.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Star Commander",
+      "description": "Obtain the rank of Star Commander",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/F8C096369FF75617975318E3B5942E24CB7E8A95.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Star Raider!",
+      "description": "Complete the main storyline",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/182CBB013193425123F38393BB0284811979343D.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Arms Dealer",
+      "description": "Buy all of the weapon upgrades and android co-pilots",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/671C7ADE0981537C93052EF7595DE125D413E600.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Modal",
+      "description": "Score a fighter kill in each transformation in every Story Mission",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/935FB1839A686F72053E3AD5718D810FE6FA0E5B.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Zylon Collector Master",
+      "description": "Shoot down 50 Zylon Fighters",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/1DDC9BA7DACF823CC1A2FB7F79895D74468EBC4F.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Zylon Collector Legend",
+      "description": "Shoot down 100 Zylon Fighters",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/3CC6F6C1F8C116D159DA788BBEC9D54617A72129.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Turret Expert",
+      "description": "Destroy 30 Zylon fighters in Turret mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/45AC88AEEF0A51F924381A479693AD2CA9E52292.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Bully",
+      "description": "Destroy a Zylon Frigate without destroying any of its weapons",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/C4E2C4314C9BD9BE103FB352B72EB63224AFFA14.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Kingpin",
+      "description": "Destroy a Zylon Cruiser without destroying any of its weapons",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR01525_00_0084DEF13145628F80627C8E05F9CED535FB527CBA/88391BE91CC7926C061748D42A4837F12B02E41E.PNG"
+    }
+  ]
+}

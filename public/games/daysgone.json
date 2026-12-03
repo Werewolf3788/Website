@@ -1,0 +1,458 @@
+{
+  "schema_version": 1,
+  "game": "DAYS GONE",
+  "gameId": "daysgone",
+  "commId": "NPWR17130_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR17130_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/81687E4B5151D16193E5EC2A558719BBCB6BD363.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "One Percenter",
+      "description": "Go above and BEYOND, unlocking every trophy in Days Gone",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/BB451D3602FC1E63DA03F708193D82ACFA5A7260.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Just a Flesh Wound",
+      "description": "Get out of Crazy Willie's",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/F14D5D4E9ABB8082E3FDFC5FA320CE30D1C19EE7.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Special Delivery",
+      "description": "Make a delivery to Tucker or Copeland",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/5D72243529C85C66730543D6120928F7D681D55C.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "The Ends and the Means",
+      "description": "Discover what happened to NERO",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/E0184026F79387B0501EC3F0F1D0B108D43473C6.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Lost and Found",
+      "description": "Drive south with Boozer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/B36F5F46DBA03F9B3AACAB35D71AF0112DEF1BD4.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Brothers in Arm",
+      "description": "Check up on Boozer",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/973B649AA5477007096BD2B2CC137668FA298A73.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Take Back Your Name",
+      "description": "Return the favor",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/87196E878BBEDA7E5AA2DEB938675891F4EE9269.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Riding NOMAD",
+      "description": "Take to the road alone",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/5F0CABB93984CA1E843F4D0D9E3B104195DF0F54.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Hold on Tight",
+      "description": "See a familiar face",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/34A9ABC7CDAFC61FD986854068294A3905485B79.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "It's Getting Cold Outside",
+      "description": "Reconnect with what you lost",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/412850DFE2D2F51EECB7C5C320057C97A01D4615.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Morior Invictus",
+      "description": "Ride out to take back what's yours",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/14DE67D6FE59773D0ADD08370B0489D231BDFE92.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "I've Been Waiting for This",
+      "description": "Take revenge, once and for all",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/ABBDB0AC4CF846E12EA9D38310DFBF2E17E35C24.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Days Done",
+      "description": "Complete the story of Days Gone",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/CCB07380F29C43A6087BC4E527C91740E88E8561.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Ambush Camp Hunter",
+      "description": "Complete the Ambush Camp Hunter storyline",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/56885B21C8BC6A49EA5CF6516D87B8B4E7FE6AF4.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Infestation Exterminator",
+      "description": "Complete the Infestation Exterminator storyline",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/608DF5330F858C20147679D1F3CB12229272BE69.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Marauder Camp Hunter",
+      "description": "Complete the Marauder Camp Hunter storyline",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/512EE4C9B749FA780D32BCB498BF6E929FDB5BB1.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "World's End",
+      "description": "Complete the World's End storyline",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/4CDC107378489DC35FCDB57825A15E7CA607739A.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "One Down",
+      "description": "Defeat your first Horde",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/F35E3980F55E3FC3938B210864B3C39E7768BC54.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Farewell Drift",
+      "description": "Accumulate 10 minutes of drifting while on your bike",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/2FCBB98B061BB7583F05771926B568D9D9D15FA8.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "This is a Knife",
+      "description": "Kill a Breaker, Reacher, or Rager with a knife",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/DE8C758C8A696072535EAAFD216950EE4DBE1540.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Ghost of Farewell",
+      "description": "Get 100 stealth kills",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/B2C32B0A60BDD3349E65CC1B927740005D446D3D.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Old Reliable ",
+      "description": "Kill 200 Enemies with a Crafted Weapon",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/7E92A6834FC418270C01970078B1E313403DEFBE.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Variety is the Spice of Life",
+      "description": "Kill an enemy with every type of crossbow bolt",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/B47AE4F9599C5D9863F73D05E5EA87D7B2684DF4.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Farewell Original",
+      "description": "Purchase an upgrade under the Performance, Visual, and Paint Categories for your bike",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/CB9FD30FF082062EBC011FA8F39BEC22AAA3BFF5.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "First Time Buyer",
+      "description": "Upgrade your bike for the first time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/3604BB41546A23D3AD921B5ED7EB5B97FD3697F5.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Burnout Apocalypse",
+      "description": "Use nitro and drift at the same time on your bike for at least 5 seconds",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/725488A6FCB89C8B6919F9706B92A52E37EB2CC3.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "The Art of Bike Repair",
+      "description": "Apply 100 scrap to your bike",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/5A77DFD99CB66BF4C148AE63BECD9AE0AB7C4601.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "You've Got Red on You",
+      "description": "Collect 541 Items from corpses",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/EDD5D02F5AA0AB932F9C188F0ECF759962EFA9CE.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Lend Me Your Ears",
+      "description": "Collect 989 Freaker Ears",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/CE630A6624095BE9A09A0FFA402AA34049B86F14.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Finders Keepers",
+      "description": "Unlock your first collectible",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/FD9F5D6AEE46C03338864688C06F819750DA9374.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Wannabe Fortune Hunter",
+      "description": "Unlock over 50% of the collectibles",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/D93C961B03371BB54355D072A0890E952B4326FB.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "The Broken Roadshow",
+      "description": "Unlock over 75% of collectibles",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/9B7A81F25263FB7DAC89EF59E57FF456254637DB.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Surviving isn't Living",
+      "description": "Rescue 10 survivors",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/717C04C471BBA72DDFB9E824733A2F7428BBF7B4.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Better Living through Chemistry",
+      "description": "Upgrade either your Health, Stamina, or Focus for the first time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/F393B293933957B81CCFC1BCFB5B79329D7A2F09.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Performance Enhanced",
+      "description": "Max out either your Health, Stamina, or Focus ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/46F0EA92886D8309830867DAE1DE8F27A05EE56C.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Best Friends Forever",
+      "description": "Receive the Allied Trust status with an Encampment",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/6854CAC579E3C30934AE1F7516665DD214BB9B41.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Best Friends Forever (For Life)",
+      "description": "Gain the Allied Trust status with three different Encampments",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/E5E679B70708D650E46E0CB137A0645CD9E101F9.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Make it Rain",
+      "description": "Spend 20,000 credits at one Encampment",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/3843B67CE1827835221C4FD602FF5E29C3F87DAA.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Welcome to the Party, Pal",
+      "description": "Clear all Ambush Camps, Infestations, and NERO Checkpoints in a single region",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/7C390A7893E8D68F2B3760AE0A5C02CD3CDDB11C.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Kitchen Courier",
+      "description": "Sell Animal Meat or Plants to any Encampment",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/A968457AB239385649EFC3FDF0DC16663574BF91.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Don't Stop Me Now ",
+      "description": "Unlock your first skill",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/C17C29F724546DC2E15A42E8588C9E69D588C848.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "I'm Out of Control",
+      "description": "Unlock 15 skills",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/840DA66924BE768608C51D7CF15CA9DF3E69C4F6.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "There's No Stopping Me",
+      "description": "Unlock 30 skills",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/90FF474E1DF985A940F7C2286034C9A9F26D01C8.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Mr. Fahrenheit",
+      "description": "Unlock 45 skills",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/512FC8819188364B08D8DC3AF71C7CED483EF925.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Go Kick Rocks",
+      "description": "Knock down 12 Anarchist Cairns",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/F22B2787638E58AE32CC8AF891CE88DB8DE21565.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "D.I.Y. Oregonian",
+      "description": "Craft 50 items",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/F0171B4ACCEC1170413DCEECDDA8EEB55FCEB0AD.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Surviving is Living",
+      "description": "Complete the story of Days Gone in Survival Mode",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/9E00AC17FC374ADB1833BBDB558A98862B8CBCF9.PNG",
+      "dlcGroup": "DAYS GONE: Survival Mode"
+    },
+    {
+      "trophyId": 47,
+      "name": "Days Gone in 60 Seconds",
+      "description": "Defeat a Horde in under 1 minute in Survival Mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/CA634A7A2BDA91B89C2E4737D142FA30D11B701A.PNG",
+      "dlcGroup": "DAYS GONE: Survival Mode"
+    },
+    {
+      "trophyId": 48,
+      "name": "Participation Award",
+      "description": "Earn your first Bronze Medal in a Challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/0B2D342B49A82B2E95AC5A7806CD66F5E26D8044.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 49,
+      "name": "Second (the) Best",
+      "description": "Earn your first Silver Medal in a Challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/404526965256644291A6CCCC64165B3E327F38D4.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 50,
+      "name": "Golden Boy",
+      "description": "Earn your first Gold Medal in a Challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/D18494527B1A7CEA8296254A06F59CD0A4462138.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 51,
+      "name": "I Make This Look Good",
+      "description": "Earn a Gold Medal in a Challenge with a Character Skin and Custom Accent equipped",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/0793C83ADD214C956F7EFB0385C123A840E433ED.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 52,
+      "name": "Worthy",
+      "description": "Fully upgrade any Ring",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/51DB305A51CA3B322564E49013B2C13621428EF9.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 53,
+      "name": "Gold Team Rules",
+      "description": "Earn a Gold Medal in all Challenges",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/E30ACCED8CE6BC8155DD090EFF0E31114CC47889.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 54,
+      "name": "You Done Good, Kid",
+      "description": "Earn a Medal in all Sub-Challenges",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/29411D04E02EEB96465898763E23E2789510A506.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 55,
+      "name": "Dolla Dolla Bills, Y'all",
+      "description": "Spend 3000 credits on your Loadout",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/DFA74095B5BA3209997837F8B102909864B0BBD4.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 56,
+      "name": "Lost & Damned",
+      "description": "Reach the Founder Rank",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/BFF1487F57C37F3A2D62C4B948CC31B2901DDDE5.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 57,
+      "name": "Gotta Patch 'Em All",
+      "description": "Unlock all Patches",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/61C39980C06223898D061593F71AE737AE898ABC.PNG",
+      "dlcGroup": "DAYS GONE: Challenge Mode"
+    },
+    {
+      "trophyId": 58,
+      "name": "One More Ride",
+      "description": "Complete the story of Days Gone in New Game+",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/FC7EE174277BF9CBAF603E528292E138C27B198B.PNG",
+      "dlcGroup": "DAYS GONE: New Game+"
+    },
+    {
+      "trophyId": 59,
+      "name": "2 Days 2 Done",
+      "description": "Complete the story of Days Gone on Hard II or Survival II in New Game+",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/E0B08082B2C1E9EDB4C4B752747D7C8F472D744E.PNG",
+      "dlcGroup": "DAYS GONE: New Game+"
+    },
+    {
+      "trophyId": 60,
+      "name": "Logan's Shadow",
+      "description": "Kill an enemy with every type of ammo from a mysterious weapon earned in New Game+",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17130_00_002D14DB28AA079AB444D1AA3527D40F8F780DBAEE/668C9D56DE94D8AACFE8795466A88696CFD37B8B.PNG",
+      "dlcGroup": "DAYS GONE: New Game+"
+    }
+  ]
+}

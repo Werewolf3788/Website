@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty®: Black Ops II",
+  "gameId": "callofdutyblackopsii",
+  "commId": "NPWR59721_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR59721_00",
+      "titleId": "PPSA34502_00",
+      "conceptId": 10017658
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202606/2619/c4ce7fe379aa05dd3f6ecc11e8fa38dfea03d4b4a8bad73a.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum",
+      "description": "Awarded when all other trophies have been unlocked",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/645524a8-3ac7-437a-b1e1-32d0e7bbb27b.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "No Man Left Behind",
+      "description": "Rescue Woods.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/8c6089b1-a90f-4166-8d14-cfb7a6ea9280.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Gathering Storm",
+      "description": "Investigate the jungle facility.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/aeb56e81-ad96-4714-81ea-e753b6d7127a.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Shifting Sands",
+      "description": "Gather intel on Raul Menendez from Mullah Rahmaan.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/ea7121f3-8370-4a2d-a57d-dbc6efe54d2e.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Driven by Rage",
+      "description": "Take down Menendez and his operation.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b774aff9-7c7e-449c-bccf-13001fe11dc9.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Waterlogged",
+      "description": "Gather information on Raul Menendez' suspected terrorist plot.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/5db9b8d4-fcc6-4e5b-a5ef-9736b077d489.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "What Happens in Colossus...",
+      "description": "Find the Karma weapon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/cd513b4c-f97d-4470-8517-ac1883b340e2.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "False Profit",
+      "description": "Capture Manuel Noriega and bring him to justice.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/c691533d-f39d-4729-ba24-3efe307eeaae.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Deep Cover",
+      "description": "Capture Menendez.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/c4628eb2-fc35-40c9-8f7d-5470f9fe1529.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Sinking Star",
+      "description": "Interrogate Menendez.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/35c25b7e-0917-44c2-a701-9a2a3edcc0a5.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Late for the Prom",
+      "description": "Escort the president to the secure location in downtown LA.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/2bcf1872-2563-47eb-9552-ee909522dd80.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Death from Above",
+      "description": "Stop Menendez once and for all.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/355b5148-7986-451d-9ca7-351706168e2b.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Old Fashioned",
+      "description": "Complete \"Pyrrhic Victory\", \"Old Wounds\", \"Time And Fate\", and \"Suffer With Me\" in Veteran.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/f7b28725-33d9-46be-89ad-5de617dc46cd.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Futurist",
+      "description": "Complete all future levels in veteran.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/fafbfec2-e47f-4645-b646-7963941c10e7.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Giant Accomplishment",
+      "description": "Complete all challenges in Black Ops II.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/af5fc678-cc38-474a-960b-c049099af17a.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Mission Complete",
+      "description": "Complete all challenges in a level.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/22b025f6-6aa3-4677-a88a-b7dda6c7b85d.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Just Gettin' Started",
+      "description": "Complete 1 challenge in any level.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b341607f-938f-4c07-906b-40037d1b1a2b.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Singapore Sling",
+      "description": "Successfully neutralize the SDC freighter at Keppel Terminal.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/04a1ac81-ecb4-432e-be0e-101b9c2a8120.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Desert Storm",
+      "description": "Successfully escort the VIPs to safety.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/0072806a-853f-4933-877c-84119f331a30.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Defender ",
+      "description": "Successfully defend FOB Spectre from incursion.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/c03e704f-2e30-427c-9a81-a3705e8e35ab.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Black Ops II Master",
+      "description": "Complete the campaign on Hardened or Veteran difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/a6b5115a-86e5-43f9-8b76-3d013522ebf3.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Art of War",
+      "description": "Successfully assassinate SDC Chairman Tian Zhao.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/58381a2b-5e38-43b1-b367-bca13bfe3645.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Blind Date",
+      "description": "Successfully rescue HVI.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b3546e95-d487-47be-9cb0-11d0e0c7d504.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Family Reunion",
+      "description": "There are two futures.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/6e572fad-97ee-4a2e-8561-81dd830747b9.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Hey Good Looking",
+      "description": "Plastic surgery avoided",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/96b7324b-632a-49bb-8dd0-6f6230cf9d49.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Showdown",
+      "description": "A duel between rivals",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/22e52dfd-846e-488c-b95d-78559b08f56a.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Dirty Business",
+      "description": "Listen and think before you shoot.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/0a9b75b5-a0ce-41f5-9632-5c1129f480f5.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Ship Shape",
+      "description": "Reinforcements on the way.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/1bfab0e6-1d54-4af8-b11f-cb18cb67b5dd.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Dead or Alive",
+      "description": "Jailor or executioner.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/91a1dc7c-37ce-4e79-bb7d-cfde4c52e489.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Ultimate Sacrifice",
+      "description": "Only one can survive.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/67a2824c-da21-43f6-8d62-640f8edf5789.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Good Karma",
+      "description": "Crack the celerium worm.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/2d7cc353-ede3-4e25-b440-f2a489dd937e.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "High IQ",
+      "description": "Collect all intel.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/4e14e371-cec7-42e6-b9d7-957946ef7520.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Back in Time",
+      "description": "Use a future weapon in the past.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/6642b094-750a-4de5-983e-a1b6499db8fb.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Man of the People",
+      "description": "Stop the brutality inflicted by the PDF.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/71b4a137-64ef-49a7-a887-32e2f84a3aeb.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Gun Nut",
+      "description": "Complete a level with customized loadout.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/d2144a0b-1d3c-4776-932f-8c69eb4cbbfb.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Ten K",
+      "description": "Minimum score 10k in every mission",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/228c8556-c18a-40e5-8ea3-5f8f968197d4.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Welcome to the Club",
+      "description": "Reach Sergeant (Level 10) in multiplayer Public Match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/1a2488f7-4175-4531-961a-20013b9c8a32.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Welcome to the Penthouse",
+      "description": "Prestige once in multiplayer Public Match.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/024a3421-d771-4ba5-a12a-0cadf0d91bdf.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Big Leagues",
+      "description": "Start the Campaign.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/1f5deb02-befb-43dd-a80d-e67ab3259b13.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Trained Up",
+      "description": "Win 10 multiplayer games while playing in Combat Training playlists.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/e85aca3c-d1c6-4cbd-b1fa-509901cbcf7f.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Party Animal",
+      "description": "Win 10 multiplayer games while playing in Party Games playlists.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/5c40a47d-037a-4ed5-bbc6-407d53416413.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Tower of Babble",
+      "description": "In TranZit, obey the voices.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/19e6fe56-a3ee-4df9-8b4f-3e27bc413e0e.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Don't Fire Until You See",
+      "description": "In TranZit, have all doors opened without being set on fire.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/d3179263-e05b-446a-8e38-df79b1a80004.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "The Lights Of Their Eyes",
+      "description": "In Green Run, pacify at least 10 zombies with 1 EMP.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/1177f140-fe01-4621-a95e-ea891a17455a.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Undead Man's Party Bus",
+      "description": "In TranZit, complete all additions to the bus in 1 game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/9fb27bb1-9b63-4277-acd3-223ccdfd1a13.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Dance On My Grave",
+      "description": "In Green Run, acquire your Tombstone.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/4464d341-96d6-4d0e-bfeb-453378861642.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Standard Equipment May Vary",
+      "description": "In TranZit, acquire 4 different equippable items in 1 game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/7ae4763d-055f-4c24-8aa6-00765fb2b747.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "You Have No Power Over Me",
+      "description": "In TranZit, defeat \"him\" without being attacked by \"him\".",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b598aef0-ea15-417b-81e0-c5277a7e2a04.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "I Don't Think They Exist",
+      "description": "In TranZit, kill one of the denizens of the forest while it is latched onto you.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/8f95370a-1441-4f3f-a5e9-8ae2a3bee2ac.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Fuel Efficient",
+      "description": "In TranZit, use an alternative mode of transportation.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/01b3c183-29b2-4924-80d1-318cdfc480a7.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Happy Hour",
+      "description": "In TranZit, buy 2 different perks before turning on the power.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/4af02793-7ee3-4d42-96c3-cf24222918ef.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "High Maintenance",
+      "description": "In Die Rise, be the architect of their instruction.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/cf43cd19-89a0-4fb5-8af1-f11be86057c6.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 52,
+      "name": "Vertigoner",
+      "description": "In Die Rise, fling 10 zombies in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/a879a5a2-c4c3-4b5a-8273-438ee9af8035.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 53,
+      "name": "Mad Without Power",
+      "description": "In Die Rise, reach round 10 before turning on the power.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/81f28c2d-d6b1-4d56-8a55-1eb5b56d1a61.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 54,
+      "name": "Shafted",
+      "description": "In Die Rise, use Pack-a-Punch and all perk machines in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/d3f15e36-355a-43eb-95a2-bd8c7c82c18a.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 55,
+      "name": "Slippery When Undead",
+      "description": "In Die Rise, kill 5 zombies with a single shot from the Sliquifier.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/6dc665e9-e217-4a9f-bfa5-3af84459e9fd.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 56,
+      "name": "Facing the Dragon",
+      "description": "In Die Rise, face the dragon head-on before reaching round 2.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/7bc61adc-f559-4d00-a7cc-3a8cd31ea6cd.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 57,
+      "name": "I'm My Own Best Friend",
+      "description": "In Die Rise, revive yourself.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/6eb8f541-5beb-4437-9908-528ff66e753e.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 58,
+      "name": "Polyarmory",
+      "description": "In Diner Turned, get a kill with each primary weapon in a Public Match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/6dab958d-2d5c-4334-be33-e60b17bad0b3.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 59,
+      "name": "Monkey See, Monkey Doom",
+      "description": "In Diner Turned, retrieve a chained Cymbal Monkey in a Public Match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/1e72c78a-ca52-41a9-a67c-57a71ee4b799.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 60,
+      "name": "I See Live People",
+      "description": "In Diner Turned, kill the human while its decoy is in play in a Public Match.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b7839b0f-c723-4a33-a0e3-2d5b7cf649e6.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Revolution"
+    },
+    {
+      "trophyId": 61,
+      "name": "No One Escapes Alive",
+      "description": "In Mob of the Dead, execute the escape plan.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/38e4023c-71c4-42f2-b8b0-994cfc209bc7.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 62,
+      "name": "Feed the Beast",
+      "description": "In Mob of the Dead, obtain Hell's Retriever.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/ee6234e5-182d-42a7-9513-b57c0a3aeec9.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 63,
+      "name": "Making the Rounds",
+      "description": "In Mob of the Dead, complete the cycle 3 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/aa2431f6-93f0-4cff-815b-d3e250975f99.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 64,
+      "name": "Acid Drip",
+      "description": "In Mob of the Dead, convert a weapon using a kit.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/a45886de-b4f3-47e6-a34f-317e25a47385.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 65,
+      "name": "Full Lockdown",
+      "description": "In Mob of the Dead, Brutus completes his patrol.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/a1258f0d-1449-4aa6-8d75-b8bcdc2b29e7.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 66,
+      "name": "A Burst of Flavor",
+      "description": "In Mob of the Dead, kill 10 zombies at once with a new beverage.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/da6e8f89-9a60-49d2-9c44-70a162619310.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 67,
+      "name": "Paranormal Progress",
+      "description": "In Mob of the Dead, open a door without spending points.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/958c55f4-c2da-4e40-b37a-de78c8234f72.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 68,
+      "name": "GG Bridge",
+      "description": "In Mob of the Dead, survive an entire round on the bridge on round 15 or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/ff340521-640d-46c9-bc53-c3524b81aad3.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 69,
+      "name": "Trapped in Time",
+      "description": "In Mob of the Dead, use and upgrade all traps before round 10.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/58645dc9-4383-468f-bdb7-bcb55db11b60.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 70,
+      "name": "Pop Goes the Weasel",
+      "description": "In Mob of the Dead, break the cycle.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/99648dd5-5800-4f46-aac1-d1a61a31fd09.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Uprising"
+    },
+    {
+      "trophyId": 71,
+      "name": "Mined Games",
+      "description": "In Buried, be their pawn.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/be11c577-1bb6-48c3-84ee-3f8a34fab05c.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 72,
+      "name": "Ectoplasmic Residue",
+      "description": "In Buried, acquire a perk for free.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/bcf2bc8b-c25a-42ff-a125-d5aa23b34eb1.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 73,
+      "name": "I'm Your Huckleberry",
+      "description": "In Buried, access all areas with the help of your new friend in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/db70d446-a748-4f7a-8c11-5a016c02d3ab.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 74,
+      "name": "Death From Below",
+      "description": "In Buried, drop the beat on 10 zombies in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/9e1dc8b0-6c32-496f-b8d1-f2b8d533ab5c.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 75,
+      "name": "Candygram",
+      "description": "In Buried, make a candy delivery.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/87c45821-bf19-4111-87a9-50be1cf22a6a.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 76,
+      "name": "Awaken the Gazebo",
+      "description": "In Buried, Pack-a-Punch a weapon during round 1 with no one using the bank or Weapon Locker.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/04ac2aeb-a17a-47c6-be8c-1523988c4429.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 77,
+      "name": "Revisionist Historian",
+      "description": "In Buried, rewrite history.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b372cf24-33a3-4702-95ca-b4b7ec2c4dcb.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 78,
+      "name": "Mazed and Confused",
+      "description": "In Buried, survive an entire round within the maze on round 20 or higher.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b67e4f8d-b8ef-4eff-8254-30084951208c.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 79,
+      "name": "FSIRT Against the Wall",
+      "description": "In Buried, purchase the LSAT off the wall and Pack-a-Punch it.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/2ff20b23-c232-46a5-8dca-c79695fcb132.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 80,
+      "name": "When the Revolution Comes",
+      "description": "In Buried, return to processing.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/774cd1f3-df97-4f1f-9353-46c936b2b076.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Vengeance"
+    },
+    {
+      "trophyId": 81,
+      "name": "Little Lost Girl",
+      "description": "In Origins, release Samantha.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/5c1e1b50-1ccc-43e0-873c-4b0462d37817.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 82,
+      "name": "Not a Gold Digger",
+      "description": "In Origins, share a weapon you dug up.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/0d6f65cd-338b-4677-aec2-99e63e1a66ef.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 83,
+      "name": "All Your Base",
+      "description": "In Origins, activate all generators without allowing one to stop.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/b1a5bdb7-c822-4b6f-9a78-6227c26524bc.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 84,
+      "name": "Kung Fu Grip",
+      "description": "In Origins, free yourself and another from the Panzer Soldat’s claw in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/35bfeb7b-de50-49fa-895b-d6559dd20374.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 85,
+      "name": "Playing with Power",
+      "description": "In Origins, build all elemental staffs in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/a9555d3f-27df-4369-b751-0cccd7adefb4.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 86,
+      "name": "I’m on a Tank!",
+      "description": "In Origins, ride the tank around the map without getting off.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/ee551b79-ee2e-4290-9486-241cb8a5faea.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 87,
+      "name": "Saving the Day...All Day",
+      "description": "In Origins, revive another player four different ways in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/e93af6c3-7123-486f-ba89-249727451b9a.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 88,
+      "name": "Master of Disguise",
+      "description": "In Origins, use Zombie Blood to revive three players and activate a generator in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/970968df-5fe5-46f5-bcce-b3037aec4a16.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 89,
+      "name": "Overachiever",
+      "description": "In Origins, complete all 4 Challenges in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/17929799-e2ba-4c39-b096-7cd24ea4724f.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    },
+    {
+      "trophyId": 90,
+      "name": "Master Wizard",
+      "description": "In Origins, wield all of the ultimate staffs in one game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR59721_00/fdfc285e-ad5b-44ad-ba8e-71975353fcbd.PNG",
+      "dlcGroup": "Call of Duty: Black Ops II: Apocalypse"
+    }
+  ]
+}

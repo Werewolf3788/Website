@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "game": "STAR WARS™: Squadrons",
+  "gameId": "starwarssquadrons",
+  "commId": "NPWR17456_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR17456_00",
+      "titleId": "CUSA15080_00",
+      "conceptId": 234657
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202006/1219/aP7aCfJPhs5O0QfzeaoxzrjG.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Pilot",
+      "description": "Earned every Trophy in STAR WARS™: Squadrons.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/A44AA919DE5592AE3038F201DB28E6AD9AD24A7B.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "The Galaxy's Finest (Story Mode)",
+      "description": "Completed the campaign on Story Mode difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/C239EA8DC6C6CB4B711F040EC4EC374B5379158C.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Galaxy's Finest (Pilot)",
+      "description": "Completed the campaign on Pilot difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/4971E28D6D43FFDBD1CEC9200BCE92E796EAE4D4.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "The Galaxy's Finest (Veteran)",
+      "description": "Completed the campaign on Veteran difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/FF46EB2506262F09A8E2A154CC32DEB4862E33B8.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Galaxy's Finest (Ace)",
+      "description": "Completed the campaign on Ace difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/99ACB6385180958AB8BDDB6E8B6E234BD5334035.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Dressed for the Job You Want",
+      "description": "Equipped your pilot with their first Legendary cosmetic.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/ED3DBCA90119F97CB43AC8070DBFB863A5986440.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "A Starfighter of Your Own",
+      "description": "Acquired your first starfighter component.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/C9DA47D5F0CCFB657A8DEEC9E7CDA4C6660F78A2.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Special Modifications",
+      "description": "Acquired 50 components for your starfighters.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/27ED0F72EA8BC21FBB738A167C97F120166AA0DD.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "A Better Idea",
+      "description": "Modified a starfighter's preset loadout in multiplayer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/644B48A06EE4863570F015ABC1F53C5E0768EC6A.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "A Promising Career",
+      "description": "Reached Pilot Level 10.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/DB6589F650AB82DC3802B5024040D4DFA15F150B.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Seasoned Star Pilot",
+      "description": "Reached Pilot Level 40.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/2DF4923947F10E13DEEABAF50A82967DEBDBA532.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Great Shot, Kid",
+      "description": "Dealt the final blow to the enemy's flagship in a Fleet Battle.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/E1B414176C816F00C94908E8EB29AB82CEACB00F.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Victory for the New Republic",
+      "description": "Won 10 Ranked Fleet Battles as the New Republic.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/5C35FE3E95BEF67B933F1B04B2EDA472AB534EBA.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Victory for the Empire",
+      "description": "Won 10 Ranked Fleet Battles as the Galactic Empire.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/EC6E3CDA027391AD5D6C0910CF9454EA51A30D3F.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Heavy Hitter",
+      "description": "Dropped 50 bombs to damage Capital Ship hulls across multiple Ranked Fleet Battles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/A483C6DBE77462854E0F63A02FBD847D950EDAFF.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Begin the Ceremony",
+      "description": "Earned your first Award.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/5B8F41E0C52FC401C1E2E91121B0C35268E740D6.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Found Your Place",
+      "description": "Completed your Ranked placement matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/6E920EFA77BABDC7DEFA52583E3CF7EE765D75FF.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "I Have You Now",
+      "description": "Won 15 Dogfight matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/DB7F2E65F96CB0C3B84D3FFB528FFD114CA8B3FB.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Stay on Target",
+      "description": "Won 15 Co-op Fleet Battles vs. AI.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/395B696792CF909504F98F919903C825A051B232.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Stronger Together",
+      "description": "Won any match while playing in a party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/DB3E1917BFC961958948585399FC6B99669B7D6B.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Stun 'Em",
+      "description": "Disabled the same player five times in one match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/63EFC61CB96E3CAAE9BE1C98CAD05D6B2D3B2ADA.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Sound Strategy",
+      "description": "Destroyed your first subsystem.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/1330D181CC46D0578B1E63AAED382B8203EA0421.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Fearless",
+      "description": "Destroyed an enemy while your hull integrity was 5% or lower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/8249ED88496F42E0F6527A876DD2EF1F4D9FB68C.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Back From the Brink",
+      "description": "Returned to the Hangar with less than 5% hull integrity.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/DFA6143D9A5B6627AD5C42876691C13D375A5946.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "I Know a Few Maneuvers",
+      "description": "Destroyed 10 starfighters while drifting in Dogfight.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/2D716574C45F96EA615E3195693E92FCA8FBBA17.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Trigger Happy",
+      "description": "Dealt more than 50,000 laser damage in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/CFA0FA22D7283B91A7F0B5AFFFD164AD6C1CE299.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Squadron Hunter",
+      "description": "Destroyed four of each starfighter class in Dogfight matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/7C07C7D9F16A21ECF17EB046323E9F3C552CB035.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Unkillable",
+      "description": "Evaded or countered 5 lock-ons in a row during a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/B01DFAFDFAC861B16040D03189165F1286273D35.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "The Trap is Set",
+      "description": "Damaged 5 enemies with Seeker Mines in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/AF182D9385AFE92342CCD3E755DA14DBF37EFA36.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Shallow Grave",
+      "description": "Used Tactical Shields or Supply Droids to rescue near-death allies 10 times in Ranked Fleet Battles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/E8CD1B4BCC02386ACF22DC994F7B47F2145D84EA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Across the Stars",
+      "description": "Won a Ranked Fleet Battles match on every map.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/A033C6D259A4F996E90A6CF51A79C5831B8D78BA.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Got 'Em",
+      "description": "Destroyed a disabled starfighter 10 times across multiple Dogfight matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/220373A6BBB987EFAFCDA190BA07E02248730796.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Denied",
+      "description": "Shot down 30 missiles, bombs, or mines in Ranked Fleet Battles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/2D9789172CAFBBBC58B7A9ABA2D68B7E4B53EE7A.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Mission Accomplished",
+      "description": "Earned all Medals in a Story mission.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/0063D4B2DFB316BEBD5A3BD08958E7C7CBCA1BFD.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Fully Decorated",
+      "description": "Earned all Story Medals on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/AE429C82124F225EB48D9C449688FF5EE2CFC9E0.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Fracture at Fostar Haven",
+      "description": "Completed the Prologue.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/5CD7F2B0007B47CEB726CA8AE8FBD4ECA25499FA.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Together, Vanguard",
+      "description": "Destroyed the Cruiser at Cavas without backup.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/8A877303F6E799076A235BA7604B9191309A7F8F.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Asset Secured",
+      "description": "Acquired the Not Even Close Medal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/5A4EB569EF9FD460A2ADD1B7C60C60A56374C03F.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Temporary Guardian",
+      "description": "Acquired the Marksman Medal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/54F296DA9BE9EF6EBC9BDFFE93B5AAE7A2EE4F2E.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Safety in the Storm",
+      "description": "Protected the entire convoy in the Zavian Abyss.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/A6F51D15614C19044776D4586506CFCC6D554657.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Flames Over Mon Cala",
+      "description": "Destroyed all fuel pods at Mon Cala.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/2275F0888D5740C6E000E0480C270BB0251100E0.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Baited",
+      "description": "Destroyed a New Republic fighter using a core near Sissubo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/178FD85F5135CD573AFF6099C6906E5D6C2CAE8F.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Against the Current",
+      "description": "Acquired the Thread the Needle Medal.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/C6751A786B0EDFEB2A15DD3C633B75B18C7B4AB3.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Punch It",
+      "description": "Maintained maximum speed during the Galitan escape.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/E956B4B67154C6C58A8642984BE8F3708D8E5B79.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Combat Pilot",
+      "description": "Destroyed 50 starfighters in Dogfight matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/FC01953A0BB17A3A268B1955563C82F8CB69689B.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Unstoppable Ace",
+      "description": "Destroyed 250 starfighters in Dogfight matches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/68DD0B73A8E3C347F63759B8329617F77CA0B98E.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Ultimate Weapon",
+      "description": "Destroyed 1000 starfighters in Dogfight matches.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/72118C12C43AF038D2CCE9459ECD2AE1F1448B73.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Stomped",
+      "description": "Won a Fleet Battles vs. AI match with both Capital Ships and your Flagship intact.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17456_00_000D851C1C9C8CE47F12C9573809F6502143788033/2E2CF8D22697869137A94CC98771A60CC618656A.PNG"
+    }
+  ]
+}

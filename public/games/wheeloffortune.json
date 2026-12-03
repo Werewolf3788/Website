@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "game": "Wheel of Fortune®",
+  "gameId": "wheeloffortune",
+  "commId": "NPWR13601_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR13601_00",
+      "titleId": "CUSA09059_00",
+      "conceptId": 229531
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA09059_00/2/i_10763847898602d5dbaad4f91ea910fa1ce424c8ebb8f9c6dbaaea21c657aaad/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "New Contestant",
+      "description": "First time to buzz in for a toss up round.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/FF952B32420DD3B02A7D2897450B279AE3AA83FA.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "First Bucket Of Gold",
+      "description": "Won $50,000 total.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/5AC65387ABE5C734517C51CFCE411FA55F2637CE.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Getting Familiar",
+      "description": "Solve 10 puzzles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/CDB81EFD45B6ECFE9F7D94213FC1F7A0F355EEE8.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Five Star Contestant",
+      "description": "Win 5 matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/3DA80B877555804927185DDDFE041A5785C9E798.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Vacation Time!",
+      "description": "Collect prize wedge 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/6A609EA0AD235F23F4EA0D2DAC60D206544984EF.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Let's Go Shopping",
+      "description": "Collect gift tag 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/7371D98E958213136FF57B3508C980A10A7BA917.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Gone Wild",
+      "description": "Collect wild card 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/9023128F44982A716BBCFA1AB54E7F9F4F0A6D71.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Auto Dealer",
+      "description": "Collect 1/2 car tag 5 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/77FECCF42074F9C96DB993D97A34827C81B09642.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Gold Mine",
+      "description": "Won $100,000 total.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/37CD6F884E1C995BF2F563FF49E66574F2065417.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Decorator",
+      "description": "Unlock 50 customization items.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/4BAD185A3FF92C8135BD06FE1B2BAE8572D97181.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Rain Of Gold",
+      "description": "Won $500,000 total.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/8AD040DA91709DE04119B5B53AEA0313C732FC0D.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Hop on!",
+      "description": "Solve a puzzle under Express Mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/D7CEA1E8059A6B97C8D43773D6FB0F29210AD25C.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "New Baby Buggy",
+      "description": "Solve a puzzle with less than 20% letters revealed.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR13601_00_0082C03D5B9A6F8F2EE669162146F265937FF3B0CF/DCD9345EBAE3359BE33A09D81628AE628B3297B9.PNG"
+    }
+  ]
+}

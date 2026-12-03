@@ -1,0 +1,156 @@
+{
+  "schema_version": 1,
+  "game": "Madden NFL 22",
+  "gameId": "maddennfl22",
+  "commId": "NPWR23196_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR23196_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/49d107c1-9efa-44f4-bd4f-99cf572fd249.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Madden NFL 22 Master",
+      "description": "Congratulations on earning every Madden NFL 22 trophy!",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/8263a807-75d3-407d-b2fb-0b7d03a547b3.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Primetime",
+      "description": "Gain over 50 total yards while using Celebration Loco over the course of a single game.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/73e08d54-c6d5-40ba-99fa-546ac45e8272.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Unblockable",
+      "description": "On 3 plays create a sack or tackle for loss after a pass rush move win, using a different rush move each time.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/ec86ce37-f16f-4b1e-9720-a0f37d83689d.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Throwin’ Dots",
+      "description": "Throw a Passing TD using the low throw mechanic.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/c2ca9f69-1eae-408d-966f-b20b68ebd176.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Lockdown Corner",
+      "description": "Win 3 presses in a single game with the same CB.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/d2526f4c-d52f-4632-a0bf-5b50dd4ad9b8.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Already in Progress",
+      "description": "Create a league from a Play Now Live game.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/db340b86-297c-4c41-9522-60025797059d.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Change of Scenery",
+      "description": "Relocate a team.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/b0913592-6edd-4e89-8c20-312c896667ad.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Roster Reshuffle",
+      "description": "Complete a fantasy draft.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/10ea7228-adcd-4bf9-b82a-866fab2eba7c.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Pro Bowler",
+      "description": "Participate in the Pro Bowl during a Franchise season.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/deaf4093-5a63-47eb-bd2b-d9e0009d974d.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Head-to-Head",
+      "description": "Win a Head To Head game in an online league.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/e5e727e3-3a09-4da8-8d17-5ae157e73d94.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Bragging Rights",
+      "description": "Win the Super Bowl in an online league.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/862f1f9f-8281-4c1d-b5f7-37a03c7975e7.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Future of the Franchise",
+      "description": "Reveal a rookie's X-Factor potential.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/fa4fca49-1403-40bd-aace-6fabf0c5f29e.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Stud Finder",
+      "description": "Draft a rookie with a Hidden Dev Trait.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/ea6009de-9ab0-40a6-b64a-d7a1ddd12ce3.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Big Spender",
+      "description": "Win a free agent bidding war for a 90+ OVR player.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/cefe1b94-67d2-4e99-8857-b6082bafb7ce.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Dealmaker",
+      "description": "Re-sign a 90+ OVR player.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/5fb1edf0-1065-4b6c-85ee-b0dc9bbd6b25.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "MVP",
+      "description": "Win MVP with one of your players.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/585c2e76-8a4c-4458-a91b-b993b5356df0.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "ROTY",
+      "description": "Win Rookie of the Year with one of your players.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/68ac1f8d-0d6b-45fe-8618-7678510ecb7b.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Momentum Stealer",
+      "description": "Accomplish the biggest Momentum Swing possible.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/12e1aaa4-824f-44b0-a94c-97521fabec6b.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Saw It Coming",
+      "description": "Use a Tendency Counter and cause a turnover.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/ffd1c642-7c71-4e90-a8b2-b1712eb1db12.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Under Control",
+      "description": "Perform a new Control Juke and Spin, then score.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR23196_00/6352e533-e55a-49e4-9461-6e009681aafa.png"
+    }
+  ]
+}

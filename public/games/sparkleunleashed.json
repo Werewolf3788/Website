@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "game": "Sparkle Unleashed",
+  "gameId": "sparkleunleashed",
+  "commId": "NPWR08836_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR08836_00",
+      "titleId": "CUSA02292_00",
+      "conceptId": 213750
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202010/1212/PYp5gb7tr4LrQsoO4X2en1de.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Chain 12X",
+      "description": "Get Chain 12x.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/AB159F4B7FF13134DF2166609E54DC9B046DE096.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Chain 30X",
+      "description": "Get Chain 30x.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/A128AF19195067365D6419564FB4D041ECF95FA1.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Rapid Powerups",
+      "description": "Collect three powerups in five seconds.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/2CCA1BF5216D64FDBE7EA5976D26DCCE3F94665C.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Close Call",
+      "description": "Win a level after orbs have been in the hole.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/2E047246A727CBC3D8B0F565F9833A87F004C7D1.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Ten Thousand Orbs",
+      "description": "Pop 10 000 orbs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/7798CF2CF676DAAE78CFB062024EB23DBB69BF9B.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Four Hours",
+      "description": "Play for 4 hours.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/4A8107269DBA988B6B67A102A299C97A23BC8690.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "200 Powerups",
+      "description": "Win 200 Powerups.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/7E2A6C40367B3C9898C20BCB9B726B87FD9821DD.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "500 Pushers",
+      "description": "Destroy 500 pushers.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/1DC137E19A0FC00562E6758E920DECDFABEBAE2F.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Survival Star",
+      "description": "Get 5 stars from every survival level.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/095DAECAB8580029DBC459D827B27B42FC966159.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Quest Completed",
+      "description": "Complete your quest.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/3150A837DF962E15121A37FAA141F7E46487C418.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Hard Quest Completed",
+      "description": "Complete your quest on Hard difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/7A61C3D3E9C9AA76279C6C0178BEEDE017606C1D.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Nightmare Over",
+      "description": "Complete your quest on Nightmare difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR08836_00_003622F2E198C27FF56C809176F714B05EF6CEEFD7/17C92375001F22E792DF8F627E07AFE4A480BE76.PNG"
+    }
+  ]
+}

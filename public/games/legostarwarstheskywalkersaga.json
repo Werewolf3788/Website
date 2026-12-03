@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "game": "LEGO® Star Wars™: The Skywalker Saga",
+  "gameId": "legostarwarstheskywalkersaga",
+  "commId": "NPWR18076_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR18076_00",
+      "titleId": "CUSA13794_00",
+      "conceptId": 232847
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202112/2121/qrpfY71rsvMn6beyjgStw3cH.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "A long time ago in a galaxy far, far away....",
+      "description": "Collect all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/C627F86675563D40AA75CAC6ED47769AE7BD8210.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "The Phantom Menace",
+      "description": "Complete ''Episode I - The Phantom Menace''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/8A25831BB58820408A933693FBF9E59529FD8C0B.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Attack of the Clones",
+      "description": "Complete ''Episode II - Attack of the Clones''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/16A94F0D361E0BA9407E4E28F84FA7A96AA2994A.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Revenge of the Sith",
+      "description": "Complete ''Episode III - Revenge of the Sith''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/CD4FB5B066CD1362F16859E70A988FDD60D4F902.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "A New Hope",
+      "description": "Complete ''Episode IV - A New Hope''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/9AC2A7A24DB9B8FA7FA4BA607280183FAE4D146B.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "The Empire Strikes Back",
+      "description": "Complete ''Episode V - The Empire Strikes Back''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/20A3467B0D257131B175356020A246251DAE62FB.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Return of the Jedi",
+      "description": "Complete ''Episode VI - Return of the Jedi''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/180940321E8BA3CB5F84AA648B0C0E771B0EE264.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "The Force Awakens",
+      "description": "Complete ''Episode VII - The Force Awakens''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/5C55657E9A7D3017CCC35B2FDA3DEFDC3D8714D3.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "The Last Jedi",
+      "description": "Complete ''Episode VIII - The Last Jedi''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/19080642B580ED2676A1C1E6308CFFCAFB04D522.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Rise of Skywalker",
+      "description": "Complete ''Episode IX - The Rise of Skywalker''",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/609BF9A01D5E6D15AC7BE709587D9CE5DBD623A8.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "''It's true... all of it''",
+      "description": "Complete The Skywalker Saga",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/2B05CA6BA983A00898E89DE01C054091595CDE83.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The Arkanis Sector",
+      "description": "Complete all events on Geonosis and Tatooine",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/BAA2BA58326D62E28A55BF4005B36330F461586A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Greater Javin",
+      "description": "Complete all events on Bespin, Crait and Hoth",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/B8844A615E1F7E710672BB5BC28EA31ADA97417D.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "New Territories",
+      "description": "Complete all events on Cantonica, Yavin 4 and Ajan Kloss",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/22BC1F545A685FB15DAEBA2F3E9F7DCCEEFB0FE9.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Rishi Maze",
+      "description": "Complete all events on Kamino",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/CBBBC7340FD6DEFE10A11A938889EA982F257FF4.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Interior",
+      "description": "Complete all events on Coruscant, Jakku and Takodana",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/08E75F3A28CD47C4DC4736D95F0ADF93FD8C6D8C.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Slice",
+      "description": "Complete all events on Kashyyyk and Kijimi",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/63675D474B97A4FF5EB7D260AAD4560D1EF6A687.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Trailing Sectors",
+      "description": "Complete all events on D'Qar, Naboo and Pasaana",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/97AB76108B477EC83377C19FE5AB315C58A3DF02.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Unknown Regions",
+      "description": "Complete all events on Ahch-To, Endor, Kef Bir and Exegol",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/B7CD1E96110C75163DC8550AFE1D6D26BEFEA052.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Western Reaches",
+      "description": "Complete all events on Dagobah, Mustafar, Utapau",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/1767FA495380CB39A4650B6EF84F73565D4E08BA.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "''You think you're some kind of Jedi?''",
+      "description": "Achieve True Jedi in a single level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/B550229BF4BAA6E7E7A7B59B35DD27D328316F34.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "''Now I am the Master''",
+      "description": "Achieve True Jedi in every level",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/797668BF7CDB3E8D2199A91E78017EB32D8D8C5F.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "''Impressive, most impressive''",
+      "description": "Complete all 'Level Challenges' in a single level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/0F488BA74BFDA3528EC79E5969762FFDD88FEFEB.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "''No more training, do you require''",
+      "description": "Complete all 'Level Challenges'",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/56EFA2A2818395519DD9D88E2763FE01C76B2726.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "''A fine addition to my collection''",
+      "description": "Collect all Minikits in a single level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/213251ECD74B9122D1AA4BDC457BAED5F6DB2143.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "''You needn't worry about your reward''",
+      "description": "Collect all Minikits",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/05510DBA4E64214A84C5780ED7F5F6BD70C0D6BD.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "''Raw, untamed power''",
+      "description": "Fully upgrade a character class",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/263828D790160FD4CE490A48F399F2CBBA45543E.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "''Power! Unlimited power!''",
+      "description": "Fully upgrade all of the character classes",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/924FD0E6FCA509432187A56FEFA4CCC339BFD7AC.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "''What have you done with those plans?''",
+      "description": "Collect every datacard",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/1EA7F850213A10FFCF386160679884F4350623E1.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "''You may fire when ready''",
+      "description": "Collect 1000 Kyber Bricks",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/0FC04E14439CF1C34A611A1C2BE46F14B0B0CAC7.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "''Hello there!''",
+      "description": "Collect all characters",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/EA5B970A05F6593BF4C8B37AE9BC6FEBF05548F4.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "''See you around, kid''",
+      "description": "Complete all of the events in the Galaxy",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/B0A835AA1BFD27E128B44B385F004391FDB26D6C.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "''The fastest hunk of junk in the galaxy''",
+      "description": "Complete all races in the Galaxy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/BBD0136DEACF3C594E8041763BE8D6395E7BDE23.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "''Do or do not. There is no try''",
+      "description": "Complete all Galaxy Challenges",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/F991736A59111A5299320E9761A0D21EA136B87F.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "''Jedi Business''",
+      "description": "Use Jedi Mind Tricks to make 5 people fight simultaneously in the Cantina",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/440BC11D285C7C21AEC9BF20BE86597EB7F8988B.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "''I've never seen a real one!''",
+      "description": "Ride all creatures throughout the Galaxy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/68FF86C82D9110A3135EEF248B67B5D5E2CF1C67.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "''You guys got yourself a ship!''",
+      "description": "Earn 17,000 studs",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/2D4D1E44E3616BC26A7A6849F0885CA1BCDBF16C.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "''Only one business in the Galaxy...''",
+      "description": "Earn 10,000,000,000 studs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/EDC8F80F2C7703C4F85356A8BEBCBA81AA602C67.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "''Get the crews to their fighters''",
+      "description": "Destroy 100 TIE fighters",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/026B879C924294343101B042DFA67B77C1DCC03F.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "''Aggressive Negotiations''",
+      "description": "Defeat 3 enemies at the same time with an explosion",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/A482770D5BA10C6608B69D2C43855C850CF338B6.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "''And who gave you permission...?''",
+      "description": "Shoot helmets off 50 enemies",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/CEB801F338C002D3C6A13DDC7F2914B2E17A139F.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "''A little short for a Stormtrooper...''",
+      "description": "Create 25 disguises as a Hero character",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/1222EBA56BA6A3DB40C0FB2BFBFC54579D287E0E.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "''I don't like you either!''",
+      "description": "Achieve a combat multiplier score of 30",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/5ABD950065708A368522B56367E6D8AB9BA36387.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "''Hey, what are you trying to push on us?''",
+      "description": "Complete all the Jawa's ''Faulty Droid'' missions on Tatooine",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/1178F33DAD81F5D393242BCB01FA2E11D303372C.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "''GONK!''",
+      "description": "Complete all the GNK droid escort missions",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/B52A70A51A7EC69C11A96B63051DB7B44D669AFF.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "''I can fly anything''",
+      "description": "Complete a flight level without dying",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18076_00_00679917FAF973C3EAD33ECC6D7BEA5158DC19A0C0/8A1288E852639A7870CA62BD510757D0CAB5DB20.PNG"
+    }
+  ]
+}

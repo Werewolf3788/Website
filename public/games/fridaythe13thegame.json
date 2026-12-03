@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "game": "Friday the 13: The Game",
+  "gameId": "fridaythe13thegame",
+  "commId": "NPWR12903_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR12903_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/760BF3137990954E985CCEBE324CE4CE6ED26131.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Killer Franchise",
+      "description": "Collect all 50 trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/E24206F24460BE22C6D804585A74A567BD6744A8.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Summercamp",
+      "description": "Play 1 multiplayer match as a counselor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/116A69F89E93B1C49EE4906469481D65C8607685.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Camp Counselor",
+      "description": "Play 500 multiplayer matches as a counselor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/49C305E519504728BC68F6795543A3EB03016A65.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Head Counselor",
+      "description": "Play 1000 multiplayer matches as a counselor.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/F0A1468F1C43EFF63411865D8D1445C9C8192EE0.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "It's Friday the 13th",
+      "description": "Play 1 multiplayer match as Jason.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/7730565A312894C037BC311D695ED68DBAABBB14.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "The Sequel",
+      "description": "Play 500 multiplayer matches as Jason.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/E7F1EBFDE076E5D9C4E57A4E9FB8B71047726C9F.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Final Chapter",
+      "description": "Play 1000 multiplayer matches as Jason.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/F8874E67DD46F271C3B9496F17C2295E96E12E9A.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Roll Credits",
+      "description": "Kill Jason.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/6A5F4C2AA1541DB00E8201B087E117B57F88B779.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "First Blood",
+      "description": "Kill 1 counselor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/169525CF56E1240F81C641D9AB305371371EB9D6.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "My Lucky Number",
+      "description": "Kill 13 counselors.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/98877CECBAD57597C987C967CAC63DAB1E7CC5A9.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Jason Goes To Hell",
+      "description": "Kill 666 counselors.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/3DAB5AC616D9BAD81B8DD9D3C9067234C257D6FC.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Gotta Kill Em All",
+      "description": "Kill 1313 counselors.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/AE9E38816AD6522185B3ECE98DB1130E41BB245A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Doomed, you're all doomed!",
+      "description": "Kill all 7 counselors in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/08081843B35496633C08188304C6DD86F525CC5A.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "One For Good Measure",
+      "description": "Kill all 7 counselors and Tommy Jarvis in a single match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/04A35F8FA8B4C40AACE20005067198B8783FF71A.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Jack of all Jasons",
+      "description": "Play a multiplayer match as each one of the Jasons.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/EDCD31BD45A6FDEB0D6F46677E30DBF1915DFC2D.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Super Fan",
+      "description": "Play a multiplayer match as each one of the counselors.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/F3290C170AED9AEA880628A9B25F1FC1A64F4141.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Grease Monkey",
+      "description": "Succesfully perform 100 car repairs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/C7F7B0E7A20F0E7A41C0EEC7FBDF15326440BCCC.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Shipwright",
+      "description": "Succesfully perform 100 boat repairs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/283BB16278A59BCEF03C0F08902A7BA24A8AD45F.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Shock Jockey",
+      "description": "Succesfully perform 100 electrical and phone box repairs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/124744B74475C8ED893B4303C5AC5C44729C4170.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Operator",
+      "description": "Call the police 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/80A4B1DB790F4EC39E53C5549265E220E1DF32BB.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Disc Jockey",
+      "description": "Call Tommy Jarvis 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/D817F5270E018ACEF8E1E5E2FFA2FC07DE27702E.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Friday Driver",
+      "description": "Escape in the car as the driver.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/02021E273C2DC9773FAE8CE0B82421C1F1E5DBD3.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Along For The Ride",
+      "description": "Escape in the car as a passenger 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/9475FB00FBBBAAD3114B4EBEF0ED848494DCBFB8.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "I'm On A Boat",
+      "description": "Escape in the boat as a passenger 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/BD884ADCB23362CA9DA17C626D305A55D5D3E7B4.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Aye Aye Captain",
+      "description": "Escape in the boat as the driver.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/75942003E70035A4FA2FDDE707BB9853B35D2000.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "It's A Trap!",
+      "description": "Trap Jason with a bear trap 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/617B6D034E04F546EE355243F501C82EE22B23A0.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Heeeeere's Tommy!",
+      "description": "Play as Tommy Jarvis 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/54EB939887344938D15933B2952A75F1F5C08951.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "That's A Good Boy",
+      "description": "Stun Jason with Pamela's sweater 13 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/482844197DF4A1C64CE4E8288E642F818F55F3A7.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Voodoo Doll",
+      "description": "Hit counselors with throwing knives 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/573572E59F6D10DCD3B04369FF48AA968D03B422.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Eenie Meenie Miney Mo",
+      "description": "Successfully trap a counselor 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/E59BADD42FD33AE1B30C046B07F66E2134D85584.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "He's Back",
+      "description": "Get killed by Jason.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/E56F6771346E2A8423C3E3A10D0E56875DAA0016.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "You Died Alot",
+      "description": "Get killed by Jason 100 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/44E3805CAAC0C0A330505868FFFABBDE76534DDB.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Slam Jam",
+      "description": "Stop the car 13 times as Jason.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/72BBCE295F983C4C3E85DA797475C97C058625F1.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Crystal Lake Five-O",
+      "description": "Escape to the police 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/86894795C7C8E334E135BA746B796C09EBD8C19B.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Flaring Up",
+      "description": "Hit Jason with a flare 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/2866F34F1EE48121ACB9933FA8E0D29053036B76.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Snap, Crackle, Boom",
+      "description": "Stun Jason with the firecrackers 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/55154BA408088ECD1708BFE43D9CAAC5226E28E3.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Get Out Of Jail Free",
+      "description": "Break free from a grab with a pocket knife 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/3E6F9763D27757460063289DF2C4EB9A9392C156.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Face Off",
+      "description": "Remove Jason's mask 13 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/AE74BBC9DCFE7D28CB485B392C429B1F91588D10.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "New Threads",
+      "description": "Put on Pamela's sweater.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/61F758B816C9954C02C2352A7991999DD1FB4E96.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Goalie",
+      "description": "Pick up Jason's mask.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/DF60DA1726A1AA17A0E178A544C6B3757003B6ED.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "This Door Won't Close",
+      "description": "Perform the Door Smash kill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/7B6A1FAFB54F8160A1D35FCD47C33BD32490751B.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "This Door Won't Open",
+      "description": "Break down 100 doors.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/8D6FC2E8585AAA825EC27E36DE9ADF10DB8110D0.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Windows 99",
+      "description": "Jump through 99 closed windows.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/01F1E85CDDAFF1768D2158660402ECA1222FC0C1.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "A Classic",
+      "description": "Perform the Sleeping Bag kill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/C7F520D366D3B3D078921D7DF306B34F36811F5C.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Cooking With Jason Voorhees",
+      "description": "Perform the fireplace kill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/AD83515DFF80AFD75265CF2D4F6F06884D49CD80.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Smash Bros",
+      "description": "Hit Jason with a baseball bat 100 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/871E4FC6E820D6BF0DEB1A9DC84A09B4A56E9A1D.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "I Need A Medic!",
+      "description": "Use a first aid spray 100 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/627F2414D1D80DCC525328236E7D36BB4417186F.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "This Is My Boomstick!",
+      "description": "Shoot Jason with the shotgun 13 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/032B5FB6B3183FD8823A602C427541AA8233357C.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Let's Split Up",
+      "description": "Perform the machete dismemberment kill.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/9C7F92309177F5060507659E660E4DD73A7097AD.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Chad Is A Dick",
+      "description": "Escape in the car or the boat by yourself while another counselor is still alive.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/8BC8883020EF907B0B0240D1B8862EDA5CC08F94.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "A Ph.D. in Murder",
+      "description": "Perform every kill in the game at least once.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12903_00_00DEBECE45FBC6B56DBF1F04B934BF7994190737B6/9DA38AF2224CF149A21EBA27E499D9078EDCB98A.PNG"
+    }
+  ]
+}

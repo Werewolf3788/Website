@@ -1,0 +1,247 @@
+{
+  "schema_version": 1,
+  "game": "EA SPORTS™UFC®3",
+  "gameId": "easportsufc3",
+  "commId": "NPWR12083_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR12083_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/3DD16CA215C231B8F4C9EBD1A535E06583DC094B.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "UFC 67: All or Nothing",
+      "description": "Unlock all other trophies in EA SPORTS™UFC®3.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/345B966E5F6D2FD8FDBC3B47D98345A6BCDED4F2.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "UFC 1: The Beginning",
+      "description": "Complete the UFC 3 Introduction.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/CC82B4E913E0C0B133111FD21415BED034483D98.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "UFC 80: Rapid Fire",
+      "description": "Land a four-hit combination. (online multiplayer only)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/D900AE7FC1860699983CE2AE0F16AA7B4064FF83.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "UFC 35: Throwdown",
+      "description": "Finish the fight with a submission. (online multiplayer only)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/4A1B18BEDC5B1A38C23ED4DA30BA17F87FDF3868.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "UFC 101: Declaration",
+      "description": "Trigger a health event on the opponent within 10 seconds of your taunt. (only unlockable in online multiplayer)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/B929AC67245CF1C74563966644823C6031E37B02.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "UFC 46: Supernatural",
+      "description": "Sway to avoid at least 6 strikes in 20 seconds. (only unlockable in online multiplayer)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/DC45DC92595F81BCA575FD47D08D9C1313A92EAF.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "UFC 99: The Comeback",
+      "description": "Survive at least two health events before winning the fight. (only unlockable in online multiplayer)",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/28F47BB7F7F28E5364ACC891799A9D943E17EB4A.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "UFC 3: The American Dream",
+      "description": "Sign a Rookie Contract during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/6BC0EDA77E7C1C3D3357B5FDBBEC3339231DBD32.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "UFC 11: The Proving Ground",
+      "description": "Sign a Prospect Contract during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/3B410806BB3A9508994CA31783780676434C6F5F.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "UFC 88: Breakthrough",
+      "description": "Sign a Contender Contract during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/0399D3CD5EFF3F0A85CAE7043DA2FCC313C20523.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "UFC 22: Only One Can be Champion",
+      "description": "Sign a Superstar Contract during your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/8F466F589EE053FFF522E5B1FC75C795E86E54E4.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "UFC 13: The Ultimate Force",
+      "description": "Sign a Legend Contract during your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/D38C5F1063375506042B2E4E606F72640E07E72A.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "UFC 44: Undisputed",
+      "description": "Become the Greatest Of All Time during your Career.\n",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/D76E8779D9DD30403CB0DF88A4B8B43E2C7DEBDF.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "UFC 82: Pride of a Champion",
+      "description": "Sign a Superstar Contract on Legendary difficulty during your Career.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/B11EE8BACF045CFFA5E42857CA8EDB83F7C0D261.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "UFC 61: Bitter Rivals",
+      "description": "Defeat a rival during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/95F88A024C97F6F016CF79A786E51A6627961794.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "UFC 12: Judgement Day",
+      "description": "Win on the main card of a Pay-Per-View during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/C0F79D9E094EE048390AE33B8799B3490E2F3379.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "UFC 78: Validation",
+      "description": "Successfully defend your title during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/B3EE595A5AF26D46FF730AC183B7CAA474E878F5.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "UFC 47: It's On!",
+      "description": "Respond to a social media message during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/A37BDB5EE3058E3C62FD08D67DFE68CB1CE90F66.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "UFC 34: High Voltage",
+      "description": "Start trending on social media during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/5C8E9CA8D2412A21FB866C0918DAAA2CDD255980.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "UFC 54: Boiling Point",
+      "description": "Get very high hype for any fight during your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/C84FDAC0FB56033340AE8AE0E61E8988A0C2334E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "UFC 74: Respect",
+      "description": "Win a performance of the night bonus during your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/692982B8CB79FE274ADA0641A0A259553B336C1D.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "UFC 56: Full Force",
+      "description": "Win in the first round of an online multiplayer match.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/1A2D3CB2BC0F54CC87AF08B039517A8C6DCB573B.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "UFC 64: Unstoppable",
+      "description": "Complete all your daily objectives in UFC Ultimate Team in one day.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/2CC202E835052231940B97D1FD5D1607A079CF11.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "UFC 31: Locked and Loaded",
+      "description": "Every slot on one of your UFC Ultimate Team fighters has been filled.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/4CAB5369ABFE17E500CDD7215AD91BD4C57BE8DF.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "UFC 73: Stacked",
+      "description": "Acquire your first Gold tier UFC Ultimate Team Item.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/72F2DEBBACD65A304AA48D92D252FEF15A87ECD9.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "UFC 87: Seek and Destroy",
+      "description": "Complete all Challenges in a UFC Ultimate Team Solo Challenge Group.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/24F68746B585C194CC195FD67FCFA099198CD7E1.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "UFC 39: The Warriors Return",
+      "description": "Complete all Sets in a single UFC Ultimate Team Program.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/B95A2D1F12ABB96E4C0128C14002CDC82C974973.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "UFC 68: The Uprising",
+      "description": "Earn your yellow belt in UFC Ultimate Team. (level 50)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/025EAD7DFA5457DA08A64B7594A3A4EB7549992F.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "UFC 45: Revolution",
+      "description": "Earn your orange belt in UFC Ultimate Team. (level 100)",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/B8D37E1ABD82222CEF40B722EBEA837124137B56.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "UFC 109: Relentless",
+      "description": "Earn your green belt in UFC Ultimate Team. (level 150)",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/700710EC6DC8EA2882D4B7BFD7CDA993FAA35EBA.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "UFC 2: No Way Out",
+      "description": "Win against a CPU controlled fighter who is set to maximum damage, with your own set to default.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/69C81A46783C4C3E844E32920266F930CAD834FE.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "UFC 10: The Tournament",
+      "description": "Win four fights with the same fighter in a 16-fighter Grand Prix tournament.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/1544767ADBC2644EB886C01619056840BBEEC632.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "UFC 65: Bad Intentions",
+      "description": "Pass all Skill Challenges on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12083_00_0043CE96DD54577C5AB7EC88D39D5FE908323D808E/955801E784EC83BA20332FC785FB037A6420D509.PNG"
+    }
+  ]
+}

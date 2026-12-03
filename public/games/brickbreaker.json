@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "game": "Brick Breaker",
+  "gameId": "brickbreaker",
+  "commId": "NPWR10329_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR10329_00",
+      "titleId": "CUSA03889_00",
+      "conceptId": 200593
+    }
+  },
+  "image_url": "//image.api.playstation.com/cdn/UP4008/CUSA03889_00/XYAXWEZTfuvSUBUBvbBsG7qrX3SfkBSS.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Speed King",
+      "description": "Reach the max speed in Arcade or Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/33095C09DA80FA764B1323AFF18D329E7B7526B2.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Combo Master",
+      "description": "Reach the max combo in Arcade or Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/F383BD139BAFAC3A6C00D88C525EDFE9E1626538.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Arcade Skill Level 1",
+      "description": "Complete 10 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/C586C63360D054DA69A97CA74D88959DC4F197FB.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Arcade Skill Level 2",
+      "description": "Complete 20 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/A09C10CA189A875D18914E0E13CBEF3649EA84C2.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Arcade Skill Level 3",
+      "description": "Complete 30 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/9D3BAB23F6784DD6A14EA01CF2556D3719881393.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Arcade Skill Level 4",
+      "description": "Complete 40 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/22655EE2F4D2CE04E61E11FEDD6F4E2CF9D974F2.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Arcade Skill Level 5",
+      "description": "Complete 50 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/2EE659D1ACE51839024C5C39DE6B326C0921EF91.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Arcade Skill Level 6",
+      "description": "Complete 60 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/EE525E50B658561E614E697F854A49893C83351B.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Arcade Skill Level 7",
+      "description": "Complete 70 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/19171E9F76782298A52B1E8D8021BB86BC5DA9AE.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Arcade Skill Level 8",
+      "description": "Complete 80 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/9EF3B5A0CF88858247872A5F358CBAD248F8E41B.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Arcade Skill Level 9",
+      "description": "Complete 90 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/3C417931F553250EE04B16BAA7FFE67CB50966FE.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Arcade Skill Level 10",
+      "description": "Complete 100 levels in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/1A791E405373C27720165D14BD69D1336C809908.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Beginner Star Hunter",
+      "description": "Get 3 stars in a level in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/B654846A38938080D054D33DE3421ED9DE163814.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Amateur Star Hunter",
+      "description": "Get 150 stars overall in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/056F61D5EBFB486F83471E7F575967BE5269F62F.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Master Star Hunter",
+      "description": "Get 300 stars overall in Arcade mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/97951915A3BB86A664E7019744C2C0534066F9DB.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Survival Skill Level 1",
+      "description": "Pass 10 levels in Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/26348BEB52ABF47A34D036CA971268F2DEAA046D.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Survival Skill Level 2",
+      "description": "Pass 30 levels in Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/2547FE107357077827D569418ADA13E871BC5F84.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Survival Skill Level 3",
+      "description": "Pass 50 levels in Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/DC03B55673C46A2C4C5B907AA04F618199E3F87E.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Survival Skill Level 4",
+      "description": "Pass 80 levels in Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/02D1BFA54C5EFA5C438D6C182C53E4BC332143EA.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Survival Skill Level 5",
+      "description": "Pass 100 levels in Survival mode",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR10329_00_001EA848718CDF48602174B9956E85FEC05DC574E1/705677DF33D9AEA4777CF9306B5072AF4FA848A4.PNG"
+    }
+  ]
+}

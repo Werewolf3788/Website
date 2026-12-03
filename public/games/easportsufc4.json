@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "game": "EA SPORTS™UFC®4",
+  "gameId": "easportsufc4",
+  "commId": "NPWR16815_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR16815_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/E4C20F88BC9DA47B759A4E7B5AD50E4A3BD6E9FF.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Collector",
+      "description": "Unlock all other trophies in EA SPORTS™ UFC® 4.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/5862583D97DE124F6AD9D7C16E4E7F441C44D8E4.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Thrown to the Wolves",
+      "description": "Make your amateur debut in the Opening Experience.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/AEAEF1ACD83002E1E20603E7C0783CEEF7CBA17C.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Risky Offer",
+      "description": "Accept an Amateur fight against a high level Wrestler.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/BC0B757F31B281D8E1D9D678EF0CCCE345CC2E71.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "The Pro",
+      "description": "Finish your training and sign your first Career contract.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/F2CE2516A2315B2D91DA0A043A5E157649318E00.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Unleashed on Cam",
+      "description": "Knockout your training partner during a streamed session in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/8F0BD074BE577A88B725A29745A0573F4E2EE85B.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Employee of the Month",
+      "description": "Complete an optional Contract Bonus in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/61D602F446FAEF9F7A51CCEE35C95DC5303FEDCD.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "No Pain No Gain",
+      "description": "Receive a major injury and win the match in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/9D4DA8EEA5324FE5D4C8F49DE0396516C3240CAE.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "I'm Back!",
+      "description": "Use Evolution Points to recover a lost attribute point in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/1E44A0B0CE70981A8362E991A9439EF227659824.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Rubbing Shoulders with the Best",
+      "description": "Invite a top 5 fighter and learn a new move in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/D8C71BD08A09951B126C0114DA96FE964045E797.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Did My Homework",
+      "description": "Unlock all gameplans for a Fighter in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/6A2458088E47A12FD81EB518EBA7C489AC837574.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Overachiever",
+      "description": "Complete all optional challenges from a sparring session in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/835ADA3E39DD02EDC4D957A75E807D0832F55E68.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Undefeated",
+      "description": "Defend the belt 12 consecutive times in your Career.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/5EA7ED54FFDDE7BA3149144D8412CA1BFCA993BD.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Specialist",
+      "description": "Unlock 5 perks in a single category through Evolution Points in your Career.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/13C36E9E303F436935952B0DF7EBFD4424E153D8.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Apprentice",
+      "description": "Upgrade a move during a fight or training in your Career.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/9B1376D1FACB8612F3EA38AF180A13EFD5B0632C.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "The Master",
+      "description": "Prestige a move in your Career by knocking out or knocking down opponents with a 5-Star Move.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/5CE6F775405721A5B9B71201EBA346276431F665.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "The Legend",
+      "description": "Become the GOAT in your Career.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/A3618DED44B942C0A959E88FDFD1253AC5E61F16.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Facebreaker",
+      "description": "Finish a fight by ground & pound.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/31D8C44D640BD90831F86D623E97E23F22A2AB89.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Sleepy Time",
+      "description": "Finish a fight by choke submission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/0ED92D7B9B315F001B1AA20926BC7149E833202A.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Bend to my Will",
+      "description": "Finish a fight by Joint Submission.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/CF10019FC5C700FB712E8C416B191F0F2C5D9048.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Stay Down!",
+      "description": "Perform 5 successful takedowns in a fight.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/F26599DFC5B99641674BBEA91C907A581503E0DF.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "High Impact",
+      "description": "KO your opponent from clinch.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/C2B151ABFB1FA6CF154652A1AB7C3C0D9195C5FD.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "This is Me",
+      "description": "Edit all categories from your Player Card.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/CE573B2AD69E3E4B2469A4BF12448E707133DDC9.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Wear'em with Pride",
+      "description": "Equip 5 accolades in your Player Card.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/0967EC8EE4BA533FEBF3E869B9CE850549D11A56.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Show the Flag",
+      "description": "Equip a Legendary Background on your Player Card.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/1B6F76115F0154252A753B72B93FD9171C74D3B2.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Words of Wisdom",
+      "description": "Add flair text to your Player Card.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/AAA53CA24C74C5D5D84C029C064FA4916BCAC1ED.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Back to the Arcades",
+      "description": "Play a match of KO Mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/6D003F0E20921D7DBCE7C5FBBCD18DF5A36D040E.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Undisputed",
+      "description": "Become champion and defend the title once in Online World Championships.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/A0D233BD651AED58326DC76CBC1CB45F698AFFD9.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "There Can Be Only One",
+      "description": "Achieve Ultimate Victory in Blitz Battles.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16815_00_00B640A62513984746AC750E7D3F5EEAB7A9680872/D933C5F150441A9E0D6914132A17C1B24671C03D.PNG"
+    }
+  ]
+}

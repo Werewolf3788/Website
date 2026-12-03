@@ -1,0 +1,964 @@
+{
+  "schema_version": 1,
+  "game": "The Elder Scrolls Online Trophies",
+  "gameId": "theelderscrollsonlinetrophies",
+  "commId": "NPWR06008_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR06008_00",
+      "titleId": "PPSA02017_00",
+      "conceptId": 204861
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202503/2521/0139eed8a6364389d3d50eacd6e6d0aaefc46e815b8d8107.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Platinum Trophy",
+      "description": "Unlock all Trophies in Elder Scrolls Online: Tamriel Unlimited for this Trophy.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/B93D8655AEBD6FED4AA895631FD265A3FB142A82.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Soul Shriven in Coldharbour",
+      "description": "Complete Main Quest Chapter 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/862C2DEEA25603094D29F77CC938BBF3C0BA2C26.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Harborage",
+      "description": "Complete Main Quest Chapter 1.5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/5710EBC971C5DEF97EA30185189390AD36E4A673.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Daughter of Giants",
+      "description": "Complete Main Quest Chapter 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/700A0E3380ED482C28962CF3F0B760A15025B9B9.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Chasing Shadows",
+      "description": "Complete Main Quest Chapter 2.5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1E4702E2CF71AA614824A5D987516B3C4319F337.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Castle of the Worm",
+      "description": "Complete Main Quest Chapter 3.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/7ABD51F9BB3F7D4976FCF5549373D6744CDD560A.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "The Tharn Speaks",
+      "description": "Complete Main Quest Chapter 3.5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/80C7B7C843C19396ECE3097F3654ED04321D4A5B.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "The Halls of Torment",
+      "description": "Complete Main Quest Chapter 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/997B888E06FA5651616BF89529FE4FEE61B18FDD.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "The Valley of Blades",
+      "description": "Complete Main Quest Chapter 4.5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/FB20FE1D5EA738C053CD23BC077397CCC4AA26E3.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Shadow of Sancre Tor",
+      "description": "Complete Main Quest Chapter 5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/AA2F6EA27924A58A877A05BF0CA38905C9AD246B.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Council of the Five Companions",
+      "description": "Complete Main Quest Chapter 5.5.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/7FCBDE9AA496C2BC97239D4E373508C3B90CAAD3.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "The God of Schemes",
+      "description": "Complete Main Quest Chapter 6.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/6ABB41A9D2A97753A7FC850545FD948A94537571.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Hero of the Aldmeri Dominion",
+      "description": "Complete all Aldmeri Dominion quest achievements.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/6D446F3845A74E8613260F494B9B240B0AD52424.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Hero of the Daggerfall Covenant",
+      "description": "Complete all Daggerfall Covenant quest achievements.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1B2088AAF587D584A8D75CE2A12734EB9F3C2056.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Hero of the Ebonheart Pact",
+      "description": "Complete all Ebonheart Pact quest achievements.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/5459691753FCDF94B4FAF4871FF91660143E1630.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Aldmeri Master Explorer",
+      "description": "Discover and clear all caves and locales throughout the Aldmeri Dominion Territory.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/F5F0BE87DDEC68D68487E0912059F06474891B48.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Daggerfall Master Explorer",
+      "description": "Discover and clear all caves and locales throughout the Daggerfall Covenant Territory.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/FDB45147A4E507B95CEE4C183F7B4EBB73DD6B26.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Ebonheart Master Explorer",
+      "description": "Discover and clear all caves and locales throughout the Ebonheart Pact Territory.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/0AF969BDF5E11801A973A296AE249C89BEE4D497.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Coldharbour Master Explorer",
+      "description": "Discover and clear all six caves and striking locales in Coldharbour.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/4A18710A06106FC33B5D7161F8F02EADF33058F2.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Cyrodiil Cave Delver",
+      "description": "Explore and clear all 18 caves in Cyrodiil.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/BCDEAC61C7428A89EAC850A153F2C6B2337632EC.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Level 50 Hero",
+      "description": "Reach Level 50.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/D19126C590598A79185B34B3BB07B0AA3445AAE3.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Indecent Exposure",
+      "description": "Have stolen clothing from all your armor slots repossessed at the same time by a guard.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/CA75485095C77560C795B14B8F44DB40A33E5496.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Lycanthropy",
+      "description": "Become a Werewolf.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/0DE2E2CC966C3F8CDB4C289C6A5CB2AA46440ACF.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Vampirism",
+      "description": "Become a Vampire.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/B3D70C6BDA25F91C1FE47705D20CC0E7C2EF651C.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Arch-Mage",
+      "description": "Complete the Mages Guild series of quests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/A9AF32504308E76AEC8758AC7A4AB91B31A9275C.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Fighters Guild Veteran",
+      "description": "Complete the Fighters Guild series of quests.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/2F5E2D2EC6A7AEECD519EF15B511BC2A3B51EC10.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "General Executioner",
+      "description": "Destroy all of Molag Bal's generals that appear at the Dark Anchors.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/D392C94372D591D1842FEB8F3651515FFE90BF6E.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Anchors Away",
+      "description": "Destroy every Dark Anchor in Tamriel.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1E4031EA61E4DE88D84437EBFA805875B092D8ED.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Aldmeri Dominion Conqueror",
+      "description": "Defeat all of the Public Dungeon champions in the Aldmeri Dominion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/3B772773E4058C6E14A923329ECDFF2DCEFD1EBC.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Daggerfall Covenant Conqueror",
+      "description": "Defeat all of the Public Dungeon champions in the Daggerfall Covenant.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/DBBC9F98C938754CED0D3F1ACE2A26CCF6C9D5C0.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Ebonheart Pact Conqueror",
+      "description": "Defeat all of the Public Dungeon champions in the Ebonheart Pact.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/152FC69D253C49405B23A695B7D4EFCB8C9BBE3A.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Vanquisher of the Covenant",
+      "description": "Defeat all the bosses throughout the Group Dungeons in the Daggerfall Covenant.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/89FEB2A52A836C28251B9B69CABE5251BA480062.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Vanquisher of the Dominion",
+      "description": "Defeat all the bosses throughout the Group Dungeons in the Aldmeri Dominion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/9550FB0B876B9897D4AF909BAB6467A1C8330EB2.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Vanquisher of the Pact",
+      "description": "Defeat all the bosses throughout the Group Dungeons in the Ebonheart Pact.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/EFE92DB41586A852FC271EDA8D1DC7590059577E.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Emperor!",
+      "description": "Dominate the Alliance War battlefield and become Emperor of Tamriel. \n\nLong may you reign!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/3BE4171A3D10C69BA807B35F0056E458EA4C77C9.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Alliance Style Master",
+      "description": "Learn all Alliance Racial Styles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/427D36DD485B9F1A575C11228955D46D2A458AD4.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Rare Style Master",
+      "description": "Learn all Rare Racial Styles.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/437D083D488122220E1C151BB118C9855038DF59.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Tamriel Skyshard Hunter",
+      "description": "Find all the Skyshards located throughout Tamriel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/9163DFF576AAB775A2D58ECEB246E8BB9187A279.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Master Fisher",
+      "description": "Prove yourself a Master Angler completing the achievements listed below.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/4DFDDEAA08CE05BFD1165F66EEC1628ACCE2C1C6.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Close Call Kill",
+      "description": "Earn a kill when below 5 percent health in the Alliance War or Battlegrounds.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/BC9025D99F441C2E58C9CF57CB89CF16EB6066A6.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Cut and Run",
+      "description": "Successfully escape a guard after choosing the \"Flee\" option in the Accost Dialogue Window.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/ADB9D25F9201CE5A3CD9ECB35E3CF1637FC1198C.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Alliance War Recruit",
+      "description": "Earn the rank of Recruit in the Alliance War.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/31BC316A3388DA0788A702EB70F602CE10B5E53B.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Dawn of a Champion",
+      "description": "Spend your first Champion Point.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/435D17D11EFDC3AFBE9AE0FABD66A2677253D250.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Support the Fight",
+      "description": "Help capture a Resource (Farm, Lumber Mill, or Mine), and Keep in Cyrodiil.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/C42D29B5211C0846C8A2D5F64B2893CC27B4D59A.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Cyrodiil Champion",
+      "description": "Complete all quest achievements in Cyrodiil.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/A71B2A0FC580A1151EFC9EB82ACD62B30826EC45.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Craglorn Completist",
+      "description": "Eliminate the threat of the Serpent and his Scaled Court throughout all of Craglorn.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/48C160C91027D80AF032E54C7B34778FF430AC66.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Imperial Arena Champion",
+      "description": "Complete the Imperial City Arena by slaying the Ringmaster and her monstrous servants.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/F22933BD48A009AD0AA5EE2DAB5BC29577C67D30.PNG",
+      "dlcGroup": "Imperial City"
+    },
+    {
+      "trophyId": 47,
+      "name": "Protector of the Faith",
+      "description": "Complete the Imperial City Temple event by defeating the Daedric Titan, Uzuruz.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/CF0AF7694E73154352A406F1CE7624C97AE0482A.PNG",
+      "dlcGroup": "Imperial City"
+    },
+    {
+      "trophyId": 48,
+      "name": "The Sublime Protector",
+      "description": "Bring an end to Molag Bal's secret plot in the Imperial City.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/479B991CB8F47DA5A500B7CC853DA76596DCF5A2.PNG",
+      "dlcGroup": "Imperial City"
+    },
+    {
+      "trophyId": 49,
+      "name": "Imperial Lightbringer",
+      "description": "Complete the Barathrum Centrata event deep beneath the Imperial City.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/B1328405E54E25EA42D164EB5CE8E2EE68FE5937.PNG",
+      "dlcGroup": "Imperial City"
+    },
+    {
+      "trophyId": 50,
+      "name": "Big Score",
+      "description": "Gain 900 Tel Var Stones from a single gain.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/DE3E8DDE0F9FF88B84D62DC3A9BB5F25B4C9013D.PNG",
+      "dlcGroup": "Imperial City"
+    },
+    {
+      "trophyId": 51,
+      "name": "Horror of Horrors",
+      "description": "Defeat all the Patrolling Horrors in the Imperial City.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/D99A981AB725A9D8598470D49041926B1FA5EFFB.PNG",
+      "dlcGroup": "Imperial City"
+    },
+    {
+      "trophyId": 52,
+      "name": "Wrothgar Adventurer",
+      "description": "Complete 27 unique quests in Wrothgar.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1E7E0228DAAAEF46FE4AD59A0BB3E442E71A5A6E.PNG",
+      "dlcGroup": "Orsinium"
+    },
+    {
+      "trophyId": 53,
+      "name": "Hero of Wrothgar",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Hero of Wrothgar.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/6C1FF309FEF042D7D41D1C4E6C4948A8D95F95B2.PNG",
+      "dlcGroup": "Orsinium"
+    },
+    {
+      "trophyId": 54,
+      "name": "Kingmaker",
+      "description": "Complete Wrothgar's main quests.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/AE88858C87A82487347467009B37664DDE7F0F46.PNG",
+      "dlcGroup": "Orsinium"
+    },
+    {
+      "trophyId": 55,
+      "name": "Maelstrom Arena Champion",
+      "description": "Conquer all challengers and earn the title of Maelstrom Arena Champion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/FFC6388862C0634FE34E0D2B9E949C7FA9B57FBA.PNG",
+      "dlcGroup": "Orsinium"
+    },
+    {
+      "trophyId": 56,
+      "name": "Wrothgar Master Relic Hunter",
+      "description": "Collect all 20 relics for the House of Orsimer Glories museum.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1E717A9258E69FBC8AA525BD47574D6355E636F7.PNG",
+      "dlcGroup": "Orsinium"
+    },
+    {
+      "trophyId": 57,
+      "name": "Maelstrom Arena Conqueror",
+      "description": "Conquer all challengers in Veteran Maelstrom Arena.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1328BF23484A82DA05D2F9FA310B8448A735A44F.PNG",
+      "dlcGroup": "Orsinium"
+    },
+    {
+      "trophyId": 58,
+      "name": "Hero of Hew's Bane",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Hero of Hew's Bane.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/E93E543111D78D4429566CE83A04BC263E6B997C.PNG",
+      "dlcGroup": "Thieves Guild"
+    },
+    {
+      "trophyId": 59,
+      "name": "Broken Wheel",
+      "description": "Complete quest \"Prison Break\" in Hew's Bane.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/C110010E890F78FB95FD5D4A6D0681D79890CB04.PNG",
+      "dlcGroup": "Thieves Guild"
+    },
+    {
+      "trophyId": 60,
+      "name": "Welcome to the Thieves Guild",
+      "description": "Join the Thieves Guild by completing quest \"Partners in Crime\" in Hew's Bane.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/4ABE33F0FF185621C97223D73536D51E32BBCD3F.PNG",
+      "dlcGroup": "Thieves Guild"
+    },
+    {
+      "trophyId": 61,
+      "name": "A Cutpurse Above",
+      "description": "Steal every treasure from Kari's Hit List and place them all within the Thieves Den.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/354FB2534DA7909F02AE9C826A3140C0EBDD2273.PNG",
+      "dlcGroup": "Thieves Guild"
+    },
+    {
+      "trophyId": 62,
+      "name": "Master of Shadows",
+      "description": "Complete 1 heist for the Thieves Guild without being detected.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/FA7B4304FF0ACB66D2D54889BEF7FCC8AD9B7093.PNG",
+      "dlcGroup": "Thieves Guild"
+    },
+    {
+      "trophyId": 63,
+      "name": "Honor Among Thieves",
+      "description": "Assist each member of the Thieves Guild in resolving personal matters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/2619CBA217E8FBD8F20C9FFDBB46A53282E60CD5.PNG",
+      "dlcGroup": "Thieves Guild"
+    },
+    {
+      "trophyId": 64,
+      "name": "Bane of the Gold Coast",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Bane of the Gold Coast.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/E7DA841A65568DEAE6DD7CB6E775989DCF20C116.PNG",
+      "dlcGroup": "Dark Brotherhood"
+    },
+    {
+      "trophyId": 65,
+      "name": "First Blood",
+      "description": "Join the Dark Brotherhood and complete the \"Voices in the Dark\" quest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/42F300FB813E5FCFED1262FAC70A7917FA498055.PNG",
+      "dlcGroup": "Dark Brotherhood"
+    },
+    {
+      "trophyId": 66,
+      "name": "Silencer",
+      "description": "Complete the \"Filling the Void\" Dark Brotherhood quest in the Gold Coast.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/0EF3FAA2C33F7C501A561AC18781FE857829F0CB.PNG",
+      "dlcGroup": "Dark Brotherhood"
+    },
+    {
+      "trophyId": 67,
+      "name": "Litany of Blood",
+      "description": "Execute all targets listed in the Litany of Blood and collect your reward.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/106BB39BD1C0697A52B6DE5761BBCE5671A09D70.PNG",
+      "dlcGroup": "Dark Brotherhood"
+    },
+    {
+      "trophyId": 68,
+      "name": "Flawless Sacrament",
+      "description": "Complete each achievement associated with the Speaker's Black Sacrament contracts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/16D05F38BA7D9B83E2AEAD0CE0F5320D9C4550F8.PNG",
+      "dlcGroup": "Dark Brotherhood"
+    },
+    {
+      "trophyId": 69,
+      "name": "Gold Coast Connections",
+      "description": "Aid each of the notable figures recently arrived on the Gold Coast.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/08F7CDB20D042663A0DE9559174D30B11D3778EC.PNG",
+      "dlcGroup": "Dark Brotherhood"
+    },
+    {
+      "trophyId": 70,
+      "name": "Ruins of Mazzatun Vanquisher",
+      "description": "Defeat Zatzu the Spine-Breaker, the Mighty Chudan, Xal-Nur the Slaver, and Tree-Minder Na-Kesh in the Ruins of Mazzatun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/05BB238C514B32D29BBA3399B4C85016C32F2882.PNG",
+      "dlcGroup": "Shadows of the Hist"
+    },
+    {
+      "trophyId": 71,
+      "name": "Cradle of Shadows Vanquisher",
+      "description": "Defeat Sithera, Khephidaen the Spiderkith, the Votary of Velidreth, Dranos Velador, and Velidreth the Lady of Lace in the Cradle of Shadows.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/D491CAB1B4783BF06F9178A73CF9CD79F4F718A1.PNG",
+      "dlcGroup": "Shadows of the Hist"
+    },
+    {
+      "trophyId": 72,
+      "name": "Mazzatun Massacre",
+      "description": "Defeat Tree-Minder Na-Kesh after first eliminating all other enemies in Ruins of Mazzatun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/0E23AB1327C57F94BE512AA6900B5EE5E3CB50E9.PNG",
+      "dlcGroup": "Shadows of the Hist"
+    },
+    {
+      "trophyId": 73,
+      "name": "Savior of the Su-Zahleel",
+      "description": "Rescue all six of the Su-Zahleel Elders from the Ritual Chamber in Veteran Ruins of Mazzatun.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/EDC06B03D8CEBFFA45944521B6049FF82E896500.PNG",
+      "dlcGroup": "Shadows of the Hist"
+    },
+    {
+      "trophyId": 74,
+      "name": "Web Walker",
+      "description": "Defeat Velidreth in Veteran Cradle of Shadows without any party members dying in the catacombs.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/44B55B3AF655C0C5E439154F6B96D399F4EB032F.PNG",
+      "dlcGroup": "Shadows of the Hist"
+    },
+    {
+      "trophyId": 75,
+      "name": "Shadows of the Hist Delver",
+      "description": "Complete Veteran Cradle of Shadows and Veteran Ruins of Mazzatun.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/D82BA5FDA78285AD36B06723B13CC93FED502B26.PNG",
+      "dlcGroup": "Shadows of the Hist"
+    },
+    {
+      "trophyId": 76,
+      "name": "Halls of Fabrication Vanquisher",
+      "description": "Defeat the Assembly General and assist Divayth Fyr in stopping the flood of animunculi coming from the Halls of Fabrication.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/55C49F3BF2B4FE7F902CBE8F2A70B88BA6932B06.PNG",
+      "dlcGroup": "Morrowind"
+    },
+    {
+      "trophyId": 77,
+      "name": "Champion of Vivec",
+      "description": "Restore Lord Vivec's lost power, save Vivec City, and be named Champion of Vivec.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/6D5BC6854E16664A87B0F773736E8182719131A1.PNG",
+      "dlcGroup": "Morrowind"
+    },
+    {
+      "trophyId": 78,
+      "name": "Savior of Morrowind",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Savior of Morrowind.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/ED416A7B5BC7A9C8AFDCD8DDAB98F4FF328431DF.PNG",
+      "dlcGroup": "Morrowind"
+    },
+    {
+      "trophyId": 79,
+      "name": "Ancestral Tombs Hunter",
+      "description": "Find all 30 ancestral tombs in Vvardenfell, make a rubbing of the information they contain, and deliver these rubbings to Librarian Bradyn to discover the location of the lost Library of Andule.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/DCB43918FE69CBA888C25D9BD6842D59F34B6C7A.PNG",
+      "dlcGroup": "Morrowind"
+    },
+    {
+      "trophyId": 80,
+      "name": "Triple Threat",
+      "description": "Capture three enemy Relics in a single Battleground match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/0323B5BDFD9151EC27962709D48E2FD51166DE38.PNG",
+      "dlcGroup": "Morrowind"
+    },
+    {
+      "trophyId": 81,
+      "name": "Most Valuable Combatant",
+      "description": "Earn a medal score of at least 3,000 points in a single Battleground match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/CBAEE1AA9510C539C882793094177D57A489F797.PNG",
+      "dlcGroup": "Morrowind"
+    },
+    {
+      "trophyId": 82,
+      "name": "Bloodroot Forge Vanquisher",
+      "description": "Defeat Mathgamain, Caillaoife, Stoneheart, Galchobhar, Gherig Bullblood and his attendants, and the Earthgore Amalgam in Bloodroot Forge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/9E0FC561B37B3F1065943549E1FF46E95437A751.PNG",
+      "dlcGroup": "Horns of the Reach"
+    },
+    {
+      "trophyId": 83,
+      "name": "Falkreath Hold Vanquisher",
+      "description": "Defeat Morrigh Bullblood, the Siege Mammoth, Cernunnon, Deathlord Bjarfrud Skjoralmor, and Domihaus the Bloody-Horned in Falkreath Hold.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/8E1D297BF65EDC343F2CD76F0262C43456EC275C.PNG",
+      "dlcGroup": "Horns of the Reach"
+    },
+    {
+      "trophyId": 84,
+      "name": "Cooling Your Heels",
+      "description": "Defeat Mathgamain, Caillaoife, Stoneheart, Galchobhar, Gherig Bullblood and his attendants, and the Earthgore Amalgam without taking damage from the Molten Nirncrux flowing through Veteran Bloodroot Forge.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/4D52B52AD25C6F9DF692FA4D716EE66206E180B7.PNG",
+      "dlcGroup": "Horns of the Reach"
+    },
+    {
+      "trophyId": 85,
+      "name": "Deck Diver",
+      "description": "Defeat every boss without ever personally being struck by siege weapon fire in Veteran Falkreath Hold, including siege engines commanded by Morrigh Bullblood.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/2BBED50A927316C86F03B041775B1F2F61CD4614.PNG",
+      "dlcGroup": "Horns of the Reach"
+    },
+    {
+      "trophyId": 86,
+      "name": "Magma Masher",
+      "description": "Use Galchobhar's Mantle Breaker attack to dissipate a Lava Ball fired by a Fire Shalk while in Veteran Bloodroot Forge.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/EA104C696000A7EAEA2E85495EB847F1A6D4EB0B.PNG",
+      "dlcGroup": "Horns of the Reach"
+    },
+    {
+      "trophyId": 87,
+      "name": "Horns of the Reach Delver",
+      "description": "Complete Veteran Falkreath Hold and Veteran Bloodroot Forge.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/F1A970C2F8445306ED708A74461C200A3214B1F2.PNG",
+      "dlcGroup": "Horns of the Reach"
+    },
+    {
+      "trophyId": 88,
+      "name": "Precursor Maker",
+      "description": "Collect and install all of the parts necessary to reconstruct the Precursor factotum.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/4A18FDF81AD684D21034E27A02C8B9E65A5477FA.PNG",
+      "dlcGroup": "Clockwork City"
+    },
+    {
+      "trophyId": 89,
+      "name": "Hero of Clockwork City",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Hero of Clockwork City.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/51A779758FFEB0A9697C09CB4AB8278EA2FE7841.PNG",
+      "dlcGroup": "Clockwork City"
+    },
+    {
+      "trophyId": 90,
+      "name": "Land of Gears and Cogs",
+      "description": "Complete the \"To the Clockwork City\" quest.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/33F8A53B011099B2FC22123201AA455FC7CA0CBD.PNG",
+      "dlcGroup": "Clockwork City"
+    },
+    {
+      "trophyId": 91,
+      "name": "The Burden of Knowledge",
+      "description": "Complete the \"The Light of Knowledge\" quest.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/0CB3CADE30F7F7F03E6DA4D942A8EE237AF810F8.PNG",
+      "dlcGroup": "Clockwork City"
+    },
+    {
+      "trophyId": 92,
+      "name": "Fortune and Fate",
+      "description": "Learn of things to come.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/5F57497A4F761E43328AE9ECE4673EB6CDB87A00.PNG",
+      "dlcGroup": "Clockwork City"
+    },
+    {
+      "trophyId": 93,
+      "name": "Asylum Sanctorium Completed",
+      "description": "Defeat Saint Olms the Just, Saint Llothis the Pious, and Saint Felms the Bold in Asylum Sanctorium.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/22D5FC20EE4F0F2DDD8304B7DF7D1D195FAF98DB.PNG",
+      "dlcGroup": "Clockwork City"
+    },
+    {
+      "trophyId": 94,
+      "name": "Fang Lair Vanquisher",
+      "description": "Defeat Lizabet Charnis, the Cadaverous Menagerie, Caluurion, Ulfnor and Sabina Cedus, and Orryn the Black and Thurvokun in Fang Lair.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/67F053E4E1DF675AE382A3284077406344DB03F1.PNG",
+      "dlcGroup": "Dragon Bones"
+    },
+    {
+      "trophyId": 95,
+      "name": "Scalecaller Peak Vanquisher",
+      "description": "Defeat Rinaerus the Rancid and Orzun the Foul-Smelling, Doylemish Ironheart, Matriarch Aldis, Plague Concocter Mortieu, and Zaan the Scalecaller in Scalecaller Peak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/BDFA6414BF6F9905289DDC0EC39E7EC7A3E00C67.PNG",
+      "dlcGroup": "Dragon Bones"
+    },
+    {
+      "trophyId": 96,
+      "name": "Scalecaller Savior",
+      "description": "Collect both of the necessary ingredients and cure Jorvuld Davaux of the cult's plague in Scalecaller Peak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/75CEC4F0103FF07C6FD169446E50DE9E75700208.PNG",
+      "dlcGroup": "Dragon Bones"
+    },
+    {
+      "trophyId": 97,
+      "name": "Fungi Free",
+      "description": "Defeat the Cadaverous Menagerie without anyone in your group taking damage from Volatile Fungi in Veteran Fang Lair.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/431FAFF1CC4FCCFA0278D067A5C9D3F9BB6B4E37.PNG",
+      "dlcGroup": "Dragon Bones"
+    },
+    {
+      "trophyId": 98,
+      "name": "Stand Your Ground",
+      "description": "Defeat Zaan the Scalecaller without being knocked back by her shield.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/EC3C37CABBDF34E5BB7309CDAE9398A0F34C662F.PNG",
+      "dlcGroup": "Dragon Bones"
+    },
+    {
+      "trophyId": 99,
+      "name": "Dragon Bones Delver",
+      "description": "Complete Veteran Fang Lair and Veteran Scalecaller Peak.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/5162DF3FE79CE09EC8D1BFBC10E6F1400F13B708.PNG",
+      "dlcGroup": "Dragon Bones"
+    },
+    {
+      "trophyId": 100,
+      "name": "Cloudrest Vanquisher",
+      "description": "Defeat Z'Maja, Siroria, Relequen, and Galenwe in Cloudrest.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/B8E4DE2E3EBF0F1830BC96D838814215DAC85AA2.PNG",
+      "dlcGroup": "Summerset"
+    },
+    {
+      "trophyId": 101,
+      "name": "Savior of Summerset",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Savior of Summerset.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/71A6E4CBDB9B569C5143A16AB017BEEAA9E52F35.PNG",
+      "dlcGroup": "Summerset"
+    },
+    {
+      "trophyId": 102,
+      "name": "The Good of the Many",
+      "description": "Stop the conspiracy sowing chaos through Summerset, protect the Crystal Tower, and forge a new alliance to restore the Isles to order.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/30797DF25A13A7DB636DE79F44D7397B91F1CB7B.PNG",
+      "dlcGroup": "Summerset"
+    },
+    {
+      "trophyId": 103,
+      "name": "Relics of Summerset",
+      "description": "Retrieve the 20 dangerous relics stolen from the Vault of Moawita.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/E2F023B25D5B49CC13BD2332FE8C8A81A21B75E5.PNG",
+      "dlcGroup": "Summerset"
+    },
+    {
+      "trophyId": 104,
+      "name": "Abyssal Devastator",
+      "description": "Complete 50 Abyssal Geysers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/CF3DA59CD99DC67886318A52E18BF23DB3B83BED.PNG",
+      "dlcGroup": "Summerset"
+    },
+    {
+      "trophyId": 105,
+      "name": "Jewelry Trait Master",
+      "description": "Research every Jewelry Trait at least once, regardless of whether from a ring or necklace.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/03CEE0CF1C60F72BBF818D03D5D3C0A6DF94BC64.PNG",
+      "dlcGroup": "Summerset"
+    },
+    {
+      "trophyId": 106,
+      "name": "March of Sacrifices Vanquisher",
+      "description": "Defeat the Wyrd Sisters, Aghaedh of the Solstice, Dagrund the Bulky, Tarcyr, and Balorgh in March of Sacrifices.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/38E3A75664F02184BC8392EB7D15EC895D24F547.PNG",
+      "dlcGroup": "Wolfhunter"
+    },
+    {
+      "trophyId": 107,
+      "name": "A Hulking Ally",
+      "description": "Defeat Archivist Ernarde without killing his first Hulking Werewolf ally in Moon Hunter Keep.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/95CDF0585D8BEE851D25B2ADAD959647DA73A9D9.PNG",
+      "dlcGroup": "Wolfhunter"
+    },
+    {
+      "trophyId": 108,
+      "name": "Moon Hunter Keep Vanquisher",
+      "description": "Defeat Jailer Melitus, Hedge Maze Guardian, Mylenne Moon-Caller, Archivist Ernarde, and Vykosa the Ascendant in Moon Hunter Keep.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/31BB954AAE4B74B0A9C0BA7014C5E5C0E9E17E05.PNG",
+      "dlcGroup": "Wolfhunter"
+    },
+    {
+      "trophyId": 109,
+      "name": "Bloody Mess",
+      "description": "Defeat Jailer Melitus without being damaged by Bloody Geysers in Moon Hunter Keep.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/A4A9275842F563ECC3331DB091B7B9D484706B5C.PNG",
+      "dlcGroup": "Wolfhunter"
+    },
+    {
+      "trophyId": 110,
+      "name": "Book Smarts",
+      "description": "Defeat the Archivist without taking group member damage from Symbols of Xarxes in Moon Hunter Keep.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/CE5EE7FD83CEBD46A61E5800C2F387928BDC4F03.PNG",
+      "dlcGroup": "Wolfhunter"
+    },
+    {
+      "trophyId": 111,
+      "name": "Wolfhunter Delver",
+      "description": "Complete Veteran Moon Hunter Keep and Veteran March of Sacrifices.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1A42EC024F7F7D15A752AEE6D4F7D368F8B997B8.PNG",
+      "dlcGroup": "Wolfhunter"
+    },
+    {
+      "trophyId": 112,
+      "name": "Hero of Murkmire",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Hero of Murkmire.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/B31EF67CC4DCAA6DB2855AAB8CAE2277D3F2040B.PNG",
+      "dlcGroup": "Murkmire"
+    },
+    {
+      "trophyId": 113,
+      "name": "The River of Rebirth",
+      "description": "Complete the \"By River and Root\" quest.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1B7641DE63303894BF8CCD9BBAB698BA17996D45.PNG",
+      "dlcGroup": "Murkmire"
+    },
+    {
+      "trophyId": 114,
+      "name": "Wrathstone Delver",
+      "description": "Complete both Frostvault and Depths of Malatar in Veteran.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/9FA0059F539F046A25FF54FFDDE04588329D04FF.PNG",
+      "dlcGroup": "Wrathstone"
+    },
+    {
+      "trophyId": 115,
+      "name": "Wrathstone Scout",
+      "description": "Complete both Frostvault and Depths of Malatar in Normal.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/49E78DFB2862C36E99F0E00F2172D3530136D2BA.PNG",
+      "dlcGroup": "Wrathstone"
+    },
+    {
+      "trophyId": 116,
+      "name": "Savior of Elsweyr",
+      "description": "Complete quests, defeat bosses, and explore delves to become the Savior of Elsweyr.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/F308F582A7D38F4F5830394EC21277A1321257D2.PNG",
+      "dlcGroup": "Elsweyr"
+    },
+    {
+      "trophyId": 117,
+      "name": "Sunspire Vanquisher",
+      "description": "Defeat Yolnahkriin, Lokkestiiz, and Nahviintaas in Sunspire.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/D9439DB96315D4C5134A40D1488FA93A8CF57A92.PNG",
+      "dlcGroup": "Elsweyr"
+    },
+    {
+      "trophyId": 118,
+      "name": "Mural Mender",
+      "description": "Collect and restore all fragments of the Rithana-di-Renada, an ancient Khajiiti mural, for the House of Histories.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/34390D556F4401CECC50AADEB58565BFAECD1D82.PNG",
+      "dlcGroup": "Elsweyr"
+    },
+    {
+      "trophyId": 119,
+      "name": "Anequina Dragon Killer",
+      "description": "Kill 1 Dragon in the wilds of Northern Elsweyr.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/2B268FE54BD04EB55AD8C72B4842CD66E102430F.PNG",
+      "dlcGroup": "Elsweyr"
+    },
+    {
+      "trophyId": 120,
+      "name": "Scalebreaker Scout",
+      "description": "Complete both Lair of Maarselok and Moongrave Fane in Normal.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/EB5BD905B505E06C901F0B784F2F8A2DCA97EE58.PNG",
+      "dlcGroup": "Scalebreaker"
+    },
+    {
+      "trophyId": 121,
+      "name": "Scalebreaker Delver",
+      "description": "Complete both Moongrave Fane and Lair of Maarselok in Veteran.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/F89C1789E52133E3B940756B07407F31D0418842.PNG",
+      "dlcGroup": "Scalebreaker"
+    },
+    {
+      "trophyId": 122,
+      "name": "Return of the Dragonguard",
+      "description": "Complete \"The Dragonguard\" quest in Southern Elsweyr.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/1202A4D45261E8F365F3FD7B34FD5F8D5C6CBBCC.PNG",
+      "dlcGroup": "Dragonhold"
+    },
+    {
+      "trophyId": 123,
+      "name": "Bright Moons Over Elsweyr",
+      "description": "Complete the \"Pride of Elsweyr\" quest in Southern Elsweyr.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR06008_00_00B8BB8A5B5921B026BBC07210D9DF2A83BB0B904B/B6C2062760B8172C586AB9465051FC32A909CAC0.PNG",
+      "dlcGroup": "Dragonhold"
+    }
+  ]
+}

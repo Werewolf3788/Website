@@ -1,0 +1,359 @@
+{
+  "schema_version": 1,
+  "game": "The LEGO® Movie - Videogame",
+  "gameId": "thelegomovievideogame",
+  "commId": "NPWR05422_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR05422_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/563C4398F9110D613503E77A3FCDFA0D4F2DD4FA.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Piece of Resistance",
+      "description": "Unlock All Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/6CF7093B9030F93CD94260DA00D48CE5EDF8D3E4.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Cover Your Butt!",
+      "description": "Complete Prologue - The Prophecy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/681D4CD1BCBF8884C10EF6843E31C0D8B948AB9C.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Lets Get Craaazzzyyyy",
+      "description": "Complete Level 1 - Bricksburg Construction.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/D6B9CA2B79ACEA233EFC2ABA74F626F51EF08938.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Darn Darn Darn Darny Darn!",
+      "description": "Complete Level 2 - Escape From Bricksburg.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/145354065CA692C83279BC1612984B502F1FE520.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Are You A DJ?",
+      "description": "Complete Level 3 - Flatbush Gulch.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/2B593B1C698E3C451B13FAB10F3D26B2952BEE94.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Freeze, Turkeys!",
+      "description": "Complete Level 4 - Flatbush Rooftops.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/3E2AF8B880A55D5BC688AD6F2C9E2818A0C0446C.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Rest In Pieces",
+      "description": "Complete Level 5 - Escape From Flatbush.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/48281DDB84E907D25136F39273CB5516BEDDE885.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "No Frowny Faces",
+      "description": "Complete Level 6 – Welcome to Cloud Cuckoo Land.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/84C2DDC04E0AD9ECEF035EE79D525A199A9736DA.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Every Man For Himself!",
+      "description": "Complete Level 7 - Attack On Cloud Cuckoo Land.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/6BB5225CBBDDBE5DC728DBA5EC0E1F831D60A9CA.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "You Can't Build 'Em All At Once",
+      "description": "Complete Level 8 - Escape From Cloud Cuckoo Land.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/ED3B71741E461A12B99DBD99D60D4FFF2B7DC6E4.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Why Are My Pants Cold and Wet?",
+      "description": "Complete Level 9 - The Depths.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/E84EB53549FB246EFF280A698E0652CA1512CF22.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "This Bedoubled Land Couch",
+      "description": "Complete Level 10 - Infiltrate The Octan Tower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/D1880DCBC4F02B24D3D711853D1FEA0AD184A276.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "See You Later Alligator",
+      "description": "Complete Level 11 - Put The Thing On The Thing.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/ADA9B7A5B15C096792E172DC9EAA35DF68DA4628.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Found Your Pants, Series Is Over",
+      "description": "Complete Level 12 - Broadcast News.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/EA91DC68DF5AF717FBC62447B30BD6D924A759C0.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "I Am A Master Builder!",
+      "description": "Complete Level 13 - Back From Reality.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/88394BC8FF65DF9B22EDCF7897AB5AF9EEC891E6.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Release Every Micro Manager!",
+      "description": "Complete Level 14 - Bricksburg Under Attack.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/B999C7A94614534A25F049FAB6860A7C94EDBB5D.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "You Can Still Change Everything",
+      "description": "Complete Level 15 - The Final Showdown.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/38FCC4FCF2EF87DEB252E2454F760D47B3975B77.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Honey, Where Are My Pants?",
+      "description": "Collect all pairs of Pants (Single Player).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/FE9081741B33AB482958EC3B472EEBA5DC58DC77.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "You Are The Special",
+      "description": "Achieve The Special in every level (Single Player).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/4217C305EC64417F4D4C9197C48D5D5732A4D9E9.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Welcome To Bricksburg",
+      "description": "Collect all of the Red Bricks (Single Player).",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/010359FE107821B9305BC1C745F87D9AB14EBCB3.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Build Things Only You Can Build",
+      "description": "Collect all Golden Manuals.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/852DF364FC9E8891524DD5A7780023735C972CA9.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Including, But Not Limited To",
+      "description": "Purchase all Master Builders.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/15DEEAEF6255F9883AD031825C9D3E4C914AFFB4.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "The Special People In Your Life",
+      "description": "Purchase all Characters (Single Player).",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/6B55BD12AE169A2C7C1C623A65C4A6EB5A3AC763.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Always Read The Instructions!",
+      "description": "Complete all Instruction Builds in Story Mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/81DBEA9A5A344822CDA88DF9FE86508A21B9F10C.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Midas Touch",
+      "description": "Complete all Golden Instruction Builds.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/A015DCFE88AF722A6291CC3C24C21CBE436E9DFE.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Business Business Business",
+      "description": "Earn 1,000,000,000 studs.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/6F49BC6B22D69A21711575FBCB4E2B7BBA994186.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Everything Is Awesome!",
+      "description": "Achieve 100% completion.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/77F36857BEAADF1ACBF0D0274157E8B61C9B514B.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Really hard? This be Impossible!",
+      "description": "Destroy 50 enemies as MetalBeard.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/AE0B2AFB3B884C794FF0899C1770C309BA1D2932.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "The Opposite Of Happiness",
+      "description": "Defeat 20 enemies as Rage Unikitty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/EEE65CF2418F9FDCC270B2E48CB857F622EF6C47.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Ah! The Kragle!",
+      "description": "Kragelize 10 people with the Kragle gun.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/3ECFD18E992B64DEAB95A83B75328DF29AAFB294.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Building Bad",
+      "description": "Attempt a Master Build-It with a Non-Master Builder",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/CAF92F55A5F2BDD9914F2376E6AFFEA75307F276.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Pow Pow! Bullet Bullet! Gun!",
+      "description": "Defeat 30 enemies as Emmet Cowboy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/7AAA04511B11D038242679A0ED679A8C7F9BC95C.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Ayayaya!",
+      "description": "Defeat 20 enemies as Sheriff Not-A-Robot.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/5816F2DF1F60F7CA0DD9E206B27897CEFEE7ABCA.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "I Could Sing This Song For Hours",
+      "description": "Score 21 awesome dance moves in the Construction Site dance mini game.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/C7A4E162527F55713578038AB6294F2663313970.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "No Way, This Is My Jam.",
+      "description": "Score 21 awesome dance moves in the Kragelizer dance mini game.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/014FB9CD7A5BF4EB000A0B4A8BD7BAD5569EDB36.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Firestarter",
+      "description": "Make a Fire.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/E0423C8C684CC1B4DC60B42F720A09F66CA87D54.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "First Try!",
+      "description": "Complete an Instruction Build without losing any studs.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/8C550113403F6F2320E3BE3E13586E0052A245CF.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "I Am The Computer",
+      "description": "Collect all studs in any hacking mini-game",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/9B689A228D945C4162AD616F2752EF28DE85B673.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Wear Clothes… Check!",
+      "description": "Customise your character.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/DAC361791AA7AD7D1A12A0F02BD73521CA9A0C0D.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "A House Divided",
+      "description": "Play as Abraham Lincoln and Lady Liberty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/014E9B3DB4CA40CAD7ADBAC30E3EE68FD35F8698.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "SPACESHIP SPACESHIP!",
+      "description": "Complete all Master Builds in Server Room as Benny.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/5BB778FFAFF8233304D58727F7AFC87FABFB970A.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "I Super Hate You Right Now",
+      "description": "Play as Superman and Green Lantern.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/F75C1A77DFE7E3D1E477A337DEBFE99984B9C47C.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "It's Just Business",
+      "description": "Use Lord Business Legs Machine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/733564D85C0E0ED865284E70F71F157B83E164D2.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "The Prophecy, I Made It Up!",
+      "description": "Switch from Vitruvius into Ghost Vitruvius.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/B02BB235AAF7BDE9318F150CCADD03EB5EA47E43.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "END OF THE LINE!",
+      "description": "Shoot Emmet with Robo Skeleton.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/0065F0E7E9DCDED1DA2B08FDE106B2AF209FC2D1.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Glues Your Daddy?",
+      "description": "Use the Kragle Gun to shoot Ma and Pa Bad Cop in the Relic Room.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/0F0C1CF95C129F2C4786548B3C92B9F4AF3EBC4A.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "To The Invisible Jet!",
+      "description": "Find and destroy the Invisible Jet.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/09A3E046CC0AC2550ED8E02FFFE96295BCF4C1BA.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Grrrg!",
+      "description": "Smash a chair as Bad Cop.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/DB075FA2BB38750C9793B51D4A3B08BF1F6B0DD1.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Too Bad!",
+      "description": "Switch from Good Cop (Scribble Face) to Bad Cop.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR05422_00_00C3285600C7D0FB99977D7B56B5728510315A724E/B7DBB97CC9F7E544CFA95129F06F410200976C32.PNG"
+    }
+  ]
+}

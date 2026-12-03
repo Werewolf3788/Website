@@ -1,0 +1,347 @@
+{
+  "schema_version": 1,
+  "game": "WWE 2K19",
+  "gameId": "wwe2k19",
+  "commId": "NPWR15631_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR15631_00",
+      "titleId": "CUSA12215_00",
+      "conceptId": 232235
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA12320_00/5/i_bd73fd669ba3b8e701b12727776373059c30702b4f94acffc699c574d3ad5a43/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "All Trophies Earned",
+      "description": "Earn all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/6ADBF54A9BD8DCB0DC27FDE93F304FFDEF290C84.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "I get knocked down...",
+      "description": "Use Payback Instant Recovery to quickly rise after being knocked down. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/6A5CC5EFF94EADC7AE178FD7756D419BE73F0C09.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "I got the Poison...",
+      "description": "Use Payback Spray Poison Mist to your opponent's face. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/EBB628A06E72AA545333671132CD37DE08883A37.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "I'll be there for you!",
+      "description": "Activate the Run-In Payback. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/7D351CAC09D055DF1DA60BBC3894E02AACAD9944.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "What a Beast!",
+      "description": "Max out your grapple speed using Beast Mode. (MyPLAYER mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/7B5FC6A0DEB495A74EB2CD19103B459AF75E012D.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Outta Nowhere",
+      "description": "Hit your Finisher immediately after activating Blackout Payback. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/C5D5AFBAEE38215D23A69A16024EC4FEDABABBA9.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "No Tanks!",
+      "description": "Use the Tank buff to minimize damage from your opponent's Finisher. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/DE4329B8826B23E320472A39BA45ACD6027A694B.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Let me help you",
+      "description": "Use 3 Payback auto-reversals in a single match. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/F637BEF7F900CBEC85D4E3A79F0C361FBCFE5743.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Ding!",
+      "description": "Use Payback low blow to slow your opponent down. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/9EF679074ADB5710CA5E2DE4982567D4A49D977D.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Playing Possum",
+      "description": "Finish your opponent using a possum pin. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/D57FC9B0C68D2B21B5B79A831D96ED165810C77D.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Knockout Blow",
+      "description": "Deliver a maxed out Charged Fury strike. (MyPLAYER mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/CF9CBEEE2BCE4F71F01A979498A55DE89B764DF0.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Imposter",
+      "description": "Defeat your opponent with their own Finisher. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/DAFF59BCFB66045F7924D57DB58D7902AC9322D3.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Resilient Indeed",
+      "description": "Use Resiliency twice with a single Superstar in Royal Rumble. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/81130B9B2F2C78FA55F02CA817FB3D7E72C393B0.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Overcharged",
+      "description": "Earn 100 momentum in a single Electrifying charge. (MyPLAYER mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/2C95F73E2677C9AAC05472B0AF6CD8F0A7BC085E.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "I blew it!",
+      "description": "Get DQed by using Payback Power of the Punch in a title match. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/DD567B17D046AD350E28300208DEDFE58A4FE710.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Think outside the box",
+      "description": "Put your opponent through the cell wall. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/0F51BB5F2248AB1B05FABCF36E5964551E3FF4D8.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "By Gawd!",
+      "description": "Put your opponent through the top of the cell. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/62D02F5374E4DF5861C4B1CF9D0042142C830BB9.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Never look back",
+      "description": "Steel Cage: Escape through the door. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/46F4427B6E0D29E4786678B91AE3CA604126CC02.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Not al dente!",
+      "description": "Steel Cage: Slam the opponent against the cage with Hammer Throw. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/750B28609A9900E6D0FFB20BFB05BC2A9167C79A.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Cage Renovation",
+      "description": "As Braun Strowman, slam Big Show through the Steel Cage wall. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/70147AAE04BCD1C2FF9E413BC40D61F0511ED322.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Cage Top Drop",
+      "description": "Steel Cage: Push off an opponent from atop the Cage. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/249BBA6AC308AB63968AC0B423980F027263EFAF.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "It's a long way down",
+      "description": "Steel Cage: Hit an opponent with a Diving attack from atop the Cage. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/4FAAD70A1E3DE3441C9CC625AB118AF05D72DECA.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Over but not out",
+      "description": "Steel Cage: Slam an opponent against the Cage wall using Carry. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/BB2AD8C028ED08EE83CBBE1C81EBB73402CEA27A.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Cash Me Out",
+      "description": "Win a Title by cashing in your custom MITB. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/FB0AB184695F8AD15F3EA57F7CFC1EF256854C03.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "First step",
+      "description": "SHOWCASE: Clear the first match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/3507975210A259CAF9B5ABDC08DFD93BFA7FF0DD.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "YES! YES! YES!",
+      "description": "SHOWCASE: Clear all matches.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/CF27EAF7392A2CF097354C02B515F0837D3828C2.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Stepping Stone",
+      "description": "2K TOWERS: Complete one Tower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/443E2DB28DB9EB930D245FA9104AF26A794E43ED.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "He's 100",
+      "description": "Win a match as Andrade \"Cien\" Almas. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/1A78B6B2C654B54802F841339066696CBD177311.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Bruiserweight",
+      "description": "Win a match as Pete Dunne. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/759CD3398693CB48C9D6197203C55FDD85714776.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Bay Bay",
+      "description": "Win a match as Adam Cole. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/AF136A7DA3755A21AF7F88E8AFF663BDAB478D50.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Being part of The Undisputed ERA",
+      "description": "Win a match as Kyle O'Reilly. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/DD50FEEAC5126669ECCB412A44F63CD45810363E.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "One down!",
+      "description": "MyPLAYER TOWERS: Complete one Tower.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/C8B305C812AED57142C3846E39118EE9C1A3C0FC.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Million Dollar Dominance",
+      "description": "Clear AJ Styles' Tower.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/8731EE26D9D196055B0826DDCD1DF6CAB6C40725.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Superstar",
+      "description": "MyPLAYER: Reach Prestige Rank 2.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/3E369C137A36AE49D992C986828484D2A05E6CA6.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Specialist",
+      "description": "MyPLAYER: Unlock your first Sub-Style.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/1401AC970597E06AD75FD70837DD5A48D5F05B6E.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Charging Up",
+      "description": "MyPLAYER: Spend your first Overcharge Point.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/F2E8DF2BF7DF2F4F3C925BC2AA0FD6A8E0500F8D.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Big Draw",
+      "description": "ROAD TO GLORY: Win 50 matches.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/8DD98FCBACDB22177593FF78F2498944E249D6C7.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Star Power",
+      "description": "ROAD TO GLORY: Win 10 matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/D42A4AE607B82DE0EFEC6594E31464F4BC23280B.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Pressure Cooker",
+      "description": "ROAD TO GLORY: Win a PPV event.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/DA69B80AD2822647B62B200170E155B50D8EE2EF.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "BCW'S BEST",
+      "description": "MyCAREER: Clear Chapter 1.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/5DDBB77352305FD19EA42073D287123087496ADE.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "This is my house now",
+      "description": "MyCAREER: Clear Chapter 4.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/E9C7CB1651014112ED4DAE9C22558FC18CA00E55.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Followed the Buzzards",
+      "description": "MyCAREER: Clear Chapter 10.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/B0C7C31ABC768ED659BEC21FC89E30968925D770.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "All of this for a new van!",
+      "description": "MyCAREER: Clear Chapter 14.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/8C06AE5FD270F7B7D9EF05ED29F7870AADD9E5F5.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "SNICKERS. Hunger to Win > Hunger",
+      "description": "WWE UNIVERSE: Play and win 50 matches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/EC531EEA7BDA71D54C0D18B39704669987975AC9.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "The more you know",
+      "description": "Unlock 80% of Tutorial Archives.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/D76F13B9756943A863F55AFCAC8C6A1DE167631E.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Jet Set member",
+      "description": "Perform and win a match with CEL SHADING enabled. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/50448670F6F9C42C7B3C85E733BC9520D0239218.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "New Superstars on the Block",
+      "description": "Win a match using a custom Superstar with Block Body. (PLAY mode against A.I.)",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR15631_00_00CE542C0925A4411E0AF0090853E075786C9770D5/D835CA8921FD80A7F2B627DE04FEC3875B1A18E7.PNG"
+    }
+  ]
+}

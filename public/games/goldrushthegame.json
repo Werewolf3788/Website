@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "game": "Gold Rush: The Game",
+  "gameId": "goldrushthegame",
+  "commId": "NPWR18502_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR18502_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/251C7B09C5CEB77B13D7D32616878E7179340ABF.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Hard Work Pays Off",
+      "description": "Obtain every trophy",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/1D5FAA931AC7306C0BA8DFB82CDEC919A9B628A9.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "I'm Ready",
+      "description": "Complete the Tutorial",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/BF4A48EF429C5D8FEF482DA60CFD27E513F5BBA0.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Wash It All Away I",
+      "description": "Setup Fully Upgraded Tier 1 Wash Plant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/ECBD760389283FC07D0CB8D5886CF8396B171882.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Wash It All Away II",
+      "description": "Setup Fully Upgraded Tier 2 Wash Plant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/D1817438265A3AD409B791F0D43F5B04FE0D2586.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Work From Home I",
+      "description": "Hire 1 Worker",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/FF62485B82C4B9F9821BB4C285349D3704F29B0F.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Gold Digger I",
+      "description": "Collect 10 oz of Gold",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/A7BDC997787D911A7C389876E3C4D78E63D4979D.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "I Can't Drive 55 I",
+      "description": "Drive 10 km with Vehicles",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/0D663D2079B001B4FD6BC4E4001BB7936D2C4471.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Dismantle, Repair I",
+      "description": "Repair 1 Part",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/253F923DDAFE91037EF14994E1F5119D93F02616.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "I Melt With You I",
+      "description": "Smelt a 1 oz Gold Bar",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/FC4852077D90509FD6E85184D26E48B6F65B3927.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "I Melt With You II",
+      "description": "Smelt a 10 oz Gold Bar",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/AAA3E6F9E2587DA78BA5DF21DB7E457DD00A81F1.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "I Can't Drive 55 II",
+      "description": "Drive 100 km with Vehicles",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/5C2CEF0B1712DCCBAB130256C9A18C5AEC035E93.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Get That Gasoline Blues I",
+      "description": "Use 100 L of Fuel",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/1E8E1326399050723C7CCF231E15158257D1B960.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Gold Digger II",
+      "description": "Collect 100 oz of Gold",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/131A51DE118E80AB8669A9881B4973D42459E888.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Magnetised I",
+      "description": "Collect 10 oz of Magnetite",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/62644AFB74113091431E0DA11FA81F86963219E5.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Wash It All Away III",
+      "description": "Setup Fully Upgraded Tier 3 Wash Plant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/90AD70F6403B6F87445334D173EA7141ED16EFDC.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "All Night Long",
+      "description": "Collect 70 oz of Gold during a Night",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/2D62411DF5C878AE42FC54C365D30D2FF9F1BAA5.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Gold on the Ceiling I",
+      "description": "Collect 1M $",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/C51CEF1F35F9CBD1E69146664F88D1C88EFC9064.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Work From Home II",
+      "description": "Hire 10 Workers",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/7014BD2A8CDEDDA16B2C9024E8DE58E972DC3407.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Magnetised II",
+      "description": "Collect 100 oz of Magnetite",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/E95CE56C7AFB632551D88B1AFFAEAFCDF3F2DF79.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "All I Wanted Was a Car",
+      "description": "Buy each Vehicle",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/8B9F024BA21B0BE9D5144B03669AD5710A530695.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Drill Instructor I",
+      "description": "Make 10 Drills",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/444156B2D37033872D4814A1B92B350AED5078CA.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "I Can't Drive 55 III",
+      "description": "Drive 1000 km with Vehicles",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/FDFE1ACB987307AC6F145769DD42ED18367299B7.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Don't Worry, Be Happy!",
+      "description": "End Season at Hotel",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/8CE0EA5138162E5E4E439A77C37616094D09139F.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Till I Collapse",
+      "description": "Play 10 hours non stop",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/0A26D512BF3C805BD3F799F7AF652F1C262BBE7A.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Gold Digger III",
+      "description": "Collect 1000 oz of Gold",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/128E52B65C44B1663953D71C3AFFAE9DDDD64D88.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "I Melt With You III",
+      "description": "Smelt a 100 oz Gold Bar",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/C7D7EAAE0FA26D0A28F3D7F9137708B277276EFB.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Magnetised III",
+      "description": "Collect 1000 oz of Magnetite",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/2622FADF3AD19352F0DA2DABC62785687525202B.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Gold on the Ceiling II",
+      "description": "Collect 5 M$",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/49CAC926F088484985B6535C4AA445FE02A160DE.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Gold on the Ceiling III",
+      "description": "Collect 10 M$",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/5CABC92C4720B0B6D732161A8D4780622BAE5912.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Life for Rent",
+      "description": "Rent All Claims",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/FED35CD47A84B7C68C3980855E4690AFEBF6BD83.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "My Claim to Fame",
+      "description": "Buy All Claims",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/2C3400D7D15C31CF6E3F7445A18AE0858F4BEC5D.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Is That For Me?",
+      "description": "Buy each possible thing in the Game",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/D4C4DA231DAAA74719DD7A9C520EE97EDB200E28.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Drill Instructor II",
+      "description": "Make 100 Drills",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/AEB02E76CC76B55F3369AD1DE706F695E4F17985.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Drill Instructor III",
+      "description": "Make 1000 Drills",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/AFF5BCA1B7A6D4787183613355A579ED7D210EC4.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "In 2 Deep",
+      "description": "Drill 90% of every Claim",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/7FF11EE066FB1B6C4BDFF806E58674DB6AC97294.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Deep Enough",
+      "description": "Dig 70% of every Claim",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/A22A2B1E8313AA854447D8FC0E8CF38F8A70A84B.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Work From Home III",
+      "description": "Hire 20 Workers",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/A9D30D200C517A6834ABB13D8936B12AF99F6ACD.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Get That Gasoline Blues II",
+      "description": "Use 1000 L of Fuel",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/602DAC69140C4C236ADA1CD583F4C3ACC8CB829A.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Get That Gasoline Blues III",
+      "description": "Use 10000 L of Fuel",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/3230EEEA87ED3D3B8B7E508195F962C780A74F15.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "I Break Everything I Touch",
+      "description": "Destroy each possible Part",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/C2EC8B54AFCB291CAF8C6FFF1A7D0CD067CAB691.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Dismantle, Repair II",
+      "description": "Repair 10 Parts",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/7AFBD5E74799B12C6609E297B94A3A879C5F4C2A.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Dismantle, Repair III",
+      "description": "Repair 100 Parts",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/1AF614C6FEB7135EAB0C53A2BBE9F2A905D83DD7.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "My Name Is",
+      "description": "Collect All Stories",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR18502_00_004AE667476D1383F1F5F2A64271174EF8E35F5489/7EE57B14AA18B43A4DAB918DC564A0619E4A7C81.PNG"
+    }
+  ]
+}

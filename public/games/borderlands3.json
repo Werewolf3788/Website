@@ -1,0 +1,621 @@
+{
+  "schema_version": 1,
+  "game": "Borderlands 3",
+  "gameId": "borderlands3",
+  "commId": "NPWR12892_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR12892_00",
+      "titleId": "CUSA07823_00",
+      "conceptId": 227478
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA08025_00/2/i_282052c0284d44dfc8a1c011fde114ea1a280f9f387f1be3bd204a65b5be322e/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Ultimate Vault Hunter",
+      "description": "Unlock all Borderlands® 3 Trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/C65D87FE88A4BB7B2DFEE5D4E5608033478C7C1E.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "You Got Skills",
+      "description": "Reach level 2.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/C9F65C2855BBE303E09B63A5C1D3F12473D6687B.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Star Bound",
+      "description": "Reach level 10.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/A377DD67A1FE782398C7E8FE7756C7DD5FB8EE98.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Vaulting Your Way To The Top",
+      "description": "Reach level 25.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/DAE0AA1358CB44172F83795A4B37DA5083010C56.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Biggest Badass In The Borderlands",
+      "description": "Reach level 50.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/5EB44CDC2EBACD5EAF2F417658D85BD845CB9406.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Bolt-Ons",
+      "description": "Unlock 10 Character Heads or Skins.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/004821D9802F3661DE8BBE93C893BA38B939BC0F.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Mechani-Cool",
+      "description": "Unlock 10 Vehicle Parts via hijacking.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/6C5801B62E8455F505C84878EA61E301C08BA975.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Tips Appreciated",
+      "description": "Tip Moxxi.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D17C1D5BCA05BDDF7A8EA0EBA68766CC1C2E9DC3.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "I Hope You Didn't Tea-bag",
+      "description": "Win a duel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/F8B05B1816E0F705B0453B0FD5C672DC710A8E17.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Stay Away From The Light",
+      "description": "Revive another player.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D9A1A4C8835361BA4944EADE2AF0AC152BC111DB.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Gun Pals!",
+      "description": "Send an item to a friend.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/83E4694B7CBECADBBAEAF1A31B2198D91750BB97.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Dropping Loads",
+      "description": "Win a live grenade at a Slot Machine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/00DA515194FB04F0FAD8A3A6EE71C294F84D6E5B.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Good Against Remotes Is One Thing",
+      "description": "Get a perfect score at the Firing Range on any difficulty.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/795DDDE49F0CF1F8683EE773B10A899071220B21.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "My Name Is Earl",
+      "description": "Buy 20 cosmetic items from Crazy Earl.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/5F25059E4EF0826CADFFE56EF126E9A2705DB586.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Tales From The Eridian Slab",
+      "description": "Decipher all of the Eridian Slabs.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/96DDC769C57C43F8E1B292FC4518AAF7E9D697FC.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Slaughterhouse 3",
+      "description": "Complete all the Circles of Slaughter.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/4FD73CBE5773537C4B04466BC0CF5FD00F6EE3F4.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "A Hundred Names For Sand",
+      "description": "Discover all named locations on Pandora.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/1F89927E9F980B159BDF29E2AA95164ED5AA1255.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Swamped",
+      "description": "Discover all named locations on Eden-6.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D33D0F32D2C89A12FC35EFA33857E26DB2983815.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "City Slicker",
+      "description": "Discover all named locations on Promethea.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/E8E99D7A61D0D8C8C6B1B0F8A141164AFE05A708.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Exoarchaeolo—You Get the Gist",
+      "description": "Discover all named locations on Nekrotafeyo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/55A0D692938587FF371AC1C5FDC017661B55E0AF.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Master Of All You Survey",
+      "description": "Discover all named locations.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/EBACD41DE4871B4DC7C1FA0F64D2DB00D1B417BC.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "À La Carte",
+      "description": "Complete 20 Side Missions.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/7E904403AC8ECFD90E419C90F0931346F84ADA72.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Getting A Little On The Side",
+      "description": "Complete all Side Missions.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/B468AE790EFC735F5B194A9BA40CE1D0F65106C1.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "100 Proof",
+      "description": "Clear all the Eridian Proving Grounds.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/F005EEC3DFC3E1A742DEBDDDBDF21BE92452D97C.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Got Big Game",
+      "description": "Defeat all of Hammerlock's Legendary Hunts.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/818EBC72D5BBECEF5064F30575A16E994043CD7E.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Zer0ed In",
+      "description": "Defeat all of Zer0's Targets of Opportunity.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/FFF96CB295599D26D4E46C1B4A13F530DBFA9345.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Barreled Right Over Them",
+      "description": "Kill an enemy with an exploding barrel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/511AC52A22643B43ACCA05A91D606A37053D1498.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Feelin' A Little Stabby",
+      "description": "Kill an enemy, knifing them with a gun blade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/13737909F8F39CAF4FE8D6BFD04B3F82DB8B39D3.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Stick It To 'Em",
+      "description": "Kill two or more enemies with a single sticky grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/58E8D411CEEC63B95B461E98DE660F617DA0A3DC.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "On Fleek",
+      "description": "Equip purple-rarity gear or better in every slot.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/FB43473AECAFA9DE4D4685B6F62A05BB846B346F.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Rewards Card",
+      "description": "Earn a Loyalty Package from each weapon manufacturer.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/627EDDCF8B99425B51A47E2BCE6640957078607A.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Welcome to the Crimson Raiders",
+      "description": "Complete mission \"Children of the Vault\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/F44AD37D2EEBA8514BDC86DACF87B304D3C8F150.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "So Long, Pandora!",
+      "description": "Complete mission \"Taking Flight\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/F2BAE4DCFC1F05002F1743B1506555CE25CDF932.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "NOG It Off",
+      "description": "Complete mission \"Hostile Takeover\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/3DF82D50FD6EE441ABA8345B800B983533FCABC9.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "I Mustache You A Question",
+      "description": "Complete mission \"Atlas, At Last\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/88AA896A73EA49E29CE3230EE39C3CFD2F5BF87B.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Gone From My Sight",
+      "description": "Complete mission \"Beneath the Meridian\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/B2F7071CF184D549D67FD4E540D198D408BAC899.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "That Was Cold",
+      "description": "Complete mission \"Lair of the Harpy\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/8F353218FDDBBE012B6A1338AC5B1300FD30C228.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Heir To An Empty Castle",
+      "description": "Complete mission \"Cold as the Grave\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/4889F21AEFA285010CED4ADDDBBAA446D31BE75B.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Cross The Streamers",
+      "description": "Complete mission \"Blood Drive\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/A73254FDD5873731B91686E501BCA885F5728576.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Apocalypso!",
+      "description": "Complete mission \"The Great Vault\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/8AD2B49385B580B3952F5E24C45A730448F595C3.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "I Am A Goddess, A Glorious Female Warrior",
+      "description": "Complete mission \"In the Shadow of Starlight\".",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/52595E5FB80218421C0809AAA04AA3B8C5062877.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Bye, Felicia!",
+      "description": "Complete mission \"Divine Retribution\".",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/4475C76DCF80C4EF4B2786283E960C0CD8ED6C00.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Florida Man",
+      "description": "Down yourself by grenade or explosion.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/BA6119FCBEEEC8356767C37A4570CB2A4511C72F.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Stay Golden",
+      "description": "Use a Golden Key.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/9E58B240F672D72237951A7AE612E0E649D66E4D.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Damn, Gina",
+      "description": "Obtain all Vault Rewards.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/7768AD031F870C0407AC02CAB9DE4323247CB196.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "A Proper Hand-Off",
+      "description": "Complete mission All Bets Off.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/70968C4C6CFAB209D93F40B773F650A1D1364893.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 46,
+      "name": "Firebug",
+      "description": "Sabotage all statues for Ember.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/0DC11C8B1270EC3737A4E886183419446EECC8E0.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 47,
+      "name": "Killer Look",
+      "description": "Complete the Mayor's outfit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/ECEB49D72275D55D3A6B783D8AB6528E092888DC.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 48,
+      "name": "Scovillain",
+      "description": "Destroy all of Mr. Torgue's hot sauces.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/8DD7AFDC3A4ABB7397D76E2326B991464DDBDA9D.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 49,
+      "name": "Shoe Money Tonight",
+      "description": "Get a 21 in the blackjack minigame.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D9DDBC6BDF9F5A4799B7F3BE547D3829006E7E9A.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 50,
+      "name": "Don't Be a Stranger",
+      "description": "Return for a chat with the Clapstructor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/1F15E462D66B4E9C418F8DBB272797EE9DE6C9B2.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 51,
+      "name": "Who Collects The Collector?",
+      "description": "Defeat the wandering Debt Collector.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/FF8EF65D587C41E72CB7E6A23E7C71EF09D81459.PNG",
+      "dlcGroup": "Moxxi's Heist of the Handsome Jackpot"
+    },
+    {
+      "trophyId": 52,
+      "name": "Party's Still On!",
+      "description": "Find the party.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/53C25C7618A17BBCCB463ED9F188C3709F372AD2.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 53,
+      "name": "Love is the Fifth Dimension",
+      "description": "Marry your friends.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/7231230F7AA9C3811D3A95BA957F3762026E264E.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 54,
+      "name": "Older Than the Trees",
+      "description": "Kill the Wendigo.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/B17B2CFBC2FDB820834FB04407B816E148ED364A.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 55,
+      "name": "Good One, Babe",
+      "description": "Watch Deathtrap kill 50 enemies.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/DF4CC4E5D67F0206CD8221E42B635F167EE3BD7F.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 56,
+      "name": "Industrious in the Face of Cosmic Terror",
+      "description": "Complete all Crew Challenges and Side Missions on Xylourgos.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/4CC44D9104A356FDA1D5C91634F4A6A1E99D6185.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 57,
+      "name": "Whispers on the Wind",
+      "description": "Collect all ECHO logs on Xylourgos.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D98A2E8EEC68AD5C735D0C14BF2942E8ABB0EFF1.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 58,
+      "name": "A Hunter, Through and Through",
+      "description": "Find and kill all 4 rare spawns. ",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/9E3DC6BE5B22C39C562F0A9F7707568BCC79D83E.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 59,
+      "name": "I'm Floundering Up Here",
+      "description": "Listen to 25 fish jokes.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/67ECBFE0D5AC344A90F7DE2B6E6917B632C4F789.PNG",
+      "dlcGroup": "Guns, Love, and Tentacles"
+    },
+    {
+      "trophyId": 60,
+      "name": "How the West Was Done",
+      "description": "Complete all plot missions, side missions, and crew challenges on Gehenna.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/FBBCBA0A9D1F4E98C116BEF196431AB7D478E77C.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 61,
+      "name": "That's Quite Challenging",
+      "description": "Complete all crew challenges on Gehenna.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/99309C5DB5C4E1863659FE84711BFA41A0C68A6C.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 62,
+      "name": "Helpful Hunter",
+      "description": "Complete all side missions on Gehenna.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/1836B265A932D1F717C620F9312FB74BEC25E9D7.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 63,
+      "name": "Stone Cold Killer",
+      "description": "Complete mission “Blood from a Stone”.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D14056C1E27FDF9CD462C6B7AE3BA8B465612097.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 64,
+      "name": "It's a Wash",
+      "description": "Complete mission “The Name of the Law”.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/AB88A5EDE204090AC7323C887D5498BA3C75B0CC.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 65,
+      "name": "Getting Off Track",
+      "description": "Complete mission “Off the Rails”.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/1D0C604FA4458800450851EDF4DC0C82EEF0FD7D.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 66,
+      "name": "Ruin on the Horizon",
+      "description": "Complete mission “Riding to Ruin”.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/9547EA709084515A33AE0D2D070FDF6D4A10B86B.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 67,
+      "name": "Bounty: Hunted",
+      "description": "Complete mission “Where It All Started”.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/26DC2C1639BF0C3D27E5F0492B0740559E2D5FCC.PNG",
+      "dlcGroup": "Bounty of Blood"
+    },
+    {
+      "trophyId": 68,
+      "name": "Meat and Greet",
+      "description": "Complete mission “Enter the Psychoscape”.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/E4009DF178BFCF18043D048D42A8451C444ECB5F.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 69,
+      "name": "The Blast and the Furious",
+      "description": "Defeat Evil Lilith.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/1D3D5462567BA6FC3DC38A53D1308C0D6B2F65D3.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 70,
+      "name": "Brain Pain Train Slain",
+      "description": "Defeat Locomöbius.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/D2B624C677C98D0815B5B62E340995BBAAB5E341.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 71,
+      "name": "Trauma Center",
+      "description": "Defeat Dr. Benedict.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/E670350665E2A5D907B517DEC14F25279E8A84F9.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 72,
+      "name": "Red Wrath and Beyond",
+      "description": "Defeat Psychoreaver.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/46256D685880716BEAEA9742C9306D6B39385367.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 73,
+      "name": "Ye Who Enter",
+      "description": "Open the gates to Vaulthalla.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/4A6AF993C8335AE33DE639EE3790C5E0CCF3DD66.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 74,
+      "name": "Fustercluck Off",
+      "description": "Complete all side missions and crew challenges in Krieg's Mind.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/C6E9C7AE0DE52A11172748BFEF96988CB3B66A2D.PNG",
+      "dlcGroup": "Psycho Krieg and the Fantastic Fustercluck"
+    },
+    {
+      "trophyId": 75,
+      "name": "In the Eye of a Murdercane",
+      "description": "Win a round of Arms Race.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/77542A24426842401E89E2BB9817C4BC80667BFB.PNG",
+      "dlcGroup": "Designer's Cut"
+    },
+    {
+      "trophyId": 76,
+      "name": "Treat Yo Self",
+      "description": "Extract 100 pieces of gear from Arms Race.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/BEDB2A637D57F2F60ABF427EDFFBA317F3D1DA7E.PNG",
+      "dlcGroup": "Designer's Cut"
+    },
+    {
+      "trophyId": 77,
+      "name": "Complex Made Simple",
+      "description": "Explore the entire Stormblind Complex.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/C9FAE68329D38C9BC69F7D7F2A55375C674CE6A6.PNG",
+      "dlcGroup": "Designer's Cut"
+    },
+    {
+      "trophyId": 78,
+      "name": "Demysteriouslierified",
+      "description": "Solve all murder mysteries for Ava's podcast.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/394C2A3D919616DDDAB23B1964BD4D029D9D472B.PNG",
+      "dlcGroup": "Director's Cut"
+    },
+    {
+      "trophyId": 79,
+      "name": "Blood Sucking Freak",
+      "description": "Defeat Hemovorous the Invincible.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/6AA48905DF26FE34C7B7398064480D3EB6EEAE01.PNG",
+      "dlcGroup": "Director's Cut"
+    },
+    {
+      "trophyId": 80,
+      "name": "Might Beyond Sight",
+      "description": "Destroy 50 mysterious Eridium piles.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR12892_00_008F66DD6135DF514D1E976D9C41BD8B4E8026DB40/199B3B78C01315628309CDDE86B8FCC5C591E8D3.PNG",
+      "dlcGroup": "Director's Cut"
+    }
+  ]
+}

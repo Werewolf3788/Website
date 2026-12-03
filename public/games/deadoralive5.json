@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "game": "DEAD OR ALIVE 5",
+  "gameId": "deadoralive5",
+  "commId": "NPWR03718_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR03718_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/5FBF75E076806F0881558CE017820D69CF4E7C71.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "DOA5 Master",
+      "description": "Unlock all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/4603891642540A938FBBF7DBB22FCBD62F8BED7D.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Fighting Entertainment",
+      "description": "Have your first fight outside of Training or Versus modes.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/A94310D29AE4E1E9F82542CD7978D88737E41D35.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Rivals",
+      "description": "Register 5 fighters in your Fight List.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/4BBBE22FAD92D9F26D3A2CC734DA6E6F04F14FFF.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Rival Rumble",
+      "description": "Fight online 10 times.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/E5755F182005EFD1A9DDD03FEE46F47D95915395.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Rival Rampage",
+      "description": "Fight online 100 times.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/A4C7D7902BB43E0DEBEB74BAFDDA47C890524160.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "DOA5 Is My Life",
+      "description": "Fight online 1000 times.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/8E074711CDECE6F1C1E9FFFF5DBB855A7E30D0A3.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "My Fight, My Rules",
+      "description": "Create your own online lobby.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/4DC3EAD2982462F215EE2FAE554A4A4CB0F60AAF.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Get out there and Fight!",
+      "description": "Play a Lobby match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/30113C06BA0BAD1338EF4556B62963B24859BD9C.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Fighting For Real",
+      "description": "Play a Ranked match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/A03B9EFCE73931B84D064FEE215781B8C09AA49E.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Jump In",
+      "description": "Play a Simple match.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/F940676D67B9949E3659A4A15746F19DFF3EEE79.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Gesundheit!",
+      "description": "Trigger the Special Danger Zone in The Show.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/F01FAB66D423290FCDDA7644E8F38F6FF9A1A3D4.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Tango Kilo November",
+      "description": "Trigger the Special Danger Zone in Hot Zone.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/9E355EB09FA4FFDAA0ADA3B282F60D80B1DB7300.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "You Asked for It!",
+      "description": "Fight 10 people through invitations.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/161D27335E27A8E9E0373E02432381EE0AFE9D48.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Anybody, Anytime, Anywhere",
+      "description": "Fight 50 people through invitations.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/EC65F41C8BED6EB53F8104D80E711B8893DC223B.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "First Throwdown",
+      "description": "Send a Throwdown Challenge to someone in your Fighter List.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/D5FF81E9C77621D4CF3B039BE299880041ABC0D4.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Akira Yuki",
+      "description": "Unlock Akira.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/F73FA2795F59EB4110B3C73709AEE1BE4316F471.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Sarah Bryant",
+      "description": "Unlock Sarah.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/92F2765F26477B136174F7A9FE517FD73173D496.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Ultimate Hyper Clone",
+      "description": "Unlock Alpha-152.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/A1EF7F5AC6D75565E272575859E75243BA56CC60.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Arcade Cleared",
+      "description": "Clear 1 course in Arcade mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/C8203F14A67C7D4060C9C65A209553DE404C066E.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Arcade Master",
+      "description": "Clear all courses in Arcade mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/2FBA2D89797DB3DAFF9095D44C0F4FD85331D7EB.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Time Attack Cleared",
+      "description": "Clear 1 course in Time Attack mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/39978A4E74C172DA036289D2FCB88893759E54D1.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Time Attack Master",
+      "description": "Clear all courses in Time Attack mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/D727346180CED5115AD67F73FC246A46D4F3C114.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Survival Cleared",
+      "description": "Clear 1 course in Survival mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/A29368672E332AD0FE4EE6D987CA90D298FDEE58.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Survival Master",
+      "description": "Clear all courses in Survival mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/1B4D2C13AB6C78317514EE52632EA92176306080.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Fledgling Fighter",
+      "description": "Fight 10 Versus matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/63824C9786A7B4CA856DE330636FB16542DADF1F.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "The Fight Never Ends",
+      "description": "Fight 100 Versus matches.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/075256C60D32EF0CDAEF2F41968871F6894F369A.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "The Curtain Rises",
+      "description": "Clear the Prologue in Story mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/8AEA283D7BBBB41CAF5A471DCABDD70973FB7895.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Ninja Battle",
+      "description": "Clear \"Kasumi: Part 2\" in Story mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/3E8EB64800C426EB50DC6D4E54E435212C5067A1.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "...And Then THIS Happened!",
+      "description": "Clear all chapters in Story mode.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/920E200EA9000A12D59814B7E3368BCE2D02CB2F.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Training Hard",
+      "description": "Play Training mode for 1 hour.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/4FDE129657735C57FF3C20593478A5990D207BB7.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Exercise Newbie",
+      "description": "Perform all moves for all characters in Command Training.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/17313B53A2F4BDB608FBF714037B22839D412B74.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "On the Edge of Your Seat",
+      "description": "Play Spectator mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/FB5D5FE5E0EF4D41F43711B47359C35FBF349225.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Fighter, Know Thyself",
+      "description": "View your results in Fight Record.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/1F803B3A9BED4C124240DACEA4FCC050490C135B.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Ahhh, Memories",
+      "description": "View your photos in the Album.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/92050900F3A2A1598C03BE574E6CDC1B3FDB4A60.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Say Cheese!",
+      "description": "Take a photo in Spectator mode.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/0C0E2890C54D8A9FE6DE3E3751C631901DC0E227.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "How Do I Fight?",
+      "description": "Display the Move List.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/587C5C3E4BE5EAD0236FFC2099629C4646395F73.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "How Do I Fight Like a Pro?",
+      "description": "Display the Move Details.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/065B093E3F3ADB37FE35360BDA2D27E1888320A7.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "A Fight to Remember",
+      "description": "Save a replay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/E42971730AC6F590D0440AA3A8FB42311047A258.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Safety First",
+      "description": "Turn Danger Zones off on the Stage Select screen.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/5840BEC5E7B26732E606DFFED8ACF0C639214DED.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Fighting in Style",
+      "description": "Unlock all costumes.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/CB1D6B9043753ACF57A643177EB2508D044B47A1.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "First Tag Team",
+      "description": "Play Tag Battle.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/82EA8ACBD90B81D986B3303C49556EC0AB8D7AE5.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "The Power of Two",
+      "description": "Perform 50 kinds of character-specific tag throws.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/4B1B80EB82125DD8814826858138185AF6E30B5B.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Blow 'Em Away",
+      "description": "Successfully land a Power Blow.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/1778B1C7A0C91AA32DC80C2D3444B76EBB23FC34.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Down You Go",
+      "description": "Successfully attack during a Cliffhanger.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/B60D0644B55506126DAEB519990380087EBC4E84.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Cliffhanger Comeback",
+      "description": "Successfully block an opponent's attack during a Cliffhanger.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/2D442F03B748966413AB9215EB43D3F661292BEF.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "I Read Every Move",
+      "description": "Win without taking any damage.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/1D6B5FB1BA9F34C992A7E5AE2CDB45BF4FE3D12D.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Failure Teaches Success",
+      "description": "See all characters' losing poses.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/1FB6FC909144AEC542353D1B4001660EDACB9289.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Insomniac",
+      "description": "Watch all movies in Story mode without skipping any of them.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR03718_00_0095C508B3C759224458DD8FEC0D66F5611BCA9A93/0A63CD228F4B9B7DC4E6FC7F1FD54300F9A04889.PNG"
+    }
+  ]
+}

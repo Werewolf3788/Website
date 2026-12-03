@@ -1,0 +1,695 @@
+{
+  "schema_version": 1,
+  "game": "Call of Duty®: Advanced Warfare",
+  "gameId": "callofdutyadvancedwarfare",
+  "commId": "NPWR07116_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR07116_00",
+      "titleId": "CUSA00803_00",
+      "conceptId": 200756
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA00851_00/5/i_f3cd09be39e293d6a642c78a6e8d9e99bc066d23a11ef3a03b8a52964a88e172/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The End of War",
+      "description": "Earn all available trophies for Call of Duty®: Advanced Warfare.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/1079665CD45135EEA4C9D0DD4C7B182DC0889766.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Carma",
+      "description": "Kill an enemy by throwing a car door at them.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A60210EB4DF2837AC23FF926BF71F0FF47B40A76.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "A New Era",
+      "description": "Complete the campaign on any difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/6A49E5FB9C5A909BA168DEC92D50B0C5DAA27F9B.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Hard Hitter",
+      "description": "Complete the campaign on Hardened difficulty.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/CC72E5A666FA7AE44778812B57098B660782A415.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "SP Prestige",
+      "description": "Complete the campaign on Veteran difficulty.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A4F8B33DE7A5B3FCE6C4292A88FE60305CE91CE5.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Never Saw it Coming",
+      "description": "Boost jump, dash forward, then air stomp on an enemy.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/70F42C63F019E979F7E21E59E69DB6BEE8174E9F.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Escape Artist",
+      "description": "Avoid 20 grenades by dodging with your Exo.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/2B5E5868116CAF43DFA40A6EECE05158CD1D94C6.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Loud Enough For You?",
+      "description": "Kill 10 enemies or drones while affected by a sonic blast.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/0054DD35D2AF03D7B0C466E586E6C3CAEF8DC475.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Maximum Overdrive",
+      "description": "Kill 50 enemies while using Overdrive.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/E158B17F50D9D7DAA04E27A81E6153D4246BA60B.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Genius",
+      "description": "Kill 4 enemies with a single smart grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/42BFEDC5D6311C64C6D67317A8BE33EA02823CC8.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Threat Detected",
+      "description": "Paint 10 enemies with a single threat grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/78A8E9F40D3F8498A045A18587F21E7373B7F9BD.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Fly Swatter",
+      "description": "Knock 25 Drones out of the sky with EMP grenades.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/218CD794C15AB1C013F8F542D2400C7172E816DC.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "Where Are You Going?",
+      "description": "Stop an AST with an EMP grenade.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/75BB405E4318CC5CE0725E8F1BB52DD259778762.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "History In The Making",
+      "description": "Collect over half of the Intel.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A5DCF1A486F9045AA92AA09E5AE20D9890DD9435.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Ferrum Absconsum",
+      "description": "Collect all the Intel.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/4CBF8BCA76FE538D43710340DCBBE522C9056F47.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Riot Control",
+      "description": "Kill 20 enemies while linked to the Mobile Cover Drone.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/7572F4D34473EAF53F0B54BDD4E0A65F1E3F55C6.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Advanced Soldier",
+      "description": "Spend your first Exo upgrade point.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/B74D69477246E31CF949A035819066544E2D58AB.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Second Skin",
+      "description": "Spend 10 Exo upgrade points.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/E0A3E2DD08930FF54BD989010206473E6AF2FB41.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "We Have the Technology",
+      "description": "Spend 20 Exo upgrade points.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/61883AA855F15D87BB240516C83C4D05D397A17B.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Power Changes Everything",
+      "description": "Completely upgrade your Exo.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/C62CD7292ED8FFC8110B9B6F5D736512A2B18A73.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Seoul Mates",
+      "description": "Complete \"Induction.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/E2608616EB6D814758C9B7BC7237E57B83AE3973.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Not on my Watch",
+      "description": "Prevent the walking tank from being destroyed by the Drone Swarm in \"Induction.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/F60BC4C289B8673BC3F550B139B62B59F5605074.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Deadeye",
+      "description": "Score \"excellent\" in the shooting range in \"Atlas.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/16B3E3BBAE191DC9CAFEFF6E8B3D8A3BB79B1A1D.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Grenadier",
+      "description": "Score \"excellent\" in the grenade range in \"Atlas.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/BB6DD3CB0DB1CF823C406A90DC97CF846ECB6603.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Welcome to Atlas",
+      "description": "Complete \"Atlas.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/210A74F65037C86A51F00276C3EC5A8DB8251E99.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Look Both Ways",
+      "description": "Kill all the KVA in the traffic section without damaging a civilian vehicle in \"Traffic.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/01813946CAEC35ED804EDACA30188498F10DE232.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Life in the Fast Lane",
+      "description": "Complete \"Traffic.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/B68517CBB2BD0082E393BAD4939EAA0604B47430.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Fire and Forget",
+      "description": "Kill 10 enemies with the Mobile Turret missiles in \"Fission.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/0FB0F976C1E50E55136B5575C556358121E19003.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Radioactive",
+      "description": "Complete \"Fission.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/EF1F2ABFA9F0753FA0BB7341DAA051CE00EE7843.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Motor City",
+      "description": "Complete \"Aftermath.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/19FE498CF3055939C0663E36E05C3054F78FD1F0.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Wheelman",
+      "description": "Finish the hoverbike sequence without hitting any walls or obstacles and taking no damage in \"Aftermath.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/D76AD8B5AD918AA875D1B898BF3E2357A2182D9A.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Sitting Ducks",
+      "description": "Kill 3 enemies with one shot of the Sniper Drone in \"Manhunt.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/82A271CD58E69259174FCA45DADB9F9B25B885F2.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Born To Die",
+      "description": "Complete \"Manhunt.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/BC22A07C5E41491DC8AA7CD518FAA7BFDDC81CB1.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Betrayal",
+      "description": "Complete \"Utopia.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/BFDE5E14314CB922ADD842C34C83AF26D051BF32.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Party Crasher",
+      "description": "Kill 20 enemies with the Grappling Hook in \"Sentinel.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A6D4417E0F190B18A4A3AE5ECCC5802CF9AA5E44.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Crates on a Plane",
+      "description": "Complete \"Sentinel.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/3D1734CF98D7CECFFFE4E397B3A7CE7B4E45D259.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "The Destroyer Returns",
+      "description": "Complete \"Crash.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/1A3D7EAC76BCCBF9F05823B7693EF93F1D962250.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Restricted Airspace",
+      "description": "EMP 10 enemy aircraft out of the sky with the hovertank in \"Bio Lab.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/DBA2CB690BAB759C58BB2CECFE115E2DA478B29B.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Irons in the Fire",
+      "description": "Complete \"Bio Lab.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/16F39D3A89C8238FF40C8CCDA28EA51D22559848.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "GG",
+      "description": "Complete \"Collapse.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/DA45EDDFA63F58B96AD17912214D2CF86CBC9DB2.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Man Overboard!",
+      "description": "Melee an enemy so they fly off the side of the ship in \"Armada.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/B0FDD3E3C9B2FE9F1D037582ED1ECD59074824C4.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Wrath of Atlas",
+      "description": "Complete \"Armada.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/9C85223310416CC33FCA1B3EA09EB53735357404.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Flying Ace",
+      "description": "Shoot down 10 enemies with machine guns in \"Throttle.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/F463AA760148B3F3115385A227F7AF9F3D9D3193.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Manticore Unleashed",
+      "description": "Complete \"Throttle.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/F2788E49FFF0D7141FEC331B37AF9D303AF35DD9.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Heavy-Handed",
+      "description": "Go through 20 gun drops in one-armed combat in \"Captured.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/CC189E62BD7C11518954DA11E2754CB94B362F20.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "The Wheat from the Chaff",
+      "description": "Complete \"Captured.\"",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/3C3BA00BC0BB89C3A79C4005617E6D288837FF7B.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Exo Survival Veteran",
+      "description": "Play 50 Exo Survival Matches.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/B6466858EEF5DA3415DE91EA42A06CD68EF577CA.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Exo Survivor",
+      "description": "Successfully complete the Exo Survival Bonus Wave.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A43FABB727E7140655CA07730623A1D46CA49173.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Class Warfare",
+      "description": "Play 30 minutes with each class online in Exo Survival.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/45F50D969DC04E4FF428B5846803AE8B70E29F80.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Exo Flip",
+      "description": "“Flip” a map.\n",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/14C3FE0A2D56EBE26457B9381DECE15EBBCFC20E.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Flip Flop",
+      "description": "\"Flip\" a map twice.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/06EDCFA6F7BFE9C699934083506053B3253D724E.PNG"
+    },
+    {
+      "trophyId": 51,
+      "name": "I'm Alive!",
+      "description": "Survive until Round 10 in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/DDEF54A30FDD3363E9147DDF25A7011174F55849.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 52,
+      "name": "Survivor",
+      "description": "Survive until Round 25 in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/05C9B514F4B6C01D33131D85EF932C47A4E6B139.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 53,
+      "name": "20/20",
+      "description": "Upgrade 2 weapons to level 20 in Outbreak.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/55343279836368C123CA20C2D48839BB6B35EFD7.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 54,
+      "name": "Moneybags",
+      "description": "Have 15000 credits in the bank in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/64280496AD33146B7757FB2EEF6F694BB2497AFE.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 55,
+      "name": "Cheapskate",
+      "description": "Acquire the exo suit without spending any money in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/0BCAA2608E0B87558502B499D071F7303866C75F.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 56,
+      "name": "Burgle Burgle Burgle",
+      "description": "Steal 10 kills from a teammate in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/0C0C45E8E589B73BDB82BD6F776B63B6E53AF204.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 57,
+      "name": "Game Over, Man!",
+      "description": "Call in a rescue in Outbreak.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/2059D37D9F7F82AD81A13E85A98C543DC33303CE.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 58,
+      "name": "Come On And ...",
+      "description": "Slam 10 zombies at once in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/02473B199C180493B7042FB34C3B594B0F3BC876.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 59,
+      "name": "PC Load Letter",
+      "description": "Use the 3D printer 15 times in a single match in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/0F47FF8338FA56DC14B334EEEDF75865EDCA28F2.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 60,
+      "name": "Do you even Exo?",
+      "description": "Exo Melee kill 10 zombies in 30 seconds in Outbreak.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/7D646B1DBAB9B2DAF267E50149765644DDED8985.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Havoc"
+    },
+    {
+      "trophyId": 61,
+      "name": "Alright, Alright",
+      "description": "Survive until round 10 in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/FA015985D543EA76A6AC5D68BD0A93158228B354.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 62,
+      "name": "Climbing the Corporate Ladder",
+      "description": "Survive until round 25 in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/35B99496EB6A70BE2984BFEBE9EF3B58B37F611B.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 63,
+      "name": "One Man's Poison...",
+      "description": "Use the cure station to kill 5 host zombies at once in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A9ABC97851CD30DE6136BD4F2A2B698B4251C2D4.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 64,
+      "name": "Indirect Fire",
+      "description": "Kill 100 zombies with traps in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/8C2AE84FB8AB2323427C9B184B6B2951FE86BC1A.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 65,
+      "name": "Burgertown Escort Service",
+      "description": "Rescue 1 survivor in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/210E34A5F98043D2968C73121D133E0C7507200C.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 66,
+      "name": "Abandon All Hope",
+      "description": "Rescue 4 survivors in a single game of Infection.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/45A7B6F0BD8AEC5E9ECDDBF88C6B213642DFA09F.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 67,
+      "name": "Blood-Spattered Savior",
+      "description": "Rescue a total of 20 survivors in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/385AD816D739C494A1964E4106D30A84CDE2DFA3.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 68,
+      "name": "Love Tap",
+      "description": "Kill a Goliath with a melee attack in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/2976C17316ABCA5D0BD9E9309C069C31BAE749BB.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 69,
+      "name": "Popcorn",
+      "description": "Cook 50 zombies with the Magnetron in Infection.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/948AB3BEEA98AE03F6C4C793BB4524A79D661D7A.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 70,
+      "name": "MEAT IS MURDER",
+      "description": "Activate Bubby.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/72352D02090DCD847548B4794BFC93CACD6F41E0.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Ascendance"
+    },
+    {
+      "trophyId": 71,
+      "name": "Ensign",
+      "description": "Reach round 10 in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/12D3BFABC1EA9389849DF02CC67A483D6F64A3CD.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 72,
+      "name": "Admiral",
+      "description": "Reach round 30 in Carrier.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/556CCEE5A2402F50BCE75C31833EB032F8944479.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 73,
+      "name": "Flotsam & Jetsam",
+      "description": "Sink the boat in Carrier.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/796D8983472DF66932A528700D23722501589A38.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 74,
+      "name": "Slot Jockey",
+      "description": "Use the Grenade Disposal Machine 30 times in a single match in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/CD12DFAB38F06F38BC1CE9124945E0AE6BB9992C.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 75,
+      "name": "Right of First Defusal",
+      "description": "Defuse 5 gas bombs in a single match in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/152C34187E02B791FBC877F51E63110CF4DB8B9E.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 76,
+      "name": "Take Off, Hoser!",
+      "description": "Ride Chompy for 5 minutes in a single match in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/4BC7C8270DA23F38DBA07300FE312D6D4B45BEA4.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 77,
+      "name": "Telefragathon",
+      "description": "Telefrag 50 enemies in a single match in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/DB8F7854C5A3A3F3397901E9943841F8F8DDE303.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 78,
+      "name": "How low can you go?",
+      "description": "Hit 18 enemies with a single shot of the LZ-52 Limbo in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/CC4403626076D0BA534504ADEB75B150356D50FF.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 79,
+      "name": "Hugs!",
+      "description": "Kill 20 enemies in a single burst of Explosive Touch in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/90DA9390C469AC5349DC0A54777639BDDFEBBEB4.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 80,
+      "name": "Mad Hops",
+      "description": "Jump over 4 live sharks in 10 seconds in Carrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/A9936D45210E78CD86399AC100AB05A6ABF0C2C8.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Supremacy"
+    },
+    {
+      "trophyId": 81,
+      "name": "Smooth Operator",
+      "description": "Defeat Oz in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/94D9E99AB254EA20E9685EA9CDA4A4B443A27FD5.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 82,
+      "name": "How the mighty have fallen!",
+      "description": "Defeat Oz... again in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/B05CB60B69EDE36CC3DAAECD74E32B9497FC2824.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 83,
+      "name": "Reunion",
+      "description": "Complete Oz's challenges in Descent.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/30D3FA60AF6E09E6A4626B1589B3E0D0002F14CE.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 84,
+      "name": "Double Tap",
+      "description": "Defeat Oz for the last time in Descent.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/8AA8B45857642F6A913581D921B2FCC6C8BFCDB3.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 85,
+      "name": "Big Game",
+      "description": "Kill Oz with a Blunderbuss in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/0F84E839EF32C48EFEDC3C9885913A754613E01F.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 86,
+      "name": "Coast 2 Coast",
+      "description": "Cross the water with a teleport grenade in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/6F687F0BD00654A496457856ECF74BADB6BAD753.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 87,
+      "name": "Size DOES Matter",
+      "description": "Punch Oz with a Goliath in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/326A2BA3F83B230A66C47D1EA5250AF93F0F539B.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 88,
+      "name": "K.O.",
+      "description": "Punch 20 enemies with a Goliath in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/F71BD3557EF253701BC0C7C225C6E867DE6EF2DE.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 89,
+      "name": "Nah, I'm Good.",
+      "description": "Reach round 7 without anyone opening a door in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/F1A2971A0BD6D13914A2DDCB7CD6A494141D4E35.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    },
+    {
+      "trophyId": 90,
+      "name": "Trickshot",
+      "description": "Kill 100 enemies behind you with the KL03-Trident in Descent.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR07116_00_004F7B61A90E7694A2805486C566D6B8927F0068CA/7704B39AFB339CDCA81306BFBABB2007015A5D9D.PNG",
+      "dlcGroup": "Call of Duty®: Advanced Warfare - Reckoning"
+    }
+  ]
+}

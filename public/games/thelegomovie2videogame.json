@@ -1,0 +1,375 @@
+{
+  "schema_version": 1,
+  "game": "The LEGO® Movie 2 - Videogame",
+  "gameId": "thelegomovie2videogame",
+  "commId": "NPWR16639_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR16639_00",
+      "titleId": "CUSA13504_00",
+      "conceptId": 232851
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA13509_00/3/i_3b8abfcf0bc40f0395246ebd8a035266bb14c696e05f6e805d80311851bfdd9f/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "You are Just as Special as we are",
+      "description": "Unlock all Trophies in The LEGO® Movie 2 - Videogame",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/19AA35D54CFA28DE3F80D0FB2285B8E54CD6EF65.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "A Heckish Place to Live",
+      "description": "Complete the Apocalypseburg Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/219665A3D47A09F3496AD1902683D0E945B3C20E.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Freeway Fighter",
+      "description": "Defeat the Apocalypseburg Boss",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/567247DAB1000FD6628E3C503266CD1A1130868D.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Apocalypseburg Master",
+      "description": "Collect All Master Pieces on Apocalypseburg",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/9408AF4943643FBFCF4C5B79FE4D3AB4A0417BF0.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Mind if I save your life?",
+      "description": "Complete the Asteroid Field Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/0F7CA529A0A950AFD0B4A1309693BABBC329E213.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Asteroid Master",
+      "description": "Collect all Master Pieces in the Asteroid Field",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/585C9C52FEE9EA32122EE731488C0DFA5371E605.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Student has become the teaching assistant",
+      "description": "Complete the Systarian Jungle Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/8CE2C841BFC5DE32B65058F551CFB35C14251535.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Lick of Paint",
+      "description": "Defeat the Systarian Jungle Boss",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/D9129C2A8F7F61B342A176993FC640DF3B871BE9.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Jungle Master",
+      "description": "Collect all Master Pieces in the Systarian Jungle",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/E0A1E12AC7DDDD68D1092AD400984626331C64F1.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "A Real Grumple Dumpus",
+      "description": "Complete the Harmony City Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/992A49E92890B28EAB80D77CB03B00A7DDDA0CD9.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Harmony Master",
+      "description": "Collect all Master Pieces in Harmony City",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/CF821428E366E0D13A1B0F613775E8C2D8263FA6.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Sorted!",
+      "description": "Complete the Sorting Area Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/BFFD279B34554FF539B43D11A8F97A2FE16495F1.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "He's (Almost) Armless!",
+      "description": "Defeat the Sorting Area Boss",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/37C8333AE8C91BB82BF3612F264B7174A737093B.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Sorting Master",
+      "description": "Collect all Master Pieces in the Sorting Area",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/9D9886BCD5879FAA21AA157D82048922DE6A593D.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "There ain't nothing you can’t break!",
+      "description": "Complete The Ceremony Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/1C6DE536FAA121CE76A99429C9CF816D8AC27436.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Ceremony Master",
+      "description": "Collect all Master Pieces in The Ceremony",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/82E58F7C7E40E8C2FD5A57793809293C2230412F.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Robot Reboot",
+      "description": "Complete Classic Bricksburg",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/488DE82BDA6304D97138A3F73E1551276DDF2DA9.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Bricksburg Master",
+      "description": "Collect all Master Pieces in Classic Bricksburg",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/CCDF8F0521E336F3EB1125A34324311BF5024BD2.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "A Fistful of Studs",
+      "description": "Complete the Old West",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/6B40208EF1D743E508403004CA9D1EE8B228F0BA.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Old West Master",
+      "description": "Collect all Master Pieces in the Old West",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/20832128238ECC37E54AE6629B1E53390C843379.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "One King to Rule Them All",
+      "description": "Complete Middle Zealand",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/1552ECB1479C527D292E0C02EF31CC5271671D2E.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Middle Zealand Master",
+      "description": "Collect all Master Pieces in Middle Zealand",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/F831765F37DB92B33BE969287A1D7F7788406AA8.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "The Opposite of the Opposite of Happiness!",
+      "description": "Complete Planet Unikitty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/1F8F9192876AA225982D04DA7F125B9377A00E63.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Master Kitty",
+      "description": "Collect all Master Pieces on Planet Unikitty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/1A111E89133FE62C60D29045C21F6C83F067B806.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Totally Zenned Out",
+      "description": "Complete the Planet Sparkles Level",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/49AD8081B89AFFD4597C87FCD807586CB7F62184.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "Sparkle Master",
+      "description": "Collect all Master Pieces on Planet Sparkles",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/CA338B61D4B25060187D6BDDCB5FF29F7C22AD46.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "End of Part Two",
+      "description": "Complete the Main Story",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/AEAFED4940BDD6FA7F843D6D2DD54FB3BD6078A8.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Save Lucy",
+      "description": "Unlock Lucy",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/704986A5D60C82B27776368B59902DF2C022EF43.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Vest Friends",
+      "description": "Unlock Rex",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/7072536D0951D7CF1A007B4E1772B84D655ADF7E.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Jungle Kitty",
+      "description": "Unlock Unikitty",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/14039E08072783D977F8151823DD7AD6B3DDF203.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "Back in the P-Arrr-ty",
+      "description": "Unlock MetalBeard",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/BCAF821933836CE8E6FD060B138B180A97EF17A3.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "I was talking to the spaceship...",
+      "description": "Unlock Benny",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/D3260BDC4808E5C1E63BA662BD87149065159B62.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "The Man of Bats",
+      "description": "Unlock Batman",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/C85AE42D8159C9C2BFBB48D6363F599A5FD5BCF0.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Time to Face the Music",
+      "description": "Unlock Sweet Mayhem",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/15790A0BEB1DC93D01A7224066C9546C60ABC945.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "The Gold Standard",
+      "description": "Unlock a Gold Character Variant",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/3D89A172EA87518424117487F7B5EB027C4ADE0E.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "License to Build",
+      "description": "Complete the Syspocalypstar Sandbox Tutorial",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/4C8029B0CE4C850BD28EC6B3A216DAEF0C263E70.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "City Planner",
+      "description": "Build 20 Buildings in Syspocalypstar",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/5BAEBB202908289037C254EDDBD3D8B6B271FBA0.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Bountiful Bricks",
+      "description": "Collect 1000 Brick Pickups",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/B1BBAD53B24312197B0963030D09FC491488C707.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Simply the Chest",
+      "description": "Open a Discovery Chest",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/206F91B02197FE7C59C0F9C7894F7A9F4D083B7E.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "Oodles of Items",
+      "description": "Collect 100 Items in the Game",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/D93CD21B3914AAF1EBFAB8573C8892609B868BD6.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "Cavalcade of Costumes",
+      "description": "Collect 100 Characters in the Game",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/39BB889EA8E7F49222DB4C4E32E918239C6DF4FB.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "A Knack for Discovery",
+      "description": "Open your First Relic",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/B458DC15BCAB4906C4365BE47E3F0860209C65EA.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "You can Relics now",
+      "description": "Open 50 Relics",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/3AE47BA5EF5552A703F5D4D78C06A5EAFABF63BD.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "Why can't we be Friends?",
+      "description": "Play as a Minidoll for the First Time",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/E9980E668005280420706DE35AC86C74B55C58CA.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "What are ya Buyin?",
+      "description": "Buy Something in a Shop",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/D76A0C6913BD2471268F1979EB0A56FCCD50E9BC.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Déjà Vu?",
+      "description": "Open your first duplicate relic",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/5DA62B4F818B1296A92ADB94BC55546ED4EFCEAC.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Eat it and weep",
+      "description": "Do a build attack",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/7883CF8CFD9F461EC85CE43B525CA6BEE5A9E846.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "Intergalactic Planetary Scavenger",
+      "description": "Complete the Game to 100%",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/03B7E6CFEBF746F421684802717C42FA4631B20F.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Richer than Bruce Wayne",
+      "description": "Collect 1,000,000 Studs",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/6D9503F5C2211CAC69A8D6E055C53E1062EA192E.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Stick to the Plan",
+      "description": "Shoot 50 Stickers with the Sticker Gun",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/4845025C4EA67B060ACC187B721961432D6BD956.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Unexpected Item in Building Area",
+      "description": "Try and place an object somewhere you can't, while on Syspocalypstar.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR16639_00_009F250098D9FD79707365364545C5370B2B033BB2/E5CF0BAAA552CB7CEC60BBA29D385F61F2B9D57D.PNG"
+    }
+  ]
+}

@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "game": "DIRT5™",
+  "gameId": "dirt5",
+  "commId": "NPWR21100_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR21100_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/63c58efc-6c1a-4f67-a06c-ca82325bae8f.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "DIRT LEGEND",
+      "description": "Collect all other Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/cf58be13-8cac-4b37-8095-04c0909a33f8.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "+10 HRSPRS",
+      "description": "Save your first customised livery",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/aabaf8a9-ca9f-4986-9d63-90f69e355a85.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Fast Cars and Fancy Cards",
+      "description": "Customise and save your player card",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/8cf76c26-b0bf-472f-b44f-446b958e9517.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Jack of All Trades",
+      "description": "Complete one of every type of Career Event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/41502384-b3a0-4ca7-9245-6c774318b01c.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Stuntmasta'",
+      "description": "Score 30,000 or higher in a Career Gymkhana event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/888a5d86-442e-4748-9310-eb3be2a48528.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Graduation Ceremony",
+      "description": "Complete Chapter 1",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/34cb0af9-c4ab-464f-8b35-776e09ba5674.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Extreme Acceleration",
+      "description": "Complete Chapter 2",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/abc1b629-9604-4a65-8590-ca14b8bfdafe.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Escape Velocity",
+      "description": "Complete Chapter 3",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/1a910eee-00ce-49f4-9afc-2599d7ac5d42.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Final Shift",
+      "description": "Complete Chapter 4",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/15b14bd0-3b3d-4130-ab29-4b1a91470b90.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Gonna Need New Tyres",
+      "description": "Complete a 100m drift",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/112d91e7-4552-4bc8-8353-478cc98de466.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Long Jump",
+      "description": "Jump 50m distance in a single jump",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/975f87e4-c85e-4844-afd9-f9092e0b7725.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Spare Some Change for Gas?",
+      "description": "Drive 1,000 miles",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/ef1e661a-85f9-430c-8f8b-af55ce012efe.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Practice Makes Perfect",
+      "description": "Complete 10 clean laps",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/85862857-c7e3-432c-88f0-e48e569a38e8.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Superstar Story",
+      "description": "Complete Chapter 5",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/2b0a4d8f-9668-477a-9e42-9fb91586b565.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Checks and Balances",
+      "description": "Earn a total of $1,000,000",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/5ea544f4-c385-448b-a5e1-366bf086c1e3.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Blank Slate",
+      "description": "Build and test your first Playground",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/8d14ae87-5822-499e-ae4e-2b50fd40c30d.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Everyone's a Critic",
+      "description": "Rate a Playground",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/43dd385e-128b-4a8b-b8e9-65f296fc716e.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "I'll Show Them! I'll Show Them All!",
+      "description": "Unlock all Throwdowns in the career",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/c7ef3d24-d31c-4552-b565-a0ab1d3c1f59.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Now I Am the Master",
+      "description": "Complete the Superstar Finale of the Career",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/71a6c44a-f7e3-40cf-95fa-5affcc3f9b29.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "No Event Left Behind",
+      "description": "Complete every Career Event",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/e0e83f2f-1081-45cc-b60b-d05bc160fb57.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Superstardom",
+      "description": "Reach level 50, becoming a Superstar",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/c3862ef3-a93c-4bbc-80a4-7bfc13944258.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Extra Energy",
+      "description": "Earn all 75 Stamps available in Energy",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/b07e949e-7730-41df-a2c9-74537f728122.png",
+      "dlcGroup": "Energy"
+    },
+    {
+      "trophyId": 22,
+      "name": "BBs",
+      "description": "Beat Bulldozer",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/01f18d9e-35f4-40b8-9d3e-92dbe38837c5.png",
+      "dlcGroup": "Energy"
+    },
+    {
+      "trophyId": 23,
+      "name": "I'm Spinning Around",
+      "description": "Complete the \"Flying Lap\" and the \"Sprint Spiral\" Sprint events",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/5090462a-6e76-40a5-b385-1c0b7c765dbf.png",
+      "dlcGroup": "Energy"
+    },
+    {
+      "trophyId": 24,
+      "name": "Full Charge",
+      "description": "Drive 30 miles in the Porsche Taycan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/f6092d29-8717-4211-b041-48df0578b42a.png",
+      "dlcGroup": "Energy"
+    },
+    {
+      "trophyId": 25,
+      "name": "A Wheely Big Finish",
+      "description": "Complete the \"Wheelspin\" Gate Crasher Event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/50fef99c-6fa3-4309-bdce-20929bfbda08.png",
+      "dlcGroup": "Energy"
+    },
+    {
+      "trophyId": 26,
+      "name": "Dusk til Dawn",
+      "description": "Earn all 75 Medals available in Uproar",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/d1357eb8-c7d9-44e5-9672-9ecd97dc6261.png",
+      "dlcGroup": "Uproar"
+    },
+    {
+      "trophyId": 27,
+      "name": "In My Mirrors",
+      "description": "Gain first place in one of the Main Events of Uproar",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/c3a25342-66fc-4fa9-b45c-2c619282610e.png",
+      "dlcGroup": "Uproar"
+    },
+    {
+      "trophyId": 28,
+      "name": "Light Entertainment",
+      "description": "Complete \"Absolutely Smashing\" Smash Attack event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/87117d34-e510-479f-b51a-7805f47cbf18.png",
+      "dlcGroup": "Uproar"
+    },
+    {
+      "trophyId": 29,
+      "name": "The Duke",
+      "description": "Drive 30 miles in the Duke Coupe Off Road Mod",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/323d783c-e135-45d8-910c-13f0e93748f8.png",
+      "dlcGroup": "Uproar"
+    },
+    {
+      "trophyId": 30,
+      "name": "International",
+      "description": "Win a Multi-Class race in career",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/9a0dc209-6a2c-47af-b8cf-c2510adb5157.png",
+      "dlcGroup": "Uproar"
+    },
+    {
+      "trophyId": 31,
+      "name": "Main Course",
+      "description": "Earn all 81 Stamps available in Super Size Career",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/873248ac-765d-461e-9664-f1b3f5ed6c85.png",
+      "dlcGroup": "Super Size"
+    },
+    {
+      "trophyId": 32,
+      "name": "No Half Measures",
+      "description": "Gain 3 Stamps in one of the Main Events of Super Size Career",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/6f424e3d-9829-40d9-b47b-c3111cf4e2ca.png",
+      "dlcGroup": "Super Size"
+    },
+    {
+      "trophyId": 33,
+      "name": "Shore Thing",
+      "description": "Complete the \"Rising Tide\" and the \"Surf n Turf\" Brazil Land Rush events",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/5a95972a-2bb8-49f1-b18c-15141552fcf0.png",
+      "dlcGroup": "Super Size"
+    },
+    {
+      "trophyId": 34,
+      "name": "Travelling in Style",
+      "description": "Drive 30 miles in the Bentley Continental GT Ice Race Car",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/b7f9047b-61c9-495a-87e9-5d52b8f9b5cb.png",
+      "dlcGroup": "Super Size"
+    },
+    {
+      "trophyId": 35,
+      "name": "Out of this World",
+      "description": "Complete \"Race Oddity\" Gate Crasher Event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/c47220cb-34c3-4f0d-b525-16ee898f792b.png",
+      "dlcGroup": "Super Size"
+    },
+    {
+      "trophyId": 36,
+      "name": "That's the Spirit!",
+      "description": "Earn all 75 Stamps available in the Wild Spirits Career",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/13f6c66e-d48b-4b7f-a294-d592d8389b41.png",
+      "dlcGroup": "Wild Spirits"
+    },
+    {
+      "trophyId": 37,
+      "name": "The Grand Finale",
+      "description": "Gain 3 Stamps in one of the Main Events of the Wild Spirits Career",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/afa86592-e261-49f3-9a5e-86eff4ababcd.png",
+      "dlcGroup": "Wild Spirits"
+    },
+    {
+      "trophyId": 38,
+      "name": "Name that Dune",
+      "description": "Complete the \"Todra Trials\" and the \"Tinghir Tour\" Morocco Stampede events",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/f044b2bc-899e-4ca2-ad81-697bdc0ca8fe.png",
+      "dlcGroup": "Wild Spirits"
+    },
+    {
+      "trophyId": 39,
+      "name": "Wasteland Warrior",
+      "description": "Drive 30 miles in the Prodrive Hunter",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/21a10e89-3b48-4961-8c65-a7f112589948.png",
+      "dlcGroup": "Wild Spirits"
+    },
+    {
+      "trophyId": 40,
+      "name": "Cash Out",
+      "description": "Complete \"The Buy-In\" Smash Attack event",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR21100_00/a1e1cc22-d44e-446d-a86a-69346918bfa3.png",
+      "dlcGroup": "Wild Spirits"
+    }
+  ]
+}

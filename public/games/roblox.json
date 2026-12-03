@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "game": "Roblox",
+  "gameId": "roblox",
+  "commId": "NPWR38289_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR38289_00",
+      "titleId": "CUSA06122_00",
+      "conceptId": 223118
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202604/0801/f2bdf0b6807d0e43c432e4de00f444df6c97732065904006.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Scout",
+      "description": "You played a Roblox game!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/1E82A860DE2B2E56B8276B0A8D4D83F085D4AA1A.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Explorer",
+      "description": "You played 5 different Roblox games.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/FE5F69A027A5A75B73AF14FAE6AFF8394F5B4774.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Trailblazer",
+      "description": "You played 15 different Roblox games.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/7B08869D447E5870702AB62B530C70A6AE31C69A.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Pollster",
+      "description": "You rated 5 Roblox games.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/0413DEB7981A6BC4F076A61C63ED217198B4E266.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Marathon",
+      "description": "You played a Roblox game for one hour!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/E55F4B7DDFDD4847DC8522E9D09A2FBA27DC844B.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "One Name, Many Faces",
+      "description": "You changed your avatar's look!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/C54CF77E4DEE95E4EAC960FB4E9C17C54A60A8B0.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Strength in Numbers",
+      "description": "You followed a Roblox connection into a Roblox experience!",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/A6782E97FBA8720C5DCE8EB36E14276E5A3DECFE.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Four's Company",
+      "description": "You played a Roblox game with 3 of your connections!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR38289_00_0059EE350DDB76966F1B4FCDFD94DD0AD2EC27B7CB/38AB1ABE28847EFC6A67CB5F3E7D2B7AD783C9E0.PNG"
+    }
+  ]
+}

@@ -1,0 +1,305 @@
+{
+  "schema_version": 1,
+  "game": "Assetto Corsa Competizione",
+  "gameId": "assettocorsacompetizione3300",
+  "commId": "NPWR24633_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR24633_00",
+      "titleId": "PPSA03847_00",
+      "conceptId": 234902
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202006/0821/BslGKgFzwgNgHGD1YiXr5kOf.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "100% Clear",
+      "description": "This is the platinum trophy and is unlocked automatically when all the trophies have been unlocked",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/be688aff-a613-4a41-b54e-cca388425210.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "150km/h",
+      "description": "Go 150km/h",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/85efa0e5-1fde-4b23-955f-c3320ecc609d.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Go Fast!",
+      "description": "Go 280km/h",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/0a8c5dd4-2aab-47b2-9fb8-13011d00b84f.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Get started!",
+      "description": "Begin to learn a track",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/de9e9403-fa30-448f-a170-cf543962385b.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Endurance",
+      "description": "Drive for two hours in a session",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/369307de-82af-40bf-81e1-2e2ce0d276e7.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Tireless",
+      "description": "Drive more than 100km in one session",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/5c651eeb-94d2-4797-b336-ba34cd3c0d12.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Smooth Flow",
+      "description": "Stay in an opponent's slipstream for 5 seconds",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/8e84529f-c0c1-47fa-9c01-69187f58a7e0.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Got the feeling",
+      "description": "Complete 5 clean laps in a row (do not cut, lose control, or go too slow)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/d2cdc1c2-ca5f-47e9-b8f6-eede86be8ffa.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "One with the car",
+      "description": "Complete 10 clean laps in a row (do not cut, lose control, or go too slow)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/a789b37d-6071-419a-800e-cab96d02c834.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Veteran",
+      "description": "Complete a Championship",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/5f16ad42-db5d-45d3-8871-b7e98ac8a840.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Driver for hire",
+      "description": "Complete the Career mode",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/1c3e4c14-8951-44e0-9b57-f91669361aa2.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Sim Practice",
+      "description": "Complete 10 laps in Practice mode with all driving assists turned off",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/d34f385b-27d5-4f2a-9571-a12db26e7c32.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "10 laps in Hotlap mode",
+      "description": "Completed 10 valid laps in Hotlap mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/9b097dcd-0486-46b8-8bd7-c11cce6c1909.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Variety is the spice of life",
+      "description": "Try every car and track in the GT World Challenge",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/12bcaa82-8bb2-4b4e-b627-f23a1f235290.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Master of all",
+      "description": "Win a race with every car in the GT World Challenge",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/3faf8f5a-6183-4250-a05c-4be1f246e878.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Night Shift",
+      "description": "Take part in a night race",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/4cccca28-fd2f-4161-a4ab-004c5437e4d3.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Better with friends",
+      "description": "Take part in a Multiplayer race",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/64e28efb-b53e-445a-96b4-c42fb9383fc5.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "Lap the field",
+      "description": "Lap every opponent at least once within a single race (minimum 15 opponents)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/1df075f6-2f84-4a85-991c-29d62936c2d8.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Got the basics",
+      "description": "Earn a track medal on any track in the GT World Challenge",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/8b739c26-8578-4f0e-be82-85e6908983a6.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Against all odds",
+      "description": "Win a race from the back of the grid (minimum 10 cars)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/4c71295c-c719-488f-9f8b-d46aedc18ac2.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Leader of the pack",
+      "description": "Stay in first place for the entire race (minimum 10 cars)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/575e8b49-be2e-409e-849f-b2f4181cb88b.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Trip to Belgium",
+      "description": "Drive your first lap at Spa",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/d9cfb537-4b2c-4e8f-abbd-1c5bdd9f9b31.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Speed Demon",
+      "description": "Complete a lap at Spa in under 2:25",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/4400527d-3dd4-4a4a-8e99-3a0a828fef89.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Special",
+      "description": "Get on a Special Event leaderboard",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/29848859-3a66-4c16-a914-4d9e6da19106.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "On a budget",
+      "description": "Complete a race without damages (Valid hotlap speeds, 10 cars minimum, not disqualified)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/b50ef9a0-f833-4d06-b522-6dde541f0b45.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "First Penalty",
+      "description": "Receive your first penalty",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/9fd0deba-800e-4b63-aed9-0ec9170560a2.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Real Racer",
+      "description": "Start in pole position in any race (Earned from a qualifying session)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/a4727cdf-33ef-426b-a7f5-5a48fdea42d3.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Destruction Derby",
+      "description": "Totally destroy your car",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/424fad22-c2b4-4f80-b343-4f42ce88f842.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Collateral Damage",
+      "description": "Break your car's engine",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/97e3f3ac-8a6a-4a95-b308-2383df868a82.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Holy Trifecta",
+      "description": "Get pole, fastest lap, and race win in the same race (Pole from qualifying and 15 opponents minimum)",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/15715653-beef-4b2b-bd2f-a69733329b40.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Sprint",
+      "description": "Complete a Short Career achieving a gold cup",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/d8295c80-5555-49e2-9fba-4c3cc04f5712.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Tour",
+      "description": "Complete a Medium Career achieving a gold cup",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/09217a26-b16f-40a6-ac5a-0edc5242b23a.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Marathon",
+      "description": "Complete a Long Career achieving a gold cup",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/708b8f11-f14e-4465-afac-ae8b1244a960.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Champion",
+      "description": "Win a Championship",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/36465985-721e-4347-af1e-0a8530e6f2ff.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "Dialled-in",
+      "description": "Earn all medals on a single track in the GT World Challenge",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/eefdb838-862e-40b0-b261-b0c8989aefe1.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "The Knowledge",
+      "description": "Earn all medals for all tracks in the GT World Challenge",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/19e6bd3c-aa31-4269-be45-ce61175dfc12.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "In the club",
+      "description": "Achieve Bronze driver category",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/37eba4d8-6710-45c4-9a04-7c58c33baea5.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "A step up the ladder",
+      "description": "Achieve Silver driver category",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/35e21297-794f-4054-b73a-ed04ae4da8b8.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Gold standard",
+      "description": "Achieve Gold driver category",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/9f5235e3-af58-4e95-ae2f-cc2b3eeb24db.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Best of the best",
+      "description": "Achieve Platinum driver category",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/5233a458-d965-41e1-bb15-20a89108da6a.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "Top 1%",
+      "description": "Achieve a session Consistency Rating of 99 (NB: very difficult to acquire)",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24633_00/177d8cc7-0732-4f05-b3f7-9ed29b8f9254.png"
+    }
+  ]
+}

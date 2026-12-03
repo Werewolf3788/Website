@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "game": "Frogger Returns",
+  "gameId": "froggerreturns",
+  "commId": "NPWR00893_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR00893_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR00893_00_00EAB06370E2BBA1B7C8D700209F2F4E817A461D3B/9CD7A187353FD915603B0BC768D723C9243B7C44.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "The Big City",
+      "description": "You conquered the streets!!!",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00893_00_00EAB06370E2BBA1B7C8D700209F2F4E817A461D3B/EAE8AA5B42F50FBE342BED0E8649DF2F1E03BBA0.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "The Subway",
+      "description": "You made the commute!!!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00893_00_00EAB06370E2BBA1B7C8D700209F2F4E817A461D3B/AB2DDCA8E61183457D3F7341DC9A7D6D97C96550.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "The Sewers",
+      "description": "You cleared the stinky sewers!!!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00893_00_00EAB06370E2BBA1B7C8D700209F2F4E817A461D3B/D4DE8793A8BED79F30F4C5A2B67F3B90512301B1.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "The Swamp",
+      "description": "Frogger has returned home!!!",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR00893_00_00EAB06370E2BBA1B7C8D700209F2F4E817A461D3B/205E348027474EF3C699A42302528B8A9AC3A902.PNG"
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "game": "The Fisherman - Fishing Planet",
+  "gameId": "thefishermanfishingplanet",
+  "commId": "NPWR17773_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR17773_00",
+      "titleId": "CUSA15613_00",
+      "conceptId": 233747
+    }
+  },
+  "image_url": "//image.api.playstation.com/gs2-sec/appkgo/prod/CUSA15477_00/7/i_51a2659186af21328207406c5a4a051d372816780aa06b9fad70df8d82017070/i/icon0.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Ultimate Angler ",
+      "description": "Obtain all the Trophies",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/AF4D75D5B6D434776BFCDFC6D4517B6C31E8F7C4.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "Tight Lines!",
+      "description": "Complete the Tight Lines! challenge",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/D4E4244A72C9AB6853E6F0FE2E5713264501DAC7.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Trout Master",
+      "description": "Complete the Trout Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/9EAA24135665CA69E2FEEC296FA4F51EE3739320.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Pike Master",
+      "description": "Complete the Pike Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/A09702062AB1A16A345EAB8B5B654FF9F41BFA9E.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "Bass Master",
+      "description": "Complete the Bass Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/A57F89C6AF650CAC2656448F9105B8260B251579.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Panfish Overlord",
+      "description": "Complete the Panfish Overlord III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/915103C336C1B4D2C6BC7532F60B4B03220902F7.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Catfish Master",
+      "description": "Complete the Catfish Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/6AED6D3DBCA308B7A50EDA16E6B6D4F4A1F6FF43.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Zander Chief",
+      "description": "Complete the Zander Chief III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/94DF8BE874BAFC435E08D4E49274B56EAD36F5E3.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Salmon Master",
+      "description": "Complete the Salmon Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/6633E4C2F4C54D8EDC917C84756DF16C567012C0.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "Carp Master",
+      "description": "Complete the Carp Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/943739C8ADBDDF267429CA82D912FA282E009CCE.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "Crappie Master",
+      "description": "Complete the Crappie Master III challenge",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/A20485900FF990C1EF7EB1EAC21A95029D474C59.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Partaker",
+      "description": "Complete the Partaker I challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/ED93AF9E933C1A22A00C5F74F8BDFF0FCBFDF01F.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "You’re In!",
+      "description": "Complete the You’re In! I challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/983D3516FDC1213A18275AA767C14E8FBDA30D18.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "Qualified Winner",
+      "description": "Complete the Qualified Winner I challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/AC6663B36C7CC7DBA77F7B908F664EACDD94FCEB.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Unique Gainer",
+      "description": "Complete the Unique Gainer III challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/251097535050521660D7C9027918F86D33A27E3D.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Trophy Collector",
+      "description": "Complete the Trophy Collector III challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/E64FC0FF8EAFC2C6B478BFD1E30BA1CDF9360B8F.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "Winning Streak",
+      "description": "Complete the Winning Streak II challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/75ABF01024D2FD480D7AEAB99C9B3404631E7581.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "Almost There!",
+      "description": "Complete the Almost There! I challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/3065F207EBE3FD5158448CF29A2A936001FE5392.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "Bounty Hunter",
+      "description": "Complete the Bounty Hunter challenge",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR17773_00_00A1C038C6A7DDA97D39A8C340B62E1DE3B8103310/A309F4E751A44A352BEED49A00D5A33D98AE6286.PNG"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "game": "Crossout",
+  "gameId": "crossout",
+  "commId": "NPWR24327_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR24327_00"
+    }
+  },
+  "image_url": "//psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/e335ed72-da8e-4eb0-81a4-59a87e79b874.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Journeyman Engineer",
+      "description": "Reach reputation level 5 with ‘Engineers’",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/009fa825-3750-4f7a-a4d4-a3693fc62894.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Craftsman",
+      "description": "Manufacture a rare part\n",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/4abacfe6-cd3f-44c9-aa4e-5627babe521c.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "Industrialist",
+      "description": "Build an epic part",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/10cec7cc-1912-4849-81b6-948586b300d2.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Raider",
+      "description": "Successfully complete 500 raids",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/786fd387-87ae-4b93-8f04-dbb6a828c8e6.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "Challenger",
+      "description": "Complete 30 daily challenges",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/41837e71-3f2f-4b66-bc82-debedd0324b6.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Shopaholic",
+      "description": "Buy 10 goods on the market\n",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/07658c24-ac94-4365-ae35-dc51fe61d596.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Fence",
+      "description": "Sell 10 goods on the market\n",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/19096278-a1db-4588-ae46-4f17f0868dd9.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Butcher",
+      "description": "Destroy or help destroy 3000 enemies in PvE\n",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/dd5b2671-327e-4d0f-8195-cb5f6deb2a78.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Eradicator",
+      "description": "Successfully complete 10 ‘Leviathan’ raids\n",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/1bdf532d-b4ac-46f2-89da-416fa923836c.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Artisan",
+      "description": "Build 50 of any parts",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/1c8aebae-d462-4fab-8577-c8dda04933ef.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "Assassin",
+      "description": "Destroy 2000 player vehicles by any means",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/8cae27ff-8ce1-487e-96c8-9eb0fdccaaf0.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Magnate",
+      "description": "Manufacture a legendary part",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/1bebe4f7-aac7-4617-86eb-4f81a18fd143.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Master engineer",
+      "description": "Reach reputation level 30 with ‘Engineers’",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR24327_00/1d321c09-aec7-4a4d-b1ef-8350f97506e9.png"
+    }
+  ]
+}

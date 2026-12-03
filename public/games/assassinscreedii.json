@@ -1,0 +1,373 @@
+{
+  "schema_version": 1,
+  "game": "Assassin's Creed® II",
+  "gameId": "assassinscreedii",
+  "commId": "NPWR11435_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR11435_00"
+    }
+  },
+  "image_url": "//image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/987B37AA2202ABB7055B12AD6E63A95EC077D01E.PNG",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Master Assassin",
+      "description": "Unlock all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/8BD0AD8DBDCE75D13D3BA38D66F321FBC24F776B.PNG"
+    },
+    {
+      "trophyId": 1,
+      "name": "The Birth of an Assassin",
+      "description": "Be reborn as Ezio Auditore Da Firenze.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/2F1B19E473CFFC2F07DFF497B19C72285C497D13.PNG"
+    },
+    {
+      "trophyId": 2,
+      "name": "Arrivederci Abstergo",
+      "description": "Break out of Abstergo.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/37DC3E44701F75F50E56EBB56CEE1CB35BC82651.PNG"
+    },
+    {
+      "trophyId": 3,
+      "name": "Welcome to the Animus 2.0",
+      "description": "Enter the Animus 2.0.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/90FCE349A9255382EC5E036656F997754999FB37.PNG"
+    },
+    {
+      "trophyId": 4,
+      "name": "The Pain of Betrayal",
+      "description": "Complete DNA Sequence 1.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/AC48C9799D0431AD92325C313D90B246ECC184B3.PNG"
+    },
+    {
+      "trophyId": 5,
+      "name": "Vengeance",
+      "description": "Complete DNA Sequence 2.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/C449A6907B67C365A9B56384B48226987923CD24.PNG"
+    },
+    {
+      "trophyId": 6,
+      "name": "Exit the Son",
+      "description": "Complete DNA Sequence 3.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/FF99E4601C626854A62FDE61027A0D7BAB1BE8C4.PNG"
+    },
+    {
+      "trophyId": 7,
+      "name": "Bloody Sunday",
+      "description": "Complete DNA Sequence 4.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/244892174CDC8990FBF7568D8DC2A7AD4A9DE557.PNG"
+    },
+    {
+      "trophyId": 8,
+      "name": "Undertaker",
+      "description": "Discover the Assassin's Tomb inside the catacombs under Santa Maria Novella.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/989D79C583853C5DD7E21F5D5DC95183F24618D4.PNG"
+    },
+    {
+      "trophyId": 9,
+      "name": "The Conspirators",
+      "description": "Complete DNA Sequence 5.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/FD7ACEC026083DEFE30F21D2F11931A1E81BB5A0.PNG"
+    },
+    {
+      "trophyId": 10,
+      "name": "An Unexpected Journey",
+      "description": "Complete DNA Sequence 6.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/6F8D9729B3A99D3CFD17E57AAF5256FAFA529588.PNG"
+    },
+    {
+      "trophyId": 11,
+      "name": "Bleeding Effect",
+      "description": "Complete training and reenter the Animus.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/C10FD4628F61565A9DCC6944AAD1609E61408552.PNG"
+    },
+    {
+      "trophyId": 12,
+      "name": "The Merchant of Venice",
+      "description": "Complete DNA Sequence 7.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/D99E04F5E30CAE524A539235FC464FDDB36D35F4.PNG"
+    },
+    {
+      "trophyId": 13,
+      "name": "The Impenetrable Palazzo",
+      "description": "Complete DNA Sequence 8.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/2757E93B8070C0D3A1263B69DD7C3BE1EE08592F.PNG"
+    },
+    {
+      "trophyId": 14,
+      "name": "Masquerade",
+      "description": "Complete DNA Sequence 9.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/FF01AD9A6D9396FD879684EC7888899209A2319F.PNG"
+    },
+    {
+      "trophyId": 15,
+      "name": "Bianca's Man",
+      "description": "Complete DNA Sequence 10.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/094D4954F7D460414B6066453B00CE441C84E56D.PNG"
+    },
+    {
+      "trophyId": 16,
+      "name": "The Prophet",
+      "description": "Complete DNA Sequence 11.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/A34714B6BA957F27BD3BA5A36235548096D7FEA3.PNG"
+    },
+    {
+      "trophyId": 17,
+      "name": "The Vault",
+      "description": "Complete DNA Sequence 14.",
+      "rank": "SILVER",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/26E27CF3FCE3B94065BFD93CFE076C1BAFDD6A39.PNG"
+    },
+    {
+      "trophyId": 18,
+      "name": "An Old Friend Returns",
+      "description": "Escape the hideout.",
+      "rank": "GOLD",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/EBEE453296C29E17907FC0A5D69D7681ACB85E0C.PNG"
+    },
+    {
+      "trophyId": 19,
+      "name": "Myth Maker",
+      "description": "Find the 8 statuettes in Monteriggioni.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/C833CB268D1B1C0C447D00BDF9C43606DD54966E.PNG"
+    },
+    {
+      "trophyId": 20,
+      "name": "Vitruvian Man",
+      "description": "Unlock all 20 pieces of Subject 16's video.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/770FD3973802FA9A564FFBE017788ECC7CA5CC76.PNG"
+    },
+    {
+      "trophyId": 21,
+      "name": "Street Cleaner",
+      "description": "Hide 5 dead bodies in a Bale of Hay.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/F447E94B9FC5E421460CBACB83A5E7B92B5966E3.PNG"
+    },
+    {
+      "trophyId": 22,
+      "name": "Fly Swatter",
+      "description": "Kick a Guard while using the Flying Machine.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/2FCD4C219AF4EDB602C89341BA113765ACBEF094.PNG"
+    },
+    {
+      "trophyId": 23,
+      "name": "Messer Sandman",
+      "description": "Stun 4 guards at once by throwing sand in their face.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/789F865AD48758199E64A12E5CC8D77338A8CDA7.PNG"
+    },
+    {
+      "trophyId": 24,
+      "name": "Doctor",
+      "description": "Perform an Air Assassination on a Poisoned NPC.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/F52E18F1C4C38800C9086F4B09D407DB71912D58.PNG"
+    },
+    {
+      "trophyId": 25,
+      "name": "No-hitter",
+      "description": "Kill 10 enemies while remaining in conflict without being hit.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/A9016DCD1C931D69B5FDE7F3E5BE402B50397AFE.PNG"
+    },
+    {
+      "trophyId": 26,
+      "name": "Kleptomaniac",
+      "description": "Pickpocket 1000 Florins.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/4AB7ED2977DC39B5FD929316C4DC6FB1DDEBB0A9.PNG"
+    },
+    {
+      "trophyId": 27,
+      "name": "Lightning Strike",
+      "description": "Sprint for 100 meters.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/B20A38ED876867526A1923BB0571A5AE44C278D4.PNG"
+    },
+    {
+      "trophyId": 28,
+      "name": "Sweeper",
+      "description": "Sweep 5 guards at once by using a Long Weapon.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/1B1D5CA36F766AA77297CC13874208CA2BE1DE41.PNG"
+    },
+    {
+      "trophyId": 29,
+      "name": "Venetian Gladiator",
+      "description": "Discover the Assassin's Tomb inside Santa Maria della Visitazione.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/AC620BFE17FEE6A167E4AD3E8192622DC71B5F7F.PNG"
+    },
+    {
+      "trophyId": 30,
+      "name": "I can see your house from here!",
+      "description": "Discover the Assassin's Tomb inside the Torre Grossa.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/4AF89AB3FC23FDD9609D13FE056730EC9DC2F03C.PNG"
+    },
+    {
+      "trophyId": 31,
+      "name": "Hallowed be thy name",
+      "description": "Discover the Assassin's Tomb inside the Basilica di San Marco.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/49EDE1EC717723D54CF6467470D1163D7878917E.PNG"
+    },
+    {
+      "trophyId": 32,
+      "name": "Prison Escape",
+      "description": "Discover the Assassin's Tomb inside the Rocca di Ravaldino fortress.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/3E4876814BEBC1F03B11DE7CFA13470C2792AA5B.PNG"
+    },
+    {
+      "trophyId": 33,
+      "name": "Choir Boy",
+      "description": "Discover the Assassin's Tomb inside Santa Maria del Fiore (The Duomo).",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/EA810293A1F29C36CE446BDB7A2709015F5B3064.PNG"
+    },
+    {
+      "trophyId": 34,
+      "name": "Assassin For Hire",
+      "description": "Complete your first assassination mission for Lorenzo Il Magnifico.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/A53AA8A24BF456B4B475AB32E906EDBAEB713724.PNG"
+    },
+    {
+      "trophyId": 35,
+      "name": "Macho Man",
+      "description": "Defend a woman's honor.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/E4FA3FC9C52AF2CC84DF83E8AF9E5C944CBD2150.PNG"
+    },
+    {
+      "trophyId": 36,
+      "name": "Steal Home",
+      "description": "Win a race against thieves.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/E1637A59FBFD3D4CF4908A94FEC99A90ABB5BE67.PNG"
+    },
+    {
+      "trophyId": 37,
+      "name": "Show your Colors",
+      "description": "Wear the Auditore cape in each city.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/C17A06054BC1F6F43AEB9188F7C9150BF466810C.PNG"
+    },
+    {
+      "trophyId": 38,
+      "name": "Handy Man",
+      "description": "Upgrade a building in the Stronghold.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/F58B5D053CC2CC05D6DB10436D7B0CC5A35A274C.PNG"
+    },
+    {
+      "trophyId": 39,
+      "name": "I like the view",
+      "description": "Synchronize 10 View Points.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/7A18CCDFAB026FEE7D50C5915F75CC234A2D4A00.PNG"
+    },
+    {
+      "trophyId": 40,
+      "name": "High Dive",
+      "description": "Perform a Leap of Faith from the Top of Florence's Giotto's Campanile.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/B3222B1499C0375B5C44EF32EEACB29F758FC50A.PNG"
+    },
+    {
+      "trophyId": 41,
+      "name": "Mailman",
+      "description": "Intercept a Borgia Courrier.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/2BEC47C52E1BBE93927727A005F605A5448C212D.PNG"
+    },
+    {
+      "trophyId": 42,
+      "name": "Tip of the Iceberg",
+      "description": "Use your Eagle Vision to scan a Glyph in the environment.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/6D5CBB9F9DCF4442E1AC2C4E768E0C6A1043F868.PNG"
+    },
+    {
+      "trophyId": 43,
+      "name": "A Piece of the Puzzle",
+      "description": "Unlock a piece of Subject 16's video.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/8CA37E1805F9C7109553191A085E42D8CD6DE832.PNG"
+    },
+    {
+      "trophyId": 44,
+      "name": "Art Connoisseur",
+      "description": "Buy a Painting from Florence and Venice.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/9FC4191EF8E3B734768B1055EDA155E3E94CC4F2.PNG"
+    },
+    {
+      "trophyId": 45,
+      "name": "Podestà of Monteriggioni",
+      "description": "Reach 80% of your stronghold's total value.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/46FE515A8C307CE7C0749BB51E080D5778AD269C.PNG"
+    },
+    {
+      "trophyId": 46,
+      "name": "Perfect Harmony",
+      "description": "Tint your clothes with those colors: Wetland Ebony and Wetland Ivory.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/BC83F1A05F9818EC3667AE6C19A5282258EC4F4E.PNG"
+    },
+    {
+      "trophyId": 47,
+      "name": "In Memory of Petruccio",
+      "description": "Collect all the Feathers.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/AD5C7FFAF4284FA03B9916FD12620034AA7E13E0.PNG"
+    },
+    {
+      "trophyId": 48,
+      "name": "Red Light Addict",
+      "description": "Spend 5000 florins on Courtesans.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/9BEFBD538726F7C94F4C1826727D93BBFE409F6C.PNG"
+    },
+    {
+      "trophyId": 49,
+      "name": "Man of the People",
+      "description": "Toss more than 300 florins on the ground.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/C047E4D466CEDDB670AB8073CF7A4A99D8EDA76C.PNG"
+    },
+    {
+      "trophyId": 50,
+      "name": "Victory lies in preparation",
+      "description": "Get all Hidden Blades, Item Pouches and Armor upgrades for Ezio.",
+      "rank": "BRONZE",
+      "icon": "https://image.api.playstation.com/trophy/np/NPWR11435_00_00025CC40B8D85858575298BAA090D80E9E134D207/A1CA7CF6B718CC98293FDCD6D0A105F9B487BB03.PNG"
+    }
+  ]
+}

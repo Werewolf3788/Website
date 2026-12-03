@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "game": "SYNDUALITY Echo of Ada",
+  "gameId": "syndualityechoofada",
+  "commId": "NPWR28855_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR28855_00",
+      "titleId": "PPSA07141_00",
+      "conceptId": 10004816
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202607/0611/2d21ae161257584d2e39c0e8f677748178ce92760be59645.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Legendary Drifter",
+      "description": "Unlock all trophies.",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/c2743bb5-d965-4a69-8342-15666f6ae501.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Amasia Investigation Intern",
+      "description": "Bring back 1 surveillance log found on surveys of Old Amasia.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 2,
+      "name": "Proof of Life in Old Amasia",
+      "description": "Bring back 50 surveillance logs found on surveys of Old Amasia.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 3,
+      "name": "Treasure Hunter",
+      "description": "Collect an artifact and fill in a missing piece of Amasia's timeline.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 4,
+      "name": "Check This Out!",
+      "description": "Collect multiple artifacts and fill in 10 missing pieces of Amasia's timeline.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 5,
+      "name": "Magus Skills 101",
+      "description": "Use a Magus Skill 100 times.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 6,
+      "name": "World's Best Magus",
+      "description": "Use a Magus Skill 1000 times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 1000
+    },
+    {
+      "trophyId": 7,
+      "name": "Amateur DIYer",
+      "description": "Craft 1 type of item.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 8,
+      "name": "Crafting Apprentice",
+      "description": "Craft 10 different items.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 9,
+      "name": "A True Artisan",
+      "description": "Craft 20 different items.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 10,
+      "name": "House of Spores",
+      "description": "Complete 1 renovation on the garage.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 11,
+      "name": "Fixer-Upper",
+      "description": "Complete 10 renovations on the garage.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 10
+    },
+    {
+      "trophyId": 12,
+      "name": "Extreme Renovator",
+      "description": "Complete 20 renovations on the garage.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 20
+    },
+    {
+      "trophyId": 13,
+      "name": "Just Drifting Out",
+      "description": "Complete 4 requests from your affiliated organization.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 4
+    },
+    {
+      "trophyId": 14,
+      "name": "Professional Drifter",
+      "description": "Complete 25 requests from your affiliated organization.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 25
+    },
+    {
+      "trophyId": 15,
+      "name": "Master Drifter",
+      "description": "Complete 50 requests from your affiliated organization.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/c32e99f0-5328-446e-8e86-9d36ff9160a2.png",
+      "targetValue": 50
+    },
+    {
+      "trophyId": 16,
+      "name": "Deadeye",
+      "description": "Deal a total of 500000 damage.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 500000
+    },
+    {
+      "trophyId": 17,
+      "name": "Sitting Ducks",
+      "description": "Deal a total of 5000000 damage.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/c32e99f0-5328-446e-8e86-9d36ff9160a2.png",
+      "targetValue": 5000000
+    },
+    {
+      "trophyId": 18,
+      "name": "Load It Up!",
+      "description": "Return from the surface with a cargo weight of 6000 or higher.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Pocket Money",
+      "description": "Earn a total of 500000 in cash from AO Crystal conversion.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 500000
+    },
+    {
+      "trophyId": 20,
+      "name": "Big Bucks",
+      "description": "Earn a total of 7777777 in cash from AO Crystal conversion.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/c32e99f0-5328-446e-8e86-9d36ff9160a2.png",
+      "targetValue": 7777777
+    },
+    {
+      "trophyId": 21,
+      "name": "Taking the Initiative",
+      "description": "Defeat 500 Enders.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 500
+    },
+    {
+      "trophyId": 22,
+      "name": "That's the Spirit!",
+      "description": "Defeat 2500 Enders.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 2500
+    },
+    {
+      "trophyId": 23,
+      "name": "Certified Exterminator",
+      "description": "Defeat 8000 Enders.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/c32e99f0-5328-446e-8e86-9d36ff9160a2.png",
+      "targetValue": 8000
+    },
+    {
+      "trophyId": 24,
+      "name": "Welcome Home",
+      "description": "Return from the surface.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png",
+      "targetValue": 1
+    },
+    {
+      "trophyId": 25,
+      "name": "Longing For Home",
+      "description": "Return from the surface 100 times.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/a14f47b7-84e7-4d06-8e63-49947b526b15.png",
+      "targetValue": 100
+    },
+    {
+      "trophyId": 26,
+      "name": "Home Sweet Home",
+      "description": "Return from the surface 300 times.",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/c32e99f0-5328-446e-8e86-9d36ff9160a2.png",
+      "targetValue": 300
+    },
+    {
+      "trophyId": 27,
+      "name": "Just In Case",
+      "description": "Take out insurance before going on a sortie.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "Also Known As",
+      "description": "Show off your new title.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Magus Fashionista",
+      "description": "Change your Magus's clothes.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "Splish Splash",
+      "description": "Clean your Magus.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR28855_00/cd1d5fa0-8c36-4dca-8ed0-bb33e3bc44da.png"
+    }
+  ]
+}

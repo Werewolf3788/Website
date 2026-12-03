@@ -1,0 +1,473 @@
+{
+  "schema_version": 1,
+  "game": "Test Drive Unlimited Solar Crown",
+  "gameId": "testdriveunlimitedsolarcrown",
+  "commId": "NPWR27427_00",
+  "platforms": {
+    "playstation": {
+      "commId": "NPWR27427_00",
+      "titleId": "PPSA05965_00",
+      "conceptId": 10003910
+    }
+  },
+  "image_url": "//image.api.playstation.com/vulcan/ap/rnd/202307/1113/282efe0ccc4bc4c5cc435139e81887c771482f364779b21c.png",
+  "overallProgress": 0,
+  "collectible_notes": "Trophies come from the PlayStation list; collectibles come from games/data/collectibles.",
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Unlimited",
+      "description": "Earn every trophy",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/0473e020-0e38-4a0f-a7d4-d978ff07f3e8.png"
+    },
+    {
+      "trophyId": 1,
+      "name": "Not just a pretty face",
+      "description": "Finish creating your avatar",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/e50dd5d1-022b-4de1-8af3-0ad0d5b28885.png"
+    },
+    {
+      "trophyId": 2,
+      "name": "No longer a nobody",
+      "description": "Level up Reputation for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/072067a4-c602-44f4-ac1f-e7e403a15695.png"
+    },
+    {
+      "trophyId": 3,
+      "name": "Quick learner",
+      "description": "Reach Reputation level 20",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/4471e793-7915-4f91-869d-812e81e300a3.png"
+    },
+    {
+      "trophyId": 4,
+      "name": "High society",
+      "description": "Reach Reputation level 50",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/4e3ee21e-6b8b-458e-b18e-9497c105ab4b.png"
+    },
+    {
+      "trophyId": 5,
+      "name": "Turning tricks",
+      "description": "Reach FRIM level 5",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/5ad96f21-8bc1-40f2-b169-b3b59dceebfc.png"
+    },
+    {
+      "trophyId": 6,
+      "name": "Living dangerously",
+      "description": "Reach FRIM level 10",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/84573298-c9ea-42c9-a21b-50e5d6fec6ff.png"
+    },
+    {
+      "trophyId": 7,
+      "name": "Every trick in the book",
+      "description": "Pull off all FRIM actions once",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/85ea68a9-e8ee-485d-9ad5-52d2965094b4.png"
+    },
+    {
+      "trophyId": 8,
+      "name": "Tried and tested",
+      "description": "Take a test drive",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/0609caee-ff28-4a92-8700-d725f7bfc02a.png"
+    },
+    {
+      "trophyId": 9,
+      "name": "Start racing",
+      "description": "Complete the race against Vivian",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/846bbe39-a2fa-43ff-95a2-bcc2f1121843.png"
+    },
+    {
+      "trophyId": 10,
+      "name": "I could do this all day",
+      "description": "Complete 100 races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/d2fe8d51-663e-4157-8cf5-b15e2409dd6d.png"
+    },
+    {
+      "trophyId": 11,
+      "name": "Look, no hands!",
+      "description": "Win a race with Expert-level driving assists",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/cc01ada4-c7ca-42d0-bdc3-f6f8e9413458.png"
+    },
+    {
+      "trophyId": 12,
+      "name": "Treasure hunter",
+      "description": "Collect 100 Radiant Prizes",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/bffe2511-d62e-4b14-b066-c8b8435c2168.png"
+    },
+    {
+      "trophyId": 13,
+      "name": "Join the club!",
+      "description": "Join a clan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/7d9548dc-2377-4078-810a-94d56584e6d7.png"
+    },
+    {
+      "trophyId": 14,
+      "name": "Deep impact",
+      "description": "Reach Influence level 10",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/6ce902ad-12df-436c-90d0-2726bf531b6d.png"
+    },
+    {
+      "trophyId": 15,
+      "name": "Flag bearer",
+      "description": "Reach Influence level 30",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/81ac2c4a-9544-4288-ba52-01dba6f7a539.png"
+    },
+    {
+      "trophyId": 16,
+      "name": "Your clan can eat my dust",
+      "description": "Defeat 10 players from the rival clan in Instant Challenge",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/f4e936a3-e423-4825-8117-d7044362fa1c.png"
+    },
+    {
+      "trophyId": 17,
+      "name": "French horsepower",
+      "description": "Drive 50 km (31 miles) in a 2CV",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/de8b5c2a-3db4-4d04-849a-a29bb627e8d9.png"
+    },
+    {
+      "trophyId": 18,
+      "name": "Big air",
+      "description": "Pull off a jump of over 100 m (109 yd) long",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/bb840f04-1714-40d7-b95d-c84aa3fa8133.png"
+    },
+    {
+      "trophyId": 19,
+      "name": "Driftin' H.K.I",
+      "description": "Pull off a drift of over 100 m (109 yd)",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/ea044359-d108-441e-bc0a-4fd0c9c286aa.png"
+    },
+    {
+      "trophyId": 20,
+      "name": "Stay above 248 mph!",
+      "description": "Reach 400 km/h (248 mph) for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/8ec1fa2c-cde7-45d6-9a94-ed98a7882fe4.png"
+    },
+    {
+      "trophyId": 21,
+      "name": "Mapmaker",
+      "description": "Discover 50% of all the roads",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/6cd08731-8043-42f9-9fd2-50bc35342b03.png"
+    },
+    {
+      "trophyId": 22,
+      "name": "Rising star",
+      "description": "Achieve a rank in the Solar Crown",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/5b1fb763-3e7e-471a-84eb-c06fff8e93ca.png"
+    },
+    {
+      "trophyId": 23,
+      "name": "Unstoppable",
+      "description": "Rack up 50 speed trap stars",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/a9e924b9-a63d-40f3-801a-cd1b2da056b7.png"
+    },
+    {
+      "trophyId": 24,
+      "name": "I came, I was spotted, I conquered",
+      "description": "Rack up 200 speed trap stars",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/97b9ab4c-a144-4812-a767-e969a03c12e8.png"
+    },
+    {
+      "trophyId": 25,
+      "name": "Quick start",
+      "description": "Reach 0 to 100 km/h (62 mph) in 2.5s",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/9edaca71-250b-4f91-b146-3fc2861a2962.png"
+    },
+    {
+      "trophyId": 26,
+      "name": "Once a mechanic, always a mechanic!",
+      "description": "Install a Legendary part for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/97db7c76-29f9-4f06-9bc8-ddd72ea6c3bc.png"
+    },
+    {
+      "trophyId": 27,
+      "name": "Workshopaholic",
+      "description": "Install all Legendary parts in a car",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/698eec93-def4-4703-a106-cd97beb88c34.png"
+    },
+    {
+      "trophyId": 28,
+      "name": "The body beautiful",
+      "description": "Create a custom livery",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/ff17b880-2832-4ede-91a3-1cfdba5ebfff.png"
+    },
+    {
+      "trophyId": 29,
+      "name": "Hammer time!",
+      "description": "Repair a car at a Gas Station",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/40892cca-0c5a-487f-b691-1a1f145a8f05.png"
+    },
+    {
+      "trophyId": 30,
+      "name": "New look new you",
+      "description": "Change outfit for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/dd689d3e-5961-4ce1-af24-c03a2d11e471.png"
+    },
+    {
+      "trophyId": 31,
+      "name": "Face off",
+      "description": "Change your appearance at the Beauty Salon",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/2a4fdc9c-0d32-40b9-899d-eb5c30db358a.png"
+    },
+    {
+      "trophyId": 32,
+      "name": "Dress to impress",
+      "description": "Wear only Epic or Legendary clothes",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/19ef22af-acbf-4275-80c2-7e8ac916fa48.png"
+    },
+    {
+      "trophyId": 33,
+      "name": "Circuit slugger",
+      "description": "Complete 10 Circuit races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/e4de047a-331c-4ff6-a38d-835a07a245fe.png"
+    },
+    {
+      "trophyId": 34,
+      "name": "GPS coordinator",
+      "description": "Find all Dealerships, Gas Stations, Workshops, clan HQs and Meeting Points",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/531cc1bc-2b0b-4067-b2c1-3af4804c29ff.png"
+    },
+    {
+      "trophyId": 35,
+      "name": "Keeping up with the car dashy one",
+      "description": "Complete 10 Sprint races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/ed3562c8-74dd-4196-bf27-eec8f5e1e97e.png"
+    },
+    {
+      "trophyId": 36,
+      "name": "It's over, I have the High Ground!",
+      "description": "Complete 10 Domination races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/41db3bf4-b060-4cd4-87e7-3d37109713b9.png"
+    },
+    {
+      "trophyId": 37,
+      "name": "Time to kill",
+      "description": "Complete 10 Time Attack races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/9119d49e-6a5e-4273-a5b9-92ef8ded2adc.png"
+    },
+    {
+      "trophyId": 38,
+      "name": "Lurker",
+      "description": "Complete 10 Hot-Heads or High Stakes races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/5bf60298-130a-411d-b700-c5ae49cdc2f5.png"
+    },
+    {
+      "trophyId": 39,
+      "name": "Easy as 1-2-3",
+      "description": "Finish in 1st place three times in a row in a Circuit race",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/d0384259-dba7-4c0c-8f7b-ef2abd5d090d.png"
+    },
+    {
+      "trophyId": 40,
+      "name": "What brakes?",
+      "description": "Finish in 1st place three times in a row in a Sprint race",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/0a5bd2f7-fe7f-452c-982c-6a692a8c9a6f.png"
+    },
+    {
+      "trophyId": 41,
+      "name": "World domination",
+      "description": "Earn the maximum points possible in a Domination race",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/02f556a6-3c71-46a5-9631-48a1a076f316.png"
+    },
+    {
+      "trophyId": 42,
+      "name": "Blood is thicker than water",
+      "description": "Complete 10 clan races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/0e817b84-09c1-4977-9187-3be05f708c6a.png"
+    },
+    {
+      "trophyId": 43,
+      "name": "The fast and the furious",
+      "description": "Complete a Hot-Heads and a High Stakes in the same season",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/ed5927c4-20a7-4473-a3e9-dc3f82ec7246.png"
+    },
+    {
+      "trophyId": 44,
+      "name": "Nomad",
+      "description": "Complete 40 different races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/682acabb-90b4-4ddf-bd52-a7d45d9e6e78.png"
+    },
+    {
+      "trophyId": 45,
+      "name": "Phileas Fogg",
+      "description": "Complete 80 different races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/daa44f74-4d80-4f49-bd3d-be48eb279c4e.png"
+    },
+    {
+      "trophyId": 46,
+      "name": "Strength in numbers",
+      "description": "Join a group for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/4fdde179-e17a-4552-b7da-c2c44f5f3f31.png"
+    },
+    {
+      "trophyId": 47,
+      "name": "The Crown Jewels",
+      "description": "Complete all Crown Jewel races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/a12023fc-6d24-46f4-ac28-b6cd87e7e075.png"
+    },
+    {
+      "trophyId": 48,
+      "name": "Calling all cars",
+      "description": "Acquire a car of each category",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/f33f982c-901a-4896-bdf3-a34dbcb299d8.png"
+    },
+    {
+      "trophyId": 49,
+      "name": "Emotional",
+      "description": "Use 50 emotes",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/7b4390c2-26e6-4255-a241-1624a3ccc547.png"
+    },
+    {
+      "trophyId": 50,
+      "name": "Oops, nice photo of my thumb",
+      "description": "Take a photo for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/a45d655b-e62f-4fac-98e5-2cde188f8cff.png"
+    },
+    {
+      "trophyId": 51,
+      "name": "At the wheel",
+      "description": "Take a photo at the bottom of the Hong Kong Observation Wheel",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/eb844ea3-f89b-4385-bf45-9e9b5ea2713d.png"
+    },
+    {
+      "trophyId": 52,
+      "name": "Peakaboo!",
+      "description": "Take a photo at the top of Victoria's Peak",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/4be3d6aa-32c9-4c81-a433-5790dd1b8a84.png"
+    },
+    {
+      "trophyId": 53,
+      "name": "Everything the light touches",
+      "description": "Visit all districts of Hong Kong Island",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/c6371820-da82-4367-9102-4aed01132f52.png"
+    },
+    {
+      "trophyId": 54,
+      "name": "Fashion victim",
+      "description": "Acquire 150 clothing items",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/a284d2e6-d4de-41a8-96a8-da30b7c65611.png"
+    },
+    {
+      "trophyId": 55,
+      "name": "Gone in Sixty Seconds",
+      "description": "Acquire 50 cars",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/ce4da6b6-df3b-4b3b-9aab-883b7d8658d1.png"
+    },
+    {
+      "trophyId": 56,
+      "name": "Metal detector",
+      "description": "Find a wreck for the first time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/3af12e2f-ee14-4135-9f96-73bc3e614604.png"
+    },
+    {
+      "trophyId": 57,
+      "name": "Like a phoenix from… scrap metal?",
+      "description": "Repair a car from wrecks",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/a4323cef-005f-43ef-a8d4-5ce7d5d618bb.png"
+    },
+    {
+      "trophyId": 58,
+      "name": "Team Work",
+      "description": "Help take your clan to victory in 5 clan races",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/170cf4d6-b17a-4c54-94d4-d6328e74ddea.png"
+    },
+    {
+      "trophyId": 59,
+      "name": "From hero to zeroes",
+      "description": "Make a total of 1,000,000 SC",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/dde65f47-98fb-4924-848a-405517fbc7a5.png"
+    },
+    {
+      "trophyId": 60,
+      "name": "First rung",
+      "description": "Beat the first Challenger of a clan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/9a6f6f8c-8022-4b54-b353-a2eb49b3de7b.png"
+    },
+    {
+      "trophyId": 61,
+      "name": "Adopting the lifestyle",
+      "description": "Beat the second Challenger of a clan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/71fd700f-3e46-458a-b570-cea3aa061f51.png"
+    },
+    {
+      "trophyId": 62,
+      "name": "Something to prove",
+      "description": "Beat the third Challenger of a clan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/96c92d7f-047d-4b63-b310-cee44342219c.png"
+    },
+    {
+      "trophyId": 63,
+      "name": "Honor roll",
+      "description": "Beat the fourth Challenger of a clan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/0e32e40a-0ed1-4826-b22a-54ee57babe8e.png"
+    },
+    {
+      "trophyId": 64,
+      "name": "I am legend!",
+      "description": "Beat the last Challenger of a clan",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR27427_00/2da1a004-1ccb-4932-9924-fb225d20aa8e.png"
+    }
+  ]
+}
