@@ -1,0 +1,145 @@
+{
+  "gameId": "godofwar",
+  "game": "God of War (2018)",
+  "note": "Counts from PowerPyx's collectibles guide and the trophy roadmap (45 artefacts, 51 ravens, 11 Jotnar shrines and the rest), cross-checked against PSNProfiles. Trophy names match the trophy list in public/games/godofwar.json.",
+  "tips": [
+    "None of the collectibles are missable, so it is safe to finish the story first and mop up in free-roam.",
+    "Some collectibles need skills or gear you only get later, so a region tracker showing a missing item is often a 'come back later', not a bug.",
+    "Only 8 of the purple cipher chests are needed for the trophy and 100%, even though there are more in the world.",
+    "Odin's Ravens are the best hidden: listen for the metallic call, they are green birds perched above areas.",
+    "Jotnar Shrines are not tracked in the region totals but are needed for the trophy, so they are easy to leave until last."
+  ],
+  "collectibles": {
+    "artefacts": {
+      "quest_name": "Artefacts",
+      "region": "All realms",
+      "description": "All 45 Artefacts, shimmering items on the ground in every region. Each region's tracker shows what is still missing.",
+      "total": 45,
+      "items_note": "Per-artefact spots are not listed yet; each region has its own in-game tracker.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Curator" } ]
+    },
+    "odins_ravens": {
+      "quest_name": "Odin's Ravens",
+      "region": "All realms",
+      "description": "All 51 of Odin's Ravens, green birds perched above areas. They make a metallic call when Kratos is near.",
+      "total": 51,
+      "items_note": "Per-raven spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Allfather Blinded" } ]
+    },
+    "jotnar_shrines": {
+      "quest_name": "Jotnar Shrines",
+      "region": "All realms",
+      "description": "All 11 Jotnar Shrines, lore shrines that are not counted in the region totals but are needed for the trophy.",
+      "total": 11,
+      "items_note": "Per-shrine spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "The Truth" } ]
+    },
+    "nornir_chests": {
+      "quest_name": "Nornir Chests",
+      "region": "All realms",
+      "description": "All 21 Nornir Chests, the three-seal chests that raise health or rage.",
+      "total": 21,
+      "items_note": "Per-chest spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Idunn's Orchard" } ]
+    },
+    "legendary_chests": {
+      "quest_name": "Legendary Chests",
+      "region": "All realms",
+      "description": "All 34 Legendary Chests, holding rune attacks. Most sit behind a small puzzle or a hidden path.",
+      "total": 34,
+      "items_note": "Per-chest spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Death Happened Here" } ]
+    },
+    "treasure_maps": {
+      "quest_name": "Treasure Maps",
+      "region": "All realms",
+      "description": "All 12 Treasure Maps and the dig spots they lead to, which pay out crafting materials and enchantments.",
+      "total": 12,
+      "items_note": "Per-map spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Treasure Hunter" } ]
+    },
+    "valkyries": {
+      "quest_name": "Valkyries",
+      "region": "All realms",
+      "description": "All 9 Valkyries: eight optional bosses plus the Valkyrie Queen. Beating them all is the hardest optional fight in the game.",
+      "total": 9,
+      "items_note": "Per-valkyrie spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Chooser of the Slain" } ]
+    },
+    "lore_markers": {
+      "quest_name": "Lore Markers",
+      "region": "All realms",
+      "description": "All 39 Lore Markers, the glowing tablets that tell the story of the realms.",
+      "total": 39,
+      "items_note": "Per-marker spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Beneath the Surface" } ]
+    },
+    "mystic_gateways": {
+      "quest_name": "Mystic Gateways",
+      "region": "All realms",
+      "description": "All 38 Mystic Gateways, the fast-travel doors. Opening one adds it to the map.",
+      "total": 38,
+      "items_note": "Per-gateway spots are not listed yet.",
+      "items": []
+    },
+    "favours": {
+      "quest_name": "Favours",
+      "region": "All realms",
+      "description": "All 15 Favours, the side quests given by Brok, Sindri and the dwarves. They unlock areas holding more collectibles.",
+      "total": 15,
+      "items_note": "Per-favour spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Unfinished Business" } ]
+    },
+    "cipher_chests": {
+      "quest_name": "Purple Language Cipher Chests",
+      "region": "All realms",
+      "description": "The purple cipher chests that unlock Muspelheim and Niflheim. Only 8 of them are needed for the trophy, and there are more in the world than that.",
+      "total": 9,
+      "items_note": "The exact number varies between guides, so this is the 9 PowerPyx lists. Only 8 count.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Trilingual" } ]
+    },
+    "realm_tears": {
+      "quest_name": "Realm Tear Encounters",
+      "region": "All realms",
+      "description": "All 18 Realm Tear encounters, combat challenges that drop rare materials. Only 11 count towards 100%.",
+      "total": 18,
+      "items_note": "Per-tear spots are not listed yet.",
+      "items": []
+    },
+    "hidden_chambers": {
+      "quest_name": "Hidden Chambers",
+      "region": "All realms",
+      "description": "All 7 Hidden Chambers, secret rooms behind breakable walls.",
+      "total": 7,
+      "items_note": "Per-chamber spots are not listed yet.",
+      "items": []
+    },
+    "dragons": {
+      "quest_name": "Dragons",
+      "region": "All realms",
+      "description": "All 3 Dragons, optional fights that free the dragon and reward materials.",
+      "total": 3,
+      "items_note": "Per-dragon spots are not listed yet.",
+      "items": [],
+      "trophy_completes": [ { "trophy": "Dangerous Skies" } ]
+    },
+    "shops": {
+      "quest_name": "Shops",
+      "region": "All realms",
+      "description": "All 16 shops, the blacksmith and trader locations across the realms.",
+      "total": 16,
+      "items_note": "Per-shop spots are not listed yet.",
+      "items": []
+    }
+  }
+}
