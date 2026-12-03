@@ -689,6 +689,8 @@ loadData().then(start).catch(err => {
     name.value = c ? c.name : "";
     $("pcRemove").hidden = !c;
     ask.hidden = true;
+    /* every saved PC gets an upgrade option; recognise() swaps in a one-click version when this browser sees a newer card */
+    if (c) offer("Upgraded " + c.name + "?", () => { ask.hidden = true; $("gpu").focus(); status("Change the parts you upgraded above, then press Save my PC to update " + c.name + "."); });
   }
   function use(id) {
     draw(id);
