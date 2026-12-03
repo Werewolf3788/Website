@@ -1,24 +1,21 @@
 # Collectibles data format
 
-`public/games/collectibles.json` is the single file the site can read for collectible information, kept next to the per-game trophy files.
+Each game gets its own collectibles file, named `<gameId>-collectibles.json`, sitting next to its trophy file in `public/games/`. For example `public/games/ghostoftsushima.json` (trophies) and `public/games/ghostoftsushima-collectibles.json` (collectibles).
 
 ## Shape
 
 ```
 {
   "schema_version": 1,
-  "generated": "2026-12-03",
+  "gameId": "ghostoftsushima",
+  "game": "Ghost of Tsushima",
+  "image": null,
   "note": "...",
-  "games": {
-    "<gameId>": {
-      "game": "Display name",
-      "categories": [ Category, ... ]
-    }
-  }
+  "categories": [ Category, ... ]
 }
 ```
 
-`<gameId>` must match the `gameId` inside the matching `public/games/<game>.json` (for example `ghostoftsushima`, `farcry5`, `rdr2`).
+`gameId` must match the `gameId` inside the matching `public/games/<game>.json`, and the filename prefix must match `gameId` too.
 
 ## Category
 
@@ -35,7 +32,7 @@
 
 ## Rules
 
+- One file per game. Never combine several games in one JSON.
 - Only put a `count` you can verify against the in-game tracker, PowerPyx or IGN. If sources disagree, use the in-game tracker and mention the range in `where`.
 - Keep DLC categories separate and label them in `name`, e.g. `Animal Sanctuaries (Iki)`.
 - Leave `image` and `videoUrl` as `null` rather than guessing a URL.
-- Games whose file only has trophies today should get a `categories` array here; their trophy list stays in `public/games/<game>.json`.
