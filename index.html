@@ -1140,7 +1140,6 @@
                 const apply = (data) => {
                     if (!data) return;
                     cachedUtmData = data;
-                    localStorage.setItem('werewolf_utm_cache', JSON.stringify(data));
 
                     bindHomeFavicon(data);
                     extractUtmFallbackImages(data);
