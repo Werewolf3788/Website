@@ -1,7 +1,7 @@
 {
   "gameId": "daysgone",
   "game": "DAYS GONE",
-  "note": "Type totals from PowerPyx's Days Gone collectibles guide. All areas can be revisited after the story, so none of the collectibles are missable.",
+  "note": "Collectibles come from PowerPyx’s Days Gone guides, cross-checked with GameFAQs and IGN. All areas can be revisited after the story, so none of the collectibles are missable.",
   "tips": [
     "Do the Ambush Camps first: they reveal more of the map plus Historical Markers and some questline items.",
     "Everything can be collected in free roam after the story.",
@@ -14,68 +14,612 @@
       "region": "All regions",
       "description": "All 33 character collectibles, found mostly in the camps.",
       "total": 33,
-      "items_note": "Per-item spots are not listed yet; the PowerPyx guide has all 33.",
-      "items": []
+      "items_note": "All 33 character collectibles, numbered the same as the in-game Collectibles menu; most are in camps and six are automatic story rewards.",
+      "items": [
+        {
+          "id": "character-01",
+          "name": "Leon – “Crude Drawing of an Angel Statue”",
+          "region": "Cascade",
+          "location": "Collected automatically during the “Chasing Leon” mission.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-02",
+          "name": "Copeland – “The Right to Bear Arms”",
+          "region": "Cascade",
+          "location": "Next to the HAM radio in Copeland’s private loft at his camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-03",
+          "name": "Copeland – “Hunting Season”",
+          "region": "Cascade",
+          "location": "Under the flag in Copeland’s private loft at his camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-04",
+          "name": "Manny – “Happy Birthday, Stud”",
+          "region": "Cascade",
+          "location": "Behind the counter at Manny’s mechanic shop in Copeland’s Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-05",
+          "name": "Manny – “Zen and the Art of Bike Repair”",
+          "region": "Cascade",
+          "location": "Behind the counter at Manny’s mechanic shop in Copeland’s Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-06",
+          "name": "Tucker – “Trust No One”",
+          "region": "Belknap",
+          "location": "On the bench next to Tucker, on her right, in the middle of Hot Springs camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-07",
+          "name": "Tucker – “I Can’t Go On”",
+          "region": "Belknap",
+          "location": "In the kitchen of Tucker’s old house in the south-west corner of Marion Forks, with a police SUV in the yard.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-08",
+          "name": "Alkai – “A Portrait of Salome”",
+          "region": "Belknap",
+          "location": "Just outside the left wall of Alkai’s merchant shop in Hot Springs.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-09",
+          "name": "Lisa – “Have a Good Day”",
+          "region": "Belknap",
+          "location": "On the kitchen counter in Lisa’s house in the south-west corner of Marion Forks; climb the ladder at the back to get in.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-10",
+          "name": "Lisa – “I Can’t Forget”",
+          "region": "Lost Lake",
+          "location": "Collected automatically during the “Searching for Lisa” mission.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-11",
+          "name": "Boozer – “Our Only Guest”",
+          "region": "Lost Lake",
+          "location": "In the cabin you share with Boozer: go in the front door, turn right to his bed, and check the nightstand.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-12",
+          "name": "Boozer – “My Beautiful Wife”",
+          "region": "Lost Lake",
+          "location": "In Deacon and Boozer’s cabin at Iron Mike’s, on the table next to the bed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-13",
+          "name": "Rikki – “Wrench in Hand”",
+          "region": "Lost Lake",
+          "location": "Rikki’s green-roofed cabin in the south-west part of Iron Mike’s camp; the wrench is on the kitchen counter.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-14",
+          "name": "Rikki – “Your Lamp in the Sky”",
+          "region": "Lost Lake",
+          "location": "Rikki’s green-roofed cabin at Iron Mike’s, on the wall next to the front door.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-15",
+          "name": "Skizzo – “The Shit List”",
+          "region": "Lost Lake",
+          "location": "In the corner by the bathroom in Skizzo’s cabin, after the mission “They Will Never Stop”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-16",
+          "name": "Skizzo – “With Honors”",
+          "region": "Lost Lake",
+          "location": "On the table by the door in Skizzo’s cabin, after the mission “They Will Never Stop”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-17",
+          "name": "Iron Mike – “I’ll Always Be With You”",
+          "region": "Lost Lake",
+          "location": "In the main lodge at Iron Mike’s, on the second floor, on the large desk in Mike’s room.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-18",
+          "name": "Iron Mike – “Let There Be Peace”",
+          "region": "Lost Lake",
+          "location": "On the ground floor of the main lodge at Iron Mike’s, on the coffee table by the large windows.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-19",
+          "name": "Addy – “Straying From the Path of God”",
+          "region": "Lost Lake",
+          "location": "In the infirmary at Iron Mike’s, upstairs on the desk.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-20",
+          "name": "Addy – “The Old Generator”",
+          "region": "Lost Lake",
+          "location": "In the infirmary at Iron Mike’s: walk straight in and check the top of the metal drawers against the left wall.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-21",
+          "name": "Colonel – “Sleepy Tea”",
+          "region": "Crater Lake",
+          "location": "In Colonel Garret’s personal tent at the top of Wizard Island, on the green table against the right wall.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-22",
+          "name": "Colonel – “The Good Book”",
+          "region": "Crater Lake",
+          "location": "In Colonel Garret’s tent at the top of Wizard Island, on a crate along the left wall.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-23",
+          "name": "Kouri – “To Have and to Hold”",
+          "region": "Crater Lake",
+          "location": "Collected automatically on completing the mission “I Don’t Have a Pic”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-24",
+          "name": "Kouri – “To Protect and Serve”",
+          "region": "Crater Lake",
+          "location": "In Kouri’s tent at Diamond Lake camp, on the footlocker at the foot of his bed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-25",
+          "name": "Doc Jiminez – “Doctor Arturo”",
+          "region": "Crater Lake",
+          "location": "In the back room of the infirmary on Wizard Island, on the wooden table against the western wall.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-26",
+          "name": "Weaver – “Look to the Stars”",
+          "region": "Crater Lake",
+          "location": "Collected automatically on completing the mission “He’s Not Big on Tunes”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-27",
+          "name": "Weaver – “Chemical Reactions”",
+          "region": "Crater Lake",
+          "location": "Collected automatically on completing the mission “You Alone I Have Seen”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-28",
+          "name": "Taylor – “Flying High”",
+          "region": "Crater Lake",
+          "location": "On Wizard Island, past the merchant on the left, on the makeshift table inside a tent.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-29",
+          "name": "Taylor – “Delivery Boy”",
+          "region": "Crater Lake",
+          "location": "On Wizard Island, past the merchant on the left, on top of the footlockers in the same tent.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-30",
+          "name": "Sarah – “My Old Lady”",
+          "region": "Iron Butte",
+          "location": "In Sarah’s old lab, in the north-west office at her workstation, during “Expect the Worst”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-31",
+          "name": "Jessie – “Riding With the Mongrels”",
+          "region": "Iron Butte",
+          "location": "Collected automatically after the mission “I’m Good With That”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-32",
+          "name": "Jessie – “They Shall Be of One Mind”",
+          "region": "Iron Butte",
+          "location": "Collected automatically after the mission “They Will Never Stop”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        },
+        {
+          "id": "character-33",
+          "name": "Jim – “Advisory Warning”",
+          "region": "Iron Butte",
+          "location": "In the guard booth at the gate of Sarah’s old lab; go in through the back door and check the corkboard.",
+          "guide": "https://www.powerpyx.com/days-gone-all-character-collectible-locations"
+        }
+      ]
     },
     "nero_intel": {
       "quest_name": "NERO Intel",
       "region": "All regions",
       "description": "All 52 NERO Intel recordings: researcher field notes, flight data recordings and mobile medical unit recordings.",
       "total": 52,
-      "items_note": "All 52 recordings itemized, numbered the same as the in-game Collectible menu. Many are automatic story rewards or found at NERO checkpoints and research sites.",
+      "items_note": "All 52 recordings itemized, numbered the same as the in-game Collectibles menu. Many are automatic story rewards or found at NERO checkpoints and research sites.",
       "items": [
-        {"id": "nero-intel-01", "name": "Researcher Field Note – 2000", "region": "Story", "location": "Automatic story collectible, cannot be missed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-02", "name": "Researcher Field Note – 2064", "region": "Story", "location": "Automatic story collectible, cannot be missed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-03", "name": "Researcher Field Note – 2068", "region": "Story", "location": "Automatic story collectible during the “I Remember” storyline, mission “Moments of Lucidity”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-04", "name": "Researcher Field Note – 2060", "region": "Story", "location": "Automatic story collectible, cannot be missed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-05", "name": "Flight Data Recording – 2044", "region": "Lost Lake", "location": "At a NERO Research Site in Lost Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-06", "name": "Field Recording – 2011", "region": "Highway 97", "location": "At a NERO Research Site inside a cave in Highway 97.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-07", "name": "Flight Data Recording – 1787", "region": "Crater Lake", "location": "At a NERO Research Site on an island in Crater Lake; jump to it with the bike from a cliff and use nitro for enough speed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-08", "name": "Flight Data Recording – 1377", "region": "Highway 97", "location": "At a NERO Research Site: use the bike to jump over a cliff to an island, then from the island to the site.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-09", "name": "Flight Data Recording – 2041", "region": "Belknap", "location": "At a NERO Research Site in Belknap.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-10", "name": "Flight Data Recording – 2097", "region": "Cascade", "location": "At the southern NERO Research Site of Cascade; requires a bike jump across a cliff to reach a downed helicopter on a hill.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-11", "name": "Researcher Field Note – 2102", "region": "Story", "location": "Automatic story collectible during the “Surviving Isn’t Living” storyline, mission “You Twisted My Arm”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-12", "name": "Nero Evacuation Notice", "region": "Cascade", "location": "In the middle of a street in northern Cascade, next to parked cars and a red suitcase. It looks like a piece of paper, easy to overlook.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-13", "name": "Nero Site Order – TS-03-900SQM", "region": "Iron Butte", "location": "At a NERO Research Site south of Iron Butte; jump there from a cliff with the bike. Looks like a text note next to a hazmat suit corpse.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-14", "name": "Mobile Medical Site Order – TS-27-760GDQ", "region": "Iron Butte", "location": "Inside Rogue Tunnel NERO Checkpoint in Iron Butte. Unlike other NERO Intel this one looks like a text note.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-15", "name": "Mobile Medical Unit Recording – 0980", "region": "Belknap", "location": "Inside Marion Forks Tunnel NERO Checkpoint in Belknap.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-16", "name": "Field Recording – 1260", "region": "Cascade", "location": "Inside Horse Lake NERO Checkpoint in Cascade.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-17", "name": "Mobile Medical Unit Recording – 1111", "region": "Cascade", "location": "Inside Old Pioneer Cemetery NERO Checkpoint in Cascade.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-18", "name": "Mobile Medical Unit Recording – 1231", "region": "Lost Lake", "location": "Inside Santiam Tunnel NERO Checkpoint in Lost Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-19", "name": "Mobile Medical Unit Recording – 1301", "region": "Lost Lake", "location": "At Old Sawmill NERO Checkpoint in Lost Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-20", "name": "Mobile Medical Unit Recording – 0805", "region": "Highway 97", "location": "At Chemult Community College NERO Checkpoint in Highway 97.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-21", "name": "Field Recording – 1577", "region": "Belknap", "location": "At a NERO Research Site in Belknap.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-22", "name": "Mobile Medical Unit Recording – 1788", "region": "Belknap", "location": "Inside Iron Butte Pass NERO Checkpoint in Belknap.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-23", "name": "Mobile Medical Unit Recording – 0817", "region": "Belknap", "location": "In the north-west corner of Belknap, in an abandoned NERO unit that is not marked as a NERO Checkpoint on the map but looks like one; the recorder is inside the building.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-24", "name": "Researcher Field Note – 0988", "region": "Lost Lake", "location": "Inside a cave directly north of Iron Mike’s Camp at the northern end of Lost Lake; a Historical Marker is also at the cave entrance.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-25", "name": "Researcher Field Note – 0701", "region": "Cascade", "location": "At a NERO Research Site in a Freaker cave in the top north-east of Cascade.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-26", "name": "Researcher Field Note – 1677", "region": "Cascade", "location": "At a NERO Research Site inside the White King Mine in the north-east of Cascade.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-27", "name": "Mobile Medical Unit Recording – 1682", "region": "Crater Lake", "location": "Inside Volcanic Legacy Scenic Byway NERO Checkpoint in Crater Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-28", "name": "Black Box Recording – 1001", "region": "Cascade", "location": "At a NERO Research Site in Cascade.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-29", "name": "Mobile Medical Unit Recording – 0820", "region": "Cascade", "location": "At Little Bear Lake NERO Checkpoint in Cascade; you go there automatically during the early story mission “Bugged the Hell Out”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-30", "name": "Researcher Field Note – 2069", "region": "Crater Lake", "location": "At a NERO Research Site in Crater Lake; you go there automatically during the story mission “This Could Be It”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-31", "name": "Researcher Field Note – 1735", "region": "Unconfirmed", "location": "By a cliff, on a green table. The guide does not name the region.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-32", "name": "Researcher Field Note – 2073", "region": "Unconfirmed", "location": "Inside a mine/cave. The red line in the guide’s map screenshot shows the entrance; you go there during the story and can return later.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-33", "name": "Researcher Field Note – 1960", "region": "Lost Lake", "location": "At a NERO Research Site in Lost Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-34", "name": "Researcher Field Note – 1463", "region": "Crater Lake", "location": "At a NERO Research Site in Crater Lake, by a beacon in a cave south of Diamond Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-35", "name": "Researcher Field Note – 1833", "region": "Crater Lake", "location": "At a NERO Research Site in Crater Lake, near a horde cave north-west of Diamond Lake; follow the horde’s tracks by bike.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-36", "name": "Researcher Field Note – 2072", "region": "Crater Lake", "location": "At a NERO Research Site in Crater Lake, at the end of a mine; you go there automatically during the story mission “Leave All That by the Door”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-37", "name": "Researcher Field Note – 2043", "region": "Unconfirmed", "location": "By a yellow hazmat suit corpse next to a truck by a cliff; climb over some parked cars to reach it. The guide does not name the region.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-38", "name": "Mobile Medical Unit Recording – 1685", "region": "Highway 97", "location": "Inside Pillette Bridge NERO Checkpoint in Highway 97.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-39", "name": "Researcher Field Note – 2020", "region": "Highway 97", "location": "At a NERO Research Site in Highway 97.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-40", "name": "Researcher Field Note – 1005", "region": "Highway 97", "location": "At a NERO Research Site in Highway 97.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-41", "name": "Researcher Field Note – 2006", "region": "Story", "location": "Automatic story collectible during the “I Remember” storyline, mission “Making Contact”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-42", "name": "Researcher Field Note – 2071", "region": "Story", "location": "Automatic story collectible during the “I Remember” storyline, mission “I Need Your Help”.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-43", "name": "Researcher Field Note – 2104", "region": "Story", "location": "Automatic story collectible, cannot be missed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-44", "name": "Researcher Field Note – 2105", "region": "Story", "location": "Automatic story collectible, cannot be missed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-45", "name": "Researcher Field Note – 2106", "region": "Story", "location": "Automatic story collectible, cannot be missed.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-46", "name": "Inspector Field Note – 1375", "region": "Belknap", "location": "At a NERO Dig Site in Belknap, inside a little shed with a “Restricted Area, Quarantined Materials” warning sign.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-47", "name": "Inspector Field Note – 1376", "region": "Cascade", "location": "Outside Horse Lake NERO Checkpoint in Cascade, on the front of a truck at a NERO Dig Site.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-48", "name": "Inspector Field Note – 1381", "region": "Cascade", "location": "At a NERO Dig Site in Cascade, on a box. It is near the north-east of O’Leary Mountain Safehouse, in a mass grave along the side of the road.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-49", "name": "Inspector Field Note – 1674", "region": "Cascade", "location": "At the end of the train tracks in the very north of Cascade, out in the wilderness.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-50", "name": "Inspector Field Note – 1680", "region": "Crater Lake", "location": "At a NERO Dig Site in the north of Crater Lake, sitting on an excavator.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-51", "name": "Mobile Medical Unit Recording – 1683", "region": "Crater Lake", "location": "Inside Spruce Lake NERO Checkpoint in Crater Lake.", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"},
-        {"id": "nero-intel-52", "name": "Researcher Field Note – 2055", "region": "Cascade", "location": "In the north-east of Cascade, on a box in the wilderness, in an area you visit during a NERO story mission (may need more story progress).", "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"}
+        {
+          "id": "nero-intel-01",
+          "name": "Researcher Field Note – 2000",
+          "region": "Story",
+          "location": "Automatic story collectible, cannot be missed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-02",
+          "name": "Researcher Field Note – 2064",
+          "region": "Story",
+          "location": "Automatic story collectible, cannot be missed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-03",
+          "name": "Researcher Field Note – 2068",
+          "region": "Story",
+          "location": "Automatic story collectible during the “I Remember” storyline, mission “Moments of Lucidity”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-04",
+          "name": "Researcher Field Note – 2060",
+          "region": "Story",
+          "location": "Automatic story collectible, cannot be missed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-05",
+          "name": "Flight Data Recording – 2044",
+          "region": "Lost Lake",
+          "location": "At a NERO Research Site in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-06",
+          "name": "Field Recording – 2011",
+          "region": "Highway 97",
+          "location": "At a NERO Research Site inside a cave in Highway 97.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-07",
+          "name": "Flight Data Recording – 1787",
+          "region": "Crater Lake",
+          "location": "At a NERO Research Site on an island in Crater Lake; jump to it with the bike from a cliff and use nitro for enough speed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-08",
+          "name": "Flight Data Recording – 1377",
+          "region": "Highway 97",
+          "location": "At a NERO Research Site: use the bike to jump over a cliff to an island, then from the island to the site.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-09",
+          "name": "Flight Data Recording – 2041",
+          "region": "Belknap",
+          "location": "At a NERO Research Site in Belknap.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-10",
+          "name": "Flight Data Recording – 2097",
+          "region": "Cascade",
+          "location": "At the southern NERO Research Site of Cascade; requires a bike jump across a cliff to reach a downed helicopter on a hill.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-11",
+          "name": "Researcher Field Note – 2102",
+          "region": "Story",
+          "location": "Automatic story collectible during the “Surviving Isn’t Living” storyline, mission “You Twisted My Arm”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-12",
+          "name": "Nero Evacuation Notice",
+          "region": "Cascade",
+          "location": "In the middle of a street in northern Cascade, next to parked cars and a red suitcase. It looks like a piece of paper, easy to overlook.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-13",
+          "name": "Nero Site Order – TS-03-900SQM",
+          "region": "Iron Butte",
+          "location": "At a NERO Research Site south of Iron Butte; jump there from a cliff with the bike. Looks like a text note next to a hazmat suit corpse.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-14",
+          "name": "Mobile Medical Site Order – TS-27-760GDQ",
+          "region": "Iron Butte",
+          "location": "Inside Rogue Tunnel NERO Checkpoint in Iron Butte. Unlike other NERO Intel this one looks like a text note.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-15",
+          "name": "Mobile Medical Unit Recording – 0980",
+          "region": "Belknap",
+          "location": "Inside Marion Forks Tunnel NERO Checkpoint in Belknap.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-16",
+          "name": "Field Recording – 1260",
+          "region": "Cascade",
+          "location": "Inside Horse Lake NERO Checkpoint in Cascade.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-17",
+          "name": "Mobile Medical Unit Recording – 1111",
+          "region": "Cascade",
+          "location": "Inside Old Pioneer Cemetery NERO Checkpoint in Cascade.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-18",
+          "name": "Mobile Medical Unit Recording – 1231",
+          "region": "Lost Lake",
+          "location": "Inside Santiam Tunnel NERO Checkpoint in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-19",
+          "name": "Mobile Medical Unit Recording – 1301",
+          "region": "Lost Lake",
+          "location": "At Old Sawmill NERO Checkpoint in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-20",
+          "name": "Mobile Medical Unit Recording – 0805",
+          "region": "Highway 97",
+          "location": "At Chemult Community College NERO Checkpoint in Highway 97.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-21",
+          "name": "Field Recording – 1577",
+          "region": "Belknap",
+          "location": "At a NERO Research Site in Belknap.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-22",
+          "name": "Mobile Medical Unit Recording – 1788",
+          "region": "Belknap",
+          "location": "Inside Iron Butte Pass NERO Checkpoint in Belknap.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-23",
+          "name": "Mobile Medical Unit Recording – 0817",
+          "region": "Belknap",
+          "location": "In the north-west corner of Belknap, in an abandoned NERO unit that is not marked as a NERO Checkpoint on the map but looks like one; the recorder is inside the building.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-24",
+          "name": "Researcher Field Note – 0988",
+          "region": "Lost Lake",
+          "location": "Inside a cave directly north of Iron Mike’s Camp at the northern end of Lost Lake; a Historical Marker is also at the cave entrance.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-25",
+          "name": "Researcher Field Note – 0701",
+          "region": "Cascade",
+          "location": "At a NERO Research Site in a Freaker cave in the top north-east of Cascade.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-26",
+          "name": "Researcher Field Note – 1677",
+          "region": "Cascade",
+          "location": "At a NERO Research Site inside the White King Mine in the north-east of Cascade.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-27",
+          "name": "Mobile Medical Unit Recording – 1682",
+          "region": "Crater Lake",
+          "location": "Inside Volcanic Legacy Scenic Byway NERO Checkpoint in Crater Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-28",
+          "name": "Black Box Recording – 1001",
+          "region": "Cascade",
+          "location": "At a NERO Research Site in Cascade.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-29",
+          "name": "Mobile Medical Unit Recording – 0820",
+          "region": "Cascade",
+          "location": "At Little Bear Lake NERO Checkpoint in Cascade; you go there automatically during the early story mission “Bugged the Hell Out”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-30",
+          "name": "Researcher Field Note – 2069",
+          "region": "Crater Lake",
+          "location": "At a NERO Research Site in Crater Lake; you go there automatically during the story mission “This Could Be It”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-31",
+          "name": "Researcher Field Note – 1735",
+          "region": "Unconfirmed",
+          "location": "By a cliff, on a green table. The guide does not name the region.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-32",
+          "name": "Researcher Field Note – 2073",
+          "region": "Unconfirmed",
+          "location": "Inside a mine/cave. The red line in the guide’s map screenshot shows the entrance; you go there during the story and can return later.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-33",
+          "name": "Researcher Field Note – 1960",
+          "region": "Lost Lake",
+          "location": "At a NERO Research Site in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-34",
+          "name": "Researcher Field Note – 1463",
+          "region": "Crater Lake",
+          "location": "At a NERO Research Site in Crater Lake, by a beacon in a cave south of Diamond Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-35",
+          "name": "Researcher Field Note – 1833",
+          "region": "Crater Lake",
+          "location": "At a NERO Research Site in Crater Lake, near a horde cave north-west of Diamond Lake; follow the horde’s tracks by bike.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-36",
+          "name": "Researcher Field Note – 2072",
+          "region": "Crater Lake",
+          "location": "At a NERO Research Site in Crater Lake, at the end of a mine; you go there automatically during the story mission “Leave All That by the Door”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-37",
+          "name": "Researcher Field Note – 2043",
+          "region": "Unconfirmed",
+          "location": "By a yellow hazmat suit corpse next to a truck by a cliff; climb over some parked cars to reach it. The guide does not name the region.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-38",
+          "name": "Mobile Medical Unit Recording – 1685",
+          "region": "Highway 97",
+          "location": "Inside Pillette Bridge NERO Checkpoint in Highway 97.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-39",
+          "name": "Researcher Field Note – 2020",
+          "region": "Highway 97",
+          "location": "At a NERO Research Site in Highway 97.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-40",
+          "name": "Researcher Field Note – 1005",
+          "region": "Highway 97",
+          "location": "At a NERO Research Site in Highway 97.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-41",
+          "name": "Researcher Field Note – 2006",
+          "region": "Story",
+          "location": "Automatic story collectible during the “I Remember” storyline, mission “Making Contact”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-42",
+          "name": "Researcher Field Note – 2071",
+          "region": "Story",
+          "location": "Automatic story collectible during the “I Remember” storyline, mission “I Need Your Help”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-43",
+          "name": "Researcher Field Note – 2104",
+          "region": "Story",
+          "location": "Automatic story collectible, cannot be missed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-44",
+          "name": "Researcher Field Note – 2105",
+          "region": "Story",
+          "location": "Automatic story collectible, cannot be missed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-45",
+          "name": "Researcher Field Note – 2106",
+          "region": "Story",
+          "location": "Automatic story collectible, cannot be missed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-46",
+          "name": "Inspector Field Note – 1375",
+          "region": "Belknap",
+          "location": "At a NERO Dig Site in Belknap, inside a little shed with a “Restricted Area, Quarantined Materials” warning sign.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-47",
+          "name": "Inspector Field Note – 1376",
+          "region": "Cascade",
+          "location": "Outside Horse Lake NERO Checkpoint in Cascade, on the front of a truck at a NERO Dig Site.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-48",
+          "name": "Inspector Field Note – 1381",
+          "region": "Cascade",
+          "location": "At a NERO Dig Site in Cascade, on a box. It is near the north-east of O’Leary Mountain Safehouse, in a mass grave along the side of the road.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-49",
+          "name": "Inspector Field Note – 1674",
+          "region": "Cascade",
+          "location": "At the end of the train tracks in the very north of Cascade, out in the wilderness.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-50",
+          "name": "Inspector Field Note – 1680",
+          "region": "Crater Lake",
+          "location": "At a NERO Dig Site in the north of Crater Lake, sitting on an excavator.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-51",
+          "name": "Mobile Medical Unit Recording – 1683",
+          "region": "Crater Lake",
+          "location": "Inside Spruce Lake NERO Checkpoint in Crater Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        },
+        {
+          "id": "nero-intel-52",
+          "name": "Researcher Field Note – 2055",
+          "region": "Cascade",
+          "location": "In the north-east of Cascade, on a box in the wilderness, in an area you visit during a NERO story mission (may need more story progress).",
+          "guide": "https://www.powerpyx.com/days-gone-all-nero-intel-locations"
+        }
       ]
     },
     "sarahs_lab_notes": {
@@ -83,40 +627,556 @@
       "region": "Story",
       "description": "All 6 of Sarah's lab note recordings, received automatically during one storyline.",
       "total": 6,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 6 lab notes are automatic rewards from Crater Lake story missions, so none can be missed.",
+      "items": [
+        {
+          "id": "sarahs-lab-note-01",
+          "name": "Deacon’s Alive???",
+          "region": "Crater Lake",
+          "location": "Received automatically on completing the mission “A War We Can Win”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-sarahs-lab-notes-locations"
+        },
+        {
+          "id": "sarahs-lab-note-02",
+          "name": "Yeast",
+          "region": "Crater Lake",
+          "location": "Received automatically on completing the mission “I Know Things Are Strange”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-sarahs-lab-notes-locations"
+        },
+        {
+          "id": "sarahs-lab-note-03",
+          "name": "Silicate",
+          "region": "Crater Lake",
+          "location": "Received automatically on completing the mission “Afraid of a Little Competition?”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-sarahs-lab-notes-locations"
+        },
+        {
+          "id": "sarahs-lab-note-04",
+          "name": "Riding With Deacon",
+          "region": "Crater Lake",
+          "location": "Received automatically on completing the mission “You Couldn’t Stop Shaking”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-sarahs-lab-notes-locations"
+        },
+        {
+          "id": "sarahs-lab-note-05",
+          "name": "Cloverdale Virus",
+          "region": "Crater Lake",
+          "location": "Received automatically on completing the mission “We Couldn’t Take the Risk”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-sarahs-lab-notes-locations"
+        },
+        {
+          "id": "sarahs-lab-note-06",
+          "name": "Teensy Tabby",
+          "region": "Crater Lake",
+          "location": "Received automatically after the mission “This Could Be It”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-sarahs-lab-notes-locations"
+        }
+      ]
     },
     "radio_free_oregon": {
       "quest_name": "Radio Free Oregon",
       "region": "Story",
       "description": "All 20 Radio Free Oregon broadcasts, collected naturally as you progress.",
       "total": 20,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 20 broadcasts, in in-game menu order; all are automatic story or Ambush Camp rewards.",
+      "items": [
+        {
+          "id": "radio-free-oregon-01",
+          "name": "Nero Death Camps",
+          "region": "Story",
+          "location": "After the mission “What Did You Do?”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-02",
+          "name": "It’s All a Lie",
+          "region": "Story",
+          "location": "After the mission “I’m Good With That”, or after clearing the Pat Jens Lakes Infestation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-03",
+          "name": "My Cold, Dead Hands",
+          "region": "Story",
+          "location": "After the mission “I’m Good With That”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-04",
+          "name": "Numb the People",
+          "region": "Story",
+          "location": "As you approach the mission “Drinking Himself to Death”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-05",
+          "name": "Home of the Free",
+          "region": "Story",
+          "location": "First broadcast after completing the mission “No Starving Patriot”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-06",
+          "name": "The Dead Can’t Speak",
+          "region": "Story",
+          "location": "After the mission “Out of Nowhere”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-07",
+          "name": "The Just Shall Not Starve",
+          "region": "Story",
+          "location": "After the mission “I Got Work to Do”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-08",
+          "name": "Bunker Down",
+          "region": "Story",
+          "location": "Clear the third Ambush Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-09",
+          "name": "Animals Don’t Watch the Sky",
+          "region": "Story",
+          "location": "After the mission “It’s a Rifle, Not a Gun”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-10",
+          "name": "Global Conspiracy",
+          "region": "Story",
+          "location": "After the mission “We Couldn’t Take the Risk”; also do “Just Checking In” if needed.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-11",
+          "name": "The Federal Ark",
+          "region": "Story",
+          "location": "After the mission “We Will Take Back This Land”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-12",
+          "name": "The Black Helicopters",
+          "region": "Story",
+          "location": "After the mission “They’re Not Sleeping”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-13",
+          "name": "They’re Coming for Us",
+          "region": "Story",
+          "location": "After the mission “I Need Your Help”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-14",
+          "name": "The Advanced Guard",
+          "region": "Story",
+          "location": "After the mission “You Twisted My Arm”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-15",
+          "name": "Built to Last",
+          "region": "Story",
+          "location": "After the mission “Drugged Outta His Mind”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-16",
+          "name": "Traitors Shall Hang",
+          "region": "Story",
+          "location": "Received automatically after the mission “What It Takes to Survive”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-17",
+          "name": "Cleanse Our Minds",
+          "region": "Story",
+          "location": "After the mission “Time for Some Payback”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-18",
+          "name": "The Earth is Ours",
+          "region": "Story",
+          "location": "After the mission “They’re Not Sleeping”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-19",
+          "name": "Property Rights",
+          "region": "Story",
+          "location": "After the mission “Searching for Something”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        },
+        {
+          "id": "radio-free-oregon-20",
+          "name": "We Are Watching",
+          "region": "Story",
+          "location": "After the mission “There’s Nothing You Can Do”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-radio-free-oregon-collectible-locations"
+        }
+      ]
     },
     "colonel_garret_speeches": {
       "quest_name": "Colonel Garret's Speeches",
       "region": "Story",
       "description": "All 6 of Colonel Garret's speeches, collected naturally as you progress.",
       "total": 6,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 6 speeches at Wizard Island; attend each one when the radio call comes, and you can skip after it starts.",
+      "items": [
+        {
+          "id": "colonel-garret-speech-01",
+          "name": "Welcome",
+          "region": "Crater Lake",
+          "location": "The first speech at the spot where Deacon is sworn in, usually after “I Know Things Are Strange”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-colonel-garrets-speeches-locations"
+        },
+        {
+          "id": "colonel-garret-speech-02",
+          "name": "The Ark",
+          "region": "Crater Lake",
+          "location": "The second speech, usually after the mission “Afraid of a Little Competition”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-colonel-garrets-speeches-locations"
+        },
+        {
+          "id": "colonel-garret-speech-03",
+          "name": "The War Against the Freaks",
+          "region": "Crater Lake",
+          "location": "The third speech, usually after the mission “You Couldn’t Stop Shaking”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-colonel-garrets-speeches-locations"
+        },
+        {
+          "id": "colonel-garret-speech-04",
+          "name": "Mourning Doc Jiminez",
+          "region": "Crater Lake",
+          "location": "The fourth speech, after the mission “This One’s on Me”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-colonel-garrets-speeches-locations"
+        },
+        {
+          "id": "colonel-garret-speech-05",
+          "name": "Sealing the Ark",
+          "region": "Crater Lake",
+          "location": "The fifth speech, usually after the mission “You Alone I Have Seen”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-colonel-garrets-speeches-locations"
+        },
+        {
+          "id": "colonel-garret-speech-06",
+          "name": "Holy War",
+          "region": "Crater Lake",
+          "location": "The Colonel’s final speech, part of the main story during “Shadow of Death”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-colonel-garrets-speeches-locations"
+        }
+      ]
     },
     "rip_sermons": {
       "quest_name": "R.I.P. Sermons",
       "region": "Iron Butte",
       "description": "All 13 R.I.P. sermons, collected by disabling the Ripper loudspeakers in Iron Butte.",
       "total": 13,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 13 Ripper loudspeakers, numbered like the in-game Collectibles menu; cut each one down to collect the sermon.",
+      "items": [
+        {
+          "id": "rip-sermon-01",
+          "name": "Fear the Rising",
+          "region": "Iron Butte",
+          "location": "In the north-east corner of Iron Butte near the crashed plane visible on the map, just east of the path by the crash site.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-02",
+          "name": "Don’t Run",
+          "region": "Belknap",
+          "location": "In the eastern mountains east of Crazy Willie’s gas station and directly west of Little Bear Lake NERO Checkpoint.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-03",
+          "name": "Pain is a Gift",
+          "region": "Cascade",
+          "location": "From Cascade Radio Tower Ambush Camp, follow the main road north; the speaker is shortly ahead on the right side of the road.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-04",
+          "name": "Set You Free",
+          "region": "Iron Butte",
+          "location": "On the north-south road east of Sarah’s old lab: as it comes north out of the mountain and starts to curve around the campus, check the right side of the road.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-05",
+          "name": "Destroy Your Ego",
+          "region": "Iron Butte",
+          "location": "On the cliff overlooking Rogue Tunnel NERO Checkpoint from the south.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-06",
+          "name": "Sacrifice for Freedom",
+          "region": "Iron Butte",
+          "location": "Directly north of the gas station near Rogue Tunnel, on the hill where the paths meet.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-07",
+          "name": "One Mind",
+          "region": "Iron Butte",
+          "location": "Among the vehicles at the south end of Iron Butte Pass NERO Checkpoint.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-08",
+          "name": "Founder’s Tale",
+          "region": "Iron Butte",
+          "location": "Just off the path at the intersection south of Wagon Road Ambush Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-09",
+          "name": "The Ultimate Goal",
+          "region": "Iron Butte",
+          "location": "At the depot south-east of the large lake; just north of it is an intersection of paths by the water, and the speaker is just up the hill.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-10",
+          "name": "Rest in Peace",
+          "region": "Iron Butte",
+          "location": "In the north-east pass that connects Iron Butte to Lost Lake, in the mountains overlooking the pass just north of the path.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-11",
+          "name": "The Free",
+          "region": "Iron Butte",
+          "location": "At Redwood RV Park Ambush Camp in the south-west corner of the region, in the north-west corner of the camp by the dried-up river.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-12",
+          "name": "The Rising is Coming",
+          "region": "Iron Butte",
+          "location": "At the gas station west of Rogue Tunnel, just outside the station on the east side.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        },
+        {
+          "id": "rip-sermon-13",
+          "name": "Join or Die",
+          "region": "Iron Butte",
+          "location": "The main road from the western mountains passes north of Carlos’s lodge; at its far west end, on the hill next to where the road ends.",
+          "guide": "https://www.powerpyx.com/days-gone-all-rip-sermon-locations"
+        }
+      ]
     },
     "tourism_collectibles": {
       "quest_name": "Tourism Collectibles",
       "region": "All regions",
       "description": "All 28 tourism collectibles: brochures, menus, postcards and posters.",
       "total": 28,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 28 tourism collectibles, numbered the same as the in-game Collectibles menu; #11 is automatic during the Sherman’s Camp story mission.",
+      "items": [
+        {
+          "id": "tourism-01",
+          "name": "Old Pioneer Cemetery Brochure",
+          "region": "Cascade",
+          "location": "At the Old Pioneer Cemetery, go through the front gate past the Ogden statue, turn left and check the wall behind the open gate.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-02",
+          "name": "Hungry Jim’s Menu",
+          "region": "Belknap",
+          "location": "On a table in Hungry Jim’s restaurant next to the broken bridge on the west side.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-03",
+          "name": "Marion Forks Bumper Stickers",
+          "region": "Belknap",
+          "location": "On the desk in the office of the blue-roofed bookstore at the west end of Marion Forks.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-04",
+          "name": "Marion Forks Postcards",
+          "region": "Belknap",
+          "location": "On a coffee table inside the blue-roofed bookstore at the west end of Marion Forks.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-05",
+          "name": "The Benefits of Bear Creek Hot Springs",
+          "region": "Belknap",
+          "location": "At Bear Creek Hot Springs Ambush Camp, on the checkout counter in the shop.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-06",
+          "name": "Salome Hot Springs Guestbook",
+          "region": "Belknap",
+          "location": "In the Salome Hot Springs lodge, west of Hot Springs camp; check the guestbook table in the main room.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-07",
+          "name": "Bears? Where?! Black Bear Awareness Poster",
+          "region": "Belknap",
+          "location": "On the exterior wall of the public restroom.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-08",
+          "name": "Belknap Fire Season Warning Sign",
+          "region": "Belknap",
+          "location": "From the northern tip of the central mountain, follow the path north and keep right past the fork; the sign stands on the left with a temperature gauge.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-09",
+          "name": "Seeking Gorgeous Man",
+          "region": "Belknap",
+          "location": "On the office desk inside Crazy Willie’s garage; can be collected during “You Got a Death Wish”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-10",
+          "name": "Frontier Motel Brochures",
+          "region": "Belknap",
+          "location": "In the western building of the large motel, on a chair in the reception area.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-11",
+          "name": "Sherman’s Camp Brochure",
+          "region": "Lost Lake",
+          "location": "Given by Addy at the start of the mission “Sherman’s Camp Is Crawling”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-12",
+          "name": "Meet the Campfire Cadets",
+          "region": "Lost Lake",
+          "location": "Inside Pioneer Camp, on the table underneath the stairs.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-13",
+          "name": "Sherman’s Camp Farmer’s Market Poster",
+          "region": "Lost Lake",
+          "location": "From Sherman’s Camp, follow the main road north to the end; at the house and barn on the left, check the wall in the middle of the house on the first floor.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-14",
+          "name": "Rogue Camp Whiskey Menu",
+          "region": "Lost Lake",
+          "location": "On a table in the restaurant on the south-west side of Rogue Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-15",
+          "name": "Preserving the Beauty of Crater Lake Poster",
+          "region": "Crater Lake",
+          "location": "On the sales counter of the clothing and souvenir shop at the visitors centre south-east of Wizard Island.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-16",
+          "name": "Crater Lake Postcards",
+          "region": "Crater Lake",
+          "location": "On a table in the restaurant part of the visitors centre south-east of Wizard Island.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-17",
+          "name": "Fishing at Diamond Lake Village",
+          "region": "Crater Lake",
+          "location": "On the small shack on the pier at Diamond Lake Camp, posted on one of the support beams.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-18",
+          "name": "Chemult Suds-Fest",
+          "region": "Highway 97",
+          "location": "Inside the Big Mountain Travel Center in Chemult Station, posted on the south-east wall.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-19",
+          "name": "Balloons Over Chemult",
+          "region": "Highway 97",
+          "location": "At Chemult Station, next to the train platform ramp, in the small blue building; check the corkboard inside.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-20",
+          "name": "Take Out & Tunes",
+          "region": "Highway 97",
+          "location": "Posted on the office wall in the garage at Chemult Station.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-21",
+          "name": "Pet Parade",
+          "region": "Highway 97",
+          "location": "Next to the pizzeria at Chemult Station, in the small “Ranch and Feed” shop, on the corkboard by the sales counter.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-22",
+          "name": "Chemult Community College Green Week Poster",
+          "region": "Highway 97",
+          "location": "At Chemult Community College, in the first joined buildings at the front; the poster is on the wall by a door in the east building.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-23",
+          "name": "Chemult Ski Resort Brochure",
+          "region": "Highway 97",
+          "location": "At the ski resort in the north-east of the region: enter through the back doors of the main lodge and check the tourist shop counter.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-24",
+          "name": "Klamath Marsh Wetlands Preservation Flyer",
+          "region": "Highway 97",
+          "location": "In Klamath Marsh, south-west of Bare Bay Ambush Camp and south of Highway 97; pinned to a notice board next to a picnic table.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-25",
+          "name": "Iron Butte Ranch Masters Tournament",
+          "region": "Iron Butte",
+          "location": "On the counter of the Iron Butte gas station.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-26",
+          "name": "Adam Finch Stout Label",
+          "region": "Lost Lake",
+          "location": "In the large house south of Iron Mike’s Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-27",
+          "name": "Snowbrush Ranch Alpaca Farm",
+          "region": "Iron Butte",
+          "location": "In the living room of the farmhouse north-east of the Iron Butte gas station, north of Rogue Tunnel.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        },
+        {
+          "id": "tourism-28",
+          "name": "Classified Virus Research",
+          "region": "Iron Butte",
+          "location": "In the office south of the main Cloverdale laboratory section, during or after “Expect the Worst”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-tourism-collectible-locations"
+        }
+      ]
     },
     "historical_markers": {
       "quest_name": "Historical Markers",
@@ -125,49 +1185,307 @@
       "total": 43,
       "items_note": "All 43 markers itemized. Conquering Ambush Camps reveals nearby markers on the map; marker #1 is bugged for some players.",
       "items": [
-        {"id": "historical-marker-01", "name": "Peter Skene Ogden - “Fur Trade Warrior”", "region": "Cascade", "location": "Statue at the entrance of the Old Pioneer Cemetery.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-02", "name": "Grotto Caves - “The Buried Caves”", "region": "Cascade", "location": "At the Grotto Caves in the north-east, on the left side of the ramp leading up to them.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-03", "name": "Caldera Reservoir - “Bombs in the River”", "region": "Cascade", "location": "On a bulletin board on the north side of the old hydroelectric dam at the Caldera Reservoir.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-04", "name": "Rainbow Falls - “Path of the Spirits”", "region": "Cascade", "location": "At Rainbow Falls, east of the Jefferson Rail Tunnel ambush camp; on a rock by the lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-05", "name": "Peaceful Lake - “Battle on the Misty Lake”", "region": "Cascade", "location": "On a boulder overlooking the lake south of Copeland’s Camp, past the big smoldering bonfire.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-06", "name": "Teller Cabin - “The Horror House”", "region": "Cascade", "location": "On the boulder next to the half-finished house about 150 m north of Copeland’s Camp.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-07", "name": "Belknap Crater - “Belknap’s Volcano”", "region": "Belknap", "location": "On the hill between Belknap’s two petrol stations.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-08", "name": "Salome Hot Springs - “The Salt Springs”", "region": "Belknap", "location": "At the big lodge building at Salome Hot Springs.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-09", "name": "Belknap Caves - “The Lava River Caves”", "region": "Belknap", "location": "In the Belknap Caves.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-10", "name": "McKenzie Pass - “Robber’s Pass”", "region": "Belknap", "location": "Along McKenzie Pass.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-11", "name": "Indigenous Petroglyphs - “Stories in Stone”", "region": "Belknap", "location": "At the Indigenous Petroglyphs by Shadow Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-12", "name": "Memorial of the Unknown Mailman - “Pioneer Mailman”", "region": "Belknap", "location": "At the John Craig Memorial.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-13", "name": "Three Fingered Jack Viewpoint - “Old Hot Fingers”", "region": "Belknap", "location": "At the Three Fingered Jack Viewpoint; in the cemetery, on a large memorial of an angel slumped over a pedestal.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-14", "name": "The Lava Arch - “Lava River Cave”", "region": "Belknap", "location": "At the Lava Arch.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-15", "name": "Berley Lake - “The Moon Country”", "region": "Lost Lake", "location": "At Berley Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-16", "name": "Moon Trees - “Grown from Outer Space”", "region": "Lost Lake", "location": "At Iron Mike’s Camp.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-17", "name": "Metolius Lava Cave - “Distillery Cave”", "region": "Lost Lake", "location": "At the Metolius Lava Cave.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-18", "name": "Architectural Memorial - “The Community Builder”", "region": "Lost Lake", "location": "At Sherman’s Camp.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-19", "name": "Booker-Hicks Logging Camp - “The Wandering Timber Town”", "region": "Crater Lake", "location": "At Booker-Hicks Logging Camp.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-20", "name": "Camp Pioneer - “The Grand Campsite”", "region": "Lost Lake", "location": "At Camp Pioneer.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-21", "name": "Lost Cabin Mine - “The Goldmine”", "region": "Crater Lake", "location": "At the Lost Cabin Mine.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-22", "name": "Crater Lake - “The Volcanic Lake”", "region": "Crater Lake", "location": "At the Crater Lake Visitor Centre.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-23", "name": "Crater Lake - “The Native American Legend”", "region": "Crater Lake", "location": "At a viewpoint east of Wizard Island, along the rim of Crater Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-24", "name": "Outlaw Memorial - “The Oregon Legend”", "region": "Belknap", "location": "Outside the main entrance of the hotel in Marion Forks, opposite the church.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-25", "name": "Captain Jack - “The Modoc Warrior”", "region": "Belknap", "location": "At Belknap Crater between Belknap’s two petrol stations.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-26", "name": "The 45th Parallel - “The Halfway Point”", "region": "Lost Lake", "location": "On a stone at the roadside near Ripplebrook.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-27", "name": "Crater Lake - “The Old Man of the Lake”", "region": "Crater Lake", "location": "North-east of Wizard Island, near the rim of Crater Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-28", "name": "Mazama Village - “The New Deal Projects”", "region": "Crater Lake", "location": "At Mazama Village, at a cave entrance north of the Spruce Lake NERO Checkpoint.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-29", "name": "Mazama Falls - “The Silent Falls”", "region": "Crater Lake", "location": "Near Mazama Falls.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-30", "name": "The Phantom Ship - “The Ghost on the Water”", "region": "Crater Lake", "location": "Near the Phantom Ship on Crater Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-31", "name": "Camp Adair - “The War Games”", "region": "Crater Lake", "location": "Near Cloudcap Overlook.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-32", "name": "Gentleman Bandit Memorial - “Poetic Justice”", "region": "Highway 97", "location": "Near Chemult Community College in the Highway 97 corridor.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-33", "name": "Bill “The Grey Fox” Miner - “Oregon’s Worst Bandit”", "region": "Highway 97", "location": "In Chemult.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-34", "name": "The Stagecoach Legend - “Rushing for Gold”", "region": "Highway 97", "location": "In Chemult.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-35", "name": "Japanese Balloon Bomb - “The Casualties of War”", "region": "Highway 97", "location": "Near McLoughlin Farm.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-36", "name": "Margaret Alice Miller - “The Guardian Angel”", "region": "Cascade", "location": "In the Old Pioneer Cemetery.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-37", "name": "Devil’s Lake - “View of the Cascades”", "region": "Iron Butte", "location": "Overlooking Devil’s Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-38", "name": "Waldo Lake - “The Oregon Conservationist”", "region": "Iron Butte", "location": "At Waldo Lake.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-39", "name": "Snowbrush Ranch - “The First Alpaca Farm”", "region": "Iron Butte", "location": "At Snowbrush Ranch.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-40", "name": "Iron Butte Ranch - “The Summer Marsh”", "region": "Iron Butte", "location": "At Iron Butte Ranch.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-41", "name": "Iron Butte - “The Iron Mountain”", "region": "Iron Butte", "location": "At Black Mountain Ridge.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-42", "name": "Lucky Lad Mine - “The Gold Rush Mine”", "region": "Lost Lake", "location": "At the Lucky Lad Mine.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"},
-        {"id": "historical-marker-43", "name": "Iron Butte Meteorite - “Gift from the Sky”", "region": "Iron Butte", "location": "Near Sugarpine Butte.", "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"}
+        {
+          "id": "historical-marker-01",
+          "name": "Peter Skene Ogden - “Fur Trade Warrior”",
+          "region": "Cascade",
+          "location": "Statue at the entrance of the Old Pioneer Cemetery.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-02",
+          "name": "Grotto Caves - “The Buried Caves”",
+          "region": "Cascade",
+          "location": "At the Grotto Caves in the north-east, on the left side of the ramp leading up to them.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-03",
+          "name": "Caldera Reservoir - “Bombs in the River”",
+          "region": "Cascade",
+          "location": "On a bulletin board on the north side of the old hydroelectric dam at the Caldera Reservoir.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-04",
+          "name": "Rainbow Falls - “Path of the Spirits”",
+          "region": "Cascade",
+          "location": "At Rainbow Falls, east of the Jefferson Rail Tunnel ambush camp; on a rock by the lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-05",
+          "name": "Peaceful Lake - “Battle on the Misty Lake”",
+          "region": "Cascade",
+          "location": "On a boulder overlooking the lake south of Copeland’s Camp, past the big smoldering bonfire.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-06",
+          "name": "Teller Cabin - “The Horror House”",
+          "region": "Cascade",
+          "location": "On the boulder next to the half-finished house about 150 m north of Copeland’s Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-07",
+          "name": "Belknap Crater - “Belknap’s Volcano”",
+          "region": "Belknap",
+          "location": "On the hill between Belknap’s two petrol stations.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-08",
+          "name": "Salome Hot Springs - “The Salt Springs”",
+          "region": "Belknap",
+          "location": "At the big lodge building at Salome Hot Springs.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-09",
+          "name": "Belknap Caves - “The Lava River Caves”",
+          "region": "Belknap",
+          "location": "In the Belknap Caves.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-10",
+          "name": "McKenzie Pass - “Robber’s Pass”",
+          "region": "Belknap",
+          "location": "Along McKenzie Pass.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-11",
+          "name": "Indigenous Petroglyphs - “Stories in Stone”",
+          "region": "Belknap",
+          "location": "At the Indigenous Petroglyphs by Shadow Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-12",
+          "name": "Memorial of the Unknown Mailman - “Pioneer Mailman”",
+          "region": "Belknap",
+          "location": "At the John Craig Memorial.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-13",
+          "name": "Three Fingered Jack Viewpoint - “Old Hot Fingers”",
+          "region": "Belknap",
+          "location": "At the Three Fingered Jack Viewpoint; in the cemetery, on a large memorial of an angel slumped over a pedestal.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-14",
+          "name": "The Lava Arch - “Lava River Cave”",
+          "region": "Belknap",
+          "location": "At the Lava Arch.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-15",
+          "name": "Berley Lake - “The Moon Country”",
+          "region": "Lost Lake",
+          "location": "At Berley Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-16",
+          "name": "Moon Trees - “Grown from Outer Space”",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-17",
+          "name": "Metolius Lava Cave - “Distillery Cave”",
+          "region": "Lost Lake",
+          "location": "At the Metolius Lava Cave.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-18",
+          "name": "Architectural Memorial - “The Community Builder”",
+          "region": "Lost Lake",
+          "location": "At Sherman’s Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-19",
+          "name": "Booker-Hicks Logging Camp - “The Wandering Timber Town”",
+          "region": "Crater Lake",
+          "location": "At Booker-Hicks Logging Camp.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-20",
+          "name": "Camp Pioneer - “The Grand Campsite”",
+          "region": "Lost Lake",
+          "location": "At Camp Pioneer.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-21",
+          "name": "Lost Cabin Mine - “The Goldmine”",
+          "region": "Crater Lake",
+          "location": "At the Lost Cabin Mine.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-22",
+          "name": "Crater Lake - “The Volcanic Lake”",
+          "region": "Crater Lake",
+          "location": "At the Crater Lake Visitor Centre.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-23",
+          "name": "Crater Lake - “The Native American Legend”",
+          "region": "Crater Lake",
+          "location": "At a viewpoint east of Wizard Island, along the rim of Crater Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-24",
+          "name": "Outlaw Memorial - “The Oregon Legend”",
+          "region": "Belknap",
+          "location": "Outside the main entrance of the hotel in Marion Forks, opposite the church.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-25",
+          "name": "Captain Jack - “The Modoc Warrior”",
+          "region": "Belknap",
+          "location": "At Belknap Crater between Belknap’s two petrol stations.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-26",
+          "name": "The 45th Parallel - “The Halfway Point”",
+          "region": "Lost Lake",
+          "location": "On a stone at the roadside near Ripplebrook.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-27",
+          "name": "Crater Lake - “The Old Man of the Lake”",
+          "region": "Crater Lake",
+          "location": "North-east of Wizard Island, near the rim of Crater Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-28",
+          "name": "Mazama Village - “The New Deal Projects”",
+          "region": "Crater Lake",
+          "location": "At Mazama Village, at a cave entrance north of the Spruce Lake NERO Checkpoint.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-29",
+          "name": "Mazama Falls - “The Silent Falls”",
+          "region": "Crater Lake",
+          "location": "Near Mazama Falls.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-30",
+          "name": "The Phantom Ship - “The Ghost on the Water”",
+          "region": "Crater Lake",
+          "location": "Near the Phantom Ship on Crater Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-31",
+          "name": "Camp Adair - “The War Games”",
+          "region": "Crater Lake",
+          "location": "Near Cloudcap Overlook.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-32",
+          "name": "Gentleman Bandit Memorial - “Poetic Justice”",
+          "region": "Highway 97",
+          "location": "Near Chemult Community College in the Highway 97 corridor.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-33",
+          "name": "Bill “The Grey Fox” Miner - “Oregon’s Worst Bandit”",
+          "region": "Highway 97",
+          "location": "In Chemult.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-34",
+          "name": "The Stagecoach Legend - “Rushing for Gold”",
+          "region": "Highway 97",
+          "location": "In Chemult.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-35",
+          "name": "Japanese Balloon Bomb - “The Casualties of War”",
+          "region": "Highway 97",
+          "location": "Near McLoughlin Farm.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-36",
+          "name": "Margaret Alice Miller - “The Guardian Angel”",
+          "region": "Cascade",
+          "location": "In the Old Pioneer Cemetery.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-37",
+          "name": "Devil’s Lake - “View of the Cascades”",
+          "region": "Iron Butte",
+          "location": "Overlooking Devil’s Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-38",
+          "name": "Waldo Lake - “The Oregon Conservationist”",
+          "region": "Iron Butte",
+          "location": "At Waldo Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-39",
+          "name": "Snowbrush Ranch - “The First Alpaca Farm”",
+          "region": "Iron Butte",
+          "location": "At Snowbrush Ranch.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-40",
+          "name": "Iron Butte Ranch - “The Summer Marsh”",
+          "region": "Iron Butte",
+          "location": "At Iron Butte Ranch.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-41",
+          "name": "Iron Butte - “The Iron Mountain”",
+          "region": "Iron Butte",
+          "location": "At Black Mountain Ridge.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-42",
+          "name": "Lucky Lad Mine - “The Gold Rush Mine”",
+          "region": "Lost Lake",
+          "location": "At the Lucky Lad Mine.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        },
+        {
+          "id": "historical-marker-43",
+          "name": "Iron Butte Meteorite - “Gift from the Sky”",
+          "region": "Iron Butte",
+          "location": "Near Sugarpine Butte.",
+          "guide": "https://www.powerpyx.com/days-gone-all-historical-marker-locations"
+        }
       ]
     },
     "herbology": {
@@ -175,24 +1493,384 @@
       "region": "All regions",
       "description": "All 33 herbology plants.",
       "total": 33,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 33 plants, numbered like the in-game Herbology menu; most grow in several regions, and the linked map marks one confirmed spawn for each.",
+      "items": [
+        {
+          "id": "herbology-01",
+          "name": "Bearberry",
+          "region": "Lost Lake",
+          "location": "Common in Lost Lake; one confirmed spawn is in the wild near the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-02",
+          "name": "Black Currant",
+          "region": "Cascade",
+          "location": "Common in Cascade; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-03",
+          "name": "Bristly Manzanita",
+          "region": "Belknap and Cascade",
+          "location": "Found in the wild in both Belknap and Cascade.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-04",
+          "name": "Bunchberry",
+          "region": "Crater Lake",
+          "location": "Common in Crater Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-05",
+          "name": "Cloudberry",
+          "region": "Lost Lake",
+          "location": "Common in Lost Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-06",
+          "name": "Crowberry",
+          "region": "Belknap",
+          "location": "Common in Belknap; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-07",
+          "name": "Desert Hackberry",
+          "region": "Belknap",
+          "location": "Common in Belknap; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-08",
+          "name": "Golden Currant",
+          "region": "Iron Butte",
+          "location": "Common in Iron Butte; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-09",
+          "name": "Salmon Berry",
+          "region": "Cascade",
+          "location": "Common in Cascade; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-10",
+          "name": "Agoseris",
+          "region": "Belknap",
+          "location": "Common in Belknap; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-11",
+          "name": "Arrowhead",
+          "region": "Cascade and Lost Lake",
+          "location": "Found in the wild in Cascade and Lost Lake, usually near water.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-12",
+          "name": "Beargrass",
+          "region": "Iron Butte",
+          "location": "Common in Iron Butte; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-13",
+          "name": "Bistort",
+          "region": "Crater Lake",
+          "location": "Common in Crater Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-14",
+          "name": "Bitterroot",
+          "region": "Belknap",
+          "location": "Common in Belknap; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-15",
+          "name": "Blue Camas",
+          "region": "Lost Lake",
+          "location": "Common in Lost Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-16",
+          "name": "Bulrush",
+          "region": "Lost Lake",
+          "location": "Common in Lost Lake; look in the wet, marshy ground around the region’s lakes and rivers.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-17",
+          "name": "Coltsfoot",
+          "region": "Lost Lake",
+          "location": "Common in Lost Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-18",
+          "name": "Indian Pipe",
+          "region": "Iron Butte",
+          "location": "Common in Iron Butte; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-19",
+          "name": "Mayweed",
+          "region": "Belknap and Lost Lake",
+          "location": "Found in the wild in both Belknap and Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-20",
+          "name": "Mountain Sorrel",
+          "region": "Crater Lake",
+          "location": "Common in Crater Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-21",
+          "name": "Silverweed",
+          "region": "Crater Lake",
+          "location": "Common in Crater Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-22",
+          "name": "Stonecrop",
+          "region": "Belknap",
+          "location": "Common in Belknap; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-23",
+          "name": "Wild Bergamot",
+          "region": "Cascade",
+          "location": "Common in Cascade; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-24",
+          "name": "Wood Lily",
+          "region": "Cascade",
+          "location": "Common in Cascade; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-25",
+          "name": "Lavender",
+          "region": "Iron Butte",
+          "location": "Found in the wild in Iron Butte; it only starts spawning after the mission “I’ve Pulled Weeds Before”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-26",
+          "name": "Golden Chanterelle",
+          "region": "Crater Lake",
+          "location": "Common in Crater Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-27",
+          "name": "Horn of Plenty",
+          "region": "Cascade",
+          "location": "Common in Cascade; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-28",
+          "name": "Ink Cap",
+          "region": "Belknap",
+          "location": "Common in Belknap; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-29",
+          "name": "King Bolete",
+          "region": "Cascade",
+          "location": "Common in Cascade; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-30",
+          "name": "Larch Bolete",
+          "region": "Iron Butte",
+          "location": "Common in Iron Butte; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-31",
+          "name": "Mica Cap",
+          "region": "Lost Lake",
+          "location": "Common in Lost Lake; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-32",
+          "name": "Scaly Hedgehog",
+          "region": "Iron Butte",
+          "location": "Common in Iron Butte; one confirmed spawn is in the wild around the region’s roads and clearings.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        },
+        {
+          "id": "herbology-33",
+          "name": "Water Hemlock",
+          "region": "Highway 97",
+          "location": "Common in Highway 97; it only starts spawning after the mission “I’ve Got a Plan”.",
+          "guide": "https://www.powerpyx.com/days-gone-all-herbology-plant-locations"
+        }
+      ]
     },
     "camp_guitarists": {
       "quest_name": "Camp Guitarists",
       "region": "Camps",
       "description": "All 6 camp guitarists.",
       "total": 6,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "All 6 songs play at the Iron Mike’s gazebo between 7pm and 10pm, one per evening and in menu order.",
+      "items": [
+        {
+          "id": "camp-guitarist-01",
+          "name": "Yesterday",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s camp in the gazebo behind the bounties vendor, between 7pm and 10pm; song 1 in the rotation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-camp-guitarist-locations"
+        },
+        {
+          "id": "camp-guitarist-02",
+          "name": "Mirrors",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s camp in the gazebo behind the bounties vendor, between 7pm and 10pm; song 2 in the rotation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-camp-guitarist-locations"
+        },
+        {
+          "id": "camp-guitarist-03",
+          "name": "Our Lies",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s camp in the gazebo behind the bounties vendor, between 7pm and 10pm; song 3 in the rotation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-camp-guitarist-locations"
+        },
+        {
+          "id": "camp-guitarist-04",
+          "name": "Perfect",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s camp in the gazebo behind the bounties vendor, between 7pm and 10pm; song 4 in the rotation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-camp-guitarist-locations"
+        },
+        {
+          "id": "camp-guitarist-05",
+          "name": "She’s My Drug",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s camp in the gazebo behind the bounties vendor, between 7pm and 10pm; song 5 in the rotation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-camp-guitarist-locations"
+        },
+        {
+          "id": "camp-guitarist-06",
+          "name": "Sun Won’t Shine",
+          "region": "Lost Lake",
+          "location": "At Iron Mike’s camp in the gazebo behind the bounties vendor, between 7pm and 10pm; song 6 in the rotation.",
+          "guide": "https://www.powerpyx.com/days-gone-all-camp-guitarist-locations"
+        }
+      ]
     },
     "anarchist_cairns": {
       "quest_name": "Anarchist Cairns",
       "region": "All regions",
       "description": "All 12 anarchist cairns.",
       "total": 12,
-      "items_note": "Per-item spots are not listed yet.",
-      "items": []
+      "items_note": "The 12 cairns needed for Go Kick Rocks, numbered using the published guide’s Belknap then Lost Lake order.",
+      "items": [
+        {
+          "id": "anarchist-cairn-01",
+          "name": "Anarchist Cairn #1",
+          "region": "Belknap",
+          "location": "At a lake in Belknap, on a cliff or rock overlooking the water.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-02",
+          "name": "Anarchist Cairn #2",
+          "region": "Belknap",
+          "location": "Across a cliff jump that needs the bike’s Nitrous upgrade; the cairn is on the far side.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-03",
+          "name": "Anarchist Cairn #3",
+          "region": "Belknap",
+          "location": "On top of a cliff beside the road.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-04",
+          "name": "Anarchist Cairn #4",
+          "region": "Belknap",
+          "location": "Under a bridge next to the river.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-05",
+          "name": "Anarchist Cairn #5",
+          "region": "Belknap",
+          "location": "On top of a mountain in the region.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-06",
+          "name": "Anarchist Cairn #6",
+          "region": "Belknap",
+          "location": "Under a rock arch.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-07",
+          "name": "Anarchist Cairn #7",
+          "region": "Belknap",
+          "location": "At a small cliff.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-08",
+          "name": "Anarchist Cairn #8",
+          "region": "Lost Lake",
+          "location": "On top of a cliff in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-09",
+          "name": "Anarchist Cairn #9",
+          "region": "Lost Lake",
+          "location": "Near a river in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-10",
+          "name": "Anarchist Cairn #10",
+          "region": "Lost Lake",
+          "location": "At the bottom of a waterfall.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-11",
+          "name": "Anarchist Cairn #11",
+          "region": "Lost Lake",
+          "location": "At a small cliff in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        },
+        {
+          "id": "anarchist-cairn-12",
+          "name": "Anarchist Cairn #12",
+          "region": "Lost Lake",
+          "location": "At a big lake in Lost Lake.",
+          "guide": "https://www.powerpyx.com/days-gone-anarchist-cairn-locations"
+        }
+      ]
     }
   }
 }
