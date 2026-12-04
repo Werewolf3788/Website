@@ -1,0 +1,36 @@
+{
+  "gameId": "mines",
+  "game": "Minefield: Sweep Team",
+  "note": "Hand-built set for the site's own browser minesweeper (games/mobile/mines.html). There is no PlayStation list: the trophies and these collectibles are the game's own awards, written by games/mobile/js/game-ledger.js.",
+  "tips": [
+    "The first tap is always safe, so start in a corner and work the numbers outward.",
+    "Long-press (or right-click) to flag; a flag you take back is no longer a mistake.",
+    "Every supply crate pays a drone scan, so grab the crates early.",
+    "A scan clears a 3x3 around the tapped square and flags the mines inside it.",
+    "Three stars needs the field cleared under the target time with no wrong flags.",
+    "Free play is the best place to farm coins; each difficulty keeps its own best time."
+  ],
+  "collectibles": {
+    "clean_sweeps": {
+      "quest_name": "Clean Sweeps",
+      "region": "Sweep Team",
+      "description": "Three stars on every operation: clear the field, beat the target time and finish with no wrong flags.",
+      "total": 12,
+      "items": [
+        { "id": "0", "name": "First Sweep", "region": "Operation 1", "location": "Clear First Sweep with a clean flag sheet and under target time" },
+        { "id": "1", "name": "Rubble Line", "region": "Operation 2", "location": "Clear Rubble Line with a clean flag sheet and under target time" },
+        { "id": "2", "name": "Night Watch", "region": "Operation 3", "location": "Clear Night Watch with a clean flag sheet and under target time" },
+        { "id": "3", "name": "Supply Drop", "region": "Operation 4", "location": "Clear Supply Drop with a clean flag sheet and under target time" },
+        { "id": "4", "name": "Cold Trail", "region": "Operation 5", "location": "Clear Cold Trail with a clean flag sheet and under target time" },
+        { "id": "5", "name": "Grid Lock", "region": "Operation 6", "location": "Clear Grid Lock with a clean flag sheet and under target time" },
+        { "id": "6", "name": "Blind Spot", "region": "Operation 7", "location": "Clear Blind Spot with a clean flag sheet and under target time" },
+        { "id": "7", "name": "Pressure Plate", "region": "Operation 8", "location": "Clear Pressure Plate with a clean flag sheet and under target time" },
+        { "id": "8", "name": "Deep Field", "region": "Operation 9", "location": "Clear Deep Field with a clean flag sheet and under target time" },
+        { "id": "9", "name": "Blackout Run", "region": "Operation 10", "location": "Clear Blackout Run with a clean flag sheet and under target time" },
+        { "id": "10", "name": "Last Signal", "region": "Operation 11", "location": "Clear Last Signal with a clean flag sheet and under target time" },
+        { "id": "11", "name": "The Crater", "region": "Operation 12", "location": "Clear The Crater with a clean flag sheet and under target time" }
+      ],
+      "items_note": "Each operation is collected at three stars; the game fills these in as you play."
+    }
+  }
+}
