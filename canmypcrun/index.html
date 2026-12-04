@@ -253,6 +253,7 @@ let GPUS = [], CPUS = [], GAMES = [], STEAM = {};
 let MINE = null;
 /* friends who saved a PC: [{ name, avatar, pcs:[specs] }], shown on the games their PC can play */
 let FRIENDS = [];
+let FRIEND_NOTE = "";   // why some friends have no icons: no saved PC yet, or their PCs couldn't be read
 const titleKey = (t) => String(t || "").toLowerCase().replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, "");
 const isMine = (g) => !!MINE && MINE.has(titleKey(g.name));
 
@@ -462,6 +463,7 @@ function render() {
   }
   tally.innerHTML = `<b>${counts.great}</b> run great · <b>${counts.playable}</b> playable · <b>${counts.no}</b> won't run <span style="opacity:.6">— out of ${GAMES.length} games</span>`
     + [s.gpu, s.cpu].filter(p => p && p.est).map(p => `<div class="sub">${esc(p.n.replace("Unlisted: ", ""))} isn't in our list yet, so its rating is an estimate.</div>`).join("")
+    + (FRIEND_NOTE ? `<div class="sub">${esc(FRIEND_NOTE)}</div>` : "")
     + (s.cpu ? "" : `<div class="sub">Processor not checked yet — pick it above for a full answer.</div>`)
     + (lib.total ? `<div class="sub">Your Steam library has ${MINE.size} games; ${lib.total} can be rated (the rest show as "No specs yet" under My Steam library): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
 
@@ -797,7 +799,7 @@ loadData().then(start).catch(err => {
   async function signedIn(user) {
     const mine = ++ticket;
     ref = null; pcs = []; $("pcTools").hidden = true;
-    if (MINE || FRIENDS.length) { MINE = null; FRIENDS = []; render(); }
+    if (MINE || FRIENDS.length || FRIEND_NOTE) { MINE = null; FRIENDS = []; FRIEND_NOTE = ""; render(); }
     if (!user || !user.email) return status("Sign in from the menu to save your PCs and see them on any device.");
     status("Loading your PCs…");
     try {
@@ -837,11 +839,16 @@ loadData().then(start).catch(err => {
         try {
           const list = clean((await fs.collection("user").doc(fc).collection("platform").doc("pc").get()).data());
           const pcs = list.map(pc => { const gpu = findGpu(pc.gpu); return { gpu, cpu: findCpu(pc.cpu), ram: Number(pc.ram) || 0, vram: Number(pc.vram) || (gpu ? gpu.v : 0), floor: !!pc.ramFloor }; }).filter(pc => pc.gpu);
-          return pcs.length ? { name: String(f.username || fc), avatar: /^https:\/\//.test(f.avatar_url || "") ? f.avatar_url : "", pcs } : null;
-        } catch (e) { return null; }
-      }))).filter(Boolean);
+          return { name: String(f.username || fc), avatar: /^https:\/\//.test(f.avatar_url || "") ? f.avatar_url : "", pcs };
+        } catch (e) { console.warn("friend PC", fc, e); return { name: String(f.username || fc), failed: true, pcs: [] }; }
+      })));
       if (mine !== ticket) return;
-      FRIENDS = out.sort((a, b) => a.name.localeCompare(b.name));
+      const none = out.filter(f => !f.failed && !f.pcs.length).map(f => f.name), failed = out.filter(f => f.failed).map(f => f.name);
+      FRIENDS = out.filter(f => f.pcs.length).sort((a, b) => a.name.localeCompare(b.name));
+      FRIEND_NOTE = !out.length ? "Add friends from the menu to see their icons on the games their PC can run."
+        : (FRIENDS.length + " of your " + out.length + " friends have saved a PC, so their icons show on games it can run."
+          + (none.length ? " Not saved yet: " + none.join(", ") + " (they need to press Save my PC here once)." : "")
+          + (failed.length ? " Couldn't read the PCs of: " + failed.join(", ") + "." : ""));
       render();
     } catch (e) { console.warn("friends' PCs", e); }
   }
