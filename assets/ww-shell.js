@@ -29,7 +29,6 @@
     // Tip link (StreamElements). One place to change it.
     const TIP_URL = 'https://streamelements.com/werewolf3788/tip';
     const MENU_CACHE_KEY = 'ww_menu_cache_v1';
-    const MENU_MAX_AGE_MS = 6 * 60 * 60 * 1000;
     // Public half of the Web Push key pair. The private half is the
     // VAPID_PRIVATE_KEY GitHub secret used by .github/workflows/send-push.yml
     const VAPID_PUBLIC_KEY = 'BImzeWS4nMqlBy1hSI2wO2h01QrcgFDTLgeIZgLlL2wLhuQjZv3hjiOH00NNfveG662KozG6s87gtfByPS7zgqA';
