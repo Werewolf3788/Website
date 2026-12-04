@@ -109,6 +109,10 @@
   .badge{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:4px 9px;border-radius:999px;white-space:nowrap}
   .badge.great{background:rgba(61,220,151,.14);color:var(--good);border:1px solid rgba(61,220,151,.35)}
   .badge.playable{background:rgba(246,196,83,.14);color:var(--ok);border:1px solid rgba(246,196,83,.35)}
+  .badge.unknown{background:rgba(255,255,255,.06);color:var(--text);border:1px solid var(--line)}
+  .friends{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin-top:8px;font-size:12px;opacity:.9}
+  .friends span{margin-right:4px}
+  .friends img,.friends b{width:24px;height:24px;border-radius:50%;object-fit:cover;border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;font-size:12px;background:rgba(255,255,255,.08)}
   .badge.no{background:rgba(255,95,109,.13);color:var(--bad);border:1px solid rgba(255,95,109,.35)}
   .why{font-size:12.5px;color:var(--dim);margin:0}
   .why span{color:#c9cede}
@@ -247,6 +251,8 @@
 let GPUS = [], CPUS = [], GAMES = [], STEAM = {};
 /* the signed-in player's own Steam games (synced to user/{FRIEND_CODE}/platform/steam); null = not loaded */
 let MINE = null;
+/* friends who saved a PC: [{ name, avatar, pcs:[specs] }], shown on the games their PC can play */
+let FRIENDS = [];
 const titleKey = (t) => String(t || "").toLowerCase().replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, "");
 const isMine = (g) => !!MINE && MINE.has(titleKey(g.name));
 
@@ -394,7 +400,7 @@ let filter = "all";
 let detectedGpuHint = "";
 let seenGpu = "";         // the card this browser reports, used to recognise a saved PC
 let specsReady; const whenReady = new Promise(r => specsReady = r);
-let ramIsFloor = false;   // browsers cap/round RAM, so a detected 8+ means "at least this much"
+var ramIsFloor = false;   // browsers cap/round RAM, so a detected 8+ means "at least this much"
 
 function readSpecs() {
   const gpu = findGpu($("gpu").value);
@@ -407,6 +413,7 @@ function readSpecs() {
 
 function verdictFor(g, s) {
   if (!s.gpu) return null;   // the processor is optional: no browser reveals it
+  const ramIsFloor = s.floor != null ? s.floor : window.ramIsFloor;
   const missMin = [], missRec = [];
   if (s.gpu.s < g.minG) missMin.push("graphics card");
   if (s.cpu && s.cpu.s < g.minC) missMin.push("processor");
@@ -456,11 +463,12 @@ function render() {
   tally.innerHTML = `<b>${counts.great}</b> run great · <b>${counts.playable}</b> playable · <b>${counts.no}</b> won't run <span style="opacity:.6">— out of ${GAMES.length} games</span>`
     + [s.gpu, s.cpu].filter(p => p && p.est).map(p => `<div class="sub">${esc(p.n.replace("Unlisted: ", ""))} isn't in our list yet, so its rating is an estimate.</div>`).join("")
     + (s.cpu ? "" : `<div class="sub">Processor not checked yet — pick it above for a full answer.</div>`)
-    + (lib.total ? `<div class="sub">Your Steam library (${lib.total} of your ${MINE.size} games are in this checker): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
+    + (lib.total ? `<div class="sub">Your Steam library has ${MINE.size} games; ${lib.total} can be rated (the rest show as "No specs yet" under My Steam library): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
 
   rows.sort((a, b) => b.g.recG - a.g.recG || a.g.name.localeCompare(b.g.name));
 
   rows.filter(r => filter === "all" || (filter === "mine" ? isMine(r.g) : r.v.level === filter)).forEach(({ g, v }) => {
+    const can = FRIENDS.filter(f => f.pcs.some(pc => verdictFor(g, pc).level !== "no"));
     const el = document.createElement("article");
     el.className = "card game";
     el.innerHTML = `
@@ -473,9 +481,23 @@ function render() {
         ? `<div class="meta steam">Steam minimum: ${esc(g.steam.minText || "not listed on the store page")}</div>`
           + (g.steam.recText ? `<div class="meta steam">Steam recommended: ${esc(g.steam.recText)}</div>` : "")
         : `<div class="meta">Needs at least ${gpuTier(g.minG)} and ${cpuTier(g.minC)}, ${g.minR} GB RAM${g.note ? " · " + g.note : ""}</div>`}
+      ${can.length ? `<div class="friends"><span>Friends' PCs that can run it:</span>${can.map(f => f.avatar
+        ? `<img src="${esc(f.avatar)}" alt="${esc(f.name)}" title="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer">`
+        : `<b title="${esc(f.name)}">${esc((f.name.trim()[0] || "?").toUpperCase())}</b>`).join("")}</div>` : ""}
     `;
     wrap.appendChild(el);
   });
+
+  if (filter === "mine" && MINE) {
+    const known = new Set(GAMES.map(g => titleKey(g.name)));
+    [...MINE].filter(([k]) => !known.has(k)).sort((a, b) => a[1].localeCompare(b[1])).forEach(([, t]) => {
+      const el = document.createElement("article");
+      el.className = "card game";
+      el.innerHTML = `<div class="row"><h3>${esc(t)}</h3><span class="badge unknown">No specs yet</span></div>
+        <p class="why">This game isn't in the checker's list yet, so it can't be rated.</p>`;
+      wrap.appendChild(el);
+    });
+  }
 
   if (!wrap.children.length) {
     const d = document.createElement("div");
@@ -775,7 +797,7 @@ loadData().then(start).catch(err => {
   async function signedIn(user) {
     const mine = ++ticket;
     ref = null; pcs = []; $("pcTools").hidden = true;
-    if (MINE) { MINE = null; render(); }
+    if (MINE || FRIENDS.length) { MINE = null; FRIENDS = []; render(); }
     if (!user || !user.email) return status("Sign in from the menu to save your PCs and see them on any device.");
     status("Loading your PCs…");
     try {
@@ -792,7 +814,8 @@ loadData().then(start).catch(err => {
       if (mine !== ticket) return;
       const steam = (await firebase.firestore(app).collection("user").doc(friend).collection("platform").doc("steam").get().catch(() => null));
       if (mine !== ticket) return;
-      MINE = new Set(Object.values((steam && steam.exists && steam.data().games) || {}).map(x => titleKey(x && x.t)).filter(Boolean));
+      MINE = new Map(Object.values((steam && steam.exists && steam.data().games) || {}).filter(x => x && x.t).map(x => [titleKey(x.t), x.t]));
+      loadFriends(app, emailKey, mine);
       render();
       code = friend; ref = doc; pcs = found;
       $("pcTools").hidden = false;
@@ -801,6 +824,26 @@ loadData().then(start).catch(err => {
       console.warn("saved PCs", e);
       if (mine === ticket) status("Couldn't load your saved PCs (" + (e.code || e.message) + "). The checker still works.");
     }
+  }
+
+  /* friends' saved PCs, read the same way as your own; a friend whose PCs can't be read is just left out */
+  async function loadFriends(app, emailKey, mine) {
+    try {
+      const v = (await firebase.database(app).ref("users/" + emailKey + "/friends").once("value")).val() || {};
+      const fs = firebase.firestore(app);
+      const out = (await Promise.all(Object.keys(v).map(async (k) => {
+        const f = v[k] && typeof v[k] === "object" ? v[k] : {};
+        const fc = String(f.friend_code || k).toUpperCase();
+        try {
+          const list = clean((await fs.collection("user").doc(fc).collection("platform").doc("pc").get()).data());
+          const pcs = list.map(pc => { const gpu = findGpu(pc.gpu); return { gpu, cpu: findCpu(pc.cpu), ram: Number(pc.ram) || 0, vram: Number(pc.vram) || (gpu ? gpu.v : 0), floor: !!pc.ramFloor }; }).filter(pc => pc.gpu);
+          return pcs.length ? { name: String(f.username || fc), avatar: /^https:\/\//.test(f.avatar_url || "") ? f.avatar_url : "", pcs } : null;
+        } catch (e) { return null; }
+      }))).filter(Boolean);
+      if (mine !== ticket) return;
+      FRIENDS = out.sort((a, b) => a.name.localeCompare(b.name));
+      render();
+    } catch (e) { console.warn("friends' PCs", e); }
   }
 
   /* read-then-write in one transaction, so a PC added on another device isn't wiped */
