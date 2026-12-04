@@ -1,0 +1,440 @@
+{
+  "game": "Brick Breaker: Breaker Corps",
+  "gameId": "bricks",
+  "note": "Mobile game. Progress is written by the game itself (games/mobile/js/game-ledger.js) into user/{friend code}/platform/mobile/game/bricks, the same document the tracker reads.",
+  "platforms": {
+    "mobile": {}
+  },
+  "lastUpdated": "2026-12-04T01:10:00.000Z",
+  "overallProgress": 0,
+  "activeMission": "In Progress",
+  "focus_note": "A browser game, not a PlayStation title: there is no commId and no PSN list. These are the game's own awards.",
+  "categories": {},
+  "metrics": [
+    {
+      "id": "metric_1",
+      "icon": "🏆",
+      "label": "Trophies",
+      "current": 0,
+      "total": 12,
+      "step": 1
+    },
+    {
+      "id": "metric_2",
+      "icon": "🎖",
+      "label": "Collectibles",
+      "current": 0,
+      "total": 12,
+      "step": 1
+    }
+  ],
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "First Breach",
+      "title": "First Breach",
+      "icon": null,
+      "gameIcon": "🧱",
+      "description": "Clear your first Breaker Corps mission",
+      "detail": "Clear your first Breaker Corps mission",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "first_breach",
+      "goal": 1,
+      "rule": {
+        "key": "cleared",
+        "goal": 1
+      }
+    },
+    {
+      "trophyId": 1,
+      "name": "Corps Regular",
+      "title": "Corps Regular",
+      "icon": null,
+      "gameIcon": "🪖",
+      "description": "Clear 4 missions",
+      "detail": "Clear 4 missions",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "corps_regular",
+      "goal": 4,
+      "rule": {
+        "key": "cleared",
+        "goal": 4
+      }
+    },
+    {
+      "trophyId": 2,
+      "name": "Half the City",
+      "title": "Half the City",
+      "icon": null,
+      "gameIcon": "🏙️",
+      "description": "Clear 6 missions",
+      "detail": "Clear 6 missions",
+      "type": "silver",
+      "rank": "SILVER",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "half_the_city",
+      "goal": 6,
+      "rule": {
+        "key": "cleared",
+        "goal": 6
+      }
+    },
+    {
+      "trophyId": 3,
+      "name": "City Secured",
+      "title": "City Secured",
+      "icon": null,
+      "gameIcon": "🏆",
+      "description": "Clear all 12 missions",
+      "detail": "Clear all 12 missions",
+      "type": "gold",
+      "rank": "GOLD",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "city_secured",
+      "goal": 12,
+      "rule": {
+        "key": "cleared",
+        "goal": 12
+      }
+    },
+    {
+      "trophyId": 4,
+      "name": "Star Spotter",
+      "title": "Star Spotter",
+      "icon": null,
+      "gameIcon": "⭐",
+      "description": "Earn 12 stars",
+      "detail": "Earn 12 stars",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "star_spotter",
+      "goal": 12,
+      "rule": {
+        "key": "stars",
+        "goal": 12
+      }
+    },
+    {
+      "trophyId": 5,
+      "name": "Constellation",
+      "title": "Constellation",
+      "icon": null,
+      "gameIcon": "✨",
+      "description": "Earn 24 stars",
+      "detail": "Earn 24 stars",
+      "type": "silver",
+      "rank": "SILVER",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "constellation",
+      "goal": 24,
+      "rule": {
+        "key": "stars",
+        "goal": 24
+      }
+    },
+    {
+      "trophyId": 6,
+      "name": "Perfect Corps",
+      "title": "Perfect Corps",
+      "icon": null,
+      "gameIcon": "🌟",
+      "description": "Earn all 36 stars",
+      "detail": "Earn all 36 stars",
+      "type": "gold",
+      "rank": "GOLD",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "perfect_corps",
+      "goal": 36,
+      "rule": {
+        "key": "stars",
+        "goal": 36
+      }
+    },
+    {
+      "trophyId": 7,
+      "name": "Coin Purse",
+      "title": "Coin Purse",
+      "icon": null,
+      "gameIcon": "🪙",
+      "description": "Hold 500 coins at once",
+      "detail": "Hold 500 coins at once",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "coin_purse",
+      "goal": 500,
+      "rule": {
+        "key": "coins",
+        "goal": 500
+      }
+    },
+    {
+      "trophyId": 8,
+      "name": "Well Equipped",
+      "title": "Well Equipped",
+      "icon": null,
+      "gameIcon": "🛠",
+      "description": "Buy 5 rig upgrades",
+      "detail": "Buy 5 rig upgrades",
+      "type": "silver",
+      "rank": "SILVER",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "well_equipped",
+      "goal": 5,
+      "rule": {
+        "key": "upgrades",
+        "goal": 5
+      }
+    },
+    {
+      "trophyId": 9,
+      "name": "Fully Rigged",
+      "title": "Fully Rigged",
+      "icon": null,
+      "gameIcon": "⚙️",
+      "description": "Max out every rig upgrade",
+      "detail": "Max out every rig upgrade",
+      "type": "gold",
+      "rank": "GOLD",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "fully_rigged",
+      "goal": 9,
+      "rule": {
+        "key": "upgrades",
+        "goal": 9
+      }
+    },
+    {
+      "trophyId": 10,
+      "name": "Endless Runner",
+      "title": "Endless Runner",
+      "icon": null,
+      "gameIcon": "♾",
+      "description": "Score 2,000 in endless mode",
+      "detail": "Score 2,000 in endless mode",
+      "type": "silver",
+      "rank": "SILVER",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "endless_runner",
+      "goal": 2000,
+      "rule": {
+        "key": "best",
+        "goal": 2000
+      }
+    },
+    {
+      "trophyId": 11,
+      "name": "Endless Legend",
+      "title": "Endless Legend",
+      "icon": null,
+      "gameIcon": "👑",
+      "description": "Score 5,000 in endless mode",
+      "detail": "Score 5,000 in endless mode",
+      "type": "gold",
+      "rank": "GOLD",
+      "rarity": null,
+      "rarityTier": null,
+      "difficultyTier": null,
+      "earnedRate": null,
+      "trophyRare": null,
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "targetValue": 0,
+      "note": null,
+      "sourceId": "endless_legend",
+      "goal": 5000,
+      "rule": {
+        "key": "best",
+        "goal": 5000
+      }
+    }
+  ],
+  "collectibles": {
+    "perfect_missions": {
+      "quest_name": "Perfect Missions",
+      "region": "Breaker Corps",
+      "description": "Three stars on every mission: clear it, keep every life, and beat the score target.",
+      "total": 12,
+      "items": [
+        {
+          "id": "0",
+          "name": "Rooftop Warm-up",
+          "region": "Mission 1",
+          "location": "Clear every brick on the rooftop stack"
+        },
+        {
+          "id": "1",
+          "name": "Supply Run",
+          "region": "Mission 2",
+          "location": "Sweep the stack clean and smash every gold brick"
+        },
+        {
+          "id": "2",
+          "name": "The Relay",
+          "region": "Mission 3",
+          "location": "Destroy all 4 relay cores"
+        },
+        {
+          "id": "3",
+          "name": "Under Pressure",
+          "region": "Mission 4",
+          "location": "Clear the stack inside 75 seconds"
+        },
+        {
+          "id": "4",
+          "name": "Blast Zone",
+          "region": "Mission 5",
+          "location": "Clear every brick, using the bomb bricks"
+        },
+        {
+          "id": "5",
+          "name": "Nest of Cores",
+          "region": "Mission 6",
+          "location": "Destroy all 6 relay cores behind the armoured rows"
+        },
+        {
+          "id": "6",
+          "name": "Night Shift",
+          "region": "Mission 7",
+          "location": "Clear every brick while the board runs hot"
+        },
+        {
+          "id": "7",
+          "name": "Gold Run",
+          "region": "Mission 8",
+          "location": "Six gold bricks and a 2,500 score target"
+        },
+        {
+          "id": "8",
+          "name": "Bomb Squad",
+          "region": "Mission 9",
+          "location": "Three cores buried in a live minefield"
+        },
+        {
+          "id": "9",
+          "name": "Crossfire",
+          "region": "Mission 10",
+          "location": "Destroy all 8 relay cores"
+        },
+        {
+          "id": "10",
+          "name": "The Gauntlet",
+          "region": "Mission 11",
+          "location": "Clear seven rows of triple-tough bricks in two minutes"
+        },
+        {
+          "id": "11",
+          "name": "Breaker Prime",
+          "region": "Mission 12",
+          "location": "Ten cores behind the toughest wall in the city"
+        }
+      ],
+      "items_note": "Each mission is collected at three stars; the game fills these in as you play."
+    }
+  }
+}
