@@ -72,6 +72,31 @@
   .shopB small{display:block;color:#94a3b8;font-weight:400;font-size:.74rem;margin-top:2px}
   .secTitle{font-weight:800;margin:16px 0 8px;color:#e2e8f0;font-size:.9rem}
   #freeBtn{width:100%;background:#334155;color:#e2e8f0;border:0;border-radius:12px;padding:12px;font:inherit;font-weight:800;cursor:pointer;margin-top:4px}
+
+  /* ---- depth and game feel ---- */
+  #stage{position:relative}
+  #grid{filter:drop-shadow(0 10px 26px #0008)}
+  .cell{position:relative;background:linear-gradient(180deg,#4b5f7d,#2a3a56);
+        box-shadow:inset 0 1px 0 #ffffff2e,inset 0 -2px 0 #0000004d,0 1px 2px #0006;
+        transition:transform .07s ease,background .12s ease;border-radius:6px;overflow:hidden}
+  .cell:before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,#ffffff1f,#0000 55%);pointer-events:none}
+  .cell:active{transform:scale(.93)}
+  .cell.open{background:linear-gradient(180deg,#131c2a,#1c2a3d);box-shadow:inset 0 2px 7px #000a;}
+  .cell.open:before{display:none}
+  .cell.flag{background:linear-gradient(180deg,#55492f,#332b1e)}
+  .cell.flag{animation:flagIn .18s ease-out}
+  .cell.ping{animation:pingPulse .9s ease-out 2}
+  .cell.pop{animation:pop .18s cubic-bezier(.2,1.7,.5,1)}
+  .cell.mine{animation:mineShake .42s ease-out}
+  @keyframes flagIn{from{transform:scale(.55) rotate(-20deg)}to{transform:none}}
+  @keyframes pingPulse{0%,100%{box-shadow:inset 0 0 0 2px #fbbf24}50%{box-shadow:inset 0 0 0 3px #fde68a,0 0 16px #fbbf2477}}
+  @keyframes mineShake{0%,100%{transform:translate(0)}20%{transform:translate(-3px,2px)}45%{transform:translate(3px,-2px)}70%{transform:translate(-2px,-1px)}}
+  #grid.shake{animation:boardShake .42s ease-out}
+  @keyframes boardShake{0%,100%{transform:translate(0)}20%{transform:translate(-6px,3px)}45%{transform:translate(5px,-4px)}70%{transform:translate(-3px,2px)}}
+  .spark{position:absolute;width:6px;height:6px;border-radius:50%;pointer-events:none;
+         animation:spark .62s cubic-bezier(.2,.7,.4,1) forwards;box-shadow:0 0 8px currentColor;z-index:5}
+  @keyframes spark{to{transform:translate(var(--dx),var(--dy)) scale(.1);opacity:0}}
+  #flash{position:fixed;inset:0;pointer-events:none;background:#dc2626;opacity:0;z-index:35;transition:opacity .45s}
 </style>
 </head>
 <body>
@@ -79,7 +104,7 @@
   <div id="top">
     <span>💣 <b>Sweep Team</b></span>
     <span>💣 <b id="left">10</b> · ⏱ <b id="time">0:00</b> · 📦 <b id="crates">0/0</b></span>
-    <span>🪙 <b id="coins">0</b> · <button id="campBtn">🗺 Ops</button> <button id="gamesBtn">☰ Games</button></span>
+    <span>🪙 <b id="coins">0</b> · <button id="campBtn">🗺 Ops</button> <button id="muteBtn">🔊</button> <button id="gamesBtn">☰ Games</button></span>
   </div>
   <div id="obj"><span id="objTitle">Sweep Team</span><span id="objList"></span></div>
   <div id="tools">
@@ -95,6 +120,7 @@
   <div id="stageWrap"><div id="stage"><div id="grid"></div><div id="toast"></div></div></div>
   <div id="hint">Tap to dig · long-press (or right-click) to flag · the first tap is always safe</div>
 </div>
+<div id="flash"></div>
 <div id="ov"><div id="ovT"></div><div id="ovS"></div><button id="ovBtn"></button><button id="ovBtn2" class="alt" style="display:none"></button></div>
 <div id="camp">
   <div id="campTop">
@@ -106,9 +132,12 @@
     <div id="missionList"></div>
     <div class="secTitle">🎒 Kit</div>
     <div id="shop"></div>
+    <div class="secTitle">🏆 Trophies &amp; collectibles</div>
+    <div id="trophyBox"></div>
     <button id="freeBtn">♾ Free play — classic Easy / Medium / Hard</button>
   </div>
 </div>
+<script src="js/game-ledger.js"></script>
 <script>
 (function(){
 'use strict';
@@ -122,7 +151,7 @@ var NUMCOL = ['', '#60a5fa', '#34d399', '#f87171', '#a78bfa', '#fbbf24', '#22d3e
 
 /* ---------------- save ---------------- */
 var SAVE = 'ms_sweep_v1';
-var save = { coins: 0, stars: {}, unlocked: 1, scans: 2, best: {} };
+var save = { coins: 0, stars: {}, unlocked: 1, scans: 2, best: {}, usedScans: 0, wins: 0 };
 try {
   var raw = localStorage.getItem(SAVE);
   if (raw) {
@@ -133,10 +162,12 @@ try {
       save.unlocked = p.unlocked || 1;
       save.scans = typeof p.scans === 'number' ? p.scans : 2;
       save.best = p.best || {};
+      save.usedScans = p.usedScans || 0;
+      save.wins = p.wins || 0;
     }
   }
 } catch (e) {}
-function persist(){ try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch (e) {} }
+function persist(){ try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch (e) {} ledgerSync(); }
 function totalStars(){
   var t = 0;
   for (var k in save.stars) if (save.stars.hasOwnProperty(k)) t += save.stars[k];
@@ -176,7 +207,7 @@ var N = 9, MINES = 10;
 var data = [], els = [];
 var started = false, over = false, opened = 0, flags = 0;
 var t0 = 0, timer = null, flagMode = false, scanMode = false, pressT = null, suppress = false;
-var cratesTotal = 0, cratesFound = 0, wrongFlags = 0, coinsRun = 0, lastPing = 0;
+var cratesTotal = 0, cratesFound = 0, wrongFlags = 0, coinsRun = 0, lastPing = 0, streak = 0;
 
 function fmt(s){ s = Math.max(0, Math.floor(s)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
 function starString(n){ return '★★★'.slice(0, n) + '☆☆☆'.slice(0, 3 - n); }
@@ -209,6 +240,67 @@ function toast(msg){
   toast.t = setTimeout(function(){ $('toast').textContent = ''; }, 2000);
 }
 
+/* ---------------- sound + effects (synthesised, no files) ---------------- */
+var AC = null, muted = false;
+try { muted = localStorage.getItem('ms_mute') === '1'; } catch (e) {}
+function actx(){
+  if (AC) return AC;
+  var C = window.AudioContext || window.webkitAudioContext;
+  if (!C) return null;
+  try { AC = new C(); } catch (e) { return null; }
+  return AC;
+}
+function tone(freq, dur, type, vol){
+  var c = actx(); if (!c || muted) return;
+  var o = c.createOscillator(), g = c.createGain();
+  o.type = type || 'sine'; o.frequency.value = freq;
+  g.gain.setValueAtTime(vol || 0.045, c.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + (dur || 0.08));
+  o.connect(g).connect(c.destination); o.start(); o.stop(c.currentTime + (dur || 0.08) + 0.02);
+}
+function noiseBurst(dur, vol){
+  var c = actx(); if (!c || muted) return;
+  var n = Math.floor(c.sampleRate * dur), b = c.createBuffer(1, n, c.sampleRate), ch = b.getChannelData(0);
+  for (var i = 0; i < n; i++) ch[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2);
+  var f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700;
+  var g = c.createGain(); g.gain.value = vol || 0.2;
+  var s = c.createBufferSource(); s.buffer = b;
+  s.connect(f).connect(g).connect(c.destination); s.start();
+}
+function sfxOpen(near){ tone(300 + near * 46, 0.055, 'triangle', 0.035); }
+function sfxFlag(){ tone(720, 0.05, 'square', 0.025); }
+function sfxBoom(){ noiseBurst(0.55, 0.3); tone(70, 0.4, 'sawtooth', 0.15); }
+function sfxWin(){ [660, 880, 1100, 1320].forEach(function(f, i){ setTimeout(function(){ tone(f, 0.16, 'triangle', 0.05); }, i * 95); }); }
+function sfxCrate(){ [740, 980].forEach(function(f, i){ setTimeout(function(){ tone(f, 0.1, 'sine', 0.05); }, i * 80); }); }
+
+function burstAt(el, color, n){
+  if (!el) return;
+  var r = el.getBoundingClientRect(), s = $('stage').getBoundingClientRect();
+  for (var i = 0; i < n; i++){
+    var d = document.createElement('div');
+    d.className = 'spark';
+    d.style.left = (r.left - s.left + r.width / 2) + 'px';
+    d.style.top = (r.top - s.top + r.height / 2) + 'px';
+    d.style.background = color; d.style.color = color;
+    var a = Math.random() * Math.PI * 2, dist = 16 + Math.random() * 38;
+    d.style.setProperty('--dx', Math.cos(a) * dist + 'px');
+    d.style.setProperty('--dy', Math.sin(a) * dist + 'px');
+    $('stage').appendChild(d);
+    (function(node){ setTimeout(function(){ node.remove(); }, 680); })(d);
+  }
+}
+function shakeBoard(){
+  var g = $('grid');
+  g.classList.remove('shake');
+  void g.offsetWidth;
+  g.classList.add('shake');
+  setTimeout(function(){ g.classList.remove('shake'); }, 460);
+}
+function flashRed(){
+  var f = $('flash'); f.style.transition = 'none'; f.style.opacity = '0.5';
+  setTimeout(function(){ f.style.transition = 'opacity .5s'; f.style.opacity = '0'; }, 60);
+}
+
 /* ---------------- campaign UI ---------------- */
 function missionStars(i){ return save.stars[i] || 0; }
 function renderCampaign(){
@@ -230,6 +322,7 @@ function renderCampaign(){
 }
 function openCampaign(){
   renderCampaign();
+  renderTrophies();
   $('camp').style.display = 'flex';
 }
 function hideCampaign(){ $('camp').style.display = 'none'; }
@@ -282,7 +375,7 @@ function buildGrid(n){
 
 function resetRun(){
   started = false; over = false; opened = 0; flags = 0;
-  wrongFlags = 0; cratesFound = 0; lastPing = 0; scanMode = false;
+  wrongFlags = 0; cratesFound = 0; lastPing = 0; scanMode = false; streak = 0;
   clearInterval(timer); timer = null; t0 = 0;
   $('time').textContent = '0:00';
   $('ov').style.display = 'none';
@@ -379,11 +472,21 @@ function openCell(i){
   paint(i);
   els[i].classList.add('pop');
   if (d.mine) return lose(i);
+  if (opened % 2 === 0) sfxOpen(d.near);
+  streak++;
+  if (streak % 5 === 0) {
+    coinsRun += 5;
+    tone(900, 0.1, 'sine', 0.05);
+    toast('🔥 ' + streak + ' clean digs — +5 🪙');
+    hud();
+  }
   if (d.crate) {
     cratesFound++;
     coinsRun += 15;
     save.scans++;
     persist();
+    burstAt(els[i], '#fde68a', 14);
+    sfxCrate();
     toast('📦 Supply crate — +1 📡 scan, +15 🪙');
   }
   if (!d.near) {
@@ -415,7 +518,11 @@ function toggleFlag(i){
   if (!started) { placeMines(i); started = true; startTimer(); }
   d.flag = !d.flag;
   flags += d.flag ? 1 : -1;
-  if (d.flag && !d.mine) { wrongFlags++; persist(); }
+  // recomputed honestly: a flag you take back is no longer a mistake
+  wrongFlags = 0;
+  for (var q = 0; q < N * N; q++) if (data[q].flag && !data[q].mine) wrongFlags++;
+  if (d.flag) streak = 0;
+  sfxFlag();
   paint(i);
   hud();
 }
@@ -425,6 +532,7 @@ function doScan(i){
   if (save.scans <= 0) { scanMode = false; hud(); return; }
   if (data[i].open) { toast('That square is already dug'); return; }
   save.scans--;
+  save.usedScans = (save.usedScans || 0) + 1;
   scanMode = false;
   if (!started) { placeMines(i); started = true; startTimer(); }
   var r = Math.floor(i / N), c = i % N;
@@ -459,6 +567,10 @@ function lose(hit){
     if (!d.mine && d.flag) { els[i].className = 'cell wrong'; els[i].textContent = '❌'; }
   }
   els[hit].style.background = '#991b1b';
+  els[hit].classList.add('mine');
+  burstAt(els[hit], '#ef4444', 20);
+  sfxBoom(); flashRed(); shakeBoard();
+  if (navigator.vibrate) { try { navigator.vibrate([30, 40, 60]); } catch (er) {} }
   save.coins += coinsRun; coinsRun = 0; persist(); hud();
   showOverlay('💥 Boom', 'You hit a mine on ' + (cur ? cur.name : DIFFS[freeDiff].label) + '. Nothing lost — the field resets.',
     'Try again', retry, 'Op list', openCampaign);
@@ -466,7 +578,11 @@ function lose(hit){
 
 function win(){
   over = true; clearInterval(timer);
+  save.wins = (save.wins || 0) + 1;
   scanMode = false;
+  sfxWin();
+  for (var ci = 0; ci < 7; ci++) burstAt(els[Math.floor(Math.random() * N * N)], '#86efac', 7);
+  toast('🏁 Field clear — ' + streak + ' digs in a row');
   var secs = Math.round((Date.now() - t0) / 1000);
   var st = 1;
   if (cur && secs <= cur.target) st++;
@@ -568,6 +684,13 @@ $('scanBtn').onclick = function(){
   if (scanMode) toast('📡 Tap a square to scan the 3×3 around it');
 };
 $('newBtn').onclick = retry;
+$('muteBtn').onclick = function(){
+  muted = !muted;
+  try { localStorage.setItem('ms_mute', muted ? '1' : '0'); } catch (e) {}
+  $('muteBtn').textContent = muted ? '🔇' : '🔊';
+  if (!muted) { actx(); sfxFlag(); }
+};
+$('muteBtn').textContent = muted ? '🔇' : '🔊';
 $('gamesBtn').onclick = function(){ location.href = 'index.html'; };
 $('diffs').addEventListener('click', function(e){
   var b = e.target.closest('button[data-d]');
@@ -577,10 +700,49 @@ $('diffs').addEventListener('click', function(e){
   startFree();
 });
 
+/* ---------------- trophies and collectibles (site tracker) ---------------- */
+// Wins come from the same save the operations use, so the site's tracker stays
+// in step with what is on this device.
+var ledger = null;
+function ledgerStats(){
+  var cleared = 0, k;
+  for (k in save.stars) if (save.stars.hasOwnProperty(k) && save.stars[k] > 0) cleared++;
+  return {
+    cleared: cleared,
+    stars: totalStars(),
+    coins: save.coins + coinsRun,
+    scans: save.usedScans || 0,
+    wins: save.wins || 0,
+    level: save.unlocked || 1
+  };
+}
+function ledgerSync(){
+  if (!ledger) return;
+  try { ledger.sync(); } catch (e) {}
+}
+function renderTrophies(){
+  var box = $('trophyBox');
+  if (!ledger || !box) return;
+  try { ledger.render(box); } catch (e) {}
+}
+if (window.GameLedger) {
+  ledger = GameLedger.init({
+    game: 'mines',
+    file: '../../public/games/mines.json',
+    snapshot: function(){
+      var clean = [], k;
+      for (k in save.stars) if (save.stars.hasOwnProperty(k) && save.stars[k] >= 3) clean.push(String(k));
+      return { stats: ledgerStats(), sets: { clean_sweeps: clean } };
+    },
+    toast: function(main, sub){ toast('🏆 ' + (main || 'Trophy earned') + (sub ? ' — ' + sub : '')); }
+  });
+}
+
 /* ---------------- boot ---------------- */
 buildGrid(DIFFS.easy.n);
 hud();
 renderCampaign();
+renderTrophies();
 $('camp').style.display = 'flex';
 })();
 </script>
