@@ -1545,11 +1545,9 @@ window.appState.syncFriendsProgress = async function() {
                     });
                 } catch (e) {}
             }
-            // Live "playing now": the mobile board games (joinable), plus PlayStation / Steam when the site has it.
+            // Live "playing now": PlayStation / Steam only (this page is the console/PC tracker, not the mobile games).
             const nowPlays = [];
             try {
-                const np = profile.now_playing;
-                if (np && np.t && Date.now() - Number(np.t) < 150000 && /^[a-z0-9_-]+$/.test(String(np.game || ''))) nowPlays.push({ kind: 'mobile', game: np.game, title: np.title || np.game, status: np.status || '', room: np.room || '', open: Number(np.open) || 0 });
                 if (psnTag) {
                     // Presence is written by Playstation/psn.js to the playstation-stats project, not entertainment-71888.
                     const psKey = String(psnTag).replace(/[.$#\[\]\/]/g, '_');
@@ -1614,7 +1612,7 @@ window.appState.syncFriendsProgress = async function() {
     }
 };
 // Live "Playing now": follow each friend's status in Firebase (PlayStation presence in the
-// playstation-stats project, Steam profile, mobile board-game presence) so the cards change
+// playstation-stats project, Steam profile) so the cards change
 // the moment Firebase does, without reloading. Only the few small presence fields are
 // watched, not the whole player card, to keep downloads tiny on the free plan.
 function watchFriendPresence(results, token) {
@@ -1623,8 +1621,6 @@ function watchFriendPresence(results, token) {
     const schedule = () => { clearTimeout(redraw); redraw = setTimeout(() => { if (token === friendSyncToken) renderSquadRoster(); }, 200); };
     const setPlays = (cur) => {
         const plays = [];
-        const np = cur._np;
-        if (np && np.t && Date.now() - Number(np.t) < 150000 && /^[a-z0-9_-]+$/.test(String(np.game || ''))) plays.push({ kind: 'mobile', game: np.game, title: np.title || np.game, status: np.status || '', room: np.room || '', open: Number(np.open) || 0 });
         const ps = cur._ps || {};
         if ((ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|dashboard)$/i.test(String(ps.currentGame))) plays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: ps.gameStatus || '' });
         const sp = cur._steam;
@@ -1652,11 +1648,7 @@ function watchFriendPresence(results, token) {
             });
         }
         if (entry.steamId) listen(rtdb.ref(`/platforms/steam_users/${entry.steamId}/profile`), v => { const c = cur(); if (!c) return; c._steam = v; setPlays(c); });
-        if (entry.userKey) listen(rtdb.ref(`/users/${entry.userKey}/now_playing`), v => { const c = cur(); if (!c) return; c._np = v; setPlays(c); });
     });
-    // Mobile presence goes stale after 2.5 min without a new write; re-check now and then.
-    const t = setInterval(() => { if (token !== friendSyncToken) return clearInterval(t); toArr(appState.friendsProgress).forEach(c => { if (c._np) setPlays(c); }); }, 60000);
-    friendSnapshotUnsubs.push(() => clearInterval(t));
 }
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function friendBadge(f, extra, notDone) {
@@ -1667,9 +1659,7 @@ function liveBlock(list) {
     const live = list.filter(f => f.nowPlays && f.nowPlays.length);
     if (!live.length) return '';
     return '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#22c55e;margin:2px 0 6px;letter-spacing:.06em;">● PLAYING NOW</div>' + live.map(f => {
-        const lines = f.nowPlays.map(p => p.kind === 'mobile'
-            ? `<div style="display:flex;align-items:center;gap:8px;margin-top:4px;"><div style="flex:1;min-width:0;font-size:0.8rem;color:#e2e8f0;">🎲 <b>${escapeHtml(p.title)}</b><div style="font-size:0.7rem;color:#94a3b8;">${escapeHtml(p.status)}</div></div>${p.room ? `<a class="pack-btn" style="text-decoration:none;" target="_blank" rel="noopener" href="/games/mobile/${escapeHtml(p.game)}.html?room=${encodeURIComponent(p.room)}">${p.open ? 'Join' : 'Watch'}</a>` : ''}</div>`
-            : `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
+        const lines = f.nowPlays.map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
         return `<div class="squad-card" style="border-left:3px solid #22c55e;">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
     }).join('');
 }
