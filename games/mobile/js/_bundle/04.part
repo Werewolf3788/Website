@@ -1,0 +1,248 @@
+// ============================================================ shooting
+let gunshotNoise = 0;
+let lastShotT = 0;
+function shoot() {
+  if (!running || uiOpen) return;
+  if (player.binoc) return;
+  const w = weapons.weapon;
+  const now = performance.now();
+  if (now - lastShotT < 90) return;
+  const res = weapons.fire({
+    animals,
+    onHit(hitRes, hit, zone) {
+      P.hits++;
+      audio.swoosh(clamp(1 - hit.distance / 200, 0, 1));
+      hitmarker(hitRes.dead ? 'kill' : 'hit');
+      haptic(hitRes.dead ? 26 : 12);
+      if (hitRes.dead) {
+        onKill(hit.animal, zone);
+      } else {
+        const label = zoneLabel(zone);
+        toast('Hit — ' + label, 'It is running. Follow the blood trail.');
+        trackAnimal(hit.animal);
+        missionEvent({ zone, animal: hit.animal, distance: hit.distance, weapon: weapons.state.id, wounded: true });
+      }
+    },
+    onTerrain(p) { },
+    onEmpty() { audio.empty(); toast('Empty — press R to reload'); }
+  });
+  if (res && res.ok) {
+    P.shots++;
+    gunshotNoise = 1.6;
+    player.recoilPitch += (w.kind === 'bow' ? 0.004 : w.kind === 'shotgun' || w.kind === 'muzzle' ? 0.028 : 0.02);
+    player.recoilYaw += rnd(-0.004, 0.004);
+    lastShotT = now;
+    audio.setWind(wind.strength, false);
+    if (w.kind === 'bolt' || w.kind === 'semi') audio.bolt();
+  } else if (res && res.reason === 'empty') {
+    toast('Empty — press R to reload');
+  }
+  updateAmmoHud();
+}
+
+weapons.setArrowCallbacks((res, hit, zone) => {
+  P.hits++;
+  hitmarker(res.dead ? 'kill' : 'hit');
+  if (res.dead) onKill(hit.animal, zone);
+  else { trackAnimal(hit.animal); toast('Arrow hit — ' + zoneLabel(zone), 'It is running. Follow the blood trail.'); }
+}, () => { });
+
+function zoneLabel(z) {
+  return { head: 'head shot', neck: 'neck shot', vitals: 'heart–lung shot', shoulder: 'shoulder', body: 'body shot', gut: 'gut shot', leg: 'leg shot' }[z] || z;
+}
+function hitmarker(kind) {
+  el.hitmark.classList.add('on');
+  el.cross.classList.toggle('hit', kind === 'hit');
+  el.cross.classList.toggle('kill', kind === 'kill');
+  setTimeout(() => {
+    el.hitmark.classList.remove('on');
+    el.cross.classList.remove('hit', 'kill');
+  }, 260);
+}
+
+const tracked = { animal: null, t: 0 };
+function trackAnimal(a) {
+  tracked.animal = a; tracked.t = 75 + sk('tracker') * 45;
+  const d = Math.hypot(a.pos.x - player.pos.x, a.pos.z - player.pos.z);
+  toast('Blood trail marked', Math.round(d) + ' m ' + compassWord(bearingTo(a.pos)));
+}
+function bearingTo(p) {
+  const dx = p.x - player.pos.x, dz = p.z - player.pos.z;
+  return Math.atan2(dx, -dz);
+}
+function compassWord(b) {
+  let d = (b * 180 / Math.PI + 360) % 360;
+  return ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(d / 45) % 8];
+}
+
+// ============================================================ harvesting
+let harvestAnimal = null;
+let promptAnimal = null;
+function nearestHarvestable() {
+  let best = null, bd = 5.2;
+  const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+  for (const a of animals.list) {
+    if (!a.harvestable) continue;
+    const dx = a.pos.x - player.pos.x, dz = a.pos.z - player.pos.z;
+    const d = Math.hypot(dx, dz);
+    if (d > bd) continue;
+    const dot = (dx * fx + dz * fz) / (d || 1);
+    if (dot < 0.25 && d > 2.4) continue;
+    best = a; bd = d;
+  }
+  return best;
+}
+function updateHarvestPrompt() {
+  const a = nearestHarvestable();
+  if (a !== promptAnimal) {
+    promptAnimal = a;
+    if (a) {
+      el.prompt.innerHTML = 'Press <b>E</b> to harvest the ' + SPECIES[a.spId].name.toLowerCase();
+      el.prompt.classList.add('on');
+      if (IS_TOUCH) { el.tHarvest.style.display = 'block'; }
+    } else {
+      el.prompt.classList.remove('on');
+      el.tHarvest.style.display = 'none';
+    }
+  }
+}
+function tryHarvest() {
+  const a = promptAnimal || nearestHarvestable();
+  if (!a) { toast('Nothing to harvest here', 'Stand beside a downed animal.'); return; }
+  openHarvest(a);
+}
+
+function openHarvest(a) {
+  harvestAnimal = a;
+  player.aiming = false; player.binoc = false;
+  const sp = SPECIES[a.spId];
+  const score = a.score();
+  const medal = medalFor(a.spId, score);
+  const vital = a.killZone === 'vitals';
+  const head = a.killZone === 'head' || a.killZone === 'neck';
+  // it never knew you were there: a reward for the stalk, not just the shot
+  const unseen = !a.alerted && (a.killDistance || 0) >= 30;
+  const rare = !!a.trophyClass;
+  let cash = Math.round((38 + score * 0.55) * medal.cash * (vital ? 1.2 : head ? 1.05 : 1));
+  let xp = Math.round((28 + score * 0.48) * medal.xp * (vital ? 1.15 : 1));
+  if (unseen) { cash = Math.round(cash * 1.3); xp = Math.round(xp * 1.2); }
+  if (rare) { cash = Math.round(cash * 1.5); xp = Math.round(xp * 1.4); }
+  a.reward = { cash, xp };
+
+  el.hMedal.textContent = medal.name;
+  el.hMedal.style.color = medal.color;
+  el.hMedalSub.textContent = (rare ? 'Trophy class · ' : '') + (unseen ? 'unseen approach' : vital ? 'vital harvest' : head ? 'quick kill' : 'trophy rating');
+  el.hTitle.textContent = (a.sex === 'male' ? '♂ ' : '♀ ') + sp.name;
+
+  el.hStats.innerHTML = [
+    ['Weight', a.weight.toFixed(1) + ' kg'],
+    ['Trophy score', score.toFixed(1)],
+    ['Shot', a.killZone ? zoneLabel(a.killZone) : '—'],
+    ['Distance', Math.round(a.killDistance) + ' m'],
+    ['Weapon', a.killedBy ? WEAPONS[a.killedBy].name : '—'],
+    ['Shots on target', a.shots]
+  ].map(([k, v]) => '<div class="box"><small>' + k + '</small><b>' + v + '</b></div>').join('');
+  el.hOrgans.innerHTML = [
+    vital ? '<span class="pill gold">✓ Heart / lungs</span>' : '',
+    head ? '<span class="pill gold">✓ Brain or spine</span>' : '',
+    !vital && !head ? '<span class="pill red">✕ Not a vital shot</span>' : '',
+    unseen ? '<span class="pill gold">✓ Unseen approach ×1.3</span>' : '',
+    rare ? '<span class="pill gold">★ Once-in-a-lifetime ×1.5</span>' : '',
+    a.shots > 1 ? '<span class="pill red">' + a.shots + ' shots</span>' : '<span class="pill">One shot</span>'
+  ].join('');
+  el.hNote.textContent = vital && a.shots < 2
+    ? 'Textbook placement. The meat is clean and the trophy keeps its full value — this is how the big ones should fall.'
+    : vital
+      ? 'The vitals were hit, but it took ' + a.shots + ' rounds. A cleaner first shot would have protected the trophy value.'
+      : head
+      ? 'Instant and humane, though a head mount loses a little value compared with a heart shot.'
+      : a.killZone === 'gut' || a.killZone === 'leg'
+        ? 'A messy shot. The animal suffered and the meat is spoiled; the score and payout show it. Aim behind the shoulder next time.'
+        : 'A solid body shot. The vitals sit further forward — behind the front leg, a hand’s width up.';
+
+  applyHarvestRewards(a, score, medal, cash, xp);
+  showOv(el.harvest);
+  audio.ui(true);
+  setTimeout(() => { if (IS_TOUCH) el.tHarvest.style.display = 'none'; }, 50);
+}
+
+function applyHarvestRewards(a, score, medal, cash, xp) {
+  P.cash += cash;
+  const before = levelInfo(P.xp).level;
+  P.xp += xp;
+  const after = levelInfo(P.xp);
+  if (after.level > before) {
+    P.points += (after.level - before);
+    showLevelUp(after.level);
+  }
+  P.harvests++;
+  if (medal.id === 'diamond') P.diamondCount = (P.diamondCount || 0) + 1;
+  if (medal.id === 'gold') P.goldCount = (P.goldCount || 0) + 1;
+  if (a.trophyClass) P.trophyClassCount = (P.trophyClassCount || 0) + 1;
+  const usedWeapon = a.killedBy || 'ranger';
+  P.weaponKills = P.weaponKills || {};
+  P.weaponKills[usedWeapon] = (P.weaponKills[usedWeapon] || 0) + 1;
+  // codex
+  const cx = P.codex[a.spId] || (P.codex[a.spId] = { seen: 0, harvested: 0, best: 0, bestWeight: 0 });
+  cx.harvested++;
+  cx.best = Math.max(cx.best, score);
+  cx.bestWeight = Math.max(cx.bestWeight, a.weight);
+  // lodge
+  const old = P.lodge[a.spId];
+  if (!old || score > old.score) {
+    P.lodge[a.spId] = {
+      score: Math.round(score * 10) / 10, medal: medal.id, medalName: medal.name,
+      weight: Math.round(a.weight), distance: Math.round(a.killDistance),
+      weapon: a.killedBy || 'ranger', sex: a.sex, date: Date.now()
+    };
+    toast('New lodge record', SPECIES[a.spId].name + ' · ' + score.toFixed(1));
+  }
+  P.bestDistance = Math.max(P.bestDistance, a.killDistance || 0);
+  missionEvent({ animal: a, distance: a.killDistance || 0, medal: medal.id, zone: a.killZone, weapon: usedWeapon, harvested: true });
+  persist();
+  refreshWallet();
+  ledgerSync();
+  checkGoals();
+}
+
+function closeHarvest() {
+  if (harvestAnimal) {
+    const a = harvestAnimal;
+    a.harvestable = false;
+    animals.group.remove(a.root);
+    setTimeout(() => {
+      const i = animals.list.indexOf(a);
+      if (i >= 0) animals.list.splice(i, 1);
+    }, 50);
+    if (tracked.animal === a) { tracked.animal = null; tracked.t = 0; }
+  }
+  harvestAnimal = null;
+  closeOv();
+}
+
+function onKill(a, zone) {
+  const sp = SPECIES[a.spId];
+  const score = a.score();
+  const medal = medalFor(a.spId, score);
+  a.spotDead = true;
+  toast('Down: ' + sp.name, (medal.name !== 'No medal' ? medal.name + ' · ' : '') + 'score ' + score.toFixed(1) + ' · ' + Math.round(a.killDistance) + ' m');
+  P.codex[a.spId] = P.codex[a.spId] || { seen: 0, harvested: 0, best: 0, bestWeight: 0 };
+  P.codex[a.spId].seen = Math.max(P.codex[a.spId].seen, 1);
+  if (zone === 'vitals') P.vitalKills = (P.vitalKills || 0) + 1;
+  ledgerSync();
+  trackAnimal(a);
+  audio.heartbeat();
+  haptic([12, 40, 20]);
+  if (zone === 'vitals') setTimeout(() => toast('Textbook shot', 'Straight through the heart and lungs.'), 1200);
+}
+
+function showLevelUp(level) {
+  el.luLevel.textContent = level;
+  const nextPerk = SKILLS.find(s => sk(s.id) < s.max);
+  el.luPerk.textContent = '+1 skill point' + (nextPerk ? ' · ' + nextPerk.name + ' available' : '');
+  el.levelUp.classList.add('on');
+  audio.ui(true);
+  setTimeout(() => el.levelUp.classList.remove('on'), 2600);
+  persist();
+}
+
