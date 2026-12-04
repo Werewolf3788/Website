@@ -1,0 +1,37 @@
+{
+  "gameId": "bricks",
+  "game": "Brick Breaker: Breaker Corps",
+  "note": "Hand-built set for the site's own browser brick-breaker (games/mobile/bricks.html). There is no PlayStation list: the trophies and these collectibles are the game's own awards, written by games/mobile/js/game-ledger.js.",
+  "tips": [
+    "Catch every falling capsule: a wide paddle and multiball turn a losing board around.",
+    "Bomb bricks take out their neighbours, so break them early and let the chain do the work.",
+    "Gold bricks pay double coins and show up in Supply Run, Gold Run and Breaker Prime.",
+    "Three stars needs a clean run: no lost lives and the mission's score target.",
+    "Spend coins on the wider paddle first, then the spare heart; lucky bricks pay off later.",
+    "Endless mode is the best place to farm coins and beat your own high score.",
+    "Relay cores count for the objective even when a bomb chain breaks them."
+  ],
+  "collectibles": {
+    "perfect_missions": {
+      "quest_name": "Perfect Missions",
+      "region": "Breaker Corps",
+      "description": "Three stars on every mission: clear it, keep every life, and beat the score target.",
+      "total": 12,
+      "items": [
+        { "id": "0", "name": "Rooftop Warm-up", "region": "Mission 1", "location": "Clear every brick on the rooftop stack" },
+        { "id": "1", "name": "Supply Run", "region": "Mission 2", "location": "Sweep the stack clean and smash every gold brick" },
+        { "id": "2", "name": "The Relay", "region": "Mission 3", "location": "Destroy all 4 relay cores" },
+        { "id": "3", "name": "Under Pressure", "region": "Mission 4", "location": "Clear the stack inside 75 seconds" },
+        { "id": "4", "name": "Blast Zone", "region": "Mission 5", "location": "Clear every brick, using the bomb bricks" },
+        { "id": "5", "name": "Nest of Cores", "region": "Mission 6", "location": "Destroy all 6 relay cores behind the armoured rows" },
+        { "id": "6", "name": "Night Shift", "region": "Mission 7", "location": "Clear every brick while the board runs hot" },
+        { "id": "7", "name": "Gold Run", "region": "Mission 8", "location": "Six gold bricks and a 2,500 score target" },
+        { "id": "8", "name": "Bomb Squad", "region": "Mission 9", "location": "Three cores buried in a live minefield" },
+        { "id": "9", "name": "Crossfire", "region": "Mission 10", "location": "Destroy all 8 relay cores" },
+        { "id": "10", "name": "The Gauntlet", "region": "Mission 11", "location": "Clear seven rows of triple-tough bricks in two minutes" },
+        { "id": "11", "name": "Breaker Prime", "region": "Mission 12", "location": "Ten cores behind the toughest wall in the city" }
+      ],
+      "items_note": "Each mission is collected at three stars; the game fills these in as you play."
+    }
+  }
+}
