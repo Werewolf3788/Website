@@ -1,0 +1,197 @@
+// ============================================================ menus
+function showOv(node) {
+  uiOpen = node;
+  node.classList.add('show');
+  if (document.pointerLockElement) document.exitPointerLock();
+  player.aiming = false;
+  touch.move.x = touch.move.y = 0;
+}
+function closeOv() {
+  document.querySelectorAll('.ov.show').forEach(n => n.classList.remove('show'));
+  uiOpen = null;
+  if (running && !IS_TOUCH && el.gl.requestPointerLock) el.gl.requestPointerLock();
+}
+function openMenu() { renderMenu(); renderAwards(); showOv(el.menu); }
+function renderAwards() {
+  if (!ledger) return;
+  ledger.render($('awardsList'));
+  if (ledger.ready) ledger.sync();
+}
+function openWheel() { renderWheel(); showOv(el.wheel); }
+function openHelp() { showOv(el.help); }
+function openMap() { drawMap(); showOv(el.mapOv); }
+
+function closeButtons() {
+  document.querySelectorAll('.ov [data-close]').forEach(b => b.onclick = () => closeOv());
+}
+closeButtons();
+
+function selectWeapon(id) {
+  if (!WEAPONS[id]) return;
+  if (!P.owned.includes(id)) { toast('Not in your locker', 'Buy it at the outfitter.'); return; }
+  weapons.select(id);
+  updateAmmoHud();
+  persist();
+}
+function cycleWeapon(dir) {
+  const owned = WEAPON_ORDER.filter(id => P.owned.includes(id));
+  const i = owned.indexOf(weapons.state.id);
+  selectWeapon(owned[(i + dir + owned.length) % owned.length]);
+}
+
+function refreshWallet() {
+  const li = levelInfo(P.xp);
+  el.lvl.textContent = li.level;
+  el.xpbar.style.width = (li.pct * 100).toFixed(1) + '%';
+  el.cash.textContent = P.cash.toLocaleString();
+  el.trophyCount.textContent = Object.keys(P.lodge).length;
+}
+function updateAmmoHud() {
+  const w = weapons.weapon;
+  el.wepName.textContent = w.name;
+  el.ammo.innerHTML = weapons.ammo + '<small>/' + w.capacity + '</small>';
+  el.wepMode.textContent = (w.kind === 'bolt' ? 'Bolt action' : w.kind === 'semi' ? 'Semi-auto' : w.kind === 'pump' ? 'Pump' : w.kind === 'bow' ? 'Bow' : 'Muzzleloader') + (w.scope ? ' · ' + w.scope + '×' : ' · iron sights');
+  el.scopeInfo.textContent = w.scope + '× · HOLD SPACE TO STEADY';
+}
+
+function renderWheel() {
+  el.wheelList.innerHTML = WEAPON_ORDER.map(id => {
+    const w = WEAPONS[id]; const owned = P.owned.includes(id); const sel = weapons.state.id === id;
+    return '<div class="card ' + (sel ? 'sel' : '') + '">' +
+      '<div class="t">' + w.name + (sel ? '<span class="pill gold">Equipped</span>' : owned ? '<span class="pill">Owned</span>' : '<span class="pill">$' + w.price.toLocaleString() + '</span>') + '</div>' +
+      '<div class="d">' + w.desc + '</div>' +
+      '<div class="stat"><span>Power</span><i>' + '▮'.repeat(w.stats.power) + '▯'.repeat(5 - w.stats.power) + '</i></div>' +
+      '<div class="stat"><span>Range</span><i>' + '▮'.repeat(w.stats.range) + '▯'.repeat(5 - w.stats.range) + '</i></div>' +
+      '<div class="stat"><span>Quiet</span><i>' + '▮'.repeat(w.stats.quiet) + '▯'.repeat(5 - w.stats.quiet) + '</i></div>' +
+      '<div class="stat"><span>Ammo</span><i>' + w.capacity + ' × ' + w.ammoName + '</i></div>' +
+      '<div class="row" style="margin-top:8px"><button class="b ' + (owned ? '' : 'alt') + '" data-wep="' + id + '" ' + (!owned ? 'disabled' : '') + '>' + (owned ? 'Equip' : 'Locked') + '</button></div>' +
+      '</div>';
+  }).join('');
+  el.wheelList.querySelectorAll('[data-wep]').forEach(b => b.onclick = () => { selectWeapon(b.dataset.wep); renderWheel(); });
+}
+
+function renderMenu() {
+  const li = levelInfo(P.xp);
+  $('mLvl').textContent = 'Level ' + li.level + ' · ' + li.cur + '/' + li.need + ' XP';
+  $('mCash').textContent = '$' + P.cash.toLocaleString();
+  $('mHarvests').textContent = P.harvests + ' harvested · ' + (P.shots ? Math.round(P.hits / P.shots * 100) : 0) + '% accuracy';
+  renderShop(); renderSkills(); renderLodge(); renderGoals(); renderMissions(); renderCodex(); renderSettings();
+}
+function renderShop() {
+  el.shopList.innerHTML = WEAPON_ORDER.map(id => {
+    const w = WEAPONS[id]; const owned = P.owned.includes(id); const lvl = levelInfo(P.xp).level;
+    const can = !owned && P.cash >= w.price && lvl >= w.level;
+    return '<div class="card">' +
+      '<div class="t">' + w.name + (owned ? '<span class="pill gold">In locker</span>' : '<span class="pill">$' + w.price.toLocaleString() + '</span>') + '</div>' +
+      '<div class="d">' + w.desc + '</div>' +
+      '<div class="stat"><span>Required level</span><i>' + w.level + '</i></div>' +
+      '<div class="stat"><span>Power / range</span><i>' + w.stats.power + ' / ' + w.stats.range + '</i></div>' +
+      '<div class="row" style="margin-top:8px">' +
+      (owned ? '<button class="b alt" data-buy="' + id + '" disabled>Owned</button>'
+        : '<button class="b" data-buy="' + id + '" ' + (can ? '' : 'disabled') + '>' + (lvl < w.level ? 'Level ' + w.level + ' needed' : P.cash < w.price ? 'Need $' + (w.price - P.cash).toLocaleString() : 'Buy') + '</button>') +
+      '</div></div>';
+  }).join('');
+  el.shopList.querySelectorAll('[data-buy]').forEach(b => b.onclick = () => {
+    const id = b.dataset.buy, w = WEAPONS[id];
+    if (P.owned.includes(id) || P.cash < w.price || levelInfo(P.xp).level < w.level) return;
+    P.cash -= w.price; P.owned.push(id); weapons.state.ammo[id] = w.capacity;
+    toast('Added to your locker', w.name + ' — equip it from the loadout.'); audio.ui(true);
+    persist(); refreshWallet(); renderMenu();
+  });
+}
+function renderSkills() {
+  el.skillList.innerHTML = '<div class="muted" style="margin-bottom:6px">Skill points: <b class="gold">' + P.points + '</b> · earned one per level</div>' +
+    SKILLS.map(s => {
+      const lv = sk(s.id);
+      return '<div class="skill"><div class="n"><b>' + s.name + '</b><small>' + s.desc + '</small>' +
+        '<span class="pips">' + Array.from({ length: s.max }).map((_, i) => '<i class="' + (i < lv ? 'on' : '') + '"></i>').join('') + '</span></div>' +
+        '<button class="b alt" data-skill="' + s.id + '" ' + (P.points > 0 && lv < s.max ? '' : 'disabled') + '>' + (lv >= s.max ? 'Maxed' : 'Upgrade') + '</button></div>';
+    }).join('');
+  el.skillList.querySelectorAll('[data-skill]').forEach(b => b.onclick = () => {
+    const s = SKILLS.find(x => x.id === b.dataset.skill);
+    if (!s || P.points <= 0 || sk(s.id) >= s.max) return;
+    P.points--; P.skills[s.id] = sk(s.id) + 1;
+    audio.ui(true); persist(); renderSkills(); ledgerSync();
+  });
+}
+function renderLodge() {
+  const entries = Object.entries(P.lodge);
+  const all = Object.keys(SPECIES);
+  el.lodgeWall.innerHTML = all.map(sp => {
+    const l = P.lodge[sp]; const s = SPECIES[sp];
+    if (!l) return '<div class="mount empty"><div class="em">🕸️</div><div class="nm">' + s.name + '</div><div class="dt">not yet mounted</div></div>';
+    return '<div class="mount"><div class="em">' + (sp === 'whitetail' ? '🦌' : sp === 'elk' ? '🫎' : sp === 'bear' ? '🐻' : sp === 'boar' ? '🐗' : sp === 'fox' ? '🦊' : '🐇') + '</div>' +
+      '<div class="nm">' + s.name + '</div><div class="sc">' + l.score.toFixed(1) + '</div>' +
+      '<div class="dt">' + l.medalName + ' · ' + l.weight + ' kg</div>' +
+      '<div class="dt">' + l.distance + ' m · ' + (WEAPONS[l.weapon] ? WEAPONS[l.weapon].short : l.weapon) + '</div></div>';
+  }).join('');
+}
+function renderMissions() {
+  el.missionList.innerHTML = P.missions.filter(Boolean).map(m =>
+    '<div class="card" style="margin-bottom:8px"><div class="t">' + m.text + '<span class="pill gold">$' + m.cash + '</span></div>' +
+    '<div class="d">' + (m.n || 0) + ' / ' + m.target + ' · +' + m.xp + ' XP</div>' +
+    '<div class="barRow" style="margin-top:6px"><span class="bar" style="flex:1"><i style="width:' + ((m.n || 0) / m.target * 100) + '%"></i></span></div></div>'
+  ).join('') || '<div class="muted">No orders right now.</div>';
+}
+function renderCodex() {
+  el.codexList.innerHTML = Object.entries(SPECIES).map(([id, s]) => {
+    const c = P.codex[id] || { seen: 0, harvested: 0, best: 0 };
+    return '<div class="card" style="margin-bottom:8px"><div class="t">' + s.name + '<span class="pill">' + (c.harvested ? 'Harvested ' + c.harvested : 'Not harvested') + '</span></div>' +
+      '<div class="d">' + s.desc + '</div>' +
+      '<div class="stat"><span>Seen</span><i>' + (c.seen || 0) + '</i></div>' +
+      '<div class="stat"><span>Best score</span><i>' + (c.best ? c.best.toFixed(1) : '—') + '</i></div>' +
+      '<div class="stat"><span>Typical weight</span><i>' + s.mass[0] + '–' + s.mass[1] + ' kg</i></div></div>';
+  }).join('');
+}
+function renderSettings() {
+  $('setQuality').textContent = 'Quality: ' + P.settings.quality[0].toUpperCase() + P.settings.quality.slice(1);
+  $('setSens').textContent = 'Look: ' + P.settings.sens.toFixed(1) + '×';
+  $('setMute').textContent = P.settings.muted ? '🔇 Sound off' : '🔊 Sound on';
+  $('setPad').textContent = '🎮 Controller: ' + (P.settings.pad ? 'on' : 'off');
+}
+
+$('menuTabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-tab]'); if (!b) return;
+  document.querySelectorAll('#menuTabs button').forEach(x => x.classList.toggle('sel', x === b));
+  document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('sel', p.id === 'tab-' + b.dataset.tab));
+  audio.ui(false);
+});
+$('setQuality').onclick = () => {
+  P.settings.quality = P.settings.quality === 'high' ? 'medium' : P.settings.quality === 'medium' ? 'low' : 'high';
+  renderSettings();
+  const pix = P.settings.quality === 'low' ? 1.15 : P.settings.quality === 'medium' ? 1.5 : 2;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pix));
+  renderer.shadowMap.enabled = P.settings.quality !== 'low';
+  world.sun.castShadow = renderer.shadowMap.enabled;
+  scene.traverse(o => { if (o.material) o.material.needsUpdate = true; });
+  persist(); toast('Graphics: ' + P.settings.quality, 'Applied immediately.');
+};
+$('setSens').onclick = () => {
+  const steps = [0.6, 0.8, 1, 1.3, 1.7];
+  const i = steps.indexOf(P.settings.sens);
+  P.settings.sens = steps[(i + 1) % steps.length] || 1;
+  renderSettings(); persist();
+};
+$('setMute').onclick = () => {
+  P.settings.muted = !P.settings.muted; audio.setMuted(P.settings.muted);
+  renderSettings(); persist();
+};
+$('setPad').onclick = () => { P.settings.pad = !P.settings.pad; renderSettings(); persist(); };
+$('btnResume').onclick = () => closeOv();
+$('btnRespawn').onclick = () => {
+  player.pos.set(0, world.heightAt(0, 8), 8); player.yaw = 0;
+  closeOv(); toast('Back at camp', 'The trail is yours again.');
+};
+$('btnNew').onclick = () => {
+  if (!confirm('Start a new hunter? This clears your level, cash, weapons and lodge on this device.')) return;
+  P = freshSave(); persist(); player.pos.set(0, world.heightAt(0, 10), 10);
+  weapons.select('ranger'); animals.reset();
+  closeOv(); refreshWallet(); updateAmmoHud(); renderMissionHud();
+  toast('A new hunter', 'Good luck out there.');
+};
+$('wheelLodgeBtn').onclick = () => { openMenu(); document.querySelector('#menuTabs button[data-tab="lodge"]').click(); };
+$('wheelPauseBtn').onclick = () => openMenu();
+$('lodgeChip').onclick = () => { if (!running) return; openMenu(); document.querySelector('#menuTabs button[data-tab="lodge"]').click(); };
+$('menuChip').onclick = () => { if (!running) return; openMenu(); };
+$('hDone').onclick = () => closeHarvest();
+
