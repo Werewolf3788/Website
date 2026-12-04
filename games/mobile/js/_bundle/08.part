@@ -147,4 +147,3 @@ frame();
 
 // small debug/test handle (used by the site owner to jump to an animal while testing)
 window.__hunt = { player, animals, world, camera, weapons, shoot, openHarvest, P, setStance, selectWeapon };
-
