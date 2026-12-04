@@ -7,6 +7,9 @@ const $ = id => document.getElementById(id);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const HALF = 1000, WATER = 0;
+// phones and tablets: touch controls, and a lighter scene so weaker GPUs keep up
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+if (IS_TOUCH) document.body.classList.add('touch');
 
 // ---------- saving: this device at once, plus Firestore under the friend code ----------
 let save = blankSave(), saveKey = 'ww_wilds_guest', cloudReady = false, uid = null;
@@ -36,7 +39,7 @@ async function onUser(user, code) {
 
 // ---------- renderer, sky, light ----------
 const renderer = new THREE.WebGLRenderer({ canvas: $('gl'), antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_TOUCH ? 1 : 1.5));
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
@@ -47,7 +50,7 @@ function resize() { renderer.setSize(innerWidth, innerHeight, false); camera.asp
 addEventListener('resize', resize); resize();
 scene.add(new THREE.HemisphereLight(0xdcecff, 0x4a4030, 1.3));
 const sun = new THREE.DirectionalLight(0xfff0d0, 2.2);
-sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+sun.castShadow = true; sun.shadow.mapSize.setScalar(IS_TOUCH ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -50, right: 50, top: 50, bottom: -50, near: 1, far: 300 });
 scene.add(sun, sun.target);
 
@@ -114,7 +117,7 @@ const cell = (x, z) => Math.floor(x / 20) + ',' + Math.floor(z / 20);
       else leaf.push([x, h + 4.6 * s, z, s, s]);
     }
     for (let i = 0; i < 25; i++) { const x = cx + rand() * 200, z = cz + rand() * 200, s = 0.3 + rand() ** 3 * 2; rock.push([x, height(x, z), z, s, s * 0.6]); }
-    for (let i = 0; i < 900; i++) { const gx = cx + rand() * 200, gz = cz + rand() * 200; for (let j = 0; j < 5; j++) { const x = gx + rand() * 0.5, z = gz + rand() * 0.5, h = height(x, z), s = 0.6 + rand() * 0.7; if (h > WATER + 0.3) grass.push([x, h, z, s, s]); } }
+    for (let i = 0; i < (IS_TOUCH ? 300 : 900); i++) { const gx = cx + rand() * 200, gz = cz + rand() * 200; for (let j = 0; j < 5; j++) { const x = gx + rand() * 0.5, z = gz + rand() * 0.5, h = height(x, z), s = 0.6 + rand() * 0.7; if (h > WATER + 0.3) grass.push([x, h, z, s, s]); } }
     instanced(trunkG, barkM, trunk, true); instanced(pineG, pineM, pine, true); instanced(leafG, leafM, leaf, true);
     instanced(rockG, rockM, rock, true); instanced(grassG, grassM, grass, false);
   }
@@ -420,7 +423,7 @@ function openMenu(html, side) {
 }
 function play() {
   creating = false; paused = false; $('ov').style.display = 'none'; document.activeElement?.blur();
-  try { $('gl').requestPointerLock()?.catch?.(() => {}); } catch (e) {}
+  if (!IS_TOUCH) try { $('gl').requestPointerLock()?.catch?.(() => {}); } catch (e) {}
 }
 let started = false;
 function mainMenu() {
@@ -429,7 +432,7 @@ function mainMenu() {
   openMenu(`<h1>🐺 Werewolf Wilds</h1><div class="muted">${who}</div>
     <div class="row"><button class="main" data-do="play">${started ? 'Resume' : 'Start hunting'}</button><button data-do="char">My hunter</button><button data-do="trophies">Trophies</button>${WW && !uid ? '<button data-do="signin">Sign in with Google</button>' : ''}</div>
     <p class="muted"><b>Keyboard and mouse:</b> WASD move · Shift run · C crouch · right mouse aim · left mouse shoot · R reload · Q change weapon · E harvest · Esc menu<br>
-    <b>Controller:</b> sticks move and look · L3 run · ○/B crouch · L2/LT aim · R2/RT shoot · □/X reload · △/Y change weapon · ✕/A harvest · Options/Menu pause. Press a button once so the browser sees it.<br>
+    ${IS_TOUCH ? '<b>Touch:</b> left stick moves · drag anywhere else to look · FIRE, AIM, RELOAD, RUN, CROUCH and WEAPON buttons on the right · HARVEST shows up next to a downed animal · ☰ menu<br>' : ''}<b>Controller:</b> sticks move and look · L3 run · ○/B crouch · L2/LT aim · R2/RT shoot · □/X reload · △/Y change weapon · ✕/A harvest · Options/Menu pause. Press a button once so the browser sees it.<br>
     Rifle for deer, shotgun for turkey. Move slowly and crouch to get close.</p>`);
 }
 function charMenu() {
@@ -479,6 +482,46 @@ addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('mousemove', e => { if (paused || !document.pointerLockElement) return; look(e.movementX * 0.0023, e.movementY * 0.0023); });
 document.addEventListener('pointerlockchange', () => { if (!document.pointerLockElement && !paused) mainMenu(); });
 function look(dx, dy) { const k = hunter.aim ? 1 / WEAPONS[hunter.weapon].zoom : 1; hunter.yaw -= dx * k; hunter.pitch = clamp(hunter.pitch - dy * k, -1.1, 0.9); }
+
+// ---------- touch: joystick, drag to look, buttons ----------
+const touch = { x: 0, y: 0, aim: false, run: false, lookId: -1, lx: 0, ly: 0 };
+if (IS_TOUCH) {
+  const stick = $('stick'), knob = stick.querySelector('i');
+  let stickId = -1;
+  const stickMove = e => {
+    const r = stick.getBoundingClientRect(), R = r.width / 2;
+    let dx = (e.clientX - r.left - R) / R, dy = (e.clientY - r.top - R) / R;
+    const len = Math.hypot(dx, dy); if (len > 1) { dx /= len; dy /= len; }
+    touch.x = dx; touch.y = -dy; knob.style.transform = `translate(${dx * R * 0.6}px,${dy * R * 0.6}px)`;
+  };
+  stick.addEventListener('pointerdown', e => { e.preventDefault(); stickId = e.pointerId; stick.setPointerCapture(e.pointerId); stickMove(e); });
+  stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
+  const stickEnd = e => { if (e.pointerId !== stickId) return; stickId = -1; touch.x = touch.y = 0; knob.style.transform = ''; };
+  stick.addEventListener('pointerup', stickEnd); stick.addEventListener('pointercancel', stickEnd);
+
+  const gl = $('gl');
+  gl.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' || touch.lookId !== -1) return; touch.lookId = e.pointerId; touch.lx = e.clientX; touch.ly = e.clientY; });
+  gl.addEventListener('pointermove', e => {
+    if (e.pointerId !== touch.lookId || paused) return;
+    look((e.clientX - touch.lx) * 0.006, (e.clientY - touch.ly) * 0.006); touch.lx = e.clientX; touch.ly = e.clientY;
+  });
+  const lookEnd = e => { if (e.pointerId === touch.lookId) touch.lookId = -1; };
+  gl.addEventListener('pointerup', lookEnd); gl.addEventListener('pointercancel', lookEnd);
+
+  $('touch').addEventListener('pointerdown', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    e.preventDefault(); if (paused) return;
+    const t = b.dataset.t;
+    if (t === 'shoot') shoot();
+    else if (t === 'aim') touch.aim = !touch.aim;
+    else if (t === 'reload') reload();
+    else if (t === 'swap') swap();
+    else if (t === 'crouch') hunter.crouch = !hunter.crouch;
+    else if (t === 'run') touch.run = !touch.run;
+    else if (t === 'harvest') { const a = nearCarcass(); if (a) harvest(a); }
+    else if (t === 'menu') mainMenu();
+  });
+}
 
 let padFire = false;
 function padInput(dt) {
@@ -531,9 +574,10 @@ function step(dt) {
   const s = padInput(dt);
   if (!paused) {
     let f = (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0), r = (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+    if (touch.x || touch.y) { f = touch.y; r = touch.x; }
     if (s) { if (s.ly) f = -s.ly; if (s.lx) r = s.lx; }
-    hunter.aim = mouseAim || !!(s && s.l2 > 0.4);
-    const run = (keys.ShiftLeft || keys.ShiftRight || s?.held('l3')) && !hunter.aim;
+    hunter.aim = mouseAim || touch.aim || !!(s && s.l2 > 0.4);
+    const run = (keys.ShiftLeft || keys.ShiftRight || touch.run || s?.held('l3')) && !hunter.aim;
     if (run) hunter.crouch = false;
     const len = Math.hypot(f, r), speed = hunter.crouch ? 1.4 : run ? 6.5 : 3;
     hunter.moving = len > 0.15;
@@ -578,7 +622,12 @@ function step(dt) {
 
   const w = WEAPONS[hunter.weapon];
   $('info').innerHTML = `${w.name}<br>${hunter.reloading > 0 ? 'Reloading…' : `Ammo ${hunter.ammo[hunter.weapon]} / ${w.mag}`} · ${hunter.crouch ? 'Crouched' : 'Standing'}`;
-  $('hint').textContent = !paused && nearCarcass() ? 'Press E (✕ / A) to harvest' : '';
+  const carve = !paused && !!nearCarcass();
+  $('hint').textContent = carve ? (IS_TOUCH ? 'Tap HARVEST' : 'Press E (✕ / A) to harvest') : '';
+  if (IS_TOUCH) {
+    document.body.classList.toggle('cancarve', carve);
+    for (const [t, on] of [['aim', touch.aim], ['run', touch.run && !hunter.aim], ['crouch', hunter.crouch]]) $('touch').querySelector(`[data-t=${t}]`).classList.toggle('on', on);
+  }
   if (toastT > 0 && (toastT -= dt) <= 0) $('toast').textContent = '';
   if ((mapT -= dt) <= 0) { mapT = 0.2; drawMap(); }
   renderer.render(scene, camera);

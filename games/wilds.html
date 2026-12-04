@@ -10,11 +10,11 @@
   gtag('config', 'G-JDNSLD3GFE');
 </script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Werewolf Wilds</title>
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#0b120d;color:#f1f5e9;font:18px/1.4 system-ui,sans-serif}
-  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block}
+  canvas#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
   .hud{position:fixed;z-index:3;text-shadow:0 1px 4px #000;pointer-events:none}
   #info{left:18px;bottom:16px;font-size:1.1rem}
   #hint{left:0;right:0;bottom:90px;text-align:center;font-weight:700;color:#ffe7a3}
@@ -38,6 +38,21 @@
   label select{min-width:190px}
   table{border-collapse:collapse;width:100%} td{padding:6px 8px;border-top:1px solid #ffffff1f}
   .muted{color:#a9b8a4;font-size:.9rem}
+  /* phones and tablets: joystick on the left, drag anywhere else to look, buttons on the right */
+  #touch{display:none} body.touch #touch{display:block}
+  body.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  body.touch #info{bottom:auto;top:calc(66px + env(safe-area-inset-top));left:14px;font-size:.85rem}
+  body.touch #map{width:min(30vw,130px);right:12px;top:calc(12px + env(safe-area-inset-top))}
+  body.touch #hint{bottom:calc(200px + env(safe-area-inset-bottom))}
+  #stick{position:fixed;z-index:5;left:calc(18px + env(safe-area-inset-left));bottom:calc(24px + env(safe-area-inset-bottom));width:130px;height:130px;border-radius:50%;background:#ffffff14;border:2px solid #ffffff40;touch-action:none}
+  #stick i{position:absolute;left:42px;top:42px;width:46px;height:46px;border-radius:50%;background:#ffffffcc;box-shadow:0 2px 10px #0008;pointer-events:none}
+  #tbtns{position:fixed;z-index:5;right:calc(14px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,62px);gap:8px;direction:rtl}
+  #touch button{width:62px;height:56px;padding:0;border:1px solid #ffffff33;border-radius:14px;background:#0b120dbf;color:#f1f5e9;font-size:.7rem;font-weight:800;touch-action:none;direction:ltr}
+  #touch button.on{background:#e8720c;color:#150b02;border-color:#e8720c}
+  #touch button[data-t=shoot]{grid-row:span 2;height:120px;background:#b3261ecc;font-size:.85rem}
+  #touch button[data-t=harvest]{display:none;background:#e8720c;color:#150b02} body.cancarve #touch button[data-t=harvest]{display:block}
+  #tmenu{position:fixed;z-index:5;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top))}
+  #touch #tmenu{width:48px;height:44px;font-size:1.2rem}
   @media (min-width:1600px){body{font-size:21px}}
 </style>
 </head>
@@ -49,6 +64,15 @@
 <div id="info" class="hud"></div>
 <div id="hint" class="hud"></div>
 <div id="toast" class="hud" role="status"></div>
+<div id="touch">
+  <button id="tmenu" data-t="menu" aria-label="Menu">☰</button>
+  <div id="stick" aria-label="Move"><i></i></div>
+  <div id="tbtns">
+    <button data-t="shoot">FIRE</button><button data-t="aim">AIM</button><button data-t="reload">RELOAD</button>
+    <button data-t="run">RUN</button><button data-t="crouch">CROUCH</button>
+    <button data-t="swap">WEAPON</button><button data-t="harvest">HARVEST</button>
+  </div>
+</div>
 <div id="ov"><div id="box"><h1>🐺 Werewolf Wilds</h1><div class="muted">Loading the forest…</div></div></div>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
