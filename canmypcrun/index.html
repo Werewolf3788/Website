@@ -235,7 +235,7 @@
   </section>
 
   <footer>
-    The 15 games in your Steam library use the exact minimum and recommended specs from Steam's own store page, matched to a performance ranking of the parts. The other games are still approximate. Real results also depend on resolution, settings, drivers and cooling — treat this as a guide, not a guarantee.<br><br>
+    Games with Steam specs listed use the exact minimum and recommended specs from Steam's own store page, matched to a performance ranking of the parts. The other games are still approximate. Real results also depend on resolution, settings, drivers and cooling — treat this as a guide, not a guarantee.<br><br>
     The game list, the hardware rankings and the Steam specs are kept in one shared file, <b>data.json</b>, next to this page — edit it once and every visitor sees the change.
   </footer>
 </div>
@@ -245,6 +245,10 @@
 /* The cards, processors, games and Steam requirements live in data.json next to
    this page, so the list can be updated in one place for everyone. */
 let GPUS = [], CPUS = [], GAMES = [], STEAM = {};
+/* the signed-in player's own Steam games (synced to user/{FRIEND_CODE}/platform/steam); null = not loaded */
+let MINE = null;
+const titleKey = (t) => String(t || "").toLowerCase().replace(/[™®©]/g, "").replace(/[^a-z0-9]+/g, "");
+const isMine = (g) => !!MINE && MINE.has(titleKey(g.name));
 
 async function loadData() {
   // the live host drops the trailing slash (/canmypcrun), so a bare "data.json" would be looked up at the site root
@@ -446,17 +450,17 @@ function render() {
   for (const g of GAMES) {
     const v = verdictFor(g, s);
     counts[v.level]++;
-    if (g.mine) { lib[v.level]++; lib.total++; }
+    if (isMine(g)) { lib[v.level]++; lib.total++; }
     rows.push({ g, v });
   }
   tally.innerHTML = `<b>${counts.great}</b> run great · <b>${counts.playable}</b> playable · <b>${counts.no}</b> won't run <span style="opacity:.6">— out of ${GAMES.length} games</span>`
     + [s.gpu, s.cpu].filter(p => p && p.est).map(p => `<div class="sub">${esc(p.n.replace("Unlisted: ", ""))} isn't in our list yet, so its rating is an estimate.</div>`).join("")
     + (s.cpu ? "" : `<div class="sub">Processor not checked yet — pick it above for a full answer.</div>`)
-    + (lib.total ? `<div class="sub">Your Steam library (${lib.total} games checked): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
+    + (lib.total ? `<div class="sub">Your Steam library (${lib.total} of your ${MINE.size} games are in this checker): <b>${lib.great}</b> run great · <b>${lib.playable}</b> playable · <b>${lib.no}</b> won't run</div>` : "");
 
   rows.sort((a, b) => b.g.recG - a.g.recG || a.g.name.localeCompare(b.g.name));
 
-  rows.filter(r => filter === "all" || (filter === "mine" ? !!r.g.mine : r.v.level === filter)).forEach(({ g, v }) => {
+  rows.filter(r => filter === "all" || (filter === "mine" ? isMine(r.g) : r.v.level === filter)).forEach(({ g, v }) => {
     const el = document.createElement("article");
     el.className = "card game";
     el.innerHTML = `
@@ -476,7 +480,10 @@ function render() {
   if (!wrap.children.length) {
     const d = document.createElement("div");
     d.className = "card empty";
-    d.textContent = "No games in this group for your PC.";
+    d.textContent = filter !== "mine" ? "No games in this group for your PC."
+      : !MINE ? "Sign in and link your Steam account in Settings to see your own library here."
+      : MINE.size ? "None of your Steam games are in this checker's list yet."
+      : "No Steam games found for your account yet. Link Steam in Settings and make your game list public; it syncs every 2 hours.";
     wrap.appendChild(d);
   }
 }
@@ -768,6 +775,7 @@ loadData().then(start).catch(err => {
   async function signedIn(user) {
     const mine = ++ticket;
     ref = null; pcs = []; $("pcTools").hidden = true;
+    if (MINE) { MINE = null; render(); }
     if (!user || !user.email) return status("Sign in from the menu to save your PCs and see them on any device.");
     status("Loading your PCs…");
     try {
@@ -782,6 +790,10 @@ loadData().then(start).catch(err => {
       const doc = firebase.firestore(app).collection("user").doc(friend).collection("platform").doc("pc");
       const found = clean((await doc.get()).data());
       if (mine !== ticket) return;
+      const steam = (await firebase.firestore(app).collection("user").doc(friend).collection("platform").doc("steam").get().catch(() => null));
+      if (mine !== ticket) return;
+      MINE = new Set(Object.values((steam && steam.exists && steam.data().games) || {}).map(x => titleKey(x && x.t)).filter(Boolean));
+      render();
       code = friend; ref = doc; pcs = found;
       $("pcTools").hidden = false;
       recognise();
