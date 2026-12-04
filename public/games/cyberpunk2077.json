@@ -828,6 +828,48 @@
       "total": 15,
       "items": [
         {
+          "id": "relic-story-dog-eat-dog-1",
+          "name": "Relic Point — Dog Eat Dog story reward (1 of 3)",
+          "region": "Dogtown",
+          "location": "Dog Eat Dog main job",
+          "guide": "Awarded automatically during Dog Eat Dog; the mission gives three points."
+        },
+        {
+          "id": "relic-story-dog-eat-dog-2",
+          "name": "Relic Point — Dog Eat Dog story reward (2 of 3)",
+          "region": "Dogtown",
+          "location": "Dog Eat Dog main job",
+          "guide": "Awarded automatically during Dog Eat Dog; the mission gives three points."
+        },
+        {
+          "id": "relic-story-dog-eat-dog-3",
+          "name": "Relic Point — Dog Eat Dog story reward (3 of 3)",
+          "region": "Dogtown",
+          "location": "Dog Eat Dog main job",
+          "guide": "Awarded automatically during Dog Eat Dog; the mission gives three points."
+        },
+        {
+          "id": "relic-story-birds-with-broken-wings-1",
+          "name": "Relic Point — Birds with Broken Wings story reward (1 of 3)",
+          "region": "Dogtown",
+          "location": "Birds with Broken Wings main job",
+          "guide": "Awarded automatically during Birds with Broken Wings; the mission gives three points."
+        },
+        {
+          "id": "relic-story-birds-with-broken-wings-2",
+          "name": "Relic Point — Birds with Broken Wings story reward (2 of 3)",
+          "region": "Dogtown",
+          "location": "Birds with Broken Wings main job",
+          "guide": "Awarded automatically during Birds with Broken Wings; the mission gives three points."
+        },
+        {
+          "id": "relic-story-birds-with-broken-wings-3",
+          "name": "Relic Point — Birds with Broken Wings story reward (3 of 3)",
+          "region": "Dogtown",
+          "location": "Birds with Broken Wings main job",
+          "guide": "Awarded automatically during Birds with Broken Wings; the mission gives three points."
+        },
+        {
           "id": "relic-terminal-01",
           "name": "Restricted Data Terminal 1",
           "region": "Dogtown",
@@ -891,7 +933,7 @@
           "guide": "Reach it by the side stairs."
         }
       ],
-      "items_note": "Only the 9 terminal locations are listed here; the other 6 points are automatic: 3 during Dog Eat Dog and 3 during Birds with Broken Wings.",
+      "items_note": "The 9 terminal locations are exact; the other 6 points are automatic during Dog Eat Dog and Birds with Broken Wings.",
       "trophy_completes": [
         {
           "trophy": "Relic Ruler"
