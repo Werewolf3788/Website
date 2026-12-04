@@ -52,12 +52,20 @@ async function pushGamesToRTDB() {
     const filePath = path.join(targetDir, file);
     // Sanitize game key: farcry5.json -> farcry5
     const gameKey = path.basename(file, '.json').replace(/[.#$\[\]\/]/g, '_');
-    validKeys.add(gameKey);
 
     try {
       const fileData = fs.readFileSync(filePath, 'utf8');
-      JSON.parse(fileData); // Syntax check
+      const fileJson = JSON.parse(fileData); // Syntax check
 
+      // A page folded into another game's page can stay as data for a custom page
+      // (e.g. the Red Dead Online catalogue). alias_of keeps it out of /games, so it
+      // never shows up as a second game pill on the site.
+      if (fileJson && fileJson.alias_of) {
+        console.log(`Skipping alias [${file}] -> ${fileJson.alias_of} (not a game page).`);
+        continue;
+      }
+
+      validKeys.add(gameKey);
       const targetUrl = `${RTDB_BASE}/platforms/games/${gameKey}.json?auth=${apiKey}`;
       console.log(`Uploading [${file}] to /games/${gameKey}...`);
 

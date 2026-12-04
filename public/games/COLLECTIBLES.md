@@ -11,14 +11,24 @@ There are two layers, and they are kept apart on purpose:
 
 The merge **only ever adds**: a collectible set already in a tracker file is kept, and new source sections are merged in beside it. It never rewrites the trophy list.
 
-## Read only public files by game mode
+## One page per game
 
-A game can have two different modes with different lists. Red Dead Redemption 2 is the example: `public/games/rdr2.json` is **Red Dead Online** (the Collector role, 17 collections), while `public/games/reddeadredemption2.json` is the **single-player story** trophies. Collectible sources must match the mode:
+A game has **one** page in `public/games/`, even when PlayStation reports it under two
+trophy lists. A duplicated page is folded into the surviving page, and its old PSN list is
+listed in `FOLDED_PAGES` in `scripts/psn-game-trackers.js` so the daily run never creates
+the duplicate again. Two examples:
 
-- `games/data/collectibles/rdr2.json` → merges into the Online file
-- `games/data/collectibles/reddeadredemption2.json` → merges into the story file
+- `public/games/reddeadredemption2.json` carries both the single-player story and the
+  Red Dead Online Collector role. The old Online-only `rdr2.json` stays only as data for
+  the catalogue page (`games/rdr2.html`); it is marked `alias_of` and skipped by
+  `scripts/sync-games-rtdb.js`, so it is not a second game page.
+- `public/games/watchdogslegion.json` carries both Watch Dogs: Legion PSN lists and all
+  of its collectibles. The old `wdlegion.json` page is folded in and removed.
 
-If you write single-player collectibles into the Online file, you have merged two different games. Check the tracker file's `game`, `gameId` and `focus_note` before adding a source.
+Collectible sources still match by `gameId`, and a source must use the surviving page's
+`gameId`. A page listed in `FOLDED_PAGES` is skipped if it ever reappears, so the two
+lists cannot split the game back into two pages. Look at `alias_of` before treating a
+file in `public/games/` as a game page.
 
 ## Source shape (`games/data/collectibles/<gameId>.json`)
 

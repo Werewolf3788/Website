@@ -88,7 +88,7 @@ for this site — they're intended as a reusable reference.
 them in your own tracker, tool, wiki edit, dataset, or AI/LLM reference
 pipeline, no permission or attribution required.
 
-**Format:** one JSON file per game (e.g. `wdlegion.json`, `farcry5.json`),
+**Format:** one JSON file per game (e.g. `watchdogslegion.json`, `farcry5.json`),
 each with a consistent shape: `game`, `platforms`, `boroughs`/`regions`,
 `metrics`, `trophies`, and a `collectibles` object broken into typed
 categories (e.g. `text_files`, `relics`, `audio_logs`), where each item has
