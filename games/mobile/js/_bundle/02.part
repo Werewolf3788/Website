@@ -1,0 +1,124 @@
+// ============================================================ DOM refs
+const el = {
+  gl: $('gl'), compass: $('compass'), clock: $('clock'), reserve: $('reserveName'),
+  windArrow: $('windArrow'), windSpeed: $('windSpeed'), noiseWord: $('noiseWord'),
+  stam: $('stam').firstElementChild, noise: $('noise'), noiseBar: $('noise').firstElementChild,
+  stance: $('stance'), ammo: $('ammo'), wepName: $('wepName'), wepMode: $('wepMode'),
+  reloadRing: $('reloadRing'), cross: $('cross'), hitmark: $('hitmark'),
+  spotCard: $('spotCard'), spotSex: $('spotSex'), spotName: $('spotName'),
+  spotMeta: $('spotMeta'), spotStars: $('spotStars'),
+  prompt: $('prompt'), toast: $('toast'), mission: $('missionText'),
+  lvl: $('lvl'), cash: $('cash'), xpbar: $('xpbar'), trophyCount: $('trophyCount'),
+  scope: $('scope'), scopeInfo: $('scopeInfo'), bino: $('bino'),
+  levelUp: $('levelUp'), luLevel: $('luLevel'), luPerk: $('luPerk'),
+  flash: $('flash'), hurt: $('hurt'),
+  start: $('start'), loadBar: $('loadBar').firstElementChild, loadHint: $('loadHint'),
+  loadingTx: $('loadingTx'),
+  harvest: $('harvest'), hMedal: $('hMedal'), hMedalSub: $('hMedalSub'), hTitle: $('hTitle'),
+  hStats: $('hStats'), hOrgans: $('hOrgans'), hNote: $('hNote'),
+  wheel: $('wheel'), wheelList: $('wheelList'),
+  menu: $('menu'), shopList: $('shopList'), skillList: $('skillList'), lodgeWall: $('lodgeWall'),
+  missionList: $('missionList'), codexList: $('codexList'),
+  mapOv: $('mapOv'), mapC: $('mapC'), mapLegend: $('mapLegend'),
+  help: $('help'), tHarvest: $('tHarvest'),
+  tension: $('tension'), tensionTxt: $('tensionTxt'), tensionAnimal: $('tensionAnimal'),
+  tensionBar: $('tensionBar').firstElementChild, goalList: $('goalList')
+};
+
+let toastTimer = 0;
+function toast(main, sub = '') {
+  el.toast.innerHTML = main + (sub ? '<small>' + sub + '</small>' : '');
+  el.toast.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove('on'), 2600);
+}
+
+// ============================================================ renderer
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas: el.gl, antialias: P.settings.quality !== 'low', powerPreference: 'high-performance' });
+} catch (e) {
+  el.loadHint.textContent = 'This device could not start WebGL. Try a different browser.';
+  throw e;
+}
+renderer.shadowMap.enabled = P.settings.quality !== 'low';
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.16;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const pixelCap = P.settings.quality === 'low' ? 1.15 : P.settings.quality === 'medium' ? 1.5 : 2;
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelCap));
+renderer.setSize(window.innerWidth, window.innerHeight);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.06, 2600);
+camera.position.set(0, 8, 10);
+
+el.loadingTx.textContent = 'Raising the terrain';
+el.loadBar.style.width = '18%';
+
+const world = createWorld(scene, renderer, { quality: P.settings.quality });
+el.loadBar.style.width = '46%';
+el.loadingTx.textContent = 'Planting the forest';
+
+const animals = createAnimals(scene, world);
+animals.spawnAll();
+el.loadBar.style.width = '74%';
+el.loadingTx.textContent = 'Checking the rifles';
+
+const audio = createAudio();
+const weapons = createWeapons(scene, camera, audio, P.settings.quality);
+el.loadBar.style.width = '92%';
+
+// ============================================================ player
+const player = {
+  pos: new THREE.Vector3(P.pos.x || 0, 0, P.pos.z || 10),
+  yaw: P.yaw || 0, pitch: -0.02,
+  vel: new THREE.Vector3(), speed: 0, stamina: 100, maxStamina: 100,
+  stance: 'stand', noise: 0.05, health: 100, bob: 0, stepT: 0,
+  aiming: false, holding: false, binoc: false, sprinting: false,
+  recoilPitch: 0, recoilYaw: 0, hurtT: 0, swayT: 0
+};
+player.pos.y = world.heightAt(player.pos.x, player.pos.z);
+let gameTime = P.time || 0.302;
+const gameClock = { minutes: 7 * 60 + 15 };
+syncClockFromTime();
+
+function syncClockFromTime() {
+  // time 0..1 of a day
+  gameClock.minutes = Math.floor(((gameTime + 1) % 1) * 1440);
+}
+
+// wind
+const wind = { dir: new THREE.Vector3(1, 0, 0), strength: 0.45, t: 0, gust: 0 };
+function updateWind(dt) {
+  wind.t += dt;
+  const a = Math.sin(wind.t * 0.037) * 1.4 + Math.sin(wind.t * 0.011 + 2) * 0.8 + gameTime * 6.28;
+  wind.dir.set(Math.sin(a), 0, Math.cos(a)).normalize();
+  wind.strength = clamp(0.22 + 0.42 * (0.5 + 0.5 * Math.sin(wind.t * 0.09 + 1.3)) + 0.12 * Math.sin(wind.t * 0.61), 0.06, 1);
+}
+
+// ============================================================ collision grid
+const colliders = new Map();
+const CELL = 10;
+function cellKey(x, z) { return ((x / CELL) | 0) + ',' + ((z / CELL) | 0); }
+function addCollider(x, z, r) {
+  const k = cellKey(x, z);
+  if (!colliders.has(k)) colliders.set(k, []);
+  colliders.get(k).push({ x, z, r });
+}
+world.trees.forEach(t => addCollider(t.x, t.z, 0.42 * (t.s || 1) + 0.25));
+world.rocks.forEach(r => addCollider(r.x, r.z, r.r));
+function blocked(x, z) {
+  const cx = (x / CELL) | 0, cz = (z / CELL) | 0;
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    const arr = colliders.get((cx + i) + ',' + (cz + j));
+    if (!arr) continue;
+    for (const c of arr) {
+      const rr = c.r + 0.3;
+      if ((x - c.x) * (x - c.x) + (z - c.z) * (z - c.z) < rr * rr) return true;
+    }
+  }
+  return false;
+}
+
