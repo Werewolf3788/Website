@@ -77,9 +77,12 @@
     <div id="missionList"></div>
     <div class="secTitle">🛠 Upgrade rig</div>
     <div id="shop"></div>
+    <div class="secTitle">🏆 Trophies &amp; collectibles</div>
+    <div id="trophyBox"></div>
     <button id="freeBtn">♾ Endless mode — no objective, chase the high score</button>
   </div>
 </div>
+<script src="js/game-ledger.js"></script>
 <script>
 (function(){
 'use strict';
@@ -102,7 +105,7 @@ try {
     }
   }
 } catch (e) {}
-function persist(){ try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch (e) {} }
+function persist(){ try { localStorage.setItem(SAVE, JSON.stringify(save)); } catch (e) {} ledgerSync(); }
 function totalStars(){
   var t = 0;
   for (var k in save.stars) if (save.stars.hasOwnProperty(k)) t += save.stars[k];
@@ -401,6 +404,7 @@ function renderCampaign(){
 function openCampaign(){
   if (state === 'playing') { state = 'paused'; }
   renderCampaign();
+  renderTrophies();
   $('camp').style.display = 'flex';
   hud();
 }
@@ -866,6 +870,44 @@ document.addEventListener('visibilitychange', function(){
   if (document.hidden && state === 'playing') { state = 'paused'; hud(); }
 });
 
+/* ---------------- trophies and collectibles (site tracker) ---------------- */
+// Wins are read straight out of the same save the missions use, so the site's
+// tracker stays in step with what is on this device.
+var ledger = null;
+function ledgerStats(){
+  var cleared = 0, k;
+  for (k in save.stars) if (save.stars.hasOwnProperty(k) && save.stars[k] > 0) cleared++;
+  return {
+    cleared: cleared,
+    stars: totalStars(),
+    coins: save.coins + coinsRun,
+    upgrades: (save.upg.paddle | 0) + (save.upg.life | 0) + (save.upg.drops | 0),
+    best: best,
+    level: save.unlocked || 1
+  };
+}
+function ledgerSync(){
+  if (!ledger) return;
+  try { ledger.sync(); } catch (e) {}
+}
+function renderTrophies(){
+  var box = $('trophyBox');
+  if (!ledger || !box) return;
+  try { ledger.render(box); } catch (e) {}
+}
+if (window.GameLedger) {
+  ledger = GameLedger.init({
+    game: 'bricks',
+    file: '../../public/games/bricks.json',
+    snapshot: function(){
+      var perfect = [], k;
+      for (k in save.stars) if (save.stars.hasOwnProperty(k) && save.stars[k] >= 3) perfect.push(String(k));
+      return { stats: ledgerStats(), sets: { perfect_missions: perfect } };
+    },
+    toast: function(main, sub){ toast('🏆 ' + (main || 'Trophy earned') + (sub ? ' — ' + sub : '')); }
+  });
+}
+
 /* ---------------- boot ---------------- */
 buildBoard(MISSIONS[0]);
 resize();
@@ -873,6 +915,7 @@ stickBalls();
 hud();
 state = 'menu';
 renderCampaign();
+renderTrophies();
 $('camp').style.display = 'flex';
 requestAnimationFrame(frame);
 })();
