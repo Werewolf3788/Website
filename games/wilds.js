@@ -8,7 +8,7 @@ const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const HALF = 1000, WATER = 0;
 // phones and tablets: touch controls, and a lighter scene so weaker GPUs keep up
-const IS_TOUCH = matchMedia('(pointer: coarse)').matches || navigator.maxTouchPoints > 0;
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && !matchMedia('(hover: hover)').matches);   // touchscreen laptops with a mouse stay in desktop mode
 if (IS_TOUCH) document.body.classList.add('touch');
 
 // ---------- saving: this device at once, plus Firestore under the friend code ----------
