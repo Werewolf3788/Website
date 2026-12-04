@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>My Vehicles: Mileage &amp; Fuel</title>
+<!-- Google tag (G-Z9M5LXQ5XN, G-CTYHDF4MSD) -->
+<script async src="//www.googletagmanager.com/gtag/js?id=G-Z9M5LXQ5XN"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-Z9M5LXQ5XN');
+  gtag('config', 'G-CTYHDF4MSD');
+</script>
+<link rel="stylesheet" href="assets/ww-shell.css">
+<style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
+<script defer src="assets/ww-shell.js"></script>
+<style>
+  :root{--bg:#0a0b10;--panel:#13151d;--panel-2:#191c26;--line:#262a38;--text:#e8eaf2;--dim:#8d93a8;--good:#3ddc97;--ok:#f6c453;--bad:#ff5f6d;--accent:#7c6cf5}
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{background:radial-gradient(1100px 600px at 12% -10%,rgba(124,108,245,.20),transparent 60%),var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;line-height:1.5;min-height:100vh}
+  .wrap{max-width:900px;margin:0 auto;padding:34px 20px 80px}
+  h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;letter-spacing:-.02em}
+  header p{margin:0;color:var(--dim);font-size:15px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:18px}
+  .card h2{margin:0 0 10px;font-size:16px}
+  label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--dim);margin-bottom:5px}
+  input,select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--text);font-size:14px;font-family:inherit}
+  input:focus,select:focus{outline:none;border-color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;align-items:end}
+  .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .row select{flex:1 1 200px;width:auto}
+  button{font-family:inherit;font-size:14px;border-radius:10px;cursor:pointer;border:1px solid transparent;padding:10px 15px;background:linear-gradient(180deg,#8b7bff,#6b57ef);color:#fff;font-weight:600}
+  button.ghost{background:transparent;border-color:var(--line);color:var(--text);font-weight:500}
+  .check{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--text);text-transform:none;letter-spacing:0;margin:0}
+  .check input{width:auto}
+  .hint{font-size:12.5px;color:var(--dim);margin-top:6px}
+  .dash{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:18px;align-items:center}
+  @media(max-width:640px){.dash{grid-template-columns:1fr}}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .stat b{display:block;font-size:20px}
+  .stat span{font-size:12px;color:var(--dim)}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line)}
+  th{color:var(--dim);font-weight:500}
+  [hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div data-ww-nav-slot></div>
+<div class="wrap">
+  <header>
+    <h1>My Vehicles</h1>
+    <p>Add any car, truck or bike. Log fill-ups and mileage, and the fuel gauge estimates how much is left in the tank from your real miles per gallon.</p>
+  </header>
+
+  <section class="card">
+    <div class="hint" id="status" role="status">Sign in from the menu to track your vehicles on any device.</div>
+    <div id="tools" hidden>
+      <div class="row" style="margin-top:8px">
+        <select id="pick" aria-label="Vehicle"></select>
+        <button class="ghost" id="remove" hidden>Remove</button>
+      </div>
+      <form id="addForm" class="grid" style="margin-top:12px" hidden>
+        <div><label for="vName">Name</label><input id="vName" required maxlength="40" placeholder="e.g. 2015 F-150"></div>
+        <div><label for="vTank">Tank size (gal)</label><input id="vTank" type="number" min="1" max="300" step="0.1" required></div>
+        <div><label for="vOdo">Odometer now</label><input id="vOdo" type="number" min="0" step="1" required></div>
+        <div><button type="submit">Add vehicle</button></div>
+      </form>
+    </div>
+  </section>
+
+  <section id="car" hidden>
+    <div class="card dash">
+      <svg id="gauge" viewBox="0 0 200 120" role="img" aria-label="Fuel gauge">
+        <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#262a38" stroke-width="16" stroke-linecap="round"/>
+        <path id="arc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="#3ddc97" stroke-width="16" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+        <text x="14" y="118" fill="#8d93a8" font-size="12">E</text><text x="180" y="118" fill="#8d93a8" font-size="12">F</text>
+        <line id="needle" x1="100" y1="100" x2="100" y2="30" stroke="#e8eaf2" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="100" cy="100" r="6" fill="#e8eaf2"/>
+        <text id="pct" x="100" y="80" fill="#e8eaf2" font-size="16" text-anchor="middle" font-weight="700">--</text>
+      </svg>
+      <div class="stats">
+        <div class="stat"><b id="sFuel">--</b><span>Fuel left (est.)</span></div>
+        <div class="stat"><b id="sRange">--</b><span>Miles to empty</span></div>
+        <div class="stat"><b id="sMpg">--</b><span>Average MPG</span></div>
+        <div class="stat"><b id="sOdo">--</b><span>Odometer</span></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Update mileage</h2>
+      <form id="odoForm" class="row">
+        <input id="odoNew" type="number" min="0" step="1" required aria-label="Odometer" style="flex:1 1 160px;width:auto" placeholder="Odometer reading">
+        <button type="submit">Save mileage</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Log a fill-up</h2>
+      <form id="fillForm" class="grid">
+        <div><label for="fOdo">Odometer</label><input id="fOdo" type="number" min="0" step="1" required></div>
+        <div><label for="fGal">Gallons</label><input id="fGal" type="number" min="0.1" step="0.001" required></div>
+        <div><label for="fPrice">Price / gal (optional)</label><input id="fPrice" type="number" min="0" step="0.001"></div>
+        <div><label class="check"><input id="fFull" type="checkbox" checked> Filled to full</label></div>
+        <div><button type="submit">Save fill-up</button></div>
+      </form>
+      <div class="hint">MPG is worked out between full fill-ups, so tick "Filled to full" when you fill the tank.</div>
+    </div>
+
+    <div class="card">
+      <h2>Fill-up history</h2>
+      <table><thead><tr><th>Date</th><th>Odometer</th><th>Gallons</th><th>Cost</th><th>MPG</th></tr></thead><tbody id="hist"></tbody></table>
+    </div>
+  </section>
+</div>
+
+<script>
+/* Pure maths, kept apart so it can be checked on its own.
+   v = { tank, odo, fills: { key: { at, odo, gal, price, full } } } */
+function fuelState(v) {
+  const fills = Object.values(v.fills || {}).filter(f => f && f.odo >= 0 && f.gal > 0).sort((a, b) => a.odo - b.odo || a.at - b.at);
+  const tank = Number(v.tank) || 0;
+  // MPG per full fill-up: miles since the previous full fill / gallons put in since then
+  let lastFull = null, galSince = 0, miles = 0, gals = 0;
+  const mpgOf = new Map();
+  for (const f of fills) {
+    galSince += f.gal;
+    if (f.full) {
+      if (lastFull && f.odo > lastFull.odo) { const m = f.odo - lastFull.odo; mpgOf.set(f, m / galSince); miles += m; gals += galSince; }
+      lastFull = f; galSince = 0;
+    }
+  }
+  const mpg = gals ? miles / gals : null;
+  const use = mpg || 20;   // shortcut: assumes 20 MPG until two full fill-ups give a real figure
+  let level = null, at = null;
+  for (const f of fills) {
+    if (level != null) level = Math.max(0, level - (f.odo - at) / use);
+    level = f.full ? tank : Math.min(tank, (level || 0) + f.gal);
+    at = f.odo;
+  }
+  if (level != null) level = Math.max(0, Math.min(tank, level - (Math.max(at, Number(v.odo) || 0) - at) / use));
+  return { fills, mpg, mpgOf, level, pct: level != null && tank ? level / tank : null, range: level != null ? level * use : null };
+}
+
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const KEY = "AIzaSyDeuNBGHcwU4rFyOcsfGxLHjmEdpADacmc";   // public web config, same app as the sign-in button
+  let ref = null, cars = {}, ticket = 0;
+  const status = (t) => { $("status").textContent = t; };
+  const n0 = (x, d = 0) => x == null ? "--" : Number(x).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
+  const remember = (id) => { try { localStorage.setItem("ww_vehicle", id); } catch (e) {} };
+  const remembered = () => { try { return localStorage.getItem("ww_vehicle"); } catch (e) { return null; } };
+  const script = (n) => new Promise((ok, no) => {
+    const t = document.createElement("script");
+    t.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-" + n + ".js";
+    t.onload = ok; t.onerror = () => no(new Error("couldn't load " + n));
+    document.head.appendChild(t);
+  });
+  const current = () => cars[$("pick").value];
+
+  function draw() {
+    const pick = $("pick"), keep = pick.value || remembered();
+    pick.innerHTML = "";
+    const ids = Object.keys(cars).sort((a, b) => (cars[a].name || "").localeCompare(cars[b].name || ""));
+    for (const id of ids) pick.add(new Option(cars[id].name, id));
+    pick.add(new Option("+ Add a vehicle", ""));
+    pick.value = cars[keep] ? keep : (ids[0] || "");
+    show();
+  }
+
+  function show() {
+    const id = $("pick").value, v = cars[id];
+    $("addForm").hidden = !!v; $("car").hidden = !v; $("remove").hidden = !v;
+    if (!v) return;
+    remember(id);
+    const s = fuelState(v), p = s.pct;
+    $("arc").setAttribute("stroke-dasharray", (p == null ? 0 : p * 100) + " 100");
+    $("arc").setAttribute("stroke", p == null ? "#262a38" : p < 0.15 ? "#ff5f6d" : p < 0.3 ? "#f6c453" : "#3ddc97");
+    const ang = Math.PI * (1 - (p || 0));
+    $("needle").setAttribute("x2", 100 + 70 * Math.cos(ang)); $("needle").setAttribute("y2", 100 - 70 * Math.sin(ang));
+    $("pct").textContent = p == null ? "--" : Math.round(p * 100) + "%";
+    $("sFuel").textContent = s.level == null ? "--" : n0(s.level, 1) + " gal";
+    $("sRange").textContent = n0(s.range);
+    $("sMpg").textContent = s.mpg ? n0(s.mpg, 1) : "--";
+    $("sOdo").textContent = n0(v.odo);
+    $("odoNew").value = ""; $("odoNew").placeholder = "Now " + n0(v.odo);
+    $("fOdo").value = v.odo || "";
+    const rows = s.fills.slice().reverse().slice(0, 25).map(f =>
+      "<tr><td>" + new Date(f.at).toLocaleDateString() + "</td><td>" + n0(f.odo) + "</td><td>" + n0(f.gal, 2) + (f.full ? "" : " (partial)") +
+      "</td><td>" + (f.price ? "$" + n0(f.price * f.gal, 2) : "--") + "</td><td>" + (s.mpgOf.has(f) ? n0(s.mpgOf.get(f), 1) : "--") + "</td></tr>");
+    $("hist").innerHTML = rows.join("") || '<tr><td colspan="5" class="hint">No fill-ups yet. Log one when you next get gas.</td></tr>';
+    if (s.level == null) status("Log a fill-up to start the fuel gauge.");
+    else status(s.mpg ? "Estimated from your average of " + n0(s.mpg, 1) + " MPG." : "Estimated at 20 MPG until you log two full fill-ups.");
+  }
+
+  async function signedIn(user) {
+    const mine = ++ticket;
+    if (ref) ref.off();
+    ref = null; cars = {}; $("tools").hidden = true; $("car").hidden = true;
+    if (!user || !user.email) return status("Sign in from the menu to track your vehicles on any device.");
+    status("Loading your vehicles…");
+    try {
+      if (!window.firebase.database) await script("database");
+      if (mine !== ticket) return;
+      const app = firebase.apps.find(a => a.options.apiKey === KEY);
+      const emailKey = user.email.toLowerCase().replace(/@/g, "_at_").replace(/\./g, "_");
+      ref = firebase.database(app).ref("users/" + emailKey + "/vehicles");
+      // live: a fill-up logged on your phone shows here straight away
+      ref.on("value", (snap) => { if (mine !== ticket) return; cars = snap.val() || {}; $("tools").hidden = false; draw(); if (!Object.keys(cars).length) status("Add your first vehicle below."); },
+        (e) => status("Couldn't load your vehicles (" + (e.code || e.message) + ")."));
+    } catch (e) { console.warn("vehicles", e); if (mine === ticket) status("Couldn't load your vehicles (" + (e.code || e.message) + ")."); }
+  }
+
+  const save = (p, msg) => p.then(() => status(msg)).catch(e => status("Couldn't save (" + (e.code || e.message) + ")."));
+
+  $("pick").addEventListener("change", show);
+  $("addForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const id = ref.push().key, name = $("vName").value.trim();
+    const v = { name, tank: Number($("vTank").value), odo: Math.round(Number($("vOdo").value)), addedAt: Date.now() };
+    remember(id); $("pick").value = "";
+    save(ref.child(id).set(v), "Added " + name + ".").then(() => { $("addForm").reset(); $("pick").value = id; show(); });
+  });
+  $("remove").addEventListener("click", () => {
+    const v = current(), id = $("pick").value;
+    if (v && confirm("Remove " + v.name + " and all its fill-ups?")) save(ref.child(id).remove(), "Removed " + v.name + ".");
+  });
+  $("odoForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = current(), odo = Math.round(Number($("odoNew").value));
+    if (odo < (v.odo || 0) && !confirm("That's lower than the last reading (" + n0(v.odo) + "). Save it anyway?")) return;
+    save(ref.child($("pick").value + "/odo").set(odo), "Mileage saved.");
+  });
+  $("fillForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const v = current(), id = $("pick").value, odo = Math.round(Number($("fOdo").value));
+    const f = { at: Date.now(), odo, gal: Number($("fGal").value), full: $("fFull").checked };
+    if (Number($("fPrice").value) > 0) f.price = Number($("fPrice").value);
+    const up = {}; up[id + "/fills/" + ref.push().key] = f;
+    if (odo > (v.odo || 0)) up[id + "/odo"] = odo;
+    save(ref.update(up), "Fill-up saved.").then(() => { $("fGal").value = ""; $("fPrice").value = ""; $("fFull").checked = true; });
+  });
+
+  window.addEventListener("ww-auth", (e) => signedIn(e.detail.user));
+})();
+</script>
+</body>
+</html>
