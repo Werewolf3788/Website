@@ -6,6 +6,7 @@
  *   - "Next release" hero with a live countdown (soonest upcoming date)
  *   - Upcoming: every future release, each with its own countdown
  *   - Out now: everything already released (or with no date set)
+ *   - Watch & listen: YouTube / SoundCloud / Spotify players from the Sheet tabs
  * The home-page badge now only appears while a countdown is running and links here.
  * ========================================================================== -->
 <html lang="en">
@@ -113,6 +114,11 @@
       <h2 class="sec"><i class="fa-solid fa-compact-disc"></i>Out now <small id="out-count"></small></h2>
       <div id="out-grid" class="grid"></div>
     </section>
+
+    <section id="play-wrap" class="hidden mb-8">
+      <h2 class="sec"><i class="fa-solid fa-headphones"></i>Watch &amp; listen <small id="play-count"></small></h2>
+      <div id="play-grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))"></div>
+    </section>
   </main>
 
   <script type="module">
@@ -162,6 +168,26 @@
     }
 
     let releases = [];
+    let lastPlayHtml = '';
+
+    // Only players from these sites are shown; anything else in the sheet is ignored.
+    const PLAYERS = [
+      { key: 'youtube',    host: /^(www\.)?youtube(-nocookie)?\.com$/, path: /^\/embed\//, h: 'aspect-ratio:16/9' },
+      { key: 'soundcloud', host: /^w\.soundcloud\.com$/,             path: /^\/player\//, h: 'height:166px' },
+      { key: 'spotify',    host: /^open\.spotify\.com$/,             path: /^\/embed\//, h: 'height:152px' },
+    ];
+    function playerSrc(raw, p) {
+      try {
+        const u = new URL(String(raw || '').trim(), location.href);
+        return u.protocol === 'https:' && p.host.test(u.hostname) && p.path.test(u.pathname) ? u.href : '';
+      } catch { return ''; }
+    }
+    function players(r) {
+      return PLAYERS.map(p => ({ p, src: playerSrc(r[p.key], p) })).filter(x => x.src).map(({ p, src }) =>
+        `<iframe src="${esc(src)}" title="${esc(r.name)} on ${p.key}" style="width:100%;${p.h};border:0;border-radius:.75rem;display:block"
+          loading="lazy" allow="autoplay; encrypted-media; picture-in-picture; clipboard-write" allowfullscreen
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>`).join('');
+    }
 
     function card(r, upcoming) {
       const sub = isNaN(r.date) ? 'Streaming now' : (upcoming ? fmtDate(r.date) : 'Released ' + fmtDate(r.date));
@@ -207,6 +233,17 @@
       $('out-count').textContent = out.length ? `(${out.length})` : '';
       $('out-grid').innerHTML = out.map(r => card(r, false)).join('');
 
+      const playable = releases.map(r => ({ r, html: players(r) })).filter(x => x.html)
+        .sort((a, b) => (isNaN(b.r.date) ? -Infinity : b.r.date) - (isNaN(a.r.date) ? -Infinity : a.r.date));
+      $('play-wrap').classList.toggle('hidden', !playable.length);
+      $('play-count').textContent = playable.length ? `(${playable.length})` : '';
+      const playHtml = playable.map(({ r, html }) => `
+        <div class="card p-3 grid gap-3">
+          <h3 class="font-black text-sm">${esc(r.name)}</h3>${html}
+        </div>`).join('');
+      // Rebuilding the iframes would stop whatever is playing, so only touch them when they change
+      if (playHtml !== lastPlayHtml) $('play-grid').innerHTML = lastPlayHtml = playHtml;
+
       tick();
     }
 
@@ -247,7 +284,8 @@
           name: it.name || it.title || key.replace(/_/g, ' '),
           url: fixUrl(it.url || it.link, '#'),
           date: parseDittoDate(it.date),
-          image: fixUrl(it.image || it.img || it.icon, PLACEHOLDER)
+          image: fixUrl(it.image || it.img || it.icon, PLACEHOLDER),
+          youtube: it.youtube, soundcloud: it.soundcloud, spotify: it.spotify
         };
       }).filter(Boolean);
       render();
