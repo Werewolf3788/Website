@@ -1,0 +1,191 @@
+// ============================================================ map
+let mapBase = null;
+function buildMapBase() {
+  const S = 420;
+  const c = document.createElement('canvas'); c.width = c.height = S;
+  const g = c.getContext('2d');
+  const img = g.createImageData(S, S);
+  const n = new THREE.Vector3();
+  for (let y = 0; y < S; y++) {
+    for (let x = 0; x < S; x++) {
+      const wx = -MAP / 2 + (x / S) * MAP, wz = -MAP / 2 + (y / S) * MAP;
+      const h = world.heightAt(wx, wz);
+      let r, gg, b;
+      if (h < WATER) { r = 24; gg = 52; b = 58; }
+      else {
+        const t = clamp((h - 2) / 44, 0, 1);
+        r = lerp(96, 128, t); gg = lerp(118, 132, t); b = lerp(72, 118, t);
+        if (h > 32) { r += 30; gg += 24; b += 18; }
+        const sl = world.slopeAt(wx, wz);
+        if (sl > 0.4) { r += 18; gg += 14; b += 8; }
+      }
+      const k = (y * S + x) * 4;
+      img.data[k] = r; img.data[k + 1] = gg; img.data[k + 2] = b; img.data[k + 3] = 255;
+    }
+  }
+  g.putImageData(img, 0, 0);
+  // vignette + grid
+  const grd = g.createRadialGradient(S / 2, S / 2, S * 0.32, S / 2, S / 2, S * 0.7);
+  grd.addColorStop(0, 'rgba(0,0,0,0)'); grd.addColorStop(1, 'rgba(0,0,0,.55)');
+  g.fillStyle = grd; g.fillRect(0, 0, S, S);
+  g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1;
+  for (let i = 1; i < 6; i++) {
+    g.beginPath(); g.moveTo(S * i / 6, 0); g.lineTo(S * i / 6, S); g.stroke();
+    g.beginPath(); g.moveTo(0, S * i / 6); g.lineTo(S, S * i / 6); g.stroke();
+  }
+  mapBase = c;
+}
+function drawMap() {
+  if (!mapBase) buildMapBase();
+  const cv = el.mapC, g = cv.getContext('2d'), W = cv.width;
+  g.clearRect(0, 0, W, W);
+  g.drawImage(mapBase, 0, 0, W, W);
+  const toPx = (x, z) => [((x + MAP / 2) / MAP) * W, ((z + MAP / 2) / MAP) * W];
+  // camp
+  let [cx, cy] = toPx(0, 8);
+  g.fillStyle = '#e8c37a'; g.beginPath(); g.moveTo(cx, cy - 10); g.lineTo(cx + 9, cy + 7); g.lineTo(cx - 9, cy + 7); g.closePath(); g.fill();
+  g.fillStyle = '#0d120f'; g.font = 'bold 13px system-ui'; g.textAlign = 'center'; g.fillText('CAMP', cx, cy + 24);
+  // spotted animals
+  animals.list.forEach(a => {
+    if (!a.spotted && !a.harvestable) return;
+    const [x, y] = toPx(a.pos.x, a.pos.z);
+    g.fillStyle = a.harvestable ? '#f87171' : '#f5e6c8';
+    g.beginPath(); g.arc(x, y, a.harvestable ? 5 : 3.4, 0, 7); g.fill();
+  });
+  // tracked
+  if (tracked.animal && !tracked.animal.dead) {
+    const [x, y] = toPx(tracked.animal.pos.x, tracked.animal.pos.z);
+    g.strokeStyle = '#f87171'; g.lineWidth = 2; g.beginPath(); g.arc(x, y, 10, 0, 7); g.stroke();
+  }
+  // player arrow
+  const [px, py] = toPx(player.pos.x, player.pos.z);
+  g.save(); g.translate(px, py); g.rotate(-player.yaw);
+  g.fillStyle = '#22c55e'; g.beginPath(); g.moveTo(0, -12); g.lineTo(9, 9); g.lineTo(0, 4); g.lineTo(-9, 9); g.closePath(); g.fill();
+  g.restore();
+  el.mapLegend.textContent = 'You (green) · camp (gold) · spotted animals (pale) · downed animals (red). Water is dark blue. The reserve is 900 m across.';
+}
+
+// ============================================================ compass HUD
+const cctx = el.compass.getContext('2d');
+function drawCompass() {
+  const W = el.compass.width, H = el.compass.height;
+  cctx.clearRect(0, 0, W, H);
+  const heading = ((-player.yaw * 180 / Math.PI) % 360 + 360) % 360;
+  const span = 110;
+  const grad = cctx.createLinearGradient(0, 0, W, 0);
+  grad.addColorStop(0, 'rgba(0,0,0,0)'); grad.addColorStop(.5, 'rgba(0,0,0,.34)'); grad.addColorStop(1, 'rgba(0,0,0,0)');
+  cctx.fillStyle = grad; cctx.fillRect(0, 0, W, H);
+  for (let d = -span; d <= span; d += 5) {
+    const deg = heading + d;
+    const x = W / 2 + (d / span) * (W / 2);
+    const norm = ((deg % 360) + 360) % 360;
+    const cardinal = Math.round(norm / 45) * 45 % 360;
+    const isCard = Math.abs(norm - cardinal) < 2.5 && cardinal % 90 === 0;
+    const is45 = Math.abs(norm - cardinal) < 2.5;
+    cctx.strokeStyle = isCard ? 'rgba(255,255,255,.85)' : is45 ? 'rgba(232,195,122,.5)' : 'rgba(255,255,255,.2)';
+    cctx.lineWidth = isCard ? 2 : 1;
+    cctx.beginPath();
+    cctx.moveTo(x, H - (isCard ? 24 : is45 ? 15 : 10));
+    cctx.lineTo(x, H - 6);
+    cctx.stroke();
+    if (isCard) {
+      cctx.fillStyle = '#f3e9cf'; cctx.font = '700 26px Georgia, serif'; cctx.textAlign = 'center';
+      cctx.fillText(['N', 'E', 'S', 'W'][(cardinal / 90) % 4], x, H - 30);
+    }
+  }
+  // markers: camp + tracked animal
+  const markers = [];
+  const campB = Math.atan2(-player.pos.x, -(8 - player.pos.z));
+  markers.push({ b: campB, icon: '▲', col: '#e8c37a', label: 'camp' });
+  if (tracked.animal) markers.push({ b: bearingTo(tracked.animal.pos), icon: '●', col: '#f87171', label: 'blood' });
+  const pb = -player.yaw;
+  markers.forEach(m => {
+    let dd = ((m.b - pb) * 180 / Math.PI + 540) % 360 - 180;
+    if (Math.abs(dd) > span) dd = ((dd + 540) % 360 - 180) * 0.99;
+    if (Math.abs(dd) > span) return;
+    const x = W / 2 + (dd / span) * (W / 2);
+    cctx.fillStyle = m.col; cctx.font = '13px system-ui'; cctx.textAlign = 'center';
+    cctx.fillText(m.icon, x, 16);
+  });
+  // centre pointer
+  cctx.fillStyle = '#e8c37a';
+  cctx.beginPath(); cctx.moveTo(W / 2, H - 2); cctx.lineTo(W / 2 - 7, H - 12); cctx.lineTo(W / 2 + 7, H - 12); cctx.closePath(); cctx.fill();
+
+}
+
+// ============================================================ HUD update
+let hudT = 0;
+let twigT = 3, twigFlash = 0, branchToastT = 0, scentWarnT = 0;
+
+// The animal you are closest to, and how close it is to bolting. This is the
+// stalking read-out: what it is doing, whether it has noticed you, and how much
+// of your scent the wind is carrying to its nose.
+function updateTension() {
+  if (!el.tension) return;
+  branchToastT -= 0.1; scentWarnT -= 0.1;
+  let best = null, bd = 1e9;
+  for (const a of animals.list) {
+    if (a.dead) continue;
+    const d = Math.hypot(a.pos.x - player.pos.x, a.pos.z - player.pos.z);
+    if (d < bd) { bd = d; best = a; }
+  }
+  const show = !!best && bd < 155;
+  el.tension.classList.toggle('on', show);
+  if (!show) { el.tension.classList.remove('hot', 'spook'); return; }
+  const sp = SPECIES[best.spId];
+  const lvl = clamp(best.alert / 1.15, 0, 1);
+  let txt = 'Unaware';
+  if (best.state === 'flee') txt = 'Bolting — the chance is gone';
+  else if (best.state === 'spook') txt = 'Trotting off, looking back';
+  else if (best.state === 'alert') txt = 'It has seen you — freeze';
+  else if (lvl > 0.5) txt = 'Nervous';
+  else if (lvl > 0.22) txt = 'It suspects something';
+  el.tensionTxt.textContent = txt;
+  el.tensionAnimal.textContent = sp.name + (best.trophyClass ? ' ★' : '') + ' · ' + Math.round(bd) + ' m · ' +
+    (best.state === 'bed' ? 'bedded down' : best.state === 'graze' ? 'feeding' : best.state === 'alert' ? 'staring at you' : 'moving');
+  el.tensionBar.style.width = (lvl * 100).toFixed(0) + '%';
+  el.tension.classList.toggle('hot', lvl > 0.42);
+  el.tension.classList.toggle('spook', best.state === 'flee' || best.state === 'spook');
+  // wind check: your scent blowing straight at it is the quietest way to be found out
+  if (bd < 135 && scentWarnT <= 0) {
+    const dx = best.pos.x - player.pos.x, dz = best.pos.z - player.pos.z;
+    const dot = (dx * wind.dir.x + dz * wind.dir.z) / (bd || 1);
+    if (dot > 0.45 && wind.strength > 0.35) {
+      scentWarnT = 45;
+      toast('Wind is against you', 'Your scent is drifting to the ' + sp.tag.toLowerCase() + '. Circle around it.');
+    }
+  }
+}
+
+function updateHud(dt) {
+  hudT -= dt;
+  if (hudT > 0) return;
+  hudT = 0.1;
+  el.stam.style.width = (player.stamina / player.maxStamina * 100).toFixed(1) + '%';
+  el.noiseBar.style.width = clamp(player.noise * 100, 3, 100) + '%';
+  el.noise.classList.toggle('hot', player.noise > 0.62);
+  el.noiseWord.textContent = player.noise > 0.85 ? 'Loud' : player.noise > 0.5 ? 'Rustling' : player.noise > 0.2 ? 'Quiet' : 'Silent';
+  el.stance.textContent = player.stance === 'stand' ? 'Standing' : player.stance === 'crouch' ? 'Crouching' : 'Prone';
+  // clock
+  const mins = Math.floor(gameClock.minutes) % 1440;
+  const hh = String(Math.floor(mins / 60)).padStart(2, '0'), mm = String(mins % 60).padStart(2, '0');
+  el.clock.textContent = hh + ':' + mm;
+  el.reserve.textContent = 'Wolf Creek Reserve · ' + hh + ':' + mm;
+  // wind
+  const wb = Math.atan2(wind.dir.x, -wind.dir.z);
+  let ddeg = ((wb + player.yaw) * 180 / Math.PI + 540) % 360 - 180;
+  el.windArrow.style.transform = 'rotate(' + (90 + ddeg) + 'deg)';
+  el.windSpeed.textContent = (wind.strength * 4.6).toFixed(1);
+  // ammo / reload
+  el.ammo.innerHTML = weapons.ammo + '<small>/' + weapons.weapon.capacity + '</small>';
+  el.reloadRing.style.display = weapons.isReloading() ? 'block' : 'none';
+  // scope / crosshair
+  el.scope.classList.toggle('on', weapons.state.scoped);
+  el.cross.classList.toggle('hide', weapons.state.scoped || player.binoc);
+  if (player.aiming && !player.binoc && weapons.weapon.scope === 0) el.cross.style.transform = 'scale(.72)';
+  else el.cross.style.transform = '';
+  drawCompass();
+  updateHarvestPrompt();
+  updateTension();
+}
+
