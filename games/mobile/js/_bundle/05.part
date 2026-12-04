@@ -1,0 +1,115 @@
+// ============================================================ missions
+function missionEvent(ev) {
+  let changed = false;
+  P.missions.forEach((m, i) => {
+    if (m.done) return;
+    let inc = 0;
+    if (m.kind === 'species' && ev.harvested && ev.animal && ev.animal.spId === m.sp) inc = 1;
+    if (m.kind === 'bear' && ev.harvested && ev.animal && ev.animal.spId === 'bear') inc = 1;
+    if (m.kind === 'hare' && ev.harvested && ev.animal && ev.animal.spId === 'hare') inc = 1;
+    if (m.kind === 'distance' && ev.harvested && ev.distance >= m.target) inc = 1;
+    if (m.kind === 'medal' && ev.harvested && medalRank(ev.medal) >= medalRank(m.text.includes('diamond') ? 'diamond' : 'gold')) inc = 1;
+    if (m.kind === 'vital' && ev.zone === 'vitals' && ev.harvested) inc = 1;
+    if (m.kind === 'head' && (ev.zone === 'head' || ev.zone === 'neck') && ev.harvested) inc = 1;
+    if (m.kind === 'weapon' && ev.harvested && ev.weapon === m.weapon) inc = 1;
+    if (inc) {
+      m.n = Math.min(m.target, (m.n || 0) + inc);
+      changed = true;
+      if (m.n >= m.target) {
+        m.done = true;
+        P.cash += m.cash; P.xp += m.xp; P.points += 1;
+        P.ordersDone = (P.ordersDone || 0) + 1;
+        toast('Field order complete', m.text + ' · +$' + m.cash + ' · +' + m.xp + ' XP');
+        audio.ui(true);
+        setTimeout(() => { replaceMission(i); }, 400);
+      }
+      renderMissionHud();
+    }
+  });
+  if (changed) { persist(); checkGoals(); }
+}
+function medalRank(m) { return { none: 0, bronze: 1, silver: 2, gold: 3, diamond: 4 }[m] || 0; }
+function replaceMission(i) {
+  P.missions[i] = null;
+  P.missions = P.missions.filter(Boolean);
+  ensureMissions();
+  renderMissionHud(); persist();
+}
+function renderMissionHud() {
+  const m = P.missions.find(x => x && !x.done) || P.missions[0];
+  if (!m) { el.mission.textContent = '—'; return; }
+  el.mission.innerHTML = m.text + ' <b>' + (m.n || 0) + '/' + m.target + '</b>';
+}
+
+// ============================================================ spotting
+let spotT = 0, spotAnimal = null, spotHideT = 0;
+function updateSpotting(dt) {
+  spotT -= dt; spotHideT -= dt;
+  if (spotT > 0) return;
+  spotT = 0.16;
+  const ray = new THREE.Raycaster();
+  const dir = new THREE.Vector3(); camera.getWorldDirection(dir);
+  ray.set(camera.position, dir);
+  ray.far = player.binoc ? 420 : 260;
+  const hit = animals.raycast(ray, ray.far);
+  if (hit) {
+    const a = hit.animal;
+    const d = hit.distance;
+    const eyeBoost = sk('eye') * 45;
+    const canId = player.binoc || d < 110 + eyeBoost || a.spotted;
+    if (canId) {
+      a.spotted = true;
+      const sp = SPECIES[a.spId];
+      const stars = clamp(Math.round((a.score() / (sp.baseScore * 1.55)) * 5), 1, 5);
+      el.spotSex.textContent = (a.sex === 'male' ? 'Male' : 'Female') + ' · ' + sp.tag;
+      el.spotName.textContent = sp.name;
+      const wErr = sk('eye') ? 0.05 : 0.14;
+      const wEst = a.weight * (1 - wErr + Math.random() * wErr * 2);
+      el.spotMeta.textContent = Math.round(d) + ' m · ~' + wEst.toFixed(1) + ' kg' + (a.trophyClass ? ' · ★ TROPHY CLASS' : '') + (player.binoc ? ' · ' + a.state : '');
+      el.spotStars.textContent = '★★★★★'.slice(0, stars) + '☆☆☆☆☆'.slice(0, 5 - stars);
+      el.spotCard.classList.add('on');
+      spotHideT = 3.4;
+      if (spotAnimal !== a) {
+        spotAnimal = a;
+        const cx = P.codex[a.spId] || (P.codex[a.spId] = { seen: 0, harvested: 0, best: 0, bestWeight: 0 });
+        if (!a.seenCounted) { a.seenCounted = true; cx.seen++; }
+      }
+    }
+  }
+  if (spotHideT <= 0) el.spotCard.classList.remove('on');
+}
+
+// ============================================================ calls, binocs
+function callAnimal() {
+  if (!running || uiOpen) return;
+  const idx = Math.floor(Math.random() * animals.list.length);
+  const near = animals.list
+    .filter(a => !a.dead && Math.hypot(a.pos.x - player.pos.x, a.pos.z - player.pos.z) < 170)
+    .sort((a, b) => Math.hypot(a.pos.x - player.pos.x, a.pos.z - player.pos.z) - Math.hypot(b.pos.x - player.pos.x, b.pos.z - player.pos.z));
+  const target = near[0];
+  const kind = target ? target.sp.tag.toLowerCase() : 'deer';
+  audio.call(target && target.spId === 'elk' ? 'elk' : target && target.spId === 'boar' ? 'boar' : target && target.spId === 'bear' ? 'bear' : target && target.spId === 'fox' ? 'fox' : target && target.spId === 'hare' ? 'hare' : 'deer');
+  toast('You call into the trees', target ? 'Something answers to the ' + compassWord(bearingTo(target.pos)) : 'Only the wind answers.');
+  // curious animals turn and come closer
+  animals.list.forEach(a => {
+    if (a.dead) return;
+    const d = Math.hypot(a.pos.x - player.pos.x, a.pos.z - player.pos.z);
+    if (d < 150) {
+      a.alert = Math.max(0, a.alert - 0.25);
+      if (a.state === 'wander' || a.state === 'graze') {
+        a.heading = bearingTo(a.pos) + Math.PI + rnd(-0.5, 0.5);
+        a.state = 'wander'; a.stateT = rnd(3, 6);
+        a.curious = 6;
+      }
+    }
+  });
+}
+function toggleBino() {
+  if (!running || uiOpen) return;
+  player.binoc = !player.binoc;
+  player.aiming = false;
+  el.bino.classList.toggle('on', player.binoc);
+  audio.ui(player.binoc);
+  if (player.binoc) toast('Binoculars', 'Identify animals without spooking them.');
+}
+
