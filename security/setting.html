@@ -94,6 +94,7 @@ button.danger{background:rgba(231,76,60,.12);border-color:var(--danger);color:va
     <button type="button" class="pill" data-tab="privacy">🔒 Privacy settings</button>
     <button type="button" class="pill" data-tab="sync">🎮 Game accounts</button>
     <button type="button" class="pill" data-tab="wifi">📶 Wi-Fi networks</button>
+    <button type="button" class="pill" data-tab="cars">🚗 Vehicles</button>
   </div>
 
   <div id="linkBox">
@@ -207,6 +208,19 @@ button.danger{background:rgba(231,76,60,.12);border-color:var(--danger);color:va
     </div>
     <div id="wifiMine"></div>
     <div id="wifiShared" class="hidden"></div>
+  </div>
+
+  <div id="carPane" class="hidden" data-tab="cars">
+    <p class="hint">Add each vehicle once here. Log fill-ups and see the fuel gauge on <a href="../vehicles.html">My Vehicles</a>.</p>
+    <label style="display:flex;gap:8px;align-items:center;font-weight:500"><input type="checkbox" id="carClay" style="width:auto"> I live in Clay County, IL</label>
+    <p class="hint">Turns on the shared Clay County gas prices when you log a fill-up. Everywhere else, you type the price from the pump.</p>
+    <div id="carList" class="box"></div>
+    <form id="carAdd">
+      <label for="carName">Vehicle name</label><input id="carName" required maxlength="40" placeholder="e.g. 2015 F-150">
+      <div class="row"><div><label for="carTank">Tank size (gallons)</label><input id="carTank" type="number" min="1" max="300" step="0.1" required></div>
+      <div><label for="carOdo">Odometer when added</label><input id="carOdo" type="number" min="0" step="1" required></div></div>
+      <div class="row" style="margin-top:10px"><button class="primary" type="submit">+ Add vehicle</button></div>
+    </form>
   </div>
 
   <div class="savebar"><button class="primary" id="save">Save settings</button><span id="saveState" class="hint" role="status"></span></div>
@@ -695,13 +709,13 @@ $('save').onclick=async()=>{
     try{sessionStorage.setItem('ww_set_tab',tab)}catch(e){}
     $('tabs').querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
     $('app').querySelectorAll('[data-tab]:not(.pill)').forEach(c=>c.classList.toggle('hidden',c.dataset.tab!==tab));
-    document.querySelector('#app .savebar').classList.toggle('hidden',tab==='wifi');
+    document.querySelector('#app .savebar').classList.toggle('hidden',tab==='wifi'||tab==='cars');
     if(tab==='wifi'&&window.Wifi)Wifi.open();
   }
   $('tabs').onclick=e=>{const b=e.target.closest('.pill');if(b)show(b.dataset.tab)};
   window.showTab=show;
   let t='account';try{t=(location.hash.match(/tab=(\w+)/)||[])[1]||sessionStorage.getItem('ww_set_tab')||'account'}catch(e){}
-  show(['account','privacy','sync','wifi'].includes(t)?t:'account');
+  show(['account','privacy','sync','wifi','cars'].includes(t)?t:'account');
 })();
 
 // ---- Wi-Fi networks: wifi/{ownerKey}/{id} (rules decide who can read each one), wifi_index/{ownerKey}/{id}=true for shared ones ----
@@ -832,6 +846,33 @@ window.Wifi=(function(){
   return {open,_qrText:qrText,reset(){opened=false;mine={};dirty.clear();remoteWaiting=null;try{mineRef&&mineRef.off()}catch(e){}mineRef=null;stopShared()}};
 })();
 
+// ---- Vehicles: Firestore user/{friend_code}/platform/vehicles = {vehicles:{id:{name,tank,odo,addedAt,fills}}, clay_county}; fill-ups are logged on vehicles.html ----
+window.Cars=(function(){
+  let ref=null,stop=null;
+  function start(){
+    if(stop)stop();stop=null;ref=null;
+    const code=String(D.friend_code||'').toUpperCase();
+    if(!code){$('carList').innerHTML='<p class="hint" style="margin:0">Your friend code is still being set up. Reload this page in a moment.</p>';return}
+    ref=fs.collection('user').doc(code).collection('platform').doc('vehicles');
+    stop=ref.onSnapshot(sn=>{
+      const d=sn.data()||{},cars=d.vehicles||{},ids=Object.keys(cars);
+      $('carClay').checked=d.clay_county===true;
+      $('carList').innerHTML=ids.length?ids.map(id=>`<div class="row" style="justify-content:space-between;margin:4px 0"><span><strong>${esc(cars[id].name||'')}</strong> <span class="hint">${esc(cars[id].tank)} gal tank, added at ${Number(cars[id].odo||0).toLocaleString()} miles</span></span><button type="button" class="danger" data-del="${esc(id)}">Remove</button></div>`).join(''):'<p class="hint" style="margin:0">No vehicles yet.</p>';
+      $('carList').querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+        const c=cars[b.dataset.del];if(!confirm('Remove '+c.name+' and all its fill-ups?'))return;
+        try{await ref.update({['vehicles.'+b.dataset.del]:firebase.firestore.FieldValue.delete()});say('Removed '+c.name+'.')}catch(e){say(e.message,1)}});
+    },e=>say(e.message,1));
+  }
+  $('carClay').onchange=async()=>{if(!ref)return;try{await ref.set({clay_county:$('carClay').checked},{merge:true});say($('carClay').checked?'Clay County gas prices turned on.':'Clay County gas prices turned off.')}catch(e){say(e.message,1)}};
+  $('carAdd').onsubmit=async e=>{
+    e.preventDefault();if(!ref)return;
+    const id='v'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const v={name:$('carName').value.trim(),tank:Number($('carTank').value),odo:Math.round(Number($('carOdo').value)),addedAt:Date.now()};
+    try{await ref.set({vehicles:{[id]:v}},{merge:true});$('carAdd').reset();say('Added '+v.name+'.')}catch(err){say(err.message,1)}
+  };
+  return {start};
+})();
+
 // ---- Link / unlink sign-in methods ----
 const DISCORD_AUTH='https://ww-discord-auth.onrender.com';
 let DL=null; // linked Discord account {id, username, avatar} or null
@@ -912,6 +953,7 @@ $('del').onclick=async()=>{
   try{
     const code=D.friend_code;
     if(code)await db.ref('accounts/friend_codes/'+code).remove();
+    if(code)await fs.collection('user').doc(String(code).toUpperCase()).collection('platform').doc('vehicles').delete().catch(()=>{});
     await db.ref('user_secrets/'+K).remove();
     await db.ref('users/'+K).remove();
     if(U.email){const doc=fs.collection('users').doc(U.email.toLowerCase());
@@ -927,6 +969,7 @@ auth.onAuthStateChanged(async u=>{
   U=u;$('authBox').classList.toggle('hidden',!!u);$('app').classList.toggle('hidden',!u);
   if(u){K=keyOf(u);try{await adoptUidData();await load()}catch(e){say(e.message,1)}
     try{Wifi.reset();if(!$('wifiPane').classList.contains('hidden'))Wifi.open()}catch(e){}
+    try{Cars.start()}catch(e){}
     // Back from the Discord login server after "Link Discord"
     const h=location.hash,ok=/ww_discord_linked=1/.test(h),er=h.match(/ww_discord_link_error=([^&]+)/);
     if(ok||er){try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}

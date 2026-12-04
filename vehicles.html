@@ -54,7 +54,7 @@
 <div class="wrap">
   <header>
     <h1>My Vehicles</h1>
-    <p>Add any car, truck or bike. Log fill-ups and mileage, and the fuel gauge estimates how much is left in the tank from your real miles per gallon.</p>
+    <p>Log fill-ups and mileage for any car, truck or bike. The fuel gauge estimates how much is left in the tank from your real miles per gallon. Add or remove vehicles in <a href="security/setting.html#tab=cars" style="color:#b9b3ff">Settings → Vehicles</a>.</p>
   </header>
 
   <section class="card">
@@ -62,14 +62,7 @@
     <div id="tools" hidden>
       <div class="row" style="margin-top:8px">
         <select id="pick" aria-label="Vehicle"></select>
-        <button class="ghost" id="remove" hidden>Remove</button>
       </div>
-      <form id="addForm" class="grid" style="margin-top:12px" hidden>
-        <div><label for="vName">Name</label><input id="vName" required maxlength="40" placeholder="e.g. 2015 F-150"></div>
-        <div><label for="vTank">Tank size (gal)</label><input id="vTank" type="number" min="1" max="300" step="0.1" required></div>
-        <div><label for="vOdo">Odometer now</label><input id="vOdo" type="number" min="0" step="1" required></div>
-        <div><button type="submit">Add vehicle</button></div>
-      </form>
     </div>
   </section>
 
@@ -104,10 +97,12 @@
       <form id="fillForm" class="grid">
         <div><label for="fOdo">Odometer</label><input id="fOdo" type="number" min="0" step="1" required></div>
         <div><label for="fGal">Gallons</label><input id="fGal" type="number" min="0.1" step="0.001" required></div>
+        <div id="stationBox" hidden><label for="fStation">Station (Clay County, IL)</label><select id="fStation"><option value="">Other / type my own price</option></select></div>
         <div><label for="fPrice">Price / gal (optional)</label><input id="fPrice" type="number" min="0" step="0.001"></div>
         <div><label class="check"><input id="fFull" type="checkbox" checked> Filled to full</label></div>
         <div><button type="submit">Save fill-up</button></div>
       </form>
+      <div class="hint" id="stationNote" role="status"></div>
       <div class="hint">MPG is worked out between full fill-ups, so tick "Filled to full" when you fill the tank.</div>
     </div>
 
@@ -149,7 +144,7 @@ function fuelState(v) {
 (function () {
   const $ = (id) => document.getElementById(id);
   const KEY = "AIzaSyDeuNBGHcwU4rFyOcsfGxLHjmEdpADacmc";   // public web config, same app as the sign-in button
-  let ref = null, cars = {}, ticket = 0;
+  let ref = null, stop = null, cars = {}, ticket = 0;
   const status = (t) => { $("status").textContent = t; };
   const n0 = (x, d = 0) => x == null ? "--" : Number(x).toLocaleString(undefined, { maximumFractionDigits: d, minimumFractionDigits: d });
   const remember = (id) => { try { localStorage.setItem("ww_vehicle", id); } catch (e) {} };
@@ -169,14 +164,13 @@ function fuelState(v) {
     pick.innerHTML = "";
     const ids = Object.keys(cars).sort((a, b) => (cars[a].name || "").localeCompare(cars[b].name || ""));
     for (const id of ids) pick.add(new Option(cars[id].name, id));
-    pick.add(new Option("+ Add a vehicle", ""));
     pick.value = cars[keep] ? keep : (ids[0] || "");
     show();
   }
 
   function show() {
     const id = $("pick").value, v = cars[id];
-    $("addForm").hidden = !!v; $("car").hidden = !v; $("remove").hidden = !v;
+    $("car").hidden = !v;
     if (!v) return;
     remember(id);
     const s = fuelState(v), p = s.pct;
@@ -199,21 +193,33 @@ function fuelState(v) {
     else status(s.mpg ? "Estimated from your average of " + n0(s.mpg, 1) + " MPG." : "Estimated at 20 MPG until you log two full fill-ups.");
   }
 
+  // Firestore user/{FRIEND_CODE}/platform/vehicles = { vehicles: { id: {name, tank, odo, fills: {key: fill}} }, clay_county }
+  // (same place as saved PCs; vehicles are added in Settings → Vehicles)
   async function signedIn(user) {
     const mine = ++ticket;
-    if (ref) ref.off();
-    ref = null; cars = {}; $("tools").hidden = true; $("car").hidden = true;
+    if (stop) stop();
+    stop = null; ref = null; cars = {}; $("tools").hidden = true; $("car").hidden = true;
     if (!user || !user.email) return status("Sign in from the menu to track your vehicles on any device.");
     status("Loading your vehicles…");
     try {
       if (!window.firebase.database) await script("database");
+      if (!window.firebase.firestore) await script("firestore");
       if (mine !== ticket) return;
       const app = firebase.apps.find(a => a.options.apiKey === KEY);
       const emailKey = user.email.toLowerCase().replace(/@/g, "_at_").replace(/\./g, "_");
-      ref = firebase.database(app).ref("users/" + emailKey + "/vehicles");
+      const friend = String((await firebase.database(app).ref("users/" + emailKey + "/friend_code").once("value")).val() || "").toUpperCase();
+      if (mine !== ticket) return;
+      if (!friend) return status("Your account has no friend code yet. Open Settings once to get one, then come back.");
+      ref = firebase.firestore(app).collection("user").doc(friend).collection("platform").doc("vehicles");
       // live: a fill-up logged on your phone shows here straight away
-      ref.on("value", (snap) => { if (mine !== ticket) return; cars = snap.val() || {}; $("tools").hidden = false; draw(); if (!Object.keys(cars).length) status("Add your first vehicle below."); },
-        (e) => status("Couldn't load your vehicles (" + (e.code || e.message) + ")."));
+      stop = ref.onSnapshot((snap) => {
+        if (mine !== ticket) return;
+        const d = snap.data() || {};
+        cars = d.vehicles || {};
+        $("stationBox").hidden = d.clay_county !== true;   // shared prices only for Clay County, IL (Settings → Vehicles)
+        $("tools").hidden = false; draw();
+        if (!Object.keys(cars).length) { $("tools").hidden = true; status("Add your first vehicle in Settings → Vehicles, then come back here to log fill-ups."); }
+      }, (e) => status("Couldn't load your vehicles (" + (e.code || e.message) + ")."));
     } catch (e) { console.warn("vehicles", e); if (mine === ticket) status("Couldn't load your vehicles (" + (e.code || e.message) + ")."); }
   }
 
@@ -221,34 +227,35 @@ function fuelState(v) {
   const save = (p, msg) => p.then(() => { status(msg); return true; }).catch(e => { status("Couldn't save (" + (e.code || e.message) + ")."); return false; });
 
   $("pick").addEventListener("change", show);
-  $("addForm").addEventListener("submit", (e) => {
-    e.preventDefault();
-    const id = ref.push().key, name = $("vName").value.trim();
-    const v = { name, tank: Number($("vTank").value), odo: Math.round(Number($("vOdo").value)), addedAt: Date.now() };
-    $("pick").value = "";
-    save(ref.child(id).set(v), "Added " + name + ".").then((ok) => {
-      if (!ok) { $("pick").value = ""; show(); return; }   // bring the add form (and what was typed) back
-      remember(id); $("addForm").reset(); $("pick").value = id; show();
-    });
-  });
-  $("remove").addEventListener("click", () => {
-    const v = current(), id = $("pick").value;
-    if (v && confirm("Remove " + v.name + " and all its fill-ups?")) save(ref.child(id).remove(), "Removed " + v.name + ".");
-  });
   $("odoForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const v = current(), odo = Math.round(Number($("odoNew").value));
     if (odo < (v.odo || 0) && !confirm("That's lower than the last reading (" + n0(v.odo) + "). Save it anyway?")) return;
-    save(ref.child($("pick").value + "/odo").set(odo), "Mileage saved.");
+    save(ref.set({ vehicles: { [$("pick").value]: { odo } } }, { merge: true }), "Mileage saved.");
   });
   $("fillForm").addEventListener("submit", (e) => {
     e.preventDefault();
     const v = current(), id = $("pick").value, odo = Math.round(Number($("fOdo").value));
     const f = { at: Date.now(), odo, gal: Number($("fGal").value), full: $("fFull").checked };
     if (Number($("fPrice").value) > 0) f.price = Number($("fPrice").value);
-    const up = {}; up[id + "/fills/" + ref.push().key] = f;
-    if (odo > (v.odo || 0)) up[id + "/odo"] = odo;
-    save(ref.update(up), "Fill-up saved.").then((ok) => { if (!ok) return; $("fGal").value = ""; $("fPrice").value = ""; $("fFull").checked = true; });
+    if (!$("stationBox").hidden && $("fStation").value) f.station = STATIONS[$("fStation").value];
+    const car = { fills: { ["f" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6)]: f } };
+    if (odo > (v.odo || 0)) car.odo = odo;
+    save(ref.set({ vehicles: { [id]: car } }, { merge: true }), "Fill-up saved.").then((ok) => { if (!ok) return; $("fGal").value = ""; $("fPrice").value = ""; $("fFull").checked = true; });
+  });
+
+  /* Clay County prices: read-only from SMLC's shared list, kept current by its update-gas page and Sheet.
+     shortcut: station names copied from SMLC smlc-stations.js, add a station here when SMLC adds one */
+  const STATIONS = { "48100": "Casey's, Flora", "48101": "Huck's, Flora", "128128": "Mach 1, Flora", "120226": "Fast Stop, Flora",
+    "87817": "Casey's, Louisville", "48026": "Casey's, Clay City", "171711": "Citgo, Xenia" };
+  let prices = {};
+  for (const [id, name] of Object.entries(STATIONS)) $("fStation").add(new Option(name, id));
+  fetch("https://smlc-fuel-monitor-default-rtdb.firebaseio.com/fuel_prices.json")
+    .then(r => r.ok ? r.json() : {}).then(d => { prices = d || {}; }).catch(() => {});
+  $("fStation").addEventListener("change", () => {
+    const p = prices[$("fStation").value], reg = p && parseFloat(String(p.reg).replace(/[^0-9.]/g, ""));
+    if (reg > 0) { $("fPrice").value = reg; $("stationNote").textContent = "Regular is $" + reg.toFixed(2) + (p.date ? " as of " + p.date : "") + ". Change it if your pump says otherwise."; }
+    else $("stationNote").textContent = $("fStation").value ? "No shared price for this station yet. Type the price from the pump." : "";
   });
 
   window.addEventListener("ww-auth", (e) => signedIn(e.detail.user));
