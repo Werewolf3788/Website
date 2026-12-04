@@ -215,7 +215,8 @@ function fuelState(v) {
     } catch (e) { console.warn("vehicles", e); if (mine === ticket) status("Couldn't load your vehicles (" + (e.code || e.message) + ")."); }
   }
 
-  const save = (p, msg) => p.then(() => status(msg)).catch(e => status("Couldn't save (" + (e.code || e.message) + ")."));
+  // resolves true only when the write worked, so forms keep what was typed after a failure
+  const save = (p, msg) => p.then(() => { status(msg); return true; }).catch(e => { status("Couldn't save (" + (e.code || e.message) + ")."); return false; });
 
   $("pick").addEventListener("change", show);
   $("addForm").addEventListener("submit", (e) => {
@@ -223,7 +224,7 @@ function fuelState(v) {
     const id = ref.push().key, name = $("vName").value.trim();
     const v = { name, tank: Number($("vTank").value), odo: Math.round(Number($("vOdo").value)), addedAt: Date.now() };
     remember(id); $("pick").value = "";
-    save(ref.child(id).set(v), "Added " + name + ".").then(() => { $("addForm").reset(); $("pick").value = id; show(); });
+    save(ref.child(id).set(v), "Added " + name + ".").then((ok) => { if (!ok) return; $("addForm").reset(); $("pick").value = id; show(); });
   });
   $("remove").addEventListener("click", () => {
     const v = current(), id = $("pick").value;
@@ -242,7 +243,7 @@ function fuelState(v) {
     if (Number($("fPrice").value) > 0) f.price = Number($("fPrice").value);
     const up = {}; up[id + "/fills/" + ref.push().key] = f;
     if (odo > (v.odo || 0)) up[id + "/odo"] = odo;
-    save(ref.update(up), "Fill-up saved.").then(() => { $("fGal").value = ""; $("fPrice").value = ""; $("fFull").checked = true; });
+    save(ref.update(up), "Fill-up saved.").then((ok) => { if (!ok) return; $("fGal").value = ""; $("fPrice").value = ""; $("fFull").checked = true; });
   });
 
   window.addEventListener("ww-auth", (e) => signedIn(e.detail.user));
