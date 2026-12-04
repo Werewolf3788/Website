@@ -1,7 +1,25 @@
 <!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Produce PLU Codes</title>
+<title>Produce PLU Codes — Audio for Every Item in 6 Languages</title>
+<!--
+  File: tools/plu.html
+  Location: /tools/plu.html (production path /plu.html)
+  Description: Produce PLU cheat sheet — live search, hands-free "Play all" audio of every
+               item and its code in English / 中文 / Español / 日本語 / 한국어 / Русский,
+               practice, match game and a register drill. Reads the PLU tab of the sheet.
+  Build Version: 2.0.0 (hands-free audio + six spoken languages)
+  Last Modified: Thursday, December 3, 2026 - 16:52:00 EST (America/New_York)
+-->
+<meta name="description" content="Produce PLU codes you can hear: hands-free audio of every item and its code in English, Chinese, Spanish, Japanese, Korean or Russian, plus practice, a match game and a register drill.">
+<link rel="canonical" href="https://entertainment-71888.web.app/plu.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Produce PLU Codes — Audio for Every Item in 6 Languages">
+<meta property="og:description" content="Hands-free audio of every PLU item and code in six languages. Search it, practise it, ring it.">
+<meta property="og:url" content="https://entertainment-71888.web.app/plu.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Produce PLU Codes — Audio for Every Item in 6 Languages">
+<meta name="twitter:description" content="Hands-free audio of every PLU item and code in six languages.">
 <!-- Google Analytics (same tags as index.html) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z9M5LXQ5XN"></script>
 <script>
@@ -69,6 +87,7 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 #ans{border-color:var(--line);text-align:center;font-size:28px;letter-spacing:.05em}
 .btn{min-height:48px;padding:0 20px;border-radius:10px;border:0;background:var(--field);color:#fff;font:600 17px Barlow;cursor:pointer;flex:1}
 .btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.item.playing{outline:3px solid var(--acc);outline-offset:2px}
 .choices{display:grid;gap:8px}
 .choices button{min-height:52px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:600 17px Barlow;cursor:pointer}
 .choices .right{border-color:var(--good);background:color-mix(in srgb,var(--good) 18%,var(--card))}
@@ -116,15 +135,46 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 .goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip{display:none!important}body{top:0!important}
 @media(max-width:600px){h1{font-size:24px}.code{font-size:30px}}
 @media(prefers-reduced-motion:no-preference){.card{animation:pop .18s ease-out}@keyframes pop{from{transform:scale(.97);opacity:.6}}}
+/* v2.0.0 — wide layout, language picker, hands-free player bar */
+main{max-width:none;width:min(94vw,2400px)}
+.grid{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.head{display:flex;flex-direction:column;gap:10px}
+#lookBar{margin-top:0}
+.langbar{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.langbar .lbl{flex:none;font:600 12px/1 Barlow;letter-spacing:.08em;text-transform:uppercase;color:#ffffffb8}
+.langchips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;flex:1 1 240px}
+.langchips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid #ffffff59;background:#ffffff14;color:#fff;font:600 15px Barlow;cursor:pointer;white-space:nowrap}
+.langchips button[aria-pressed=true]{background:#fff;color:var(--field);border-color:#fff;font-weight:700}
+.alt{font-size:15px;font-weight:600;color:var(--ink);margin-top:3px;line-height:1.25}
+.item{transition:border-color .15s,box-shadow .15s}
+.item:hover{border-color:color-mix(in srgb,var(--field) 45%,var(--line));box-shadow:0 4px 16px #00000012}
+.item.playing{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
+.lb .langs button:disabled{opacity:.42;cursor:not-allowed}
+.player{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;gap:8px;padding:10px max(3vw,12px);background:#12281a;color:#fff;box-shadow:0 -3px 18px #0005;border-top:1px solid #ffffff26}
+body.hasplayer .player{display:flex}
+body.hasplayer{padding-bottom:96px}
+body.hasplayer #sayhint{bottom:104px}
+.player .pbtn{flex:none;min-height:48px;min-width:48px;border:0;border-radius:12px;background:#ffffff24;color:#fff;font:700 17px/1 Barlow;cursor:pointer;display:grid;place-items:center;padding:0 12px}
+.player .pbtn:hover{background:#ffffff38}
+.player .pbtn.main{background:var(--acc);min-width:124px;padding:0 20px;font-weight:700}
+.player .pinfo{flex:1 1 auto;min-width:0;text-align:center}
+.player .pinfo b{display:block;font:600 16px/1.25 Barlow;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player .pinfo span{font-size:12.5px;color:#ffffffb3}
+.stamp{color:var(--mute);font-size:12.5px;text-align:center;padding:18px 0 26px;font-variant-numeric:tabular-nums}
+@media(min-width:900px){.head{flex-direction:row;align-items:center;gap:16px}.head h1{margin:0;flex:none}.modes{flex:1 1 520px;max-width:660px}#lookBar{flex:1 1 300px;margin:0}}
+@media(max-width:600px){.player .pbtn.main{min-width:100px;font-size:15px}.player .pinfo{text-align:left}.langbar .lbl{display:none}}
 </style></head><body>
 <header>
-  <h1>Produce PLU codes</h1>
-  <div class="row modes"><button id="mLook" aria-pressed="true">Look up</button><button id="mPrac" aria-pressed="false">Practice</button><button id="mGame" aria-pressed="false">Match game</button><button id="mReg" aria-pressed="false">Register</button></div>
-  <div id="lookBar" style="margin-top:10px"><input type="search" id="q" placeholder="Type a name or a code…" autocomplete="off"></div>
+  <div class="head">
+    <h1>Produce PLU codes</h1>
+    <div class="row modes"><button id="mLook" aria-pressed="true">Look up</button><button id="mPrac" aria-pressed="false">Practice</button><button id="mGame" aria-pressed="false">Match game</button><button id="mReg" aria-pressed="false">Register</button></div>
+    <div id="lookBar"><input type="search" id="q" placeholder="Type a name or a code…" autocomplete="off"></div>
+  </div>
+  <div class="langbar"><span class="lbl notranslate" translate="no">Hear it in</span><div class="langchips" id="langs"></div></div>
   <div class="chips" id="chips"></div>
 </header>
 <main>
-  <section id="look"><p class="count" id="count"></p><p class="foot">Tap a picture to see it big and hear the name in 中文, Español, 日本語, 한국어 or Русский for customers.</p><div class="grid" id="grid"></div></section>
+  <section id="look"><div class="row" style="margin-bottom:10px"><button class="btn" id="playAll" style="flex:0 1 auto">▶ Play all — hands-free, name and code</button></div><p class="count" id="count"></p><p class="foot" style="margin:0 0 12px">One tap reads every item on screen out loud, name then code, and keeps going by itself. Pick a language above to hear it in 中文, Español, 日本語, 한국어 or Русский. Tap a picture to see it big.</p><div class="grid" id="grid"></div></section>
   <section id="prac" hidden>
     <div class="sub"><button id="sType" aria-pressed="true">Name → type code</button><button id="sPick" aria-pressed="false">Code → pick name</button></div>
     <div class="card" id="card"></div>
@@ -160,6 +210,14 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
   </section>
   <p class="foot">Copied from the 8 store sheets, handwritten codes included. "—" means the sheet has no code for that item.</p>
 </main>
+<footer class="stamp" translate="no"><span id="stamp">—</span> · v2.0.0</footer>
+<div class="player" id="player" translate="no" aria-label="Hands-free player">
+  <button class="pbtn main" id="pPlay">■ Stop</button>
+  <button class="pbtn" id="pPause" aria-label="Pause">⏸</button>
+  <button class="pbtn" id="pPrev" aria-label="Previous item">⏮</button>
+  <button class="pbtn" id="pNext" aria-label="Next item">⏭</button>
+  <div class="pinfo"><b id="pTitle">Play all</b><span id="pStep">Every item on screen — name, then code.</span></div>
+</div>
 <script>
 {
 let S=['Onion · Pepper · Tomato','Roots · Potato','Greens · Squash','Herbs · Corn · Eggplant','Apple · Pear · Tropical','Berry · Grape · Exotic','Banana · Mango · Plum','Melon · Citrus'];
@@ -214,13 +272,15 @@ const save=()=>{try{localStorage.setItem('pluWeak',JSON.stringify(weak))}catch(e
 const chips=()=>{$('chips').innerHTML=['All',...S].map((n,k)=>`<button data-s="${k-1}" aria-pressed="${k===sec+1}">${esc(n)}</button>`).join('')};chips();
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.s;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);mode==='look'?draw():mode==='game'?newGame():mode==='reg'?newCustomer():next()};
 function draw(){
+  if(allOn||playing)stopSound();
   const q=$('q').value.trim().toLowerCase();
-  const list=D.filter(d=>(sec<0||d.s===sec)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  const list=D.filter(d=>(sec<0||d.s===sec)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q)||Object.keys(d.L||{}).some(k=>String(d.L[k]).toLowerCase().includes(q)))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  shown=list;
   $('count').textContent=list.length+(list.length===1?' item':' items');
-  $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div><div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
+  $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div>${altName(d)}<div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
 }
 $('q').oninput=draw;
-function setMode(m){mode=m;if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('lookBar').hidden=m!=='look';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():draw()}
+function setMode(m){if(allOn||playing)stopSound();mode=m;if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('lookBar').hidden=m!=='look';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():draw()}
 $('mLook').onclick=()=>setMode('look');$('mPrac').onclick=()=>setMode('prac');$('mGame').onclick=()=>setMode('game');$('mReg').onclick=()=>setMode('reg');
 function setSub(m){sub=m;$('sType').setAttribute('aria-pressed',m==='type');$('sPick').setAttribute('aria-pressed',m==='pick');next()}
 $('sType').onclick=()=>setSub('type');$('sPick').onclick=()=>setSub('pick');
@@ -252,28 +312,173 @@ function grade(ok){
   save();$('sStreak').textContent=streak;$('sRight').textContent=right;$('sMiss').textContent=miss;
   if(sub==='type'){$('go').textContent='Next';$('skip').hidden=true;$('ans').readOnly=true;$('go').focus()}
 }
-/* Read-aloud: says the item's English name, then the code digit by digit, using the phone's own voice (free, no key) */
-const synth=window.speechSynthesis;let enVoice=null;
-const pickVoice=()=>{try{const v=synth.getVoices();enVoice=v.find(x=>/^en[-_]US/i.test(x.lang)&&/natural|samantha|google|enhanced/i.test(x.name))||v.find(x=>/^en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+/* ══ Customer languages ══════════════════════════════════════════════════════
+   One picker drives both the words under each name and the voice that reads
+   them. Every translation comes from its own column on the PLU sheet.
+   ══════════════════════════════════════════════════════════════════════════ */
+const LANGS=[['en','English','en-US'],['zh','中文','zh-CN'],['es','Español','es-MX'],['ja','日本語','ja-JP'],['ko','한국어','ko-KR'],['ru','Русский','ru-RU']];
+const langMeta=k=>LANGS.find(x=>x[0]===k)||LANGS[0];
+let spoken='en';
+try{const s=localStorage.getItem('pluLang');if(s&&LANGS.some(x=>x[0]===s))spoken=s}catch(e){}
+const nameIn=(d,k)=>k==='en'?((d&&d.n)||''):((d&&d.L&&d.L[k])||'');
+const altName=d=>{const t=spoken==='en'?'':nameIn(d,spoken);return t?'<div class="alt notranslate" translate="no">'+esc(t)+'</div>':''};
+const synth=window.speechSynthesis||null;let enVoice=null;
+const voiceFor=tag=>{try{const v=synth.getVoices()||[],t=String(tag).toLowerCase(),b=t.slice(0,2);
+  return v.find(x=>x.lang.replace('_','-').toLowerCase()===t)
+   ||v.find(x=>x.lang.replace('_','-').toLowerCase().startsWith(b))
+   ||null}catch(e){return null}};
+const pickVoice=()=>{enVoice=voiceFor('en-US')};
 if(synth){pickVoice();synth.onvoiceschanged=pickVoice}
 let hintT=0;
 function hint(t){let h=document.getElementById('sayhint');if(!h){h=document.createElement('div');h.id='sayhint';h.setAttribute('role','status');document.body.appendChild(h)}h.textContent=t;h.classList.add('show');clearTimeout(hintT);hintT=setTimeout(()=>h.classList.remove('show'),4500)}
-/* Recorded clips play like a video, so they work even when the phone is on Silent.
-   Name clip, then "Code", then one clip per digit. Falls back to the phone's built-in voice if a clip can't load. */
+/* Recorded clips play like a video, so they work even when the phone is on Silent. */
 const slug=x=>x.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
-const player=new Audio();player.preload='auto';let queue=[],talkBtn=null,talkItem=null,talkWhat='';
-const stopTalk=()=>{talkBtn&&talkBtn.classList.remove('talking');talkBtn=null};
-function playNext(){if(!queue.length){stopTalk();return}player.src='assets/audio/'+queue.shift()+'.mp3';
-  const p=player.play();if(p&&p.catch)p.catch(()=>{stopTalk();hint('No sound? Turn the volume up and tap again.')})}
-player.addEventListener('ended',playNext);
-player.addEventListener('error',()=>{queue=[];stopTalk();if(talkItem)speakTTS(talkItem,talkWhat)});
-function speakTTS(d,w){if(!synth)return;if(synth.speaking||synth.pending)synth.cancel();try{synth.resume()}catch(e){}if(!enVoice)pickVoice();
-  const parts=[];if(w!=='code')parts.push(d.n.replace(/\(2nd\)/,'').replace(/\//g,' or '));if(d.c&&w!=='name')parts.push('code '+d.c.split('').join(' '));
-  const u=new SpeechSynthesisUtterance(parts.join('. '));u.lang='en-US';u.rate=.9;if(enVoice)u.voice=enVoice;window.__u=u;synth.speak(u)}
-function say(d,w,btn){try{player.pause()}catch(e){}stopTalk();
-  queue=[];if(w!=='code')queue.push('plu-'+slug(d.n));if(d.c&&w!=='name'){queue.push('plu-word-code');for(const ch of d.c)queue.push('plu-digit-'+ch)}
-  if(!queue.length)return;talkItem=d;talkWhat=w;talkBtn=btn||null;btn&&btn.classList.add('talking');playNext()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();say(D[+b.dataset.say],b.dataset.what,b)},true);
+function setLang(k){
+  if(!LANGS.some(x=>x[0]===k))k='en';
+  spoken=k;try{localStorage.setItem('pluLang',k)}catch(e){}
+  document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
+  if(allOn)stopSound();
+  draw();
+  if(k!=='en'){const m=langMeta(k);
+    if(!voiceFor(m[2]))hint('Showing '+m[1]+'. This device has no '+m[1]+' voice installed — the words still show, so you can point to them.')}
+}
+(function(){const box=document.getElementById('langs');if(!box)return;
+  box.innerHTML=LANGS.map(([k,label])=>`<button type="button" data-l="${k}" aria-pressed="${k===spoken}" class="notranslate" translate="no">${label}</button>`).join('');
+  box.onclick=e=>{const b=e.target.closest('button[data-l]');if(b)setLang(b.dataset.l)};
+})();
+/* ══ One queue drives every sound ════════════════════════════════════════════
+   Recorded clips play like a video (so they work with the phone on Silent);
+   anything without a recording, and every other language, uses the device
+   voice. A watchdog on each step means a missing clip, a missing voice or a
+   cancelled utterance can never stall the hands-free run again.
+   ══════════════════════════════════════════════════════════════════════════ */
+const player=new Audio();player.preload='auto';
+const badClips=new Set();
+let queue=[],qi=0,curStep=null,talkBtn=null,curItem=null,wd=0;
+var shown=[],allOn=false,allItems=[],allIdx=-1,paused=false,playing=false;
+const clearWd=()=>{if(wd){clearTimeout(wd);wd=0}};
+const markBtn=on=>{if(talkBtn)talkBtn.classList.toggle('talking',!!on)};
+function stepsFor(d,w,lang){
+  lang=lang||spoken;
+  const m=langMeta(lang),clips=(lang==='en'),out=[],nm=nameIn(d,lang)||(d&&d.n)||'';
+  if(w!=='code'){
+    if(clips&&d.n)out.push({clip:'plu-'+slug(d.n),fb:{text:nm,lang:m[2]}});
+    else out.push({text:nm,lang:m[2]});
+  }
+  if(d.c&&w!=='name'){
+    if(clips){out.push({clip:'plu-word-code',fb:{text:'code',lang:m[2]}});for(const ch of d.c)out.push({clip:'plu-digit-'+ch,fb:{text:ch,lang:m[2]}})}
+    else out.push({text:d.c.split('').join(' '),lang:m[2]});
+  }
+  return out;
+}
+function advance(){
+  clearWd();
+  if(paused)return;
+  if(qi>=queue.length){onEnd();return}
+  curStep=queue[qi++];
+  if(curStep.clip&&!badClips.has(curStep.clip)){
+    player.src='assets/audio/'+curStep.clip+'.mp3';
+    const p=player.play();
+    if(p&&p.catch)p.catch(()=>clipFailed(curStep));
+    wd=setTimeout(()=>clipFailed(curStep),12000);
+  }else if(curStep.clip){speakStep(curStep.fb)}else{speakStep(curStep)}
+}
+function clipFailed(s){
+  if(!s||s.dead)return;
+  s.dead=true;if(s.clip)badClips.add(s.clip);clearWd();
+  try{player.pause()}catch(e){}
+  if(s.fb)speakStep(s.fb);else advance();
+}
+function speakStep(s){
+  if(!s)return advance();
+  const tag=s.lang||'en-US',txt=String(s.text!=null?s.text:(s.tts!=null?s.tts:''));
+  if(!txt){advance();return}
+  if(!synth){hint('This browser can’t read out loud — the words stay on screen.');wd=setTimeout(advance,350);return}
+  const v=voiceFor(tag);
+  if(!v&&tag.slice(0,2)!=='en'){hint('No '+langMeta(tag.slice(0,2))[1]+' voice on this device — showing the words instead.');wd=setTimeout(advance,900);return}
+  try{if(synth.speaking||synth.pending)synth.cancel()}catch(e){}
+  try{synth.resume()}catch(e){}
+  const u=new SpeechSynthesisUtterance(txt);u.lang=tag;u.rate=.9;
+  if(v)u.voice=v;else if(enVoice)u.voice=enVoice;
+  u.onend=u.onerror=()=>{clearWd();advance()};
+  window.__u=u;
+  try{synth.speak(u)}catch(e){wd=setTimeout(advance,300);return}
+  wd=setTimeout(()=>{clearWd();advance()},Math.max(2500,txt.length*320));
+}
+player.addEventListener('ended',()=>{if(!paused)advance()});
+player.addEventListener('error',()=>{if(curStep)clipFailed(curStep)});
+function onEnd(){
+  clearWd();
+  if(!allOn){markBtn(false);talkBtn=null;return}
+  if(paused)return;
+  const next=allIdx+1;
+  if(next>=allItems.length){hint('That was the last one — all '+allItems.length+' read out.');stopSound();return}
+  allIdx=next;
+  wd=setTimeout(()=>{if(allOn&&!paused)speakIndex(allIdx)},650);
+}
+function speakIndex(i){
+  if(!allOn||paused)return;
+  document.querySelectorAll('.item.playing').forEach(x=>x.classList.remove('playing'));
+  const d=allItems[i];if(!d){stopSound();return}
+  const el=$('grid').children[i];
+  if(el){el.classList.add('playing');el.scrollIntoView({block:'center',behavior:'smooth'})}
+  curItem=d;
+  $('pTitle').textContent=(nameIn(d,spoken)||d.n)+(d.c?' · '+d.c:'');
+  $('pStep').textContent='Item '+(i+1)+' of '+allItems.length;
+  queue=stepsFor(d,'');qi=0;advance();
+}
+function playerUI(){
+  const on=allOn;
+  document.body.classList.toggle('hasplayer',on);
+  const pb=$('playAll');if(pb)pb.textContent=on?'■ Stop playing':'▶ Play all — hands-free, name and code';
+  if(on){$('pPlay').textContent='■ Stop';$('pPause').textContent=paused?'▶':'⏸'}
+  else{$('pTitle').textContent='Play all';$('pStep').textContent='Every item on screen — name, then code.'}
+}
+function startAll(){
+  const items=shown.slice();if(!items.length)return;
+  stopSound();
+  allItems=items;allIdx=0;allOn=true;playing=true;paused=false;
+  playerUI();speakIndex(0);
+}
+function stopSound(){
+  clearWd();queue=[];qi=0;curStep=null;allOn=false;playing=false;paused=false;
+  try{player.pause()}catch(e){}
+  try{synth&&synth.cancel()}catch(e){}
+  markBtn(false);talkBtn=null;
+  document.querySelectorAll('.item.playing').forEach(x=>x.classList.remove('playing'));
+  playerUI();
+}
+function say(d,w,btn,lang){
+  stopSound();
+  curItem=d;talkBtn=btn||null;markBtn(true);
+  queue=stepsFor(d,w,lang);qi=0;advance();
+}
+function jump(n){
+  if(!allOn){startAll();return}
+  clearWd();queue=[];qi=0;
+  try{player.pause()}catch(e){}
+  try{synth&&synth.cancel()}catch(e){}
+  paused=false;allOn=true;
+  allIdx=Math.max(0,Math.min(allItems.length-1,(allIdx<0?0:allIdx)+n));
+  playerUI();speakIndex(allIdx);
+}
+$('playAll').onclick=()=>{allOn?stopSound():startAll()};
+$('pPlay').onclick=()=>stopSound();
+$('pPause').onclick=()=>{
+  if(!allOn)return;
+  if(paused){paused=false;$('pPause').textContent='⏸';speakIndex(allIdx)}
+  else{paused=true;clearWd();try{player.pause()}catch(e){};try{synth&&synth.pause()}catch(e){};$('pPause').textContent='▶'}
+};
+$('pPrev').onclick=()=>jump(-1);
+$('pNext').onclick=()=>jump(1);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(!b)return;e.preventDefault();e.stopPropagation();if(allOn)stopSound();say(D[+b.dataset.say],b.dataset.what,b)},true);
+document.addEventListener('keydown',e=>{
+  if(mode!=='look')return;
+  const t=e.target;if(t&&/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))return;
+  if(e.key===' '&&!e.repeat){e.preventDefault();allOn?stopSound():startAll()}
+  else if(e.key==='ArrowRight'&&allOn){e.preventDefault();jump(1)}
+  else if(e.key==='ArrowLeft'&&allOn){e.preventDefault();jump(-1)}
+});
 
 draw();
 
@@ -414,7 +619,7 @@ function useRows(R){const h=R[0].map(x=>x.trim().toLowerCase());const col=k=>h.i
     out.push({i:out.length,s:k,c,n,t:ti<0?'':(r[ti]||'').trim(),p:pi<0?'':(r[pi]||'').trim(),pr:pri<0?'':(r[pri]||'').trim(),L:Object.fromEntries(LC.filter(([k,ix])=>ix>=0&&(r[ix]||'').trim()).map(([k,ix])=>[k,r[ix].trim()])),top:hi>=0&&/^(true|yes|y|x|1|✓|✔)$/i.test((r[hi]||'').trim())})}
   if(out.length<10)return false;S=secs;D=out;return true}
 function applyLive(R){if(!useRows(R))return false;if(sec>=S.length)sec=-1;chips();mode==='look'?draw():mode==='game'?newGame():mode==='reg'?newCustomer():next();return true}
-window.pluItem=i=>D[i];window.pluHint=t=>hint(t);
+window.pluItem=i=>D[i];window.pluHint=t=>hint(t);window.pluSpeak=(d,w,lang)=>say(d,w,null,lang);window.pluNameIn=(d,k)=>nameIn(d,k);window.pluLang=()=>spoken;window.pluSetLang=k=>setLang(k);window.pluStop=()=>stopSound();
 try{const c=localStorage.getItem('pluSheet');if(c)applyLive(JSON.parse(c))}catch(e){}
 fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);if(applyLive(R)){try{localStorage.setItem('pluSheet',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
 }
@@ -457,22 +662,36 @@ fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>
 <script>
 /* Lightbox: tap a picture in the list to see it big. Tap anywhere or press Esc to close. */
 (function(){const lb=document.getElementById('lb'),im=lb.querySelector('img'),cap=lb.querySelector('.cap'),said=lb.querySelector('.said'),langs=lb.querySelector('.langs'),g=document.getElementById('grid');
-const LN=[['zh','中文','zh-CN'],['es','Español','es-MX'],['ja','日本語','ja-JP'],['ko','한국어','ko-KR'],['ru','Русский','ru-RU']];
+const LN=[['en','English','en-US'],['zh','中文','zh-CN'],['es','Español','es-MX'],['ja','日本語','ja-JP'],['ko','한국어','ko-KR'],['ru','Русский','ru-RU']];
 let cur=null;
-function voiceFor(tag){try{const v=speechSynthesis.getVoices(),b=tag.slice(0,2);return v.find(x=>x.lang.replace('_','-')===tag)||v.find(x=>x.lang.toLowerCase().startsWith(b))||null}catch(e){return null}}
-function speak(k,btn){const L=LN.find(x=>x[0]===k),t=cur&&cur.L&&cur.L[k];if(!L||!t)return;said.textContent=t;
- if(!window.speechSynthesis){window.pluHint&&pluHint('This browser can\'t read out loud.');return}
- speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=L[2];u.rate=.85;const v=voiceFor(L[2]);if(v)u.voice=v;else window.pluHint&&pluHint('No '+L[1]+' voice on this phone, so it may sound off. Show them the words instead.');
- langs.querySelectorAll('button').forEach(b=>b.classList.remove('talking'));btn.classList.add('talking');u.onend=u.onerror=()=>btn.classList.remove('talking');window.__lu=u;speechSynthesis.speak(u)}
-langs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-l]');if(b)speak(b.dataset.l,b)});
+/* every language goes through the same queue as the main list, so English uses
+   the recorded clips and the other five use the device voice */
+function speak(k,btn){
+ if(!cur)return;
+ const L=LN.find(x=>x[0]===k)||LN[0],t=window.pluNameIn?window.pluNameIn(cur,k):'';
+ if(k!=='en'&&!t){window.pluHint&&pluHint('No '+L[1]+' name for this item in the sheet yet.');return}
+ said.textContent=t||cur.n;
+ langs.querySelectorAll('button').forEach(b=>b.classList.remove('talking'));if(btn)btn.classList.add('talking');
+ window.pluStop&&window.pluStop();window.pluSpeak&&window.pluSpeak(cur,'name',k);
+ setTimeout(()=>{if(btn)btn.classList.remove('talking')},3200)}
+langs.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button[data-l]');if(b&&!b.disabled)speak(b.dataset.l,b)});
 if(!g)return;
 g.addEventListener('click',e=>{const i=e.target.closest('.pic img');if(!i)return;const it=i.closest('.item');
  const code=it&&it.querySelector('.code')?it.querySelector('.code').textContent:'',nm=it&&it.querySelector('.name')?it.querySelector('.name').textContent:'',pr=it&&it.querySelector('.price')?it.querySelector('.price').textContent:'';
- const sb=it&&it.querySelector('[data-say]');cur=sb&&window.pluItem?window.pluItem(+sb.dataset.say):null;said.textContent='';const L=cur&&cur.L||{};langs.innerHTML=LN.filter(x=>L[x[0]]).map(x=>`<button type="button" data-l="${x[0]}">🔊 ${x[1]}</button>`).join('');
- im.src=i.src;im.alt=nm;cap.innerHTML='';const b=document.createElement('b');b.className='notranslate';b.translate=false;b.textContent=code;cap.append(b,document.createTextNode(nm+(pr?' · '+pr:'')));
+ const sb=it&&it.querySelector('[data-say]');cur=sb&&window.pluItem?window.pluItem(+sb.dataset.say):null;said.textContent='';const L=(cur&&cur.L)||{};
+ langs.innerHTML=LN.map(x=>`<button type="button" data-l="${x[0]}"${(x[0]==='en'||L[x[0]])?'':' disabled'}>🔊 ${x[1]}</button>`).join('');
+ const nm2=cur?cur.n:nm;
+ im.src=i.src;im.alt=nm2;cap.innerHTML='';const b=document.createElement('b');b.className='notranslate';b.translate=false;b.textContent=code;cap.append(b,document.createTextNode(nm2+(pr?' · '+pr:'')));
  lb.classList.add('on');document.body.style.overflow='hidden'});
-const close=()=>{try{speechSynthesis.cancel()}catch(e){}lb.classList.remove('on');document.body.style.overflow=''};
+const close=()=>{try{speechSynthesis.cancel()}catch(e){}window.pluStop&&window.pluStop();lb.classList.remove('on');document.body.style.overflow=''};
 lb.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&lb.classList.contains('on'))close()});
+})();
+</script>
+<script>
+/* Footer stamp: live 24-hour New York time plus the build version */
+(function(){const el=document.getElementById('stamp');if(!el)return;
+  function tick(){try{el.textContent=new Date().toLocaleString('en-US',{timeZone:'America/New_York',weekday:'short',year:'numeric',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false})+' ET'}catch(e){}}
+  tick();setInterval(tick,1000);
 })();
 </script>
 </body></html>
