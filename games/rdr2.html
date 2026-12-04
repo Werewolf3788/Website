@@ -5,7 +5,7 @@
  * Data: public/games/rdr2.json  (CC0 — see LICENSE-DATA.md)
  * Prices: public/games/rdr2-catalogue.csv (hand-entered)
  * Notes: Static page. No Rockstar API exists, so set values and item names come
- *        from the committed dataset. Ticks are kept in localStorage only.
+ *        from the committed dataset. Ticks are kept in localStorage, and in Firestore for signed-in members.
  * ============================================================================ -->
 <html lang="en">
 <head>
@@ -699,7 +699,7 @@
         <aside class="rail" aria-label="Catalogue departments">
             <p class="rail-title">Departments</p>
             <nav class="rail-nav" id="rail-nav"></nav>
-            <p class="rail-note">Prices and item names are printed from the tracker's own catalogue file. Your ticks are kept on this device, not on a Rockstar account.</p>
+            <p class="rail-note">Prices and item names are printed from the tracker's own catalogue file. <span id="sync-note">Sign in to save your ticks to your account. Until then they stay on this device.</span></p>
         </aside>
 
         <main class="pane" id="pane" aria-live="polite">
@@ -854,7 +854,150 @@
 
     function saveDone() {
         try { localStorage.setItem(STORE_KEY, JSON.stringify(Array.from(state.done))); } catch (e) {}
+        if (CLOUD.ref) cloudSave().catch(function () {});
     }
+
+    /* ---------- cloud save (signed-in members) ----------
+     * Same Firestore layout as the other game companions (games/Universal.js):
+     * user/{friend code or email key}/platform/all/game/RDR2. Guests keep localStorage only. */
+
+    var SDK = 'https://www.gstatic.com/firebasejs/8.10.1/';
+    // Holds the account key while localStorage mirrors that account; without it, local ticks were made as a guest.
+    var MIRROR_KEY = STORE_KEY + '.mirror';
+    // synced is read at load, so another tab removing the marker later can't make these ticks look like guest ticks.
+    var CLOUD = { ref: null, unsub: null, gen: 0, key: null, synced: (function () { try { return !!localStorage.getItem(MIRROR_KEY); } catch (e) { return false; } })() };
+
+    function loadScript(src) {
+        return new Promise(function (resolve, reject) {
+            var s = document.createElement('script');
+            s.src = src; s.onload = resolve; s.onerror = function () { reject(new Error('load failed: ' + src)); };
+            document.head.appendChild(s);
+        });
+    }
+
+    function cloudSave() {
+        if (!CLOUD.ref) return Promise.reject(new Error('not signed in'));
+        return CLOUD.ref.set({
+            collectorDone: Array.from(state.done),
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true }).then(function () {
+            setSyncNote('Your ticks are saved to your account and follow you to any device.');
+        }, function (e) {
+            console.warn('[rdr2 cloud save]', e && e.message);
+            setSyncNote('Could not save to your account just now. Your ticks are still on this device.');
+            throw e;
+        });
+    }
+
+    function applyCloud(list) {
+        state.done = new Set(list);
+        CLOUD.synced = true;
+        try { localStorage.setItem(STORE_KEY, JSON.stringify(list)); localStorage.setItem(MIRROR_KEY, CLOUD.key); } catch (e) {}
+        if (state.active === 'collector') renderPane();
+    }
+
+    function stopCloud() {
+        if (CLOUD.unsub) { try { CLOUD.unsub(); } catch (e) {} }
+        CLOUD.ref = null; CLOUD.unsub = null; CLOUD.gen++;
+    }
+
+    // Signing out leaves no account ticks behind for the next person on this browser.
+    function clearMirror() {
+        // Another tab may already have removed the shared marker, so this page's own flag counts too.
+        var mirrored = CLOUD.synced;
+        try { mirrored = mirrored || !!localStorage.getItem(MIRROR_KEY); if (mirrored) { localStorage.removeItem(MIRROR_KEY); localStorage.removeItem(STORE_KEY); } } catch (e) {}
+        CLOUD.synced = false;
+        var guest = CLOUD.guest; CLOUD.guest = null;
+        if (!mirrored && guest) {   // signed out mid-merge: go back to this device's own guest ticks right away
+            state.done = new Set(guest);
+            try { localStorage.setItem(STORE_KEY, JSON.stringify(guest)); } catch (e) {}
+            if (state.active === 'collector') renderPane();
+            return;
+        }
+        if (!mirrored) return;
+        state.done = new Set();
+        if (state.active === 'collector') renderPane();
+    }
+
+    async function startCloud() {
+        stopCloud();
+        var gen = CLOUD.gen;
+        var user = window.firebase && firebase.auth && firebase.auth().currentUser;
+        if (!user || !user.email) return;
+        try {
+            if (!firebase.firestore) await loadScript(SDK + 'firebase-firestore.js');
+            var emailKey = user.email.replace(/@/g, '_at_').replace(/\./g, '_');
+            // Universal.js saves under the member's friend code when they have one.
+            var userKey = emailKey;
+            // A failed lookup aborts (caught below) rather than guessing the email key and treating it as an account switch.
+            var token = await user.getIdToken();
+            var r = await fetch('https://entertainment-71888-default-rtdb.firebaseio.com/users/' + encodeURIComponent(emailKey) + '/friend_code.json?auth=' + encodeURIComponent(token));
+            if (!r.ok) throw new Error('friend code lookup failed: HTTP ' + r.status);
+            var code = await r.json();
+            if (code) userKey = String(code);
+            if (gen !== CLOUD.gen) return;   // signed out or restarted meanwhile
+            var ref = firebase.firestore().collection('user').doc(userKey)
+                .collection('platform').doc('all').collection('game').doc('RDR2');
+            var snap = await ref.get();
+            if (gen !== CLOUD.gen) return;
+            var cloud = snap.exists && Array.isArray(snap.data().collectorDone) ? snap.data().collectorDone : null;
+            CLOUD.ref = ref; CLOUD.key = userKey;
+            var mirrorOf = null;
+            try { mirrorOf = localStorage.getItem(MIRROR_KEY); } catch (e) {}
+            if (mirrorOf && mirrorOf !== userKey) {   // another account's ticks, never merge them
+                state.done = new Set(); mirrorOf = null; CLOUD.synced = false;
+                try { localStorage.removeItem(MIRROR_KEY); localStorage.removeItem(STORE_KEY); } catch (e) {}
+            }
+            var guest = Array.from(state.done);
+            if (cloud && mirrorOf) {
+                applyCloud(cloud);   // the account is the authority once this device has synced
+            } else {
+                // Guest ticks stay unmarked (so a reload retries) until the account accepts them.
+                var merged = Array.from(new Set((cloud || []).concat(guest)));
+                CLOUD.guest = guest;
+                state.done = new Set(merged);
+                if (state.active === 'collector') renderPane();
+                if (!cloud || merged.length !== cloud.length) {
+                    var ok = await cloudSave().then(function () { return true; }, function () { return false; });
+                    if (gen !== CLOUD.gen) return;   // stale: sign-out already restored guest ticks, don't touch newer state
+                    if (!ok) {
+                        // Save refused: keep only this device's guest ticks, not the account's.
+                        CLOUD.guest = null;
+                        state.done = new Set(guest);
+                        try { localStorage.setItem(STORE_KEY, JSON.stringify(guest)); } catch (e) {}
+                        if (state.active === 'collector') renderPane();
+                        throw new Error('first save refused');
+                    }
+                }
+                CLOUD.guest = null;
+                applyCloud(Array.from(state.done));   // keeps ticks changed while the save was pending
+            }
+            CLOUD.unsub = ref.onSnapshot(function (s) {
+                if (s.metadata.hasPendingWrites || !s.exists) return;
+                var list = s.data().collectorDone;
+                if (!Array.isArray(list)) return;
+                if (list.length === state.done.size && list.every(function (id) { return state.done.has(id); })) return;   // our own save coming back
+                applyCloud(list);
+            }, function (e) { console.warn('[rdr2 live]', e && e.message); });
+            setSyncNote('Your ticks are saved to your account and follow you to any device.');
+        } catch (e) {
+            if (gen !== CLOUD.gen) return;   // a newer sign-in owns the page now
+            console.warn('[rdr2 cloud]', e && e.message);
+            stopCloud();
+            setSyncNote('Could not reach your account, so ticks are only kept on this device for now.');
+        }
+    }
+
+    function setSyncNote(text) {
+        var el = document.getElementById('sync-note');
+        if (el) el.textContent = text;
+    }
+
+    window.addEventListener('ww-auth', function (e) {
+        if (e.detail && e.detail.user) startCloud();
+        else { stopCloud(); clearMirror(); setSyncNote('Sign in to save your ticks to your account. Until then they stay on this device.'); }
+    });
+    if (window.WWAuth && WWAuth.confirmed && WWAuth.user) startCloud();
 
     /* ---------- helpers ---------- */
 
@@ -1157,7 +1300,7 @@
 
     function onReset() {
         if (!state.done.size) return;
-        if (!window.confirm('Clear every tick in the Collector\'s Bag? This only affects this device.')) return;
+        if (!window.confirm('Clear every tick in the Collector\'s Bag? ' + (CLOUD.ref ? 'This clears them on your account, on every device.' : 'This only affects this device.'))) return;
         state.done.clear();
         saveDone();
         document.querySelectorAll('input[data-item]').forEach(function (el) { el.checked = false; });
