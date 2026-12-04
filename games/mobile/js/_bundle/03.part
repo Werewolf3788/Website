@@ -1,0 +1,250 @@
+// ============================================================ input
+const keys = Object.create(null);
+let pointerLocked = false;
+let lockAt = -1e9; // browsers often report a huge first mouse delta after pointer lock engages
+const touch = { move: { x: 0, y: 0 }, lookId: -1, lastX: 0, lastY: 0, sprint: false, aim: false };
+const look = { dx: 0, dy: 0 };
+let running = false;
+let uiOpen = null;
+
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (['w', 'a', 's', 'd', ' ', 'shift', 'control', 'tab'].includes(k)) e.preventDefault();
+  keys[k] = true;
+  if (k === 'escape') { if (uiOpen === el.harvest) { closeHarvest(); return; } if (uiOpen) closeOv(); else if (running) openMenu(); return; }
+  if (!running || uiOpen) return;
+  if (k === 'r') { if (weapons.reload()) toast('Reloading'); }
+  if (k === 'b') toggleBino();
+  if (k === 'f') callAnimal();
+  if (k === 'e') tryHarvest();
+  if (k === 'm') openMap();
+  if (k === 'tab') openWheel();
+  if (k === 'z') setStance(player.stance === 'prone' ? 'stand' : 'prone');
+  if (k === 'c') setStance(player.stance === 'crouch' ? 'stand' : 'crouch');
+  if (k === 'q') cycleWeapon(-1);
+  if (k === '1') selectWeapon(WEAPON_ORDER[0]);
+  if (k === '2') selectWeapon(WEAPON_ORDER[1]);
+  if (k === '3') selectWeapon(WEAPON_ORDER[2]);
+  if (k === '4') selectWeapon(WEAPON_ORDER[3]);
+  if (k === '5') selectWeapon(WEAPON_ORDER[4]);
+});
+document.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+
+// mouse look
+el.gl.addEventListener('mousedown', e => {
+  if (!running || uiOpen) return;
+  if (!pointerLocked && e.pointerType !== 'touch') {
+    el.gl.requestPointerLock && el.gl.requestPointerLock();
+    return;
+  }
+  if (e.button === 0) shoot();
+  if (e.button === 2) player.aiming = true;
+});
+document.addEventListener('mouseup', e => { if (e.button === 2) player.aiming = false; });
+document.addEventListener('contextmenu', e => { if (!uiOpen) e.preventDefault(); });
+document.addEventListener('mousemove', e => {
+  if (!running || uiOpen || !pointerLocked) return;
+  if (performance.now() - lockAt < 200) return; // swallow the spurious jump when the cursor is captured
+  const s = 0.0022 * (P.settings.sens || 1);
+  look.dx += e.movementX * s;
+  look.dy += e.movementY * s;
+});
+document.addEventListener('pointerlockchange', () => { pointerLocked = document.pointerLockElement === el.gl; if (pointerLocked) lockAt = performance.now(); });
+
+if (IS_TOUCH) {
+  document.body.classList.add('touch');
+  const zone = $('lookZone');
+  zone.addEventListener('pointerdown', e => {
+    if (uiOpen) return;
+    touch.lookId = e.pointerId; touch.lastX = e.clientX; touch.lastY = e.clientY;
+    zone.setPointerCapture(e.pointerId);
+  });
+  zone.addEventListener('pointermove', e => {
+    if (e.pointerId !== touch.lookId || uiOpen) return;
+    const s = 0.0048 * (P.settings.sens || 1);
+    look.dx += (e.clientX - touch.lastX) * s;
+    look.dy += (e.clientY - touch.lastY) * s;
+    touch.lastX = e.clientX; touch.lastY = e.clientY;
+  });
+  const endLook = e => { if (e.pointerId === touch.lookId) touch.lookId = -1; };
+  zone.addEventListener('pointerup', endLook);
+  zone.addEventListener('pointercancel', endLook);
+
+  // joystick
+  const stick = $('stick'), knob = stick.querySelector('i');
+  let stickId = -1;
+  const stickMove = (e) => {
+    const r = stick.getBoundingClientRect();
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+    let dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const m = Math.hypot(dx, dy);
+    if (m > 1) { dx /= m; dy /= m; }
+    touch.move.x = dx; touch.move.y = -dy;
+    knob.style.transform = 'translate(' + (dx * 34) + 'px,' + (dy * 34) + 'px)';
+  };
+  stick.addEventListener('pointerdown', e => {
+    stickId = e.pointerId; stick.classList.add('on'); stickMove(e); stick.setPointerCapture(e.pointerId);
+  });
+  stick.addEventListener('pointermove', e => { if (e.pointerId === stickId) stickMove(e); });
+  const stickEnd = e => {
+    if (e.pointerId !== stickId) return;
+    stickId = -1; stick.classList.remove('on');
+    touch.move.x = 0; touch.move.y = 0; knob.style.transform = '';
+  };
+  stick.addEventListener('pointerup', stickEnd);
+  stick.addEventListener('pointercancel', stickEnd);
+
+  // buttons
+  const buttons = document.querySelectorAll('#tbtns button, #ttop button');
+  buttons.forEach(b => {
+    const act = b.dataset.b;
+    const down = (e) => {
+      e.preventDefault(); if (uiOpen) return;
+      b.classList.add('on');
+      if (act === 'fire') shoot();
+      else if (act === 'aim') { player.aiming = !player.aiming; touch.aim = player.aiming; }
+      else if (act === 'sprint') { touch.sprint = !touch.sprint; b.classList.toggle('on', touch.sprint); }
+      else if (act === 'crouch') setStance(player.stance === 'stand' ? 'crouch' : player.stance === 'crouch' ? 'prone' : 'stand');
+      else if (act === 'reload') { if (weapons.reload()) toast('Reloading'); }
+      else if (act === 'bino') toggleBino();
+      else if (act === 'call') callAnimal();
+      else if (act === 'harvest') tryHarvest();
+      else if (act === 'map') openMap();
+      else if (act === 'wheel') openWheel();
+    };
+    b.addEventListener('pointerdown', down);
+    b.addEventListener('pointerup', () => b.classList.remove('on'));
+    b.addEventListener('pointercancel', () => b.classList.remove('on'));
+  });
+  // aim button should stay lit while aiming
+  setInterval(() => {
+    const aimB = document.querySelector('#tbtns button[data-b="aim"]');
+    if (aimB) aimB.classList.toggle('on', player.aiming);
+  }, 200);
+}
+
+// controller
+let padPrev = {};
+function pollPad() {
+  if (!P.settings.pad || !navigator.getGamepads) return;
+  const pads = navigator.getGamepads();
+  const pad = pads && Array.from(pads).find(p => p && p.connected);
+  if (!pad) return;
+  const ax = pad.axes[0] || 0, ay = pad.axes[1] || 0;
+  if (Math.abs(ax) > 0.14) touch.move.x = ax;
+  if (Math.abs(ay) > 0.14) touch.move.y = -ay;
+  const rx = pad.axes[2] || 0, ry = pad.axes[3] || 0;
+  if (Math.abs(rx) > 0.14 || Math.abs(ry) > 0.14) {
+    look.dx += rx * 0.045; look.dy += ry * 0.035;
+  }
+  const gp = pad.buttons;
+  const pressed = i => gp[i] && gp[i].pressed;
+  const edge = (i, fn) => { if (pressed(i) && !padPrev[i]) fn(); padPrev[i] = pressed(i); };
+  if (uiOpen || !running) return;
+  if (pressed(7)) player.aiming = true; else if (pressed(6)) player.aiming = true;
+  edge(5, shoot); edge(2, () => weapons.reload()); edge(3, toggleBino);
+  edge(1, callAnimal); edge(0, () => setStance(player.stance === 'stand' ? 'crouch' : 'stand'));
+  edge(4, tryHarvest); edge(9, openMenu);
+}
+
+// ============================================================ stance / movement
+function setStance(s) {
+  player.stance = s;
+  audio.ui(false);
+  el.stance.textContent = s === 'stand' ? 'Standing' : s === 'crouch' ? 'Crouching' : 'Prone';
+  const t = $('tbtns') && document.querySelector('#tbtns button[data-b="crouch"]');
+  if (t) t.textContent = s === 'stand' ? 'CROUCH' : s === 'crouch' ? 'PRONE' : 'STAND';
+}
+function eyeHeight() { return player.stance === 'prone' ? 0.62 : player.stance === 'crouch' ? 1.18 : 1.68; }
+
+function movePlayer(dt) {
+  let mx = touch.move.x, mz = touch.move.y;
+  if (keys['w']) mz += 1; if (keys['s']) mz -= 1;
+  if (keys['d']) mx += 1; if (keys['a']) mx -= 1;
+  const mag = Math.hypot(mx, mz);
+  if (mag > 1) { mx /= mag; mz /= mag; }
+  const moving = Math.hypot(mx, mz) > 0.08;
+
+  const wantSprint = (keys['shift'] || touch.sprint) && player.stance === 'stand' && !player.aiming && player.stamina > 2;
+  player.sprinting = wantSprint && moving;
+  let base = player.stance === 'prone' ? 0.95 : player.stance === 'crouch' ? 1.85 : 3.65;
+  if (player.sprinting) base = 7.1;
+  if (player.aiming) base *= 0.55;
+  if (player.binoc) base *= 0.8;
+  const target = moving ? base : 0;
+  player.speed = lerp(player.speed, target, clamp(dt * 9, 0, 1));
+
+  if (moving) {
+    const fx = -Math.sin(player.yaw), fz = -Math.cos(player.yaw);
+    const rx = Math.cos(player.yaw), rz = -Math.sin(player.yaw);
+    const vx = (fx * mz + rx * mx), vz = (fz * mz + rz * mx);
+    const len = Math.hypot(vx, vz) || 1;
+    const nx = player.pos.x + (vx / len) * player.speed * dt;
+    const nz = player.pos.z + (vz / len) * player.speed * dt;
+    const lim = 436;
+    if (Math.abs(nx) < lim && Math.abs(nz) < lim && world.heightAt(nx, nz) > WATER - 0.25 && !blocked(nx, nz)) {
+      P.walked += Math.hypot(nx - player.pos.x, nz - player.pos.z);
+      player.pos.x = nx; player.pos.z = nz;
+    } else {
+      // slide along the obstacle
+      if (!blocked(nx, player.pos.z) && world.heightAt(nx, player.pos.z) > WATER - 0.25) player.pos.x = nx;
+      else if (!blocked(player.pos.x, nz) && world.heightAt(player.pos.x, nz) > WATER - 0.25) player.pos.z = nz;
+    }
+    player.bob += dt * (player.sprinting ? 10 : player.stance === 'prone' ? 3 : 6);
+    // footsteps
+    player.stepT -= dt * player.speed;
+    if (player.stepT <= 0) {
+      player.stepT = 2.2;
+      const wet = world.heightAt(player.pos.x, player.pos.z) < WATER + 0.35;
+      audio.step(player.stance === 'stand', wet);
+      if (player.sprinting && (P.settings.quality === 'high')) haptic(8);
+    }
+  }
+  player.pos.y = world.heightAt(player.pos.x, player.pos.z);
+
+  // stamina
+  const maxSt = 100 * (1 + sk('lungs') * 0.3);
+  player.maxStamina = maxSt;
+  if (player.sprinting) player.stamina = Math.max(0, player.stamina - dt * 17);
+  else if (player.holding) player.stamina = Math.max(0, player.stamina - dt * 13);
+  else player.stamina = Math.min(maxSt, player.stamina + dt * (11 + sk('lungs') * 3));
+  if (player.stamina <= 0) { player.holding = false; }
+
+  // noise the animals can hear
+  let baseNoise = player.stance === 'prone' ? 0.05 : player.stance === 'crouch' ? 0.15 : 0.3;
+  baseNoise *= 0.55 + (player.speed / 7.1) * 1.9;
+  if (!moving) baseNoise = player.stance === 'stand' ? 0.04 : 0.02;
+  player.noise = clamp(baseNoise * (1 - sk('quiet') * 0.2), 0, 1.3);
+
+  // health regen
+  if (player.health < 100) player.health = Math.min(100, player.health + dt * 4);
+  if (player.hurtT > 0) {
+    player.hurtT -= dt;
+    el.hurt.style.opacity = clamp(player.hurtT * 1.6, 0, 1);
+  }
+}
+
+function applyLook(dt) {
+  const s = 0.0022 * (P.settings.sens || 1);
+  player.yaw -= look.dx;
+  player.pitch = clamp(player.pitch - look.dy, -1.35, 1.2);
+  look.dx = 0; look.dy = 0;
+  // camera recoil decay
+  player.recoilPitch *= Math.exp(-dt * 8);
+  player.recoilYaw *= Math.exp(-dt * 8);
+  const swayScale = 1 - (player.holding ? 0.85 : 0) - sk('steady') * 0.16;
+  player.swayT += dt * (0.9 + (player.aiming ? 0.25 : 0));
+  const sway = player.aiming ? (0.0016 * swayScale) : 0.0005;
+  const sx = Math.sin(player.swayT * 1.9) * sway + Math.sin(player.swayT * 4.7) * sway * 0.4;
+  const sy = Math.cos(player.swayT * 2.4) * sway * 0.85;
+  const bobX = Math.sin(player.bob) * (player.sprinting ? 0.012 : 0.005) * (player.aiming ? 0.22 : 1);
+  const bobY = Math.abs(Math.cos(player.bob)) * (player.sprinting ? 0.011 : 0.0045) * (player.aiming ? 0.22 : 1);
+  camera.rotation.order = 'YXZ';
+  camera.rotation.y = player.yaw + player.recoilYaw;
+  camera.rotation.x = player.pitch + player.recoilPitch + sy;
+  camera.rotation.z = bobX * 0.5 + sx * 0.4;
+  camera.position.set(player.pos.x + bobX * 0.2, player.pos.y + eyeHeight() + bobY, player.pos.z);
+}
+
+function haptic(ms) { if (navigator.vibrate) { try { navigator.vibrate(ms); } catch (e) { } } }
+
