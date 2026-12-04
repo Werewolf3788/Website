@@ -1,0 +1,78 @@
+{
+  "game": "Werewolf Wilds — Call of the Hunt",
+  "gameId": "hunt",
+  "note": "Mobile game. Progress is written by the game itself (games/mobile/js/game-ledger.js) into user/{friend code}/platform/mobile/game/hunt, the same document the tracker reads.",
+  "platforms": {
+    "mobile": {}
+  },
+  "lastUpdated": "2026-12-03T22:40:00.000Z",
+  "overallProgress": 0,
+  "activeMission": "In Progress",
+  "focus_note": "A browser hunting game, not a PlayStation title: there is no commId and no PSN list. The trophy names here are the game's own awards.",
+  "categories": {},
+  "metrics": [
+    { "id": "metric_1", "icon": "🏆", "label": "Trophies", "current": 0, "total": 13, "step": 1 },
+    { "id": "metric_2", "icon": "🎖", "label": "Collectibles", "current": 0, "total": 17, "step": 1 }
+  ],
+  "trophies": [
+    { "trophyId": 0, "name": "First Blood", "title": "First Blood", "icon": null, "gameIcon": "🩸", "description": "Harvest your first animal", "detail": "Harvest your first animal", "type": "bronze", "rank": "BRONZE", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "first_blood", "goal": 1, "rule": { "key": "harvests", "goal": 1 } },
+    { "trophyId": 1, "name": "Ten Down", "title": "Ten Down", "icon": null, "gameIcon": "🦌", "description": "Harvest ten animals", "detail": "Harvest ten animals", "type": "bronze", "rank": "BRONZE", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "ten_down", "goal": 1, "rule": { "key": "harvests", "goal": 10 } },
+    { "trophyId": 2, "name": "Reserve Regular", "title": "Reserve Regular", "icon": null, "gameIcon": "🏕️", "description": "Harvest fifty animals", "detail": "Harvest fifty animals", "type": "silver", "rank": "SILVER", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "fifty_down", "goal": 1, "rule": { "key": "harvests", "goal": 50 } },
+    { "trophyId": 3, "name": "Textbook Shot", "title": "Textbook Shot", "icon": null, "gameIcon": "🫀", "description": "Drop an animal with a heart-and-lungs shot", "detail": "Drop an animal with a heart-and-lungs shot", "type": "bronze", "rank": "BRONZE", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "vitals_one", "goal": 1, "rule": { "key": "vitals", "goal": 1 } },
+    { "trophyId": 4, "name": "Surgeon", "title": "Surgeon", "icon": null, "gameIcon": "🎯", "description": "Ten clean heart-and-lungs harvests", "detail": "Ten clean heart-and-lungs harvests", "type": "silver", "rank": "SILVER", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "vitals_ten", "goal": 1, "rule": { "key": "vitals", "goal": 10 } },
+    { "trophyId": 5, "name": "Long Shot", "title": "Long Shot", "icon": null, "gameIcon": "📏", "description": "Harvest an animal from 150 m or more", "detail": "Harvest an animal from 150 m or more", "type": "bronze", "rank": "BRONZE", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "long_150", "goal": 1, "rule": { "key": "bestDistance", "goal": 150 } },
+    { "trophyId": 6, "name": "Across the Valley", "title": "Across the Valley", "icon": null, "gameIcon": "🔭", "description": "Harvest an animal from 300 m or more", "detail": "Harvest an animal from 300 m or more", "type": "gold", "rank": "GOLD", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "long_300", "goal": 1, "rule": { "key": "bestDistance", "goal": 300 } },
+    { "trophyId": 7, "name": "Diamond in the Rough", "title": "Diamond in the Rough", "icon": null, "gameIcon": "💎", "description": "Harvest a diamond-rated animal", "detail": "Harvest a diamond-rated animal", "type": "gold", "rank": "GOLD", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "diamond", "goal": 1, "rule": { "key": "diamonds", "goal": 1 } },
+    { "trophyId": 8, "name": "Full Lodge", "title": "Full Lodge", "icon": null, "gameIcon": "🏆", "description": "Mount a trophy of all six species", "detail": "Mount a trophy of all six species", "type": "silver", "rank": "SILVER", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "full_lodge", "goal": 1, "rule": { "key": "lodge", "goal": 6 } },
+    { "trophyId": 9, "name": "Armoury", "title": "Armoury", "icon": null, "gameIcon": "🔫", "description": "Harvest with all five weapons", "detail": "Harvest with all five weapons", "type": "silver", "rank": "SILVER", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "all_weapons", "goal": 1, "rule": { "key": "weaponsUsed", "goal": 5 } },
+    { "trophyId": 10, "name": "Seasoned Hunter", "title": "Seasoned Hunter", "icon": null, "gameIcon": "⭐", "description": "Reach level 10", "detail": "Reach level 10", "type": "bronze", "rank": "BRONZE", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "level_10", "goal": 1, "rule": { "key": "level", "goal": 10 } },
+    { "trophyId": 11, "name": "Well Trained", "title": "Well Trained", "icon": null, "gameIcon": "🎓", "description": "Spend five skill points", "detail": "Spend five skill points", "type": "bronze", "rank": "BRONZE", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "skills_five", "goal": 1, "rule": { "key": "skillsSpent", "goal": 5 } },
+    { "trophyId": 12, "name": "Master of Wolf Creek", "title": "Master of Wolf Creek", "icon": null, "gameIcon": "👑", "description": "Earn every other trophy in the reserve", "detail": "Earn every other trophy in the reserve", "type": "platinum", "rank": "PLATINUM", "rarity": null, "rarityTier": null, "difficultyTier": null, "earnedRate": null, "trophyRare": null, "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "targetValue": 0, "note": null, "sourceId": "master_wolf_creek", "goal": 1, "rule": { "allTrophies": true } }
+  ],
+  "collectibles": {
+    "lodge_mounts": {
+      "quest_name": "Trophy Lodge Mounts",
+      "region": "Wolf Creek Lodge",
+      "description": "Your finest harvest of each species, mounted on the lodge wall. Shoot a better one to replace it.",
+      "total": 6,
+      "items": [
+        { "id": "whitetail", "name": "Whitetail Deer", "region": "Meadows", "location": "Open grass and field edges, most active at dawn" },
+        { "id": "elk", "name": "Roosevelt Elk", "region": "Timber", "location": "Deep pine stands and clearings, listen for the bugle" },
+        { "id": "bear", "name": "Black Bear", "region": "Ridges", "location": "Ridge lines and berry patches; a wounded bear charges" },
+        { "id": "boar", "name": "Wild Boar", "region": "Thickets", "location": "Dense brush near water" },
+        { "id": "fox", "name": "Red Fox", "region": "Anywhere", "location": "Small and quick; a .308 leaves little behind" },
+        { "id": "hare", "name": "Snowshoe Hare", "region": "Meadows", "location": "Low cover; the shotgun is the honest tool" }
+      ],
+      "items_note": "One mount per species; the game fills these in as you harvest."
+    },
+    "weapon_mastery": {
+      "quest_name": "Weapon Mastery",
+      "region": "The Outfitter",
+      "description": "Take at least one animal with every weapon in the locker.",
+      "total": 5,
+      "items": [
+        { "id": "ranger", "name": "Ranger .308", "region": "Bolt rifle", "location": "The all-rounder you start with" },
+        { "id": "kodiak", "name": "Kodiak .300", "region": "Semi-auto", "location": "Fast follow-up shots on running game" },
+        { "id": "marsh", "name": "Marsh 12", "region": "Pump shotgun", "location": "Close range; useless past about 60 m" },
+        { "id": "longbow", "name": "Yew Longbow", "region": "Bow", "location": "Silent, but the arrow drops hard" },
+        { "id": "smokepole", "name": ".50 Smoke Pole", "region": "Muzzleloader", "location": "One huge shot and a long reload" }
+      ],
+      "items_note": "Harvest one animal with each weapon."
+    },
+    "species_spotted": {
+      "quest_name": "Field Codex — Spotted",
+      "region": "Wolf Creek Reserve",
+      "description": "Species you have identified through the scope or binoculars.",
+      "total": 6,
+      "items": [
+        { "id": "whitetail", "name": "Whitetail Deer", "region": "Meadows" },
+        { "id": "elk", "name": "Roosevelt Elk", "region": "Timber" },
+        { "id": "bear", "name": "Black Bear", "region": "Ridges" },
+        { "id": "boar", "name": "Wild Boar", "region": "Thickets" },
+        { "id": "fox", "name": "Red Fox", "region": "Anywhere" },
+        { "id": "hare", "name": "Snowshoe Hare", "region": "Meadows" }
+      ],
+      "items_note": "Spot each species once."
+    }
+  }
+}

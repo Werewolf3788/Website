@@ -1,0 +1,60 @@
+{
+  "gameId": "hunt",
+  "game": "Werewolf Wilds — Call of the Hunt",
+  "note": "Hand-built set for the site's own browser hunting game (games/mobile/hunt.html). There is no PlayStation list: the trophies and these collectibles are the game's own awards, written by games/mobile/js/game-ledger.js.",
+  "tips": [
+    "Play the wind: circle so the arrow points away from the animal or it will smell you before you see it.",
+    "Heart and lungs drop an animal on the spot and pay the most; the neck is quick but easy to miss.",
+    "Binoculars identify species, sex, weight and a trophy estimate without spooking anything.",
+    "Bullets drop over distance — aim high past 150 m and higher past 250 m.",
+    "Crouch to move quietly and prone to disappear. Sprinting spooks everything inside 80 m.",
+    "A wounded animal runs: follow the blood trail on the compass before it goes cold.",
+    "Gold and diamond trophies need a mature animal and a clean vital shot, so let the young ones walk."
+  ],
+  "collectibles": {
+    "lodge_mounts": {
+      "quest_name": "Trophy Lodge Mounts",
+      "region": "Wolf Creek Lodge",
+      "description": "Your finest harvest of each species, mounted on the lodge wall. Shoot a better one to replace it.",
+      "total": 6,
+      "items": [
+        { "id": "whitetail", "name": "Whitetail Deer", "region": "Meadows", "location": "Open grass and field edges, most active at dawn" },
+        { "id": "elk", "name": "Roosevelt Elk", "region": "Timber", "location": "Deep pine stands and clearings, listen for the bugle" },
+        { "id": "bear", "name": "Black Bear", "region": "Ridges", "location": "Ridge lines and berry patches; a wounded bear charges" },
+        { "id": "boar", "name": "Wild Boar", "region": "Thickets", "location": "Dense brush near water" },
+        { "id": "fox", "name": "Red Fox", "region": "Anywhere", "location": "Small and quick; a .308 leaves little behind" },
+        { "id": "hare", "name": "Snowshoe Hare", "region": "Meadows", "location": "Low cover; the shotgun is the honest tool" }
+      ],
+      "items_note": "One mount per species; the game fills these in as you harvest."
+    },
+    "weapon_mastery": {
+      "quest_name": "Weapon Mastery",
+      "region": "The Outfitter",
+      "description": "Take at least one animal with every weapon in the locker.",
+      "total": 5,
+      "items": [
+        { "id": "ranger", "name": "Ranger .308", "region": "Bolt rifle", "location": "The all-rounder you start with" },
+        { "id": "kodiak", "name": "Kodiak .300", "region": "Semi-auto", "location": "Fast follow-up shots on running game" },
+        { "id": "marsh", "name": "Marsh 12", "region": "Pump shotgun", "location": "Close range; useless past about 60 m" },
+        { "id": "longbow", "name": "Yew Longbow", "region": "Bow", "location": "Silent, but the arrow drops hard" },
+        { "id": "smokepole", "name": ".50 Smoke Pole", "region": "Muzzleloader", "location": "One huge shot and a long reload" }
+      ],
+      "items_note": "Harvest one animal with each weapon."
+    },
+    "species_spotted": {
+      "quest_name": "Field Codex — Spotted",
+      "region": "Wolf Creek Reserve",
+      "description": "Species you have identified through the scope or binoculars.",
+      "total": 6,
+      "items": [
+        { "id": "whitetail", "name": "Whitetail Deer", "region": "Meadows" },
+        { "id": "elk", "name": "Roosevelt Elk", "region": "Timber" },
+        { "id": "bear", "name": "Black Bear", "region": "Ridges" },
+        { "id": "boar", "name": "Wild Boar", "region": "Thickets" },
+        { "id": "fox", "name": "Red Fox", "region": "Anywhere" },
+        { "id": "hare", "name": "Snowshoe Hare", "region": "Meadows" }
+      ],
+      "items_note": "Spot each species once."
+    }
+  }
+}
