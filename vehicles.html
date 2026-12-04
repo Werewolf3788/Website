@@ -225,8 +225,11 @@ function fuelState(v) {
     e.preventDefault();
     const id = ref.push().key, name = $("vName").value.trim();
     const v = { name, tank: Number($("vTank").value), odo: Math.round(Number($("vOdo").value)), addedAt: Date.now() };
-    remember(id); $("pick").value = "";
-    save(ref.child(id).set(v), "Added " + name + ".").then((ok) => { if (!ok) return; $("addForm").reset(); $("pick").value = id; show(); });
+    $("pick").value = "";
+    save(ref.child(id).set(v), "Added " + name + ".").then((ok) => {
+      if (!ok) { $("pick").value = ""; show(); return; }   // bring the add form (and what was typed) back
+      remember(id); $("addForm").reset(); $("pick").value = id; show();
+    });
   });
   $("remove").addEventListener("click", () => {
     const v = current(), id = $("pick").value;
