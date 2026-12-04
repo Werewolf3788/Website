@@ -111,6 +111,14 @@ jobs:
                   failed_files.append((filename, f"Syntax Error: {err}"))
                   continue
 
+              # A page folded into another game's page stays only as data for a custom
+              # page (e.g. the Red Dead Online catalogue). alias_of keeps it out of
+              # /games and /games_catalog, so it is never a second game pill.
+              if isinstance(raw_data, dict) and raw_data.get("alias_of"):
+                  valid_keys.discard(game_key)
+                  print(f"⏭️ Skipping alias {filename} -> {raw_data.get('alias_of')} (not a game page)")
+                  continue
+
               updated_at = file_last_changed(filepath)
               if isinstance(raw_data, dict):
                   raw_data["_meta"] = {
