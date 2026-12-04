@@ -1,0 +1,52 @@
+{
+  "game": "Minefield: Sweep Team",
+  "gameId": "mines",
+  "note": "Mobile game. Progress is written by the game itself (games/mobile/js/game-ledger.js) into user/{friend code}/platform/mobile/game/mines, the same document the tracker reads.",
+  "platforms": { "mobile": {} },
+  "lastUpdated": "2026-12-04T01:20:00.000Z",
+  "overallProgress": 0,
+  "activeMission": "In Progress",
+  "focus_note": "A browser game, not a PlayStation title: there is no commId and no PSN list. These are the game's own awards.",
+  "categories": {},
+  "metrics": [
+    { "id": "metric_1", "icon": "🏆", "label": "Trophies", "current": 0, "total": 12, "step": 1 },
+    { "id": "metric_2", "icon": "🎖", "label": "Collectibles", "current": 0, "total": 12, "step": 1 }
+  ],
+  "trophies": [
+    { "trophyId": 0, "name": "First Sweep", "title": "First Sweep", "gameIcon": "💣", "description": "Clear your first Sweeper operation", "detail": "Clear your first Sweeper operation", "type": "bronze", "rank": "BRONZE", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "first_sweep", "goal": 1, "rule": { "key": "cleared", "goal": 1 } },
+    { "trophyId": 1, "name": "Field Crew", "title": "Field Crew", "gameIcon": "🧹", "description": "Clear 4 operations", "detail": "Clear 4 operations", "type": "bronze", "rank": "BRONZE", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "field_crew", "goal": 4, "rule": { "key": "cleared", "goal": 4 } },
+    { "trophyId": 2, "name": "Half the District", "title": "Half the District", "gameIcon": "🏚️", "description": "Clear 6 operations", "detail": "Clear 6 operations", "type": "silver", "rank": "SILVER", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "half_the_district", "goal": 6, "rule": { "key": "cleared", "goal": 6 } },
+    { "trophyId": 3, "name": "District Safe", "title": "District Safe", "gameIcon": "🏆", "description": "Clear all 12 operations", "detail": "Clear all 12 operations", "type": "gold", "rank": "GOLD", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "district_safe", "goal": 12, "rule": { "key": "cleared", "goal": 12 } },
+    { "trophyId": 4, "name": "Star Spotter", "title": "Star Spotter", "gameIcon": "⭐", "description": "Earn 12 stars", "detail": "Earn 12 stars", "type": "bronze", "rank": "BRONZE", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "star_spotter", "goal": 12, "rule": { "key": "stars", "goal": 12 } },
+    { "trophyId": 5, "name": "Constellation", "title": "Constellation", "gameIcon": "✨", "description": "Earn 24 stars", "detail": "Earn 24 stars", "type": "silver", "rank": "SILVER", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "constellation", "goal": 24, "rule": { "key": "stars", "goal": 24 } },
+    { "trophyId": 6, "name": "Perfect Sweep", "title": "Perfect Sweep", "gameIcon": "🌟", "description": "Earn all 36 stars", "detail": "Earn all 36 stars", "type": "gold", "rank": "GOLD", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "perfect_sweep", "goal": 36, "rule": { "key": "stars", "goal": 36 } },
+    { "trophyId": 7, "name": "Coin Purse", "title": "Coin Purse", "gameIcon": "🪙", "description": "Hold 500 coins at once", "detail": "Hold 500 coins at once", "type": "bronze", "rank": "BRONZE", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "coin_purse", "goal": 500, "rule": { "key": "coins", "goal": 500 } },
+    { "trophyId": 8, "name": "Coin Hoard", "title": "Coin Hoard", "gameIcon": "💰", "description": "Hold 1,500 coins at once", "detail": "Hold 1,500 coins at once", "type": "silver", "rank": "SILVER", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "coin_hoard", "goal": 1500, "rule": { "key": "coins", "goal": 1500 } },
+    { "trophyId": 9, "name": "Drone Operator", "title": "Drone Operator", "gameIcon": "📡", "description": "Use 5 drone scans", "detail": "Use 5 drone scans", "type": "silver", "rank": "SILVER", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "drone_operator", "goal": 5, "rule": { "key": "scans", "goal": 5 } },
+    { "trophyId": 10, "name": "Seasoned Sweeper", "title": "Seasoned Sweeper", "gameIcon": "🎖️", "description": "Clear 10 fields, operations or free play", "detail": "Clear 10 fields, operations or free play", "type": "silver", "rank": "SILVER", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "seasoned_sweeper", "goal": 10, "rule": { "key": "wins", "goal": 10 } },
+    { "trophyId": 11, "name": "Legend of the District", "title": "Legend of the District", "gameIcon": "👑", "description": "Clear 30 fields, operations or free play", "detail": "Clear 30 fields, operations or free play", "type": "gold", "rank": "GOLD", "hidden": false, "groupId": "default", "dlcGroup": "Base Game", "sourceId": "legend_of_the_district", "goal": 30, "rule": { "key": "wins", "goal": 30 } }
+  ],
+  "collectibles": {
+    "clean_sweeps": {
+      "quest_name": "Clean Sweeps",
+      "region": "Sweep Team",
+      "description": "Three stars on every operation: clear the field, beat the target time and finish with no wrong flags.",
+      "total": 12,
+      "items": [
+        { "id": "0", "name": "First Sweep", "region": "Operation 1", "location": "Clear First Sweep with a clean flag sheet and under target time" },
+        { "id": "1", "name": "Rubble Line", "region": "Operation 2", "location": "Clear Rubble Line with a clean flag sheet and under target time" },
+        { "id": "2", "name": "Night Watch", "region": "Operation 3", "location": "Clear Night Watch with a clean flag sheet and under target time" },
+        { "id": "3", "name": "Supply Drop", "region": "Operation 4", "location": "Clear Supply Drop with a clean flag sheet and under target time" },
+        { "id": "4", "name": "Cold Trail", "region": "Operation 5", "location": "Clear Cold Trail with a clean flag sheet and under target time" },
+        { "id": "5", "name": "Grid Lock", "region": "Operation 6", "location": "Clear Grid Lock with a clean flag sheet and under target time" },
+        { "id": "6", "name": "Blind Spot", "region": "Operation 7", "location": "Clear Blind Spot with a clean flag sheet and under target time" },
+        { "id": "7", "name": "Pressure Plate", "region": "Operation 8", "location": "Clear Pressure Plate with a clean flag sheet and under target time" },
+        { "id": "8", "name": "Deep Field", "region": "Operation 9", "location": "Clear Deep Field with a clean flag sheet and under target time" },
+        { "id": "9", "name": "Blackout Run", "region": "Operation 10", "location": "Clear Blackout Run with a clean flag sheet and under target time" },
+        { "id": "10", "name": "Last Signal", "region": "Operation 11", "location": "Clear Last Signal with a clean flag sheet and under target time" },
+        { "id": "11", "name": "The Crater", "region": "Operation 12", "location": "Clear The Crater with a clean flag sheet and under target time" }
+      ],
+      "items_note": "Each operation is collected at three stars; the game fills these in as you play."
+    }
+  }
+}
