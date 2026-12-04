@@ -153,6 +153,11 @@
   <div class="row"><button id="tilesOutpostBtn">Play</button></div>
 </div>
 <div class="card">
+  <h2 style="margin:0 0 4px">🦌 Werewolf Wilds</h2>
+  <div class="muted">A 3D hunting reserve: dawn over 900 m of pine, meadow and lake. Read the wind, follow blood trails and place the shot. Six species (deer, elk, bear, boar, fox, hare), five weapons with real bullet drop — bolt rifle, .300 semi-auto, 12-gauge, muzzleloader and a silent longbow — plus skills, field orders, a trophy lodge and gold/diamond ratings. Keyboard + mouse, touch or controller, and it saves on your device.</div>
+  <div class="row"><button id="playHunt">Hunt</button></div>
+</div>
+<div class="card">
   <h2 style="margin:0 0 4px">🛩️ Werewolf Wings</h2>
   <div class="muted">3D flight game over Howl Island: take off from Werewolf Field, fly ring courses through the mountain passes, carry the mail to the Pine Ridge strip and grease the landing. Chase or cockpit view with lit instruments, day or sunset. Keyboard + mouse, touch or a PS5/Xbox controller. Best ring-run times go on the leaderboard.</div>
   <div class="row"><button id="playFlight">Fly</button></div>
@@ -239,6 +244,7 @@
     if (c.length < 4) { $('msg').textContent = 'Enter your friend\u2019s code.'; return; }
     location.href = 'tycoon.html?room=' + encodeURIComponent(c);
   };
+  $('playHunt').onclick = function () { location.href = 'hunt.html'; };
   $('brickBtn').onclick = function () { location.href = 'bricks.html'; };
   $('mergeBtn').onclick = function () { location.href = 'merge.html'; };
   $('minesBtn').onclick = function () { location.href = 'mines.html'; };
