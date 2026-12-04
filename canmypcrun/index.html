@@ -132,7 +132,7 @@
 <div class="wrap">
   <header>
     <h1>Can my PC run it?</h1>
-    <p>Pick your parts (or paste your system specs) and this checks them against the requirements of 40 popular games — what runs well, what's borderline, and what won't run at all.</p>
+    <p>Pick your parts (or paste your system specs) and this checks them against the requirements of nearly 70 popular games — what runs well, what's borderline, and what won't run at all.</p>
   </header>
 
   <section class="card specs">
@@ -301,7 +301,7 @@ function findPart(list, text) {
   return best;
 }
 /* ---------- any PC can be read: parts that aren't in data.json are named from the text and given an estimated score ---------- */
-const tidy = (t) => String(t || "").replace(/\((?:r|tm|c)\)/gi, " ").replace(/ /g, " ").replace(/[ \t]+/g, " ");
+const tidy = (t) => String(t || "").replace(/\((?:r|tm|c)\)/gi, " ").replace(/ /g, " ").replace(/[ \t]+/g, " ");
 const pick = (list, n) => (list.find(x => x.n === n) || {});
 
 /* the value beside a label such as "Processor", "Graphics card", "Card name:", "Model name:" */
