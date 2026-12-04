@@ -1553,5 +1553,7 @@
       "trophies": "RDR2 Online has no separate trophy list, so trophies[] is empty. If you want the online achievements cross-referenced, attach trophyIds from the PSN skeleton for the RDR2 list (NPWR09309_00)."
     }
   },
-  "collectibles_total": 184
+  "collectibles_total": 184,
+  "alias_of": "reddeadredemption2",
+  "alias_note": "Old rdr2 page, kept only as data for custom pages. The game's page is reddeadredemption2.json."
 }
