@@ -1,0 +1,30 @@
+{
+  "gameId": "cityrush",
+  "game": "City Rush",
+  "note": "Hand-built set for the site's own browser game (games/mobile/idle-city.html). There is no PlayStation list: the trophies and these collectibles are the game's own awards, written by games/mobile/js/game-ledger.js.",
+  "tips": [
+    "Tap the counter that matches the order the moment a customer reaches you — the tip grows with your streak.",
+    "Wrong counter or a customer walking off breaks the streak, so serve the nearest matching order.",
+    "Rush hour doubles customers and tips; that is the time to hold a streak.",
+    "Spend the district bonus between streets: ingredients pay for themselves fastest.",
+    "A perfect shift means clearing the district without losing a single heart.",
+    "The Grand Plaza is the last street; restart Lemonade Lane afterwards for a better score."
+  ],
+  "collectibles": {
+    "perfect_shifts": {
+      "quest_name": "Perfect Shifts",
+      "region": "Six Districts",
+      "description": "Clear each district without losing a single heart. One miss and the shift is not perfect — try it again.",
+      "total": 6,
+      "items": [
+        { "id": "0", "name": "Lemonade Lane", "region": "District 1", "location": "Clear Lemonade Lane without losing a heart" },
+        { "id": "1", "name": "Old Market", "region": "District 2", "location": "Clear Old Market without losing a heart" },
+        { "id": "2", "name": "Riverside Walk", "region": "District 3", "location": "Clear Riverside Walk without losing a heart" },
+        { "id": "3", "name": "Station Row", "region": "District 4", "location": "Clear Station Row without losing a heart" },
+        { "id": "4", "name": "Uptown Terrace", "region": "District 5", "location": "Clear Uptown Terrace without losing a heart" },
+        { "id": "5", "name": "Grand Plaza", "region": "District 6", "location": "Clear the Grand Plaza without losing a heart" }
+      ],
+      "items_note": "The game fills these in as you clear each district with a full heart bar."
+    }
+  }
+}
