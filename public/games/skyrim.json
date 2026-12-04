@@ -678,12 +678,289 @@
         }
       ],
       "trophy_completes": []
+    },
+    "dragon_claws": {
+      "quest_name": "Dragon Claws",
+      "region": "All holds",
+      "description": "All 11 dragon claws: the 10 base-game claws plus the two halves of the Dragonborn Amethyst Claw, which share one holder slot.",
+      "total": 11,
+      "items_note": "The Amethyst Claw halves count as one claw; the other ten are separate claws. Combinations are shown in each entry.",
+      "items": [
+        {
+          "id": "claw-golden",
+          "name": "Golden Claw",
+          "region": "Whiterun Hold",
+          "location": "Bleak Falls Barrow",
+          "guide": "Taken from Arvel the Swift in Bleak Falls Barrow (Bear—Moth—Owl)."
+        },
+        {
+          "id": "claw-coral",
+          "name": "Coral Dragon Claw",
+          "region": "Winterhold",
+          "location": "Yngol Barrow",
+          "guide": "On a pedestal inside Yngol Barrow, northeast of Windhelm; a spare can be bought from Birna in Winterhold (Snake—Wolf—Moth)."
+        },
+        {
+          "id": "claw-diamond",
+          "name": "Diamond Claw",
+          "region": "Eastmarch",
+          "location": "Skuldafn",
+          "guide": "Looted from a Draugr Overlord in Skuldafn during The World-Eater's Eyrie; Skuldafn has no map marker (Fox—Moth—Dragon)."
+        },
+        {
+          "id": "claw-ebony",
+          "name": "Ebony Claw",
+          "region": "The Pale",
+          "location": "Korvanjund Halls",
+          "guide": "On the floor in front of the puzzle door in Korvanjund Halls during The Jagged Crown (Fox—Moth—Dragon)."
+        },
+        {
+          "id": "claw-emerald",
+          "name": "Emerald Dragon Claw",
+          "region": "The Reach",
+          "location": "Reachwater Rock",
+          "guide": "Taken from a dead adventurer's pedestal in Reachwater Rock during Forbidden Legend (Bear—Whale—Snake)."
+        },
+        {
+          "id": "claw-glass",
+          "name": "Glass Claw",
+          "region": "The Rift",
+          "location": "Forelhost Refectory",
+          "guide": "On a pedestal in the Refectory of Forelhost during Siege on the Dragon Cult (Fox—Owl—Snake)."
+        },
+        {
+          "id": "claw-iron",
+          "name": "Iron Claw",
+          "region": "The Reach",
+          "location": "Valthume Catacombs",
+          "guide": "In the Valthume Catacombs during Evil in Waiting (Dragon—Hawk—Wolf)."
+        },
+        {
+          "id": "claw-ivory",
+          "name": "Ivory Dragon Claw",
+          "region": "Hjaalmarch",
+          "location": "Folgunthur",
+          "guide": "In Folgunthur during Forbidden Legend (Hawk—Hawk—Dragon)."
+        },
+        {
+          "id": "claw-ruby",
+          "name": "Ruby Dragon Claw",
+          "region": "Hjaalmarch",
+          "location": "Dead Men's Respite",
+          "guide": "In Dead Men's Respite during Tending the Flames (Wolf—Hawk—Wolf)."
+        },
+        {
+          "id": "claw-sapphire",
+          "name": "Sapphire Dragon Claw",
+          "region": "The Rift",
+          "location": "Shroud Hearth Barrow",
+          "guide": "Given by Wilhelm after reading Wyndelius's Journal in Shroud Hearth Barrow during Lifting the Shroud (Moth—Owl—Wolf)."
+        },
+        {
+          "id": "claw-amethyst",
+          "name": "Amethyst Claw (both halves)",
+          "region": "Solstheim",
+          "location": "Vahlok's Tomb",
+          "guide": "Dragonborn add-on: both halves are found in Vahlok's Tomb during Lost Legacy and count as one claw (Hawk—Wolf—Dragon)."
+        }
+      ],
+      "trophy_completes": []
+    },
+    "black_books": {
+      "quest_name": "Black Books",
+      "region": "Solstheim",
+      "description": "All seven Black Books added by the Dragonborn add-on.",
+      "total": 7,
+      "items_note": "All seven require the Dragonborn add-on and can be reread to change their powers.",
+      "items": [
+        {
+          "id": "black-book-waking-dreams",
+          "name": "Waking Dreams",
+          "region": "Solstheim",
+          "location": "Temple of Miraak",
+          "guide": "On a pedestal inside the Temple of Miraak during The Temple of Miraak."
+        },
+        {
+          "id": "black-book-untold-legends",
+          "name": "Untold Legends",
+          "region": "Solstheim",
+          "location": "Benkongerike",
+          "guide": "In Benkongerike, a cave southeast of Saering's Watch, after the word wall and a Lurker fight."
+        },
+        {
+          "id": "black-book-winds-of-change",
+          "name": "The Winds of Change",
+          "region": "Solstheim",
+          "location": "Bloodskal Barrow",
+          "guide": "In Bloodskal Barrow during The Final Descent, entered from Raven Rock Mine."
+        },
+        {
+          "id": "black-book-sallow-regent",
+          "name": "The Sallow Regent",
+          "region": "Solstheim",
+          "location": "White Ridge Sanctum",
+          "guide": "In White Ridge Sanctum past White Ridge Barrow, after defeating the dragon priest Dukaan."
+        },
+        {
+          "id": "black-book-filament-filigree",
+          "name": "Filament and Filigree",
+          "region": "Solstheim",
+          "location": "Kolbjorn Barrow",
+          "guide": "Deep in Kolbjorn Barrow after funding all of Ralis Sedarys's dig and defeating Ahzidal during Unearthed."
+        },
+        {
+          "id": "black-book-epistolary-acumen",
+          "name": "Epistolary Acumen",
+          "region": "Solstheim",
+          "location": "Nchardak Reading Room",
+          "guide": "In the Reading Room of the Dwemer ruin Nchardak during The Path of Knowledge."
+        },
+        {
+          "id": "black-book-hidden-twilight",
+          "name": "The Hidden Twilight",
+          "region": "Solstheim",
+          "location": "Tel Mithryn",
+          "guide": "In Neloth's private quarters in Tel Mithryn, accessible after Reluctant Steward."
+        }
+      ],
+      "trophy_completes": []
+    },
+    "daedric_artifacts": {
+      "quest_name": "Daedric Artifacts",
+      "region": "All holds",
+      "description": "All 16 obtainable Daedric artifacts from the 15 Daedric quests. Oblivion Walker requires 15.",
+      "total": 16,
+      "items_note": "Savior's Hide and Ring of Hircine both count and can be obtained together. The Rueful Axe does not count for Oblivion Walker, so choose the Masque of Clavicus Vile.",
+      "items": [
+        {
+          "id": "daedric-azuras-star",
+          "name": "Azura's Star or The Black Star",
+          "region": "Winterhold",
+          "location": "Shrine of Azura",
+          "guide": "Shrine of Azura, south of Winterhold and east of Sightless Pit; either reward from The Black Star counts."
+        },
+        {
+          "id": "daedric-ebony-mail",
+          "name": "Ebony Mail",
+          "region": "Eastmarch",
+          "location": "Sacellum of Boethiah",
+          "guide": "Sacellum of Boethiah, east of Windhelm Stables; Boethiah's Calling requires level 30."
+        },
+        {
+          "id": "daedric-masque",
+          "name": "Masque of Clavicus Vile",
+          "region": "Falkreath Hold",
+          "location": "Haemar's Shame",
+          "guide": "Speak to Lod in Falkreath, then finish A Daedra's Best Friend at Haemar's Shame; requires level 10. The Rueful Axe does not count."
+        },
+        {
+          "id": "daedric-oghma-infinium",
+          "name": "Oghma Infinium",
+          "region": "Winterhold",
+          "location": "Septimus Signus's Outpost",
+          "guide": "Septimus Signus's Outpost far north of Winterhold; Discerning the Transmundane requires level 15."
+        },
+        {
+          "id": "daedric-saviors-hide",
+          "name": "Savior's Hide",
+          "region": "Falkreath Hold",
+          "location": "Falkreath",
+          "guide": "Speak to Mathies in Falkreath or Sinding in Falkreath Jail; finish Ill Met By Moonlight by killing Sinding."
+        },
+        {
+          "id": "daedric-ring-of-hircine",
+          "name": "Ring of Hircine",
+          "region": "Falkreath Hold",
+          "location": "Falkreath",
+          "guide": "Same Ill Met By Moonlight quest, but help Sinding; both Hircine rewards can be obtained together."
+        },
+        {
+          "id": "daedric-mehrunes-razor",
+          "name": "Mehrunes' Razor",
+          "region": "The Pale",
+          "location": "Shrine of Mehrunes Dagon",
+          "guide": "Shrine of Mehrunes Dagon east of Morthal past Stonehills; start Pieces of the Past at the Dawnstar museum, level 20."
+        },
+        {
+          "id": "daedric-dawnbreaker",
+          "name": "Dawnbreaker",
+          "region": "Haafingar",
+          "location": "Statue to Meridia",
+          "guide": "Statue to Meridia west of Solitude; The Break of Dawn requires level 12."
+        },
+        {
+          "id": "daedric-mace-of-molag-bal",
+          "name": "Mace of Molag Bal",
+          "region": "The Reach",
+          "location": "Abandoned House, Markarth",
+          "guide": "Abandoned House in Markarth; start The House of Horrors by speaking to the witchhunter, level 1."
+        },
+        {
+          "id": "daedric-ring-of-namira",
+          "name": "Ring of Namira",
+          "region": "The Reach",
+          "location": "Hall of the Dead, Markarth",
+          "guide": "Investigate the Hall of the Dead in Markarth for The Taste of Death; choose the ring, not the gold, at level 1."
+        },
+        {
+          "id": "daedric-ebony-blade",
+          "name": "Ebony Blade",
+          "region": "Whiterun Hold",
+          "location": "Dragonsreach",
+          "guide": "Ask about Balgruuf's strange children in Dragonsreach, Whiterun; The Whispering Door requires level 20."
+        },
+        {
+          "id": "daedric-wabbajack",
+          "name": "Wabbajack",
+          "region": "Haafingar",
+          "location": "Solitude",
+          "guide": "Investigate the man wandering near the Bards College in Solitude for The Mind of Madness; level 1."
+        },
+        {
+          "id": "daedric-spellbreaker",
+          "name": "Spellbreaker",
+          "region": "The Reach",
+          "location": "Shrine to Peryite",
+          "guide": "Shrine to Peryite northeast of Markarth and northwest of Karthwasten; The Only Cure requires level 12."
+        },
+        {
+          "id": "daedric-sanguine-rose",
+          "name": "Sanguine Rose",
+          "region": "Skyrim",
+          "location": "Any tavern",
+          "guide": "Start A Night to Remember by winning the drinking contest with Sam Guevenne in any tavern; level 14."
+        },
+        {
+          "id": "daedric-skull-of-corruption",
+          "name": "Skull of Corruption",
+          "region": "The Pale",
+          "location": "Dawnstar",
+          "guide": "Investigate Dawnstar for Waking Nightmare and take the Skull, not the follower; level 1."
+        },
+        {
+          "id": "daedric-volendrung",
+          "name": "Volendrung",
+          "region": "The Rift",
+          "location": "Largashbur",
+          "guide": "Largashbur, an Orc stronghold west-southwest of Riften; The Cursed Tribe requires level 9."
+        }
+      ],
+      "trophy_completes": [
+        {
+          "trophy": "Oblivion Walker"
+        }
+      ]
     }
   },
-  "collectibles_total": 14,
+  "collectibles_total": 48,
   "tips": [
     "All 14 masks are permanent once found.",
     "Bring every base-game mask to Bromjunaar Sanctuary to earn Konahrik.",
-    "The Wooden Mask teleports you back to Bromjunaar Sanctuary when worn inside the ruined building at Labyrinthian."
+    "The Wooden Mask teleports you back to Bromjunaar Sanctuary when worn inside the ruined building at Labyrinthian.",
+    "Dragon claws open circular puzzle doors in Nordic ruins; each entry lists its door combination.",
+    "The two Amethyst Claw halves count as one of the 11 dragon claws.",
+    "Black Books are Dragonborn only and can be reread to swap powers.",
+    "Oblivion Walker needs 15 of the 16 Daedric artifacts; Savior's Hide and Ring of Hircine both count and can be taken together.",
+    "The Rueful Axe does not count as a Daedric artifact for Oblivion Walker, so choose the Masque of Clavicus Vile."
   ]
 }
