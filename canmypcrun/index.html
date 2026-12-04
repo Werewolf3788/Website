@@ -484,7 +484,7 @@ function render() {
           + (g.steam.recText ? `<div class="meta steam">Steam recommended: ${esc(g.steam.recText)}</div>` : "")
         : `<div class="meta">Needs at least ${gpuTier(g.minG)} and ${cpuTier(g.minC)}, ${g.minR} GB RAM${g.note ? " · " + g.note : ""}</div>`}
       ${can.length ? `<div class="friends"><span>Friends' PCs that can run it:</span>${can.map(f => f.avatar
-        ? `<img src="${esc(f.avatar)}" alt="${esc(f.name)}" title="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer">`
+        ? `<img src="${esc(f.avatar)}" alt="${esc(f.name)}" title="${esc(f.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.replaceWith(Object.assign(document.createElement('b'),{title:this.title,textContent:(this.alt.trim()[0]||'?').toUpperCase()}))">`
         : `<b title="${esc(f.name)}">${esc((f.name.trim()[0] || "?").toUpperCase())}</b>`).join("")}</div>` : ""}
     `;
     wrap.appendChild(el);
@@ -828,6 +828,22 @@ loadData().then(start).catch(err => {
     }
   }
 
+  /* a friend's current username and avatar: accounts/friend_codes/{CODE} names their user key (plain text, or an object on older records) */
+  async function friendProfile(app, fc) {
+    const db = firebase.database(app);
+    const raw = (await db.ref("accounts/friend_codes/" + fc).once("value")).val();
+    const toKey = (x) => { x = typeof x === "string" ? x.trim() : ""; return x.includes("@") ? x.toLowerCase().replace(/\./g, "_").replace("@", "_at_") : x; };
+    const cands = (typeof raw === "string" ? [raw] : raw && typeof raw === "object" ? [raw.email_key, raw.emailKey, raw.user_key, raw.userKey, raw.key, raw.owner, raw.email, raw.uid] : []).map(toKey).filter(k => k && /^[^.$#\[\]\/]+$/.test(k));
+    for (const k of cands) {
+      const u = (await db.ref("users/" + k).once("value").catch(() => null));
+      const v = u && u.val();
+      if (v && String(v.friend_code || "").toUpperCase() === fc) return { username: v.username, avatar_url: v.avatar_url };
+    }
+    const q = (await db.ref("users").orderByChild("friend_code").equalTo(fc).limitToFirst(1).once("value")).val();
+    const v = q && Object.values(q)[0];
+    return v ? { username: v.username, avatar_url: v.avatar_url } : {};
+  }
+
   /* friends' saved PCs, read the same way as your own; a friend whose PCs can't be read is just left out */
   async function loadFriends(app, emailKey, mine) {
     try {
@@ -839,7 +855,11 @@ loadData().then(start).catch(err => {
         try {
           const list = clean((await fs.collection("user").doc(fc).collection("platform").doc("pc").get()).data());
           const pcs = list.map(pc => { const gpu = findGpu(pc.gpu); return { gpu, cpu: findCpu(pc.cpu), ram: Number(pc.ram) || 0, vram: Number(pc.vram) || (gpu ? gpu.v : 0), floor: !!pc.ramFloor }; }).filter(pc => pc.gpu);
-          return { name: String(f.username || fc), avatar: /^https:\/\//.test(f.avatar_url || "") ? f.avatar_url : "", pcs };
+          if (!pcs.length) return { name: String(f.username || fc), pcs };
+          /* the friends list keeps the avatar from the day the friend was added (often blank), so read their current one */
+          const live = await friendProfile(app, fc).catch(() => ({}));
+          const avatar = [live.avatar_url, f.avatar_url].find(u => /^https?:\/\//.test(u || "")) || "";
+          return { name: String(live.username || f.username || fc), avatar, pcs };
         } catch (e) { console.warn("friend PC", fc, e); return { name: String(f.username || fc), failed: true, pcs: [] }; }
       })));
       if (mine !== ticket) return;
