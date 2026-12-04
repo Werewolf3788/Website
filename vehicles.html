@@ -156,7 +156,9 @@ function fuelState(v) {
   const remembered = () => { try { return localStorage.getItem("ww_vehicle"); } catch (e) { return null; } };
   const script = (n) => new Promise((ok, no) => {
     const t = document.createElement("script");
-    t.src = "https://www.gstatic.com/firebasejs/8.10.1/firebase-" + n + ".js";
+    // match the Firebase already on the page (ww-social may load 10.x compat on slow networks)
+    const ver = (window.firebase && firebase.SDK_VERSION) || "8.10.1";
+    t.src = "https://www.gstatic.com/firebasejs/" + ver + "/firebase-" + n + (/^8\./.test(ver) ? "" : "-compat") + ".js";
     t.onload = ok; t.onerror = () => no(new Error("couldn't load " + n));
     document.head.appendChild(t);
   });
