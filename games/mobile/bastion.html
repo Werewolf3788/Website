@@ -834,7 +834,10 @@ function fuse(key,quiet){const {k,id,l}=parseKey(key);if(k==='p')return false;if
   invAdd(k,id,l,-3);invAdd(k,id,l+1,1);
   // the same weapon already placed on the board at that level levels up with it
   let up=0;for(const b of S.board)if(b.k===k&&b.id===id&&b.l===l){b.l=l+1;up++;}
-  if(up)rebuildItems();
+  if(up){ // redraw, keeping each placed item's run stats and cooldown (keyed by cell: the level just changed)
+    const keep=new Map();for(const c of [...cells.values(),...traps.values()])keep.set(c.x+','+c.y+','+c.k,c);
+    rebuildItems();for(const c of [...cells.values(),...traps.values()]){const o=keep.get(c.x+','+c.y+','+c.k);if(o){c.dmgDone=o.dmgDone;c.kills=o.kills;c.execs=o.execs;c.cd=o.cd;}}
+    if(selectedRec)selectedRec=(selectedRec.k==='r'?traps:cells).get(ck(selectedRec.x,selectedRec.y))||null;}
   // the cards, the holding chip and an open info card all switch to the new weapon straight away
   if(holding===key&&!S.inv[key])setHolding(null);
   renderInv();
