@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "game": "The Witcher 3: Wild Hunt",
+  "gameId": "thewitcher3",
+  "note": "Collectibles only so far. The trophy list is filled in automatically once the PSN sync has the game.",
+  "collectibles": {
+    "places_of_power": {
+      "quest_name": "Places of Power",
+      "region": "Base game and Blood and Wine",
+      "description": "All 30 Places of Power: 25 across White Orchard, Velen, Novigrad, Skellige and Kaer Morhen, plus the Other World stone and 5 in Toussaint.",
+      "total": 30,
+      "items": [
+        {
+          "id": "place-of-power-01",
+          "name": "Place of Power (Igni) — White Orchard Cemetery",
+          "region": "White Orchard",
+          "location": "Mill (White Orchard Cemetery)",
+          "guide": "From the Mill signpost go directly north to the cemetery; the stone is in front of the Guarded Treasure entrance."
+        },
+        {
+          "id": "place-of-power-02",
+          "name": "Place of Power (Aard) — North of White Orchard Cemetery",
+          "region": "White Orchard",
+          "location": "Mill (North of White Orchard Cemetery)",
+          "guide": "Continue north from the Igni stone to the Place of Power beside the ghoul Monster Nest."
+        },
+        {
+          "id": "place-of-power-03",
+          "name": "Place of Power (Quen) — Far east of White Orchard",
+          "region": "White Orchard",
+          "location": "Cackler Bridge (Far east of White Orchard)",
+          "guide": "Cross Cackler Bridge on the far east side of the region; the stone is near the ghoul Monster Nest."
+        },
+        {
+          "id": "place-of-power-04",
+          "name": "Place of Power (Axii) — West of the Mill",
+          "region": "White Orchard",
+          "location": "Mill (West of the Mill)",
+          "guide": "From the Mill go west over the small wooden bridge and into the forest, where wolves guard the stone."
+        },
+        {
+          "id": "place-of-power-05",
+          "name": "Place of Power (Quen) — South of Broken Bridge",
+          "region": "White Orchard",
+          "location": "Broken Bridge (South of Broken Bridge)",
+          "guide": "Head south of Broken Bridge to the edge of the map."
+        },
+        {
+          "id": "place-of-power-06",
+          "name": "Place of Power (Yrden) — Abandoned Site east of the village",
+          "region": "White Orchard",
+          "location": "Abandoned Village (Abandoned Site east of the village)",
+          "guide": "Go east from Abandoned Village to the Abandoned Site, then directly south to the bear-guarded stone."
+        },
+        {
+          "id": "place-of-power-07",
+          "name": "Place of Power (Quen) — Lornuk tower",
+          "region": "Velen",
+          "location": "Lornuk (Lornuk tower)",
+          "guide": "At the bottom of the tower near Lornuk on the shore, surrounded by Drowners."
+        },
+        {
+          "id": "place-of-power-08",
+          "name": "Place of Power (Yrden) — Mountain west of Downwarren",
+          "region": "Velen",
+          "location": "Downwarren (Mountain west of Downwarren)",
+          "guide": "At the top of the tall mountain just west of Downwarren."
+        },
+        {
+          "id": "place-of-power-09",
+          "name": "Place of Power (Igni) — South-east of the Orphans of Crookback Bog",
+          "region": "Velen",
+          "location": "Ancient Oak (South-east of the Orphans of Crookback Bog)",
+          "guide": "Where the werewolf fights during the Whispering Hillock main quest."
+        },
+        {
+          "id": "place-of-power-10",
+          "name": "Place of Power (Quen) — Bald Mountain",
+          "region": "Velen",
+          "location": "Bald Mountain (Bald Mountain)",
+          "guide": "Only reachable during the Bald Mountain main quest, before the fight with Imlerith."
+        },
+        {
+          "id": "place-of-power-11",
+          "name": "Place of Power (Aard) — Guarded Treasure south of Velen",
+          "region": "Velen",
+          "location": "Fyke Isle (Guarded Treasure south of Velen)",
+          "guide": "At the guarded treasure in the southern swamp, where a gargoyle guards it."
+        },
+        {
+          "id": "place-of-power-12",
+          "name": "Place of Power (Yrden) — Cave west of Fyke Isle",
+          "region": "Velen",
+          "location": "Fyke Isle (Cave west of Fyke Isle)",
+          "guide": "In the cave reached from the boat west of Fyke Isle; only open during Wandering in the Dark with Keira Metz."
+        },
+        {
+          "id": "place-of-power-13",
+          "name": "Place of Power (Igni) — North-west edge of Novigrad",
+          "region": "Novigrad",
+          "location": "Electors' Square (North-west edge of Novigrad)",
+          "guide": "At the north-west edge of the city near the Temple of the Eternal Fire."
+        },
+        {
+          "id": "place-of-power-14",
+          "name": "Place of Power (Axii) — Rock formations north of Vegelbud Residence",
+          "region": "Novigrad",
+          "location": "Vegelbud Residence (Rock formations north of Vegelbud Residence)",
+          "guide": "On top of the rock formations north of the residence."
+        },
+        {
+          "id": "place-of-power-15",
+          "name": "Place of Power (Quen) — Peak near Yngvar's Fang",
+          "region": "Skellige",
+          "location": "Yngvar's Fang (Peak near Yngvar's Fang)",
+          "guide": "At the mountain peak near Yngvar's Fang in the north-east corner of Skellige."
+        },
+        {
+          "id": "place-of-power-16",
+          "name": "Place of Power (Igni) — Ancient Crypt",
+          "region": "Skellige",
+          "location": "Ancient Crypt (Ancient Crypt)",
+          "guide": "Inside the room with the large hooded statue holding a shield."
+        },
+        {
+          "id": "place-of-power-17",
+          "name": "Place of Power (Quen) — Cellar of Kaer Trolde",
+          "region": "Skellige",
+          "location": "Bridge to Kaer Trolde (Cellar of Kaer Trolde)",
+          "guide": "At the bottom of the castle; open only if you help Cerys during the King's Gambit secondary quest."
+        },
+        {
+          "id": "place-of-power-18",
+          "name": "Place of Power (Igni) — Mountain north-west of Svorlag",
+          "region": "Skellige",
+          "location": "Svorlag (Mountain north-west of Svorlag)",
+          "guide": "Follow the path from the broken-down house north-west of Svorlag to the top of the mountain; jump the rocks past the blocked doorway."
+        },
+        {
+          "id": "place-of-power-19",
+          "name": "Place of Power (Axii) — Atropos shipwreck south-west of Crossroads",
+          "region": "Skellige",
+          "location": "Crossroads (Atropos shipwreck south-west of Crossroads)",
+          "guide": "Go south-west from Crossroads to the shore with the destroyed boat; the stone is in the water."
+        },
+        {
+          "id": "place-of-power-20",
+          "name": "Place of Power (Aard) — Ruins north of Redgill",
+          "region": "Skellige",
+          "location": "Redgill (Ruins north of Redgill)",
+          "guide": "Go north from Redgill to the ruins guarded by a sleeping Cyclops, then climb the platforms to the top beside the Hidden Treasure."
+        },
+        {
+          "id": "place-of-power-21",
+          "name": "Place of Power (Yrden) — Forest west of Druid Camp",
+          "region": "Skellige",
+          "location": "Druid Camp (Forest west of Druid Camp)",
+          "guide": "Directly west of the Druid Camp signpost, in the open in the forest."
+        },
+        {
+          "id": "place-of-power-22",
+          "name": "Place of Power (Axii) — Snowy mountains north of Holmstein's Port",
+          "region": "Skellige",
+          "location": "Holmstein's Port (Snowy mountains north of Holmstein's Port)",
+          "guide": "Directly north of the port on the snowy mountains."
+        },
+        {
+          "id": "place-of-power-23",
+          "name": "Place of Power (Yrden) — Path west of Harviken",
+          "region": "Skellige",
+          "location": "Harviken (Path west of Harviken)",
+          "guide": "Follow the path west from Harviken beside the skelligers' grotto to the small hill."
+        },
+        {
+          "id": "place-of-power-24",
+          "name": "Place of Power (Igni) — Cave north of the lake",
+          "region": "Kaer Morhen",
+          "location": "Lakeside Hut (Cave north of the lake)",
+          "guide": "Go north from Lakeside Hut past the lake with Nekkers to the cave entrance."
+        },
+        {
+          "id": "place-of-power-25",
+          "name": "Place of Power (Aard) — Other World",
+          "region": "Other World",
+          "location": "Through Time and Space (Other World)",
+          "guide": "Only during Through Time and Space, after entering the portal from the desert with Avallac'h."
+        },
+        {
+          "id": "place-of-power-26",
+          "name": "Place of Power (Quen) — Termes Palace Ruins",
+          "region": "Toussaint",
+          "location": "Termes Palace Ruins (Termes Palace Ruins)",
+          "guide": "Go north from the signpost and approach the ruins on their left side; enter the waterfall-covered entrance and break the wall with Aard."
+        },
+        {
+          "id": "place-of-power-27",
+          "name": "Place of Power (Igni) — Cave south of Fort Ussar Ruins",
+          "region": "Toussaint",
+          "location": "Fort Ussar Ruins (Cave south of Fort Ussar Ruins)",
+          "guide": "Go south from Fort Ussar Ruins to the cave on the minimap and drop down the cliff to its entrance."
+        },
+        {
+          "id": "place-of-power-28",
+          "name": "Place of Power (Aard) — Shore north-west of Hortense Vineyard",
+          "region": "Toussaint",
+          "location": "Hortense Vineyard (Shore north-west of Hortense Vineyard)",
+          "guide": "Go north-west to the boat near the shore; the stone is by the small cliff near the water on your left."
+        },
+        {
+          "id": "place-of-power-29",
+          "name": "Place of Power (Yrden) — Swamp north of Trading Post",
+          "region": "Toussaint",
+          "location": "Trading Post (Swamp north of Trading Post)",
+          "guide": "Go directly north past the Hanse Base to the swamp with stone walls."
+        },
+        {
+          "id": "place-of-power-30",
+          "name": "Place of Power (Axii) — Monster Nest north-west of Beauclair Palace",
+          "region": "Toussaint",
+          "location": "Beauclair Palace (Monster Nest north-west of Beauclair Palace)",
+          "guide": "Go north-west to the Monster Nest near the Abandoned Site; trigger Father Knows Worst, then break the wall inside with Aard."
+        }
+      ],
+      "items_note": "25 base-game stones (including the quest-only Other World one) and 5 Blood and Wine stones in Toussaint."
+    }
+  },
+  "collectibles_total": 30,
+  "tips": [
+    "Drawing from a Place of Power for the first time gives one skill point and a temporary boost to that sign.",
+    "Two Places of Power are quest-only: the Velen stone during Bald Mountain and the Other World stone during Through Time and Space.",
+    "The Blood and Wine stones are in Toussaint and do not need the base-game story completed.",
+    "Drawing from all five signs at once completes the Power Overwhelming trophy."
+  ]
+}
