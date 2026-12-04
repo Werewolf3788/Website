@@ -14,8 +14,9 @@
  *     anyone has earned a trophy in it
  * Collectible sets already written by hand are never replaced: new sections are merged in
  * beside them, so a hand-built file is only ever added to, never overwritten.
- * A source is matched by gameId first and only by game name when one file has that name,
- * so two modes of one game (rdr2 Online vs reddeadredemption2 story) never mix.
+ * A source is matched by gameId first and only by game name when one file has that name.
+ * A duplicated page is folded into another game's page (FOLDED_PAGES), and its old PSN
+ * list never creates the old page again, so one game has one page with all its data.
  * Curated lists are left alone when they already match PlayStation's names.
  *
  * Run by .github/workflows/psn-trackers.yml (daily + on data changes + Run button).
@@ -31,6 +32,27 @@ const GAMES_DIR = path.join(__dirname, "..", "public", "games");
 const COLLECTIBLES_DIR = path.join(__dirname, "..", "games", "data", "collectibles");
 const MIN_PLAYERS_FOR_NEW = Number(process.env.TRACKER_MIN_PLAYERS || 1);   // every game a crew member played
 const EXTRA_KEYS = ["tips", "dlc", "updates"];   // merged from the same source file
+
+// Pages folded into another page so a game has one page. Their collectibles already live
+// on the page named by `into`; listing their old PSN ids here keeps a duplicate from being
+// created by the "new tracker" step. A folded page file is skipped if it ever reappears.
+const FOLDED_PAGES = {
+    rdr2: {
+        into: "reddeadredemption2", commIds: ["NPWR09309_00"], keepAlias: true,
+        set: {
+            mode: "Solo Story + Red Dead Online (Multiplayer)",
+            collectible_notes: "Trophies come from the PlayStation list; collectibles cover the single-player story and the Red Dead Online Collector role.",
+            focus_note: "Story trophies plus all Red Dead Online Collector collections."
+        }
+    },
+    wdlegion: {
+        into: "watchdogslegion", commIds: ["NPWR21033_00"],
+        extras: ["boroughs", "borough_liberation", "metrics", "recruitable_operatives", "categories"],
+        set: { collectible_notes: "Trophies come from the PlayStation list; collectibles cover the single-player story and Online." }
+    }
+};
+const FOLDED_KEYS = new Set(Object.keys(FOLDED_PAGES));
+const FOLDED_COMM_IDS = new Set(Object.values(FOLDED_PAGES).flatMap((x) => x.commIds.map((id) => String(id).toUpperCase())));
 
 const norm = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]/g, "");
 const slug = (s) => String(s || "").toLowerCase().replace(/®|™|©/g, "").replace(/[^a-z0-9]+/g, "") || "game";
@@ -181,6 +203,44 @@ function countTotal(file) {
     return true;
 }
 
+/** Fold a duplicated page into the page that now carries the game: merge its collectibles,
+ *  tips and page extras, write the surviving page and remove or hide the duplicate file.
+ *  Returns how many pages were folded. A folded page that reappears is folded again, so the
+ *  split never survives a run. */
+function foldPages(files) {
+    let changed = 0;
+    for (const [key, fold] of Object.entries(FOLDED_PAGES)) {
+        const alias = files.find((x) => x.f === `${key}.json`);
+        if (!alias) continue;
+        const target = files.find((x) => x.f === `${fold.into}.json`);
+        if (!target) { console.log(`[trackers] ${alias.f}: no ${fold.into}.json to fold into, left alone`); continue; }
+        if (alias.d.alias_of === target.d.gameId) continue;   // already folded, left as hidden data
+
+        target.d.collectibles = mergeSections(target.d.collectibles, alias.d.collectibles);
+        target.d.collectibles_total = sectionList(target.d.collectibles).reduce((n, s) => n + sectionCount(s), 0);
+        const tips = target.d.tips || [];
+        for (const tip of alias.d.tips || []) if (!tips.includes(tip)) tips.push(tip);
+        if (tips.length) target.d.tips = tips;
+        for (const k of fold.extras || []) if (!(k in target.d) && k in alias.d) target.d[k] = alias.d[k];
+        for (const [k, v] of Object.entries(fold.set || {})) target.d[k] = v;
+
+        fs.writeFileSync(target.p, JSON.stringify(target.d, null, 2) + "\n");
+        if (fold.keepAlias) {
+            // keep the old file only as data for a custom page (e.g. the RDO catalogue);
+            // alias_of makes the site sync skip it, so it is not a second game page.
+            alias.d.alias_of = target.d.gameId;
+            alias.d.alias_note = `Old ${key} page, kept only as data for custom pages. The game's page is ${fold.into}.json.`;
+            fs.writeFileSync(alias.p, JSON.stringify(alias.d, null, 2) + "\n");
+        } else {
+            fs.unlinkSync(alias.p);
+            files.splice(files.indexOf(alias), 1);
+        }
+        changed++;
+        console.log(`[trackers] folded ${alias.f} into ${target.f} (${target.d.collectibles_total} collectibles)${fold.keepAlias ? "; kept as a hidden alias" : ""}`);
+    }
+    return changed;
+}
+
 /** pure: which source belongs to one tracker file, or null when it is not safe to guess.
  *  gameId first; the game name only when this is the only file with that name. */
 function sourceFor(file, files, sets) {
@@ -245,12 +305,17 @@ function selfTest() {
     assert.strictEqual(countTotal(kept), false);
     assert.strictEqual(kept.collectibles_total, 999);
 
-    // two modes with the same name never share a source, unless the source names its gameId
+    // two pages with the same name are not matched by name; a folded page is in FOLDED_PAGES
     const files = [{ f: "rdr2.json", d: { game: "Red Dead Redemption 2", gameId: "RDR2" } }, { f: "reddeadredemption2.json", d: { game: "Red Dead Redemption 2", gameId: "reddeadredemption2" } }];
     const sets = { byId: { reddeadredemption2: { gameId: "reddeadredemption2" } }, byName: { reddeadredemption2: [{ gameId: "reddeadredemption2" }] } };
     assert.strictEqual(sourceFor(files[0].d, files, sets), null);            // Online: left alone
     assert.strictEqual(sourceFor(files[1].d, files, sets).gameId, "reddeadredemption2");   // story: merged
     assert.strictEqual(sourceFor({ game: "Ghost of Tsushima", gameId: "ghostoftsushima" }, files, sets), null);
+    // a folded page can never be recreated by its old PSN list
+    assert.strictEqual(FOLDED_KEYS.has("rdr2"), true);
+    assert.strictEqual(FOLDED_KEYS.has("wdlegion"), true);
+    assert.strictEqual(FOLDED_COMM_IDS.has("NPWR09309_00"), true);
+    assert.strictEqual(FOLDED_COMM_IDS.has("NPWR21033_00"), true);
     console.log("psn-game-trackers self-test ok");
 }
 
@@ -287,12 +352,15 @@ async function main() {
         const p = path.join(GAMES_DIR, f);
         try { return { p, f, d: JSON.parse(fs.readFileSync(p, "utf8")) }; } catch (e) { return null; }
     }).filter(Boolean);
+    let changed = foldPages(files);   // merge a duplicated page before anything uses the list
     const known = new Set();
+    FOLDED_COMM_IDS.forEach((id) => known.add(id));   // a folded page is never recreated
     const collectibleSets = loadCollectibles();
-    let changed = 0;
     const write = (x, why) => { fs.writeFileSync(x.p, JSON.stringify(x.d, null, 2) + "\n"); changed++; console.log(`[trackers] ${why}: ${x.f}`); };
 
     for (const x of files) {
+        const fileKey = x.f.replace(/\.json$/, "");
+        if (FOLDED_KEYS.has(fileKey)) { console.log(`[trackers] ${x.f}: folded into ${FOLDED_PAGES[fileKey].into}, left alone`); continue; }
         let ids = commIdsOf(x.d);
         if (!ids.size) {   // no PSN id yet: find it by the game's name among games the crew played
             const want = norm(x.d.game || x.d.title);
@@ -321,6 +389,7 @@ async function main() {
     // new trackers for games a crew member played
     const taken = new Set(files.map((x) => x.f.replace(/\.json$/, "")));
     for (const [id, who] of Object.entries(playedBy)) {
+        if (FOLDED_COMM_IDS.has(id)) continue;   // this list's page was folded into another one
         if (known.has(id) || who.size < MIN_PLAYERS_FOR_NEW) continue;
         const sk = await skeleton(id);
         const list = sk ? listOf(sk) : [];
@@ -346,6 +415,7 @@ async function main() {
     for (const src of Object.values(collectibleSets.byId)) {
         const key = norm(src.gameId);
         if (!key || havePage.has(key)) continue;
+        if (FOLDED_KEYS.has(key)) continue;   // its page was folded into another game's page
         const d = {
             schema_version: 1, game: src.game, gameId: slug(src.gameId),
             note: "Collectibles only so far. The trophy list is filled in automatically once the PSN sync has the game.",
@@ -364,4 +434,4 @@ if (require.main === module) {
     else main().catch((e) => { console.error(e); process.exit(1); });
 }
 
-module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet, sourceFor, countTotal };
+module.exports = { decide, mergeTrophies, commIdsOf, toTrackerTrophy, loadCollectibles, applyCollectibles, sectionCount, mergeSections, asSheet, sourceFor, countTotal, foldPages };

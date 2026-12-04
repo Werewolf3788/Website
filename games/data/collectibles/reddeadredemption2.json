@@ -1,7 +1,7 @@
 {
   "gameId": "reddeadredemption2",
   "game": "Red Dead Redemption 2",
-  "note": "Single-player story collectibles only. Red Dead Online's Collector role lives in public/games/rdr2.json and is a different game mode, so the two are kept apart. Trophy links use the trophy names in public/games/reddeadredemption2.json.",
+  "note": "Single-player story collectibles. The Red Dead Online Collector role is merged into the same page (public/games/reddeadredemption2.json), so there is no separate rdr2 page. Trophy links use the trophy names in that page.",
   "tips": [
     "None of these are needed for 100% completion except the graves: Arthur's story gives you 8 of the 9; the last is only reachable as John in the Epilogue.",
     "Dinosaur Bones cannot be found until A Test of Faith starts at Deborah MacGuiness near Horseshoe Overlook, and all 30 are needed to finish it.",
