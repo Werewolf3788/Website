@@ -1,0 +1,308 @@
+{
+  "game": "City Rush",
+  "gameId": "cityrush",
+  "note": "Mobile game. Progress is written by the game itself (games/mobile/js/game-ledger.js) into user/{friend code}/platform/mobile/game/cityrush, the same document the tracker reads.",
+  "platforms": {
+    "mobile": {}
+  },
+  "lastUpdated": "2026-12-04T12:00:00.000Z",
+  "overallProgress": 0,
+  "activeMission": "In Progress",
+  "focus_note": "A browser game, not a PlayStation title: there is no commId and no PSN list. These are the game's own awards.",
+  "categories": {},
+  "metrics": [
+    {
+      "id": "metric_1",
+      "icon": "🏆",
+      "label": "Trophies",
+      "current": 0,
+      "total": 12,
+      "step": 1
+    },
+    {
+      "id": "metric_2",
+      "icon": "🎖",
+      "label": "Collectibles",
+      "current": 0,
+      "total": 6,
+      "step": 1
+    }
+  ],
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "First Customer",
+      "title": "First Customer",
+      "gameIcon": "🍋",
+      "description": "Serve your first customer",
+      "detail": "Serve your first customer",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "first_customer",
+      "goal": 1,
+      "rule": {
+        "key": "served",
+        "goal": 1
+      }
+    },
+    {
+      "trophyId": 1,
+      "name": "Lunch Rush",
+      "title": "Lunch Rush",
+      "gameIcon": "🥤",
+      "description": "Serve 50 customers",
+      "detail": "Serve 50 customers",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "lunch_rush",
+      "goal": 50,
+      "rule": {
+        "key": "served",
+        "goal": 50
+      }
+    },
+    {
+      "trophyId": 2,
+      "name": "Corner Regular",
+      "title": "Corner Regular",
+      "gameIcon": "🧍",
+      "description": "Serve 150 customers",
+      "detail": "Serve 150 customers",
+      "type": "silver",
+      "rank": "SILVER",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "corner_regular",
+      "goal": 150,
+      "rule": {
+        "key": "served",
+        "goal": 150
+      }
+    },
+    {
+      "trophyId": 3,
+      "name": "City Institution",
+      "title": "City Institution",
+      "gameIcon": "🏙️",
+      "description": "Serve 400 customers",
+      "detail": "Serve 400 customers",
+      "type": "gold",
+      "rank": "GOLD",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "city_institution",
+      "goal": 400,
+      "rule": {
+        "key": "served",
+        "goal": 400
+      }
+    },
+    {
+      "trophyId": 4,
+      "name": "First District",
+      "title": "First District",
+      "gameIcon": "🪧",
+      "description": "Clear your first district",
+      "detail": "Clear your first district",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "first_district",
+      "goal": 1,
+      "rule": {
+        "key": "clears",
+        "goal": 1
+      }
+    },
+    {
+      "trophyId": 5,
+      "name": "Street by Street",
+      "title": "Street by Street",
+      "gameIcon": "🛒",
+      "description": "Clear 6 districts",
+      "detail": "Clear 6 districts",
+      "type": "silver",
+      "rank": "SILVER",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "street_by_street",
+      "goal": 6,
+      "rule": {
+        "key": "clears",
+        "goal": 6
+      }
+    },
+    {
+      "trophyId": 6,
+      "name": "Grand Plaza",
+      "title": "Grand Plaza",
+      "gameIcon": "⛲",
+      "description": "Reach the Grand Plaza",
+      "detail": "Reach the Grand Plaza",
+      "type": "gold",
+      "rank": "GOLD",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "grand_plaza",
+      "goal": 5,
+      "rule": {
+        "key": "best",
+        "goal": 5
+      }
+    },
+    {
+      "trophyId": 7,
+      "name": "Big Streak",
+      "title": "Big Streak",
+      "gameIcon": "🔥",
+      "description": "Serve 20 in a row without a miss",
+      "detail": "Serve 20 in a row without a miss",
+      "type": "silver",
+      "rank": "SILVER",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "big_streak",
+      "goal": 20,
+      "rule": {
+        "key": "streak",
+        "goal": 20
+      }
+    },
+    {
+      "trophyId": 8,
+      "name": "Unstoppable",
+      "title": "Unstoppable",
+      "gameIcon": "⚡",
+      "description": "Serve 40 in a row without a miss",
+      "detail": "Serve 40 in a row without a miss",
+      "type": "gold",
+      "rank": "GOLD",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "unstoppable",
+      "goal": 40,
+      "rule": {
+        "key": "streak",
+        "goal": 40
+      }
+    },
+    {
+      "trophyId": 9,
+      "name": "Coin Jar",
+      "title": "Coin Jar",
+      "gameIcon": "🪙",
+      "description": "Earn 500 cash in total",
+      "detail": "Earn 500 cash in total",
+      "type": "bronze",
+      "rank": "BRONZE",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "coin_jar",
+      "goal": 500,
+      "rule": {
+        "key": "earned",
+        "goal": 500
+      }
+    },
+    {
+      "trophyId": 10,
+      "name": "Cash King",
+      "title": "Cash King",
+      "gameIcon": "💰",
+      "description": "Earn 2,500 cash in total",
+      "detail": "Earn 2,500 cash in total",
+      "type": "silver",
+      "rank": "SILVER",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "cash_king",
+      "goal": 2500,
+      "rule": {
+        "key": "earned",
+        "goal": 2500
+      }
+    },
+    {
+      "trophyId": 11,
+      "name": "Fully Loaded",
+      "title": "Fully Loaded",
+      "gameIcon": "🛠️",
+      "description": "Buy 6 cart upgrades",
+      "detail": "Buy 6 cart upgrades",
+      "type": "gold",
+      "rank": "GOLD",
+      "hidden": false,
+      "groupId": "default",
+      "dlcGroup": "Base Game",
+      "sourceId": "fully_loaded",
+      "goal": 6,
+      "rule": {
+        "key": "upgrades",
+        "goal": 6
+      }
+    }
+  ],
+  "collectibles": {
+    "perfect_shifts": {
+      "quest_name": "Perfect Shifts",
+      "region": "Six Districts",
+      "description": "Clear each district without losing a single heart. One miss and the shift is not perfect — try it again.",
+      "total": 6,
+      "items": [
+        {
+          "id": "0",
+          "name": "Lemonade Lane",
+          "region": "District 1",
+          "location": "Clear Lemonade Lane without losing a heart"
+        },
+        {
+          "id": "1",
+          "name": "Old Market",
+          "region": "District 2",
+          "location": "Clear Old Market without losing a heart"
+        },
+        {
+          "id": "2",
+          "name": "Riverside Walk",
+          "region": "District 3",
+          "location": "Clear Riverside Walk without losing a heart"
+        },
+        {
+          "id": "3",
+          "name": "Station Row",
+          "region": "District 4",
+          "location": "Clear Station Row without losing a heart"
+        },
+        {
+          "id": "4",
+          "name": "Uptown Terrace",
+          "region": "District 5",
+          "location": "Clear Uptown Terrace without losing a heart"
+        },
+        {
+          "id": "5",
+          "name": "Grand Plaza",
+          "region": "District 6",
+          "location": "Clear the Grand Plaza without losing a heart"
+        }
+      ],
+      "items_note": "The game fills these in as you clear each district with a full heart bar."
+    }
+  }
+}
