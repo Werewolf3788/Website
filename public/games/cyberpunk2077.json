@@ -651,13 +651,262 @@
           "trophy": "Breathtaking"
         }
       ]
+    },
+    "phantom_liberty_tarot_cards": {
+      "quest_name": "Phantom Liberty Tarot Cards",
+      "region": "Dogtown",
+      "description": "The four King tarot cards added by Phantom Liberty, all scanned for Tomorrow Never Knows.",
+      "total": 4,
+      "items": [
+        {
+          "id": "tarot-king-of-cups",
+          "name": "King of Cups",
+          "region": "Dogtown",
+          "location": "Northern main gate",
+          "guide": "Where V first meets Songbird during Dog Eat Dog; nearest fast travel is Stadium Parking."
+        },
+        {
+          "id": "tarot-king-of-pentacles",
+          "name": "King of Pentacles",
+          "region": "Dogtown",
+          "location": "Kress Street Hideout",
+          "guide": "On the same level as the Kress Street Hideout during Lucretia My Reflection."
+        },
+        {
+          "id": "tarot-king-of-wands",
+          "name": "King of Wands",
+          "region": "Dogtown",
+          "location": "Tranquil Terrace basketball court",
+          "guide": "Where V first meets Reed during Lucretia My Reflection."
+        },
+        {
+          "id": "tarot-king-of-swords",
+          "name": "King of Swords",
+          "region": "Dogtown",
+          "location": "The Moth bar",
+          "guide": "Outside wall by the alternative entrance, where V first meets Alex during The Damned."
+        }
+      ],
+      "items_note": "These four King cards are separate from the 20 base-game Major Arcana cards."
+    },
+    "cyberpsycho_sightings": {
+      "quest_name": "Cyberpsycho Sightings",
+      "region": "All districts",
+      "description": "All 17 Cyberpsycho Sightings given by Regina Jones for the Psycho Killer job.",
+      "total": 17,
+      "items": [
+        {
+          "id": "cyberpsycho-six-feet-under",
+          "name": "Six Feet Under",
+          "region": "Watson, Northside",
+          "location": "Northside",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-bloody-ritual",
+          "name": "Bloody Ritual",
+          "region": "Watson, Northside",
+          "location": "Northside",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-where-the-bodies-hit-the-floor",
+          "name": "Where the Bodies Hit the Floor",
+          "region": "Watson, Northside",
+          "location": "Northside",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-demons-of-war",
+          "name": "Demons of War",
+          "region": "Watson, Kabuki",
+          "location": "Kabuki",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-lt-mower",
+          "name": "Lt. Mower",
+          "region": "Watson, Kabuki",
+          "location": "Kabuki",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-ticket-to-the-major-leagues",
+          "name": "Ticket to the Major Leagues",
+          "region": "Watson, Little China",
+          "location": "Little China",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-on-deaf-ears",
+          "name": "On Deaf Ears",
+          "region": "City Center, Downtown",
+          "location": "Multi-storey car park",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-phantom-of-night-city",
+          "name": "Phantom of Night City",
+          "region": "City Center, Corpo Plaza",
+          "location": "Corpo Plaza",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-letter-of-the-law",
+          "name": "Letter of the Law",
+          "region": "Heywood, Wellsprings",
+          "location": "Auto shop yard",
+          "guide": "Unlocked after The Rescue; in the mined auto-shop yard in western Wellsprings."
+        },
+        {
+          "id": "cyberpsycho-seaside-cafe",
+          "name": "Seaside Cafe",
+          "region": "Heywood, Wellsprings",
+          "location": "Cafe terrace",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-smoke-on-the-water",
+          "name": "Smoke on the Water",
+          "region": "Pacifica, Coastview",
+          "location": "Coastview",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-lex-talionis",
+          "name": "Lex Talionis",
+          "region": "Pacifica, Coastview",
+          "location": "Coastview",
+          "guide": "Unlocked after Transmission."
+        },
+        {
+          "id": "cyberpsycho-under-the-bridge",
+          "name": "Under the Bridge",
+          "region": "Santo Domingo, Arroyo",
+          "location": "Arroyo",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-discount-doc",
+          "name": "Discount Doc",
+          "region": "Santo Domingo, Rancho Coronado",
+          "location": "Rancho Coronado",
+          "guide": "Unlocked after The Rescue."
+        },
+        {
+          "id": "cyberpsycho-the-wasteland",
+          "name": "The Wasteland",
+          "region": "Badlands",
+          "location": "Badlands",
+          "guide": "Unlocked after Life During Wartime."
+        },
+        {
+          "id": "cyberpsycho-house-on-a-hill",
+          "name": "House on a Hill",
+          "region": "Badlands",
+          "location": "Badlands",
+          "guide": "Unlocked after Life During Wartime."
+        },
+        {
+          "id": "cyberpsycho-second-chances",
+          "name": "Second Chances",
+          "region": "Badlands",
+          "location": "Badlands",
+          "guide": "Inspect the corpse and follow the tracks; unlocked after Life During Wartime."
+        }
+      ],
+      "trophy_completes": [
+        {
+          "trophy": "I Am The Law"
+        }
+      ]
+    },
+    "relic_points": {
+      "quest_name": "Relic Points",
+      "region": "Dogtown",
+      "description": "All 15 Phantom Liberty Relic Points: 6 automatic story rewards and 9 Restricted Data Terminals.",
+      "total": 15,
+      "items": [
+        {
+          "id": "relic-terminal-01",
+          "name": "Restricted Data Terminal 1",
+          "region": "Dogtown",
+          "location": "East Dogtown old warehouse",
+          "guide": "Upstairs in the old warehouse during an Increased Criminal Activity."
+        },
+        {
+          "id": "relic-terminal-02",
+          "name": "Restricted Data Terminal 2",
+          "region": "Dogtown",
+          "location": "Road under a bridge",
+          "guide": "Next to a road under a bridge; easy to spot while driving."
+        },
+        {
+          "id": "relic-terminal-03",
+          "name": "Restricted Data Terminal 3",
+          "region": "Dogtown",
+          "location": "Amusement park spaceship hall",
+          "guide": "South-east corner of the amusement park, upstairs on the left in the large spaceship exhibition hall."
+        },
+        {
+          "id": "relic-terminal-04",
+          "name": "Restricted Data Terminal 4",
+          "region": "Dogtown",
+          "location": "Parking deck",
+          "guide": "One floor above street level; take the stairs from the street."
+        },
+        {
+          "id": "relic-terminal-05",
+          "name": "Restricted Data Terminal 5",
+          "region": "Dogtown",
+          "location": "Next to Kress Street dataterm",
+          "guide": "Beside the Kress Street fast-travel dataterm in south-west Dogtown."
+        },
+        {
+          "id": "relic-terminal-06",
+          "name": "Restricted Data Terminal 6",
+          "region": "Dogtown",
+          "location": "South of Kress Street",
+          "guide": "At the Increased Criminal Activity base, through the tunnel in a locked room on the left."
+        },
+        {
+          "id": "relic-terminal-07",
+          "name": "Restricted Data Terminal 7",
+          "region": "Dogtown",
+          "location": "Rooftop crane",
+          "guide": "Use the ramp to the small roof, then the greenish crane, and climb to the top."
+        },
+        {
+          "id": "relic-terminal-08",
+          "name": "Restricted Data Terminal 8",
+          "region": "Dogtown",
+          "location": "EBM Petrochem Stadium",
+          "guide": "Far back corner of the stadium; take the stairs and scaffold, then crouch under it."
+        },
+        {
+          "id": "relic-terminal-09",
+          "name": "Restricted Data Terminal 9",
+          "region": "Dogtown",
+          "location": "Building one level above the street",
+          "guide": "Reach it by the side stairs."
+        }
+      ],
+      "items_note": "Only the 9 terminal locations are listed here; the other 6 points are automatic: 3 during Dog Eat Dog and 3 during Birds with Broken Wings.",
+      "trophy_completes": [
+        {
+          "trophy": "Relic Ruler"
+        }
+      ]
     }
   },
-  "collectibles_total": 27,
+  "collectibles_total": 63,
   "tips": [
     "Scan the tarot graffiti murals with the scanner to collect each card.",
     "All tarot cards are marked on the map after the story, so it is safe to mop up later.",
     "Talk to Misty at Viktor's clinic after all 20 cards for The Wandering Fool.",
-    "Johnny's Pants are missable: loot the suitcase during the Psychofan gig in Heywood."
+    "Johnny's Pants are missable: loot the suitcase during the Psychofan gig in Heywood.",
+    "All 17 Cyberpsycho Sightings come from Regina Jones and none are missable; lethal or non-lethal does not matter.",
+    "Phantom Liberty's four King tarot cards are all in Dogtown and all scanned during the Tomorrow Never Knows side job.",
+    "Six Relic Points are automatic story rewards and nine come from Restricted Data Terminals in Dogtown."
   ]
 }

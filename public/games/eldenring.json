@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "game": "Elden Ring",
+  "gameId": "eldenring",
+  "note": "Collectibles only so far. The trophy list is filled in automatically once the PSN sync has the game.",
+  "collectibles": {
+    "golden_seeds": {
+      "quest_name": "Golden Seeds",
+      "region": "Base game",
+      "description": "All 45 Golden Seeds in the base game, including the starting keepsake. Shadow of the Erdtree adds none.",
+      "total": 45,
+      "items": [
+        {
+          "id": "golden-seed-01",
+          "name": "Golden Seed — Starting Keepsake",
+          "region": "Character creation",
+          "location": "Golden Seed keepsake",
+          "guide": "Choose the Golden Seed as your starting keepsake; this is the one missable seed."
+        },
+        {
+          "id": "golden-seed-02",
+          "name": "Golden Seed — Fringefolk Hero's Grave",
+          "region": "Limgrave",
+          "location": "Fringefolk Hero's Grave",
+          "guide": "Dropped by the Ulcerated Tree Spirit at the end of the grave; needs two Stonesword Keys."
+        },
+        {
+          "id": "golden-seed-03",
+          "name": "Golden Seed — Stormhill highroad",
+          "region": "Limgrave",
+          "location": "Golden tree by the northern highroad",
+          "guide": "Under the golden tree beside the road up to Stormveil, near the crows and troll wagon."
+        },
+        {
+          "id": "golden-seed-04",
+          "name": "Golden Seed — Kenneth Haight",
+          "region": "Limgrave",
+          "location": "Mistwood Outskirts",
+          "guide": "Kill Kenneth Haight for the drop, ideally at the end of his questline."
+        },
+        {
+          "id": "golden-seed-05",
+          "name": "Golden Seed — Fort Haight",
+          "region": "Limgrave",
+          "location": "Outside Fort Haight",
+          "guide": "Under the golden tree just outside the fort entrance in eastern Limgrave."
+        },
+        {
+          "id": "golden-seed-06",
+          "name": "Golden Seed — Roderika",
+          "region": "Limgrave",
+          "location": "Stormhill Shack",
+          "guide": "Reward for returning the Chrysalid's Memento to Roderika."
+        },
+        {
+          "id": "golden-seed-07",
+          "name": "Golden Seed — Stormhill Shack tree",
+          "region": "Limgrave",
+          "location": "South of Stormhill Shack",
+          "guide": "Golden tree south of the Stormhill Shack grace."
+        },
+        {
+          "id": "golden-seed-08",
+          "name": "Golden Seed — Stormveil undercroft",
+          "region": "Limgrave",
+          "location": "Stormveil Castle undercroft",
+          "guide": "Dropped by the lesser Ulcerated Tree Spirit beneath the castle."
+        },
+        {
+          "id": "golden-seed-09",
+          "name": "Golden Seed — Castle Morne Road",
+          "region": "Weeping Peninsula",
+          "location": "Castle Morne Rampart",
+          "guide": "Golden tree between the Castle Morne Rampart grace and Castle Morne."
+        },
+        {
+          "id": "golden-seed-10",
+          "name": "Golden Seed — Academy Bridge",
+          "region": "Liurnia",
+          "location": "Main Academy Gate",
+          "guide": "Golden tree on the ruined bridge north of the Main Academy Gate grace."
+        },
+        {
+          "id": "golden-seed-11",
+          "name": "Golden Seed — Academy Gate Town",
+          "region": "Liurnia",
+          "location": "Academy Gate Town",
+          "guide": "Golden tree in the shallows north-west of the Academy Gate Town grace."
+        },
+        {
+          "id": "golden-seed-12",
+          "name": "Golden Seed — Caria Manor",
+          "region": "Liurnia",
+          "location": "Manor Upper Level",
+          "guide": "Past the Manor Upper Level grace, on the way to Royal Knight Loretta."
+        },
+        {
+          "id": "golden-seed-13",
+          "name": "Golden Seed — Ravine-Veiled Village",
+          "region": "Liurnia",
+          "location": "Ravine-Veiled Village",
+          "guide": "Behind the illusory wall in the ravine."
+        },
+        {
+          "id": "golden-seed-14",
+          "name": "Golden Seed — Raya Lucaria courtyard",
+          "region": "Liurnia",
+          "location": "Debate Parlour",
+          "guide": "Golden tree in the courtyard beyond the Debate Parlour, near the Abductor Virgin."
+        },
+        {
+          "id": "golden-seed-15",
+          "name": "Golden Seed — Caelid Minor Erdtree",
+          "region": "Caelid",
+          "location": "Caelid Minor Erdtree",
+          "guide": "Dropped by the Putrid Tree Spirit at the minor Erdtree."
+        },
+        {
+          "id": "golden-seed-16",
+          "name": "Golden Seed — Impassable Greatbridge",
+          "region": "Caelid",
+          "location": "Impassable Greatbridge",
+          "guide": "Golden tree on the approach road to the greatbridge."
+        },
+        {
+          "id": "golden-seed-17",
+          "name": "Golden Seed — Sellia barrier",
+          "region": "Caelid",
+          "location": "Sellia, Town of Sorcery",
+          "guide": "Golden tree beside the blue barrier to Sellia Backstreets."
+        },
+        {
+          "id": "golden-seed-18",
+          "name": "Golden Seed — Bestial Sanctum road",
+          "region": "Dragonbarrow",
+          "location": "Bestial Sanctum",
+          "guide": "Golden tree along the road to the Bestial Sanctum."
+        },
+        {
+          "id": "golden-seed-19",
+          "name": "Golden Seed — Altus Highway Junction",
+          "region": "Altus Plateau",
+          "location": "Altus Highway Junction",
+          "guide": "Golden tree on the rise north of the grace."
+        },
+        {
+          "id": "golden-seed-20",
+          "name": "Golden Seed — Erdtree-Gazing Hill",
+          "region": "Altus Plateau",
+          "location": "Erdtree-Gazing Hill",
+          "guide": "Golden tree just east of the grace."
+        },
+        {
+          "id": "golden-seed-21",
+          "name": "Golden Seed — Windmill Village East",
+          "region": "Altus Plateau",
+          "location": "Windmill Village East",
+          "guide": "Golden tree on the path east of Dominula."
+        },
+        {
+          "id": "golden-seed-22",
+          "name": "Golden Seed — Windmill Village South",
+          "region": "Altus Plateau",
+          "location": "Windmill Village South",
+          "guide": "Golden tree on the path south of Dominula."
+        },
+        {
+          "id": "golden-seed-23",
+          "name": "Golden Seed — Road of Iniquity",
+          "region": "Mt. Gelmir",
+          "location": "Road of Iniquity",
+          "guide": "Golden tree north-west of the grace."
+        },
+        {
+          "id": "golden-seed-24",
+          "name": "Golden Seed — Seethewater Ravine",
+          "region": "Mt. Gelmir",
+          "location": "Seethewater Ravine",
+          "guide": "Golden tree in the sunken ravine."
+        },
+        {
+          "id": "golden-seed-25",
+          "name": "Golden Seed — Colosseum road",
+          "region": "Leyndell",
+          "location": "West Capital Rampart",
+          "guide": "Golden tree on the Colosseum road below the West Capital Rampart."
+        },
+        {
+          "id": "golden-seed-26",
+          "name": "Golden Seed — Lower Capital Church",
+          "region": "Leyndell",
+          "location": "Lower Capital Church",
+          "guide": "Dropped by the lesser Ulcerated Tree Spirit; missable after burning the Erdtree."
+        },
+        {
+          "id": "golden-seed-27",
+          "name": "Golden Seed — Outer Wall Path I",
+          "region": "Leyndell",
+          "location": "Outer Wall Path",
+          "guide": "First golden tree between the Phantom Tree and Battleground graces."
+        },
+        {
+          "id": "golden-seed-28",
+          "name": "Golden Seed — Outer Wall Path II",
+          "region": "Leyndell",
+          "location": "Outer Wall Path",
+          "guide": "Second golden tree on the same road."
+        },
+        {
+          "id": "golden-seed-29",
+          "name": "Golden Seed — Outer Wall Phantom Tree I",
+          "region": "Leyndell",
+          "location": "Outer Wall Phantom Tree",
+          "guide": "First golden tree beside the grace."
+        },
+        {
+          "id": "golden-seed-30",
+          "name": "Golden Seed — Outer Wall Phantom Tree II",
+          "region": "Leyndell",
+          "location": "Outer Wall Phantom Tree",
+          "guide": "Second golden tree at the same grace."
+        },
+        {
+          "id": "golden-seed-31",
+          "name": "Golden Seed — Outer Wall Tree Spirit",
+          "region": "Leyndell",
+          "location": "Outer Wall Phantom Tree",
+          "guide": "Dropped by the lesser Ulcerated Tree Spirit in the pit south of the grace."
+        },
+        {
+          "id": "golden-seed-32",
+          "name": "Golden Seed — Foot of the Forge",
+          "region": "Mountaintops",
+          "location": "Foot of the Forge",
+          "guide": "Golden tree north-east of the grace."
+        },
+        {
+          "id": "golden-seed-33",
+          "name": "Golden Seed — Forbidden Lands",
+          "region": "Mountaintops",
+          "location": "Forbidden Lands",
+          "guide": "Golden tree on the main path between the Grand Lifts."
+        },
+        {
+          "id": "golden-seed-34",
+          "name": "Golden Seed — Mountaintops Tree Spirit",
+          "region": "Mountaintops",
+          "location": "Snowy hollow",
+          "guide": "Dropped by the Ulcerated Tree Spirit in the snowy hollow ambush."
+        },
+        {
+          "id": "golden-seed-35",
+          "name": "Golden Seed — Snowy Ravine",
+          "region": "Mountaintops",
+          "location": "Snowy Ravine",
+          "guide": "Golden tree watched by Guardian Golems."
+        },
+        {
+          "id": "golden-seed-36",
+          "name": "Golden Seed — Consecrated Snowfield mist",
+          "region": "Consecrated Snowfield",
+          "location": "North-east of the grace",
+          "guide": "Golden tree in the mist north-east of the Consecrated Snowfield grace."
+        },
+        {
+          "id": "golden-seed-37",
+          "name": "Golden Seed — Ordina slope",
+          "region": "Consecrated Snowfield",
+          "location": "South-west of Ordina",
+          "guide": "Golden tree on the slope south-west of Ordina, Liturgical Town."
+        },
+        {
+          "id": "golden-seed-38",
+          "name": "Golden Seed — Miquella's Haligtree",
+          "region": "Miquella's Haligtree",
+          "location": "Side-branch island",
+          "guide": "Dropped by the lesser Ulcerated Tree Spirit on the side branch at the end of Millicent's quest."
+        },
+        {
+          "id": "golden-seed-39",
+          "name": "Golden Seed — Dragon Temple rooftops",
+          "region": "Crumbling Farum Azula",
+          "location": "Dragon Temple rooftops",
+          "guide": "Golden tree on the rooftops."
+        },
+        {
+          "id": "golden-seed-40",
+          "name": "Golden Seed — Farum Azula ruins",
+          "region": "Crumbling Farum Azula",
+          "location": "South-east of Dragon Temple Rooftop",
+          "guide": "Golden tree among the ruins south-east of the grace."
+        },
+        {
+          "id": "golden-seed-41",
+          "name": "Golden Seed — Siofra River",
+          "region": "Siofra River",
+          "location": "Nokron outer walls",
+          "guide": "Golden tree by Nokron's outer walls, reached from Worshippers' Woods."
+        },
+        {
+          "id": "golden-seed-42",
+          "name": "Golden Seed — Ainsel River",
+          "region": "Ainsel River",
+          "location": "Nokstella",
+          "guide": "Golden tree in Nokstella above the main street; take the slope and elevator."
+        },
+        {
+          "id": "golden-seed-43",
+          "name": "Golden Seed — Lake of Rot",
+          "region": "Lake of Rot",
+          "location": "Grand Cloister",
+          "guide": "Dropped by the lesser Ulcerated Tree Spirit in the rot canal."
+        },
+        {
+          "id": "golden-seed-44",
+          "name": "Golden Seed — Mohgwyn Dynasty Mausoleum",
+          "region": "Mohgwyn Palace",
+          "location": "Dynasty Mausoleum",
+          "guide": "On the ledge off the final lift down to Mohg; collect this before the next seed."
+        },
+        {
+          "id": "golden-seed-45",
+          "name": "Golden Seed — Mohgwyn blood lake",
+          "region": "Mohgwyn Palace",
+          "location": "Blood lake rock",
+          "guide": "Golden tree on the rock in the blood lake; collect it after the mausoleum seed without resting or fast travelling."
+        }
+      ],
+      "items_note": "One of the 45 is the starting keepsake. 30 are needed for the maximum 14 flask charges; the rest are extra."
+    },
+    "sacred_tears": {
+      "quest_name": "Sacred Tears",
+      "region": "Base game",
+      "description": "All 12 Sacred Tears, one in each church holding a Marika statue.",
+      "total": 12,
+      "items": [
+        {
+          "id": "sacred-tear-01",
+          "name": "Sacred Tear — Third Church of Marika",
+          "region": "Limgrave",
+          "location": "Third Church of Marika",
+          "guide": "At the feet of the Marika statue inside the church."
+        },
+        {
+          "id": "sacred-tear-02",
+          "name": "Sacred Tear — Callu Baptismal Church",
+          "region": "Weeping Peninsula",
+          "location": "Callu Baptismal Church",
+          "guide": "At the feet of the Marika statue in the Ailing Village church."
+        },
+        {
+          "id": "sacred-tear-03",
+          "name": "Sacred Tear — Church of Pilgrimage",
+          "region": "Weeping Peninsula",
+          "location": "Church of Pilgrimage",
+          "guide": "At the feet of the Marika statue."
+        },
+        {
+          "id": "sacred-tear-04",
+          "name": "Sacred Tear — Fourth Church of Marika",
+          "region": "Weeping Peninsula",
+          "location": "Fourth Church of Marika",
+          "guide": "At the feet of the Marika statue."
+        },
+        {
+          "id": "sacred-tear-05",
+          "name": "Sacred Tear — Church of Irith",
+          "region": "Liurnia",
+          "location": "Church of Irith",
+          "guide": "At the feet of the Marika statue, near Thops."
+        },
+        {
+          "id": "sacred-tear-06",
+          "name": "Sacred Tear — Bellum Church",
+          "region": "Bellum Highway",
+          "location": "Bellum Church",
+          "guide": "At the feet of the Marika statue."
+        },
+        {
+          "id": "sacred-tear-07",
+          "name": "Sacred Tear — Church of Inhibition",
+          "region": "Liurnia",
+          "location": "Church of Inhibition",
+          "guide": "At the feet of the Marika statue, where Vyke invades."
+        },
+        {
+          "id": "sacred-tear-08",
+          "name": "Sacred Tear — Church of the Plague",
+          "region": "Caelid",
+          "location": "Sellia",
+          "guide": "At the feet of the Marika statue in the Church of the Plague."
+        },
+        {
+          "id": "sacred-tear-09",
+          "name": "Sacred Tear — Second Church of Marika",
+          "region": "Altus Plateau",
+          "location": "Second Church of Marika",
+          "guide": "At the feet of the Marika statue."
+        },
+        {
+          "id": "sacred-tear-10",
+          "name": "Sacred Tear — Stormcaller Church",
+          "region": "Altus Plateau",
+          "location": "Stormcaller Church",
+          "guide": "At the feet of the Marika statue."
+        },
+        {
+          "id": "sacred-tear-11",
+          "name": "Sacred Tear — First Church of Marika",
+          "region": "Mountaintops",
+          "location": "First Church of Marika",
+          "guide": "At the feet of the Marika statue near the Freezing Lake."
+        },
+        {
+          "id": "sacred-tear-12",
+          "name": "Sacred Tear — Church of Repose",
+          "region": "Mountaintops",
+          "location": "Church of Repose",
+          "guide": "At the feet of the Marika statue."
+        }
+      ],
+      "items_note": "All 12 are in the base game; the DLC adds none."
+    },
+    "memory_stones": {
+      "quest_name": "Memory Stones",
+      "region": "Base game",
+      "description": "All 8 Memory Stones, each adding one memory slot.",
+      "total": 8,
+      "items": [
+        {
+          "id": "memory-stone-01",
+          "name": "Memory Stone — Twin Maiden Husks",
+          "region": "Roundtable Hold",
+          "location": "Twin Maiden Husks",
+          "guide": "Buy it from the Twin Maiden Husks for 3,000 runes."
+        },
+        {
+          "id": "memory-stone-02",
+          "name": "Memory Stone — Oridys's Rise",
+          "region": "Weeping Peninsula",
+          "location": "Oridys's Rise",
+          "guide": "Kill the three spectral turtles; the third is invisible in the pond."
+        },
+        {
+          "id": "memory-stone-03",
+          "name": "Memory Stone — Converted Tower",
+          "region": "Liurnia",
+          "location": "Converted Tower",
+          "guide": "Climb the broken outer wall onto the roof."
+        },
+        {
+          "id": "memory-stone-04",
+          "name": "Memory Stone — Red Wolf of Radagon",
+          "region": "Liurnia",
+          "location": "Raya Lucaria",
+          "guide": "Dropped by the Red Wolf of Radagon boss."
+        },
+        {
+          "id": "memory-stone-05",
+          "name": "Memory Stone — Testu's Rise",
+          "region": "Liurnia",
+          "location": "Testu's Rise",
+          "guide": "Kill the three spectral turtles."
+        },
+        {
+          "id": "memory-stone-06",
+          "name": "Memory Stone — Seluvis's Rise",
+          "region": "Liurnia",
+          "location": "Seluvis's Rise",
+          "guide": "Opens during Ranni's questline."
+        },
+        {
+          "id": "memory-stone-07",
+          "name": "Memory Stone — Lenne's Rise",
+          "region": "Caelid",
+          "location": "Lenne's Rise",
+          "guide": "Use the spiritspring to reach the roof."
+        },
+        {
+          "id": "memory-stone-08",
+          "name": "Memory Stone — Demi-Human Queen Maggie",
+          "region": "Mt. Gelmir",
+          "location": "Hermit Village",
+          "guide": "Dropped by Demi-Human Queen Maggie."
+        }
+      ],
+      "items_note": "Gamer Guides lists a ninth purchasable stone from Enia, but Fextralife, Game8 and the item checklists all count 8, so the eighth is the last one."
+    }
+  },
+  "collectibles_total": 65,
+  "tips": [
+    "30 Golden Seeds reach the maximum 14 flask charges; the other seeds in the base game are surplus.",
+    "Sacred Tears upgrade flask potency; all 12 are in the base game and none are missable.",
+    "Memory Stones add memory slots, taking you from 2 to 10 slots with all 8.",
+    "The starting keepsake, the Lower Capital Church seed and the two Mohgwyn Palace seeds are the only missable ones."
+  ]
+}
