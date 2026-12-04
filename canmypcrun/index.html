@@ -145,7 +145,7 @@
 <div class="wrap">
   <header>
     <h1>Can my PC run it?</h1>
-    <p>Pick your parts (or paste your system specs) and this checks them against the requirements of nearly 70 popular games — what runs well, what's borderline, and what won't run at all.</p>
+    <p>Pick your parts (or paste your system specs) and this checks them against the requirements of <b id="gameCount">100+</b> popular games — what runs well, what's borderline, and what won't run at all.</p>
   </header>
 
   <section class="card specs">
@@ -241,7 +241,7 @@
         <button class="ghost" data-filter="mine" aria-pressed="false">My Steam library</button>
         <button class="ghost" data-filter="great" aria-pressed="false">Runs great</button>
         <button class="ghost" data-filter="playable" aria-pressed="false">Playable</button>
-        <button class="ghost" data-filter="no" aria-pressed="false">Won't run</button>
+        <button class="ghost" data-filter="won't run" aria-pressed="false" data-filter="no">Won't run</button>
       </div>
     </div>
     <section class="card start" id="startHere" hidden></section>
@@ -730,6 +730,8 @@ $("gpu").addEventListener("change", () => {
 $("cpu").addEventListener("change", render);
 
 function start() {
+  const count = $("gameCount");
+  if (count) count.textContent = GAMES.length;   // the intro line always matches data.json
   const gpuList = $("gpuList"), cpuList = $("cpuList");
   gpuList.innerHTML = ""; cpuList.innerHTML = "";
   GPUS.forEach(g => { const o = document.createElement("option"); o.value = g.n; gpuList.appendChild(o); });
