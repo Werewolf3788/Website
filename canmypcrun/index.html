@@ -530,8 +530,8 @@ function renderStart(s) {
   if (!s.gpu || s.cpu) { box.hidden = true; return; }
   const great = GAMES.map(g => ({ g, v: verdictFor(g, s) })).filter(r => r.v.level === "great");
   if (!great.length) { box.hidden = true; return; }
-  // the easiest on the list first: those are the safest "try this tonight" picks
-  const picks = great.slice().sort((a, b) => a.g.recG - b.g.recG || a.g.name.localeCompare(b.g.name)).slice(0, 4);
+  // the biggest games it still clears first: those are the ones worth trying, not the tiny ones
+  const picks = great.slice().sort((a, b) => b.g.recG - a.g.recG || a.g.name.localeCompare(b.g.name)).slice(0, 4);
   box.hidden = false;
   box.innerHTML = `
     <div class="row">
