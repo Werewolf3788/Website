@@ -825,13 +825,19 @@ function showInfoPlaced(rec){selectedRec=rec;const d=defOf(rec.k,rec.id);
   <div style="font-weight:800;margin:6px 0 2px">${quickStats(rec.k,rec.id,rec.l)}</div>
   <div class="small" style="margin:4px 0 8px">${d.desc||''}</div>
   ${d.look?`<div class="small" style="margin:0 0 8px;color:#c7d6ff"><b>Placed:</b> ${d.look}</div>`:''}${statRows(rec.k,rec.id,rec.l)}${extra}
-  <div class="small" style="margin-top:8px">To fuse a placed item, pick it up first — it goes back to your inventory.</div>
+  <div class="small" style="margin-top:8px">Fusing this weapon in your inventory upgrades the placed ones at the same level too.</div>
   <button class="btn red" style="width:100%;margin-top:8px" id="pickBtn">Pick up</button>`;
   $('pickBtn').onclick=()=>pickUp(rec);openPanel('info');}
 
 /* ---------- fusion ---------- */
+function liftBoard(k,id,lvl){let up=0;for(const b of S.board)if(b.k===k&&b.id===id&&b.l<lvl){b.l=lvl;up++;}return up;}
 function fuse(key,quiet){const {k,id,l}=parseKey(key);if(k==='p')return false;if((S.inv[key]||0)<3||l>=MAX_LVL)return false;
   invAdd(k,id,l,-3);invAdd(k,id,l+1,1);
+  // placed copies of the same tower, camp or trap below the new level rise to it: no pick-up needed
+  if(liftBoard(k,id,l+1)){ // redraw, keeping each placed item's run stats and cooldown (keyed by cell: the level just changed)
+    const keep=new Map();for(const c of [...cells.values(),...traps.values()])keep.set(c.x+','+c.y+','+c.k,c);
+    rebuildItems();for(const c of [...cells.values(),...traps.values()]){const o=keep.get(c.x+','+c.y+','+c.k);if(o){c.dmgDone=o.dmgDone;c.kills=o.kills;c.execs=o.execs;c.cd=o.cd;}}
+    if(selectedRec)selectedRec=(selectedRec.k==='r'?traps:cells).get(ck(selectedRec.x,selectedRec.y))||null;}
   // the cards, the holding chip and an open info card all switch to the new weapon straight away
   if(holding===key&&!S.inv[key])setHolding(null);
   renderInv();
@@ -1437,6 +1443,8 @@ function fixSave(){ // roads no longer fuse: turn any +N road back into 3^N plai
   for(const key of Object.keys(S.inv)){const p=parseKey(key);if(p.k==='p'&&p.l>0){const n=S.inv[key]*Math.pow(3,p.l);delete S.inv[key];invAdd('p',p.id,0,n);}}
   for(const b of S.board)if(b.k==='p'&&b.l>0){invAdd('p',b.id,0,Math.pow(3,b.l)-1);b.l=0;}
   if((S.v||1)<2){S.v=2;invAdd('p','road',0,15);}
+  if(S.v<3){S.v=3; // once: boards fused before placed copies upgraded catch up to the best level you hold
+    for(const key of Object.keys(S.inv)){const p=parseKey(key);if(p.k!=='p')liftBoard(p.k,p.id,p.l);}}
 }
 function loadLocal(){try{const s=JSON.parse(localStorage.getItem('bastion_save')||'null');if(s&&s.v)S=Object.assign(fresh(),s);}catch(e){}fixSave();}
 function loadScript(src){return new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=rej;document.head.appendChild(s);});}
