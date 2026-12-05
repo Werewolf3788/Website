@@ -8,7 +8,7 @@
   Description: Produce PLU cheat sheet — live search, hands-free "Play all" audio of every
                item and its code in English / 中文 / Español / 日本語 / 한국어 / Русский,
                practice, match game and a register drill. Reads the PLU tab of the sheet.
-  Build Version: 2.4.1 (Find an item: aisle locations from the Aisles tab)
+  Build Version: 2.4.2 (Find an item: aisle locations from the Aisles tab)
   Last Modified: Friday, December 4, 2026 - 21:50:00 EST (America/New_York)
 -->
 <meta name="description" content="Produce PLU codes you can hear: hands-free audio of every item and its code in English, Chinese, Spanish, Japanese, Korean or Russian, plus practice, a match game and a register drill.">
@@ -222,7 +222,7 @@ body.hasplayer #sayhint{bottom:104px}
   </section>
   <p class="foot" id="pluFoot">Copied from the 8 store sheets, handwritten codes included. "—" means the sheet has no code for that item.</p>
 </main>
-<footer class="stamp" translate="no"><span id="stamp">—</span> · v2.4.1</footer>
+<footer class="stamp" translate="no"><span id="stamp">—</span> · v2.4.2</footer>
 <div class="player" id="player" translate="no" aria-label="Hands-free player">
   <button class="pbtn main" id="pPlay">■ Stop</button>
   <button class="pbtn" id="pPause" aria-label="Pause">⏸</button>
@@ -313,7 +313,7 @@ function drawFind(){
   $('fGrid').innerHTML=list.length?list.map(([a,k])=>`<div class="spot"><div><span class="where">${esc(aisleName(a))}</span><div class="name">${esc([a.side,/^\d/.test(a.spot)?'Spot '+a.spot:a.spot].filter(Boolean).join(' · '))}</div><div>${esc(a.n)}</div>${altName(a)}${a.check?`<div class="note">Check: ${esc(a.check)}</div>`:''}${/^https:\/\//i.test(a.photo)?`<img src="${esa(a.photo)}" alt="" loading="lazy">`:''}</div><button class="say notranslate" translate="no" data-find="${k}" aria-label="Say it out loud">${ICO}</button></div>`).join(''):`<p class="empty">${A.length?'Nothing matches that. Try another word.':'The aisle list could not be loaded yet.'}</p>`;
 }
 $('fGrid').onclick=e=>{const b=e.target.closest('[data-find]');if(b)say(A[+b.dataset.find],'name',b)};
-function setMode(m){if(allOn||playing)stopSound();if((mode==='find')!==(m==='find'))$('q').value='';mode=m;if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('find').hidden=m!=='find';$('mFind').setAttribute('aria-pressed',m==='find');$('lookBar').hidden=m!=='look'&&m!=='find';$('chips').style.display=m==='find'?'none':'';$('pluFoot').hidden=m==='find';$('q').placeholder=m==='find'?'What are they looking for?':'Type a name or a code…';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():m==='find'?drawFind():draw()}
+function setMode(m){if(allOn||playing)stopSound();if((mode==='find')!==(m==='find'))$('q').value='';mode=m;try{localStorage.setItem('pluMode',m)}catch(e){}if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('find').hidden=m!=='find';$('mFind').setAttribute('aria-pressed',m==='find');$('lookBar').hidden=m!=='look'&&m!=='find';$('chips').style.display=m==='find'?'none':'';$('pluFoot').hidden=m==='find';$('q').placeholder=m==='find'?'What are they looking for?':'Type a name or a code…';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():m==='find'?drawFind():draw()}
 $('mLook').onclick=()=>setMode('look');$('mFind').onclick=()=>setMode('find');$('mPrac').onclick=()=>setMode('prac');$('mGame').onclick=()=>setMode('game');$('mReg').onclick=()=>setMode('reg');
 function setSub(m){sub=m;$('sType').setAttribute('aria-pressed',m==='type');$('sPick').setAttribute('aria-pressed',m==='pick');next()}
 $('sType').onclick=()=>setSub('type');$('sPick').onclick=()=>setSub('pick');
@@ -657,6 +657,8 @@ try{const c=localStorage.getItem('pluSheet');if(c)applyLive(JSON.parse(c))}catch
 fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);if(applyLive(R)){try{localStorage.setItem('pluSheet',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
 try{const c=localStorage.getItem('pluAisles');if(c)useAisles(JSON.parse(c))}catch(e){}
 fetch(AISLES,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);useAisles(R);if(A.length){try{localStorage.setItem('pluAisles',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
+// reopen the tab you were on before a refresh
+try{const m=localStorage.getItem('pluMode');if(['find','prac','game','reg'].includes(m))setMode(m)}catch(e){}
 }
 </script>
 <script>
