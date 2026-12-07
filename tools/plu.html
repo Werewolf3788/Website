@@ -8,8 +8,8 @@
   Description: Produce PLU cheat sheet — live search, hands-free "Play all" audio of every
                item and its code in English / 中文 / Español / 日本語 / 한국어 / Русский,
                practice, match game and a register drill. Reads the PLU tab of the sheet.
-  Build Version: 2.4.9 (Find an item: aisle locations from the Aisles tab)
-  Last Modified: Friday, December 4, 2026 - 21:50:00 EST (America/New_York)
+  Build Version: 2.5.0 (Find an item: reads Grid by product; map lights the side or section, not the whole aisle)
+  Last Modified: Monday, December 7, 2026 - 02:30:00 EST (America/New_York)
 -->
 <meta name="description" content="Produce PLU codes you can hear: hands-free audio of every item and its code in English, Chinese, Spanish, Japanese, Korean or Russian, plus practice, a match game and a register drill.">
 <link rel="canonical" href="https://entertainment-71888.web.app/plu.html">
@@ -143,6 +143,7 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 #map text{fill:var(--ink);font-weight:700;text-anchor:middle;dominant-baseline:central}
 #map .lit rect{fill:var(--acc);stroke:var(--ink);stroke-width:7}
 #map .lit text{fill:#fff}
+#map .sect{fill:var(--acc);stroke:var(--ink);stroke-width:4;pointer-events:none}#map .near>rect:first-child{stroke:var(--acc);stroke-width:6}
 @media (min-width:1000px){#find:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}#find>p{grid-column:1/-1}#map{max-width:none;max-height:calc(100vh - 230px);position:sticky;top:150px}}
 .spot{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .spot .where{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif;color:var(--acc)}
@@ -302,25 +303,47 @@ function draw(){
 $('q').oninput=()=>mode==='find'?drawFind():draw();
 /* Find an item: reads the "Aisles" tab of the same sheet. */
 let A=[];
-const AISLES=SHEET_URL('Aisles');
+const AISLES=SHEET_URL('Aisles'),GRID=SHEET_URL('Grid%20by%20product');
+const SECT={a8:12}; // sections counted from the front (registers) to the back; only aisle 8 south is numbered so far
 function useAisles(R){const h=(R[0]||[]).map(x=>x.trim().toLowerCase());if(h.indexOf('item')<0||h.indexOf('aisle')<0)return;
   const get=(r,k)=>{const v=h.indexOf(k)<0?'':(r[h.indexOf(k)]||'').trim();return /^(#|loading)/i.test(v)?'':v};
   A=R.slice(1).filter(r=>get(r,'item')).map(r=>({n:get(r,'item'),c:'',other:get(r,'other names'),aisle:get(r,'aisle'),side:get(r,'side'),spot:get(r,'spot'),check:get(r,'check'),photo:get(r,'photo'),
     L:{zh:get(r,'chinese'),es:get(r,'spanish'),ja:get(r,'japanese'),ko:get(r,'korean'),ru:get(r,'russian')}}));
   if(mode==='find')drawFind()}
+// "Grid by product": one row per product, one cell holds where it is.
+function useGrid(R){const h=(R[0]||[]).map(x=>x.trim().toLowerCase()),c=k=>h.indexOf(k),ci=c('item'),f=c('aisle 1'),l=c('end caps');if(ci<0||f<0||l<0)return;
+  const g=(r,k)=>{const v=c(k)<0?'':(r[c(k)]||'').trim();return /^(#|loading)/i.test(v)?'':v};
+  A=R.slice(1).filter(r=>(r[ci]||'').trim()).map(r=>{let k=-1;for(let j=f;j<=l;j++)if((r[j]||'').trim()){k=j;break}
+    const t=k<0?'':r[k].trim(),m=t.match(/\bsections?\s+(\d+)(?:\s*(?:to|-|–)\s*(\d+))?/i);
+    return{n:r[ci].trim(),c:'',other:g(r,'other names'),aisle:k<0?'':R[0][k].trim(),loc:t,side:(t.match(/\b(north|south)\s+side/i)||[])[1]||'',sec:m?[+m[1],+(m[2]||m[1])]:null,check:g(r,'check'),photo:g(r,'photo'),
+      L:{zh:g(r,'chinese'),es:g(r,'spanish'),ja:g(r,'japanese'),ko:g(r,'korean'),ru:g(r,'russian')}}});
+  if(mode==='find')drawFind()}
+const useAny=R=>((R[0]||[]).some(x=>/^aisle 1$/i.test(x.trim()))?useGrid:useAisles)(R);
 const aisleName=a=>/^\d+$/.test(a.aisle)?'Aisle '+a.aisle:a.aisle;
 // Which map area a sheet row lights up.
 function mapKey(a){const n=aisleName(a),m=n.match(/^Aisle (\d+)$/i);if(m)return 'a'+m[1];if(/^restroom/i.test(a.n))return 'wc';return /^entry/i.test(n)?'entry':/^back wall/i.test(n)?'back':/butcher|meat/i.test(n)?'meat':/produce/i.test(n)?'produce':/front/i.test(n)?'front':''}
+// Light only the side or the section of an aisle that matches; other areas light whole.
+function hilite(rows){
+  for(const o of document.querySelectorAll('#map .sect'))o.remove();
+  const full=new Set(),near=new Set(),NS='http://www.w3.org/2000/svg';
+  for(const a of rows){const k=mapKey(a);if(!k)continue;const g=document.querySelector(`#map [data-m="${k}"]`),s=a.side.toLowerCase();
+    if(!g||!/^a\d+$/.test(k)||!(s||(a.sec&&SECT[k]))){full.add(k);continue}
+    const r=g.querySelector('rect'),x=+r.getAttribute('x'),y=+r.getAttribute('y'),w=+r.getAttribute('width'),h=+r.getAttribute('height');
+    let X=x,W=w,Y=y,H=h;if(s){W=w/2;if(s==='south')X=x+w/2}
+    if(a.sec&&SECT[k]){const u=h/SECT[k];Y=y+h-a.sec[1]*u;H=(a.sec[1]-a.sec[0]+1)*u}
+    const o=document.createElementNS(NS,'rect');o.setAttribute('class','sect');for(const [n,v] of [['x',X],['y',Y],['width',W],['height',H],['rx',6]])o.setAttribute(n,v);
+    r.after(o);near.add(k)}
+  for(const g of document.querySelectorAll('#map [data-m]')){g.classList.toggle('lit',full.has(g.dataset.m));g.classList.toggle('near',near.has(g.dataset.m)&&!full.has(g.dataset.m))}
+}
 function drawFind(){
   const words=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const list=A.map((a,k)=>[a,k]).filter(([a])=>{const hay=[a.n,a.other,aisleName(a),...Object.values(a.L)].join(' ').toLowerCase();return words.every(w=>hay.includes(w))});
-  const lit=new Set(words.length?list.map(([a])=>mapKey(a)):[]);
-  for(const g of document.querySelectorAll('#map [data-m]'))g.classList.toggle('lit',lit.has(g.dataset.m));
+  hilite(words.length?list.map(([a])=>a):[]);
   // the full list is long, so it only shows for a search; a whole aisle opens from the map
   $('fCount').textContent=!A.length?'':words.length?list.length+(list.length===1?' place':' places'):'Tap an aisle on the map to see everything in it';
   $('fGrid').innerHTML=!A.length?'<p class="empty">The aisle list could not be loaded yet.</p>':!words.length?'':list.length?list.map(spotCard).join(''):'<p class="empty">Nothing matches that. Try another word.</p>';
 }
-const spotCard=([a,k])=>`<div class="spot"><div><span class="where">${esc(aisleName(a))}</span><div class="name">${esc([a.side,/^\d/.test(a.spot)?'Spot '+a.spot:a.spot].filter(Boolean).join(' · '))}</div><div>${esc(a.n)}</div>${altName(a)}${a.check?`<div class="note">Check: ${esc(a.check)}</div>`:''}${/^https:\/\//i.test(a.photo)?`<img src="${esa(a.photo)}" alt="" loading="lazy">`:''}</div><button class="say notranslate" translate="no" data-find="${k}" aria-label="Say it out loud">${ICO}</button></div>`;
+const spotCard=([a,k])=>`<div class="spot"><div><span class="where">${esc(aisleName(a))}</span><div class="name">${esc(a.loc||[a.side,/^\d/.test(a.spot)?'Spot '+a.spot:a.spot].filter(Boolean).join(' · '))}</div><div>${esc(a.n)}</div>${altName(a)}${a.check?`<div class="note">Check: ${esc(a.check)}</div>`:''}${/^https:\/\//i.test(a.photo)?`<img src="${esa(a.photo)}" alt="" loading="lazy">`:''}</div><button class="say notranslate" translate="no" data-find="${k}" aria-label="Say it out loud">${ICO}</button></div>`;
 function openAisle(key){
   const here=A.map((a,k)=>[a,k]).filter(([a])=>mapKey(a)===key);
   $('aisleName').textContent=/^a\d+$/.test(key)?'Aisle '+key.slice(1):{entry:'Entryway',back:'Back wall, aisles 9–11',meat:'Butcher Shop',wc:'Restrooms',front:'Front',produce:'Produce'}[key]||key;
@@ -678,8 +701,9 @@ function applyLive(R){if(!useRows(R))return false;if(sec>=S.length)sec=-1;chips(
 window.pluItem=i=>D[i];window.pluHint=t=>hint(t);window.pluSpeak=(d,w,lang)=>say(d,w,null,lang);window.pluNameIn=(d,k)=>nameIn(d,k);window.pluLang=()=>spoken;window.pluSetLang=k=>setLang(k);window.pluStop=()=>stopSound();
 try{const c=localStorage.getItem('pluSheet');if(c)applyLive(JSON.parse(c))}catch(e){}
 fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);if(applyLive(R)){try{localStorage.setItem('pluSheet',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
-try{const c=localStorage.getItem('pluAisles');if(c)useAisles(JSON.parse(c))}catch(e){}
-fetch(AISLES,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);useAisles(R);if(A.length){try{localStorage.setItem('pluAisles',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
+try{const c=localStorage.getItem('pluGrid');if(c)useAny(JSON.parse(c))}catch(e){}
+const getTab=(u,key)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);useAny(R);if(!A.length)return Promise.reject();try{localStorage.setItem(key,JSON.stringify(R))}catch(e){}});
+getTab(GRID,'pluGrid').catch(()=>getTab(AISLES,'pluAisles')).catch(()=>{});
 // reopen the tab you were on before a refresh
 try{const m=localStorage.getItem('pluMode');if(['find','prac','game','reg'].includes(m))setMode(m)}catch(e){}
 }
