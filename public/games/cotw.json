@@ -7880,7 +7880,7 @@
       ]
     },
     "goodnight_ranch_lookout_points": {
-      "total_count": 3,
+      "total_count": 9,
       "region": "Goodnight Ranch (Texas)",
       "items": [
         {
@@ -7903,6 +7903,48 @@
           "region": "Goodnight Plains",
           "location": "-4129.985, 9395.575",
           "guide": "Lookout point at the same spot as the Kuykendall outpost, so one visit discovers both. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_04",
+          "name": "Marais Valley",
+          "region": "Goodnight Plains",
+          "location": "-3878.225, 7006.888",
+          "guide": "Lookout point with a cabin next to it, on the eastern side of Goodnight Plains. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_05",
+          "name": "Palo Rojo",
+          "region": "Goodnight Plains",
+          "location": "-6181.102, 6872.199",
+          "guide": "Lookout point with a cabin next to it, in the northern part of Goodnight Plains. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_06",
+          "name": "Snake River",
+          "region": "",
+          "location": "-9655.909, 8655.501",
+          "guide": "Lookout point with a cabin next to it, west of Goodnight Plains (region not confirmed yet). Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_07",
+          "name": "Despoblado B&B",
+          "region": "",
+          "location": "-9913.961, 5372.963",
+          "guide": "Lookout tower with a cabin, in the far northwest of the map, west of Goodnight Plains (region not confirmed yet). Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_08",
+          "name": "Indianola Campsite",
+          "region": "Alsbury",
+          "location": "-10580.604, 11613.873",
+          "guide": "Lookout tower with a cabin, in the far west of the Alsbury region. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_09",
+          "name": "Pecan Point",
+          "region": "",
+          "location": "-5215.517, 11080.864",
+          "guide": "Lookout point south of Goodnight Plains (region not confirmed yet). Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
         }
       ]
     },
