@@ -7,10 +7,15 @@
 //   2. doPost()          ww-stream-sync sends the new title here; this changes the
 //      title of the live YouTube broadcast on this Google account. It also sends
 //      the title as a chat announcement, which is posted in the live chat.
-//   3. runPsnSyncOnTime() starts the "PSN Sync and Deploy" GitHub workflow every 60
-//      minutes. GitHub's own cron for it only fires every few hours when GitHub is busy.
-//      It skips a start if the workflow already ran in the last 60 minutes (a push,
-//      the Run button, or the cron), so PlayStation is never asked more often than that.
+//   3. runPsnSyncOnTime() starts the "PSN Sync and Deploy" GitHub workflow on a timer:
+//      every 21 minutes while any tracked player is online on PlayStation, every 60
+//      minutes while nobody is online. GitHub's own cron for it only fires every few
+//      hours when GitHub is busy. It skips a start if the workflow already ran inside
+//      that gap (a push, the Run button, or the cron), so PlayStation is never asked
+//      more often than that.
+//      "Is anyone online?" is read from Ray's PlayStation database (public read, no
+//      password needed): /psn/gamertags/<player>/online, written by each PSN sync run.
+//      To see what the timer sees, run testPsnTimer and open the Execution log.
 //
 // The old chat-to-Twitch code is gone on purpose: ww-stream-sync now posts the
 // YouTube/TikTok chat itself, with a Twitch login that refreshes on its own.
@@ -23,7 +28,8 @@
 //      (keeps the same /exec link)
 //   4. Open View > Logs (Executions) for setupStreamHook and copy the two lines it printed
 //      into Firebase  user_secrets/<your email key>:  youtube_hook_url  and  youtube_hook_secret
-//   5. For the hourly PlayStation sync: make a GitHub fine-grained token that can ONLY
+//   5. For the PlayStation sync timer (every 21 min while someone is online, every 60
+//      min while nobody is): make a GitHub fine-grained token that can ONLY
 //      reach Werewolf3788/Website with "Actions: Read and write" (github.com > Settings >
 //      Developer settings > Fine-grained tokens). Project Settings > Script Properties >
 //      add GITHUB_ACTIONS_TOKEN = that token. (It has to live here: this script needs it
@@ -34,7 +40,10 @@ const STREAM_HOOK = {
   channels: ["werewolf3788"],         // Twitch channels whose going live should wake the service
   repo: "Werewolf3788/Website",
   psnWorkflow: "psn.yml",
-  psnEveryMinutes: 60
+  psnEveryMinutes: 60,          // gap while nobody is online (also used if the online status can't be read)
+  psnOnlineEveryMinutes: 21,    // gap while at least one tracked player is online
+  // Ray's PlayStation database. Each player card has online: true/false from the last PSN sync.
+  psnCardsUrl: "https://playstation-stats-default-rtdb.firebaseio.com/psn/gamertags"
 };
 
 // Trigger: every minute. One trigger runs both timers.
@@ -43,14 +52,69 @@ function everyMinute() {
   runPsnSyncOnTime();
 }
 
+// Reads who is online on PlayStation from the last PSN sync (public read).
+// Returns { ok, anyOnline, online: [names], offline: [names], error }.
+function readPsnOnlineStatus_() {
+  const base = STREAM_HOOK.psnCardsUrl;
+  try {
+    const res = UrlFetchApp.fetch(base + ".json?shallow=true", { muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) return { ok: false, error: "player list HTTP " + res.getResponseCode() };
+    const keys = JSON.parse(res.getContentText() || "null");
+    if (!keys || typeof keys !== "object") return { ok: false, error: "player list is empty" };
+    const names = Object.keys(keys);
+    const responses = UrlFetchApp.fetchAll(names.map(function (k) {
+      return { url: base + "/" + encodeURIComponent(k) + "/online.json", muteHttpExceptions: true };
+    }));
+    const online = [], offline = [];
+    for (let i = 0; i < names.length; i++) {
+      if (responses[i].getResponseCode() !== 200) return { ok: false, error: names[i] + " HTTP " + responses[i].getResponseCode() };
+      if (JSON.parse(responses[i].getContentText() || "null") === true) online.push(names[i]);
+      else offline.push(names[i]);
+    }
+    return { ok: true, anyOnline: online.length > 0, online: online, offline: offline };
+  } catch (err) {
+    return { ok: false, error: String(err) };
+  }
+}
+
+// 21 minutes if the last sync saw someone online, otherwise 60 (also 60 if the status couldn't be read).
+function psnGapMinutes_(status) {
+  return status && status.ok && status.anyOnline ? STREAM_HOOK.psnOnlineEveryMinutes : STREAM_HOOK.psnEveryMinutes;
+}
+
+function describePsnStatus_(status) {
+  if (!status.ok) return "could not be read (" + status.error + ") - using the " + STREAM_HOOK.psnEveryMinutes + "-minute gap";
+  return status.anyOnline ? "ONLINE: " + status.online.join(", ") + (status.offline.length ? " | offline: " + status.offline.join(", ") : "")
+                          : "nobody online (" + status.offline.join(", ") + ")";
+}
+
+function psnTimeText_(ms) {
+  if (!ms) return "never";
+  return Utilities.formatDate(new Date(ms), "America/New_York", "MMM d, h:mm a") + " ET (" + Math.round((Date.now() - ms) / 60000) + " min ago)";
+}
+
 function runPsnSyncOnTime() {
-  const token = PropertiesService.getScriptProperties().getProperty("GITHUB_ACTIONS_TOKEN");
-  if (!token) return;
   const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty("GITHUB_ACTIONS_TOKEN");
+  if (!token) {
+    // say so once an hour instead of every minute
+    const warned = Number(p.getProperty("PSN_NO_TOKEN_LOGGED") || 0);
+    if (Date.now() - warned > 3600000) {
+      Logger.log("PSN timer: no GITHUB_ACTIONS_TOKEN in Script Properties, so the PlayStation sync can't be started. See setup step 5.");
+      p.setProperty("PSN_NO_TOKEN_LOGGED", String(Date.now()));
+    }
+    return;
+  }
   const now = Date.now();
-  const gap = STREAM_HOOK.psnEveryMinutes * 60000;
-  // cheap local check first so GitHub is only asked about once an hour
-  if (now - Number(p.getProperty("PSN_LAST_CHECK") || 0) < gap) return;
+  const lastCheck = Number(p.getProperty("PSN_LAST_CHECK") || 0);
+  // cheap local check first: nothing can be due before the shortest gap (21 minutes)
+  if (now - lastCheck < STREAM_HOOK.psnOnlineEveryMinutes * 60000) return;
+
+  const status = readPsnOnlineStatus_();
+  const gapMinutes = psnGapMinutes_(status);
+  const gap = gapMinutes * 60000;
+  if (now - lastCheck < gap) return;   // nobody online (or status unreadable): wait for the 60-minute gap
+
   const gh = function (method, path, body) {
     return UrlFetchApp.fetch("https://api.github.com/repos/" + STREAM_HOOK.repo + path, {
       method: method, muteHttpExceptions: true, contentType: "application/json",
@@ -59,18 +123,71 @@ function runPsnSyncOnTime() {
     });
   };
   try {
-    const runs = JSON.parse(gh("get", "/actions/workflows/" + STREAM_HOOK.psnWorkflow + "/runs?per_page=1").getContentText());
+    const runsRes = gh("get", "/actions/workflows/" + STREAM_HOOK.psnWorkflow + "/runs?per_page=1");
+    if (runsRes.getResponseCode() !== 200) {
+      Logger.log("PSN timer: GitHub refused the run list (" + runsRes.getResponseCode() + "): " + runsRes.getContentText().substring(0, 300) +
+        " - check the token (Actions: Read and write on Werewolf3788/Website, not expired).");
+      p.setProperty("PSN_LAST_CHECK", String(now));
+      return;
+    }
+    const runs = JSON.parse(runsRes.getContentText());
     const latest = runs.workflow_runs && runs.workflow_runs[0];
     const lastStart = latest ? Date.parse(latest.created_at) : 0;
     if (now - lastStart < gap) {                       // it already ran recently - wait out the rest
       p.setProperty("PSN_LAST_CHECK", String(lastStart));
+      Logger.log("PSN timer: " + describePsnStatus_(status) + ". Gap " + gapMinutes + " min. Last run " + psnTimeText_(lastStart) + " - not due yet.");
       return;
     }
     const res = gh("post", "/actions/workflows/" + STREAM_HOOK.psnWorkflow + "/dispatches", { ref: "main", inputs: { mode: "scheduled" } });
-    if (res.getResponseCode() !== 204) Logger.log("PSN sync start failed (" + res.getResponseCode() + "): " + res.getContentText());
+    if (res.getResponseCode() === 204) {
+      Logger.log("PSN timer: started PSN Sync and Deploy. " + describePsnStatus_(status) + ". Gap " + gapMinutes + " min. Previous run " + psnTimeText_(lastStart) + ".");
+    } else {
+      Logger.log("PSN sync start failed (" + res.getResponseCode() + "): " + res.getContentText().substring(0, 300));
+    }
     p.setProperty("PSN_LAST_CHECK", String(now));
   } catch (err) {
     Logger.log("PSN sync timer error: " + err);
+  }
+}
+
+// Run by hand to see what the PlayStation timer sees. Does NOT start the workflow.
+function testPsnTimer() {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty("GITHUB_ACTIONS_TOKEN");
+  Logger.log("1. GITHUB_ACTIONS_TOKEN: " + (token ? "set (" + token.length + " characters)" : "MISSING - add it in Project Settings > Script Properties"));
+
+  const timerTriggers = ScriptApp.getProjectTriggers().filter(function (t) { return t.getHandlerFunction() === "everyMinute"; });
+  Logger.log("2. everyMinute trigger: " + (timerTriggers.length ? "installed" : "NOT installed - run setupStreamHook once"));
+
+  const status = readPsnOnlineStatus_();
+  Logger.log("3. PlayStation online status (from the last PSN sync): " + describePsnStatus_(status));
+  const gapMinutes = psnGapMinutes_(status);
+  Logger.log("4. Chosen gap: " + gapMinutes + " minutes");
+
+  const lastCheck = Number(p.getProperty("PSN_LAST_CHECK") || 0);
+  Logger.log("5. Timer's own last check: " + psnTimeText_(lastCheck));
+
+  if (!token) { Logger.log("6. Last GitHub run: can't check without the token."); return; }
+  try {
+    const res = UrlFetchApp.fetch("https://api.github.com/repos/" + STREAM_HOOK.repo + "/actions/workflows/" + STREAM_HOOK.psnWorkflow + "/runs?per_page=5", {
+      muteHttpExceptions: true,
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" }
+    });
+    if (res.getResponseCode() !== 200) {
+      Logger.log("6. GitHub refused the run list (" + res.getResponseCode() + "): " + res.getContentText().substring(0, 300));
+      return;
+    }
+    const runs = JSON.parse(res.getContentText()).workflow_runs || [];
+    if (!runs.length) { Logger.log("6. GitHub shows no runs of PSN Sync and Deploy."); return; }
+    runs.forEach(function (r, i) {
+      Logger.log((i === 0 ? "6. Last GitHub run: " : "   earlier run:    ") + psnTimeText_(Date.parse(r.created_at)) +
+        " - started by " + r.event + " - " + (r.conclusion || r.status));
+    });
+    const age = Date.now() - Date.parse(runs[0].created_at);
+    Logger.log("7. Next start: " + (age >= gapMinutes * 60000 ? "due now (within a minute)" : "in about " + Math.ceil((gapMinutes * 60000 - age) / 60000) + " min") +
+      (timerTriggers.length ? "" : " - BUT the timer can't run until the everyMinute trigger is installed"));
+  } catch (err) {
+    Logger.log("6. GitHub check error: " + err);
   }
 }
 
@@ -169,7 +286,7 @@ function setupStreamHook() {
   Logger.log("youtube_hook_url    = " + (ScriptApp.getService().getUrl() || "(deploy the web app first, then run this again)"));
   Logger.log("youtube_hook_secret = " + secret);
   Logger.log("Copy both into Firebase user_secrets/<your email key>. Trigger everyMinute created.");
-  Logger.log(p.getProperty("GITHUB_ACTIONS_TOKEN") ? "GitHub token found: PlayStation sync will start every " + STREAM_HOOK.psnEveryMinutes + " minutes." : "No GITHUB_ACTIONS_TOKEN yet: add it (step 5) to turn on the hourly PlayStation sync.");
+  Logger.log(p.getProperty("GITHUB_ACTIONS_TOKEN") ? "GitHub token found: PlayStation sync will start every " + STREAM_HOOK.psnOnlineEveryMinutes + " minutes while someone is online, every " + STREAM_HOOK.psnEveryMinutes + " minutes while nobody is." : "No GITHUB_ACTIONS_TOKEN yet: add it (step 5) to turn on the PlayStation sync timer.");
 }
 
 // Optional: run by hand while live to test the YouTube side.
