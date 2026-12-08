@@ -8,7 +8,7 @@
   Description: Produce PLU cheat sheet — live search, hands-free "Play all" audio of every
                item and its code in English / 中文 / Español / 日本語 / 한국어 / Русский,
                practice, match game and a register drill. Reads the PLU tab of the sheet.
-  Build Version: 2.5.1 (Find an item: cookware rack moved to the east wall, Butcher reaches aisle 11)
+  Build Version: 2.5.2 (Find an item: 'Last checked' date on each result)
   Last Modified: Monday, December 7, 2026 - 02:30:00 EST (America/New_York)
 -->
 <meta name="description" content="Produce PLU codes you can hear: hands-free audio of every item and its code in English, Chinese, Spanish, Japanese, Korean or Russian, plus practice, a match game and a register drill.">
@@ -315,7 +315,7 @@ function useGrid(R){const h=(R[0]||[]).map(x=>x.trim().toLowerCase()),c=k=>h.ind
   const g=(r,k)=>{const v=c(k)<0?'':(r[c(k)]||'').trim();return /^(#|loading)/i.test(v)?'':v};
   A=R.slice(1).filter(r=>(r[ci]||'').trim()).map(r=>{let k=-1;for(let j=f;j<=l;j++)if((r[j]||'').trim()){k=j;break}
     const t=k<0?'':r[k].trim(),m=t.match(/\bsections?\s+(\d+)(?:\s*(?:to|-|–)\s*(\d+))?/i);
-    return{n:r[ci].trim(),c:'',other:g(r,'other names'),aisle:k<0?'':R[0][k].trim(),loc:t,side:(t.match(/\b(north|south)\s+side/i)||[])[1]||'',sec:m?[+m[1],+(m[2]||m[1])]:null,check:g(r,'check'),photo:g(r,'photo'),
+    return{n:r[ci].trim(),c:'',other:g(r,'other names'),aisle:k<0?'':R[0][k].trim(),loc:t,side:(t.match(/\b(north|south)\s+side/i)||[])[1]||'',sec:m?[+m[1],+(m[2]||m[1])]:null,check:g(r,'check'),checked:g(r,'last checked'),photo:g(r,'photo'),
       L:{zh:g(r,'chinese'),es:g(r,'spanish'),ja:g(r,'japanese'),ko:g(r,'korean'),ru:g(r,'russian')}}});
   if(mode==='find')drawFind()}
 const useAny=R=>((R[0]||[]).some(x=>/^aisle 1$/i.test(x.trim()))?useGrid:useAisles)(R);
@@ -343,7 +343,8 @@ function drawFind(){
   $('fCount').textContent=!A.length?'':words.length?list.length+(list.length===1?' place':' places'):'Tap an aisle on the map to see everything in it';
   $('fGrid').innerHTML=!A.length?'<p class="empty">The aisle list could not be loaded yet.</p>':!words.length?'':list.length?list.map(spotCard).join(''):'<p class="empty">Nothing matches that. Try another word.</p>';
 }
-const spotCard=([a,k])=>`<div class="spot"><div><span class="where">${esc(aisleName(a))}</span><div class="name">${esc(a.loc||[a.side,/^\d/.test(a.spot)?'Spot '+a.spot:a.spot].filter(Boolean).join(' · '))}</div><div>${esc(a.n)}</div>${altName(a)}${a.check?`<div class="note">Check: ${esc(a.check)}</div>`:''}${/^https:\/\//i.test(a.photo)?`<img src="${esa(a.photo)}" alt="" loading="lazy">`:''}</div><button class="say notranslate" translate="no" data-find="${k}" aria-label="Say it out loud">${ICO}</button></div>`;
+const checkedNote=a=>{if(a.loc===undefined)return'';const d=new Date(a.checked);const t=isNaN(d)?'Not checked yet':'Checked '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(Date.now()-d>30*864e5?' · may have moved':'');return`<div class="note">${t}</div>`};
+const spotCard=([a,k])=>`<div class="spot"><div><span class="where">${esc(aisleName(a))}</span><div class="name">${esc(a.loc||[a.side,/^\d/.test(a.spot)?'Spot '+a.spot:a.spot].filter(Boolean).join(' · '))}</div><div>${esc(a.n)}</div>${altName(a)}${checkedNote(a)}${a.check?`<div class="note">Check: ${esc(a.check)}</div>`:''}${/^https:\/\//i.test(a.photo)?`<img src="${esa(a.photo)}" alt="" loading="lazy">`:''}</div><button class="say notranslate" translate="no" data-find="${k}" aria-label="Say it out loud">${ICO}</button></div>`;
 function openAisle(key){
   const here=A.map((a,k)=>[a,k]).filter(([a])=>mapKey(a)===key);
   $('aisleName').textContent=/^a\d+$/.test(key)?'Aisle '+key.slice(1):{entry:'Entryway',back:'Back wall, aisles 9–11',meat:'Butcher Shop',wc:'Restrooms',front:'Front',produce:'Produce'}[key]||key;
