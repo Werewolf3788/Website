@@ -7851,6 +7851,73 @@
           "guide": ""
         }
       ]
+    },
+    "goodnight_ranch_outposts": {
+      "total_count": 3,
+      "region": "Goodnight Ranch (Texas)",
+      "items": [
+        {
+          "id": "goodnight_ranch_outposts_01",
+          "name": "Unknown Campsite",
+          "region": "Goodnight Plains",
+          "location": "-5500.119, 8122.885",
+          "guide": "Outpost in the Goodnight Plains region. Discover it to unlock it as a fast-travel point. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_outposts_02",
+          "name": "Homestead",
+          "region": "Goodnight Plains",
+          "location": "-7123.610, 11049.821",
+          "guide": "Outpost in the southwest of Goodnight Plains, near where the Goodnight Plains and Alsbury regions meet. Discover it to unlock it as a fast-travel point. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_outposts_03",
+          "name": "Kuykendall",
+          "region": "Goodnight Plains",
+          "location": "-4129.985, 9395.575",
+          "guide": "Combined outpost and lookout point (both are discovered at the same spot), on the eastern side of Goodnight Plains near the region border. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        }
+      ]
+    },
+    "goodnight_ranch_lookout_points": {
+      "total_count": 3,
+      "region": "Goodnight Ranch (Texas)",
+      "items": [
+        {
+          "id": "goodnight_ranch_lookout_points_01",
+          "name": "Midway",
+          "region": "Goodnight Plains",
+          "location": "-6263.956, 9229.108",
+          "guide": "Lookout point in Goodnight Plains. Climb it to reveal nearby map points and animal need zones. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_02",
+          "name": "Bluebonnet",
+          "region": "Alsbury",
+          "location": "-7159.427, 11328.805",
+          "guide": "Lookout point just inside the Alsbury region, a short way south of the Homestead outpost. Climb it to reveal nearby map points. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_lookout_points_03",
+          "name": "Kuykendall",
+          "region": "Goodnight Plains",
+          "location": "-4129.985, 9395.575",
+          "guide": "Lookout point at the same spot as the Kuykendall outpost, so one visit discovers both. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        }
+      ]
+    },
+    "goodnight_ranch_hunting_structures": {
+      "total_count": 1,
+      "region": "Goodnight Ranch (Texas)",
+      "items": [
+        {
+          "id": "goodnight_ranch_hunting_structures_01",
+          "name": "Hunting stand",
+          "region": "Goodnight Plains",
+          "location": "-4855.017, 8788.549",
+          "guide": "Pre-placed hunting stand in Goodnight Plains. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        }
+      ]
     }
   },
   "animals": [
@@ -8833,7 +8900,9 @@
         "New England Mountains",
         "Askiy Ridge"
       ],
-      "missionOnly": ["Te Awaroa"],
+      "missionOnly": [
+        "Te Awaroa"
+      ],
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     },
