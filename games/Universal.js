@@ -701,7 +701,7 @@ window.appState.saveProgress = function(onlyFields) {
     // (Writing earlier would overwrite real progress with a blank checklist.)
     if (this.currentUser && userKey && this._loadedKey !== this.saveKey()) {
         console.warn('[Save blocked] progress not loaded yet for', this.saveKey());
-        this.updateStatus('Waiting for your saved progress to load before saving…');
+        this.flashNotice('Not saved yet: your progress is still loading. Try again in a moment.', '#ef4444', 6000);
         return;
     }
     if (Array.isArray(onlyFields)) { const p = { updatedAt: payload.updatedAt }; onlyFields.forEach(k => { if (payload[k] !== undefined) p[k] = payload[k]; }); payload = p; }
@@ -732,9 +732,10 @@ window.appState.saveProgress = function(onlyFields) {
         if (collectibles !== undefined) batch.set(docRef, { collectibles }, { mergeFields: ['collectibles'] });
         batch.commit().then(() => {
             this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${this.platform}/game/${gameName}`);
+            this.flashNotice('✓ Saved', '#22c55e', 1500);
         }).catch(err => {
             console.error("[Firestore Save Error]:", err);
-            this.updateStatus(`Firestore Sync Error: ${err.message}`);
+            this.flashNotice(`⚠ Not saved: ${err.message}. Your last change is NOT stored, refresh and try again.`, '#ef4444', 10000);
         });
     }
 };
@@ -1463,16 +1464,18 @@ window.appState.updateStatus = function(msg) {
 };
 // Pop-up note at the bottom of the screen, so a refused click says why right where you are
 // (the status line is at the top of the page, out of sight when you're down in the skill cards).
-window.appState.flashNotice = function(msg) {
+window.appState.flashNotice = function(msg, color, ms) {
     this.updateStatus(msg);
     let n = document.getElementById('wwFlashNotice');
     if (!n) {
         n = document.createElement('div'); n.id = 'wwFlashNotice';
-        n.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:99999;max-width:min(560px,92vw);background:#1e293b;color:#fff;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:12px;padding:12px 16px;font-size:0.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.6);';
+        n.style.cssText = 'position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:99999;max-width:min(560px,92vw);background:#1e293b;color:#fff;border:1px solid #f59e0b;border-left:4px solid #f59e0b;border-radius:12px;padding:12px 16px;font-size:0.9rem;font-weight:600;box-shadow:0 12px 30px rgba(0,0,0,.6);';
         document.body.appendChild(n);
     }
+    const c = color || '#f59e0b';
+    n.style.borderColor = c; n.style.borderLeftColor = c;
     n.textContent = msg; n.style.display = 'block';
-    clearTimeout(this._flashTimer); this._flashTimer = setTimeout(() => { n.style.display = 'none'; }, 5000);
+    clearTimeout(this._flashTimer); this._flashTimer = setTimeout(() => { n.style.display = 'none'; }, ms || 5000);
 };
 
 // Section 7: Squad Co-Op Ledger with Clean Avatar Cards & Friend Data
