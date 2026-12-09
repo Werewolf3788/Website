@@ -731,12 +731,14 @@ window.appState.saveProgress = function(onlyFields) {
         const batch = firestore.batch();
         batch.set(docRef, rest, { merge: true });
         if (collectibles !== undefined) batch.set(docRef, { collectibles }, { mergeFields: ['collectibles'] });
-        batch.commit().then(() => {
+        return batch.commit().then(() => {
             this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${this.platform}/game/${gameName}`);
             this.flashNotice('✓ ' + (label ? label + ' · ' : '') + 'Saved', '#22c55e', label ? 3000 : 1500);
+            return true;
         }).catch(err => {
             console.error("[Firestore Save Error]:", err);
             this.flashNotice(`⚠ ${label ? label + ': ' : ''}Not saved: ${err.message}. Your last change is NOT stored, refresh and try again.`, '#ef4444', 10000);
+            return false;
         });
     }
 };

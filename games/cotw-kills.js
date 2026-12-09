@@ -284,7 +284,14 @@
             var what = $('kt-animal').value + ($('kt-tier').value ? ' (' + $('kt-tier').value + ')' : '') + ' on ' + $('kt-map').value;
             $('kt-status').textContent = '✓ Added ' + what + ' to your kill log.';
             A._saveLabel = 'Logged ' + what;   // the save pop-up reads "✓ Logged … · Saved" (or "Not saved")
-            A.saveProgress();
+            // The button itself shows the save: dark "Saving…", then "✓ Saved" (or "⚠ Not saved"), then back.
+            var btn = this.querySelector('button[type=submit]');
+            btn.disabled = true; btn.textContent = 'Saving…'; btn.style.filter = 'brightness(.55)';
+            Promise.resolve(A.saveProgress()).then(function (ok) {
+                btn.textContent = ok === false ? '⚠ Not saved' : '✓ Saved';
+                btn.style.filter = ''; btn.style.background = ok === false ? '#ef4444' : '#22c55e';
+                setTimeout(function () { btn.disabled = false; btn.textContent = 'Log Kill'; btn.style.background = ''; }, 2000);
+            });
         };
 
         $('kt-list').onclick = function (ev) {
