@@ -7949,7 +7949,7 @@
       ]
     },
     "goodnight_ranch_hunting_structures": {
-      "total_count": 2,
+      "total_count": 3,
       "region": "Goodnight Ranch (Texas)",
       "items": [
         {
@@ -7965,6 +7965,13 @@
           "region": "",
           "location": "-4034.761, 9621.741",
           "guide": "Pre-placed ground blind just outside the Goodnight Plains border, a short walk from the Kuykendall outpost and lookout. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_hunting_structures_03",
+          "name": "Ground blind",
+          "region": "Pecos Hills",
+          "location": "-3988.373, 8338.210",
+          "guide": "Pre-placed ground blind in Pecos Hills, just south and east of the Goodnight Plains border. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
         }
       ]
     }
