@@ -9059,5 +9059,1803 @@
       "status": "Unverified",
       "source": "https://thehuntercotw.fandom.com/wiki/Animals (CC-BY-SA)"
     }
-  ]
+  ],
+  "animal_guide": {
+    "note": "Every huntable species and the reserves it lives on, through Goodnight Ranch (Texas, released 2026-12-08). Species and reserve names match games/data/cotw_maps.json (the kill tracker's map list); where a species has a different name there it is given as kill_tracker_name. Reserve membership cross-checked against three sources: the kill tracker's own list, Hunt & Live and TacMaps; Goodnight Ranch from Expansive Worlds' official roster and TacMaps. class is the in-game animal class (1-9).",
+    "last_checked": "2026-12-08",
+    "species_count": 132,
+    "reserve_count": 20,
+    "sources": [
+      "https://callofthewild.thehunter.com/en/news/goodnight-ranch-texas-out-now",
+      "https://callofthewild.thehunter.com/en/news/texas-hunting-reserve-full-species-list",
+      "https://callofthewild.thehunter.com/en/news/intisuyu-peru-out-now",
+      "https://huntandlive.com/resources/call-of-the-wild/animals/",
+      "https://huntandlive.com/resources/call-of-the-wild/reserves/",
+      "https://cotw.tictactical.co.uk/reserves",
+      "games/data/cotw_maps.json (kill tracker)"
+    ],
+    "caveats": [
+      "Intisuyu has an exclusive mission-only Jaguar in addition to its normal Jaguar (official announcement).",
+      "Moose is listed on Te Awaroa as mission-only in this file's older animals list; not re-verified.",
+      "Great One flags: TacMaps, cross-checked against Hunt & Live for the 19 older reserves (all matched); Goodnight Ranch (Fallow Deer, Whitetail Deer, Scimitar Horned Oryx) is TacMaps plus the official note that the Scimitar Horned Oryx is the newest Great One.",
+      "Wild Hog (Mississippi Acres, Goodnight Ranch) and Feral Pig (Te Awaroa, Emerald Coast) are treated as separate species per TacMaps; Hunt & Live lists Feral Pig for Mississippi Acres instead of Wild Hog."
+    ],
+    "reserves": [
+      {
+        "name": "Layton Lake District",
+        "region": "Pacific Northwest, USA",
+        "released": "2017",
+        "species_count": 9,
+        "great_ones": [
+          "Black Bear",
+          "Moose",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Black Bear",
+          "Blacktail Deer",
+          "Coyote",
+          "Mallard",
+          "Merriam Turkey",
+          "Moose",
+          "Roosevelt Elk",
+          "White-tailed Jackrabbit",
+          "Whitetail Deer"
+        ]
+      },
+      {
+        "name": "Hirschfelden Hunting Reserve",
+        "region": "Central Europe",
+        "released": "2017",
+        "species_count": 9,
+        "great_ones": [
+          "Fallow Deer",
+          "Red Deer",
+          "Red Fox",
+          "Ring-Necked Pheasant",
+          "Roe Deer",
+          "Wild Boar"
+        ],
+        "species": [
+          "Canada Goose",
+          "European Bison",
+          "European Rabbit",
+          "Fallow Deer",
+          "Red Deer",
+          "Red Fox",
+          "Ring-Necked Pheasant",
+          "Roe Deer",
+          "Wild Boar"
+        ]
+      },
+      {
+        "name": "Medved-Taiga National Park",
+        "region": "Siberia, Russia",
+        "released": "2017",
+        "species_count": 8,
+        "great_ones": [
+          "Gray Wolf",
+          "Moose",
+          "Wild Boar"
+        ],
+        "species": [
+          "Eurasian Brown Bear",
+          "Eurasian Lynx",
+          "Gray Wolf",
+          "Moose",
+          "Mountain Reindeer",
+          "Siberian Musk Deer",
+          "Western Capercaillie",
+          "Wild Boar"
+        ]
+      },
+      {
+        "name": "Vurhonga Savanna",
+        "region": "Southern Africa",
+        "released": "2018",
+        "species_count": 10,
+        "great_ones": [],
+        "species": [
+          "Blue Wildebeest",
+          "Cape Buffalo",
+          "Eurasian Wigeon",
+          "Gemsbok",
+          "Lesser Kudu",
+          "Lion",
+          "Scrub Hare",
+          "Side-striped Jackal",
+          "Springbok",
+          "Warthog"
+        ]
+      },
+      {
+        "name": "Parque Fernando",
+        "region": "Patagonia, Argentina",
+        "released": "2018",
+        "species_count": 8,
+        "great_ones": [
+          "Mule Deer",
+          "Red Deer"
+        ],
+        "species": [
+          "Axis Deer",
+          "Blackbuck",
+          "Cinnamon Teal",
+          "Collared Peccary",
+          "Mule Deer",
+          "Puma",
+          "Red Deer",
+          "Water Buffalo"
+        ]
+      },
+      {
+        "name": "Yukon Valley Nature Reserve",
+        "region": "Yukon / Alaska",
+        "released": "2019",
+        "species_count": 8,
+        "great_ones": [
+          "Gray Wolf",
+          "Moose",
+          "Red Fox"
+        ],
+        "species": [
+          "Canada Goose",
+          "Grant Caribou",
+          "Gray Wolf",
+          "Grizzly Bear",
+          "Harlequin Duck",
+          "Moose",
+          "Plains Bison",
+          "Red Fox"
+        ]
+      },
+      {
+        "name": "Cuatro Colinas Game Reserve",
+        "region": "Spain",
+        "released": "2019",
+        "species_count": 11,
+        "great_ones": [
+          "Red Deer",
+          "Ring-Necked Pheasant",
+          "Roe Deer",
+          "Wild Boar"
+        ],
+        "species": [
+          "Beceite Ibex",
+          "European Hare",
+          "Gredos Ibex",
+          "Iberian Mouflon",
+          "Iberian Wolf",
+          "Red Deer",
+          "Ring-Necked Pheasant",
+          "Roe Deer",
+          "Ronda Ibex",
+          "Southeastern Spanish Ibex",
+          "Wild Boar"
+        ]
+      },
+      {
+        "name": "Silver Ridge Peaks",
+        "region": "Colorado, USA",
+        "released": "2020",
+        "species_count": 9,
+        "great_ones": [
+          "Black Bear",
+          "Mule Deer"
+        ],
+        "species": [
+          "Black Bear",
+          "Merriam Turkey",
+          "Mountain Goat",
+          "Mountain Lion",
+          "Mule Deer",
+          "Plains Bison",
+          "Pronghorn",
+          "Rocky Mountain Bighorn Sheep",
+          "Rocky Mountain Elk"
+        ]
+      },
+      {
+        "name": "Te Awaroa National Park",
+        "region": "New Zealand",
+        "released": "2020",
+        "species_count": 10,
+        "great_ones": [
+          "Fallow Deer",
+          "Red Deer",
+          "Tahr"
+        ],
+        "species": [
+          "Chamois",
+          "European Rabbit",
+          "Fallow Deer",
+          "Feral Goat",
+          "Feral Pig",
+          "Mallard",
+          "Merriam Turkey",
+          "Red Deer",
+          "Sika Deer",
+          "Tahr"
+        ]
+      },
+      {
+        "name": "Rancho del Arroyo",
+        "region": "Sonora, Mexico",
+        "released": "2021",
+        "species_count": 10,
+        "great_ones": [
+          "Mule Deer",
+          "Ring-Necked Pheasant",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Antelope Jackrabbit",
+          "Collared Peccary",
+          "Coyote",
+          "Desert Bighorn Sheep",
+          "Mexican Bobcat",
+          "Mule Deer",
+          "Pronghorn",
+          "Ring-Necked Pheasant",
+          "Rio Grande Turkey",
+          "Whitetail Deer"
+        ]
+      },
+      {
+        "name": "Mississippi Acres Preserve",
+        "region": "Mississippi, USA",
+        "released": "2021",
+        "species_count": 10,
+        "great_ones": [
+          "Black Bear",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "American Alligator",
+          "Black Bear",
+          "Bobwhite Quail",
+          "Common Raccoon",
+          "Eastern Cottontail Rabbit",
+          "Eastern Wild Turkey",
+          "Gray Fox",
+          "Green Winged Teal",
+          "Whitetail Deer",
+          "Wild Hog"
+        ]
+      },
+      {
+        "name": "Revontuli Coast",
+        "region": "Finland",
+        "released": "2022",
+        "species_count": 19,
+        "great_ones": [
+          "Moose",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Black Grouse",
+          "Canada Goose",
+          "Eurasian Brown Bear",
+          "Eurasian Lynx",
+          "Eurasian Teal",
+          "Eurasian Wigeon",
+          "Goldeneye",
+          "Greylag Goose",
+          "Hazel Grouse",
+          "Mallard",
+          "Moose",
+          "Mountain Hare",
+          "Raccoon Dog",
+          "Rock Ptarmigan",
+          "Tufted Duck",
+          "Tundra Bean Goose",
+          "Western Capercaillie",
+          "Whitetail Deer",
+          "Willow Ptarmigan"
+        ]
+      },
+      {
+        "name": "New England Mountains",
+        "region": "New Hampshire, USA",
+        "released": "2022",
+        "species_count": 15,
+        "great_ones": [
+          "Black Bear",
+          "Moose",
+          "Red Fox",
+          "Ring-Necked Pheasant",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Black Bear",
+          "Bobcat",
+          "Bobwhite Quail",
+          "Common Raccoon",
+          "Coyote",
+          "Eastern Cottontail Rabbit",
+          "Eastern Wild Turkey",
+          "Goldeneye",
+          "Gray Fox",
+          "Green Winged Teal",
+          "Mallard",
+          "Moose",
+          "Red Fox",
+          "Ring-Necked Pheasant",
+          "Whitetail Deer"
+        ]
+      },
+      {
+        "name": "Emerald Coast Australia",
+        "region": "New South Wales, Australia",
+        "released": "2023",
+        "species_count": 14,
+        "great_ones": [
+          "Fallow Deer",
+          "Red Deer",
+          "Red Fox"
+        ],
+        "species": [
+          "Axis Deer",
+          "Banteng",
+          "Eastern Gray Kangaroo",
+          "Fallow Deer",
+          "Feral Goat",
+          "Feral Pig",
+          "Hog Deer",
+          "Javan Rusa",
+          "Magpie Goose",
+          "Red Deer",
+          "Red Fox",
+          "Saltwater Crocodile",
+          "Sambar",
+          "Stubble Quail"
+        ]
+      },
+      {
+        "name": "Sundarpatan Hunting Reserve",
+        "region": "Nepal",
+        "released": "2024",
+        "species_count": 13,
+        "great_ones": [
+          "Tahr"
+        ],
+        "species": [
+          "Barasingha",
+          "Bengal Tiger",
+          "Blackbuck",
+          "Blue Sheep",
+          "Greylag Goose",
+          "Nilgai",
+          "Northern Red Muntjac",
+          "Snow Leopard",
+          "Tahr",
+          "Tibetan Fox",
+          "Water Buffalo",
+          "Wild Yak",
+          "Woolly Hare"
+        ]
+      },
+      {
+        "name": "Salzwiesen Park",
+        "region": "Northern Germany",
+        "released": "2024",
+        "species_count": 15,
+        "great_ones": [
+          "Red Fox",
+          "Ring-Necked Pheasant"
+        ],
+        "species": [
+          "Black Grouse",
+          "Common Raccoon",
+          "Eurasian Teal",
+          "Eurasian Wigeon",
+          "European Rabbit",
+          "Ferruginous Duck",
+          "Gadwall",
+          "Goldeneye",
+          "Greylag Goose",
+          "Mallard",
+          "Raccoon Dog",
+          "Red Fox",
+          "Ring-Necked Pheasant",
+          "Tufted Duck",
+          "Tundra Bean Goose"
+        ]
+      },
+      {
+        "name": "Askiy Ridge Hunting Preserve",
+        "region": "Alberta, Canada",
+        "released": "2025",
+        "species_count": 19,
+        "great_ones": [
+          "Black Bear",
+          "Gray Wolf",
+          "Moose",
+          "Mule Deer",
+          "Ring-Necked Pheasant",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Black Bear",
+          "Canada Goose",
+          "Dusky Grouse",
+          "Gray Wolf",
+          "Mallard",
+          "Manitoban Elk",
+          "Moose",
+          "Mountain Goat",
+          "Mule Deer",
+          "North American Beaver",
+          "Northern Pintail",
+          "Pronghorn",
+          "Ring-Necked Pheasant",
+          "Rocky Mountain Bighorn Sheep",
+          "Snow Goose",
+          "Whitetail Deer",
+          "Wood Bison",
+          "Wood Duck",
+          "Woodland Caribou"
+        ]
+      },
+      {
+        "name": "Tòrr nan Sìthean Hunting Estate",
+        "region": "Scottish Highlands",
+        "released": "2025",
+        "species_count": 18,
+        "great_ones": [
+          "Fallow Deer",
+          "Red Deer",
+          "Red Fox",
+          "Ring-Necked Pheasant",
+          "Roe Deer",
+          "Wild Boar"
+        ],
+        "species": [
+          "American Mink",
+          "Black Grouse",
+          "Eurasian Pine Marten",
+          "Eurasian Wigeon",
+          "Eurasian Woodcock",
+          "European Badger",
+          "Fallow Deer",
+          "Feral Goat",
+          "Mountain Hare",
+          "Red Deer",
+          "Red Fox",
+          "Red Grouse",
+          "Ring-Necked Pheasant",
+          "Roe Deer",
+          "Sika Deer",
+          "Western Capercaillie",
+          "Wild Boar",
+          "Wild Haggis"
+        ]
+      },
+      {
+        "name": "Intisuyu Hunting Reserve",
+        "region": "Peru",
+        "released": "2026",
+        "species_count": 14,
+        "great_ones": [
+          "Jaguar",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Black Caiman",
+          "Capybara",
+          "Cinnamon Teal",
+          "Collared Peccary",
+          "Greater Grison",
+          "Jaguar",
+          "Ocelot",
+          "Puma",
+          "South American Tapir",
+          "Spectacled Bear",
+          "Taruca",
+          "Vicuña",
+          "Western Mountain Coati",
+          "Whitetail Deer"
+        ]
+      },
+      {
+        "name": "Goodnight Ranch",
+        "region": "Texas, USA",
+        "released": "2026",
+        "species_count": 16,
+        "great_ones": [
+          "Fallow Deer",
+          "Scimitar Horned Oryx",
+          "Whitetail Deer"
+        ],
+        "species": [
+          "Ankole Watusi",
+          "Axis Deer",
+          "Barasingha",
+          "Blackbuck",
+          "Desert Bighorn Sheep",
+          "Fallow Deer",
+          "Nilgai",
+          "Pere David’s Deer",
+          "Plains Bison",
+          "Pronghorn",
+          "Rio Grande Turkey",
+          "Rocky Mountain Elk",
+          "Sambar",
+          "Scimitar Horned Oryx",
+          "Whitetail Deer",
+          "Wild Hog"
+        ]
+      }
+    ],
+    "species": [
+      {
+        "name": "American Mink",
+        "class": 1,
+        "reserves": [
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Antelope Jackrabbit",
+        "class": 1,
+        "reserves": [
+          "Rancho del Arroyo"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Black Grouse",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "Salzwiesen Park",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Bobwhite Quail",
+        "class": 1,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "New England Mountains"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Canada Goose",
+        "class": 1,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Yukon Valley Nature Reserve",
+          "Revontuli Coast",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 4
+      },
+      {
+        "name": "Cinnamon Teal",
+        "class": 1,
+        "reserves": [
+          "Parque Fernando",
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Dusky Grouse",
+        "class": 1,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Eastern Cottontail Rabbit",
+        "class": 1,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "New England Mountains"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Eastern Wild Turkey",
+        "class": 1,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "New England Mountains"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Eurasian Pine Marten",
+        "class": 1,
+        "reserves": [
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Eurasian Teal",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Eurasian Wigeon",
+        "class": 1,
+        "reserves": [
+          "Vurhonga Savanna",
+          "Revontuli Coast",
+          "Salzwiesen Park",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 4
+      },
+      {
+        "name": "Eurasian Woodcock",
+        "class": 1,
+        "reserves": [
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "European Hare",
+        "class": 1,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "European Rabbit",
+        "class": 1,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Te Awaroa National Park",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Ferruginous Duck",
+        "class": 1,
+        "reserves": [
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Gadwall",
+        "class": 1,
+        "reserves": [
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Goldeneye",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "New England Mountains",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Greater Grison",
+        "class": 1,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Green Winged Teal",
+        "class": 1,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "New England Mountains"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Greylag Goose",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "Sundarpatan Hunting Reserve",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Harlequin Duck",
+        "class": 1,
+        "reserves": [
+          "Yukon Valley Nature Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Hazel Grouse",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Magpie Goose",
+        "class": 1,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Mallard",
+        "class": 1,
+        "reserves": [
+          "Layton Lake District",
+          "Te Awaroa National Park",
+          "Revontuli Coast",
+          "New England Mountains",
+          "Salzwiesen Park",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 6
+      },
+      {
+        "name": "Merriam Turkey",
+        "class": 1,
+        "reserves": [
+          "Layton Lake District",
+          "Silver Ridge Peaks",
+          "Te Awaroa National Park"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Mountain Hare",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Northern Pintail",
+        "class": 1,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Red Grouse",
+        "class": 1,
+        "reserves": [
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Ring-Necked Pheasant",
+        "class": 1,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Cuatro Colinas Game Reserve",
+          "Rancho del Arroyo",
+          "New England Mountains",
+          "Salzwiesen Park",
+          "Askiy Ridge Hunting Preserve",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "great_one_on": [
+          "Hirschfelden Hunting Reserve",
+          "Cuatro Colinas Game Reserve",
+          "Rancho del Arroyo",
+          "New England Mountains",
+          "Salzwiesen Park",
+          "Askiy Ridge Hunting Preserve",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 7
+      },
+      {
+        "name": "Rio Grande Turkey",
+        "class": 1,
+        "reserves": [
+          "Rancho del Arroyo",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Rock Ptarmigan",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Scrub Hare",
+        "class": 1,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Snow Goose",
+        "class": 1,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Stubble Quail",
+        "class": 1,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Tufted Duck",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Tundra Bean Goose",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Western Capercaillie",
+        "class": 1,
+        "reserves": [
+          "Medved-Taiga National Park",
+          "Revontuli Coast",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Western Mountain Coati",
+        "class": 1,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "White-tailed Jackrabbit",
+        "class": 1,
+        "reserves": [
+          "Layton Lake District"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Willow Ptarmigan",
+        "class": 1,
+        "reserves": [
+          "Revontuli Coast"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Wood Duck",
+        "class": 1,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Woolly Hare",
+        "class": 1,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Bobcat",
+        "class": 2,
+        "reserves": [
+          "New England Mountains"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Common Raccoon",
+        "class": 2,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "New England Mountains",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Coyote",
+        "class": 2,
+        "reserves": [
+          "Layton Lake District",
+          "Rancho del Arroyo",
+          "New England Mountains"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "European Badger",
+        "class": 2,
+        "reserves": [
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Gray Fox",
+        "class": 2,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "New England Mountains"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Mexican Bobcat",
+        "class": 2,
+        "reserves": [
+          "Rancho del Arroyo"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "North American Beaver",
+        "class": 2,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Northern Red Muntjac",
+        "class": 2,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Ocelot",
+        "class": 2,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Raccoon Dog",
+        "class": 2,
+        "reserves": [
+          "Revontuli Coast",
+          "Salzwiesen Park"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Red Fox",
+        "class": 2,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Yukon Valley Nature Reserve",
+          "New England Mountains",
+          "Emerald Coast Australia",
+          "Salzwiesen Park",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "great_one_on": [
+          "Hirschfelden Hunting Reserve",
+          "Yukon Valley Nature Reserve",
+          "New England Mountains",
+          "Emerald Coast Australia",
+          "Salzwiesen Park",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 6
+      },
+      {
+        "name": "Siberian Musk Deer",
+        "class": 2,
+        "reserves": [
+          "Medved-Taiga National Park"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Side-striped Jackal",
+        "class": 2,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Tibetan Fox",
+        "class": 2,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Wild Haggis",
+        "class": 2,
+        "reserves": [
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Axis Deer",
+        "class": 3,
+        "reserves": [
+          "Parque Fernando",
+          "Emerald Coast Australia",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Blackbuck",
+        "class": 3,
+        "reserves": [
+          "Parque Fernando",
+          "Sundarpatan Hunting Reserve",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Chamois",
+        "class": 3,
+        "reserves": [
+          "Te Awaroa National Park"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Collared Peccary",
+        "class": 3,
+        "reserves": [
+          "Parque Fernando",
+          "Rancho del Arroyo",
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Eurasian Lynx",
+        "class": 3,
+        "reserves": [
+          "Medved-Taiga National Park",
+          "Revontuli Coast"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Feral Goat",
+        "class": 3,
+        "reserves": [
+          "Te Awaroa National Park",
+          "Emerald Coast Australia",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Hog Deer",
+        "class": 3,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Pronghorn",
+        "class": 3,
+        "reserves": [
+          "Silver Ridge Peaks",
+          "Rancho del Arroyo",
+          "Askiy Ridge Hunting Preserve",
+          "Goodnight Ranch"
+        ],
+        "aliases": [
+          "Prong Horn"
+        ],
+        "reserve_count": 4
+      },
+      {
+        "name": "Roe Deer",
+        "class": 3,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Cuatro Colinas Game Reserve",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "great_one_on": [
+          "Hirschfelden Hunting Reserve",
+          "Cuatro Colinas Game Reserve",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Springbok",
+        "class": 3,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Taruca",
+        "class": 3,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Vicuña",
+        "class": 3,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Beceite Ibex",
+        "class": 4,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Blacktail Deer",
+        "class": 4,
+        "reserves": [
+          "Layton Lake District"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Blue Sheep",
+        "class": 4,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Capybara",
+        "class": 4,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Eastern Gray Kangaroo",
+        "class": 4,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Fallow Deer",
+        "class": 4,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Te Awaroa National Park",
+          "Emerald Coast Australia",
+          "Tòrr nan Sìthean Hunting Estate",
+          "Goodnight Ranch"
+        ],
+        "great_one_on": [
+          "Hirschfelden Hunting Reserve",
+          "Te Awaroa National Park",
+          "Emerald Coast Australia",
+          "Tòrr nan Sìthean Hunting Estate",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 5
+      },
+      {
+        "name": "Gredos Ibex",
+        "class": 4,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Iberian Mouflon",
+        "class": 4,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Lesser Kudu",
+        "class": 4,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Mountain Goat",
+        "class": 4,
+        "reserves": [
+          "Silver Ridge Peaks",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Ronda Ibex",
+        "class": 4,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Sika Deer",
+        "class": 4,
+        "reserves": [
+          "Te Awaroa National Park",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Snow Leopard",
+        "class": 4,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Southeastern Spanish Ibex",
+        "class": 4,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Tahr",
+        "class": 4,
+        "reserves": [
+          "Te Awaroa National Park",
+          "Sundarpatan Hunting Reserve"
+        ],
+        "kill_tracker_name": "Himalayan Tahr",
+        "great_one_on": [
+          "Te Awaroa National Park",
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Warthog",
+        "class": 4,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Whitetail Deer",
+        "class": 4,
+        "reserves": [
+          "Layton Lake District",
+          "Rancho del Arroyo",
+          "Mississippi Acres Preserve",
+          "Revontuli Coast",
+          "New England Mountains",
+          "Askiy Ridge Hunting Preserve",
+          "Intisuyu Hunting Reserve",
+          "Goodnight Ranch"
+        ],
+        "great_one_on": [
+          "Layton Lake District",
+          "Rancho del Arroyo",
+          "Mississippi Acres Preserve",
+          "Revontuli Coast",
+          "New England Mountains",
+          "Askiy Ridge Hunting Preserve",
+          "Intisuyu Hunting Reserve",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 8
+      },
+      {
+        "name": "Desert Bighorn Sheep",
+        "class": 5,
+        "reserves": [
+          "Rancho del Arroyo",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Feral Pig",
+        "class": 5,
+        "reserves": [
+          "Te Awaroa National Park",
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Javan Rusa",
+        "class": 5,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Mountain Lion",
+        "class": 5,
+        "reserves": [
+          "Silver Ridge Peaks"
+        ],
+        "kill_tracker_name": "Puma",
+        "note": "Silver Ridge's cougar. cotw_maps.json (kill tracker) lists it as 'Puma' for this reserve; sources list Mountain Lion. Puma is a separate species (Parque Fernando, Intisuyu).",
+        "reserve_count": 1
+      },
+      {
+        "name": "Mule Deer",
+        "class": 5,
+        "reserves": [
+          "Parque Fernando",
+          "Silver Ridge Peaks",
+          "Rancho del Arroyo",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "great_one_on": [
+          "Parque Fernando",
+          "Silver Ridge Peaks",
+          "Rancho del Arroyo",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 4
+      },
+      {
+        "name": "Puma",
+        "class": 5,
+        "reserves": [
+          "Parque Fernando",
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Rocky Mountain Bighorn Sheep",
+        "class": 5,
+        "reserves": [
+          "Silver Ridge Peaks",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Wild Boar",
+        "class": 5,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Medved-Taiga National Park",
+          "Cuatro Colinas Game Reserve",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "great_one_on": [
+          "Hirschfelden Hunting Reserve",
+          "Medved-Taiga National Park",
+          "Cuatro Colinas Game Reserve",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 4
+      },
+      {
+        "name": "Wild Hog",
+        "class": 5,
+        "reserves": [
+          "Mississippi Acres Preserve",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Barasingha",
+        "class": 6,
+        "reserves": [
+          "Sundarpatan Hunting Reserve",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Blue Wildebeest",
+        "class": 6,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Gemsbok",
+        "class": 6,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Grant Caribou",
+        "class": 6,
+        "reserves": [
+          "Yukon Valley Nature Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Gray Wolf",
+        "class": 6,
+        "reserves": [
+          "Medved-Taiga National Park",
+          "Yukon Valley Nature Reserve",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "great_one_on": [
+          "Medved-Taiga National Park",
+          "Yukon Valley Nature Reserve",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Iberian Wolf",
+        "class": 6,
+        "reserves": [
+          "Cuatro Colinas Game Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Jaguar",
+        "class": 6,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "great_one_on": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Mountain Reindeer",
+        "class": 6,
+        "reserves": [
+          "Medved-Taiga National Park"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Nilgai",
+        "class": 6,
+        "reserves": [
+          "Sundarpatan Hunting Reserve",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Pere David’s Deer",
+        "class": 6,
+        "reserves": [
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Red Deer",
+        "class": 6,
+        "reserves": [
+          "Hirschfelden Hunting Reserve",
+          "Parque Fernando",
+          "Cuatro Colinas Game Reserve",
+          "Te Awaroa National Park",
+          "Emerald Coast Australia",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "great_one_on": [
+          "Hirschfelden Hunting Reserve",
+          "Parque Fernando",
+          "Cuatro Colinas Game Reserve",
+          "Te Awaroa National Park",
+          "Emerald Coast Australia",
+          "Tòrr nan Sìthean Hunting Estate"
+        ],
+        "reserve_count": 6
+      },
+      {
+        "name": "Scimitar Horned Oryx",
+        "class": 6,
+        "reserves": [
+          "Goodnight Ranch"
+        ],
+        "great_one_on": [
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "South American Tapir",
+        "class": 6,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Spectacled Bear",
+        "class": 6,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Woodland Caribou",
+        "class": 6,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "American Alligator",
+        "class": 7,
+        "reserves": [
+          "Mississippi Acres Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Black Bear",
+        "class": 7,
+        "reserves": [
+          "Layton Lake District",
+          "Silver Ridge Peaks",
+          "Mississippi Acres Preserve",
+          "New England Mountains",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "great_one_on": [
+          "Layton Lake District",
+          "Silver Ridge Peaks",
+          "Mississippi Acres Preserve",
+          "New England Mountains",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 5
+      },
+      {
+        "name": "Black Caiman",
+        "class": 7,
+        "reserves": [
+          "Intisuyu Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Eurasian Brown Bear",
+        "class": 7,
+        "reserves": [
+          "Medved-Taiga National Park",
+          "Revontuli Coast"
+        ],
+        "kill_tracker_name": "Brown Bear",
+        "reserve_count": 2
+      },
+      {
+        "name": "Manitoban Elk",
+        "class": 7,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Rocky Mountain Elk",
+        "class": 7,
+        "reserves": [
+          "Silver Ridge Peaks",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Roosevelt Elk",
+        "class": 7,
+        "reserves": [
+          "Layton Lake District"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Sambar",
+        "class": 7,
+        "reserves": [
+          "Emerald Coast Australia",
+          "Goodnight Ranch"
+        ],
+        "aliases": [
+          "Sambar Deer"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Ankole Watusi",
+        "class": 8,
+        "reserves": [
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Grizzly Bear",
+        "class": 8,
+        "reserves": [
+          "Yukon Valley Nature Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Moose",
+        "class": 8,
+        "reserves": [
+          "Layton Lake District",
+          "Medved-Taiga National Park",
+          "Yukon Valley Nature Reserve",
+          "Revontuli Coast",
+          "New England Mountains",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "great_one_on": [
+          "Layton Lake District",
+          "Medved-Taiga National Park",
+          "Yukon Valley Nature Reserve",
+          "Revontuli Coast",
+          "New England Mountains",
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 6
+      },
+      {
+        "name": "Saltwater Crocodile",
+        "class": 8,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Banteng",
+        "class": 9,
+        "reserves": [
+          "Emerald Coast Australia"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Bengal Tiger",
+        "class": 9,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Cape Buffalo",
+        "class": 9,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "European Bison",
+        "class": 9,
+        "reserves": [
+          "Hirschfelden Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Lion",
+        "class": 9,
+        "reserves": [
+          "Vurhonga Savanna"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Plains Bison",
+        "class": 9,
+        "reserves": [
+          "Yukon Valley Nature Reserve",
+          "Silver Ridge Peaks",
+          "Goodnight Ranch"
+        ],
+        "reserve_count": 3
+      },
+      {
+        "name": "Water Buffalo",
+        "class": 9,
+        "reserves": [
+          "Parque Fernando",
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 2
+      },
+      {
+        "name": "Wild Yak",
+        "class": 9,
+        "reserves": [
+          "Sundarpatan Hunting Reserve"
+        ],
+        "reserve_count": 1
+      },
+      {
+        "name": "Wood Bison",
+        "class": 9,
+        "reserves": [
+          "Askiy Ridge Hunting Preserve"
+        ],
+        "reserve_count": 1
+      }
+    ]
+  }
 }
