@@ -1574,7 +1574,7 @@ window.appState.syncFriendsProgress = async function() {
             const { done, ribbons, medalProg, rankProg } = friendDoneSet(save && save.data, psnEarned);
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
-                code, userKey, name, avatar, nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
+                code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
                 platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
                 done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data,
                 // kept so a live Firestore update can recompute done/ribbons without re-running
