@@ -207,6 +207,7 @@ window.appState = {
 
         const newUrl = `${window.location.pathname}?game=${CURRENT_GAME_KEY}`;
         window.history.replaceState({ path: newUrl }, '', newUrl);
+        window.dispatchEvent(new CustomEvent('ww-game', { detail: CURRENT_GAME_KEY }));   // lets add-ons like cotw-kills.js follow the game switch
 
         this.collectibles = {};
         this.stashes = {};
