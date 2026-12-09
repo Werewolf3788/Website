@@ -1,18 +1,9 @@
-/* theHunter: COTW - animals by map + group kill tracker.
-   Kills live in the Realtime Database at site/cotw_kills, so everyone sees the same list.
-   Anyone can read; signing in is needed to log a kill, and you can only delete your own. */
+/* theHunter: COTW - animals by map + kill tracker for you and your squad.
+   Kills are saved in your own game save (Firestore user/{friend_code}/platform/{platform}/game/{game},
+   field harvestLog) through the universal page's appState, so they sit with the rest of your
+   progress, and your friends' kills come from the squad saves the page already loads. */
 (function () {
     'use strict';
-    var SDK = 'https://www.gstatic.com/firebasejs/8.10.1/';
-    var CFG = {
-        apiKey: 'AIzaSyDeuNBGHcwU4rFyOcsfGxLHjmEdpADacmc',
-        authDomain: 'entertainment-71888.firebaseapp.com',
-        databaseURL: 'https://entertainment-71888-default-rtdb.firebaseio.com',
-        projectId: 'entertainment-71888',
-        storageBucket: 'entertainment-71888.firebasestorage.app',
-        messagingSenderId: '660524340277',
-        appId: '1:660524340277:web:ef8f4ed04fa985a4f88d7c'
-    };
     var TIERS = [
         ['greatone', '👑 Great One'], ['diamond', '💎 Diamond'], ['gold', '🥇 Gold'],
         ['silver', '🥈 Silver'], ['bronze', '🥉 Bronze']
@@ -26,25 +17,22 @@
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
     var maps = [];     // [{map, animals}]
-    var kills = [];    // [{id, animal, map, tier, hunter, uid, at}]
-    var db = null, auth = null;
+    var kills = [];    // [{id, species, map, tier, hunter, mine, date}]
+    var app = function () { return window.appState; };
 
-    function loadScript(src) {
-        return new Promise(function (resolve, reject) {
-            var s = document.createElement('script');
-            s.src = src; s.onload = resolve; s.onerror = function () { reject(new Error('load failed: ' + src)); };
-            document.head.appendChild(s);
+    // Your kills plus every squad member's, from the saves the universal page has loaded
+    function collectKills() {
+        var A = app(), out = [];
+        if (!A) return out;
+        var mine = (A.currentUser && (A.currentUser.displayName || (A.currentUser.email || '').split('@')[0])) || 'You';
+        (A.harvestLog || []).forEach(function (h) { if (h && h.map) out.push(Object.assign({ hunter: mine, mine: true }, h)); });
+        (A.friendsProgress || []).forEach(function (f) {
+            var log = f && f.save && f.save.harvestLog;
+            (Array.isArray(log) ? log : Object.values(log || {})).forEach(function (h) {
+                if (h && h.map) out.push(Object.assign({ hunter: f.name || f.code, mine: false }, h));
+            });
         });
-    }
-
-    async function ensureFirebase() {
-        if (!window.firebase) await loadScript(SDK + 'firebase-app.js');
-        if (!firebase.auth) await loadScript(SDK + 'firebase-auth.js');
-        if (!firebase.database) await loadScript(SDK + 'firebase-database.js');
-        var app = (firebase.apps || []).find(function (a) { return a.options && a.options.apiKey === CFG.apiKey; });
-        if (!app) app = firebase.apps.length ? firebase.initializeApp(CFG, 'cotw-kills') : firebase.initializeApp(CFG);
-        db = firebase.database(app);
-        auth = firebase.auth(app);
+        return out.sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
     }
 
     function fillSelect(sel, values, keep) {
@@ -73,7 +61,7 @@
     function renderAnimals() {
         var map = $('kt-map').value;
         $('kt-animals').innerHTML = animalsFor(map).map(function (a) {
-            var mine = kills.filter(function (k) { return k.map === map && k.animal === a; });
+            var mine = kills.filter(function (k) { return k.map === map && k.species === a; });
             return '<button type="button" class="kt-animal' + (mine.length ? ' has-kills' : '') + '" data-animal="' + esc(a) + '"><b>' + esc(a) + (mine.length ? ' · ' + mine.length + (mine.length === 1 ? ' kill' : ' kills') : '') + '</b>' +
                 '<div class="kt-tiers">' + (mine.length ? tierChips(countTiers(mine)) : '<span class="kt-tier">No kills yet</span>') + '</div></button>';
         }).join('');
@@ -83,24 +71,23 @@
         var f = $('kt-map').value;
         var list = kills.filter(function (k) { return k.map === f; });
         $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true);
-        var uid = auth && auth.currentUser ? auth.currentUser.uid : null;
         $('kt-list').innerHTML = list.length ? list.map(function (k) {
             return '<li><span class="kt-tier t-' + esc(k.tier) + '">' + esc(TIER_LABEL[k.tier] || k.tier) + '</span>' +
-                '<b>' + esc(k.animal) + '</b><span>' + esc(k.map) + '</span>' +
-                '<span class="kt-meta">' + esc(k.hunter) + ' · ' + new Date(k.at).toLocaleDateString() + '</span>' +
-                (k.uid === uid ? '<button type="button" class="kt-del" data-id="' + esc(k.id) + '" aria-label="Delete this kill">✕</button>' : '') +
+                '<b>' + esc(k.species) + '</b>' +
+                '<span class="kt-meta">' + esc(k.hunter) + (k.date ? ' · ' + esc(String(k.date).split(',')[0]) : '') + '</span>' +
+                (k.mine ? '<button type="button" class="kt-del" data-id="' + esc(k.id) + '" aria-label="Delete this kill">✕</button>' : '') +
                 '</li>';
         }).join('') : '<li>No kills logged yet.</li>';
     }
 
-    function render() { renderAnimals(); renderLog(); }
-
-    function setStatus() {
-        var u = auth && auth.currentUser;
-        $('kt-status').textContent = u
-            ? 'Kills you log are saved for the whole group. You can delete only the ones you logged.'
-            : 'Everyone can see the group\'s kills. Sign in to log your own.';
-        if (u && !$('kt-hunter').value) $('kt-hunter').value = (u.displayName || (u.email || '').split('@')[0] || '').slice(0, 40);
+    function render() {
+        if (!$('kt-list')) return;
+        kills = collectKills();
+        var A = app();
+        $('kt-status').textContent = A && A.currentUser
+            ? 'Kills save to your game progress. Your squad\'s kills show here too.'
+            : 'Sign in to save your kills and see your squad\'s.';
+        renderAnimals(); renderLog();
     }
 
     var CSS = `
@@ -130,7 +117,7 @@
 `;
     var HTML = `
 <section class="kt-card" aria-labelledby="kt-title">
-    <h2 id="kt-title">Group Kill Tracker</h2>
+    <h2 id="kt-title">Squad Kill Tracker</h2>
     <p id="kt-status" class="kt-note" role="status" aria-live="polite">Loading kills…</p>
     <div class="kt-row">
         <label><span class="grind-input-label">Map you're hunting on</span>
@@ -147,8 +134,6 @@
                 <option value="diamond">💎 Diamond</option>
                 <option value="greatone">👑 Great One</option>
             </select></label>
-        <label><span class="grind-input-label">Hunter</span>
-            <input id="kt-hunter" class="grind-input" maxlength="40" required placeholder="Your name"></label>
         <button type="submit" class="log-harvest-btn">Log Kill</button>
     </form>
     <h3 style="margin:18px 0 8px;">Animals on this map</h3>
@@ -171,7 +156,10 @@
     function start() {
         var host = $('cotw-kills-host');
         if (!host) return;
-        if (!host.hasAttribute('data-universal')) return build(host);
+        if (!host.hasAttribute('data-universal')) {
+            host.innerHTML = '<p style="margin:0 0 24px;"><a href="all?game=cotw" style="color:var(--user-theme-accent);font-weight:800;">Open the COTW kill tracker on the game page →</a> (kills save with your game progress there)</p>';
+            return;
+        }
         // Universal page: build and subscribe only once COTW is actually selected
         var sync = function (key) {
             var on = isCotwGame(key);
@@ -184,7 +172,7 @@
 
     var started = false;
     async function build(host) {
-        if (started) return;
+        if (started) return render();
         started = true;
         var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
         host.innerHTML = HTML;
@@ -210,42 +198,27 @@
         };
         render();
 
-        try { await ensureFirebase(); } catch (e) {
-            $('kt-status').textContent = 'Could not reach the kill database.';
-            return;
-        }
-        auth.onAuthStateChanged(function () { setStatus(); renderLog(); });
-        db.ref('site/cotw_kills').on('value', function (snap) {
-            var v = snap.val() || {};
-            kills = Object.keys(v).map(function (id) { var k = v[id]; k.id = id; return k; })
-                .sort(function (a, b) { return b.at - a.at; });
-            render();
-        }, function (e) {
-            $('kt-status').textContent = 'Could not load kills: ' + e.message;
-        });
+        window.addEventListener('ww-state', render);   // fired by Universal.js whenever your save or a friend's changes
 
-        $('kt-form').onsubmit = async function (ev) {
+        $('kt-form').onsubmit = function (ev) {
             ev.preventDefault();
-            var u = auth.currentUser;
-            if (!u) {
+            var A = app();
+            if (!A || !A.currentUser) {
                 if (window.WWAuth) WWAuth.signIn(); else alert('Sign in to log a kill.');
                 return;
             }
-            var hunter = $('kt-hunter').value.trim().slice(0, 40);
-            if (!hunter) return;
-            try {
-                await db.ref('site/cotw_kills').push({
-                    animal: $('kt-animal').value, map: $('kt-map').value, tier: $('kt-tier').value,
-                    hunter: hunter, uid: u.uid, at: firebase.database.ServerValue.TIMESTAMP
-                });
-            } catch (e) { alert('Could not save the kill: ' + e.message); }
+            A.harvestLog.push({
+                id: 'h' + Date.now(), species: $('kt-animal').value, map: $('kt-map').value, tier: $('kt-tier').value,
+                credits: 0, xp: 0, taxidermy: false,
+                gameDay: A.wallet && A.wallet.gameDay, gameTime: A.wallet && A.wallet.gameTime, date: new Date().toLocaleString()
+            });
+            A.applyStateToUI();
+            A.saveProgress();
         };
 
-        $('kt-list').onclick = async function (ev) {
+        $('kt-list').onclick = function (ev) {
             var b = ev.target.closest('.kt-del');
-            if (!b || !confirm('Delete this kill?')) return;
-            try { await db.ref('site/cotw_kills/' + b.dataset.id).remove(); }
-            catch (e) { alert('Could not delete: ' + e.message); }
+            if (b && confirm('Delete this kill?')) app().deleteHarvest(b.dataset.id);
         };
     }
 

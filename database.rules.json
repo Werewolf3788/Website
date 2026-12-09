@@ -217,34 +217,6 @@
             }
           }
         }
-      },
-      "cotw_kills": {
-        ".read": true,
-        "$id": {
-          ".write": "auth != null && ((!data.exists() && newData.child('uid').val() === auth.uid) || (data.exists() && !newData.exists() && data.child('uid').val() === auth.uid))",
-          ".validate": "newData.hasChildren(['animal', 'map', 'tier', 'uid', 'hunter', 'at'])",
-          "animal": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 60"
-          },
-          "map": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80"
-          },
-          "tier": {
-            ".validate": "newData.isString() && newData.val().matches(/^(bronze|silver|gold|diamond|greatone)$/)"
-          },
-          "uid": {
-            ".validate": "newData.val() === auth.uid"
-          },
-          "hunter": {
-            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
-          },
-          "at": {
-            ".validate": "newData.isNumber()"
-          },
-          "$other": {
-            ".validate": false
-          }
-        }
       }
     },
     "platforms": {
