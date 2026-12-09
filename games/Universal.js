@@ -715,8 +715,13 @@ window.appState.saveProgress = function(onlyFields) {
             .collection("game")
             .doc(gameName);
 
-        // mergeFields replaces each written top-level field whole, so old static item text in collectibles is dropped (20k-field cap)
-        docRef.set(payload, { mergeFields: Object.keys(payload) }).then(() => {
+        // Everything deep-merges as before, except collectibles, which is replaced whole so the old
+        // static item text stored there is dropped (Firestore 20k-fields-per-document cap). One atomic batch.
+        const { collectibles, ...rest } = payload;
+        const batch = firestore.batch();
+        batch.set(docRef, rest, { merge: true });
+        if (collectibles !== undefined) batch.set(docRef, { collectibles }, { mergeFields: ['collectibles'] });
+        batch.commit().then(() => {
             this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${this.platform}/game/${gameName}`);
         }).catch(err => {
             console.error("[Firestore Save Error]:", err);
