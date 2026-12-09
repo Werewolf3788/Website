@@ -21,6 +21,7 @@
     TIERS.forEach(function (t) { TIER_LABEL[t[0]] = t[1]; });
 
     var MAP_KEY = 'cotw_kt_map';
+    var SCRIPT_BASE = document.currentScript ? document.currentScript.src : location.href;
     var $ = function (id) { return document.getElementById(id); };
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
@@ -102,9 +103,86 @@
         if (u && !$('kt-hunter').value) $('kt-hunter').value = (u.displayName || (u.email || '').split('@')[0] || '').slice(0, 40);
     }
 
+    var CSS = `
+        /* Map animals + shared kill tracker */
+        .kt-card { background: var(--card-bg, #131d31); border: 1px solid var(--user-theme-border, rgba(255,85,0,0.35)); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+        .kt-card h2 { color: var(--user-theme-accent); margin-bottom: 6px; }
+        .kt-note { color: var(--text-muted, #94a3b8); font-size: 0.85rem; margin-bottom: 14px; }
+        .kt-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end; margin-bottom: 14px; }
+        .kt-animals { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+        .kt-animal { cursor: pointer; text-align: left; color: inherit; font: inherit; background: #0f172a; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px 12px; }
+        .kt-animal.has-kills { border-color: var(--user-theme-accent); }
+        .kt-animal b { display: block; margin-bottom: 6px; }
+        .kt-tiers { display: flex; flex-wrap: wrap; gap: 4px; }
+        .kt-tier { font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #1e293b; color: var(--text-muted, #94a3b8); }
+        .kt-tier.t-bronze { background: #b45309; color: #fff; }
+        .kt-tier.t-silver { background: #64748b; color: #fff; }
+        .kt-tier.t-gold { background: #d97706; color: #fff; }
+        .kt-tier.t-diamond { background: #0ea5e9; color: #fff; }
+        .kt-tier.t-greatone { background: #a855f7; color: #fff; }
+        .kt-log { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+        .kt-log li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 12px; }
+        .kt-log .kt-meta { color: var(--text-muted, #94a3b8); font-size: 0.8rem; margin-left: auto; }
+        .kt-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f87171; border-radius: 6px; min-width: 36px; min-height: 36px; cursor: pointer; }
+        .kt-card .grind-input-label { font-size: 0.8rem; color: #94a3b8; font-weight: 700; margin-bottom: 6px; display: block; }
+        .kt-card .grind-input, .kt-card .grind-select { width: 100%; min-height: 44px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 16px; font-weight: 600; padding: 8px 12px; }
+        .kt-card .log-harvest-btn { min-height: 48px; width: 100%; background: var(--user-theme-accent, #ff5500); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 900; cursor: pointer; }
+`;
+    var HTML = `
+<section class="kt-card" aria-labelledby="kt-title">
+    <h2 id="kt-title">Group Kill Tracker</h2>
+    <p id="kt-status" class="kt-note" role="status" aria-live="polite">Loading kills…</p>
+    <div class="kt-row">
+        <label><span class="grind-input-label">Map you're hunting on</span>
+            <select id="kt-map" class="grind-select"></select></label>
+    </div>
+    <form id="kt-form" class="kt-row">
+        <label><span class="grind-input-label">Animal</span>
+            <select id="kt-animal" class="grind-select" required></select></label>
+        <label><span class="grind-input-label">Trophy</span>
+            <select id="kt-tier" class="grind-select" required>
+                <option value="bronze">🥉 Bronze</option>
+                <option value="silver">🥈 Silver</option>
+                <option value="gold">🥇 Gold</option>
+                <option value="diamond">💎 Diamond</option>
+                <option value="greatone">👑 Great One</option>
+            </select></label>
+        <label><span class="grind-input-label">Hunter</span>
+            <input id="kt-hunter" class="grind-input" maxlength="40" required placeholder="Your name"></label>
+        <button type="submit" class="log-harvest-btn">Log Kill</button>
+    </form>
+    <h3 style="margin:18px 0 8px;">Animals on this map</h3>
+    <p class="kt-note">Tap an animal to pick it in the form above.</p>
+    <div id="kt-animals" class="kt-animals"></div>
+    <h3 style="margin:18px 0 8px;">Kills on this map</h3>
+    <div id="kt-totals" class="kt-tiers" style="margin-bottom:12px;"></div>
+    <ul id="kt-list" class="kt-log"></ul>
+</section>
+`;
+
+    // The universal game page (all.html) shows this only while theHunter: COTW is the selected game.
+    function isCotwGame(key) { return /^(cotw|thehunter|thehuntercotw|npwr13211_00)$/.test(String(key || '').toLowerCase()); }
+    function currentGameKey() {
+        var q = new URLSearchParams(location.search);
+        var root = document.getElementById('app-root');
+        return q.get('game') || q.get('id') || (root && root.getAttribute('data-game')) || '';
+    }
+
+    var started = false;
     async function start() {
+        var host = $('cotw-kills-host');
+        if (!host) return;
+        var universal = host.hasAttribute('data-universal');
+        if (universal) {
+            host.hidden = !isCotwGame(currentGameKey());
+            window.addEventListener('ww-game', function (e) { host.hidden = !isCotwGame(e.detail); });
+        }
+        if (started) return;
+        started = true;
+        var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+        host.innerHTML = HTML;
         try {
-            maps = await fetch('./data/cotw_maps.json').then(function (r) { return r.json(); });
+            maps = await fetch(new URL('data/cotw_maps.json', SCRIPT_BASE)).then(function (r) { return r.json(); });
         } catch (e) {
             $('kt-status').textContent = 'Could not load the map list.';
             return;
