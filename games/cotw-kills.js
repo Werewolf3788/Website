@@ -281,6 +281,9 @@
                 gameDay: A.wallet && A.wallet.gameDay, gameTime: A.wallet && A.wallet.gameTime, date: new Date().toLocaleString()
             });
             A.applyStateToUI();
+            var what = $('kt-animal').value + ($('kt-tier').value ? ' (' + $('kt-tier').value + ')' : '') + ' on ' + $('kt-map').value;
+            $('kt-status').textContent = '✓ Added ' + what + ' to your kill log.';
+            A._saveLabel = 'Logged ' + what;   // the save pop-up reads "✓ Logged … · Saved" (or "Not saved")
             A.saveProgress();
         };
 

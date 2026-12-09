@@ -694,6 +694,7 @@ function slimCollectibles(cols, kept) {
 window.appState.saveKey = function() { return [this.getUserKey(), this.platform, this.getCanonicalGameName()].join('|'); };
 window.appState.saveProgress = function(onlyFields) {
     this._lastLocalSave = Date.now();
+    const label = this._saveLabel; this._saveLabel = null;
     let payload = this.buildPayload();
     const userKey = this.getUserKey();
     const gameName = this.getCanonicalGameName();
@@ -732,10 +733,10 @@ window.appState.saveProgress = function(onlyFields) {
         if (collectibles !== undefined) batch.set(docRef, { collectibles }, { mergeFields: ['collectibles'] });
         batch.commit().then(() => {
             this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${this.platform}/game/${gameName}`);
-            this.flashNotice('✓ Saved', '#22c55e', 1500);
+            this.flashNotice('✓ ' + (label ? label + ' · ' : '') + 'Saved', '#22c55e', label ? 3000 : 1500);
         }).catch(err => {
             console.error("[Firestore Save Error]:", err);
-            this.flashNotice(`⚠ Not saved: ${err.message}. Your last change is NOT stored, refresh and try again.`, '#ef4444', 10000);
+            this.flashNotice(`⚠ ${label ? label + ': ' : ''}Not saved: ${err.message}. Your last change is NOT stored, refresh and try again.`, '#ef4444', 10000);
         });
     }
 };
