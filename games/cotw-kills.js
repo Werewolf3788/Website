@@ -11,6 +11,53 @@
     var TIER_LABEL = {};
     TIERS.forEach(function (t) { TIER_LABEL[t[0]] = t[1]; });
 
+    // Trophies the tracker can count from your logged kills, by trophy id in public/games/cotw.json.
+    // Name, text and goal are read live from that trophy list, and earned/PSN progress from your synced
+    // trophies, so the bars follow the trophy data. map null = any map. unique = count different species.
+    var TROPHY_RULES = {
+        31: { map: null, tier: 'diamond' }, 32: { map: null, tier: 'gold' },
+        43: { map: null, tier: 'silver' }, 44: { map: null, tier: 'bronze' },
+        68: { map: 'Vurhonga Savanna', unique: true }, 75: { map: 'Vurhonga Savanna', unique: true },
+        79: { map: 'Vurhonga Savanna', species: ['Springbok'] },
+        83: { map: 'Parque Fernando', unique: true }, 89: { map: 'Parque Fernando', unique: true },
+        101: { map: 'Yukon Valley Nature Reserve', species: ['Grizzly Bear'] },
+        105: { map: 'Cuatro Colinas Game Reserve', unique: true },
+        106: { map: 'Cuatro Colinas Game Reserve', unique: true, tier: 'diamond', species: ['Beceite Ibex', 'Gredos Ibex', 'Ronda Ibex', 'Southeastern Spanish Ibex'] },
+        117: { map: 'Silver Ridge Peaks', unique: true },
+        118: { map: 'Silver Ridge Peaks', species: ['Merriam Turkey'] },
+        120: { map: 'Silver Ridge Peaks', species: ['Merriam Turkey'], tier: 'diamond' }
+    };
+
+    // Goals for one map, each with live trophy info and your progress: [{id, name, text, need, have, done, rule}]
+    function goalsFor(map, list) {
+        var A = app() || {};
+        var data = (A.gameData && A.gameData.trophies) || [];
+        var mine = Object.values(A.trophies || {});
+        return Object.keys(TROPHY_RULES).map(function (id) {
+            var r = TROPHY_RULES[id];
+            if (r.map && r.map !== map) return null;
+            var t = data.find(function (x) { return String(x.trophyId) === id; });
+            if (!t) return null;
+            var hits = (r.map ? list : kills).filter(function (k) {
+                return (!r.species || r.species.indexOf(k.species) >= 0) && (!r.tier || k.tier === r.tier);
+            });
+            var have = r.unique ? new Set(hits.map(function (k) { return k.species; })).size : hits.length;
+            var need = Math.max(1, +t.goal || 1);
+            var s = mine.find(function (x) { return x && String(x.trophyId) === id; }) || {};
+            if (s.progressTarget) have = Math.max(have, +s.progressValue || 0);   // PSN's own count wins when higher
+            return { id: id, name: t.name, text: t.description, need: need, have: Math.min(have, need), done: !!s.earned || have >= need, rule: r, hits: hits };
+        }).filter(Boolean);
+    }
+
+    // Trophies a kill of this species on this map would still move forward.
+    function goalsForAnimal(goals, species) {
+        return goals.filter(function (g) {
+            if (g.done || !g.rule.map) return false;
+            if (g.rule.species && g.rule.species.indexOf(species) < 0) return false;
+            return !g.rule.unique || !g.hits.some(function (k) { return k.species === species; });
+        });
+    }
+
     var MAP_KEY = 'cotw_kt_map';
     var SCRIPT_BASE = document.currentScript ? document.currentScript.src : location.href;
     var $ = function (id) { return document.getElementById(id); };
@@ -70,17 +117,29 @@
 
     function renderAnimals() {
         var map = $('kt-map').value;
+        var goals = goalsFor(map, kills.filter(function (k) { return k.map === map; }));
         $('kt-animals').innerHTML = animalsFor(map).map(function (a) {
             var mine = kills.filter(function (k) { return k.map === map && k.species === a; });
             return '<button type="button" class="kt-animal' + (mine.length ? ' has-kills' : '') + '" data-animal="' + esc(a) + '"><b>' + esc(a) + (mine.length ? ' · ' + mine.length + (mine.length === 1 ? ' kill' : ' kills') : '') + '</b>' +
+                goalsForAnimal(goals, a).map(function (g) { return '<span class="kt-trophy">🏆 ' + esc(g.name) + ' ' + g.have + '/' + g.need + '</span>'; }).join('') +
                 '<div class="kt-tiers">' + (mine.length ? tierChips(countTiers(mine)) : '<span class="kt-tier">No kills yet</span>') + '</div>' +
                 (squad.length ? '<div class="kt-squad">' + squadLine(function (k) { return k.map === map && k.species === a; }) + '</div>' : '') + '</button>';
         }).join('');
     }
 
+    function renderGoals(goals) {
+        $('kt-goals').innerHTML = goals.map(function (g) {
+            return '<li' + (g.done ? ' class="done"' : '') + '><b>🏆 ' + esc(g.name) + '</b> <span class="kt-meta">' + esc(g.text) + '</span>' +
+                '<progress max="' + g.need + '" value="' + g.have + '"></progress>' +
+                '<span>' + (g.done ? '✅ Earned' : g.have + ' / ' + g.need) + '</span></li>';
+        }).join('');
+        $('kt-goals-wrap').hidden = !goals.length;
+    }
+
     function renderLog() {
         var f = $('kt-map').value;
         var list = kills.filter(function (k) { return k.map === f; });
+        renderGoals(goalsFor(f, list));
         $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Your total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true) +
             (squad.length ? '<div class="kt-squad" style="flex-basis:100%;">Squad on this map: ' + squadLine(function (k) { return k.map === f; }) + '</div>' : '');
         $('kt-list').innerHTML = list.length ? list.map(function (k) {
@@ -114,6 +173,9 @@
         .kt-animal b { display: block; margin-bottom: 6px; }
         .kt-tiers { display: flex; flex-wrap: wrap; gap: 4px; }
         .kt-tier { font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #1e293b; color: var(--text-muted, #94a3b8); }
+        .kt-goals progress { flex: 1 1 160px; height: 12px; accent-color: var(--user-theme-accent, #ff5500); }
+        .kt-trophy { display: block; font-size: 0.72rem; font-weight: 800; color: #fde047; margin: 2px 0 4px; }
+        .kt-goals li.done { border-color: #22c55e; }
         .kt-tier.t-bronze { background: #cd7f32; color: #111; }
         .kt-tier.t-silver { background: #c0c0c0; color: #111; }
         .kt-tier.t-gold { background: #ffd700; color: #111; }
@@ -152,6 +214,10 @@
             </select></label>
         <button type="submit" class="log-harvest-btn">Log Kill</button>
     </form>
+    <div id="kt-goals-wrap" hidden>
+        <h3 style="margin:18px 0 8px;">Trophy progress on this map</h3>
+        <ul id="kt-goals" class="kt-log kt-goals"></ul>
+    </div>
     <h3 style="margin:18px 0 8px;">Animals on this map</h3>
     <p class="kt-note">Tap an animal to pick it in the form above.</p>
     <div id="kt-animals" class="kt-animals"></div>
