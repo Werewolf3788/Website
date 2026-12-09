@@ -715,7 +715,8 @@ window.appState.saveProgress = function(onlyFields) {
             .collection("game")
             .doc(gameName);
 
-        docRef.set(payload, { merge: true }).then(() => {
+        // mergeFields replaces each written top-level field whole, so old static item text in collectibles is dropped (20k-field cap)
+        docRef.set(payload, { mergeFields: Object.keys(payload) }).then(() => {
             this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${this.platform}/game/${gameName}`);
         }).catch(err => {
             console.error("[Firestore Save Error]:", err);
