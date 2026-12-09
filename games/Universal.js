@@ -1669,8 +1669,9 @@ function watchFriendPresence(results, token) {
 }
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function friendBadge(f, extra, notDone) {
-    const first = String(f.name || '').trim().split(/\s+/)[0];
-    return `<span class="fm-chip" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : ' has this'}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.remove()">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓ '}${escapeHtml(first)}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    // Pill tinted with the friend's primary colour; avatar only, name stays in the hover tooltip.
+    const c = f.color || '#64748b';
+    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
     const live = list.filter(f => f.nowPlays && f.nowPlays.length);
@@ -1777,13 +1778,16 @@ function applyFriendMarks() {
             const goal = Number(card.getAttribute('data-goal')) || 0;
             html = list.filter(f => f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
-        } else html = list.filter(f => f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor))).map(f => friendBadge(f, isRibbon ? `×${f.ribbons[id] || 0}` : '')).join('')
-            // Skill cards: friends who have this skill's bonus medal (★).
-            + list.filter(f => f.done.has('bonus:' + id)).map(f => friendBadge(f, '★ medal', true)).join('')
-            // Skills a friend has partly ranked up (e.g. Battery rank 2 of 4).
-            + list.filter(f => !f.done.has(id) && f.rankProg && f.rankProg[id]).map(f => friendBadge(f, `Rank ${f.rankProg[id]}`, true)).join('')
-            // Trophies a friend is part-way through on PlayStation (e.g. 12/50).
-            + list.filter(f => !f.done.has(id) && f.trophyProg && f.trophyProg[id]).map(f => friendBadge(f, f.trophyProg[id], true)).join('');
+        } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id) || (f.trophyProg && f.trophyProg[id]))).map(f => {
+            // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, faded when not yet.
+            const done = f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor));
+            const extras = [];
+            if (done && isRibbon) extras.push(`×${f.ribbons[id] || 0}`);
+            if (f.done.has('bonus:' + id)) extras.push('★ medal');
+            if (!done && f.rankProg && f.rankProg[id]) extras.push(`Rank ${f.rankProg[id]}`);
+            if (!done && f.trophyProg && f.trophyProg[id]) extras.push(f.trophyProg[id]);
+            return friendBadge(f, extras.join(' · '), !done);
+        }).join('');
         let row = card.querySelector(':scope > .friend-marks');
         if (!html) { if (row) row.remove(); return; }
         if (!row) { row = document.createElement('div'); row.className = 'friend-marks'; card.appendChild(row); }
@@ -2188,7 +2192,9 @@ function ensureUniversalStyles() {
         .mark-all-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
         .loc-photo { width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin-top: 4px; display: block; }
         .friend-marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1); width: 100%; }
-        .fm-chip { display: inline-flex; align-items: center; gap: 3px; background: rgba(16,185,129,0.15); border: 1px solid rgba(16,185,129,0.5); border-radius: 999px; padding: 1px 6px 1px 1px; font-size: 0.65rem; color: #a7f3d0; }
+        .fm-chip { display: inline-flex; align-items: center; gap: 3px; border: 2px solid; border-radius: 999px; padding: 1px 6px 1px 1px; font-size: 0.65rem; color: #fff; }
+        .fm-chip.fm-not { opacity: 0.45; padding-right: 1px; }
+        .fm-chip.fm-not:has(i) { opacity: 0.8; padding-right: 6px; }
         .fm-chip img, .fm-chip b { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; background: #065f46; color: #fff; font-size: 0.55rem; }
         .fm-chip i { font-style: normal; font-weight: 700; }
         .squad-all { margin-top: 6px; }
