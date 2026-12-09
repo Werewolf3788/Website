@@ -1656,7 +1656,7 @@ function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w =
 function friendBadge(f, extra, notDone) {
     // Pill tinted with the friend's primary colour; avatar only, name stays in the hover tooltip.
     const c = f.color || '#64748b';
-    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.remove()">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.outerHTML='<b>${friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '')}</b>'">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
     const live = list.filter(f => f.nowPlays && f.nowPlays.length);
@@ -1763,7 +1763,7 @@ function applyFriendMarks() {
             const goal = Number(card.getAttribute('data-goal')) || 0;
             html = list.filter(f => f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
-        } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id))).map(f => {
+        } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id) || (f.trophyProg && f.trophyProg[id]))).map(f => {
             // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, faded when not yet.
             const done = f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor));
             const extras = [];
