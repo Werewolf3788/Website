@@ -114,7 +114,7 @@
         .kt-animal b { display: block; margin-bottom: 6px; }
         .kt-tiers { display: flex; flex-wrap: wrap; gap: 4px; }
         .kt-tier { font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #1e293b; color: var(--text-muted, #94a3b8); }
-        .kt-tier.t-bronze { background: #cd7f32; color: #fff; }
+        .kt-tier.t-bronze { background: #cd7f32; color: #111; }
         .kt-tier.t-silver { background: #c0c0c0; color: #111; }
         .kt-tier.t-gold { background: #ffd700; color: #111; }
         .kt-tier.t-diamond { background: #2563eb; color: #fff; }
