@@ -3972,8 +3972,8 @@
         {
           "id": "layton_lake_missions_doc_10",
           "name": "Doc #10",
-          "location": "Travel to High Lake Swamps Take a picture of a black bear",
-          "guide": "This one is tricky, we need a photo of a live one pretty close up.\n\nObjectives:\n• Travel to High Lake Swamps Take a picture of a black bear"
+          "location": "Travel to High Lake Swamps; Take a picture of a black bear",
+          "guide": "This one is tricky, we need a photo of a live one pretty close up.\n\nObjectives:\n• Travel to High Lake Swamps\n• Take a picture of a black bear"
         },
         {
           "id": "layton_lake_missions_doc_11",
@@ -4020,8 +4020,8 @@
         {
           "id": "layton_lake_missions_doc_18",
           "name": "Doc #18",
-          "location": "Travel to Norden Mines Harvest a blacktail deer downed within 30.00 m with a bow",
-          "guide": "Been to the mines yet? I love that place, I've seen some blacktails there.\n\nObjectives:\n• Travel to Norden Mines Harvest a blacktail deer downed within 30.00 m with a bow"
+          "location": "Travel to Norden Mines; Harvest a blacktail deer downed within 30.00 m with a bow",
+          "guide": "Been to the mines yet? I love that place, I've seen some blacktails there.\n\nObjectives:\n• Travel to Norden Mines\n• Harvest a blacktail deer downed within 30.00 m with a bow"
         },
         {
           "id": "layton_lake_missions_doc_19",
@@ -4161,8 +4161,8 @@
         {
           "id": "layton_lake_missions_conners_10",
           "name": "Conners #10",
-          "location": "Travel to Highton Peaks Harvest a Roosevelt Elk with a bow in Highton Peaks at night",
-          "guide": "That fire could have easily grown and gotten out of hand. Thanks for taking care of it. I've been thinking a little, and if I'd ever start hunting, I'd like to learn to use the bow.\n\nObjectives:\n• Travel to Highton Peaks Harvest a Roosevelt Elk with a bow in Highton Peaks at night"
+          "location": "Travel to Highton Peaks; Harvest a Roosevelt Elk with a bow in Highton Peaks at night",
+          "guide": "That fire could have easily grown and gotten out of hand. Thanks for taking care of it. I've been thinking a little, and if I'd ever start hunting, I'd like to learn to use the bow.\n\nObjectives:\n• Travel to Highton Peaks\n• Harvest a Roosevelt Elk with a bow in Highton Peaks at night"
         }
       ]
     },
@@ -4269,8 +4269,8 @@
         {
           "id": "layton_lake_missions_beatty_05",
           "name": "Beatty #5",
-          "location": "Travel to Highton Peaks Harvest 3 moose",
-          "guide": "Time for the lightning round, my dad once got 3 within the hour!\n\nObjectives:\n• Travel to Highton Peaks Harvest 3 moose"
+          "location": "Travel to Highton Peaks; Harvest 3 moose",
+          "guide": "Time for the lightning round, my dad once got 3 within the hour!\n\nObjectives:\n• Travel to Highton Peaks\n• Harvest 3 moose"
         },
         {
           "id": "layton_lake_missions_beatty_06",
@@ -5270,6 +5270,657 @@
           "name": "Roe Deer Small Shed Antler",
           "location": "Rathenfeldt: -5781, 11118",
           "guide": ""
+        }
+      ]
+    },
+    "hirschfelden_missions_main": {
+      "total_count": 28,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Main Missions (named)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_main_01",
+          "name": "The First Steps",
+          "location": "Locate a track; Shoot an animal; Harvest an animal",
+          "guide": "Welcome to Central Europe! Track down and harvest your first animal!\n\nObjectives:\n• Locate a track\n• Shoot an animal\n• Harvest an animal"
+        },
+        {
+          "id": "hirschfelden_missions_main_02",
+          "name": "Getting the Lay of the Land",
+          "location": "Visit a Lookout Point.",
+          "guide": "If you want to get your bearings, there are lookout points spread out all over the reserve.\n\nObjectives:\n• Visit a Lookout Point."
+        },
+        {
+          "id": "hirschfelden_missions_main_03",
+          "name": "Stocking up",
+          "location": "Visit an Outpost",
+          "guide": "Be sure to stop by one of the outposts. They're essentially base camps\n\nObjectives:\n• Visit an Outpost"
+        },
+        {
+          "id": "hirschfelden_missions_main_04",
+          "name": "Jäger - A Picture for Her Book",
+          "location": "Travel to Rathenfeld; Take a picture of a fallow deer",
+          "guide": "Gerlinde Jäger is writing her second book on fallow deer. At the moment, she is interested in the interactions between fallows and other animals. She has noticed that fallow bucks chasing roe deer away in the are around Rathenfeldt's main outpost. Conni has asked you to investigate the area and take a photo of a fallow deer.\n\nObjectives:\n• Travel to Rathenfeld\n• Take a picture of a fallow deer"
+        },
+        {
+          "id": "hirschfelden_missions_main_05",
+          "name": "Jäger - Saving Sommer's Cornfields",
+          "location": "Travel to Pertershain Cornfields; Harvest 2 fallow deer",
+          "guide": "Conni introduces Königsberg's landowner, Robert Sommer. He likes to have his say when it comes to his land and has a problem with the fallow deer eating all of his farmer's corn. He has been in contact with Gerline about this, but since she is focusing on her book, Conni has requested your help.\n\nObjectives:\n• Travel to Pertershain Cornfields\n• Harvest 2 fallow deer"
+        },
+        {
+          "id": "hirschfelden_missions_main_06",
+          "name": "Jäger - The Deer and the Sea",
+          "location": "Travel to Southeastern Petershain; Take a picture of a fallow deer with Königsberg Lake in the background",
+          "guide": "Gerlinde is still missing some pictures for her book. She needs another picture of a fallow deer. This time with Königsberg Lake in the background.\n\nObjectives:\n• Travel to Southeastern Petershain\n• Take a picture of a fallow deer with Königsberg Lake in the background"
+        },
+        {
+          "id": "hirschfelden_missions_main_07",
+          "name": "Jäger - The Lost Son",
+          "location": "Travel to the cabin at the Rathenfeldt Strawfields; Follow tracks to investigate",
+          "guide": "Gerlinde is a little worried. Erik went out to play this morning and has not come back yet. He usually goes out for a few hours, but comes back when he gets hungry. He was last seen outside one of the cabins in Rathenfeldt. Conni has asked you to search for him if you are in the area.\n\nObjectives:\n• Travel to the cabin at the Rathenfeldt Strawfields\n• Follow tracks to investigate"
+        },
+        {
+          "id": "hirschfelden_missions_main_08",
+          "name": "Jäger - Wrapping up the Book",
+          "location": "Take a photo of Spreeberg Castle; Take a photo of Old Müller; Take a photo from the top of Bohndorf Hill",
+          "guide": "Gerlinde's book is almost finished, but she needs one last favor - three pictures of the most famous landmarks in the reserve.\n\nObjectives:\n• Take a photo of Spreeberg Castle\n• Take a photo of Old Müller\n• Take a photo from the top of Bohndorf Hill"
+        },
+        {
+          "id": "hirschfelden_missions_main_09",
+          "name": "Sommer - Mr. Sommer's Bow",
+          "location": "Travel to Spreeberg; Harvest 1 fox downed with a 60 lb bow",
+          "guide": "Robert Sommer appreciated your help with protecting his cornfields from hungry fallow deer. Sommer hunts recreationally in the area a few times a month with his wealthy friends. Their prey are mostly rabbits, foxes and sometimes roe deer. They particularly love to hunter using bows. Sommer is a real weapon and equipment enthusiast and will be able to give you a lot of advice on those. He has asked you to harvest a fox in Spreeberg using a certain kind of bow.\n\nObjectives:\n• Travel to Spreeberg\n• Harvest 1 fox downed with a 60 lb bow"
+        },
+        {
+          "id": "hirschfelden_missions_main_10",
+          "name": "Sommer - Smell Like a Deer",
+          "location": "Travel to Königsberg; Use the Roe Deer Scent; Harvest 3 roe deer",
+          "guide": "Sommer often gets products to evaluate from different companies around the world. This time, Pinelodge Creek has sent Sommer a new version of their roe deer scent that replicates the smell of deer urine. Sommer has asked for your help in evaluating this new product.\n\nObjectives:\n• Travel to Königsberg\n• Use the Roe Deer Scent\n• Harvest 3 roe deer"
+        },
+        {
+          "id": "hirschfelden_missions_main_11",
+          "name": "Sommer - Controlling the Land",
+          "location": "Harvest a fallow deer in Hirschdorf; Harvest a red deer in Rotwald; Harvest a boar in Hirschfelden; Harvest a bison in Rinderland",
+          "guide": "The farmers are hassling Sommer about their crops getting eaten again or being destroyed by different animals in the reserve. He is offering a good bounty for getting things under control. Sommer has suggested that creating hunting pressure in each of the four affected regions would do the trick.\n\nObjectives:\n• Harvest a fallow deer in Hirschdorf\n• Harvest a red deer in Rotwald\n• Harvest a boar in Hirschfelden\n• Harvest a bison in Rinderland"
+        },
+        {
+          "id": "hirschfelden_missions_main_12",
+          "name": "Sommer - The Fox and the Scope",
+          "location": "Harvest a fox downed from at least 200.00 m away with a scoped .270 rifle",
+          "guide": "Köhler & Gerhardt has contacted Sommer regarding a new scope they are testing. Sommer has received a large amount of samples for him and his hunting friends to evaluate, and he would like your input too. The manufacturer wants feedback on the 270's long-range hunting effectiveness in particular using the scope, so Sommer has asked you to down a fox with the rifle and scope.\n\nObjectives:\n• Harvest a fox downed from at least 200.00 m away with a scoped .270 rifle"
+        },
+        {
+          "id": "hirschfelden_missions_main_13",
+          "name": "Sommer - Sommerfest",
+          "location": "Harvest any animal downed with one of the following weapons:; Scoped Whitlock Model 86 rifle; Rhino 454 revolver; Cacciatore 12G shotgun; Hawk Edge CB-70",
+          "guide": "Each year Robert Sommer, as chairman of the Central Europeean Reserve Organization, nominates the best Weapons and hunting tools of the year at the \"Jagdprodukte des Jahres.\" The time has come for this yearly evaluation and Sommer would like you to participate. Use different weapons that you have gathered during your stay to harvest animals and find a winner.\n\nObjectives:\n• Harvest any animal downed with one of the following weapons:\n• Scoped Whitlock Model 86 rifle\n• Rhino 454 revolver\n• Cacciatore 12G shotgun\n• Hawk Edge CB-70"
+        },
+        {
+          "id": "hirschfelden_missions_main_14",
+          "name": "Bhandari - Investigating the Bison",
+          "location": "Travel to Rinderland Gorge; Find the carcass and retrieve a blood sample",
+          "guide": "Dr. Vinay Bhandari is a member of the European Bison Advisory Organization, whose goal is the reintroduction of bison to Europe. The results have been phenomenal and the population has grown and spread beyond Rinderland. However, troubling side effects have developed from the spread and some of the bisons have become ill. Bhandari has asked for your help with retrieving a sample from a deceased bison to investigate the cause.\n\nObjectives:\n• Travel to Rinderland Gorge\n• Find the carcass and retrieve a blood sample"
+        },
+        {
+          "id": "hirschfelden_missions_main_15",
+          "name": "Bhandari - Stop the Disease",
+          "location": "Travel to the sick bison in Ernsdorf; Harvest 2 bison with brucellosis",
+          "guide": "The sample showed signs of brucellosis, a disease that can cause miscarriages among the bison and is contagious. Sommer, who was already against the bison reintroduction from the start, is concerned about the possible detrimental effects on other wildlife in the reserve. Bhandari has asked for some help in tracking down the diseased animals.\n\nObjectives:\n• Travel to the sick bison in Ernsdorf\n• Harvest 2 bison with brucellosis"
+        },
+        {
+          "id": "hirschfelden_missions_main_16",
+          "name": "Bhandari - Population Control",
+          "location": "Harvest 2 female bison in Rinderland",
+          "guide": "Bhandari suggested that the rapid spread of the brucellosis might be rooted in the equally rapid expansion of the bison population in a small area like Rinderland. This is a sensitive matter. One option would be to deport the sick bison, but seeing as the cause of the outbreak is not yet known, he thought that would not be a safest option. Instead, he suggests thinning out the population to counteract their mating and slow the spread of the disease.\n\nObjectives:\n• Harvest 2 female bison in Rinderland"
+        },
+        {
+          "id": "hirschfelden_missions_main_17",
+          "name": "Bhandari - Clashing With the Deer",
+          "location": "Travel to Jonsdorf; Create hunting pressure in Jonsdorf",
+          "guide": "The bison have been seen clashing with the red deer in Jonsdorf. Bhandari would like to avoid other animals interacting with the bison until the brucellosis situation is under control. Conni suggested you create hunting pressure in the area under concern.\n\nObjectives:\n• Travel to Jonsdorf\n• Create hunting pressure in Jonsdorf"
+        },
+        {
+          "id": "hirschfelden_missions_main_18",
+          "name": "Bhandari - A Last Push",
+          "location": "Travel to Tichenau Lake; Harvest the source carrier bison",
+          "guide": "Bhandari has identified the likely source of the outbreak. Based on urine samples, it seems one of the bulls is harboring the brucella bacteria in its reproductive tracks. He's asked for you to take care of it.\n\nObjectives:\n• Travel to Tichenau Lake\n• Harvest the source carrier bison"
+        },
+        {
+          "id": "hirschfelden_missions_main_19",
+          "name": "Fleischer - A Trophy to Remember",
+          "location": "Travel to Rotwald; Harvest a male red deer and earn a BRONZE score or higher",
+          "guide": "Conni introduces Albertina Fleischer, who volunteered to search for Erik Jäger when he was lost. It reminded, Albertina of a similar episode in her youth when she got lost in the woods as a child. She believes that a red deer saved her life at the time by leading her back home. Albertina has a close friend, who is a taxidermist, and wanted to gift her a stuffed red deer for her birthday. She's requested your help in harvesting a buck.\n\nObjectives:\n• Travel to Rotwald\n• Harvest a male red deer and earn a BRONZE score or higher"
+        },
+        {
+          "id": "hirschfelden_missions_main_20",
+          "name": "Fleischer - Red Deer Canyon",
+          "location": "Travel to Bohndorf Canyon; Find 5 red deer droppings",
+          "guide": "Bhandari has asked Albertina for information on the red deer population to help his cross-species research, but she is away at her taxidermist's at the moment and wonders if you could could cover for her.\n\nObjectives:\n• Travel to Bohndorf Canyon\n• Find 5 red deer droppings"
+        },
+        {
+          "id": "hirschfelden_missions_main_21",
+          "name": "Fleischer - Stuffin’ Them All!",
+          "location": "Harvest a red deer with a GOLD score or higher; Harvest a bison with a GOLD score or higher; Harvest a wild boar with a GOLD score or higher; Harvest a fallow deer with a GOLD score or higher",
+          "guide": "Albertina's friend, the taxidermist Finn, has reached out to the hunters of Hirschfelden with quite a huge task. The Museum of Natural History has lost all of their stuffed animals to a fur beetle infestation. They were left in an unusable state. They are paying well for harvested specimens of each of the four big species.\n\nObjectives:\n• Harvest a red deer with a GOLD score or higher\n• Harvest a bison with a GOLD score or higher\n• Harvest a wild boar with a GOLD score or higher\n• Harvest a fallow deer with a GOLD score or higher"
+        },
+        {
+          "id": "hirschfelden_missions_main_22",
+          "name": "Fleischer - Don’t Ruin the Goods",
+          "location": "Harvest a red deer with a GOLD score or higher downed using a .270 caliber rifle and a hit to the heart",
+          "guide": "Finn, the taxidermist, has contacted Albertina regarding a customer that is looking for a prime red deer buck for his luxurious mansion up in Werzfald. He is paying a hefty sum for a specimen delivered in mint condition. Albertina has asked you to hunt a red deer using the recommended caliber and a shot in its heart.\n\nObjectives:\n• Harvest a red deer with a GOLD score or higher downed using a .270 caliber rifle and a hit to the heart"
+        },
+        {
+          "id": "hirschfelden_missions_main_23",
+          "name": "Fleischer - Returning the Favor",
+          "location": "Travel to Bohndorf Hill; Harvest the fatally wounded red deer",
+          "guide": "Albertina is down with a cold. While she was making herself a cup of tea in her kitchen, she noticed a red deer outside her window. It was standing there, watching her with what looked like somber eyes. Albertina was sure it was trying to tell her something. She noticed then that it was badly wounded on its leg. It didn't look like it would make it out in the wild much longer. Albertina believes she must return a favor to the red deer, and has requested you to end its pain.\n\nObjectives:\n• Travel to Bohndorf Hill\n• Harvest the fatally wounded red deer"
+        },
+        {
+          "id": "hirschfelden_missions_main_24",
+          "name": "Tressler - Wild Boars Raving",
+          "location": "Travel to Müllerwald Strawfields; Create hunting pressure in Müllerwald strawfields; Travel to Ritterstein Strawfields; Create hunting pressure in Ritterstein strawfields",
+          "guide": "Marwin Tressler, owner of Star Hunting Tours, heard of your good work with Bhandari and the bison. Star Hunting Tours caters to clients looking for a boar hunting experience. Tressler wonders if you might help him get on good terms with Robert Sommer, whose farmers have complained about boars ruining their crops. Tressler would like your help in creating hunting pressure on the fields of Ritterstein and Müllerwald.\n\nObjectives:\n• Travel to Müllerwald Strawfields\n• Create hunting pressure in Müllerwald strawfields\n• Travel to Ritterstein Strawfields\n• Create hunting pressure in Ritterstein strawfields"
+        },
+        {
+          "id": "hirschfelden_missions_main_25",
+          "name": "Tressler - A Ton of Meat",
+          "location": "Harvest 10 boars weighing at least 100.00 kg each",
+          "guide": "Tressler's signed a deal with a boar meat wholesaler specializing in burgers called \"Boargermania.\" They want to stock up for the barbecue season early this year and have put in an order for one metric tonne of boar meat, Tressler has asked you to assist. A horde was seen close to the logging area in Müllerwald, and in Ritterstein, but feel free to go anywhere.\n\nObjectives:\n• Harvest 10 boars weighing at least 100.00 kg each"
+        },
+        {
+          "id": "hirschfelden_missions_main_26",
+          "name": "Tressler - Hunting for Gold",
+          "location": "Travel to Ritterstein; Create hunting pressure",
+          "guide": "Tressler and Star Hunting Tours are organizing another boar hunting experience for professional hunters and investors of the business next week. He wants to make sure the event goes off without a hitch by having enough boar in Müllerwald. Creating hunting pressure in Ritterstein to drive the boar east into Müllerwald.\n\nObjectives:\n• Travel to Ritterstein\n• Create hunting pressure"
+        },
+        {
+          "id": "hirschfelden_missions_main_27",
+          "name": "Tressler - Boar Beast Boss",
+          "location": "Travel to Müllerwald Logging Area; Harvest the aggressive boar \"Sausage\"",
+          "guide": "Sommer has been harrassing Tressler again about the boar population. It seems an especially aggressive boar nicknamed Wurst, or \"Sausage,\" by Tressler has been terrorizing kids in Petershain. It's come to the point where the farmers are threatening to strike until the safety of their children can be ensured. Tressler has asked you to hunt down the boar at large.\n\nObjectives:\n• Travel to Müllerwald Logging Area\n• Harvest the aggressive boar \"Sausage\""
+        },
+        {
+          "id": "hirschfelden_missions_main_28",
+          "name": "Tressler - The Radioactive Boars",
+          "location": "Harvest radioactive boars; Tip: The boars always spawn in the center of marked area. It's not likely you will be able to kill all of them but it's not the case. Restart the game, skip some in-game hours and come back, the count will continue.",
+          "guide": "Tressler has received numerous, sudden cancellations of reservations for Star Hunting Tours. It seems news has spread about radioactive boars wandering the reserve, contaminated by pollutants found in the plant life from the Chernobyl fallout. Of course, the meat harvested is unusable and not safe. Tressler has isolated the anomaly to a particular herd of boars, and will compensate you generously for harvesting them and restoring faith in his business.\n\nObjectives:\n• Harvest radioactive boars\n• Tip: The boars always spawn in the center of marked area. It's not likely you will be able to kill all of them but it's not the case. Restart the game, skip some in-game hours and come back, the count will continue."
+        }
+      ]
+    },
+    "hirschfelden_missions_jager": {
+      "total_count": 10,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Side: Gerlinde Jäger (numbered in game)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_jager_01",
+          "name": "Jäger #1",
+          "location": "Travel to Rathenfeld; Find 5 tracks from the same fallow deer",
+          "guide": "Thanks for your help with the picture. Here's a little challenge for you!\n\nObjectives:\n• Travel to Rathenfeld\n• Find 5 tracks from the same fallow deer"
+        },
+        {
+          "id": "hirschfelden_missions_jager_02",
+          "name": "Jäger #2",
+          "location": "ID calls from 2 different fallow deer",
+          "guide": "Could you investigate calls between fallow deer? The mating season has begun.\n\nObjectives:\n• ID calls from 2 different fallow deer"
+        },
+        {
+          "id": "hirschfelden_missions_jager_03",
+          "name": "Jäger #3",
+          "location": "Spot 3 different fallow deer",
+          "guide": "Wow, they are everywhere. Have a look to the east!\n\nObjectives:\n• Spot 3 different fallow deer"
+        },
+        {
+          "id": "hirschfelden_missions_jager_04",
+          "name": "Jäger #4",
+          "location": "Take a picture of a fallow deer within 50.00 m",
+          "guide": "Need a picture of a fallow deer up-close, could you find one?\n\nObjectives:\n• Take a picture of a fallow deer within 50.00 m"
+        },
+        {
+          "id": "hirschfelden_missions_jager_05",
+          "name": "Jäger #5",
+          "location": "Travel to Schonfeldt Windmills; Harvest wildlife downed with a scoped weapon from a hunting stand",
+          "guide": "Thank you so much for your help with Erik! Here's a tip: You get a great view from one of the towers near the windmills\n\nObjectives:\n• Travel to Schonfeldt Windmills\n• Harvest wildlife downed with a scoped weapon from a hunting stand"
+        },
+        {
+          "id": "hirschfelden_missions_jager_06",
+          "name": "Jäger #6",
+          "location": "Harvest 2 fallow deer downed with a .243 caliber rifle and earn a GOLD score or higher.",
+          "guide": "Now let's pick up some speed, get two of those really beautiful ones!\n\nObjectives:\n• Harvest 2 fallow deer downed with a .243 caliber rifle and earn a GOLD score or higher."
+        },
+        {
+          "id": "hirschfelden_missions_jager_07",
+          "name": "Jäger #7",
+          "location": "Travel to Schonfeldt Strawfields; Harvest 2 animals downed from a ground blind in Schonfeldt Strawfields.",
+          "guide": "Have you tried the blinds yet, they are good to use when there's no coverage around. Try one in Schonfeldt!\n\nObjectives:\n• Travel to Schonfeldt Strawfields\n• Harvest 2 animals downed from a ground blind in Schonfeldt Strawfields."
+        },
+        {
+          "id": "hirschfelden_missions_jager_08",
+          "name": "Jäger #8",
+          "location": "Travel to Hirschdorf River.; Harvest 3 fallow deer.",
+          "guide": "I have found a trail along the river, you should be able to find some fallows if you go there now.\n\nObjectives:\n• Travel to Hirschdorf River.\n• Harvest 3 fallow deer."
+        },
+        {
+          "id": "hirschfelden_missions_jager_09",
+          "name": "Jäger #9",
+          "location": "Harvest a fallow deer downed at least 150.00 m away at night with a .270 caliber rifle.",
+          "guide": "Long-range night hunting is some of the most difficult you can try. Are you up for it?\n\nObjectives:\n• Harvest a fallow deer downed at least 150.00 m away at night with a .270 caliber rifle."
+        },
+        {
+          "id": "hirschfelden_missions_jager_10",
+          "name": "Jäger #10",
+          "location": "Travel to Schonfeldt Bunkers.; Harvest the albino fallow deer.",
+          "guide": "The most beautiful deer I have seen in a long time has been sighted at the Schonfeldt bunkers. An albino no less!\n\nObjectives:\n• Travel to Schonfeldt Bunkers.\n• Harvest the albino fallow deer."
+        }
+      ]
+    },
+    "hirschfelden_missions_tressler": {
+      "total_count": 10,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Side: Marwin Tressler (numbered in game)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_tressler_01",
+          "name": "Tressler #1",
+          "location": "Travel to Müllerwald; ID footprints from a boar; Find droppings from a boar",
+          "guide": "Thanks, I hope Sommer is satisfied! Think I saw a few nice boars in the vicinity. Could you check on their health for me?\n\nObjectives:\n• Travel to Müllerwald\n• ID footprints from a boar\n• Find droppings from a boar"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_02",
+          "name": "Tressler #2",
+          "location": "Travel to Ritterstein; Harvest a boar",
+          "guide": "I have seen tracks down in Ritterstein, they look promising. Try to see if you can track one down, then I'll know there, are more!\n\nObjectives:\n• Travel to Ritterstein\n• Harvest a boar"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_03",
+          "name": "Tressler #3",
+          "location": "Travel to Bohndorf Lake; Harvest 3 boars",
+          "guide": "One tonne of fresh meat, how can you top that? My favorite spot is close to Bohndorf Lake, and once I saw a family of boar there, see if you can find them!\n\nObjectives:\n• Travel to Bohndorf Lake\n• Harvest 3 boars"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_04",
+          "name": "Tressler #4",
+          "location": "Harvest a boar at night",
+          "guide": "Try to find a big one! Night hunting is the best!\n\nObjectives:\n• Harvest a boar at night"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_05",
+          "name": "Tressler #5",
+          "location": "Travel to Müllerwald Cornfields; Harvest 2 boars downed from a ground blind",
+          "guide": "It's hard to get them out in the open, try using a blind to hide!\n\nObjectives:\n• Travel to Müllerwald Cornfields\n• Harvest 2 boars downed from a ground blind"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_06",
+          "name": "Tressler #6",
+          "location": "Harvest 2 boars downed with a handgun",
+          "guide": "Try a handgun this time, maybe the .357, .44, or .454, love them all!\n\nObjectives:\n• Harvest 2 boars downed with a handgun"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_07",
+          "name": "Tressler #7",
+          "location": "Travel to Ritterstein Lake; Harvest 2 boars downed within 30.00 m",
+          "guide": "Wurst has finally fallen, wow! Get close to them this time, close enough to look them straight in their eyes.\n\nObjectives:\n• Travel to Ritterstein Lake\n• Harvest 2 boars downed within 30.00 m"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_08",
+          "name": "Tressler #8",
+          "location": "Harvest 3 boars downed with a bow",
+          "guide": "I love using the bow on them. If you're lucky, you can pick off several in a row!\n\nObjectives:\n• Harvest 3 boars downed with a bow"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_09",
+          "name": "Tressler #9",
+          "location": "Travel to Ritterstein; Harvest 2 boars downed with the Hawk Edge CB70 bow at night",
+          "guide": "Keep on using that bow, but this time at night!\n\nObjectives:\n• Travel to Ritterstein\n• Harvest 2 boars downed with the Hawk Edge CB70 bow at night"
+        },
+        {
+          "id": "hirschfelden_missions_tressler_10",
+          "name": "Tressler #10",
+          "location": "Travel to Müllerwald Logging Area; Harvest the huge boar",
+          "guide": "Another one of those really scary looking boars has been sighted close to the logging area!\n\nObjectives:\n• Travel to Müllerwald Logging Area\n• Harvest the huge boar"
+        }
+      ]
+    },
+    "hirschfelden_missions_bhandari": {
+      "total_count": 10,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Side: Vinay Bhandari (numbered in game)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_bhandari_01",
+          "name": "Bhandari #1",
+          "location": "Travel to Rinderland Gorge; Spot a bison",
+          "guide": "My poor bison, I hope we can find the cause of this. Please help me with some more research.\n\nObjectives:\n• Travel to Rinderland Gorge\n• Spot a bison"
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_02",
+          "name": "Bhandari #2",
+          "location": "ID 3 unique types of tracks from 3 different bison",
+          "guide": "We are investigating the population and any additional traces of brucellosis amongst the bison.\n\nObjectives:\n• ID 3 unique types of tracks from 3 different bison"
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_03",
+          "name": "Bhandari #3",
+          "location": "Harvest a female bison at night.",
+          "guide": "We would like to investigate the possibility of sterilizing the female bison. Could be easier to harvest at night.\n\nObjectives:\n• Harvest a female bison at night."
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_04",
+          "name": "Bhandari #4",
+          "location": "Travel to Ernsdorf; Take a picture of 3 different bison in Ernsdorf",
+          "guide": "Continue with the population investigation in Ernsdorf, there are to many bison there!\n\nObjectives:\n• Travel to Ernsdorf\n• Take a picture of 3 different bison in Ernsdorf"
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_05",
+          "name": "Bhandari #5",
+          "location": "Harvest a male bison weighing at least 700.00 kg.",
+          "guide": "No time for more photos pal! We have to take out some of the big potent males.\n\nObjectives:\n• Harvest a male bison weighing at least 700.00 kg."
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_06",
+          "name": "Bhandari #6",
+          "location": "Harvest a bison downed with a bow.",
+          "guide": "The bison scare easily from the sound of guns, try a bow instead!\n\nObjectives:\n• Harvest a bison downed with a bow."
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_07",
+          "name": "Bhandari #7",
+          "location": "Travel to Tichenau.; Harvest 2 sick male bison.",
+          "guide": "Sommerfest this, Sommerfest that. What about the bison!? Two sick males have been sighted in eastern Tichenau.\n\nObjectives:\n• Travel to Tichenau.\n• Harvest 2 sick male bison."
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_08",
+          "name": "Bhandari #8",
+          "location": "Travel to the bridge at Ernsdorf.; Harvest a hurt bison downed with a handgun.",
+          "guide": "You know that bridge in Ernsdorf, we had a traffic accident there the other day. A bison was seen wandering around, it might be hurt.\n\nObjectives:\n• Travel to the bridge at Ernsdorf.\n• Harvest a hurt bison downed with a handgun."
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_09",
+          "name": "Bhandari #9",
+          "location": "Travel to Schonfeldt.; Harvest a bison downed within 30 m.",
+          "guide": "I'd like you to study one up close and report on behavioral patterns.\n\nObjectives:\n• Travel to Schonfeldt.\n• Harvest a bison downed within 30 m."
+        },
+        {
+          "id": "hirschfelden_missions_bhandari_10",
+          "name": "Bhandari #10",
+          "location": "Travel to Ernsdorf Cave.; Harvest the wounded bison at night.",
+          "guide": "Thanks for all your help with the bison this season. One last task: A wounded bison was sighted again, near the cave in Ernsdorf. This one might be aggressive though!\n\nObjectives:\n• Travel to Ernsdorf Cave.\n• Harvest the wounded bison at night."
+        }
+      ]
+    },
+    "hirschfelden_missions_sommer": {
+      "total_count": 10,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Side: Robert Sommer (numbered in game)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_sommer_01",
+          "name": "Sommer #1",
+          "location": "Travel to Spreeberg; ID a call from a roe deer; Find a track from a roe deer; Find droppings from a roe deer",
+          "guide": "You liked the bow I suggested? Check out the roe deer in the area!\n\nObjectives:\n• Travel to Spreeberg\n• ID a call from a roe deer\n• Find a track from a roe deer\n• Find droppings from a roe deer"
+        },
+        {
+          "id": "hirschfelden_missions_sommer_02",
+          "name": "Sommer #2",
+          "location": "Travel to Petershain; Harvest a deer at night",
+          "guide": "Check out the fields of Petershain, you should be able to find a good one there!\n\nObjectives:\n• Travel to Petershain\n• Harvest a deer at night"
+        },
+        {
+          "id": "hirschfelden_missions_sommer_03",
+          "name": "Sommer #3",
+          "location": "Travel to Petershain Lake; Harvest two roe deer",
+          "guide": "Around Petershain Lake, the roe deer have really taken a few bites out of the farmers' crops. Try to do something about it, and soon if you can!.\n\nObjectives:\n• Travel to Petershain Lake\n• Harvest two roe deer"
+        },
+        {
+          "id": "hirschfelden_missions_sommer_04",
+          "name": "Sommer #4",
+          "location": "Harvest a roe deer downed at least 100.00 m away with a .243 caliber rifle.",
+          "guide": "Heard about Erik, good job! Try using a scope and take a roe out from afar!\n\nObjectives:\n• Harvest a roe deer downed at least 100.00 m away with a .243 caliber rifle."
+        },
+        {
+          "id": "hirschfelden_missions_sommer_05",
+          "name": "Sommer #5",
+          "location": "Harvest 4 roe deer",
+          "guide": "Keep on thinning the population out, the farmers are still complaining!\n\nObjectives:\n• Harvest 4 roe deer"
+        },
+        {
+          "id": "hirschfelden_missions_sommer_06",
+          "name": "Sommer #6",
+          "location": "Harvest 2 roe deer weighing at least 25.00 kg each that were downed with a .270 caliber rifle.",
+          "guide": "The big ones are the ones that eat the most crops. Take them out!\n\nObjectives:\n• Harvest 2 roe deer weighing at least 25.00 kg each that were downed with a .270 caliber rifle."
+        },
+        {
+          "id": "hirschfelden_missions_sommer_07",
+          "name": "Sommer #7",
+          "location": "Travel to Spreeberg.; Harvest 3 roe deer downed in Spreeberg.",
+          "guide": "Thanks for your work, but the deer are still sabotaging around Spreeberg, please hunt them down over there!\n\nObjectives:\n• Travel to Spreeberg.\n• Harvest 3 roe deer downed in Spreeberg."
+        },
+        {
+          "id": "hirschfelden_missions_sommer_08",
+          "name": "Sommer #8",
+          "location": "Harvest 2 roe deer weighing at least 25.00 kg each that were downed with a bow.",
+          "guide": "Don't let them hear it coming, use the bow!\n\nObjectives:\n• Harvest 2 roe deer weighing at least 25.00 kg each that were downed with a bow."
+        },
+        {
+          "id": "hirschfelden_missions_sommer_09",
+          "name": "Sommer #9",
+          "location": "Travel to Petershain Cornfields.; Harvest 3 roe deer downed from a ground blind at night.",
+          "guide": "The ground blind is ingenious. I usually can get pretty close to the deer that way. Try one out close to the cornfields!\n\nObjectives:\n• Travel to Petershain Cornfields.\n• Harvest 3 roe deer downed from a ground blind at night."
+        },
+        {
+          "id": "hirschfelden_missions_sommer_10",
+          "name": "Sommer #10",
+          "location": "Travel to the Petershain Turbines.; Spot 3 unique roe deer; Harvest 1 roe deer",
+          "guide": "I'd like an estimate on the amount of deer around the Petershain Turbines, ID a few of them please. You can, of course, hunt a few as well!\n\nObjectives:\n• Travel to the Petershain Turbines.\n• Spot 3 unique roe deer\n• Harvest 1 roe deer"
+        }
+      ]
+    },
+    "hirschfelden_missions_fleischer": {
+      "total_count": 10,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Side: Fleischer (numbered in game)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_fleischer_01",
+          "name": "Fleischer #1",
+          "location": "Travel to Bohndorf Lake.; Harvest a red deer.",
+          "guide": "Thanks so much! I love the area around Bohndorf Lake, try visiting the waterfront there to catch another one!\n\nObjectives:\n• Travel to Bohndorf Lake.\n• Harvest a red deer."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_02",
+          "name": "Fleischer #2",
+          "location": "Travel to Bohndorf Canyon; ID a track from a red deer; Spot a red deer; Identify a call from a red deer",
+          "guide": "Please investigate the red deer's behavior by gathering some info in the area!\n\nObjectives:\n• Travel to Bohndorf Canyon\n• ID a track from a red deer\n• Spot a red deer\n• Identify a call from a red deer"
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_03",
+          "name": "Fleischer #3",
+          "location": "Travel to Bohndorf Hill.; Harvest 2 red deer at night.",
+          "guide": "Could you try to find a really, really nice one please? In the area around where I grew up!\n\nObjectives:\n• Travel to Bohndorf Hill.\n• Harvest 2 red deer at night."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_04",
+          "name": "Fleischer #4",
+          "location": "Travel to Rotwald.; Harvest a red deer weighing at least 120.00 kg.",
+          "guide": "Personally, I'm not a big fan of Robert Sommer. Could you please find a big red deer? 120 kg at least!\n\nObjectives:\n• Travel to Rotwald.\n• Harvest a red deer weighing at least 120.00 kg."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_05",
+          "name": "Fleischer #5",
+          "location": "Travel to Jonsdorf; Harvest a red deer weighing at least 180.00 kg that was downed with a .45-70 caliber rifle",
+          "guide": "And another big one, please! But this time you should visit the area around Jonsdorf.\n\nObjectives:\n• Travel to Jonsdorf\n• Harvest a red deer weighing at least 180.00 kg that was downed with a .45-70 caliber rifle"
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_06",
+          "name": "Fleischer #6",
+          "location": "Harvest a female red deer downed with a vital hit to the heart.",
+          "guide": "The red deer are fantastic animals, show some respect by hitting them straight in the heart! That way they don't suffer.\n\nObjectives:\n• Harvest a female red deer downed with a vital hit to the heart."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_07",
+          "name": "Fleischer #7",
+          "location": "Travel to Jonsdorf.; Harvest 3 red deer downed while prone at night.",
+          "guide": "This time I want you to go all sneaky on them, don't scare them. Make yourself comfortable, and lie down prone.\n\nObjectives:\n• Travel to Jonsdorf.\n• Harvest 3 red deer downed while prone at night."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_08",
+          "name": "Fleischer #8",
+          "location": "Harvest 2 red deer downed from at least 100.00 m away and from a ground blind.",
+          "guide": "I like the blinds. They cover you from the sun and it's just really cozy having your morning coffee in there while waiting.\n\nObjectives:\n• Harvest 2 red deer downed from at least 100.00 m away and from a ground blind."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_09",
+          "name": "Fleischer #9",
+          "location": "Travel to Bohndorf Canyon.; Take a picture of a red deer in close proximity.",
+          "guide": "I haven't been as close to a red since that day when I was lost in the woods, they are truly beautiful up close. You have to see it to believe it!\n\nObjectives:\n• Travel to Bohndorf Canyon.\n• Take a picture of a red deer in close proximity."
+        },
+        {
+          "id": "hirschfelden_missions_fleischer_10",
+          "name": "Fleischer #10",
+          "location": "Travel to Bohndorf Hill.; Harvest a red deer downed with a .454 caliber revolver, and earn a SILVER score or higher.",
+          "guide": "I used to get lost in the hills of Bohndorf a lot. Why don't you go there, it is really beautiful!\n\nObjectives:\n• Travel to Bohndorf Hill.\n• Harvest a red deer downed with a .454 caliber revolver, and earn a SILVER score or higher."
+        }
+      ]
+    },
+    "hirschfelden_missions_holzer": {
+      "total_count": 20,
+      "region": "Hirschfelden Hunting Reserve",
+      "subfolder": "Missions",
+      "title": "Side: Cornelia Holzer (numbered in game)",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "hirschfelden_missions_holzer_01",
+          "name": "Conni #1",
+          "location": "Travel to Königsberg; ID tracks from 4 different species of animals",
+          "guide": "Hi! Want to help me track some animals? I need you to ID different populations in Königsberg. Don't ask why. ;)\n\nObjectives:\n• Travel to Königsberg\n• ID tracks from 4 different species of animals"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_02",
+          "name": "Conni #2",
+          "location": "Travel to Rinderland Gorge; Harvest any animal downed with a shotgun",
+          "guide": "You should try shotgun hunting at Rinderland Gorge. It's a blast! Enjoy the view while there.\n\nObjectives:\n• Travel to Rinderland Gorge\n• Harvest any animal downed with a shotgun"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_03",
+          "name": "Conni #3",
+          "location": "Harvest any animal downed within 20.00 m at night with a shotgun",
+          "guide": "Try night hunting yet? Go for it just place your shot well. You don't want a long retrieve @ night, trust me!\n\nObjectives:\n• Harvest any animal downed within 20.00 m at night with a shotgun"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_04",
+          "name": "Conni #4",
+          "location": "Harvest any animal downed with a handgun",
+          "guide": "Sommer's happy again. How about trying a handgun hunt? It's not easy!\n\nObjectives:\n• Harvest any animal downed with a handgun"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_05",
+          "name": "Conni #5",
+          "location": "Travel to Tichenau; Harvest 2 animals downed with a handgun",
+          "guide": "Time to step it up with the handgun. Double or nothing!\n\nObjectives:\n• Travel to Tichenau\n• Harvest 2 animals downed with a handgun"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_06",
+          "name": "Conni #6",
+          "location": "Travel to Petershain Cornfields; Harvest 3 different species of animals downed with a handgun",
+          "guide": "Your handgun skills are pretty good. Now try it out on some different animals!\n\nObjectives:\n• Travel to Petershain Cornfields\n• Harvest 3 different species of animals downed with a handgun"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_07",
+          "name": "Conni #7",
+          "location": "Travel to Ernsdorf; Harvest 2 deer downed with a bow",
+          "guide": "I could use some help with silent deer harvests in Ernsdorf. Got a bow?\n\nObjectives:\n• Travel to Ernsdorf\n• Harvest 2 deer downed with a bow"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_08",
+          "name": "Conni #8",
+          "location": "Travel to Spreeberg Castle; Harvest a deer downed within 30.00 m at night with a bow",
+          "guide": "Bow hunting @ night is tricky, but less noisy which the locals like. Help me harvest a deer in Spreeberg with it?\n\nObjectives:\n• Travel to Spreeberg Castle\n• Harvest a deer downed within 30.00 m at night with a bow"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_09",
+          "name": "Conni #9",
+          "location": "Harvest 2 different species downed with the Hawk Edge CB-70",
+          "guide": "If you haven't tried the 70 lb bow yet, you really should!\n\nObjectives:\n• Harvest 2 different species downed with the Hawk Edge CB-70"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_10",
+          "name": "Conni #10",
+          "location": "Travel to Petershain Tower Ruin; Harvest a deer downed with a bow and a hit to the heart",
+          "guide": "Why don't you try out our valentine challenge? An arrow to the heart! ;)\n\nObjectives:\n• Travel to Petershain Tower Ruin\n• Harvest a deer downed with a bow and a hit to the heart"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_11",
+          "name": "Conni #11",
+          "location": "Travel to Petershain Lake; ID a call from 2 different foxes",
+          "guide": "Try to ID calls from foxes around Petershain Lake. We've seen a few over there, and I'm trying to get a count on the population.\n\nObjectives:\n• Travel to Petershain Lake\n• ID a call from 2 different foxes"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_12",
+          "name": "Conni #12",
+          "location": "Travel to Ernsdorf; ID tracks from 3 different foxes",
+          "guide": "Let's continue our examination of the fox population!\n\nObjectives:\n• Travel to Ernsdorf\n• ID tracks from 3 different foxes"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_13",
+          "name": "Conni #13",
+          "location": "Travel to Bohndorf; Harvest a fox",
+          "guide": "Ok, looks like the population is in good shape, let's start the hunt!\n\nObjectives:\n• Travel to Bohndorf\n• Harvest a fox"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_14",
+          "name": "Conni #14",
+          "location": "Travel to Schonfeldt Strawfields; Harvest a fox downed from at least 100.00 m away",
+          "guide": "In the fields, you can't get too close to a fox, or they'll see you!\n\nObjectives:\n• Travel to Schonfeldt Strawfields\n• Harvest a fox downed from at least 100.00 m away"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_15",
+          "name": "Conni #15",
+          "location": "Harvest a fox and earn a SILVER score or higher",
+          "guide": "Found a nice fox yet?\n\nObjectives:\n• Harvest a fox and earn a SILVER score or higher"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_16",
+          "name": "Conni #16",
+          "location": "Travel to Hirschfelden; Harvest 3 foxes",
+          "guide": "The foxes seem to be thriving in the north as well!\n\nObjectives:\n• Travel to Hirschfelden\n• Harvest 3 foxes"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_17",
+          "name": "Conni #17",
+          "location": "Harvest a fox downed within 30.00 m",
+          "guide": "Tressler's hunt can begin! By the way, have you seen a fox up close? It's quite rare.\n\nObjectives:\n• Harvest a fox downed within 30.00 m"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_18",
+          "name": "Conni #18",
+          "location": "Harvest a fox downed from at least 75.00 m away with a .357 handgun",
+          "guide": "Since foxes are small animals, this might be a challenge for you. Give it a shot!\n\nObjectives:\n• Harvest a fox downed from at least 75.00 m away with a .357 handgun"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_19",
+          "name": "Conni #19",
+          "location": "Harvest 2 foxes downed with a handgun while prone",
+          "guide": "I bet you haven't tried hunting for foxes on your belly yet.\n\nObjectives:\n• Harvest 2 foxes downed with a handgun while prone"
+        },
+        {
+          "id": "hirschfelden_missions_holzer_20",
+          "name": "Conni #20",
+          "location": "Travel to Spreeberg Lake; Harvest 3 foxes downed from a ground blind",
+          "guide": "The fox population seems to be almost under control, let's do one last push!\n\nObjectives:\n• Travel to Spreeberg Lake\n• Harvest 3 foxes downed from a ground blind"
         }
       ]
     },
