@@ -4020,8 +4020,8 @@
         {
           "id": "layton_lake_missions_doc_18",
           "name": "Doc #18",
-          "location": "Travel to Norden Mines Harvest a blacktail deer downed within 30.00 m with a bow",
-          "guide": "Been to the mines yet? I love that place, I've seen some blacktails there.\n\nObjectives:\n• Travel to Norden Mines Harvest a blacktail deer downed within 30.00 m with a bow"
+          "location": "Travel to Norden Mines; Harvest a blacktail deer downed within 30.00 m with a bow",
+          "guide": "Been to the mines yet? I love that place, I've seen some blacktails there.\n\nObjectives:\n• Travel to Norden Mines\n• Harvest a blacktail deer downed within 30.00 m with a bow"
         },
         {
           "id": "layton_lake_missions_doc_19",
@@ -4161,8 +4161,8 @@
         {
           "id": "layton_lake_missions_conners_10",
           "name": "Conners #10",
-          "location": "Travel to Highton Peaks Harvest a Roosevelt Elk with a bow in Highton Peaks at night",
-          "guide": "That fire could have easily grown and gotten out of hand. Thanks for taking care of it. I've been thinking a little, and if I'd ever start hunting, I'd like to learn to use the bow.\n\nObjectives:\n• Travel to Highton Peaks Harvest a Roosevelt Elk with a bow in Highton Peaks at night"
+          "location": "Travel to Highton Peaks; Harvest a Roosevelt Elk with a bow in Highton Peaks at night",
+          "guide": "That fire could have easily grown and gotten out of hand. Thanks for taking care of it. I've been thinking a little, and if I'd ever start hunting, I'd like to learn to use the bow.\n\nObjectives:\n• Travel to Highton Peaks\n• Harvest a Roosevelt Elk with a bow in Highton Peaks at night"
         }
       ]
     },
@@ -4269,8 +4269,8 @@
         {
           "id": "layton_lake_missions_beatty_05",
           "name": "Beatty #5",
-          "location": "Travel to Highton Peaks Harvest 3 moose",
-          "guide": "Time for the lightning round, my dad once got 3 within the hour!\n\nObjectives:\n• Travel to Highton Peaks Harvest 3 moose"
+          "location": "Travel to Highton Peaks; Harvest 3 moose",
+          "guide": "Time for the lightning round, my dad once got 3 within the hour!\n\nObjectives:\n• Travel to Highton Peaks\n• Harvest 3 moose"
         },
         {
           "id": "layton_lake_missions_beatty_06",
@@ -5397,8 +5397,8 @@
         {
           "id": "hirschfelden_missions_main_20",
           "name": "Fleischer - Red Deer Canyon",
-          "location": "Travel to Bohndorf Canyon Find 5 red deer droppings",
-          "guide": "Bhandari has asked Albertina for information on the red deer population to help his cross-species research, but she is away at her taxidermist's at the moment and wonders if you could could cover for her.\n\nObjectives:\n• Travel to Bohndorf Canyon Find 5 red deer droppings"
+          "location": "Travel to Bohndorf Canyon; Find 5 red deer droppings",
+          "guide": "Bhandari has asked Albertina for information on the red deer population to help his cross-species research, but she is away at her taxidermist's at the moment and wonders if you could could cover for her.\n\nObjectives:\n• Travel to Bohndorf Canyon\n• Find 5 red deer droppings"
         },
         {
           "id": "hirschfelden_missions_main_21",
@@ -5829,8 +5829,8 @@
         {
           "id": "hirschfelden_missions_holzer_05",
           "name": "Conni #5",
-          "location": "Travel to Tichenau Harvest 2 animals downed with a handgun",
-          "guide": "Time to step it up with the handgun. Double or nothing!\n\nObjectives:\n• Travel to Tichenau Harvest 2 animals downed with a handgun"
+          "location": "Travel to Tichenau; Harvest 2 animals downed with a handgun",
+          "guide": "Time to step it up with the handgun. Double or nothing!\n\nObjectives:\n• Travel to Tichenau\n• Harvest 2 animals downed with a handgun"
         },
         {
           "id": "hirschfelden_missions_holzer_06",
@@ -5841,8 +5841,8 @@
         {
           "id": "hirschfelden_missions_holzer_07",
           "name": "Conni #7",
-          "location": "Travel to Ernsdorf Harvest 2 deer downed with a bow",
-          "guide": "I could use some help with silent deer harvests in Ernsdorf. Got a bow?\n\nObjectives:\n• Travel to Ernsdorf Harvest 2 deer downed with a bow"
+          "location": "Travel to Ernsdorf; Harvest 2 deer downed with a bow",
+          "guide": "I could use some help with silent deer harvests in Ernsdorf. Got a bow?\n\nObjectives:\n• Travel to Ernsdorf\n• Harvest 2 deer downed with a bow"
         },
         {
           "id": "hirschfelden_missions_holzer_08",
@@ -5859,26 +5859,26 @@
         {
           "id": "hirschfelden_missions_holzer_10",
           "name": "Conni #10",
-          "location": "Travel to Petershain Tower Ruin Harvest a deer downed with a bow and a hit to the heart",
-          "guide": "Why don't you try out our valentine challenge? An arrow to the heart! ;)\n\nObjectives:\n• Travel to Petershain Tower Ruin Harvest a deer downed with a bow and a hit to the heart"
+          "location": "Travel to Petershain Tower Ruin; Harvest a deer downed with a bow and a hit to the heart",
+          "guide": "Why don't you try out our valentine challenge? An arrow to the heart! ;)\n\nObjectives:\n• Travel to Petershain Tower Ruin\n• Harvest a deer downed with a bow and a hit to the heart"
         },
         {
           "id": "hirschfelden_missions_holzer_11",
           "name": "Conni #11",
-          "location": "Travel to Petershain Lake ID a call from 2 different foxes",
-          "guide": "Try to ID calls from foxes around Petershain Lake. We've seen a few over there, and I'm trying to get a count on the population.\n\nObjectives:\n• Travel to Petershain Lake ID a call from 2 different foxes"
+          "location": "Travel to Petershain Lake; ID a call from 2 different foxes",
+          "guide": "Try to ID calls from foxes around Petershain Lake. We've seen a few over there, and I'm trying to get a count on the population.\n\nObjectives:\n• Travel to Petershain Lake\n• ID a call from 2 different foxes"
         },
         {
           "id": "hirschfelden_missions_holzer_12",
           "name": "Conni #12",
-          "location": "Travel to Ernsdorf ID tracks from 3 different foxes",
-          "guide": "Let's continue our examination of the fox population!\n\nObjectives:\n• Travel to Ernsdorf ID tracks from 3 different foxes"
+          "location": "Travel to Ernsdorf; ID tracks from 3 different foxes",
+          "guide": "Let's continue our examination of the fox population!\n\nObjectives:\n• Travel to Ernsdorf\n• ID tracks from 3 different foxes"
         },
         {
           "id": "hirschfelden_missions_holzer_13",
           "name": "Conni #13",
-          "location": "Travel to Bohndorf Harvest a fox",
-          "guide": "Ok, looks like the population is in good shape, let's start the hunt!\n\nObjectives:\n• Travel to Bohndorf Harvest a fox"
+          "location": "Travel to Bohndorf; Harvest a fox",
+          "guide": "Ok, looks like the population is in good shape, let's start the hunt!\n\nObjectives:\n• Travel to Bohndorf\n• Harvest a fox"
         },
         {
           "id": "hirschfelden_missions_holzer_14",
