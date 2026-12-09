@@ -77,6 +77,17 @@ jobs:
                   pass
               return sync_time
 
+          ALLOWED_GAMES = {
+              "cotw",                  # theHunter: Call of the Wild
+              "sniperelite5",          # Sniper Elite 5
+              "snipereliteresistance", # Sniper Elite: Resistance
+              "snresistance",          # Sniper Elite: Resistance (tracker file)
+              "farcry5",               # Far Cry 5
+              "farcry6",               # Far Cry 6
+              "farcrynewdawn",         # Far Cry New Dawn
+              "wildlands",             # Tom Clancy's Ghost Recon Wildlands
+          }
+
           target_dir = "public/games"
           if not os.path.exists(target_dir):
               print(f"Error: Target directory '{target_dir}' does not exist.")
@@ -99,6 +110,11 @@ jobs:
               game_key = os.path.splitext(filename)[0]
 
               if game_key in ["manifest", "catalog"]:
+                  continue
+
+              # Only these games go to the database for now (Kevin, Dec 9 2026).
+              # Every other file stays in the repo; add its key here to put it back.
+              if game_key not in ALLOWED_GAMES:
                   continue
 
               valid_keys.add(game_key)
