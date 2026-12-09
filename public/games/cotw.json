@@ -11098,5 +11098,57 @@
       }
     ]
   },
-  "collectibles_total": 780
+  "collectibles_total": 780,
+  "guides": [
+    {
+      "id": "layton_late_nights_with_the_dogs",
+      "title": "Layton Lake: \"Late Nights with the Dogs\" (Vualez mission)",
+      "summary": "\"Late Nights with the Dogs\" is tricky for one reason: the game puts a special pack of 2 to 4 coyotes there just for the mission. They stand around in one spot and don't follow the normal drinking schedule, which is why camping the lake doesn't work. Here's what's worked for other players:",
+      "sections": [
+        {
+          "title": "1. Time",
+          "points": [
+            "It has to be night, roughly 7 PM to 5 AM in-game, and the kills have to happen inside the orange mission area on the map. Around 8 PM works well."
+          ]
+        },
+        {
+          "title": "2. Where",
+          "points": [
+            "The coyotes are in a small field between the Leviathan Lake lookout tower and the lake. As you get close, a \"hunting opportunity\" icon pops up on the map, and that's where they are. Stay at least 50 meters away so they don't run."
+          ]
+        },
+        {
+          "title": "3. Easiest spot",
+          "points": [
+            "One player recommends pitching a tent near the lookout tower, then going up the hill to map position 11580, 11251 and looking north or northeast. The coyotes should be standing still there.",
+            "Another option is the small empty cabin between the tower and the lake: lie down at the door, turn off the headlamp, and use the jackrabbit caller while looking toward the icon."
+          ]
+        },
+        {
+          "title": "4. Shoot fast",
+          "points": [
+            "They're easy to scare, so try to drop both quickly from higher ground."
+          ]
+        },
+        {
+          "title": "5. If they run, reset",
+          "points": [
+            "They won't come back on their own, even if you rest or fast travel.",
+            "Quit to the main menu and reload, or load a different reserve and then return to Layton, and the pack respawns.",
+            "If you only got one, reload and the second one should be standing there again."
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "title": "Players on Reddit (r/theHunter)",
+          "url": "https://www.reddit.com/r/theHunter/comments/vwxvp7/vualez_late_nights_with_the_dogs/"
+        },
+        {
+          "title": "Steam guide thread (several players confirmed the reload trick)",
+          "url": "https://steamcommunity.com/app/518790/discussions/9/3830918083258795464/"
+        }
+      ]
+    }
+  ]
 }
