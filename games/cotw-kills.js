@@ -73,7 +73,7 @@
         var map = $('kt-map').value;
         $('kt-animals').innerHTML = animalsFor(map).map(function (a) {
             var mine = kills.filter(function (k) { return k.map === map && k.animal === a; });
-            return '<button type="button" class="kt-animal' + (mine.length ? ' has-kills' : '') + '" data-animal="' + esc(a) + '"><b>' + esc(a) + '</b>' +
+            return '<button type="button" class="kt-animal' + (mine.length ? ' has-kills' : '') + '" data-animal="' + esc(a) + '"><b>' + esc(a) + (mine.length ? ' · ' + mine.length + (mine.length === 1 ? ' kill' : ' kills') : '') + '</b>' +
                 '<div class="kt-tiers">' + (mine.length ? tierChips(countTiers(mine)) : '<span class="kt-tier">No kills yet</span>') + '</div></button>';
         }).join('');
     }
@@ -81,7 +81,7 @@
     function renderLog() {
         var f = $('kt-map').value;
         var list = kills.filter(function (k) { return k.map === f; });
-        $('kt-totals').innerHTML = tierChips(countTiers(list), true);
+        $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true);
         var uid = auth && auth.currentUser ? auth.currentUser.uid : null;
         $('kt-list').innerHTML = list.length ? list.map(function (k) {
             return '<li><span class="kt-tier t-' + esc(k.tier) + '">' + esc(TIER_LABEL[k.tier] || k.tier) + '</span>' +
