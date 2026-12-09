@@ -1765,11 +1765,13 @@ function applyFriendMarks() {
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
         } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id))).map(f => {
             // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, faded when not yet.
-            if (f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor))) return friendBadge(f, isRibbon ? `×${f.ribbons[id] || 0}` : '');
-            if (f.done.has('bonus:' + id)) return friendBadge(f, '★ medal', true);
-            if (f.rankProg && f.rankProg[id]) return friendBadge(f, `Rank ${f.rankProg[id]}`, true);
-            if (f.trophyProg && f.trophyProg[id]) return friendBadge(f, f.trophyProg[id], true);
-            return friendBadge(f, '', true);
+            const done = f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor));
+            const extras = [];
+            if (done && isRibbon) extras.push(`×${f.ribbons[id] || 0}`);
+            if (f.done.has('bonus:' + id)) extras.push('★ medal');
+            if (!done && f.rankProg && f.rankProg[id]) extras.push(`Rank ${f.rankProg[id]}`);
+            if (!done && f.trophyProg && f.trophyProg[id]) extras.push(f.trophyProg[id]);
+            return friendBadge(f, extras.join(' · '), !done);
         }).join('');
         let row = card.querySelector(':scope > .friend-marks');
         if (!html) { if (row) row.remove(); return; }
