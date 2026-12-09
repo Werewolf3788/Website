@@ -1,6 +1,7 @@
 {
   "game": "theHunter: Call of the Wild",
   "gameId": "COTW",
+  "group_collectibles_by_region": true,
   "commId": "NPWR13211_00",
   "platforms": {
     "playstation": {
