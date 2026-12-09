@@ -22,7 +22,7 @@
 
     // Your own kills (from your save) and, separately, each squad member's (from their save).
     // Friends' kills are only ever shown as counts next to yours, never mixed into your list.
-    var squad = [];    // [{name, kills}]
+    var squad = [];    // [{name, avatar, color, kills}]
     function collectKills() {
         var A = app();
         squad = [];
@@ -30,14 +30,19 @@
         (A.friendsProgress || []).forEach(function (f) {
             var log = f && f.save && f.save.harvestLog;
             var list = (Array.isArray(log) ? log : Object.values(log || {})).filter(function (h) { return h && h.map; });
-            if (f && f.hasSave) squad.push({ name: f.name || f.code, kills: list });
+            if (f && f.hasSave) squad.push({ name: f.name || f.code, avatar: f.avatar || '', color: f.color || '', kills: list });
         });
         return (A.harvestLog || []).filter(function (h) { return h && h.map; })
             .slice().sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
     }
 
     function squadLine(fn) {
-        return squad.map(function (f) { return esc(f.name) + ' ' + f.kills.filter(fn).length; }).join(' · ');
+        // Each friend is a pill tinted with their primary color, showing their avatar (name only as a hover tooltip)
+        return squad.map(function (f) {
+            var c = f.color || '#64748b';
+            var face = f.avatar ? '<img src="' + esc(f.avatar) + '" alt="">' : '<span class="kt-pill-init">' + esc(String(f.name).charAt(0).toUpperCase()) + '</span>';
+            return '<span class="kt-pill" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;">' + face + '<b>' + f.kills.filter(fn).length + '</b></span>';
+        }).join('');
     }
 
     function fillSelect(sel, values, keep) {
@@ -69,7 +74,7 @@
             var mine = kills.filter(function (k) { return k.map === map && k.species === a; });
             return '<button type="button" class="kt-animal' + (mine.length ? ' has-kills' : '') + '" data-animal="' + esc(a) + '"><b>' + esc(a) + (mine.length ? ' · ' + mine.length + (mine.length === 1 ? ' kill' : ' kills') : '') + '</b>' +
                 '<div class="kt-tiers">' + (mine.length ? tierChips(countTiers(mine)) : '<span class="kt-tier">No kills yet</span>') + '</div>' +
-                (squad.length ? '<div class="kt-squad">Squad: ' + squadLine(function (k) { return k.map === map && k.species === a; }) + '</div>' : '') + '</button>';
+                (squad.length ? '<div class="kt-squad">' + squadLine(function (k) { return k.map === map && k.species === a; }) + '</div>' : '') + '</button>';
         }).join('');
     }
 
@@ -77,7 +82,7 @@
         var f = $('kt-map').value;
         var list = kills.filter(function (k) { return k.map === f; });
         $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Your total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true) +
-            (squad.length ? '<div class="kt-squad" style="flex-basis:100%;">Squad totals on this map: ' + squadLine(function (k) { return k.map === f; }) + '</div>' : '');
+            (squad.length ? '<div class="kt-squad" style="flex-basis:100%;">Squad on this map: ' + squadLine(function (k) { return k.map === f; }) + '</div>' : '');
         $('kt-list').innerHTML = list.length ? list.map(function (k) {
             return '<li><span class="kt-tier t-' + esc(k.tier) + '">' + esc(TIER_LABEL[k.tier] || k.tier) + '</span>' +
                 '<b>' + esc(k.species) + '</b>' +
@@ -117,7 +122,10 @@
         .kt-log { list-style: none; display: flex; flex-direction: column; gap: 8px; }
         .kt-log li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 12px; }
         .kt-log .kt-meta { color: var(--text-muted, #94a3b8); font-size: 0.8rem; margin-left: auto; }
-        .kt-squad { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted, #94a3b8); }
+        .kt-squad { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted, #94a3b8); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+        .kt-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border: 2px solid; border-radius: 999px; color: #fff; font-size: 0.75rem; }
+        .kt-pill img, .kt-pill-init { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+        .kt-pill-init { display: inline-flex; align-items: center; justify-content: center; background: #1e293b; font-weight: 800; font-size: 0.7rem; }
         .kt-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f87171; border-radius: 6px; min-width: 36px; min-height: 36px; cursor: pointer; }
         .kt-card .grind-input-label { font-size: 0.8rem; color: #94a3b8; font-weight: 700; margin-bottom: 6px; display: block; }
         .kt-card .grind-input, .kt-card .grind-select { width: 100%; min-height: 44px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 16px; font-weight: 600; padding: 8px 12px; }
