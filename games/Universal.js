@@ -284,7 +284,7 @@ window.appState = {
 
     hydrateFromRawJson: function(data) {
         if (!data || typeof data !== 'object') return;
-        this._loadedKey = null; // state is blank again until the save is read back in
+        this._loadedKey = null; this._keptSaved = null; // state is blank again until the save is read back in
         this.gameData = data;
         applyGameBackground(data);
         this.gameTitle = data.game || data.title || "Game Companion";
@@ -563,7 +563,7 @@ window.appState = {
             trophies_percent: this.trophies_percent,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
             ranks: this.ranks,
-            collectibles: slimCollectibles(this.collectibles),
+            collectibles: slimCollectibles(this.collectibles, this._keptSaved),
             stashes: this.stashes,
             roster: this.roster,
             missions: this.missions,
@@ -610,6 +610,14 @@ window.appState = {
         this.trophies_percent = payload.trophies_percent || 0;
 
         if (payload.collectibles) {
+            // Ticks for items the current game data doesn't list are kept as-is, so a save never drops progress.
+            this._keptSaved = {};
+            for (const cKey in payload.collectibles) {
+                Object.entries((payload.collectibles[cKey] && payload.collectibles[cKey].items) || {}).forEach(([id, it]) => {
+                    if (this.collectibles[cKey]?.items?.[id] || !it) return;
+                    (this._keptSaved[cKey] = this._keptSaved[cKey] || {})[id] = { collected: !!it.collected, level: Number(it.level) || 0, bonusEarned: !!it.bonusEarned };
+                });
+            }
             for (const cKey in payload.collectibles) {
                 if (this.collectibles[cKey]?.items && payload.collectibles[cKey]?.items) {
                     for (const itemId in payload.collectibles[cKey].items) {
@@ -670,15 +678,16 @@ window.appState = {
 // Only the player's own progress goes into the save; names/guides/locations come from the game data.
 // Firestore caps a document at 20,000 fields, and writing the static text for every item (895 in COTW)
 // went past it, so the whole save was rejected.
-function slimCollectibles(cols) {
+function slimCollectibles(cols, kept) {
     const out = {};
+    Object.entries(kept || {}).forEach(([k, items]) => { out[k] = { items: Object.assign({}, items) }; });
     Object.entries(cols || {}).forEach(([k, g]) => {
         const items = {};
         Object.entries((g && g.items) || {}).forEach(([id, it]) => {
             // all three always written: the save uses merge, so a value left out would keep its old one
             items[id] = { collected: !!(it && it.collected), level: Number(it && it.level) || 0, bonusEarned: !!(it && it.bonusEarned) };
         });
-        out[k] = { items };
+        out[k] = { items: Object.assign((out[k] && out[k].items) || {}, items) };
     });
     return out;
 }
@@ -792,7 +801,7 @@ window.appState.loadProgress = async function() {
 
     if (firestore) {
         const wantKey = this.saveKey();
-        this._loadedKey = null;
+        this._loadedKey = null; this._keptSaved = null;
         try {
             const docRef = firestore
                 .collection("user")
