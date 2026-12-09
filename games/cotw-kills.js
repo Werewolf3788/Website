@@ -17,22 +17,27 @@
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
 
     var maps = [];     // [{map, animals}]
-    var kills = [];    // [{id, species, map, tier, hunter, mine, date}]
+    var kills = [];    // your own kills: [{id, species, map, tier, date}]
     var app = function () { return window.appState; };
 
-    // Your kills plus every squad member's, from the saves the universal page has loaded
+    // Your own kills (from your save) and, separately, each squad member's (from their save).
+    // Friends' kills are only ever shown as counts next to yours, never mixed into your list.
+    var squad = [];    // [{name, kills}]
     function collectKills() {
-        var A = app(), out = [];
-        if (!A) return out;
-        var mine = (A.currentUser && (A.currentUser.displayName || (A.currentUser.email || '').split('@')[0])) || 'You';
-        (A.harvestLog || []).forEach(function (h) { if (h && h.map) out.push(Object.assign({ hunter: mine, mine: true }, h)); });
+        var A = app();
+        squad = [];
+        if (!A) return [];
         (A.friendsProgress || []).forEach(function (f) {
             var log = f && f.save && f.save.harvestLog;
-            (Array.isArray(log) ? log : Object.values(log || {})).forEach(function (h) {
-                if (h && h.map) out.push(Object.assign({ hunter: f.name || f.code, mine: false }, h));
-            });
+            var list = (Array.isArray(log) ? log : Object.values(log || {})).filter(function (h) { return h && h.map; });
+            if (f && f.hasSave) squad.push({ name: f.name || f.code, kills: list });
         });
-        return out.sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
+        return (A.harvestLog || []).filter(function (h) { return h && h.map; })
+            .slice().sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
+    }
+
+    function squadLine(fn) {
+        return squad.map(function (f) { return esc(f.name) + ' ' + f.kills.filter(fn).length; }).join(' · ');
     }
 
     function fillSelect(sel, values, keep) {
@@ -63,19 +68,21 @@
         $('kt-animals').innerHTML = animalsFor(map).map(function (a) {
             var mine = kills.filter(function (k) { return k.map === map && k.species === a; });
             return '<button type="button" class="kt-animal' + (mine.length ? ' has-kills' : '') + '" data-animal="' + esc(a) + '"><b>' + esc(a) + (mine.length ? ' · ' + mine.length + (mine.length === 1 ? ' kill' : ' kills') : '') + '</b>' +
-                '<div class="kt-tiers">' + (mine.length ? tierChips(countTiers(mine)) : '<span class="kt-tier">No kills yet</span>') + '</div></button>';
+                '<div class="kt-tiers">' + (mine.length ? tierChips(countTiers(mine)) : '<span class="kt-tier">No kills yet</span>') + '</div>' +
+                (squad.length ? '<div class="kt-squad">Squad: ' + squadLine(function (k) { return k.map === map && k.species === a; }) + '</div>' : '') + '</button>';
         }).join('');
     }
 
     function renderLog() {
         var f = $('kt-map').value;
         var list = kills.filter(function (k) { return k.map === f; });
-        $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true);
+        $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Your total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true) +
+            (squad.length ? '<div class="kt-squad" style="flex-basis:100%;">Squad totals on this map: ' + squadLine(function (k) { return k.map === f; }) + '</div>' : '');
         $('kt-list').innerHTML = list.length ? list.map(function (k) {
             return '<li><span class="kt-tier t-' + esc(k.tier) + '">' + esc(TIER_LABEL[k.tier] || k.tier) + '</span>' +
                 '<b>' + esc(k.species) + '</b>' +
-                '<span class="kt-meta">' + esc(k.hunter) + (k.date ? ' · ' + esc(String(k.date).split(',')[0]) : '') + '</span>' +
-                (k.mine ? '<button type="button" class="kt-del" data-id="' + esc(k.id) + '" aria-label="Delete this kill">✕</button>' : '') +
+                '<span class="kt-meta">' + (k.date ? esc(String(k.date).split(',')[0]) : '') + '</span>' +
+                '<button type="button" class="kt-del" data-id="' + esc(k.id) + '" aria-label="Delete this kill">✕</button>' +
                 '</li>';
         }).join('') : '<li>No kills logged yet.</li>';
     }
@@ -85,7 +92,7 @@
         kills = collectKills();
         var A = app();
         $('kt-status').textContent = A && A.currentUser
-            ? 'Kills save to your game progress. Your squad\'s kills show here too.'
+            ? 'Kills save to your own game progress. Squad members only see your counts, and you see theirs.'
             : 'Sign in to save your kills and see your squad\'s.';
         renderAnimals(); renderLog();
     }
@@ -110,6 +117,7 @@
         .kt-log { list-style: none; display: flex; flex-direction: column; gap: 8px; }
         .kt-log li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 12px; }
         .kt-log .kt-meta { color: var(--text-muted, #94a3b8); font-size: 0.8rem; margin-left: auto; }
+        .kt-squad { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted, #94a3b8); }
         .kt-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f87171; border-radius: 6px; min-width: 36px; min-height: 36px; cursor: pointer; }
         .kt-card .grind-input-label { font-size: 0.8rem; color: #94a3b8; font-weight: 700; margin-bottom: 6px; display: block; }
         .kt-card .grind-input, .kt-card .grind-select { width: 100%; min-height: 44px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 16px; font-weight: 600; padding: 8px 12px; }
@@ -117,7 +125,7 @@
 `;
     var HTML = `
 <section class="kt-card" aria-labelledby="kt-title">
-    <h2 id="kt-title">Squad Kill Tracker</h2>
+    <h2 id="kt-title">Kill Tracker</h2>
     <p id="kt-status" class="kt-note" role="status" aria-live="polite">Loading kills…</p>
     <div class="kt-row">
         <label><span class="grind-input-label">Map you're hunting on</span>
@@ -139,7 +147,7 @@
     <h3 style="margin:18px 0 8px;">Animals on this map</h3>
     <p class="kt-note">Tap an animal to pick it in the form above.</p>
     <div id="kt-animals" class="kt-animals"></div>
-    <h3 style="margin:18px 0 8px;">Kills on this map</h3>
+    <h3 style="margin:18px 0 8px;">Your kills on this map</h3>
     <div id="kt-totals" class="kt-tiers" style="margin-bottom:12px;"></div>
     <ul id="kt-list" class="kt-log"></ul>
 </section>
