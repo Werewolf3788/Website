@@ -207,6 +207,10 @@
                 if (window.WWAuth) WWAuth.signIn(); else alert('Sign in to log a kill.');
                 return;
             }
+            if (A._loadedKey !== A.saveKey()) {   // saveProgress refuses to write until your save is read back
+                $('kt-status').textContent = 'Your saved progress is still loading. Try again in a moment.';
+                return;
+            }
             A.harvestLog.push({
                 id: 'h' + Date.now(), species: $('kt-animal').value, map: $('kt-map').value, tier: $('kt-tier').value,
                 credits: 0, xp: 0, taxidermy: false,
