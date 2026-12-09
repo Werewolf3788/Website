@@ -7956,7 +7956,7 @@
       ]
     },
     "goodnight_ranch_hunting_structures": {
-      "total_count": 3,
+      "total_count": 4,
       "region": "Goodnight Ranch (Texas)",
       "items": [
         {
@@ -7979,6 +7979,13 @@
           "region": "Pecos Hills",
           "location": "-3988.373, 8338.210",
           "guide": "Pre-placed ground blind in Pecos Hills, just south and east of the Goodnight Plains border. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_hunting_structures_04",
+          "name": "Hunting stand",
+          "region": "",
+          "location": "-9056.124, 8330.838",
+          "guide": "Pre-placed hunting stand in the far west of the reserve, well west of Goodnight Plains. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
         }
       ]
     }
