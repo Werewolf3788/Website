@@ -7949,7 +7949,7 @@
       ]
     },
     "goodnight_ranch_hunting_structures": {
-      "total_count": 1,
+      "total_count": 2,
       "region": "Goodnight Ranch (Texas)",
       "items": [
         {
@@ -7958,6 +7958,13 @@
           "region": "Goodnight Plains",
           "location": "-4855.017, 8788.549",
           "guide": "Pre-placed hunting stand in Goodnight Plains. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_hunting_structures_02",
+          "name": "Ground blind",
+          "region": "",
+          "location": "-4034.761, 9621.741",
+          "guide": "Pre-placed ground blind just outside the Goodnight Plains border, a short walk from the Kuykendall outpost and lookout. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
         }
       ]
     }
