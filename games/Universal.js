@@ -904,6 +904,7 @@ function loadSteamAchievementNames(st) {
 }
 
 window.appState.applyStateToUI = function() {
+    window.dispatchEvent(new Event('ww-state'));   // lets add-ons like cotw-kills.js re-read your save and your squad's
     // Editable resource counters ("resources" in the game JSON): show the saved amounts.
     document.querySelectorAll('.res-input[data-res]').forEach(el => {
         if (document.activeElement === el) return;
