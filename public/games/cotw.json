@@ -7853,7 +7853,7 @@
       ]
     },
     "goodnight_ranch_outposts": {
-      "total_count": 3,
+      "total_count": 4,
       "region": "Goodnight Ranch (Texas)",
       "items": [
         {
@@ -7876,6 +7876,13 @@
           "region": "Goodnight Plains",
           "location": "-4129.985, 9395.575",
           "guide": "Combined outpost and lookout point (both are discovered at the same spot), on the eastern side of Goodnight Plains near the region border. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
+        },
+        {
+          "id": "goodnight_ranch_outposts_04",
+          "name": "Castillo de Piedra",
+          "region": "Pecos Hills",
+          "location": "-4377.687, 11514.234",
+          "guide": "Outpost in the Pecos Hills region, south of Goodnight Plains. Discover it to unlock it as a fast-travel point. Found in-game and contributed by Kevin (site owner), Dec 8, 2026. Coordinates are the in-game map X, Y."
         }
       ]
     },
