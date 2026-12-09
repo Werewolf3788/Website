@@ -168,15 +168,22 @@
         return q.get('game') || q.get('id') || (root && root.getAttribute('data-game')) || '';
     }
 
-    var started = false;
-    async function start() {
+    function start() {
         var host = $('cotw-kills-host');
         if (!host) return;
-        var universal = host.hasAttribute('data-universal');
-        if (universal) {
-            host.hidden = !isCotwGame(currentGameKey());
-            window.addEventListener('ww-game', function (e) { host.hidden = !isCotwGame(e.detail); });
-        }
+        if (!host.hasAttribute('data-universal')) return build(host);
+        // Universal page: build and subscribe only once COTW is actually selected
+        var sync = function (key) {
+            var on = isCotwGame(key);
+            host.hidden = !on;
+            if (on) build(host);
+        };
+        window.addEventListener('ww-game', function (e) { sync(e.detail); });
+        sync(currentGameKey());
+    }
+
+    var started = false;
+    async function build(host) {
         if (started) return;
         started = true;
         var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
