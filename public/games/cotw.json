@@ -1,6 +1,7 @@
 {
   "game": "theHunter: Call of the Wild",
   "gameId": "COTW",
+  "group_collectibles_by_region": true,
   "commId": "NPWR13211_00",
   "platforms": {
     "playstation": {
@@ -3727,6 +3728,648 @@
           "name": "Whitetail Deer Small Shed Antler In Big mud bit West of the small rocks",
           "location": "Roonachee: 6515, 10574",
           "guide": ""
+        }
+      ]
+    },
+    "layton_lake_missions_main": {
+      "total_count": 28,
+      "region": "Layton Lake District",
+      "subfolder": "Missions",
+      "title": "Main Missions",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "layton_lake_missions_main_01",
+          "name": "The First Steps",
+          "location": "",
+          "guide": "Ah, you made it here in one piece. Welcome to the untamed wild. You're in the Pacific Northwest.\n\nObjectives:\n• Locate a track\n• Shoot an animal\n• Harvest an animal"
+        },
+        {
+          "id": "layton_lake_missions_main_02",
+          "name": "Getting the Lay of the Land",
+          "location": "",
+          "guide": "If you want to get your bearings, there are lookout points spread out all over the reserve.\n\nObjectives:\n• Visit an lookout point"
+        },
+        {
+          "id": "layton_lake_missions_main_03",
+          "name": "Stocking Up",
+          "location": "",
+          "guide": "Be sure to stop by one of the outposts. They're essentially base camps.\n\nObjectives:\n• Visit an outpost"
+        },
+        {
+          "id": "layton_lake_missions_main_04",
+          "name": "Hope - A Visitor",
+          "location": "",
+          "guide": "Richard Hope is a survivalist that lives off the land. He has set up a lot of camps in the area and discovered last night that one of his camps was ransacked. Food was stolen and Hope has asked Doc to track down who is responsible. Doc is out of the area and he has asked you to investigate further.\n\nObjectives:\n• Travel to Hope's Camp\n• Find the tracks at the camp\n• Take photos of tracks\n• Follow tracks to investigate"
+        },
+        {
+          "id": "layton_lake_missions_main_05",
+          "name": "Hope - Investigating Bears",
+          "location": "",
+          "guide": "After having his stores ransacked, Hope is in need of supplies for the winter season. Food is scarce and Hope suspects bears are scaring away the blacktail deer in the region. Doc has suggested you to investigate the possible presence of black bears in Balmont.\n\nObjectives:\n• Travel to Balmont\n• ID Tracks from 3 different bears"
+        },
+        {
+          "id": "layton_lake_missions_main_06",
+          "name": "Hope - A Second Visit",
+          "location": "",
+          "guide": "Hope has had yet another visit- A lot of food was stolen or damaged again. Who could want to harm Hope this way? He has asked for help with hunting some deer for to replenish his food storages.\n\nObjectives:\n• Harvest 3 blacktail deer"
+        },
+        {
+          "id": "layton_lake_missions_main_07",
+          "name": "Hope - Unwelcome Guests",
+          "location": "",
+          "guide": "Your investigation showed evidence of bears in Balmont. This is fairly uncommon, as they are usually found in Layton Lows and seldom stray this far east. Hope is concerned for his safety, he does not want them on his home ground. Doc has asked you to help pressure the migrating Black Bears.\n\nObjectives:\n• Travel to Balmont\n• Harvest two black bears"
+        },
+        {
+          "id": "layton_lake_missions_main_08",
+          "name": "Hope - Sick Papa Bear",
+          "location": "",
+          "guide": "Hikers have reported a sickly looking bear behaving strangely around outposts. It's probably hungry and circling outposts looking for food. Perhaps it's learned that populated locations are easier sources of food than hunting. Doc believes hikers might not have followed protocol when it comes to disposing their leftover food. This creates a dangerous situation for everyone, and you have been asked to locate and deal with the bear in question.\n\nObjectives:\n• Travel to High Lake\n• Harvest the sickly bear"
+        },
+        {
+          "id": "layton_lake_missions_main_09",
+          "name": "Trampfine - A Family Picture",
+          "location": "",
+          "guide": "Trampfine contacted Doc the other day and had questions about your investigation of the black bears. Doc withheld the part about you being a hunter. Now Jonathan thinks you can help him with his own research. He has been trying to capture one of the more famous black bear families in the region, but has had no success. He's currently occupied with his bear droppings collection, so he'll compensate you if you help out.\n\nObjectives:\n• Photograph two black bears."
+        },
+        {
+          "id": "layton_lake_missions_main_10",
+          "name": "Trampfine - For a Few Samples of Poo",
+          "location": "",
+          "guide": "Trampfine has got a problem. Some bears have been migrating to the Late District, where Richard Hope is situated. Trampfine and Hope has a poor relationship, mostly because Jonathan thinks Richard will kill his \"darlings\", the black bears. Jonathan has requested your help with retrieving a few samples of bear droppings missing from his collection.\n\nObjectives:\n• Travel to Balmont\n• Find 3 samples of black bear droppings"
+        },
+        {
+          "id": "layton_lake_missions_main_11",
+          "name": "Trampfine - A picture of Mr. Black",
+          "location": "",
+          "guide": "Trampfine has reached out with another rather specific bear-related task. This time he needs a picture taken. Mr. Black, a big, male Black Bear, has been sighted in Balmont. Trampfine has asked you to take a picture of Mr. Black.\n\nObjectives:\n• Travel to Balmont Lake\n• Take a picture of Mr. Black"
+        },
+        {
+          "id": "layton_lake_missions_main_12",
+          "name": "Trampfine - The Return of Bear Man",
+          "location": "",
+          "guide": "Trampfine has accused Hope of harvesting one of his favorite bears, Rudy. Doc is avoiding taking sides, but he mentioned that Mr. Black has gone missing. Trampfine is worried about the bear's whereabouts, so he wants you to locate and take another picture of Mr. Black.\n\nObjectives:\n• Travel to High Lake Swamps\n• Take a picture of Mr. Black"
+        },
+        {
+          "id": "layton_lake_missions_main_13",
+          "name": "Trampfine - Trampfine Is Lost",
+          "location": "",
+          "guide": "Trampfine has gone missing. Doc fears the worst given Trampfine's infatuation with black bears. A hiker said he spotted him heading towards Mount Kraken a few days ago. No one has heard from Trampfine since. Doc has asked you to investigate.\n\nObjectives:\n• Travel to Kraken Highs\n• Search the area for clues to\n• Follow the tracks found"
+        },
+        {
+          "id": "layton_lake_missions_main_14",
+          "name": "Vualez - Wildlife Control",
+          "location": "",
+          "guide": "The Lake District houses a sizeable coyote population. Generally, coyotes are reclusive animals that avoid human contact, but they can begin to cohabitate in human-populated areas due to the oversupply of food or shelter. There have been multiple sightings of loitering coyotes causing distress in nearby towns. The situation is being handled by the Varmint Wildlife Control and their local operative Fiona Vualez. She is working on thinning out the coyote population and the organization will compensate you for assisting.\n\nObjectives:\n• Travel to Cheelah\n• Use the Predator \"Jackrabbit\" Caller [Optional]\n• Harvest 2 coyotes"
+        },
+        {
+          "id": "layton_lake_missions_main_15",
+          "name": "Vualez - The Big Coyote Tour",
+          "location": "",
+          "guide": "The Wildlife Varmint Control has initiated a reserve-wide effort to tackle the expanding coyote population. The organization secured a contract from the local government to operate in Lake District, and has access to some of the best hunting equipment around. Doc recommends you to follow Fiona's lead and try out her favorite rifle across the reserve for the coyotes.\n\nObjectives:\n• Harvest 1 coyote in Southern Ridge downed with a .270 rifle\n• Harvest 1 coyote in Lake District downed with a .270 rifle\n• Harvest 1 coyote in Layton Lows downed with a .270 rifle\n• Harvest 1 coyote in Highton Peaks downed with a .270 rifle\n• Harvest 1 coyote in Northern Ridge downed with a .270 rifle\n• Harvest a coyote in 2 of the suggested regions with a .270 rifle"
+        },
+        {
+          "id": "layton_lake_missions_main_16",
+          "name": "Vualez - Late Nights with the Dogs",
+          "location": "",
+          "guide": "Fiona has noticed a group of coyotes stopping by Leviathan Lake often for water late at night. She'd like you to clear the area of them. Doc believes it'd be good for the campers too. They could appreciate a full moon without maniacal howling in the background.\n\nObjectives:\n• Travel to Leviathan Lake\n• Harvest 2 coyotes at night around Leviathan Lake"
+        },
+        {
+          "id": "layton_lake_missions_main_17",
+          "name": "Vualez - The Silent Hunt",
+          "location": "",
+          "guide": "Doc has received word from Hope that coyotes have been scaring away whitetail deer in Balmont. Hope requested Fiona's assistance, but unfortunately she's away in a neighboring town seeing to stray coyotes. She recommended you in her place, and suggested using a bow to harvest coyotes so as not to further scare away any whitetail deer.\n\nObjectives:\n• Travel to Balmont\n• Harvest 2 coyotes downed with a bow"
+        },
+        {
+          "id": "layton_lake_missions_main_18",
+          "name": "Vualez - The Werecoyote",
+          "location": "",
+          "guide": "There have been a number of scares lately in the Cheelah region. Trampfine ran to Doc in terror about a large and aggressive coyote that he spotted. Vualez and the Varmint Control would like it downed to restore some confidence in safety for that region.\n\nObjectives:\n• Travel to Cheelah\n• Harvest the large coyote"
+        },
+        {
+          "id": "layton_lake_missions_main_19",
+          "name": "Conners - Lost Writings",
+          "location": "",
+          "guide": "Emily is one of the reserve's fire lookouts, and also a published author. She's working on her third novel now. One of her favorite animals is the Roosevelt elk. She's made detailed notes on their routes and general behavior in the area in her notebook, but recently dropped it somewhere near her cabin while on a hike. A finder's fee awaits the one who can returned her notebook.\n\nObjectives:\n• Travel to Norden Hiking Cabins\n• Locate Conner's tracks\n• Follow the tracks\n• Pick up notebook\n• Leave the notebook at a lookout tower"
+        },
+        {
+          "id": "layton_lake_missions_main_20",
+          "name": "Conners - Capturing the Landscape",
+          "location": "",
+          "guide": "Emily has taken it upon herself to make the lookout towers feel more welcoming to people visiting the area. She also wants them to be a valuable source of information. She was thinking of taking photographs of the reserve's landmarks and posting them on billboards in the towers. Since you proved reliable with her notebook, Emily has asked for your assistance.\n\nObjectives:\n• Take a photo of High Lake Rock Formations\n• Take a photo of Wilipeg Caves\n• Take a photo of the Cheelah Hiking Village"
+        },
+        {
+          "id": "layton_lake_missions_main_21",
+          "name": "Conners - Emily Heart Elk",
+          "location": "",
+          "guide": "Emily is not done decorating the lookout towers yet. She got the idea to hang a Roosevelt elk trophy up in one of the Calburn towers. She doesn't hunt herself, but she spotted a few Roosevelts passing by a hunting stand in Calburn. She asked for your help in harvesting a nice bull for the tower.\n\nObjectives:\n• Travel to Calburn\n• Harvest a Roosevelt elk bull downed from a hunting stand"
+        },
+        {
+          "id": "layton_lake_missions_main_22",
+          "name": "Conners - Putting Out the Fire",
+          "location": "",
+          "guide": "Emily has noticed a smoke pillar nearby High Lake outpost. In her rush to check it out, she tripped and sprained her ankle. Now she needs someone else to act on the situation. Doc does not want to call in a response squad until he's sure it's an emergency. Emily has turned to you for help.\n\nObjectives:\n• Travel to the source of the smoke pillar in High Lake\n• Extinguish the fire"
+        },
+        {
+          "id": "layton_lake_missions_main_23",
+          "name": "Conners - End of Season",
+          "location": "",
+          "guide": "Emily has finished her lookout shift for the season and is leaving the reserve for vacation. She left her notebook for Doc, and passed along an observation about Roosevelt elk in the region. She noticed one beautiful bull that liked to hang around the Layton Canyon lookout tower. The bull would be gone by the time she came down for a closer look, so she has challenged you to harvest it. It was only spotted at night.\n\nObjectives:\n• Travel to Layton Canyon\n• Visit the lookout tower at night\n• Harvest the Roosevelt elk bull"
+        },
+        {
+          "id": "layton_lake_missions_main_24",
+          "name": "Beatty - Waiting It Out",
+          "location": "",
+          "guide": "Paul Beatty is the local tourist guide and hiking expert. He was born in a nearby town and his father is still an active hunter in the area, a local legend of sorts. Off-season, Beatty travels the world but he usually ends up in the Pacific Northwest at least twice a year to work and visit his dad. There’s been a bit of a gossip about his reason for returning to the reserve this season. Paul and his dad are competitive in nature and like to challenge the active hunter in the area in different ways. Their favorite trophy is the moose and you have received their first challenge.\n\nObjectives:\n• Travel to Willipeg\n• Harvest a moose downed from a hunting stand"
+        },
+        {
+          "id": "layton_lake_missions_main_25",
+          "name": "Beatty - To the Rescue",
+          "location": "",
+          "guide": "Paul reached out to Doc with an urgent message about a missing hiker. James Worthington, 36 years old, has not been seen since his hike earlier this morning in Highton Peaks. He was going to meet a friend in Willipeg until several hours passed without a sign of him. His hike most likely began from Chopeeka outpost. Paul and Doc could use some extra help locating him.\n\nObjectives:\n• Travel to the starting point of the tracks in Chopeeka\n• Follow Jame's tracks to investigate"
+        },
+        {
+          "id": "layton_lake_missions_main_26",
+          "name": "Beatty - Hunting Moose",
+          "location": "",
+          "guide": "Paul has gone off to meet with a certain \"someone\". In his place, Beatty's father has offered up a challenge. His favorite hunting spot is in a ground blind near the Highton River. The moose go there to drink often. Paul and his dad try to top each other's trophy scores all the time. They wonder if you can beat the Beatty record.\n\nObjectives:\n• Travel to Highton River\n• Harvest a moose downed from a ground blind"
+        },
+        {
+          "id": "layton_lake_missions_main_27",
+          "name": "Beatty - The Circle Route",
+          "location": "",
+          "guide": "Each year Paul and his father walk the \"circle route\". This hiking path stretches around the Lake District region, allowing every region in the reserve to be covered. While on the circle route, Paul and his dad challenge themselves to harvest \"The Big Five\", one each of the five species you can find in the reserve. They've challenged you to do the same and beat their total scores.\n\nObjectives:\n• Harvest a moose in Highton Peaks\n• Harvest a Roosevelt elk in Northern Ridge\n• Harvest a coyote in Southern Ridge\n• Harvest a bear in Layton Lows\n• Harvest a Blacktail in Lake District"
+        },
+        {
+          "id": "layton_lake_missions_main_28",
+          "name": "Beatty - Playing the Guide",
+          "location": "",
+          "guide": "Paul is done for the season it seems. He's been spending his time with Emily in one of the lookout towers and Doc hears they are planning some kind of big trip together. Doc was contracted by the state office for travel and tourism in the Pacific Northwest. They are looking for photos of hiking trails and vistas to be added to next season's travel guide. Doc has asked for your help.\n\nObjectives:\n• Take a photo from the lookout tower in Chopeeka\n• Take a photo from the lookout tower in Roonachee\n• Take a photo from the lookout tower in Norden"
+        }
+      ]
+    },
+    "layton_lake_missions_doc": {
+      "total_count": 30,
+      "region": "Layton Lake District",
+      "subfolder": "Missions",
+      "title": "Side: Colton \"Doc\" Locke",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "layton_lake_missions_doc_01",
+          "name": "Doc #1",
+          "location": "",
+          "guide": "Keep on investigating the bear population please, for Trampfine's sake!\n\nObjectives:\n• ID droppings from 3 different black bears"
+        },
+        {
+          "id": "layton_lake_missions_doc_02",
+          "name": "Doc #2",
+          "location": "",
+          "guide": "A client would like a bear for its pelt. The fur caught their eye.\n\nObjectives:\n• Travel to Mount Kraken. Harvest a black bear while in Mount Kraken"
+        },
+        {
+          "id": "layton_lake_missions_doc_03",
+          "name": "Doc #3",
+          "location": "",
+          "guide": "The client was happy with the last fur, she wants to know if there are other options.\n\nObjectives:\n• Spot 3 different fur types on black bears"
+        },
+        {
+          "id": "layton_lake_missions_doc_04",
+          "name": "Doc #4",
+          "location": "",
+          "guide": "Some are more aggressive than others, try using a blind!\n\nObjectives:\n• Travel to Hope's Camp in Belmont. Harvest wildlife downed from a ground blind"
+        },
+        {
+          "id": "layton_lake_missions_doc_05",
+          "name": "Doc #5",
+          "location": "",
+          "guide": "Try getting up close, easier to get a good shot.\n\nObjectives:\n• Harvest a black bear that was downed within 40.00 m"
+        },
+        {
+          "id": "layton_lake_missions_doc_06",
+          "name": "Doc #6",
+          "location": "",
+          "guide": "The client is a museum this time, they want 2 nice pieces for their exhibition!\n\nObjectives:\n• Harvest 2 black bears downed with a .270 caliber rifle and earn a Quick Kill Bonus of 100"
+        },
+        {
+          "id": "layton_lake_missions_doc_07",
+          "name": "Doc #7",
+          "location": "",
+          "guide": "That thing with Mr. Black got to me a little. Have you ever gotten real close to a bear?\n\nObjectives:\n• Travel to Roonachee Church\n• Harvest a black bear downed within 50.00 m with a slug"
+        },
+        {
+          "id": "layton_lake_missions_doc_08",
+          "name": "Doc #8",
+          "location": "",
+          "guide": "Turns out we need to do a push to control the population!\n\nObjectives:\n• Harvest 4 black bears"
+        },
+        {
+          "id": "layton_lake_missions_doc_09",
+          "name": "Doc #9",
+          "location": "",
+          "guide": "Now try the bow on a big one in Mount Kraken!\n\nObjectives:\n• Travel to Mount Kraken\n• Harvest a black bear that was downed with a bow at night"
+        },
+        {
+          "id": "layton_lake_missions_doc_10",
+          "name": "Doc #10",
+          "location": "",
+          "guide": "This one is tricky, we need a photo of a live one pretty close up.\n\nObjectives:\n• Travel to High Lake Swamps Take a picture of a black bear"
+        },
+        {
+          "id": "layton_lake_missions_doc_11",
+          "name": "Doc #11",
+          "location": "",
+          "guide": "Now when you've warmed up a little, why don't you investigate some more animals in the area?\n\nObjectives:\n• Travel to Lake District. ID footprints from 4 different animals."
+        },
+        {
+          "id": "layton_lake_missions_doc_12",
+          "name": "Doc #12",
+          "location": "",
+          "guide": "My favorite weapon and place to hunt, try it out yourself.\n\nObjectives:\n• Travel to Roonachee Highs. Harvest an animal downed with a 45-70 caliber rifle."
+        },
+        {
+          "id": "layton_lake_missions_doc_13",
+          "name": "Doc #13",
+          "location": "",
+          "guide": "Get close and look the animal in the eye before you pull the trigger.\n\nObjectives:\n• Harvest an animal downed within 30.00 m with any shotgun"
+        },
+        {
+          "id": "layton_lake_missions_doc_14",
+          "name": "Doc #14",
+          "location": "",
+          "guide": "I've never understood cameras myself but hey, you can do it! Just lie down, relax, focus, and shoot!\n\nObjectives:\n• Take a picture of an animal while prone"
+        },
+        {
+          "id": "layton_lake_missions_doc_15",
+          "name": "Doc #15",
+          "location": "",
+          "guide": "The handgun is always good to have, have ya tried it at night?\n\nObjectives:\n• Travel to Southern Ridge. Harvest 2 animals downed with a handgun at night"
+        },
+        {
+          "id": "layton_lake_missions_doc_16",
+          "name": "Doc #16",
+          "location": "",
+          "guide": "If you use the handgun, you have to remember to get real close.\n\nObjectives:\n• Travel to Lake District\n• Harvest 3 different species downed within 30.00 m with a handgun"
+        },
+        {
+          "id": "layton_lake_missions_doc_17",
+          "name": "Doc #17",
+          "location": "",
+          "guide": "I sometimes sleep in a blind and when I wake up they're all there, it's perfect!\n\nObjectives:\n• Harvest a Roosevelt elk downed from a ground blind"
+        },
+        {
+          "id": "layton_lake_missions_doc_18",
+          "name": "Doc #18",
+          "location": "",
+          "guide": "Been to the mines yet? I love that place, I've seen some blacktails there.\n\nObjectives:\n• Travel to Norden Mines Harvest a blacktail deer downed within 30.00 m with a bow"
+        },
+        {
+          "id": "layton_lake_missions_doc_19",
+          "name": "Doc #19",
+          "location": "",
+          "guide": "If you see a coyote, you can be pretty sure there's more where that came from. They stay together. See for yourself!\n\nObjectives:\n• Harvest a male and female coyote downed with a bow"
+        },
+        {
+          "id": "layton_lake_missions_doc_20",
+          "name": "Doc #20",
+          "location": "",
+          "guide": "Those rusty old bridges in Balmont can be used to position yourself well for a shot.\n\nObjectives:\n• Travel to the train bridge at Balmont Railroad\n• Harvest a moose downed with a bow and a hit to the heart"
+        },
+        {
+          "id": "layton_lake_missions_doc_21",
+          "name": "Doc #21",
+          "location": "",
+          "guide": "Why don't you try hunting down a whitetail or a blacktail, go for a clean hit in the dark!\n\nObjectives:\n• Travel to Lake Cheelah\n• Harvest a whitetail deer or a blacktail deer at night"
+        },
+        {
+          "id": "layton_lake_missions_doc_22",
+          "name": "Doc #22",
+          "location": "",
+          "guide": "I'd like to see your shooting skills now, show me you can steady that aim.\n\nObjectives:\n• Travel to Balmont Lake\n• Harvest an animal downed from at least 75.00 m away in Balmont Lake"
+        },
+        {
+          "id": "layton_lake_missions_doc_23",
+          "name": "Doc #23",
+          "location": "",
+          "guide": "This area is famous for those fine, mature bucks, see if you can find one.\n\nObjectives:\n• Harvest a male whitetail deer and earn a Quick Kill Bonus of 100"
+        },
+        {
+          "id": "layton_lake_missions_doc_24",
+          "name": "Doc #24",
+          "location": "",
+          "guide": "Got a meat export client that is in need of a large amount of deer, and quick!\n\nObjectives:\n• Harvest 2 whitetail deer weighing at least 70.00 kg each"
+        },
+        {
+          "id": "layton_lake_missions_doc_25",
+          "name": "Doc #25",
+          "location": "",
+          "guide": "Let's give you a challenge now... 150 meters!\n\nObjectives:\n• Harvest a whitetail deer downed from at least 150.00 m away"
+        },
+        {
+          "id": "layton_lake_missions_doc_26",
+          "name": "Doc #26",
+          "location": "",
+          "guide": "Let's get close now!\n\nObjectives:\n• Travel to South Lake\n• Harvest a whitetail deer downed within 30.00 m"
+        },
+        {
+          "id": "layton_lake_missions_doc_27",
+          "name": "Doc #27",
+          "location": "",
+          "guide": "The 6-year-olds are the nicest ones, they are usually worth a high value. Use the dark to your advantage!\n\nObjectives:\n• Harvest a whitetail deer at night and earn a Quick Kill Bonus of 100"
+        },
+        {
+          "id": "layton_lake_missions_doc_28",
+          "name": "Doc #28",
+          "location": "",
+          "guide": "If you track a male whitetail, you can be pretty sure you'll end up finding their female match, too.\n\nObjectives:\n• Harvest a male and female whitetail deer downed with a bow"
+        },
+        {
+          "id": "layton_lake_missions_doc_29",
+          "name": "Doc #29",
+          "location": "",
+          "guide": "Time to estimate the state of the deer population!\n\nObjectives:\n• Travel to Layton Lake Shore\n• Find footprints from 4 different whitetail deer"
+        },
+        {
+          "id": "layton_lake_missions_doc_30",
+          "name": "Doc #30",
+          "location": "",
+          "guide": "The population is still too high in this region. Keep it up and stick to the stands this time!\n\nObjectives:\n• Travel to High Lake\n• Harvest 2 animals downed from a hunting stand"
+        }
+      ]
+    },
+    "layton_lake_missions_conners": {
+      "total_count": 10,
+      "region": "Layton Lake District",
+      "subfolder": "Missions",
+      "title": "Side: Emily Conners",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "layton_lake_missions_conners_01",
+          "name": "Conners #1",
+          "location": "",
+          "guide": "I got my notebook back. Thanks! I was writing when I saw this group of beauties close to the tower, see if you can study their behavior!\n\nObjectives:\n• ID a track from a Roosevelt elk\n• ID a call from Roosevelt elk\n• Spot a Roosevelt elk"
+        },
+        {
+          "id": "layton_lake_missions_conners_02",
+          "name": "Conners #2",
+          "location": "",
+          "guide": "There seems to be a few of them in Norden, might be worth checking them out?\n\nObjectives:\n• Travel to Norden\n• Take pictures of 2 different Roosevelt elk"
+        },
+        {
+          "id": "layton_lake_missions_conners_03",
+          "name": "Conners #3",
+          "location": "",
+          "guide": "You know, I could never hunt myself but someone once said that the shotgun sure packs a punch. I'll stay away from that!\n\nObjectives:\n• Harvest a male Roosevelt elk downed with any shotgun"
+        },
+        {
+          "id": "layton_lake_missions_conners_04",
+          "name": "Conners #4",
+          "location": "",
+          "guide": "Heard you helped Paul out with a lost person! Nice going. Here's a hint for you: The Roosevelt elk scare easily, so make sure to keep your distance!\n\nObjectives:\n• Travel to Calburn\n• Harvest a male Roosevelt elk downed from at least 125.00 m away"
+        },
+        {
+          "id": "layton_lake_missions_conners_05",
+          "name": "Conners #5",
+          "location": "",
+          "guide": "Their awareness also makes it extra challenging to get close!\n\nObjectives:\n• Harvest a male Roosevelt elk downed within 40.00 m and earn a Quick Kill Bonus of 50 or higher"
+        },
+        {
+          "id": "layton_lake_missions_conners_06",
+          "name": "Conners #6",
+          "location": "",
+          "guide": "People say it's hard to see the difference between whitetail and blacktail antlers, and that's true! But the Roosevelt's antlers. I'd say that Roosevelt ones are the best!\n\nObjectives:\n• Travel to Norden Mines\n• Harvest a male Roosevelt elk downed in Norden Mines and earn a SILVER Game Score or higher"
+        },
+        {
+          "id": "layton_lake_missions_conners_07",
+          "name": "Conners #7",
+          "location": "",
+          "guide": "Sometimes I think that Calburn has more Roosevelts than Norden. But I'm not sure.\n\nObjectives:\n• Travel to Calburn Canyon\n• Harvest 2 Roosevelt elk downed from a hunting stand"
+        },
+        {
+          "id": "layton_lake_missions_conners_08",
+          "name": "Conners #8",
+          "location": "",
+          "guide": "Sometimes the interactions between Roosevelt elk and whitetails can be really interesting. If you're lucky, you might catch a glimpse of them together while waiting in a blind!\n\nObjectives:\n• Travel to South Lake\n• Harvest 3 Roosevelt elk downed from a ground blind"
+        },
+        {
+          "id": "layton_lake_missions_conners_09",
+          "name": "Conners #9",
+          "location": "",
+          "guide": "I'm on bed rest now with this sprained ankle. Sometimes I see them coming in a long row from the tower. I guess you'd like that\n\nObjectives:\n• Harvest 3 Roosevelt elk"
+        },
+        {
+          "id": "layton_lake_missions_conners_10",
+          "name": "Conners #10",
+          "location": "",
+          "guide": "That fire could have easily grown and gotten out of hand. Thanks for taking care of it. I've been thinking a little, and if I'd ever start hunting, I'd like to learn to use the bow.\n\nObjectives:\n• Travel to Highton Peaks Harvest a Roosevelt Elk with a bow in Highton Peaks at night"
+        }
+      ]
+    },
+    "layton_lake_missions_vualez": {
+      "total_count": 10,
+      "region": "Layton Lake District",
+      "subfolder": "Missions",
+      "title": "Side: Fiona Vualez",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "layton_lake_missions_vualez_01",
+          "name": "Vualez #1",
+          "location": "",
+          "guide": "Thanks for the help with the coyotes! As you know they are coming from the east and spreading fast, investigate please.\n\nObjectives:\n• Travel to Mount Leviathan\n• Spot 2 different coyotes"
+        },
+        {
+          "id": "layton_lake_missions_vualez_02",
+          "name": "Vualez #2",
+          "location": "",
+          "guide": "Yes, they are indeed spreading fast, take a few out please!\n\nObjectives:\n• Harvest 2 coyotes downed with a rifle"
+        },
+        {
+          "id": "layton_lake_missions_vualez_03",
+          "name": "Vualez #3",
+          "location": "",
+          "guide": "I'd like to investigate the coyotes' communications during this season, please track and listen to them!\n\nObjectives:\n• ID footprints from a coyote\n• ID a call from a coyote\n• Spot a coyote"
+        },
+        {
+          "id": "layton_lake_missions_vualez_04",
+          "name": "Vualez #4",
+          "location": "",
+          "guide": "The best way to hunt a coyote is one shot with the right weapon.\n\nObjectives:\n• Travel to Cheelah Lake\n• Harvest a coyote and earn an Integrity Bonus of 100"
+        },
+        {
+          "id": "layton_lake_missions_vualez_05",
+          "name": "Vualez #5",
+          "location": "",
+          "guide": "See if you can lure them closer using a caller, it usually works pretty well with coyotes.\n\nObjectives:\n• Travel to Cheelah Hiking Village\n• Use the Predator \"Jackrabbit\" Caller\n• Harvest 2 coyotes"
+        },
+        {
+          "id": "layton_lake_missions_vualez_06",
+          "name": "Vualez #6",
+          "location": "",
+          "guide": "Sometimes we have to stay ahead and take measures against population increases. For example, the mating season starts soon!\n\nObjectives:\n• Harvest 2 coyotes with a .357 magnum revolver"
+        },
+        {
+          "id": "layton_lake_missions_vualez_07",
+          "name": "Vualez #7",
+          "location": "",
+          "guide": "It's always best to hit the animal where it kills, as painlessly as possible.\n\nObjectives:\n• Havest 2 coyotes downed a hit to the heart"
+        },
+        {
+          "id": "layton_lake_missions_vualez_08",
+          "name": "Vualez #8",
+          "location": "",
+          "guide": "Time to go for a spree with the bow!\n\nObjectives:\n• Harvest 4 coyotes downed with a 60 lb bow"
+        },
+        {
+          "id": "layton_lake_missions_vualez_09",
+          "name": "Vualez #9",
+          "location": "",
+          "guide": "Sorry to hear about your bear problem. Anyways, the handgun can be good to have as a backup!\n\nObjectives:\n• Travel to Layton Lake Shore\n• Harvest a coyote downed with a handgun and a hit to the heart at night"
+        },
+        {
+          "id": "layton_lake_missions_vualez_10",
+          "name": "Vualez #10",
+          "location": "",
+          "guide": "Time to get close, this is just to challenge your sneaking skills!\n\nObjectives:\n• Travel to Lake Leviathan\n• Harvest a coyote downed within 30.00 m with a bow"
+        }
+      ]
+    },
+    "layton_lake_missions_beatty": {
+      "total_count": 10,
+      "region": "Layton Lake District",
+      "subfolder": "Missions",
+      "title": "Side: Paul Beatty",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "layton_lake_missions_beatty_01",
+          "name": "Beatty #1",
+          "location": "",
+          "guide": "You got some skills man! Time to track some moose. They like swampy areas.\n\nObjectives:\n• ID footprints from a moose\n• Spot a moose"
+        },
+        {
+          "id": "layton_lake_missions_beatty_02",
+          "name": "Beatty #2",
+          "location": "",
+          "guide": "Investigate their mating calls, I hear them a lot when guiding the tourists around. They actually answer calls!\n\nObjectives:\n• Identify a male and female moose call"
+        },
+        {
+          "id": "layton_lake_missions_beatty_03",
+          "name": "Beatty #3",
+          "location": "",
+          "guide": "Don't like the disappearance of Trampfine at all. Anyways, my mama always said the meat from female moose tasted better. I'm not sure this is true. What do you think?\n\nObjectives:\n• Travel to Willipeg\n• Harvest 2 female moose"
+        },
+        {
+          "id": "layton_lake_missions_beatty_04",
+          "name": "Beatty #4",
+          "location": "",
+          "guide": "Let's test your photography skills. I'm looking for a beauty of a rack.\n\nObjectives:\n• Take a picture of a moose with a trophy rating of 147 or greater"
+        },
+        {
+          "id": "layton_lake_missions_beatty_05",
+          "name": "Beatty #5",
+          "location": "",
+          "guide": "Time for the lightning round, my dad once got 3 within the hour!\n\nObjectives:\n• Travel to Highton Peaks Harvest 3 moose"
+        },
+        {
+          "id": "layton_lake_missions_beatty_06",
+          "name": "Beatty #6",
+          "location": "",
+          "guide": "The moose is majestic compared to the deer in this area, have you seen it up close?\n\nObjectives:\n• Harvest a moose downed within 45.00 m with a .270 caliber rifle"
+        },
+        {
+          "id": "layton_lake_missions_beatty_07",
+          "name": "Beatty #7",
+          "location": "",
+          "guide": "And some of these beauties can get really big, over a half tonne,\n\nObjectives:\n• Travel to Chopeeka\n• Harvest a moose weighing at least 520.00 kg"
+        },
+        {
+          "id": "layton_lake_missions_beatty_08",
+          "name": "Beatty #8",
+          "location": "",
+          "guide": "If I'm hiking in this area, I sometimes use the blinds as cover from the wind!\n\nObjectives:\n• Harvest a moose downed from a ground blind at night"
+        },
+        {
+          "id": "layton_lake_missions_beatty_09",
+          "name": "Beatty #9",
+          "location": "",
+          "guide": "Sometimes the .44 mag is the only weapon I carry around.\n\nObjectives:\n• Harvest 2 female moose downed with a scoped .44 mag. revolver"
+        },
+        {
+          "id": "layton_lake_missions_beatty_10",
+          "name": "Beatty #10",
+          "location": "",
+          "guide": "The Big 5 huh! Nice one! I've never used the bow but my dad always rants about how I should try it out. You?\n\nObjectives:\n• Travel to Willipeg Caves\n• Harvest a moose downed within 30.00 m with a bow"
+        }
+      ]
+    },
+    "layton_lake_missions_hope": {
+      "total_count": 10,
+      "region": "Layton Lake District",
+      "subfolder": "Missions",
+      "title": "Side: Richard Hope",
+      "credit": "Mission list from the theHunter: Call of the Wild Wiki (thehuntercotw.fandom.com), CC-BY-SA.",
+      "items": [
+        {
+          "id": "layton_lake_missions_hope_01",
+          "name": "Hope #1",
+          "location": "",
+          "guide": "Heard from Doc you helped out at the camp, thanks. Can you help me some more?\n\nObjectives:\n• Travel to Balmont\n• Find 3 footprints from 3 different blacktail deer"
+        },
+        {
+          "id": "layton_lake_missions_hope_02",
+          "name": "Hope #2",
+          "location": "",
+          "guide": "Could you help me out with some more hunting? Stuck repairing my camp again.\n\nObjectives:\n• Travel to Balmont\n• Harvest 2 blacktail deer in Balmont"
+        },
+        {
+          "id": "layton_lake_missions_hope_03",
+          "name": "Hope #3",
+          "location": "",
+          "guide": "Bears huh, i knew it! I usually don't care about the antlers, but I'd like a nice pair to use for rattling.\n\nObjectives:\n• Harvest two male blacktail deer and earn a Quick Kill Bonus of 50 or higher"
+        },
+        {
+          "id": "layton_lake_missions_hope_04",
+          "name": "Hope #4",
+          "location": "",
+          "guide": "Ran into a hiker the other day that asked me to round up some deer form him. Wanna help? I'll deliver the meat to him.\n\nObjectives:\n• Harvest 2 blacktail deer weighing at least 70.00 kg each"
+        },
+        {
+          "id": "layton_lake_missions_hope_05",
+          "name": "Hope #5",
+          "location": "",
+          "guide": "I can get really close to them, it's like they're used to having me around these days.\n\nObjectives:\n• Travel to Roonachee Highs\n• Harvest a whitetail deer or a blacktail deer downed within 45.00 m"
+        },
+        {
+          "id": "layton_lake_missions_hope_06",
+          "name": "Hope #6",
+          "location": "",
+          "guide": "Up in the mountains you can get a good view of the lower terrain, try getting one from far!\n\nObjectives:\n• Travel to Kraken Rope Bridge\n• Harvest a blacktail deer downed from at least 200.00 m away with a scoped rifle"
+        },
+        {
+          "id": "layton_lake_missions_hope_07",
+          "name": "Hope #7",
+          "location": "",
+          "guide": "Those are my favorite towers, I usually down at least one everytime I'm in one.\n\nObjectives:\n• Travel to High Lake Swamps\n• Harvest 2 animals downed from a hunting stand"
+        },
+        {
+          "id": "layton_lake_missions_hope_08",
+          "name": "Hope #8",
+          "location": "",
+          "guide": "Photo hiking, are we? In High Lake, there are less hikers around. I built some of the ground blinds there myself, try them out!\n\nObjectives:\n• Travel to High Lake Rock Formations\n• Harvest 2 whitetail deer downed from a ground blind"
+        },
+        {
+          "id": "layton_lake_missions_hope_09",
+          "name": "Hope #9",
+          "location": "",
+          "guide": "I usually save the gun for critters, but sometimes I have to down a deer using a handgun!\n\nObjectives:\n• Harvest a blacktail deer downed within 30.00 m at night with a .44 magnum revolver"
+        },
+        {
+          "id": "layton_lake_missions_hope_10",
+          "name": "Hope #10",
+          "location": "",
+          "guide": "I hear you have a selection of guns. Myself, I carry only the rifle.\n\nObjectives:\n• Travel to Lake District\n• Harvest 4 blacktail deer downed using a different weapon for each."
         }
       ]
     },

@@ -2546,7 +2546,7 @@ function buildItemCard(o) {
         </div>
         ${o.levelGoal && wideTiers ? `<div class="tier-row">${tierBoxesHtml}</div>` : ''}
         ${hasMore ? `<div class="card-more">
-        ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(o.body)}</p>` : ''}
+        ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4; white-space:pre-line;">${escapeHtml(o.body)}</p>` : ''}
         ${o.locImg ? `<img src="${escapeHtml(toSecureUrl(o.locImg))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">` : ''}
         ${o.link ? `<a href="${escapeHtml(o.link)}" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:800; color:var(--user-theme-accent, #ff5500); text-decoration:none;">▶ ${escapeHtml(o.linkLabel || 'Watch')}</a>` : ''}
         </div>` : ''}
@@ -4289,7 +4289,49 @@ function renderUniversalCompanion(data) {
     // but never actually rendered as cards until now — this is what was missing.
     // Pinned groups are rendered separately above (pinnedHtml), so skip them here.
     const collectibleGroups = Object.entries(appState.collectibles || {}).filter(([k, grp]) => grp && grp.items && Object.keys(grp.items).length && !PINNED_COLLECTIBLE_GROUPS.includes(k));
-    if (collectibleGroups.length > 0) {
+    const collectibleCards = (cKey, grp) => Object.entries(grp.items || {}).map(([id, it]) => buildItemCard({
+        id, type: 'collectible', group: cKey,
+        badge: it.region || humanize(cKey), badgeClass: 'rank-silver',
+        // Section name + item type are searchable too ("koani kingslayer", "barvechos weapon case").
+        ctx: [humanize(cKey), data.collectibles && data.collectibles[cKey] && data.collectibles[cKey].quest_name, it.category, it.tags].filter(Boolean).join(' '),
+        title: it.name || id, sub: it.location || '', code: it.code || '',
+        bonusFor: it.bonus_for && it.bonus_for.id,
+        body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
+        levelGoal: it.levels > 1 ? it.levels : 0, bonus: it.bonus || null,
+        rankCosts: !!(it.rank_costs && it.rank_costs.length),
+        tierGroups: it.tier_groups || null
+    }));
+    if (data.group_collectibles_by_region) {
+        // One folder per map/region, with a sub-folder per type (Outposts, Lookout Points, ...).
+        const byRegion = new Map();
+        collectibleGroups.forEach(([cKey, grp]) => {
+            const r = (data.collectibles[cKey] && data.collectibles[cKey].region) || 'Other';
+            if (!byRegion.has(r)) byRegion.set(r, []);
+            byRegion.get(r).push([cKey, grp]);
+        });
+        byRegion.forEach((groups, region) => {
+            // Drop the shared key prefix ("layton_lake_") so sub-folders read "Outposts", not "Layton Lake Outposts".
+            const parts = groups.map(([k]) => k.split('_'));
+            let n = 0;
+            while (groups.length > 1 && parts.every(p => p.length > n + 1 && p[n] === parts[0][n])) n++;
+            const folderOf = ([cKey, grp]) => {
+                const meta = data.collectibles[cKey] || {};
+                const label = meta.title || humanize(cKey.split('_').slice(n).join('_'));
+                return buildFolder(`${escapeHtml(label)} (${Object.keys(grp.items).length})`, gridOf(collectibleCards(cKey, grp)));
+            };
+            // Groups with the same "subfolder" (e.g. Missions: main + each side-mission giver) share one folder, after the rest.
+            let inner = groups.filter(g => !(data.collectibles[g[0]] || {}).subfolder).map(folderOf).join('');
+            const subs = new Map();
+            groups.forEach(g => { const sf = (data.collectibles[g[0]] || {}).subfolder; if (sf) subs.set(sf, (subs.get(sf) || []).concat([g])); });
+            subs.forEach((list, sf) => {
+                const credit = (data.collectibles[list[0][0]] || {}).credit;
+                const total = list.reduce((t, [, grp]) => t + Object.keys(grp.items).length, 0);
+                inner += buildFolder(`${escapeHtml(sf)} (${total})`,
+                    (credit ? `<p class="mission-region" style="margin:0 0 8px;">${escapeHtml(credit)}</p>` : '') + list.map(folderOf).join(''));
+            });
+            html += buildFolder(`🗺️ ${escapeHtml(region)}`, inner);
+        });
+    } else if (collectibleGroups.length > 0) {
         collectibleGroups.forEach(([cKey, grp]) => {
             const items = Object.entries(grp.items || {});
             html += `
@@ -4300,18 +4342,7 @@ function renderUniversalCompanion(data) {
                 </div>
                 <div class="section-content">
                     <div class="trophy-grid">
-                        ${items.map(([id, it]) => buildItemCard({
-                            id, type: 'collectible', group: cKey,
-                            badge: it.region || humanize(cKey), badgeClass: 'rank-silver',
-                            // Section name + item type are searchable too ("koani kingslayer", "barvechos weapon case").
-                            ctx: [humanize(cKey), data.collectibles && data.collectibles[cKey] && data.collectibles[cKey].quest_name, it.category, it.tags].filter(Boolean).join(' '),
-                            title: it.name || id, sub: it.location || '', code: it.code || '',
-                            bonusFor: it.bonus_for && it.bonus_for.id,
-                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
-                            levelGoal: it.levels > 1 ? it.levels : 0, bonus: it.bonus || null,
-                            rankCosts: !!(it.rank_costs && it.rank_costs.length),
-                            tierGroups: it.tier_groups || null
-                        })).join('')}
+                        ${collectibleCards(cKey, grp).join('')}
                     </div>
                 </div>
             </section>`;
