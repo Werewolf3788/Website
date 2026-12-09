@@ -11,6 +11,13 @@
     var TIER_LABEL = {};
     TIERS.forEach(function (t) { TIER_LABEL[t[0]] = t[1]; });
 
+    // Trophies the tracker can count from your own logged kills (names and goals from public/games/cotw.json).
+    var GOALS = [
+        { map: 'Silver Ridge Peaks', name: 'Gobble gobble', text: 'Harvest 50 turkeys', species: 'Merriam Turkey', need: 50 },
+        { map: 'Silver Ridge Peaks', name: 'Thanksgiving!', text: 'Harvest a diamond turkey', species: 'Merriam Turkey', tier: 'diamond', need: 1 },
+        { map: 'Silver Ridge Peaks', name: 'Peaks Species Harvest', text: 'Harvest every Peaks species', allSpecies: true }
+    ];
+
     var MAP_KEY = 'cotw_kt_map';
     var SCRIPT_BASE = document.currentScript ? document.currentScript.src : location.href;
     var $ = function (id) { return document.getElementById(id); };
@@ -78,9 +85,29 @@
         }).join('');
     }
 
+    function renderGoals(map, list) {
+        var goals = GOALS.filter(function (g) { return g.map === map; });
+        $('kt-goals').innerHTML = goals.map(function (g) {
+            var have, need = g.need;
+            if (g.allSpecies) {
+                var all = animalsFor(map);
+                need = all.length;
+                have = all.filter(function (a) { return list.some(function (k) { return k.species === a; }); }).length;
+            } else {
+                have = list.filter(function (k) { return k.species === g.species && (!g.tier || k.tier === g.tier); }).length;
+            }
+            var done = have >= need;
+            return '<li' + (done ? ' class="done"' : '') + '><b>🏆 ' + esc(g.name) + '</b> <span class="kt-meta">' + esc(g.text) + '</span>' +
+                '<progress max="' + need + '" value="' + Math.min(have, need) + '"></progress>' +
+                '<span>' + (done ? '✅ ' : '') + Math.min(have, need) + ' / ' + need + '</span></li>';
+        }).join('');
+        $('kt-goals-wrap').hidden = !goals.length;
+    }
+
     function renderLog() {
         var f = $('kt-map').value;
         var list = kills.filter(function (k) { return k.map === f; });
+        renderGoals(f, list);
         $('kt-totals').innerHTML = '<span class="kt-tier t-diamond">Your total on this map: ' + list.length + '</span>' + tierChips(countTiers(list), true) +
             (squad.length ? '<div class="kt-squad" style="flex-basis:100%;">Squad on this map: ' + squadLine(function (k) { return k.map === f; }) + '</div>' : '');
         $('kt-list').innerHTML = list.length ? list.map(function (k) {
@@ -114,6 +141,8 @@
         .kt-animal b { display: block; margin-bottom: 6px; }
         .kt-tiers { display: flex; flex-wrap: wrap; gap: 4px; }
         .kt-tier { font-size: 0.72rem; font-weight: 800; padding: 2px 7px; border-radius: 10px; background: #1e293b; color: var(--text-muted, #94a3b8); }
+        .kt-goals progress { flex: 1 1 160px; height: 12px; accent-color: var(--user-theme-accent, #ff5500); }
+        .kt-goals li.done { border-color: #22c55e; }
         .kt-tier.t-bronze { background: #cd7f32; color: #111; }
         .kt-tier.t-silver { background: #c0c0c0; color: #111; }
         .kt-tier.t-gold { background: #ffd700; color: #111; }
@@ -152,6 +181,10 @@
             </select></label>
         <button type="submit" class="log-harvest-btn">Log Kill</button>
     </form>
+    <div id="kt-goals-wrap" hidden>
+        <h3 style="margin:18px 0 8px;">Trophy progress on this map</h3>
+        <ul id="kt-goals" class="kt-log kt-goals"></ul>
+    </div>
     <h3 style="margin:18px 0 8px;">Animals on this map</h3>
     <p class="kt-note">Tap an animal to pick it in the form above.</p>
     <div id="kt-animals" class="kt-animals"></div>
