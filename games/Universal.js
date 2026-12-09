@@ -563,7 +563,7 @@ window.appState = {
             trophies_percent: this.trophies_percent,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
             ranks: this.ranks,
-            collectibles: this.collectibles,
+            collectibles: slimCollectibles(this.collectibles),
             stashes: this.stashes,
             roster: this.roster,
             missions: this.missions,
@@ -667,6 +667,21 @@ window.appState = {
 };
 
 // Section 4: Authoritative Storage Gate
+// Only the player's own progress goes into the save; names/guides/locations come from the game data.
+// Firestore caps a document at 20,000 fields, and writing the static text for every item (895 in COTW)
+// went past it, so the whole save was rejected.
+function slimCollectibles(cols) {
+    const out = {};
+    Object.entries(cols || {}).forEach(([k, g]) => {
+        const items = {};
+        Object.entries((g && g.items) || {}).forEach(([id, it]) => {
+            // all three always written: the save uses merge, so a value left out would keep its old one
+            items[id] = { collected: !!(it && it.collected), level: Number(it && it.level) || 0, bonusEarned: !!(it && it.bonusEarned) };
+        });
+        out[k] = { items };
+    });
+    return out;
+}
 window.appState.saveKey = function() { return [this.getUserKey(), this.platform, this.getCanonicalGameName()].join('|'); };
 window.appState.saveProgress = function(onlyFields) {
     this._lastLocalSave = Date.now();
