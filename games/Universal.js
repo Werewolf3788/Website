@@ -2546,7 +2546,7 @@ function buildItemCard(o) {
         </div>
         ${o.levelGoal && wideTiers ? `<div class="tier-row">${tierBoxesHtml}</div>` : ''}
         ${hasMore ? `<div class="card-more">
-        ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(o.body)}</p>` : ''}
+        ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4; white-space:pre-line;">${escapeHtml(o.body)}</p>` : ''}
         ${o.locImg ? `<img src="${escapeHtml(toSecureUrl(o.locImg))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">` : ''}
         ${o.link ? `<a href="${escapeHtml(o.link)}" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:800; color:var(--user-theme-accent, #ff5500); text-decoration:none;">▶ ${escapeHtml(o.linkLabel || 'Watch')}</a>` : ''}
         </div>` : ''}
@@ -4314,7 +4314,21 @@ function renderUniversalCompanion(data) {
             const parts = groups.map(([k]) => k.split('_'));
             let n = 0;
             while (groups.length > 1 && parts.every(p => p.length > n + 1 && p[n] === parts[0][n])) n++;
-            const inner = groups.map(([cKey, grp]) => buildFolder(`${escapeHtml(humanize(cKey.split('_').slice(n).join('_')))} (${Object.keys(grp.items).length})`, gridOf(collectibleCards(cKey, grp)))).join('');
+            const folderOf = ([cKey, grp]) => {
+                const meta = data.collectibles[cKey] || {};
+                const label = meta.title || humanize(cKey.split('_').slice(n).join('_'));
+                return buildFolder(`${escapeHtml(label)} (${Object.keys(grp.items).length})`, gridOf(collectibleCards(cKey, grp)));
+            };
+            // Groups with the same "subfolder" (e.g. Missions: main + each side-mission giver) share one folder, after the rest.
+            let inner = groups.filter(g => !(data.collectibles[g[0]] || {}).subfolder).map(folderOf).join('');
+            const subs = new Map();
+            groups.forEach(g => { const sf = (data.collectibles[g[0]] || {}).subfolder; if (sf) subs.set(sf, (subs.get(sf) || []).concat([g])); });
+            subs.forEach((list, sf) => {
+                const credit = (data.collectibles[list[0][0]] || {}).credit;
+                const total = list.reduce((t, [, grp]) => t + Object.keys(grp.items).length, 0);
+                inner += buildFolder(`${escapeHtml(sf)} (${total})`,
+                    (credit ? `<p class="mission-region" style="margin:0 0 8px;">${escapeHtml(credit)}</p>` : '') + list.map(folderOf).join(''));
+            });
             html += buildFolder(`🗺️ ${escapeHtml(region)}`, inner);
         });
     } else if (collectibleGroups.length > 0) {
