@@ -26,7 +26,14 @@ SITEMAP = ROOT / "sitemap.xml"
 SITE = "https://entertainment-71888.web.app/Movies"
 START, END = "<!-- movies-seo:start -->", "<!-- movies-seo:end -->"
 # Same columns as COL / STORES in Movies.html
-C_ID, C_NAME, C_TYPE, STORE_COLS = 0, 2, 17, range(3, 9)
+C_ID, C_NAME, C_TYPE, STORE_COLS, C_GOOGLE, C_YOUTUBE = 0, 2, 17, range(3, 9), 6, 8
+# isUrl() / checked() in Movies.html
+IS_URL = re.compile(r"^(https?:)?//|(apple|amazon|amzn|google|fandango|vudu|youtu|justwatch|moviesanywhere)\.", re.I)
+
+
+def checked(v):
+    v = v.strip().lower()
+    return "✅" in v or v in ("true", "yes", "1")
 
 
 def clean_id(raw):
@@ -71,7 +78,7 @@ def source_link(id_, is_tv):
 
 
 def titles(csv_text):
-    """One entry per id, only rows the page shows (a name and at least one store column filled)."""
+    """One entry per id, only rows the page shows."""
     rows = list(csv.reader(io.StringIO(csv_text)))
     out, seen = [], set()
     for row in rows[1:]:
@@ -79,7 +86,10 @@ def titles(csv_text):
         name = cell(C_NAME)
         if not name or name == "Not Found" or name.startswith("#") or name.lower().startswith("loading"):
             continue
-        if not any(cell(i) and cell(i) != "Not Found" for i in STORE_COLS):
+        # Same library gate as buildCatalog(): a store URL, or Google Family Share / free YouTube checked
+        owned = any(IS_URL.search(cell(i)) for i in STORE_COLS) or checked(cell(C_GOOGLE)) \
+            or checked(cell(C_YOUTUBE)) or "free" in cell(C_YOUTUBE).lower()
+        if not owned:
             continue
         id_ = clean_id(cell(C_ID))
         if not id_ or id_ in seen:
