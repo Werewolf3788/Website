@@ -616,6 +616,8 @@ const STREAMERS = [
   { key:'tubi',   label:'Tubi',        match:/^tubi\b/i,     header:/^tubi/i,  byLink:true, img:'Images/stores/tubi.webp',            bg:'#1a0a4a', bd:'#FFFF13' },
   { key:'plex',   label:'Plex',        match:/^plex\b/i,     header:/^plex/i,  byLink:true, img:'Images/stores/plex.webp',            bg:'#111111', bd:'#E5A00D' }
 ];
+// Disney's "commerce/unlock" links are add-on prompts (a Hulu or Starz plan), not titles that are on Disney+.
+const LOCKED_URL = /disneyplus\.com\/commerce\/unlock/i;
 const streamerFor = name => STREAMERS.find(x => x.match.test(name));
 // Stores that count as "owned" (JustWatch alone doesn't put a title in the library)
 const OWNED_STORES = ['amazon','apple','fandango','google','moviesanywhere','youtube'];
@@ -763,7 +765,7 @@ function buildCatalog(csvText) {
 
     const links = {}; let owned = false;
     const streamRaw = cell(COL.streaming);
-    STORES.forEach(s => { const v = cell(s.col); if (s.streamGate && !s.streamGate.test(streamRaw)) return; if (isUrl(v)) { links[s.key] = normUrl(v); storeCounts[s.key]++; if (OWNED_STORES.includes(s.key)) owned = true; } });
+    STORES.forEach(s => { const v = cell(s.col); if (s.streamGate && !s.streamGate.test(streamRaw)) return; if (isUrl(v) && !LOCKED_URL.test(v)) { links[s.key] = normUrl(v); storeCounts[s.key]++; if (OWNED_STORES.includes(s.key)) owned = true; } });
     const familyShare = checked(cell(STORE.google.col));
     const ytFree = checked(cell(STORE.youtube.col)) || /free/i.test(cell(STORE.youtube.col));
     if (familyShare || ytFree) owned = true;
@@ -790,7 +792,7 @@ function buildCatalog(csvText) {
     STREAMERS.forEach(x => {
       if (!x.byLink && !streamOn.some(n => x.match.test(n))) return;
       const v = x.useStore ? links[x.useStore] : (svcCol[x.key] != null ? cell(svcCol[x.key]) : '');
-      if (x.useStore ? v : isUrl(v)) streamLinks[x.key] = x.useStore ? v : normUrl(v);
+      if (x.useStore ? v : isUrl(v) && !LOCKED_URL.test(v)) streamLinks[x.key] = x.useStore ? v : normUrl(v);
     });
     // Tubi/Plex links come from the hand-checked Tubi and Plex tabs, so a link is enough even when JustWatch (column U) is behind.
     STREAMERS.forEach(x => { if (x.byLink && streamLinks[x.key] && !streamOn.some(n => x.match.test(n))) streamOn.push(x.label); });
