@@ -613,8 +613,8 @@ const STREAMERS = [
   { key:'disney', label:'Disney+',     match:/disney/i,      header:/^disney/i, col:23, img:'Images/stores/disney.webp',          bg:'#113CCF', bd:'#BFF5FD' },
   { key:'prime',  label:'Prime Video', match:/prime video/i, useStore:'amazon',         img:'Images/stores/prime-free-chip.webp', bg:'#0a1c4a', bd:'#00A8E1' },
   { key:'hulu',   label:'Hulu',        match:/^hulu\b/i,     header:/^hulu/i,           img:'Images/stores/hulu.webp',            bg:'#000000', bd:'#1CE783' },
-  { key:'tubi',   label:'Tubi',        match:/^tubi\b/i,     header:/^tubi/i,           img:'Images/stores/tubi.webp',            bg:'#1a0a4a', bd:'#FFFF13' },
-  { key:'plex',   label:'Plex',        match:/^plex\b/i,     header:/^plex/i,           img:'Images/stores/plex.webp',            bg:'#111111', bd:'#E5A00D' }
+  { key:'tubi',   label:'Tubi',        match:/^tubi\b/i,     header:/^tubi/i,  byLink:true, img:'Images/stores/tubi.webp',            bg:'#1a0a4a', bd:'#FFFF13' },
+  { key:'plex',   label:'Plex',        match:/^plex\b/i,     header:/^plex/i,  byLink:true, img:'Images/stores/plex.webp',            bg:'#111111', bd:'#E5A00D' }
 ];
 const streamerFor = name => STREAMERS.find(x => x.match.test(name));
 // Stores that count as "owned" (JustWatch alone doesn't put a title in the library)
@@ -785,15 +785,21 @@ function buildCatalog(csvText) {
     const genres = cell(COL.genre).split(/[,/|]/).map(g => g.trim()).filter(Boolean);
     const cast = [...new Set(cell(COL.actors).split(/[,;]/).map(a => a.trim()).filter(Boolean))];
 
+    const streamOn = streamList(streamRaw);
+    const streamLinks = {};
+    STREAMERS.forEach(x => {
+      if (!x.byLink && !streamOn.some(n => x.match.test(n))) return;
+      const v = x.useStore ? links[x.useStore] : (svcCol[x.key] != null ? cell(svcCol[x.key]) : '');
+      if (x.useStore ? v : isUrl(v)) streamLinks[x.key] = x.useStore ? v : normUrl(v);
+    });
+    // Tubi/Plex links come from the hand-checked Tubi and Plex tabs, so a link is enough even when JustWatch (column U) is behind.
+    STREAMERS.forEach(x => { if (x.byLink && streamLinks[x.key] && !streamOn.some(n => x.match.test(n))) streamOn.push(x.label); });
     out.set(key, {
       key, id, title, year, edition: isStdEd ? '' : edition, collection: cell(COL.collection),
       ts, added: ts ? new Date(ts).toLocaleDateString('en-US') : '', isToday: ts >= todayStart,
       poster, poster2, cast, runtime: cell(COL.runtime), genres, genre: genres.join(', '), isTV,
       type: isTV ? 'TV Show' : 'Movie', rating, description: cell(COL.description),
-      streamOn: streamList(cell(COL.streaming)), links, familyShare, ytFree,
-      streamLinks: (() => { const o = {}; const svcNames = streamList(streamRaw); STREAMERS.forEach(x => { if (!svcNames.some(n => x.match.test(n))) return;
-        const v = x.useStore ? links[x.useStore] : (svcCol[x.key] != null ? cell(svcCol[x.key]) : '');
-        if (x.useStore ? v : isUrl(v)) o[x.key] = x.useStore ? v : normUrl(v); }); return o; })(),
+      streamOn, links, familyShare, ytFree, streamLinks,
       onPrime: /prime video/i.test(streamRaw) && !!links.amazon,
       isMA: !!links.moviesanywhere,
       search: [title, year, cast.join(' '), genres.join(' '), cell(COL.collection), edition, id].join(' ').toLowerCase()
