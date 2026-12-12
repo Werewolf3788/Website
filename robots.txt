@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://entertainment-71888.web.app/sitemap.xml

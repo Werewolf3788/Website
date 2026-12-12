@@ -51,6 +51,10 @@ jobs:
       - name: Stamp version.json (open game pages reload themselves when this changes)
         run: printf '{"v":"%s","at":"%s"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > version.json
 
+      - name: Movies sitemap and crawlable title list (for search and AI answer engines)
+        run: python3 scripts/movies-seo.py
+        continue-on-error: true
+
       - name: Deploy to Firebase Hosting
         uses: w9jds/firebase-action@master
         with:
