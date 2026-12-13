@@ -190,6 +190,22 @@ html.ww-bn-mode #ww-toast { bottom: calc(var(--ww-bn-h) + 16px + env(safe-area-i
 }
 
 
+/* ---------- New-album ad (shown briefly, then once an hour) ---------- */
+#ww-album-ad {
+    position: fixed; left: 10px; right: 10px; z-index: 9300; box-sizing: border-box; max-width: 420px; margin: 0 auto;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; text-decoration: none;
+    background: var(--ww-bg-2); color: var(--ww-text); border: 1px solid var(--ww-accent); border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .55); font-family: var(--ww-font); animation: ww-update-in .25s ease-out;
+}
+html.ww-bn-mode #ww-album-ad { bottom: calc(var(--ww-bn-h) + 10px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 768px) { #ww-album-ad { left: auto; right: 20px; margin: 0; } }
+#ww-album-ad img { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; flex: 0 0 auto; }
+#ww-album-ad div { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+#ww-album-ad strong { font-size: .88rem; }
+#ww-album-ad span { font-size: .78rem; color: var(--ww-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#ww-album-ad button { flex: 0 0 auto; width: 44px; min-height: 44px; border: 0; background: none; color: var(--ww-muted); font-size: 1rem; cursor: pointer; }
+
 /* ---------- Update banner (new deploy detected while the page is open) ---------- */
 #ww-update-banner {
     position: fixed; left: 10px; right: 10px; z-index: 9500; box-sizing: border-box;
