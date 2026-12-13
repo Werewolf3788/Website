@@ -614,31 +614,114 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         }
         refreshPushState();
     }
+    // ------------------------------------------------- new-album coming-soon badge:
+    // shows for 1 minute, then hides; comes back for 1 minute once every hour.
+    // The start time of the last showing is kept in localStorage so moving between
+    // pages neither restarts nor repeats it. ?badgetest=1 => 10 s show, 1 min cycle.
+    const AD_TEST = (() => { try { return new URLSearchParams(location.search).get('badgetest') === '1'; } catch (e) { return false; } })();
+    const AD_KEY = AD_TEST ? 'ww_album_ad_last_test' : 'ww_album_ad_last';
+    const AD_CLOSED_KEY = AD_KEY + '_closed';
+    const AD_EVERY = AD_TEST ? 60e3 : 3600e3, AD_SHOW = AD_TEST ? 10e3 : 60e3;
+    let adRelease = null, adReleaseChecked = 0, adTimer = null, adHideTimer = null, adTick = null;
 
-    // ------------------------------------------------- new-album ad: shows 12 seconds, then comes back once an hour
-    const AD_KEY = 'ww_album_ad_last', AD_EVERY = 3600e3, AD_SHOW = 12e3;
-    async function maybeShowAlbumAd() {
-        // the home page has its own album badge; the music page is the destination
-        if (document.visibilityState !== 'visible' || document.getElementById('ww-album-ad') || document.getElementById('album-countdown-badge') || /\/music\//.test(location.pathname)) return;
-        let last = 0; try { last = Number(localStorage.getItem(AD_KEY)) || 0; } catch (e) { /* private mode: shows each page load */ }
-        if (Date.now() - last < AD_EVERY) return;
+    const adGet = (k) => { try { return Number(localStorage.getItem(k)) || 0; } catch (e) { return 0; } };
+    const adSet = (k, v) => { try { localStorage.setItem(k, String(v)); } catch (e) { /* private mode */ } };
+
+    function adExcludedPage() {
+        const p = location.pathname;
+        // mobile games live under games/mobile/
+        if (/\/games\/mobile(\/|$)/.test(p)) return true;
+        return false;
+    }
+
+    // today's date (yyyy-mm-dd) in America/New_York
+    function nyToday() {
+        try { return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); }
+        catch (e) { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+    }
+    function releaseDay(d) {
+        const m = String(d || '').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+        return m ? `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}` : '';
+    }
+    // midnight at the start of that date in America/New_York, as a timestamp (for the countdown)
+    function nyMidnight(day) {
+        const guess = Date.parse(day + 'T00:00:00Z');
+        if (isNaN(guess)) return NaN;
+        try {
+            const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' }).formatToParts(new Date(guess)).map(p => [p.type, p.value]));
+            const asUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+            return guess + (guess - asUtc);
+        } catch (e) { const [y, m, d] = day.split('-').map(Number); return new Date(y, m - 1, d).getTime(); }
+    }
+
+    async function adFindRelease() {
+        if (adReleaseChecked && Date.now() - adReleaseChecked < 10 * 60e3) return adRelease;
+        adReleaseChecked = Date.now();
         try {
             const data = (await (await fetch(`${RTDB}/site/music_releases.json`)).json()) || {};
-            const now = Date.now();
-            const day = (d) => { const m = String(d || '').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN; };
-            // soonest upcoming release; once it drops the ad stops
-            const pick = Object.values(data).filter(Boolean).map(r => ({ r, t: day(r.date) })).filter(x => x.t > now).sort((a, b) => a.t - b.t)[0];
-            if (!pick) return;
-            const { r, t } = pick, img = r.image || r.img || r.icon || '';
-            const el = document.createElement('a');
-            el.id = 'ww-album-ad'; el.className = 'ww-float'; el.href = rootUrl('music/music.html');
-            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>New album coming soon</strong><span>${esc(r.name || r.title || '')} · ${new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span></div><button type="button" aria-label="Close">✕</button>`;
-            el.querySelector('button').addEventListener('click', (e) => { e.preventDefault(); el.remove(); });
-            document.body.appendChild(el);
-            try { localStorage.setItem(AD_KEY, String(Date.now())); } catch (e) { /* ignore */ }
-            setTimeout(() => el.remove(), AD_SHOW);
-        } catch (e) { /* offline / blocked: try again next minute */ }
+            const today = nyToday();
+            // soonest release whose date is after today (New York time)
+            const pick = Object.values(data).filter(Boolean).map(r => ({ r, day: releaseDay(r.date) })).filter(x => x.day && x.day > today).sort((a, b) => a.day < b.day ? -1 : 1)[0];
+            adRelease = pick ? { r: pick.r, day: pick.day, t: nyMidnight(pick.day) } : null;
+        } catch (e) { adReleaseChecked = 0; /* offline: retry next time */ }
+        return adRelease;
     }
+
+    function adCountdownText(t) {
+        const diff = t - Date.now();
+        if (!(diff > 0)) return 'Out now!';
+        const days = Math.floor(diff / 86400e3), hours = Math.floor(diff % 86400e3 / 3600e3);
+        const minutes = Math.floor(diff % 3600e3 / 60e3), seconds = Math.floor(diff % 60e3 / 1000);
+        return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    function adHide() {
+        clearTimeout(adHideTimer); clearInterval(adTick);
+        const el = document.getElementById('ww-album-ad');
+        if (el) el.remove();
+    }
+
+    function adShow(rel, ms) {
+        adHide();
+        const { r, day, t } = rel, img = r.image || r.img || r.icon || '';
+        const el = document.createElement('a');
+        el.id = 'ww-album-ad'; el.className = 'ww-float'; el.href = rootUrl('music/music.html');
+        const dateLabel = new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
+        el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>New album coming soon</strong><span>${esc(r.name || r.title || '')} · ${esc(dateLabel)}</span><span class="ww-album-ad-count" style="color:#34d399;font-weight:700;font-variant-numeric:tabular-nums">${esc(adCountdownText(t))}</span></div><button type="button" aria-label="Close">✕</button>`;
+        el.querySelector('button').addEventListener('click', (e) => {
+            e.preventDefault(); e.stopPropagation();
+            adSet(AD_CLOSED_KEY, adGet(AD_KEY)); // closed for this showing only; back at the next hourly showing
+            adHide();
+        });
+        document.body.appendChild(el);
+        const count = el.querySelector('.ww-album-ad-count');
+        adTick = setInterval(() => { count.textContent = adCountdownText(t); }, 1000);
+        adHideTimer = setTimeout(adHide, Math.max(0, ms));
+    }
+
+    // Decide what to do now, and schedule the next check while the page stays open.
+    async function maybeShowAlbumAd() {
+        clearTimeout(adTimer);
+        if (adExcludedPage()) return;
+        const rel = await adFindRelease();
+        if (!rel) { adHide(); adTimer = setTimeout(maybeShowAlbumAd, 5 * 60e3); return; }
+        const now = Date.now();
+        let last = adGet(AD_KEY);
+        if (!last || now - last >= AD_EVERY || last > now + 60e3) {
+            // 60+ min since the last showing began (or never shown): start a new showing
+            last = now; adSet(AD_KEY, last);
+            adShow(rel, AD_SHOW);
+            adTimer = setTimeout(maybeShowAlbumAd, AD_EVERY + 50);
+        } else if (now - last < AD_SHOW) {
+            // a showing is still running: show only for the remaining seconds
+            if (adGet(AD_CLOSED_KEY) !== last && !document.getElementById('ww-album-ad')) adShow(rel, AD_SHOW - (now - last));
+            adTimer = setTimeout(maybeShowAlbumAd, last + AD_EVERY - now + 50);
+        } else {
+            // between showings: wait for the hour to be up
+            adTimer = setTimeout(maybeShowAlbumAd, last + AD_EVERY - now + 50);
+        }
+    }
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') maybeShowAlbumAd(); });
 
     // ---------------------------------------------------------------- boot
     async function boot() {
@@ -657,8 +740,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         refreshPushState();
         // give Chrome a moment to offer its one-tap install prompt, then show the banner
         setTimeout(refreshInstallButtons, 2500);
-        setTimeout(maybeShowAlbumAd, 3000);
-        setInterval(maybeShowAlbumAd, 60000);
+        maybeShowAlbumAd();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();

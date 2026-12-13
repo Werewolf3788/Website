@@ -206,6 +206,9 @@ html.ww-bn-mode #ww-album-ad { bottom: calc(var(--ww-bn-h) + 10px + env(safe-are
 #ww-album-ad span { font-size: .78rem; color: var(--ww-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #ww-album-ad button { flex: 0 0 auto; width: 44px; min-height: 44px; border: 0; background: none; color: var(--ww-muted); font-size: 1rem; cursor: pointer; }
 
+/* the home page keeps its own release badge hidden so the two never double up */
+#album-countdown-badge { display: none !important; }
+
 /* ---------- Update banner (new deploy detected while the page is open) ---------- */
 #ww-update-banner {
     position: fixed; left: 10px; right: 10px; z-index: 9500; box-sizing: border-box;
