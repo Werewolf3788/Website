@@ -626,14 +626,13 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
             const data = (await (await fetch(`${RTDB}/site/music_releases.json`)).json()) || {};
             const now = Date.now();
             const day = (d) => { const m = String(d || '').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN; };
-            // upcoming (soonest first), else whatever dropped in the last 7 days
-            const rel = Object.values(data).filter(Boolean).map(r => ({ r, t: day(r.date) })).filter(x => x.t > now - 7 * 864e5).sort((a, b) => a.t - b.t);
-            const up = rel.find(x => x.t > now), pick = up || rel[rel.length - 1];
+            // soonest upcoming release; once it drops the ad stops
+            const pick = Object.values(data).filter(Boolean).map(r => ({ r, t: day(r.date) })).filter(x => x.t > now).sort((a, b) => a.t - b.t)[0];
             if (!pick) return;
             const { r, t } = pick, img = r.image || r.img || r.icon || '';
             const el = document.createElement('a');
             el.id = 'ww-album-ad'; el.className = 'ww-float'; el.href = rootUrl('music/music.html');
-            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>${up ? 'New album coming soon' : 'New album out now'}</strong><span>${esc(r.name || r.title || '')}${up ? ' · ' + new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}</span></div><button type="button" aria-label="Close">✕</button>`;
+            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>New album coming soon</strong><span>${esc(r.name || r.title || '')}${up ? ' · ' + new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}</span></div><button type="button" aria-label="Close">✕</button>`;
             el.querySelector('button').addEventListener('click', (e) => { e.preventDefault(); el.remove(); });
             document.body.appendChild(el);
             try { localStorage.setItem(AD_KEY, String(Date.now())); } catch (e) { /* ignore */ }
