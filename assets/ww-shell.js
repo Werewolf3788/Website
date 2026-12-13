@@ -614,6 +614,32 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         refreshPushState();
     }
 
+    // ------------------------------------------------- new-album ad: shows 12 seconds, then comes back once an hour
+    const AD_KEY = 'ww_album_ad_last', AD_EVERY = 3600e3, AD_SHOW = 12e3;
+    async function maybeShowAlbumAd() {
+        // the home page has its own album badge; the music page is the destination
+        if (document.visibilityState !== 'visible' || document.getElementById('ww-album-ad') || document.getElementById('album-countdown-badge') || /\/music\//.test(location.pathname)) return;
+        let last = 0; try { last = Number(localStorage.getItem(AD_KEY)) || 0; } catch (e) { /* private mode: shows each page load */ }
+        if (Date.now() - last < AD_EVERY) return;
+        try {
+            const data = (await (await fetch(`${RTDB}/site/music_releases.json`)).json()) || {};
+            const now = Date.now();
+            const day = (d) => { const m = String(d || '').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN; };
+            // upcoming (soonest first), else whatever dropped in the last 7 days
+            const rel = Object.values(data).filter(Boolean).map(r => ({ r, t: day(r.date) })).filter(x => x.t > now - 7 * 864e5).sort((a, b) => a.t - b.t);
+            const up = rel.find(x => x.t > now), pick = up || rel[rel.length - 1];
+            if (!pick) return;
+            const { r, t } = pick, img = r.image || r.img || r.icon || '';
+            const el = document.createElement('a');
+            el.id = 'ww-album-ad'; el.className = 'ww-float'; el.href = rootUrl('music/music.html');
+            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>${up ? 'New album coming soon' : 'New album out now'}</strong><span>${esc(r.name || r.title || '')}${up ? ' · ' + new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}</span></div><button type="button" aria-label="Close">✕</button>`;
+            el.querySelector('button').addEventListener('click', (e) => { e.preventDefault(); el.remove(); });
+            document.body.appendChild(el);
+            try { localStorage.setItem(AD_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+            setTimeout(() => el.remove(), AD_SHOW);
+        } catch (e) { /* offline / blocked: try again next minute */ }
+    }
+
     // ---------------------------------------------------------------- boot
     async function boot() {
         ensureHead();
@@ -631,6 +657,8 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         refreshPushState();
         // give Chrome a moment to offer its one-tap install prompt, then show the banner
         setTimeout(refreshInstallButtons, 2500);
+        setTimeout(maybeShowAlbumAd, 3000);
+        setInterval(maybeShowAlbumAd, 60000);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();
