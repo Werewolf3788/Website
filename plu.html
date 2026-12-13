@@ -8,8 +8,8 @@
   Description: Produce PLU cheat sheet — live search, hands-free "Play all" audio of every
                item and its code in English / 中文 / Español / 日本語 / 한국어 / Русский,
                practice, match game and a register drill. Reads the PLU tab of the sheet.
-  Build Version: 2.0.0 (hands-free audio + six spoken languages)
-  Last Modified: Thursday, December 3, 2026 - 16:52:00 EST (America/New_York)
+  Build Version: 2.5.2 (Find an item: 'Last checked' date on each result)
+  Last Modified: Sunday, December 13, 2026 - 16:00:00 EST (America/New_York)
 -->
 <meta name="description" content="Produce PLU codes you can hear: hands-free audio of every item and its code in English, Chinese, Spanish, Japanese, Korean or Russian, plus practice, a match game and a register drill.">
 <link rel="canonical" href="https://entertainment-71888.web.app/plu.html">
@@ -76,6 +76,12 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 .lb .langs button.talking{background:#f5a623}
 .lb .said{color:#fff;font-size:34px;min-height:1.2em;text-align:center}
 .lb .x{position:absolute;top:12px;right:16px;background:none;border:0;color:#fff;font-size:40px;line-height:1;cursor:pointer}
+#map [data-m]{cursor:pointer}#map [data-m]:focus-visible{outline:3px solid var(--acc)}
+#aisleBox{width:min(94vw,900px);max-height:86vh;padding:0 14px 14px;border:1px solid var(--line);border-radius:16px;background:var(--bg);color:var(--ink);overscroll-behavior:contain}
+#aisleBox::backdrop{background:#000c}
+#aisleBox .top{position:sticky;top:0;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0}
+#aisleBox h2{margin:0;font:700 30px 'Barlow Condensed',sans-serif}
+#aisleBox .top button{flex:none;min-height:44px}
 .note{color:var(--mute);font-size:13px;line-height:1.3}
 .price{font-weight:600;font-size:14px;margin-top:2px}
 .hot{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:#f5a623;color:#111;font-size:11px;font-weight:700;vertical-align:middle}
@@ -131,6 +137,17 @@ main{max-width:1400px;margin:0 auto;padding:16px max(4vw,14px) 40px}
 .receipt .pic{width:44px;height:40px;border-radius:6px}
 .receipt b{font:700 20px "Barlow Condensed",sans-serif;color:var(--acc)}
 @media(max-width:620px){.regwrap{grid-template-columns:1fr}.pad button{min-height:54px}}
+#map{display:block;width:100%;max-width:640px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+#map rect,#map path{fill:var(--bg);stroke:var(--mute);stroke-width:3}
+#map .wall{fill:none;stroke-width:6}
+#map text{fill:var(--ink);font-weight:700;text-anchor:middle;dominant-baseline:central}
+#map .lit rect{fill:var(--acc);stroke:var(--ink);stroke-width:7}
+#map .lit text{fill:#fff}
+#map .sect{fill:var(--acc);stroke:var(--ink);stroke-width:4;pointer-events:none}#map .near>rect:first-child{stroke:var(--acc);stroke-width:6}
+@media (min-width:1000px){#find:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}#find>p{grid-column:1/-1}#map{max-width:none;max-height:calc(100vh - 230px);position:sticky;top:150px}}
+.spot{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.spot .where{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif;color:var(--acc)}
+.spot img{max-width:100%;border-radius:8px;margin-top:6px}
 /* hide Google Translate's banner/tooltips so the page looks the same in any language */
 .goog-te-banner-frame,.skiptranslate>iframe,#goog-gt-tt,.goog-te-balloon-frame,.goog-tooltip{display:none!important}body{top:0!important}
 @media(max-width:600px){h1{font-size:24px}.code{font-size:30px}}
@@ -167,7 +184,7 @@ body.hasplayer #sayhint{bottom:104px}
 <header>
   <div class="head">
     <h1>Produce PLU codes</h1>
-    <div class="row modes"><button id="mLook" aria-pressed="true">Look up</button><button id="mPrac" aria-pressed="false">Practice</button><button id="mGame" aria-pressed="false">Match game</button><button id="mReg" aria-pressed="false">Register</button></div>
+    <div class="row modes"><button id="mLook" aria-pressed="true">Look up</button><button id="mFind" aria-pressed="false">Find item</button><button id="mPrac" aria-pressed="false">Practice</button><button id="mGame" aria-pressed="false">Match game</button><button id="mReg" aria-pressed="false">Register</button></div>
     <div id="lookBar"><input type="search" id="q" placeholder="Type a name or a code…" autocomplete="off"></div>
   </div>
   <div class="langbar"><span class="lbl notranslate" translate="no">Hear it in</span><div class="langchips" id="langs"></div></div>
@@ -175,6 +192,8 @@ body.hasplayer #sayhint{bottom:104px}
 </header>
 <main>
   <section id="look"><div class="row" style="margin-bottom:10px"><button class="btn" id="playAll" style="flex:0 1 auto">▶ Play all — hands-free, name and code</button></div><p class="count" id="count"></p><p class="foot" style="margin:0 0 12px">One tap reads every item on screen out loud, name then code, and keeps going by itself. Pick a language above to hear it in 中文, Español, 日本語, 한국어 or Русский. Tap a picture to see it big.</p><div class="grid" id="grid"></div></section>
+  <section id="find" hidden>
+    <p class="count" id="fCount"></p><p class="foot" style="margin:0 0 12px">Type what the customer is looking for, or tap an area on the map. North and south are the side of the aisle.</p><svg id="map" viewBox="380 430 1030 1390" role="group" aria-label="Store map. The places that match your search are highlighted. Choose an area to see what is in it."><path class="wall" d="M390 520H730V640H1400V1730H390Z"/><g><path d="M405 535H715V655H1165V820H405Z"/><text x="720" y="750" font-size="70">Warehouse</text></g><g data-m="back"><rect x="1188" y="650" width="202" height="76" rx="8"/><text x="1289" y="677" font-size="28">Back wall</text><text x="1289" y="708" font-size="28">cookware</text></g><g data-m="a11"><rect x="1188" y="824" width="62" height="180" rx="8"/><text x="1219" y="914" font-size="40">11</text></g><g data-m="a10"><rect x="1258" y="824" width="62" height="180" rx="8"/><text x="1289" y="914" font-size="40">10</text></g><g data-m="a9"><rect x="1328" y="824" width="62" height="180" rx="8"/><text x="1359" y="914" font-size="40">9</text></g><g data-m="a8"><rect x="560" y="1120" width="88" height="400" rx="8"/><text x="604" y="1155" font-size="44">8</text></g><g data-m="a7"><rect x="663" y="1120" width="88" height="400" rx="8"/><text x="707" y="1320" font-size="44">7</text></g><g data-m="a6"><rect x="766" y="1120" width="88" height="400" rx="8"/><text x="810" y="1320" font-size="44">6</text></g><g data-m="a5"><rect x="869" y="1120" width="88" height="400" rx="8"/><text x="913" y="1320" font-size="44">5</text></g><g data-m="a4"><rect x="972" y="1120" width="88" height="400" rx="8"/><text x="1016" y="1320" font-size="44">4</text></g><g data-m="a3"><rect x="1075" y="1120" width="88" height="400" rx="8"/><text x="1119" y="1320" font-size="44">3</text></g><g data-m="a2"><rect x="1178" y="1120" width="88" height="400" rx="8"/><text x="1222" y="1320" font-size="44">2</text></g><g data-m="a1"><rect x="1281" y="1120" width="88" height="400" rx="8"/><text x="1325" y="1320" font-size="44">1</text></g><g><rect x="430" y="950" width="135" height="150" rx="8"/><text x="497" y="1025" font-size="30">Kitchen</text></g><g data-m="meat"><rect x="590" y="824" width="130" height="180" rx="8"/><text x="655" y="900" font-size="28">Packaged</text><text x="655" y="940" font-size="28">meat</text></g><g data-m="meat"><rect x="850" y="824" width="330" height="180" rx="8"/><text x="1015" y="900" font-size="28">Butcher,</text><text x="1015" y="940" font-size="28">seafood</text></g><g data-m="wc"><rect x="732" y="824" width="106" height="180" rx="8"/><text x="785" y="914" font-size="60">🚻</text></g><g data-m="cooler"><rect x="398" y="1120" width="58" height="400" rx="8"/><text x="427" y="1320" font-size="28" transform="rotate(-90 427 1320)">Dairy coolers</text></g><g><rect x="464" y="1120" width="86" height="400" rx="8"/><text x="507" y="1320" font-size="34" transform="rotate(-90 507 1320)">Restaurant</text></g><text x="604" y="1340" font-size="28" transform="rotate(-90 604 1340)">Snacks, drinks</text><g><rect x="405" y="1545" width="213" height="165" rx="8"/><text x="511" y="1627" font-size="34">Dining hall</text></g><g data-m="front"><rect x="665" y="1545" width="83" height="80" rx="8"/><text x="706" y="1585" font-size="24">Service</text></g><g data-m="front"><rect x="752" y="1545" width="88" height="80" rx="8"/><text x="796" y="1585" font-size="30">Self</text></g><g data-m="front"><rect x="868" y="1545" width="80" height="80" rx="8"/><text x="908" y="1585" font-size="34">5·6</text></g><g data-m="front"><rect x="952" y="1545" width="90" height="80" rx="8"/><text x="997" y="1585" font-size="34">7·8</text></g><g><rect x="661" y="1645" width="110" height="65" rx="8"/><text x="716" y="1663" font-size="24">Service</text><text x="716" y="1692" font-size="24">door</text></g><g><rect x="800" y="1645" width="190" height="65" rx="8"/><text x="895" y="1677" font-size="30">Game room</text></g><g><rect x="720" y="1745" width="220" height="62" rx="8"/><text x="830" y="1776" font-size="30">Smoke area</text></g><g data-m="entry"><rect x="1005" y="1645" width="80" height="65" rx="8"/><text x="1045" y="1677" font-size="30">Exit</text></g><g data-m="entry"><rect x="1128" y="1645" width="80" height="65" rx="8"/><text x="1168" y="1677" font-size="30">Entry</text></g><g data-m="produce"><rect x="1218" y="1545" width="170" height="165" rx="8"/><text x="1303" y="1627" font-size="38">Produce</text></g><g><rect x="545" y="442" width="85" height="68" rx="8"/><text x="587" y="461" font-size="26">Jack</text><text x="587" y="491" font-size="26">door</text></g><g><rect x="638" y="442" width="85" height="68" rx="8"/><text x="680" y="461" font-size="26">Back</text><text x="680" y="491" font-size="26">door</text></g><g><rect x="638" y="540" width="86" height="90" rx="8"/><text x="681" y="570" font-size="26">Dock</text><text x="681" y="600" font-size="26">door</text></g><g><rect x="740" y="525" width="505" height="108" rx="8"/><text x="992" y="579" font-size="32">Loading dock platform</text></g><g><rect x="1255" y="525" width="140" height="108" rx="8"/><text x="1325" y="564" font-size="26">Truck</text><text x="1325" y="594" font-size="26">entrance</text></g><g><rect x="1060" y="440" width="220" height="62" rx="8"/><text x="1170" y="471" font-size="30">Dumpster</text></g><g data-m="meat"><rect x="732" y="1030" width="430" height="64" rx="8"/><text x="947" y="1062" font-size="32">Meat coolers</text></g><g data-m="produce"><rect x="1188" y="1030" width="202" height="64" rx="8"/><text x="1289" y="1062" font-size="32">Produce</text></g><g><rect x="415" y="550" width="110" height="60" rx="8"/><text x="470" y="580" font-size="26">Office</text></g><g><rect x="410" y="778" width="132" height="38" rx="8"/><text x="476" y="797" font-size="26">Cleaning</text></g><g><rect x="930" y="660" width="130" height="50" rx="8"/><text x="995" y="685" font-size="26">Crusher</text></g></svg><div class="grid" id="fGrid"></div></section>
   <section id="prac" hidden>
     <div class="sub"><button id="sType" aria-pressed="true">Name → type code</button><button id="sPick" aria-pressed="false">Code → pick name</button></div>
     <div class="card" id="card"></div>
@@ -208,9 +227,10 @@ body.hasplayer #sayhint{bottom:104px}
     <ul class="receipt" id="rList"></ul>
     <p class="foot">A customer sets their produce on the counter — type its code and hit Enter. A miss tells you the right code and the item stays until you get it.</p>
   </section>
-  <p class="foot">Copied from the 8 store sheets, handwritten codes included. "—" means the sheet has no code for that item.</p>
+  <p class="foot" id="pluFoot">Copied from the 8 store sheets, handwritten codes included. "—" means the sheet has no code for that item.</p>
+<dialog id="aisleBox" aria-labelledby="aisleName"><div class="top"><h2 id="aisleName"></h2><button class="btn alt" id="aisleClose" style="flex:none">✕ Close</button></div><div class="grid" id="aisleGrid"></div></dialog>
 </main>
-<footer class="stamp" translate="no"><span id="stamp">—</span> · v2.0.0</footer>
+<footer class="stamp" translate="no"><span id="stamp">—</span> · v2.5.2</footer>
 <div class="player" id="player" translate="no" aria-label="Hands-free player">
   <button class="pbtn main" id="pPlay">■ Stop</button>
   <button class="pbtn" id="pPause" aria-label="Pause">⏸</button>
@@ -259,6 +279,7 @@ let D=[
 [7,'4455','Mandarin Wogan'],[7,'1220','Kumquat'],[7,'1230','Mexican hawthorn']
 ].map(([s,c,n,t],i)=>({i,s,c,n,t:t||''}));
 const IMG={"Taiwan spinach":"plu-taiwan-spinach.jpg","Tree tomato":"plu-tree-tomato.jpg","Small yellow potatoes":"plu-small-yellow-potatoes.jpg","Potato yellow":"plu-potato-yellow.jpg","Taro stem":"plu-taro-stem.jpg","Sweet potato leaves":"plu-sweet-potato-leaves.jpg","Pandan leaves":"plu-pandan-leaves.jpg","Chinese celery":"plu-chinese-celery.jpg","Shallot":"plu-shallot.jpg","Onion red":"plu-onion-red.jpg","Onion white":"plu-onion-white.jpg","Onion yellow":"plu-onion-yellow.jpg","Onion sweet":"plu-onion-sweet.jpg","Scallion":"plu-scallion.jpg","Chive, Korean":"plu-chive-korean.jpg","Bell pepper orange":"plu-bell-pepper-orange.jpg","Bell pepper red":"plu-bell-pepper-red.jpg","Bell pepper yellow":"plu-bell-pepper-yellow.jpg","Bell pepper green":"plu-bell-pepper-green.jpg","Pepper Anaheim":"plu-pepper-anaheim.jpg","Tomato round":"plu-tomato-round.jpg","Tomato Roma":"plu-tomato-roma.jpg","Tomato plum":"plu-tomato-plum.jpg","Tomato on vine":"plu-tomato-on-vine.jpg","Tomatillo":"plu-tomatillo.jpg","Tomatillo peeled":"plu-tomatillo-peeled.jpg","Tomato heirloom":"plu-tomato-heirloom.jpg","Tomato cherry":"plu-tomato-cherry.jpg","Tomato grape":"plu-tomato-grape.jpg","Galangal":"plu-galangal.jpg","Turmeric":"plu-turmeric.jpg","Ginger, young":"plu-ginger-young.jpg","Ginger":"plu-ginger.jpg","Carrot":"plu-carrot.jpg","Yuca":"plu-yuca.jpg","Radish green":"plu-radish-green.jpg","Radish red":"plu-radish-red.jpg","Radish watermelon":"plu-radish-watermelon.jpg","Radish Korean":"plu-radish-korean.jpg","Daikon":"plu-daikon.jpg","Potato russet":"plu-potato-russet.jpg","Potato red":"plu-potato-red.jpg","Potato sweet":"plu-potato-sweet.jpg","Purple potato":"plu-purple-potato.jpg","Potato purple sweet":"plu-potato-purple-sweet.jpg","Potato Japanese sweet":"plu-potato-japanese-sweet.jpg","Eddoes":"plu-eddoes.jpg","Malanga lila":"plu-malanga-lila.jpg","Taro big":"plu-taro-big.jpg","Taro peeled":"plu-taro-peeled.jpg","Beets":"plu-beets.jpg","Jicama":"plu-jicama.jpg","Kohlrabi":"plu-kohlrabi.jpg","Lotus root":"plu-lotus-root.jpg","Turnip":"plu-turnip.jpg","Arrowhead":"plu-arrowhead.jpg","Cabbage red":"plu-cabbage-red.jpg","Cabbage American":"plu-cabbage-american.jpg","Cabbage Napa":"plu-cabbage-napa.jpg","Cabbage Chinese":"plu-cabbage-chinese.jpg","Lettuce iceberg":"plu-lettuce-iceberg.jpg","Watercress":"plu-watercress.jpg","Cauliflower Chinese":"plu-cauliflower-chinese.jpg","Cauliflower American":"plu-cauliflower-american.jpg","Broccoli crown":"plu-broccoli-crown.jpg","Celery":"plu-celery.jpg","Asparagus":"plu-asparagus.jpg","Bamboo shoots":"plu-bamboo-shoots.jpg","Artichoke":"plu-artichoke.jpg","Bitter melon":"plu-bitter-melon.jpg","Bitter melon Indian":"plu-bitter-melon-indian.jpg","Bitter melon white":"plu-bitter-melon-white.jpg","Luffa gourd":"plu-luffa-gourd.jpg","Luffa Taiwan":"plu-luffa-taiwan.jpg","Winter melon":"plu-winter-melon.jpg","Pumpkin Japanese":"plu-pumpkin-japanese.jpg","Pumpkin Beibei":"plu-pumpkin-beibei.jpg","Pumpkin":"plu-pumpkin.jpg","Shark fin melon":"plu-shark-fin-melon.jpg","Zucchini":"plu-zucchini.jpg","Squash fuzzy":"plu-squash-fuzzy.jpg","Squash long":"plu-squash-long.jpg","Squash yellow":"plu-squash-yellow.jpg","Chayote":"plu-chayote.jpg","Cucumber":"plu-cucumber.jpg","Cucumber Tianjin":"plu-cucumber-tianjin.jpg","Cucumber Indian":"plu-cucumber-indian.jpg","Cucumber European":"plu-cucumber-european.jpg","Cucumber Chinese":"plu-cucumber-chinese.jpg","Mushroom enoki":"plu-mushroom-enoki.jpg","Cilantro, no root":"plu-cilantro-no-root.jpg","Cilantro, root on":"plu-cilantro-root-on.jpg","Culantro":"plu-culantro.jpg","Parsley":"plu-parsley.jpg","Corn":"plu-corn.jpg","Corn white":"plu-corn-white.jpg","Corn yellow":"plu-corn-yellow.jpg","Corn tri-color":"plu-corn-tri-color.jpg","Water chestnut":"plu-water-chestnut.jpg","Water caltrop":"plu-water-caltrop.jpg","Aloe vera":"plu-aloe-vera.jpg","Peanut":"plu-peanut.jpg","Fresh peanut":"plu-fresh-peanut.jpg","Chestnut":"plu-chestnut.jpg","Chestnut bag":"plu-chestnut-bag.jpg","Walnut":"plu-walnut.jpg","Sugar cane":"plu-sugar-cane.jpg","Eggplant Thai (green)":"plu-eggplant-thai-green.jpg","Eggplant Indian (purple)":"plu-eggplant-indian-purple.jpg","Eggplant American":"plu-eggplant-american.jpg","Eggplant Chinese/Japanese":"plu-eggplant-chinese-japanese.jpg","Montoi":"plu-montoi.jpg","Apple Honeycrisp":"plu-apple-honeycrisp.jpg","Apple green":"plu-apple-green.jpg","Apple yellow":"plu-apple-yellow.jpg","Apple Pink Lady":"plu-apple-pink-lady.jpg","Apple red":"plu-apple-red.jpg","Apple Red Delicious":"plu-apple-red-delicious.jpg","Apple Granny Smith":"plu-apple-granny-smith.jpg","Apple Fuji":"plu-apple-fuji.jpg","Apple Gala":"plu-apple-gala.jpg","Kiwi golden":"plu-kiwi-golden.jpg","Kiwi":"plu-kiwi.jpg","Pear fragrant":"plu-pear-fragrant.jpg","Pear fragrant (2nd)":"plu-pear-fragrant-2nd.jpg","Pear golden":"plu-pear-golden.jpg","Pear Singo":"plu-pear-singo.jpg","Pear Tianjin":"plu-pear-tianjin.jpg","Pear Qiuyue":"plu-pear-qiuyue.jpg","Pear sand":"plu-pear-sand.jpg","Mangosteen":"plu-mangosteen.jpg","Durian":"plu-durian.jpg","Dragon fruit white":"plu-dragon-fruit-white.jpg","Dragon fruit red":"plu-dragon-fruit-red.jpg","Dragon fruit small red":"plu-dragon-fruit-small-red.jpg","Dragon fruit yellow":"plu-dragon-fruit-yellow.jpg","Rambutan":"plu-rambutan.jpg","Papaya":"plu-papaya.jpg","Papaya green":"plu-papaya-green.jpg","Pineapple":"plu-pineapple.jpg","Passion fruit":"plu-passion-fruit.jpg","Star apple":"plu-star-apple.jpg","Java apple":"plu-java-apple.jpg","Lychee (branch)":"plu-lychee-branch.jpg","Lychee Feizixiao":"plu-lychee-feizixiao.jpg","Jackfruit":"plu-jackfruit.jpg","Bread fruit":"plu-bread-fruit.jpg","Soursop":"plu-soursop.jpg","Cherimoya":"plu-cherimoya.jpg","Cactus pear":"plu-cactus-pear.jpg","Cocoa fruit":"plu-cocoa-fruit.jpg","Longan":"plu-longan.jpg","Loquat":"plu-loquat.jpg","Star fruit":"plu-star-fruit.jpg","Sugar apple":"plu-sugar-apple.jpg","Mamey":"plu-mamey.jpg","Blackberry":"plu-blackberry.jpg","Blueberry":"plu-blueberry.jpg","Strawberry":"plu-strawberry.jpg","Raspberry":"plu-raspberry.jpg","Cherry":"plu-cherry.jpg","Grape red seedless":"plu-grape-red-seedless.jpg","Grape green seedless":"plu-grape-green-seedless.jpg","Grape scuppernong":"plu-grape-scuppernong.jpg","Persimmon":"plu-persimmon.jpg","Persimmon Hachiya":"plu-persimmon-hachiya.jpg","Pomegranate":"plu-pomegranate.jpg","Pomegranate premium":"plu-pomegranate-premium.jpg","Pomegranate small":"plu-pomegranate-small.jpg","Dates jujube":"plu-dates-jujube.jpg","Persimmon Fuyu":"plu-persimmon-fuyu.jpg","Coconut brown":"plu-coconut-brown.jpg","Coconut EZ open":"plu-coconut-ez-open.jpg","Coconut Thai young":"plu-coconut-thai-young.jpg","Coconut green":"plu-coconut-green.jpg","Coconut white":"plu-coconut-white.jpg","Banana flower":"plu-banana-flower.jpg","Banana":"plu-banana.jpg","Banana Thai":"plu-banana-thai.jpg","Plantain":"plu-plantain.jpg","Mango":"plu-mango.jpg","Mango round":"plu-mango-round.jpg","Mango baby":"plu-mango-baby.jpg","Mango red":"plu-mango-red.jpg","Mango honey":"plu-mango-honey.jpg","Mango green":"plu-mango-green.jpg","Mango Haden":"plu-mango-haden.jpg","Guava":"plu-guava.jpg","Guava pink":"plu-guava-pink.jpg","Apricot":"plu-apricot.jpg","Nectarine white":"plu-nectarine-white.jpg","Nectarine yellow":"plu-nectarine-yellow.jpg","Plum red":"plu-plum-red.jpg","Plum black":"plu-plum-black.jpg","Plum sugar":"plu-plum-sugar.jpg","Plum green":"plu-plum-green.jpg","Plum sour":"plu-plum-sour.jpg","Milk fruit":"plu-milk-fruit.jpg","Peach yellow":"plu-peach-yellow.jpg","Peach white":"plu-peach-white.jpg","Peach flat":"plu-peach-flat.jpg","Honeydew":"plu-honeydew.jpg","Melon Hami":"plu-melon-hami.jpg","Melon golden Hami":"plu-melon-golden-hami.jpg","Melon Korean":"plu-melon-korean.jpg","Melon cantaloupe":"plu-melon-cantaloupe.jpg","Melon Taiwan":"plu-melon-taiwan.jpg","Melon pepino":"plu-melon-pepino.jpg","Apple cantaloupe":"plu-apple-cantaloupe.jpg","Melon gold":"plu-melon-gold.jpg","Watermelon":"plu-watermelon.jpg","Watermelon small":"plu-watermelon-small.jpg","Pomelo green":"plu-pomelo-green.jpg","Pomelo green (2nd)":"plu-pomelo-green-2nd.jpg","Pomelo red":"plu-pomelo-red.jpg","Pomelo white":"plu-pomelo-white.jpg","Pomelo Chinese":"plu-pomelo-chinese.jpg","Grapefruit|4491":"plu-grapefruit-4491.jpg","Grapefruit|4494":"plu-grapefruit-4494.jpg","Lemon":"plu-lemon.jpg","Lime":"plu-lime.jpg","Tangerine Juicy Crunch":"plu-tangerine-juicy-crunch.jpg","Tangerine honey mandarin":"plu-tangerine-honey-mandarin.jpg","Orange navel":"plu-orange-navel.jpg","Mandarin Sumo":"plu-mandarin-sumo.jpg","Mandarin Murcott":"plu-mandarin-murcott.jpg","Mandarin Wogan":"plu-mandarin-wogan.jpg","Kumquat":"plu-kumquat.jpg","Mexican hawthorn":"plu-mexican-hawthorn.jpg","Butternut squash":"plu-butternut-squash.jpg","Murasaki sweet potato":"plu-murasaki-sweet-potato.jpg"};
+function SHEET_URL(tab){return 'https://docs.google.com/spreadsheets/d/1rTzjhimtnN6D9OEuXSSwg6g0wfu6brEZNSsK_gBmpoo/gviz/tq?tqx=out:csv&headers=1&sheet='+tab}
 const esa=x=>String(x).replace(/"/g,'&quot;');
 const img=d=>{const f=d.p!==undefined?d.p:(IMG[d.n+'|'+d.c]||IMG[d.n]);const src=!f?'':/^https?:\/\//i.test(f)?f:'Images/'+f;return src?`<img src="${esa(src)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'noimg',textContent:${JSON.stringify(d.n[0]).replace(/"/g,"&quot;")}}))">`:`<span class="noimg">${d.n[0]}</span>`};
 const ICO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
@@ -279,9 +300,68 @@ function draw(){
   $('count').textContent=list.length+(list.length===1?' item':' items');
   $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div>${altName(d)}<div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
 }
-$('q').oninput=draw;
-function setMode(m){if(allOn||playing)stopSound();mode=m;if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('lookBar').hidden=m!=='look';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():draw()}
-$('mLook').onclick=()=>setMode('look');$('mPrac').onclick=()=>setMode('prac');$('mGame').onclick=()=>setMode('game');$('mReg').onclick=()=>setMode('reg');
+$('q').oninput=()=>mode==='find'?drawFind():draw();
+/* Find an item: reads the "Aisles" tab of the same sheet. */
+let A=[];
+const AISLES=SHEET_URL('Aisles'),GRID=SHEET_URL('Grid%20by%20product');
+const SECT={a8:12}; // sections counted from the front (registers) to the back; only aisle 8 south is numbered so far
+function useAisles(R){const h=(R[0]||[]).map(x=>x.trim().toLowerCase());if(h.indexOf('item')<0||h.indexOf('aisle')<0)return;
+  const get=(r,k)=>{const v=h.indexOf(k)<0?'':(r[h.indexOf(k)]||'').trim();return /^(#|loading)/i.test(v)?'':v};
+  A=R.slice(1).filter(r=>get(r,'item')).map(r=>({n:get(r,'item'),c:'',other:get(r,'other names'),aisle:get(r,'aisle'),side:get(r,'side'),spot:get(r,'spot'),check:get(r,'check'),photo:get(r,'photo'),
+    L:{zh:get(r,'chinese'),es:get(r,'spanish'),ja:get(r,'japanese'),ko:get(r,'korean'),ru:get(r,'russian')}}));
+  if(mode==='find')drawFind()}
+// "Grid by product": one row per product, one cell holds where it is.
+function useGrid(R){const h=(R[0]||[]).map(x=>x.trim().toLowerCase()),c=k=>h.indexOf(k),ci=c('item'),f=c('aisle 1'),l=c('end caps');if(ci<0||f<0||l<0)return;
+  const g=(r,k)=>{const v=c(k)<0?'':(r[c(k)]||'').trim();return /^(#|loading)/i.test(v)?'':v};
+  A=R.slice(1).filter(r=>(r[ci]||'').trim()).map(r=>{let k=-1;for(let j=f;j<=l;j++)if((r[j]||'').trim()){k=j;break}
+    const t=k<0?'':r[k].trim(),m=t.match(/\bsections?\s+(\d+)(?:\s*(?:to|-|–)\s*(\d+))?/i);
+    return{n:r[ci].trim(),c:'',other:g(r,'other names'),aisle:k<0?'':R[0][k].trim(),loc:t,side:(t.match(/\b(north|south)\s+side/i)||[])[1]||'',sec:m?[+m[1],+(m[2]||m[1])]:null,check:g(r,'check'),checked:g(r,'last checked'),photo:g(r,'photo'),
+      L:{zh:g(r,'chinese'),es:g(r,'spanish'),ja:g(r,'japanese'),ko:g(r,'korean'),ru:g(r,'russian')}}});
+  if(mode==='find')drawFind()}
+const useAny=R=>((R[0]||[]).some(x=>/^aisle 1$/i.test(x.trim()))?useGrid:useAisles)(R);
+const aisleName=a=>/^\d+$/.test(a.aisle)?'Aisle '+a.aisle:a.aisle;
+// Which map area a sheet row lights up.
+function mapKey(a){const n=aisleName(a),m=n.match(/^Aisle (\d+)$/i);if(m)return 'a'+m[1];if(/^restroom/i.test(a.n))return 'wc';return /^entry/i.test(n)?'entry':/^back wall/i.test(n)?'back':/butcher|meat/i.test(n)?'meat':/produce/i.test(n)?'produce':/front/i.test(n)?'front':/food court|cooler/i.test(n)?'cooler':''}
+// Light only the side or the section of an aisle that matches; other areas light whole.
+function hilite(rows){
+  for(const o of document.querySelectorAll('#map .sect'))o.remove();
+  const full=new Set(),near=new Set(),NS='http://www.w3.org/2000/svg';
+  for(const a of rows){const k=mapKey(a);if(!k)continue;const g=document.querySelector(`#map [data-m="${k}"]`),s=a.side.toLowerCase();
+    if(!g||!/^a\d+$/.test(k)||!(s||(a.sec&&SECT[k]))){full.add(k);continue}
+    const r=g.querySelector('rect'),x=+r.getAttribute('x'),y=+r.getAttribute('y'),w=+r.getAttribute('width'),h=+r.getAttribute('height');
+    let X=x,W=w,Y=y,H=h;if(s){W=w/2;if(s==='south')X=x+w/2}
+    if(a.sec&&SECT[k]){const u=h/SECT[k];Y=y+h-a.sec[1]*u;H=(a.sec[1]-a.sec[0]+1)*u}
+    const o=document.createElementNS(NS,'rect');o.setAttribute('class','sect');for(const [n,v] of [['x',X],['y',Y],['width',W],['height',H],['rx',6]])o.setAttribute(n,v);
+    r.after(o);near.add(k)}
+  for(const g of document.querySelectorAll('#map [data-m]')){g.classList.toggle('lit',full.has(g.dataset.m));g.classList.toggle('near',near.has(g.dataset.m)&&!full.has(g.dataset.m))}
+}
+function drawFind(){
+  const words=$('q').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const list=A.map((a,k)=>[a,k]).filter(([a])=>{const hay=[a.n,a.other,aisleName(a),...Object.values(a.L)].join(' ').toLowerCase();return words.every(w=>hay.includes(w))});
+  hilite(words.length?list.map(([a])=>a):[]);
+  // the full list is long, so it only shows for a search; a whole aisle opens from the map
+  $('fCount').textContent=!A.length?'':words.length?list.length+(list.length===1?' place':' places'):'Tap an aisle on the map to see everything in it';
+  $('fGrid').innerHTML=!A.length?'<p class="empty">The aisle list could not be loaded yet.</p>':!words.length?'':list.length?list.map(spotCard).join(''):'<p class="empty">Nothing matches that. Try another word.</p>';
+}
+const checkedNote=a=>{if(a.loc===undefined)return'';const d=new Date(a.checked);const t=isNaN(d)?'Not checked yet':'Checked '+d.toLocaleDateString('en-US',{month:'short',day:'numeric'})+(Date.now()-d>30*864e5?' · may have moved':'');return`<div class="note">${t}</div>`};
+const spotCard=([a,k])=>`<div class="spot"><div><span class="where">${esc(aisleName(a))}</span><div class="name">${esc(a.loc||[a.side,/^\d/.test(a.spot)?'Spot '+a.spot:a.spot].filter(Boolean).join(' · '))}</div><div>${esc(a.n)}</div>${altName(a)}${checkedNote(a)}${a.check?`<div class="note">Check: ${esc(a.check)}</div>`:''}${/^https:\/\//i.test(a.photo)?`<img src="${esa(a.photo)}" alt="" loading="lazy">`:''}</div><button class="say notranslate" translate="no" data-find="${k}" aria-label="Say it out loud">${ICO}</button></div>`;
+function openAisle(key){
+  const here=A.map((a,k)=>[a,k]).filter(([a])=>mapKey(a)===key);
+  $('aisleName').textContent=/^a\d+$/.test(key)?'Aisle '+key.slice(1):{entry:'Entryway',back:'Back wall, aisles 9–11',meat:'Butcher Shop',wc:'Restrooms',front:'Front',produce:'Produce',cooler:'Dairy coolers, west of the restaurant'}[key]||key;
+  $('aisleGrid').innerHTML=here.length?here.map(spotCard).join(''):'<p class="empty">Nothing listed here yet.</p>';
+  $('aisleBox').showModal();$('aisleBox').scrollTop=0;
+}
+for(const g of document.querySelectorAll('#map [data-m]')){
+  const m=g.dataset.m;g.setAttribute('tabindex','0');g.setAttribute('role','button');
+  g.setAttribute('aria-label',/^a\d+$/.test(m)?'Aisle '+m.slice(1):g.textContent.trim()==='\u{1F6BB}'?'Restrooms':g.textContent.trim());
+  g.onclick=()=>openAisle(m);g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openAisle(m)}};
+}
+$('aisleClose').onclick=()=>$('aisleBox').close();
+$('fGrid').onclick=$('aisleGrid').onclick=e=>{const b=e.target.closest('[data-find]');if(b)say(A[+b.dataset.find],'name',b)};
+// a tap on the dark area outside the box closes it
+$('aisleBox').onclick=e=>{if(e.target!==$('aisleBox'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()};
+function setMode(m){if(allOn||playing)stopSound();if((mode==='find')!==(m==='find'))$('q').value='';mode=m;try{localStorage.setItem('pluMode',m)}catch(e){}if(m!=='game'){clearInterval(gtick);clearInterval(gpeek)}$('mLook').setAttribute('aria-pressed',m==='look');$('mPrac').setAttribute('aria-pressed',m==='prac');$('mGame').setAttribute('aria-pressed',m==='game');$('mReg').setAttribute('aria-pressed',m==='reg');$('look').hidden=m!=='look';$('find').hidden=m!=='find';$('mFind').setAttribute('aria-pressed',m==='find');$('lookBar').hidden=m!=='look'&&m!=='find';$('chips').style.display=m==='find'?'none':'';$('pluFoot').hidden=m==='find';$('q').placeholder=m==='find'?'What are they looking for?':'Type a name or a code…';$('prac').hidden=m!=='prac';$('game').hidden=m!=='game';$('reg').hidden=m!=='reg';m==='game'?newGame():m==='reg'?startReg():m==='prac'?next():m==='find'?drawFind():draw()}
+$('mLook').onclick=()=>setMode('look');$('mFind').onclick=()=>setMode('find');$('mPrac').onclick=()=>setMode('prac');$('mGame').onclick=()=>setMode('game');$('mReg').onclick=()=>setMode('reg');
 function setSub(m){sub=m;$('sType').setAttribute('aria-pressed',m==='type');$('sPick').setAttribute('aria-pressed',m==='pick');next()}
 $('sType').onclick=()=>setSub('type');$('sPick').onclick=()=>setSub('pick');
 const pool=()=>D.filter(d=>d.c&&(sec<0||d.s===sec));
@@ -338,7 +418,7 @@ function setLang(k){
   spoken=k;try{localStorage.setItem('pluLang',k)}catch(e){}
   document.querySelectorAll('#langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
   if(allOn)stopSound();
-  draw();
+  mode==='find'?drawFind():draw();
   if(k!=='en'){const m=langMeta(k);
     if(!voiceFor(m[2]))hint('Showing '+m[1]+'. This device has no '+m[1]+' voice installed — the words still show, so you can point to them.')}
 }
@@ -606,7 +686,7 @@ document.addEventListener('keydown',e=>{
 
 /* Live list: reads the "PLU" tab of the Enson Market PLU Codes Google Sheet so the manager can edit it.
    Uses the last good copy if the sheet can't be reached, and the built-in list as a final fallback. */
-const SHEET='https://docs.google.com/spreadsheets/d/1rTzjhimtnN6D9OEuXSSwg6g0wfu6brEZNSsK_gBmpoo/gviz/tq?tqx=out:csv&headers=1&sheet=PLU';
+const SHEET=SHEET_URL('PLU');
 function parseCSV(t){const R=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
   if(q){if(ch=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=ch}
   else if(ch=='"')q=true;else if(ch==','){row.push(f);f=''}else if(ch=='\n'||ch=='\r'){if(ch=='\r'&&t[i+1]=='\n')i++;row.push(f);R.push(row);row=[];f=''}else f+=ch}
@@ -618,10 +698,15 @@ function useRows(R){const h=R[0].map(x=>x.trim().toLowerCase());const col=k=>h.i
     const sn=(si<0?'':(r[si]||'')).trim()||'Other';let k=secs.indexOf(sn);if(k<0){secs.push(sn);k=secs.length-1}
     out.push({i:out.length,s:k,c,n,t:ti<0?'':(r[ti]||'').trim(),p:pi<0?'':(r[pi]||'').trim(),pr:pri<0?'':(r[pri]||'').trim(),L:Object.fromEntries(LC.filter(([k,ix])=>ix>=0&&(r[ix]||'').trim()).map(([k,ix])=>[k,r[ix].trim()])),top:hi>=0&&/^(true|yes|y|x|1|✓|✔)$/i.test((r[hi]||'').trim())})}
   if(out.length<10)return false;S=secs;D=out;return true}
-function applyLive(R){if(!useRows(R))return false;if(sec>=S.length)sec=-1;chips();mode==='look'?draw():mode==='game'?newGame():mode==='reg'?newCustomer():next();return true}
+function applyLive(R){if(!useRows(R))return false;if(sec>=S.length)sec=-1;chips();mode==='look'?draw():mode==='find'?0:mode==='game'?newGame():mode==='reg'?newCustomer():next();return true}
 window.pluItem=i=>D[i];window.pluHint=t=>hint(t);window.pluSpeak=(d,w,lang)=>say(d,w,null,lang);window.pluNameIn=(d,k)=>nameIn(d,k);window.pluLang=()=>spoken;window.pluSetLang=k=>setLang(k);window.pluStop=()=>stopSound();
 try{const c=localStorage.getItem('pluSheet');if(c)applyLive(JSON.parse(c))}catch(e){}
 fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);if(applyLive(R)){try{localStorage.setItem('pluSheet',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
+try{const c=localStorage.getItem('pluGrid');if(c)useAny(JSON.parse(c))}catch(e){}
+const getTab=(u,key)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);useAny(R);if(!A.length)return Promise.reject();try{localStorage.setItem(key,JSON.stringify(R))}catch(e){}});
+getTab(GRID,'pluGrid').catch(()=>getTab(AISLES,'pluAisles')).catch(()=>{});
+// reopen the tab you were on before a refresh
+try{const m=localStorage.getItem('pluMode');if(['find','prac','game','reg'].includes(m))setMode(m)}catch(e){}
 }
 </script>
 <script>
