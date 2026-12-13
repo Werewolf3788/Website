@@ -466,9 +466,6 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     window.addEventListener('appinstalled', () => { installPrompt = null; refreshInstallButtons(); toast('App installed.'); });
     const isTouch = () => window.matchMedia('(pointer: coarse)').matches || window.matchMedia(BOTTOM_NAV_QUERY).matches;
     const isAndroid = () => /android/i.test(navigator.userAgent);
-    const INSTALL_DISMISS_KEY = 'ww_install_dismissed_v1';
-    const INSTALL_DISMISS_MS = 7 * 24 * 3600 * 1000;
-    const installDismissed = () => { try { return Date.now() - Number(localStorage.getItem(INSTALL_DISMISS_KEY) || 0) < INSTALL_DISMISS_MS; } catch (e) { return false; } };
 
     // How to install on this device when the browser has not handed us a one-tap prompt
     function installHelp() {
@@ -481,31 +478,8 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         // Drawer / "More" button: always offered on phones until the app is installed
         const show = !isStandalone() && (!!installPrompt || isIos() || isTouch());
         document.querySelectorAll('[data-ww-install]').forEach(b => { b.hidden = !show; });
-        renderInstallBanner();
     }
 
-    // Small banner above the bottom nav: one tap to install (or step-by-step help on iPhone / other browsers)
-    function renderInstallBanner() {
-        let el = document.getElementById('ww-install-banner');
-        const want = !OWN_PWA && !isStandalone() && !installDismissed() && (!!installPrompt || isTouch());
-        if (!want) { if (el) el.remove(); return; }
-        if (!el) {
-            el = document.createElement('div');
-            el.id = 'ww-install-banner';
-            el.setAttribute('role', 'region');
-            el.setAttribute('aria-label', 'Install the app');
-            document.body.appendChild(el);
-        }
-        const oneTap = !!installPrompt;
-        el.innerHTML = `<img src="${esc(rootUrl('icons/icon-192.png'))}" alt="">
-            <div class="ww-ib-text"><strong>Install Werewolf Project</strong><span>${oneTap ? 'Add it to your home screen for a full-screen app.' : esc(installHelp())}</span></div>
-            ${oneTap ? '<button type="button" class="ww-ib-go" data-ww-install>Install</button>' : ''}
-            <button type="button" class="ww-ib-x" data-ww-install-dismiss aria-label="Dismiss">\u2715</button>`;
-    }
-    function dismissInstallBanner() {
-        try { localStorage.setItem(INSTALL_DISMISS_KEY, String(Date.now())); } catch (e) { /* private mode */ }
-        const el = document.getElementById('ww-install-banner'); if (el) el.remove();
-    }
     async function promptInstall() {
         if (installPrompt) {
             installPrompt.prompt();
@@ -515,7 +489,6 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
             toast(installHelp(), 8000);
         }
     }
-    document.addEventListener('click', (e) => { if (e.target.closest('[data-ww-install-dismiss]')) dismissInstallBanner(); });
 
     // --------------------------------------------------------- service worker
     let swReg = null;
@@ -641,6 +614,31 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         refreshPushState();
     }
 
+    // ------------------------------------------------- new-album ad: shows 12 seconds, then comes back once an hour
+    const AD_KEY = 'ww_album_ad_last', AD_EVERY = 3600e3, AD_SHOW = 12e3;
+    async function maybeShowAlbumAd() {
+        // the home page has its own album badge; the music page is the destination
+        if (document.visibilityState !== 'visible' || document.getElementById('ww-album-ad') || document.getElementById('album-countdown-badge') || /\/music\//.test(location.pathname)) return;
+        let last = 0; try { last = Number(localStorage.getItem(AD_KEY)) || 0; } catch (e) { /* private mode: shows each page load */ }
+        if (Date.now() - last < AD_EVERY) return;
+        try {
+            const data = (await (await fetch(`${RTDB}/site/music_releases.json`)).json()) || {};
+            const now = Date.now();
+            const day = (d) => { const m = String(d || '').match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/); return m ? new Date(+m[1], +m[2] - 1, +m[3]).getTime() : NaN; };
+            // soonest upcoming release; once it drops the ad stops
+            const pick = Object.values(data).filter(Boolean).map(r => ({ r, t: day(r.date) })).filter(x => x.t > now).sort((a, b) => a.t - b.t)[0];
+            if (!pick) return;
+            const { r, t } = pick, img = r.image || r.img || r.icon || '';
+            const el = document.createElement('a');
+            el.id = 'ww-album-ad'; el.className = 'ww-float'; el.href = rootUrl('music/music.html');
+            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>New album coming soon</strong><span>${esc(r.name || r.title || '')} · ${new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span></div><button type="button" aria-label="Close">✕</button>`;
+            el.querySelector('button').addEventListener('click', (e) => { e.preventDefault(); el.remove(); });
+            document.body.appendChild(el);
+            try { localStorage.setItem(AD_KEY, String(Date.now())); } catch (e) { /* ignore */ }
+            setTimeout(() => el.remove(), AD_SHOW);
+        } catch (e) { /* offline / blocked: try again next minute */ }
+    }
+
     // ---------------------------------------------------------------- boot
     async function boot() {
         ensureHead();
@@ -658,6 +656,8 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         refreshPushState();
         // give Chrome a moment to offer its one-tap install prompt, then show the banner
         setTimeout(refreshInstallButtons, 2500);
+        setTimeout(maybeShowAlbumAd, 3000);
+        setInterval(maybeShowAlbumAd, 60000);
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();

@@ -55,6 +55,9 @@ jobs:
         run: python3 scripts/movies-seo.py
         continue-on-error: true
 
+      - name: Stamp sw.js (every deploy changes it, so phones and the installed app show the update banner)
+        run: sed -i "s/^const CACHE_NAME = .*/const CACHE_NAME = 'ww-shell-$GITHUB_SHA';/" sw.js && grep -q "$GITHUB_SHA" sw.js
+
       - name: Deploy to Firebase Hosting
         uses: w9jds/firebase-action@master
         with:
