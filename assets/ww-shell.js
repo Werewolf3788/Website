@@ -631,7 +631,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
             const { r, t } = pick, img = r.image || r.img || r.icon || '';
             const el = document.createElement('a');
             el.id = 'ww-album-ad'; el.className = 'ww-float'; el.href = rootUrl('music/music.html');
-            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>New album coming soon</strong><span>${esc(r.name || r.title || '')}${up ? ' · ' + new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : ''}</span></div><button type="button" aria-label="Close">✕</button>`;
+            el.innerHTML = `${img ? `<img src="${esc(img)}" alt="">` : ''}<div><strong>New album coming soon</strong><span>${esc(r.name || r.title || '')} · ${new Date(t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}</span></div><button type="button" aria-label="Close">✕</button>`;
             el.querySelector('button').addEventListener('click', (e) => { e.preventDefault(); el.remove(); });
             document.body.appendChild(el);
             try { localStorage.setItem(AD_KEY, String(Date.now())); } catch (e) { /* ignore */ }
