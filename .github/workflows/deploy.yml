@@ -49,6 +49,9 @@ jobs:
       - name: Stamp version.json (open game pages reload themselves when this changes)
         run: printf '{"v":"%s","at":"%s"}\n' "$GITHUB_SHA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > version.json
 
+      - name: Stamp sw.js (every deploy changes it, so phones and the installed app show the update banner)
+        run: sed -i "s/^const CACHE_NAME = .*/const CACHE_NAME = 'ww-shell-$GITHUB_SHA';/" sw.js && grep -q "$GITHUB_SHA" sw.js
+
       - name: Deploy to Firebase Hosting
         uses: w9jds/firebase-action@master
         with:
