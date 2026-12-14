@@ -227,6 +227,7 @@ window.appState = {
 
         const newUrl = `${window.location.pathname}?game=${CURRENT_GAME_KEY}`;
         window.history.replaceState({ path: newUrl }, '', newUrl);
+        window.dispatchEvent(new CustomEvent('ww-game', { detail: CURRENT_GAME_KEY }));   // lets add-ons like cotw-kills.js follow the game switch
 
         this.collectibles = {};
         this.stashes = {};
@@ -924,6 +925,7 @@ function loadSteamAchievementNames(st) {
 }
 
 window.appState.applyStateToUI = function() {
+    window.dispatchEvent(new Event('ww-state'));   // lets add-ons like cotw-kills.js re-read your save and your squad's
     // Editable resource counters ("resources" in the game JSON): show the saved amounts.
     document.querySelectorAll('.res-input[data-res]').forEach(el => {
         if (document.activeElement === el) return;

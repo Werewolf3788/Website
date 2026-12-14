@@ -878,6 +878,9 @@
         <!-- Section 3: Dynamic Reserve Containers -->
         <main id="section-container" role="main"></main>
 
+        <!-- Map animals + shared kill tracker, built by cotw-kills.js -->
+        <div id="cotw-kills-host"></div>
+
         <!-- Squad Comparison Deck -->
         <section style="margin-top: 10px; margin-bottom: 25px;">
             <div id="friendsComparisonContainer"></div>
@@ -927,6 +930,8 @@
             new MutationObserver(() => enforceDomainRouting()).observe(document.body, { childList: true, subtree: true });
         });
     </script>
+
+    <script src="./cotw-kills.js"></script>
 
     <!-- App Engine Script Connection -->
     <script type="module" src="./script.js?v=7.2.0"></script>
