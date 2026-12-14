@@ -226,6 +226,7 @@
         }
         // Universal page: build and subscribe only once COTW is actually selected
         var sync = function (key) {
+            shownGame = key;
             var on = isCotwGame(key);
             host.hidden = !on;
             if (on) build(host);
@@ -237,14 +238,16 @@
     // One-time move of kills logged on 2026-12-09 into the old shared list (RTDB site/cotw_kills,
     // before PR 128) into your own save. Only kills you logged (same uid) are copied, ids keep them from doubling.
     // shortcut: "done" is remembered per browser, so a copied kill you delete may come back on another device.
-    var importing = false;
+    var importing = false, shownGame = '';
     function importOldKills() {
         var A = app(), u = A && A.currentUser;
-        if (importing || !u || !u.uid || !firebase.database || A._loadedKey !== A.saveKey()) return;
+        var key = A && A.saveKey && A.saveKey();
+        if (importing || !u || !u.uid || !firebase.database || !isCotwGame(shownGame) || A._loadedKey !== key) return;
         var flag = 'cotw_kt_imported_' + u.uid;
         try { if (localStorage.getItem(flag)) return; } catch (e) {}
         importing = true;
-        firebase.database().ref('site/cotw_kills').once('value').then(function (snap) {
+        firebase.database().ref('site/cotw_kills').orderByChild('uid').equalTo(u.uid).once('value').then(function (snap) {
+            if (!isCotwGame(shownGame) || A.saveKey() !== key || A._loadedKey !== key) return;   // switched game meanwhile: next visit
             var have = new Set((A.harvestLog || []).map(function (h) { return h && h.id; }));
             var add = [];
             snap.forEach(function (c) {
@@ -258,7 +261,7 @@
             A.applyStateToUI();
             A._saveLabel = 'Brought back ' + add.length + ' earlier kill' + (add.length > 1 ? 's' : '');
             return Promise.resolve(A.saveProgress()).then(function (ok) {
-                if (ok !== false) try { localStorage.setItem(flag, '1'); } catch (e) {}
+                if (ok === true) try { localStorage.setItem(flag, '1'); } catch (e) {}
             });
         }).catch(function (e) {
             console.warn('[COTW] old kill list not readable:', e && e.message);   // rule not published yet: try again next visit

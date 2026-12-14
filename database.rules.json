@@ -219,8 +219,11 @@
         }
       },
       "cotw_kills": {
-        ".read": "auth != null",
-        ".write": false
+        ".read": "auth != null && query.orderByChild == 'uid' && query.equalTo == auth.uid",
+        ".write": false,
+        ".indexOn": [
+          "uid"
+        ]
       }
     },
     "platforms": {
