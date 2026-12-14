@@ -217,6 +217,10 @@
             }
           }
         }
+      },
+      "cotw_kills": {
+        ".read": "auth != null",
+        ".write": false
       }
     },
     "platforms": {
