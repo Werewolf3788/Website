@@ -38,6 +38,55 @@
           "type": "Story expansion",
           "name_unconfirmed": true,
           "owned": true
+        },
+        {
+          "name": "Predator Premium Pack",
+          "productId": "UP0001-CUSA02902_00-GRWPREDATORPACK0",
+          "store_url": "https://store.playstation.com/en-us/product/UP0001-CUSA02902_00-GRWPREDATORPACK0",
+          "type": "Cosmetic pack",
+          "price_usd": 11.99,
+          "released": "2026-08-06",
+          "free": false,
+          "requires": "Base game Tom Clancy's Ghost Recon Wildlands",
+          "summary": "Paid cosmetic pack from the 6 Aug 2026 update. It does not gate Last Rites or The Jungle Moved. Those stay free. Buying the pack instant-unlocks the free Predator mission rewards plus extra Predator cosmetics and two weapons.",
+          "contents": [
+            "Tank Top, Predator Wristblades, and the Predator close-quarters execution",
+            "Predator Helmet facewear with Predator thermal vision",
+            "Predator T-shirt, Predator patch, Rick's Glasses",
+            "Four facial paints: Dutch, Billy, Poncho, Muddy Dutch",
+            "Muddy Dutch left-arm and right-arm tattoos",
+            "Billy's Hat and Blain's Hat",
+            "M16 assault rifle and R93 LRS2 sniper rifle",
+            "Instant unlock of the free The Jungle Moved rewards: Predator Bio-Mask, Predator Facial Paint, left and right arm tattoos, and Countdown left and right arm tattoos"
+          ],
+          "also_on": [
+            {
+              "store": "Steam",
+              "appId": 4784420,
+              "store_url": "https://store.steampowered.com/app/4784420/Tom_Clancys_Ghost_Recon_Wildlands_Predator_Premium_Pack/",
+              "price_usd": 11.99
+            },
+            {
+              "store": "Xbox",
+              "productId": "9NB8ZKVDJ5PD",
+              "store_url": "https://www.xbox.com/en-US/games/store/tom-clancys-ghost-recon-wildlands-predator-premium-pack/9nb8zkvdj5pd",
+              "price_usd": 11.99
+            }
+          ],
+          "sources": [
+            {
+              "title": "PlayStation Store (US)",
+              "url": "https://store.playstation.com/en-us/product/UP0001-CUSA02902_00-GRWPREDATORPACK0"
+            },
+            {
+              "title": "Xbox Store (US)",
+              "url": "https://www.xbox.com/en-US/games/store/tom-clancys-ghost-recon-wildlands-predator-premium-pack/9nb8zkvdj5pd"
+            },
+            {
+              "title": "Steam",
+              "url": "https://store.steampowered.com/app/4784420/Tom_Clancys_Ghost_Recon_Wildlands_Predator_Premium_Pack/"
+            }
+          ]
         }
       ]
     },
@@ -2149,6 +2198,334 @@
           "region": "Fallen Ghosts",
           "location": "Unlocked by playing the Fallen Ghosts expansion",
           "guide": "The expansion adds exclusive weapons. Their names are not recorded yet."
+        }
+      ]
+    },
+    "last_rites": {
+      "quest_name": "Last Rites",
+      "region": "Last Rites",
+      "description": "Free Title Update 1.32 story (6 Aug 2026). Standalone from the main menu, against La Llorona and Los Penitentes. Tick a mission when you finish it. Coordinates that Ubisoft did not publish are marked pending.",
+      "free_update": true,
+      "items": [
+        {
+          "id": "lr_operation_lazarus",
+          "code": "LR-CAI-01",
+          "name": "Operation Lazarus",
+          "region": "Caimanes",
+          "location": "Last Rites main-menu mission · Unidad clinic, then the southern blacksite · coordinates pending",
+          "category": "Story mission",
+          "tags": "last rites free update la llorona caimanes",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Title Update 1.32. No campaign completion.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=21s",
+          "video_time": "0:21",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. On the main menu, choose Last Rites. Do not start this from the campaign map.\n2. In Caimanes, hit the Unidad clinic outpost. The intel is upstairs in the southernmost building, on a desk of files. The left-hand window is a reported exit.\n3. Optional Picture Evidence in the red-roof house: pending whether it can be missed for good.\n4. Drive south to the Unidad blacksite (El Cerebro's old island). Cut the generator so the drone jammer, lights, and alarms drop together.\n5. Take the intel upstairs, then leave the alarm radius. Reinforcements keep coming until you break contact.\n\nRequirements: own Wildlands and install update 1.32.\nTips: this is an intel grab. Clearing every soldier is how runs get stuck.\nDifficulty and time: pending. Video backup from 0:21 (briefing) and 3:29 (blacksite).\nMission title is from the KeenGamer walkthrough. Ubisoft's notes only say a Last Rites button on the main menu."
+        },
+        {
+          "id": "lr_deadly_obsession",
+          "code": "LR-OCO-01",
+          "name": "Deadly Obsession",
+          "region": "Ocoro",
+          "location": "Vargas villa, outskirts of Pujio · PlayStation Blog spells it Varga's villa · coordinates pending",
+          "category": "Story mission",
+          "tags": "last rites free update vargas varga ocoro",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Finish Operation Lazarus inside Last Rites.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=555s",
+          "video_time": "9:15",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "related_items": [
+            "lr_operation_lazarus"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. Go to Victor Vargas's villa in Ocoro (outskirts of Pujio). Front gate, or skydive the south cliff to skip the wall.\n2. Clear the cultists quietly if you can. Upstairs, left room: inspect the body in the chair, then play the bodycam at the bar.\n3. Downstairs, left, server room: hack the laptop and hold the upload. The second-floor stairs are the reported angle.\n4. When it finishes, follow Price's next rally. The walkthrough says Villa Verde.\n\nRequirements: Operation Lazarus done in this Last Rites save.\nTips: you do not have to stand on the laptop.\nDifficulty and time: pending. Villa coordinates were not published. Video backup from 9:15, hack at 15:44."
+        },
+        {
+          "id": "lr_and_your_enemies_closer",
+          "code": "LR-03",
+          "name": "And Your Enemies Closer",
+          "region": "Last Rites",
+          "location": "Rooftop shrine · province pending (story uses Caimanes, Ocoro, Villa Verde, Espiritu Santo)",
+          "category": "Story mission",
+          "tags": "last rites free update shrine drone",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Finish Deadly Obsession. Can be done before or after Vow of Silence.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=1519s",
+          "video_time": "25:19",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "related_items": [
+            "lr_deadly_obsession",
+            "lr_vow_of_silence"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. After Deadly Obsession this unlocks with Vow of Silence. Either first.\n2. One jammer blocks your drone. Its generator is reported on the southeast corner.\n3. Climb that corner, shut the generator off, then record the rooftop prayer with the drone until the objective completes.\n\nRequirements: Deadly Obsession.\nTips: killing the generator is the quiet path. Shooting the jammer wakes the base.\nProvince, coordinates, difficulty, and time: pending. Video backup from 25:19."
+        },
+        {
+          "id": "lr_vow_of_silence",
+          "code": "LR-04",
+          "name": "Vow of Silence",
+          "region": "Last Rites",
+          "location": "Los Penitentes grain facility · a short drive from the shrine · province and coordinates pending",
+          "category": "Story mission",
+          "tags": "last rites free update capture interrogation",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Finish Deadly Obsession. The cultist must be taken alive.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=1805s",
+          "video_time": "30:05",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "related_items": [
+            "lr_and_your_enemies_closer"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. Grain facility a short drive from the shrine. Drone it first. Tripwires and bear traps are reported, and there is no jammer.\n2. Come in from the southwest. The cultist is outside on the second floor, by the mortar at the back.\n3. Grab him alive, drag him outside the base, then interrogate. Questioning him in the compound gets you shot.\n\nRequirements: Deadly Obsession. Target must live.\nTips: mark traps with the drone before you step in.\nProvince, coordinates, difficulty, and time: pending. Video backup around 30:05."
+        },
+        {
+          "id": "lr_with_extreme_prejudice",
+          "code": "LR-05",
+          "name": "With Extreme Prejudice",
+          "region": "Last Rites",
+          "location": "Main Los Penitentes base · comms shack reported on the northeast corner · province and coordinates pending",
+          "category": "Story mission",
+          "tags": "last rites free update comms hack",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "The walkthrough places this after the shrine and the grain facility. An official order was not published.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=1519s",
+          "video_time": "25:19",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "related_items": [
+            "lr_vow_of_silence",
+            "lr_price_of_freedom"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. Main cult base, reported north of the shrine and the grain facility. It is a repurposed Unidad base with no jammer, so drone the towers first.\n2. The comms laptop is reported in the shack on the northeastern corner. Hack it and leave. You do not need to clear the garrison.\n3. Pick up Agent Price once you are out. She is required for the finale.\n\nRequirements: the two missions after Deadly Obsession, as reported by the walkthrough.\nTips: treat it as a smash-and-grab.\nProvince, coordinates, difficulty, and time: pending. A dedicated timestamp for this hack was not marked on the full-run video."
+        },
+        {
+          "id": "lr_price_of_freedom",
+          "code": "LR-ESP-01",
+          "name": "The Price of Freedom",
+          "region": "Espiritu Santo",
+          "location": "Alta Gracia mine, then the rally at Espiritu Santo Alpha · coordinates pending",
+          "category": "Story mission",
+          "tags": "last rites free update la llorona capture espiritu santo",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Emily Price must be with you. La Llorona must be taken alive. Either death fails the mission.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=2222s",
+          "video_time": "37:02",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "related_items": [
+            "lr_completion_rewards",
+            "lr_with_extreme_prejudice"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. Meet Emily Price, hold Lead, and drive to the Alta Gracia mine. Stop short of the gate.\n2. Clear the garrison from the south with the drone, then enter the mine. Use night vision or thermal in the tunnels.\n3. Take La Llorona alive at the end of the tunnels. She does not follow by herself. Let go between waves so you can shoot, then grab her again.\n4. Survive the fight at the exit. If Price or La Llorona dies, the mission fails.\n5. Drive to Espiritu Santo Alpha, southwest of the mine. The jungle track is the reported safe road. Interact with the hideout door to finish Last Rites.\n\nHer name in the patch notes is La Llorona, The Weeping Woman. Ines Cortes / Ines Cortez is guide-and-video spelling and is pending an official spelling.\nRequirements: Price in your lead, both of them alive.\nDifficulty and time: pending. Mine coordinates were not published. Video backup from 37:02, debrief at 47:45."
+        },
+        {
+          "id": "lr_completion_rewards",
+          "code": "LR-RWD-01",
+          "name": "Last Rites completion skins",
+          "region": "Last Rites",
+          "location": "Character Smith · Operator Skins and Iconic Skins · unlocked when The Price of Freedom is done",
+          "category": "Reward",
+          "tags": "last rites free update operator skin iconic skin",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Complete Last Rites.",
+          "video_url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=2865s",
+          "video_time": "47:45",
+          "image_url": "https://i.ytimg.com/vi/FBYKFRgPKNw/hqdefault.jpg",
+          "related_items": [
+            "lr_price_of_freedom"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC.\n\n1. Finish The Price of Freedom.\n2. The patch notes say that completion unlocks two new Operator skins and one new Iconic skin. Tick this once all three are in Character Smith.\n3. Individual skin names were not published in the Ubisoft notes. Pending. Do not confuse them with the PlayStation Plus La Llorona Iconic Skin, which is a separate store gift.\n\nAlso free, but not these three rewards: the 25th Anniversary dirt-bike skin at some Last Rites and Campaign rally points, and the Ghost Recon Unit Est. 2001 set, which is unlocked by default.\nDifficulty and time: not a separate activity."
+        }
+      ]
+    },
+    "the_jungle_moved": {
+      "quest_name": "The Jungle Moved",
+      "region": "Caimanes",
+      "description": "The Predator hunt, turned back on by the same free update. Campaign only, Caimanes province. Clue pins are guide-reported. The paid Predator Premium Pack is the last card and is optional.",
+      "free_update": true,
+      "items": [
+        {
+          "id": "jm_the_jungle_moved",
+          "code": "PR-CAI-01",
+          "name": "The Jungle Moved",
+          "region": "Caimanes",
+          "location": "Campaign tacmap · Caimanes buchon list · talk to the girl near Caimanes Delta · fight coordinates pending",
+          "category": "Story mission",
+          "tags": "predator free update the jungle moved caimanes el monstruo",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Title Update 1.32. Must be in the Campaign. Not available inside Last Rites.",
+          "video_url": "https://www.youtube.com/watch?v=Egcl1xJ2C4I&t=0s",
+          "video_time": "0:00",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_clue_camargo",
+            "jm_clue_skulls",
+            "jm_clue_ship",
+            "jm_bio_mask"
+          ],
+          "guide": "Free update. Not missable. Not paid DLC. The Premium Pack does not unlock the mission.\n\n1. Leave Last Rites and launch Campaign. The patch notes say this mission cannot be opened while you are in Last Rites.\n2. In Caimanes, select The Jungle Moved on the buchon list. Guides label that tacmap line The Jungle That Moved.\n3. Fast-travel to Caimanes Delta if you are far, then talk to the frightened girl. She calls the killer El Monstruo.\n4. Clear the three clue markers (PR-CAI-02, PR-CAI-03, PR-CAI-04), then follow the roar about a kilometer past the ship.\n5. Fight cloaked. Thermal vision when it uncloaks. The laser downs you in one hit. Spread the squad so the disc cannot drop everyone. Rebel support is reported to lock when the fight starts.\n6. Confirm the body, then run out of the blast radius before it explodes.\n\nRequirements: update 1.32, Campaign mode.\nTips: rocks and trees break the laser. An ammo crate is reported in the middle of the arena.\nDifficulty: pending. Ubisoft calls it the toughest challenge to date.\nTime: pending. The fight video is 10:45 and starts at the fight, not the ride in.\nFight coordinates: pending."
+        },
+        {
+          "id": "jm_clue_camargo",
+          "code": "PR-CAI-02",
+          "name": "Predator clue: below Camargo Campsite",
+          "region": "Caimanes",
+          "lat": -16.8109,
+          "long": -59.5338,
+          "location": "Below Camargo Campsite · guide-reported 📍 -16.8109, -59.5338",
+          "category": "Investigation",
+          "tags": "predator free update caimanes clue camargo",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Talk to the girl to start The Jungle Moved.",
+          "video_url": "https://www.youtube.com/watch?v=Egcl1xJ2C4I&t=0s",
+          "video_time": "0:00",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_the_jungle_moved"
+          ],
+          "guide": "Free update. Not a paid DLC pickup.\n\n1. After the girl talks, go to the first investigation marker, below Camargo Campsite.\n2. Blood on the leaves, under hanging bodies. Interact to log it.\n\nGuide-reported pin: Lat -16.8109, Long -59.5338. This tracker's Camargo Campsite Kingslayer legend is Lat -16.7722, Long -59.5645, the camp just north of that pin. Ubisoft did not publish coordinates.\nMissable: pending for a single visit, but the mission can be started again from the Campaign.\nThe fight video does not show this clue. Use the tacmap marker."
+        },
+        {
+          "id": "jm_clue_skulls",
+          "code": "PR-CAI-03",
+          "name": "Predator clue: skulls and spines",
+          "region": "Caimanes",
+          "lat": -16.8665,
+          "long": -59.4675,
+          "location": "South of the Camargo clue, left bank · guide-reported 📍 -16.8665, -59.4675",
+          "category": "Investigation",
+          "tags": "predator free update caimanes clue",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "The Jungle Moved investigation has started.",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_clue_camargo",
+            "jm_clue_ship"
+          ],
+          "guide": "Free update.\n\n1. From the Camargo clue, go south to the second marker.\n2. Interact with the skulls and spines.\n\nGuide-reported pin: Lat -16.8665, Long -59.4675. Not an official Ubisoft coordinate.\nTwo of the three clues are reported on the left bank. This is the southern one."
+        },
+        {
+          "id": "jm_clue_ship",
+          "code": "PR-CAI-04",
+          "name": "Predator clue: crashed ship",
+          "region": "Caimanes",
+          "lat": -16.7455,
+          "long": -59.4411,
+          "location": "Across the river from the other two clues · guide-reported 📍 -16.7455, -59.4411",
+          "category": "Investigation",
+          "tags": "predator free update caimanes clue ship",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "The Jungle Moved investigation has started.",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_the_jungle_moved",
+            "jm_clue_skulls"
+          ],
+          "guide": "Free update.\n\n1. Cross the river to the third marker.\n2. Interact with the crashed ship. A roar starts, and the objective moves about a kilometer further into the jungle. That next pin is the fight, and its coordinates are pending.\n\nGuide-reported pin: Lat -16.7455, Long -59.4411. Not an official Ubisoft coordinate."
+        },
+        {
+          "id": "jm_bio_mask",
+          "code": "PR-RWD-01",
+          "name": "Predator Bio-Mask",
+          "region": "Caimanes",
+          "location": "Character Smith · facewear · reward for finishing The Jungle Moved",
+          "category": "Reward",
+          "tags": "predator free update bio-mask reward",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Complete The Jungle Moved, or buy the Predator Premium Pack for the instant unlock.",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_the_jungle_moved",
+            "jm_premium_pack"
+          ],
+          "guide": "Free mission reward. The patch notes name the Predator Bio-Mask as the main completion reward of The Jungle Moved.\n\n1. Beat the hunt and escape the blast.\n2. Tick this when the mask is in Character Smith.\n\nThe Premium Pack instant-unlocks the same mask without the fight. You do not need the pack if you win the mission.\nMissable: no."
+        },
+        {
+          "id": "jm_challenge_rewards",
+          "code": "PR-RWD-02",
+          "name": "Predator challenge rewards",
+          "region": "Caimanes",
+          "location": "Character Smith · paint and tattoos · unlocked with The Jungle Moved",
+          "category": "Reward",
+          "tags": "predator free update tattoos facial paint",
+          "free_update": true,
+          "paid_dlc": false,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Complete The Jungle Moved, or buy the Predator Premium Pack.",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_bio_mask",
+            "jm_premium_pack"
+          ],
+          "guide": "Free update rewards, named in the patch notes. Tick this when all of them are unlocked.\n\n1. Predator Facial Paint.\n2. Predator Countdown left-arm tattoo and right-arm tattoo.\n3. Predator left-arm tattoo and right-arm tattoo.\n\nThese are the old challenge rewards, returned with the mission. They are not the extra Muddy Dutch paints and hats inside the paid Premium Pack."
+        },
+        {
+          "id": "jm_premium_pack",
+          "code": "PR-DLC-01",
+          "name": "Predator Premium Pack",
+          "region": "Store",
+          "location": "Paid DLC · $11.99 US on PlayStation, Xbox, and Steam · not required",
+          "category": "Paid DLC",
+          "tags": "predator premium pack paid dlc cosmetic",
+          "free_update": false,
+          "paid_dlc": true,
+          "missable": false,
+          "difficulty": "pending",
+          "time_estimate": "pending",
+          "requirements": "Base game. Released 6 Aug 2026.",
+          "image_url": "https://i.ytimg.com/vi/Egcl1xJ2C4I/hqdefault.jpg",
+          "related_items": [
+            "jm_bio_mask",
+            "jm_challenge_rewards"
+          ],
+          "guide": "Paid cosmetic DLC. Not required for Last Rites or for The Jungle Moved.\n\n1. Buy it only if you want the extra Predator gear or the instant unlock. US price on PlayStation, Xbox, and Steam was $11.99 when checked in December 2026.\n2. PlayStation product UP0001-CUSA02902_00-GRWPREDATORPACK0. Xbox product 9NB8ZKVDJ5PD. Steam app 4784420.\n3. The store list is the Predator helmet (thermal vision), wristblades and the CQC finisher, tank top, t-shirt, patch, Rick's Glasses, four facial paints (Dutch, Billy, Poncho, Muddy Dutch), Muddy Dutch arm tattoos, Billy's Hat, Blain's Hat, an M16, and an R93 LRS2.\n4. It also instant-unlocks the free mission rewards: Bio-Mask, Predator Facial Paint, both arm tattoos, and both Countdown arm tattoos.\n\nTick this if you own the pack. The free hunt is still the way to earn the mask without paying.\nMissable: no. It stays on the stores."
         }
       ]
     },
@@ -11058,6 +11435,324 @@
   },
   "guides": [
     {
+      "id": "last_rites",
+      "title": "Last Rites (free Title Update 1.32)",
+      "summary": "Free standalone story added 6 August 2026 for the Ghost Recon 25th anniversary. Developed by Ubisoft Bordeaux. La Llorona, The Weeping Woman, leads Los Penitentes, a masked cult, in a darker Bolivia. Launch it from the new Last Rites button on the main menu. Campaign completion is not required. It is on Ubisoft+, PlayStation 5, PlayStation 4, Xbox Series X|S, Xbox One, and Windows PC (Ubisoft Store, Epic Games Store, and Steam). Six mission names below are the names used by the KeenGamer walkthrough; Ubisoft's patch notes do not publish the mission list. Difficulty and an official time estimate were not published. One no-commentary full run is 50:10, which is a recording, not a rated length.",
+      "free_update": true,
+      "paid_dlc": false,
+      "missable": false,
+      "difficulty": "pending",
+      "time_estimate": "pending",
+      "sections": [
+        {
+          "title": "How to start",
+          "ordered": true,
+          "points": [
+            "Install Title Update 1.32 (the download consoles show as update 1.32). The Last Rites button is not on the menu until that update is installed.",
+            "From the Wildlands main menu, choose Last Rites. Do not look for a campaign map marker, and do not finish the campaign first.",
+            "Create your Ghost for this story. The walkthrough reports a separate save from Campaign, Ghost War, and Special Operations. Ubisoft's notes do not describe the save split, so that part is guide-reported.",
+            "Set Team Composition before you drop. The old Play with Teammates option was renamed, and you can choose how many AI teammates to bring, including none.",
+            "Your handler for this story is CIA officer Emily Price. Karen Bowman is not the handler here (guide-reported)."
+          ]
+        },
+        {
+          "title": "1. Operation Lazarus (Caimanes)",
+          "ordered": true,
+          "points": [
+            "The opening drop is a Unidad outpost in an old clinic in Caimanes. This is an intel grab, not a clear-the-base order.",
+            "The objective is upstairs in the southernmost building, on a desk covered in files. A window to the left of that room is a reported way out.",
+            "A Picture Evidence document in the nearby red-roof house is reported as optional. Whether missing it locks you out of anything was not published (pending).",
+            "Go south to the Unidad blacksite, on the island cluster that was El Cerebro's headquarters. Unidad vehicles on the road are reported to shoot on sight.",
+            "A drone jammer blocks recon on the way in. Cutting the generator is reported to shut the jammer, the lights, and the alarms together. Destroying only the jammer does not.",
+            "Take the La Llorona intel from the top room of the two-floor building, then leave the alarm radius. Reinforcements are reported to keep respawning until you break contact. Wiping the garrison is not the completion condition.",
+            "Video backup: MKIceAndFire full run, briefing at 0:21 and the blacksite chapter at 3:29."
+          ]
+        },
+        {
+          "title": "2. Deadly Obsession (Ocoro, Vargas villa)",
+          "ordered": true,
+          "points": [
+            "Go to Victor Vargas's villa on the outskirts of Pujio in Ocoro. PlayStation Blog spells this Varga's villa. Vargas was a Unidad intel officer chasing La Llorona (guide-reported).",
+            "Los Penitentes hold the grounds. You can use the front gate or drop off the cliff on the south side, which is reported to put you inside the perimeter.",
+            "Inside, go upstairs and into the room on the left. Inspect the body in the chair, then play the bodycam at the bar in the left corner.",
+            "Go back down and left into the server room. Start the laptop hack and hold the house. Cultists push once the upload starts. The second-floor landing over the stairs is the reported hold.",
+            "When the hack finishes, Price sends you on. The walkthrough says the next rally is in Villa Verde.",
+            "Video backup: Vargas villa at 9:15, stash and hack at 15:44."
+          ]
+        },
+        {
+          "title": "3. And Your Enemies Closer (shrine recording)",
+          "ordered": true,
+          "points": [
+            "Reported to unlock together with Vow of Silence after Deadly Obsession. Either one can be done first. A province name for this site was not published (pending). The story uses reworked Caimanes, Ocoro, Villa Verde, and Espiritu Santo.",
+            "Record a cult prayer at a rooftop shrine with your drone. One jammer covers the compound and blocks the drone.",
+            "The generator for that jammer is reported on the southeast corner. Climb there, shut the generator off, and the jammer drops without a full assault.",
+            "Hold the drone over the rooftop shrine and record the prayer until the objective completes.",
+            "Video backup: shrine mention at 25:19."
+          ]
+        },
+        {
+          "title": "4. Vow of Silence (capture)",
+          "ordered": true,
+          "points": [
+            "A Los Penitentes grain facility a short drive from the shrine. The target is a cultist you must take alive. Province name pending.",
+            "Tripwires and bear traps are reported across the site. No jammer, so drone it and mark traps before you walk in.",
+            "Approach from the southwest. The cultist waits outside on the second floor, next to a mortar at the back.",
+            "Grab him, drag him clear of the facility, then interrogate. Survivors will shoot during the interrogation if you question him inside the base.",
+            "Video backup: the squad presses a cultist about La Llorona around 30:05. An official per-mission timestamp was not published."
+          ]
+        },
+        {
+          "title": "5. With Extreme Prejudice (comms hack)",
+          "ordered": true,
+          "points": [
+            "The main Los Penitentes base, reported north of the previous two sites. It is a repurposed Unidad base. No jammer, so drone the patrols and towers first.",
+            "The comms shack is reported on the northeastern corner, reachable without clearing the interior.",
+            "Hack the laptop and break contact. Clearing the garrison does not advance the mission.",
+            "After the hack, pick up Agent Price for the last mission."
+          ]
+        },
+        {
+          "title": "6. The Price of Freedom (capture La Llorona)",
+          "ordered": true,
+          "points": [
+            "Meet Emily Price and hold the Lead prompt so she follows. Drive toward the Alta Gracia mine. Park short of the entrance. Driving in puts her in the garrison.",
+            "This is the largest Los Penitentes garrison in the story. Scout with the drone and clear from the south so Price stays out of the crossfire, then take the mine mouth.",
+            "Tunnels are unlit. Use night vision or thermal. The confrontation is deep inside. La Llorona is a capture, not a kill.",
+            "Her civilian name is spoken in the full-run video as Ines Cortez and printed in the walkthrough as Ines Cortes. Ubisoft's patch notes only say La Llorona, The Weeping Woman, so the spelling is pending.",
+            "The mission fails if Price or La Llorona dies. She does not follow on her own. Release her between waves to use your primary weapon, then take hold again.",
+            "A short fight waits at the tunnel exit. Then drive to the rally point at Espiritu Santo Alpha, southwest of the mine. The jungle track is reported to avoid leftover patrols. Interact with the hideout door to hand her over and finish.",
+            "PlayStation Blog calls the villa reveal, the weeping-widow mask, and the confrontation with Emily Price the turn of the story. That conversation is the creative director describing the mission, not a step you can skip.",
+            "Video backup: Alta Gracia at 37:02, debrief at 47:45."
+          ]
+        },
+        {
+          "title": "Requirements, flags, and what is still pending",
+          "ordered": false,
+          "points": [
+            "Requirements: own Wildlands and install Title Update 1.32. No campaign completion, no Tier requirement, no paid pack.",
+            "Free update: yes. Paid DLC: no. The Predator Premium Pack is separate and optional.",
+            "Missable: the story itself is not missable. The menu button stays, and you do not have to beat the campaign. Optional documents inside the missions: pending.",
+            "Difficulty: pending. The patch adds a Custom preset (Enemy Firepower, Vehicle Breakability, Enemy Endurance, Enemy Perception Modifier, Health Regeneration Delay) under Pause, Options, Difficulty. No rated difficulty for Last Rites was published.",
+            "Time estimate: pending. The MKIceAndFire no-commentary run is 50:10.",
+            "Tips reported by the walkthrough, not by the patch notes: Rebel vehicle drop-off is not available in Last Rites, so take cars on site. Campaign rewards you already own are reported to carry in, and the Last Rites skins are reported to carry back to the campaign.",
+            "Related cards: LR-CAI-01 through LR-ESP-01, plus LR-RWD-01 for the three completion skins."
+          ]
+        }
+      ],
+      "related_items": [
+        "lr_operation_lazarus",
+        "lr_deadly_obsession",
+        "lr_and_your_enemies_closer",
+        "lr_vow_of_silence",
+        "lr_with_extreme_prejudice",
+        "lr_price_of_freedom",
+        "lr_completion_rewards"
+      ],
+      "sources": [
+        {
+          "title": "Ubisoft press release via Games Press (6 Aug 2026)",
+          "url": "https://www.gamespress.com/UBISOFT-CELEBRATES-THE-25TH-ANNIVERSARY-OF-TOM-CLANCYS-GHOST-RECON-FRA"
+        },
+        {
+          "title": "Ubisoft Steam news: Ghost Recon Wildlands: Last Rites",
+          "url": "https://store.steampowered.com/news/app/460930/view/683008485012539981"
+        },
+        {
+          "title": "PlayStation Blog: Last Rites, Ubisoft interview (6 Aug 2026)",
+          "url": "https://blog.playstation.com/2026/08/06/ghost-recon-wildlands-last-rites-everything-you-need-to-know/"
+        },
+        {
+          "title": "Xbox Wire: Last Rites (6 Aug 2026)",
+          "url": "https://news.xbox.com/en-us/2026/08/06/ghost-recon-wildlands-last-rites-community-feedback/"
+        },
+        {
+          "title": "KeenGamer: Last Rites full walkthrough (10 Aug 2026)",
+          "url": "https://www.keengamer.com/articles/guides/ghost-recon-wildlands-last-rites-full-walkthrough/"
+        },
+        {
+          "title": "YouTube: full Last Rites run, briefing at 0:21 (MKIceAndFire, 6 Aug 2026)",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=21s"
+        },
+        {
+          "title": "YouTube: Unidad blacksite at 3:29",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=209s"
+        },
+        {
+          "title": "YouTube: Vargas villa at 9:15",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=555s"
+        },
+        {
+          "title": "YouTube: Vargas hack at 15:44",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=944s"
+        },
+        {
+          "title": "YouTube: shrine at 25:19",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=1519s"
+        },
+        {
+          "title": "YouTube: La Llorona interrogation around 30:05",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=1805s"
+        },
+        {
+          "title": "YouTube: Alta Gracia mine at 37:02",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=2222s"
+        },
+        {
+          "title": "YouTube: mission debrief at 47:45",
+          "url": "https://www.youtube.com/watch?v=FBYKFRgPKNw&t=2865s"
+        }
+      ]
+    },
+    {
+      "id": "the_jungle_moved",
+      "title": "The Jungle Moved (Predator, free, Caimanes)",
+      "summary": "Title Update 1.32 turns the Predator hunt back on. Ubisoft's name for it is The Jungle Moved. It is free, it lives in the Campaign in Caimanes, and it cannot be started while you are inside Last Rites. Ubisoft calls it your toughest challenge to date. Exact arena coordinates were not published. Three clue pins below are guide-reported and sit in the same eastern Caimanes wetland as this tracker's Camargo Campsite legend.",
+      "free_update": true,
+      "paid_dlc": false,
+      "missable": false,
+      "difficulty": "pending",
+      "time_estimate": "pending",
+      "region": "Caimanes",
+      "sections": [
+        {
+          "title": "How to start",
+          "ordered": true,
+          "points": [
+            "Be in the Campaign, not in Last Rites. The patch notes say the mission is not accessible while you are in Last Rites.",
+            "Open the tacmap, go to Caimanes, and select the Predator mission from the province buchon list. Guides call that tacmap line The Jungle That Moved. The patch notes say The Jungle Moved.",
+            "If you are far away, fast-travel to Caimanes Delta. That rally is the closest reported spawn.",
+            "Talk to the frightened girl at the objective. She says the jungle killed the soldiers around her and spared her, and she calls it El Monstruo. That starts the investigation.",
+            "Requirements: Title Update 1.32 and the base game. No campaign completion is stated in the patch notes. The Predator Premium Pack is not required."
+          ]
+        },
+        {
+          "title": "Three clues, then the hunt",
+          "ordered": true,
+          "points": [
+            "Three markers appear. Two are reported on the left bank of the river and one on the right. Night vision helps if it is dark. Interact at each site.",
+            "Clue 1, below Camargo Campsite: blood on leaves under hanging bodies. Guide-reported pin -16.8109, -59.5338. This tracker's Camargo Campsite legend is -16.7722, -59.5645, so the clue is the wetland just south of that camp. Ubisoft did not publish the pin.",
+            "Clue 2, south of the first: skulls and spines. Guide-reported pin -16.8665, -59.4675.",
+            "Clue 3, across the river: a crashed ship. Guide-reported pin -16.7455, -59.4411. Interacting with it triggers a roar. The objective then points roughly a kilometer further on. The fight's exact coordinates are pending.",
+            "The fight starts when the objective flips to killing the Predator. It cloaks. Thermal vision shows it when it uncloaks to shoot. The plasma laser is a visible line and downs you in one hit. A thrown disc can drop several people if the squad is stacked.",
+            "Rebel support is reported to lock once the fight starts, so call anything you need before you cross into the arena. An ammo crate is reported near the center. Break line of sight on rocks and trees. When the laser settles on someone, shoot, then get back into cover. It teleports after a solid hit.",
+            "When it drops, confirm the kill. It starts a self-destruct. Leave the marked blast radius before it detonates. Guides report a Caimanes mission-complete banner, the line The hunt is over, and +1500 XP. That XP figure is guide-reported, not in the patch notes.",
+            "Video backup: DeltaElite's 6 Aug 2026 fight, from the start. The clip is the fight itself (10:45), not the clue trail."
+          ]
+        },
+        {
+          "title": "Rewards, flags, and the paid pack",
+          "ordered": false,
+          "points": [
+            "Free completion rewards, from the patch notes: the Predator Bio-Mask, plus the old challenge rewards (Predator Facial Paint, Predator Countdown left-arm and right-arm tattoos, Predator left-arm and right-arm tattoos).",
+            "Free update: yes. Missable: no, once the update is installed, as long as you launch it from the Campaign. You simply cannot open it from inside Last Rites.",
+            "Difficulty: pending as a number. Ubisoft's own line is that the Predator takes no survivors and is the toughest challenge to date. One player who refought it in 2026 describes it as a one-down encounter that does not ease off with the campaign difficulty. That difficulty claim is not in the patch notes.",
+            "Time estimate: pending. The fight video is 10:45 and does not include the ride to Caimanes.",
+            "Predator Premium Pack is optional, $11.99 on the US PlayStation, Xbox, and Steam stores (checked Dec 2026). It adds cosmetics and the M16 and R93 LRS2, and it instant-unlocks the free mission rewards. You can still earn those rewards by beating The Jungle Moved.",
+            "The older in-game Predator Pack (helmet with thermal vision, and wristblades with the CQC finisher) is back in the in-game store. That is separate from the Premium Pack."
+          ]
+        }
+      ],
+      "related_items": [
+        "jm_the_jungle_moved",
+        "jm_clue_camargo",
+        "jm_clue_skulls",
+        "jm_clue_ship",
+        "jm_bio_mask",
+        "jm_challenge_rewards",
+        "jm_premium_pack"
+      ],
+      "sources": [
+        {
+          "title": "Ubisoft Steam news: The Predator Returns (9 Aug 2026)",
+          "url": "https://store.steampowered.com/news/app/460930/view/677378351435874438"
+        },
+        {
+          "title": "Ubisoft Steam news: Last Rites patch notes",
+          "url": "https://store.steampowered.com/news/app/460930/view/683008485012539981"
+        },
+        {
+          "title": "AllThingsHow: The Jungle Moved (7 Aug 2026)",
+          "url": "https://allthings.how/ghost-recon-wildlands-how-to-complete-the-predator-mission-the-jungle-moved/"
+        },
+        {
+          "title": "YouTube: Predator fight from 0:00 (DeltaElite, 6 Aug 2026)",
+          "url": "https://www.youtube.com/watch?v=Egcl1xJ2C4I&t=0s"
+        },
+        {
+          "title": "PlayStation Store: Predator Premium Pack, $11.99",
+          "url": "https://store.playstation.com/en-us/product/UP0001-CUSA02902_00-GRWPREDATORPACK0"
+        },
+        {
+          "title": "Xbox Store: Predator Premium Pack, $11.99",
+          "url": "https://www.xbox.com/en-US/games/store/tom-clancys-ghost-recon-wildlands-predator-premium-pack/9nb8zkvdj5pd"
+        },
+        {
+          "title": "Steam: Predator Premium Pack, app 4784420",
+          "url": "https://store.steampowered.com/app/4784420/Tom_Clancys_Ghost_Recon_Wildlands_Predator_Premium_Pack/"
+        }
+      ]
+    },
+    {
+      "id": "last_rites_update_extras",
+      "title": "Last Rites update: 4K/60, options, and skins",
+      "summary": "The same Title Update 1.32 also turns on 4K and 60 fps for current-gen consoles, adds gameplay options, and unlocks a lot of old store items. No new PlayStation trophy or Steam achievement was added for this update. Checked 14 Dec 2026: PSNProfiles still shows 44 base trophies (58 with Narco Road and Fallen Ghosts) and TrueAchievements still shows 57. This tracker did not add trophy rows.",
+      "free_update": true,
+      "sections": [
+        {
+          "title": "What the update changes besides the two missions",
+          "ordered": false,
+          "points": [
+            "4K and 60 fps: PlayStation Blog confirms PS5 and PS5 Pro. Ubisoft's Steam post says current-gen consoles get 4K, 60 fps, and smoother response. A separate Xbox Series spec sheet was not published beyond that current-gen line.",
+            "Ghost Parameters (pause menu): Reloading Mode, Primary Weapon Number, Revival Options.",
+            "Difficulty (Pause, Options, Difficulty): Enemy Firepower, Vehicle Breakability, Enemy Endurance, Enemy Perception Modifier, Health Regeneration Delay, plus a Custom preset.",
+            "HUD: Impact and Trajectory, and Interaction Shader.",
+            "World and Session Settings, set by the session host: time of day and how long it lasts, weather and how long it lasts, faction patrol density, Unidad maximum alert, SAM launcher life, mortar/alarm/jammer toggles, and friendly fire. Time of day moved here from the tacmap. Some options reload the world.",
+            "PC shows DualSense button icons.",
+            "Completion rewards for Last Rites, from the patch notes: two new Operator skins and one new Iconic skin. The individual names were not in the official notes (pending). A 25th Anniversary dirt-bike skin is at various Last Rites rally points and some Campaign rally points, and is not one of those three skins.",
+            "Unlocked for everyone, no mission required: the Ghost Recon Unit Est. 2001 Character Smith set, several unreleased camos, Mercenaries and Guerrilla rewards, old challenge rewards that could no longer be earned, and every Ghost War class in the in-game store.",
+            "PlayStation Plus, from PlayStation Blog: a La Llorona Iconic Skin, the P416 Micteca, and 4-SHUR Blue Leader sunglasses. The patch notes list those, plus more eyewear and Santa Blanca items, as platform or Twitch exclusives that are planned to be free for everyone later. They are not the two Operator skins from finishing the mission.",
+            "Paid, and not required: Predator Premium Pack ($11.99). Cold Eye and Nightfall Protocol are separate packs sold on their own, in the in-game store, or inside the Definitive Edition. They are not part of the free mission."
+          ]
+        }
+      ],
+      "related_items": [
+        "lr_completion_rewards",
+        "jm_bio_mask",
+        "jm_premium_pack"
+      ],
+      "sources": [
+        {
+          "title": "Ubisoft press release via Games Press (6 Aug 2026)",
+          "url": "https://www.gamespress.com/UBISOFT-CELEBRATES-THE-25TH-ANNIVERSARY-OF-TOM-CLANCYS-GHOST-RECON-FRA"
+        },
+        {
+          "title": "Ubisoft Steam news: Ghost Recon Wildlands: Last Rites",
+          "url": "https://store.steampowered.com/news/app/460930/view/683008485012539981"
+        },
+        {
+          "title": "PlayStation Blog: Last Rites, Ubisoft interview (6 Aug 2026)",
+          "url": "https://blog.playstation.com/2026/08/06/ghost-recon-wildlands-last-rites-everything-you-need-to-know/"
+        },
+        {
+          "title": "Xbox Wire: Last Rites (6 Aug 2026)",
+          "url": "https://news.xbox.com/en-us/2026/08/06/ghost-recon-wildlands-last-rites-community-feedback/"
+        },
+        {
+          "title": "PSNProfiles: Wildlands trophy list (still 44 base / 58 with the two expansions)",
+          "url": "https://psnprofiles.com/trophies/5891-tom-clancys-ghost-recon-wildlands"
+        },
+        {
+          "title": "TrueAchievements: still 57 achievements",
+          "url": "https://www.trueachievements.com/game/Tom-Clancys-Ghost-Recon-Wildlands/achievements"
+        },
+        {
+          "title": "MP1st: Title Update 1.32 patch notes (6 Aug 2026)",
+          "url": "https://mp1st.com/title-updates-and-patches/ghost-recon-wildlands-last-rites-update-new-story-content-free-patch-1-32"
+        }
+      ]
+    },
+    {
       "id": "gatling_chopper",
       "title": "How to get the Gatling chopper",
       "summary": "The Gatling helicopter is a light chopper fitted with miniguns. You don't find it in the world. You unlock it from crates or store packs, then call it in with Rebel Vehicle Drop-Off.",
@@ -11209,7 +11904,9 @@
       "AC": "Accessory Case",
       "WC": "Weapon Case",
       "BW": "Boss / province weapon",
-      "BM": "Bonus Medal"
+      "BM": "Bonus Medal",
+      "LR": "Last Rites (free Title Update 1.32)",
+      "PR": "Predator mission The Jungle Moved"
     },
     "provinces": {
       "PNV": "P.N. de Agua Verde",
