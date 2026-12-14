@@ -86,6 +86,7 @@ jobs:
               "farcry6",               # Far Cry 6
               "farcrynewdawn",         # Far Cry New Dawn
               "wildlands",             # Tom Clancy's Ghost Recon Wildlands
+              "fs25",                  # Farming Simulator 25
           }
 
           target_dir = "public/games"
