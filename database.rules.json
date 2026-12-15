@@ -46,6 +46,10 @@
       ".read": true,
       ".write": "auth != null"
     },
+    "store_inventory": {
+      ".read": true,
+      ".write": "auth != null"
+    },
     "psn": {
       ".read": true,
       ".write": "auth != null"
