@@ -1525,7 +1525,11 @@ async function readFriendSave(keys, platforms, gameName) {
     const found = (await Promise.all(reads)).filter(Boolean);
     const when = (r) => { const u = r.data && r.data.updatedAt; return u && typeof u.toMillis === 'function' ? u.toMillis() : (Number(u) || 0); };
     found.sort((a, b) => when(b) - when(a));
-    return found[0] || null;
+    if (!found[0]) return null;
+    // The newest save wins for ticks, but kills logged on another platform's save still count.
+    const killLogs = {};
+    found.forEach(r => { if (r.data && r.data.harvestLog) killLogs[r.key + "/" + r.platform] = r.data.harvestLog; });
+    return Object.assign({ killLogs }, found[0]);
 }
 function friendDoneSet(save, psnEarned) {
     const done = new Set(), ribbons = {}, medalProg = {}, rankProg = {};
@@ -1627,7 +1631,7 @@ window.appState.syncFriendsProgress = async function() {
             return {
                 code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
                 platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
-                done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data,
+                done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data, killLogs: (save && save.killLogs) || {},
                 // kept so a live Firestore update can recompute done/ribbons without re-running
                 // the whole friend fetch (RTDB lookups + PSN) again
                 saveDocKey: save && save.key, psnEarnedList: psnEarned
@@ -1651,6 +1655,7 @@ window.appState.syncFriendsProgress = async function() {
                             const data = snap.exists ? snap.data() : null;
                             const live = friendDoneSet(data, cur.psnEarnedList);
                             cur.save = data; cur.hasSave = !!data;
+                            cur.killLogs = Object.assign({}, cur.killLogs, { [entry.saveDocKey + "/" + entry.platform]: (data && data.harvestLog) || [] });
                             cur.done = live.done; cur.ribbons = live.ribbons; cur.medalProg = live.medalProg; cur.rankProg = live.rankProg;
                             appState.applyStateToUI();
                             renderSquadRoster();
