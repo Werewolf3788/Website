@@ -183,10 +183,11 @@ window.appState = {
     // ribbon's own lifetime earned-count.
     taggedTally: {},
 
+    // Firestore game saves live ONLY under the friend code: user/{FRIENDCODE}/platform/{platform}/game/{GameName}.
+    // There is no email fallback. Until the friend code has loaded (from RTDB users/{emailKey}/friend_code)
+    // this returns null, and saving/loading waits instead of touching any other path.
     getUserKey: function() {
-        if (this.myFriendCode) return this.myFriendCode;
-        if (!this.currentUser || !this.currentUser.email) return null;
-        return this.currentUser.email.replace(/@/g, '_at_').replace(/\./g, '_');
+        return (this.currentUser && this.myFriendCode) ? this.myFriendCode : null;
     },
 
     getCanonicalGameName: function() {
@@ -698,6 +699,12 @@ window.appState.saveProgress = function(onlyFields) {
     let payload = this.buildPayload();
     const userKey = this.getUserKey();
     const gameName = this.getCanonicalGameName();
+    // Signed in but the friend code hasn't loaded yet: save nothing (no email key, no guest storage).
+    if (this.currentUser && !userKey) {
+        console.warn('[Save blocked] friend code not loaded yet');
+        this.updateStatus('Waiting for your account to load before saving…');
+        return;
+    }
     // Never write until this user's save for this game/platform has been read back in.
     // (Writing earlier would overwrite real progress with a blank checklist.)
     if (this.currentUser && userKey && this._loadedKey !== this.saveKey()) {
@@ -788,6 +795,15 @@ window.appState.loadProgress = async function() {
     stopLiveSync();
 
     if (this.gameData) this.hydrateFromRawJson(this.gameData);
+
+    // Signed in but the friend code hasn't loaded yet: don't read guest storage or any other key.
+    // Sign-in calls loadProgress again as soon as the friend code is in.
+    if (this.currentUser && !userKey) {
+        this._loadedKey = null;
+        this.updateStatus('Loading your account…');
+        this.applyStateToUI();
+        return;
+    }
 
     if (!this.currentUser || !userKey) {
         const guestKey = `guest_progress_${this.gameId}_${this.platform}`;
@@ -1498,9 +1514,8 @@ function clearFriendSnapshots() {
 window.addEventListener('beforeunload', clearFriendSnapshots);
 async function readFriendSave(keys, platforms, gameName) {
     if (!firestore) return null;
-    // A friend's progress can sit under their friend code OR their email key, and on more
-    // than one platform (older saves used whichever key was ready first). Read them all and
-    // use the one they updated most recently, instead of the first (possibly stale) one found.
+    // A friend's progress lives under their friend code (never an email key), possibly on more
+    // than one platform. Read them all and use the one they updated most recently.
     const reads = [];
     for (const key of keys) for (const plat of platforms) {
         reads.push(firestore.collection('user').doc(key).collection('platform').doc(plat).collection('game').doc(gameName).get()
@@ -1564,7 +1579,7 @@ window.appState.syncFriendsProgress = async function() {
             if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0 };
             const avatar = fObj.avatar_url || profile.avatar_url || '';
             const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), this.platform, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
-            const save = await readFriendSave([...new Set([code, userKey].filter(Boolean))], plats, gameName);
+            const save = await readFriendSave([code], plats, gameName);   // friend saves live under the friend code only
             const psnTag = profile.psn_username || fObj.psn_username || '';
             const psnEarned = [], trophyProg = {};
             let psnRank = null;
@@ -4425,10 +4440,10 @@ function toSecureUrl(url) {
 function escapeHtml(str) {
     if (str === undefined || str === null || str === '') return '';
     return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
+        .replace(/&/g, '&' + 'amp;')
+        .replace(/</g, '&' + 'lt;')
+        .replace(/>/g, '&' + 'gt;')
+        .replace(/"/g, '&' + 'quot;')
         .replace(/'/g, '&#039;');
 }
 
@@ -4825,6 +4840,8 @@ async function initUniversalEngine() {
     if (auth) {
         auth.onAuthStateChanged(async (user) => {
             if (user) {
+                appState.myFriendCode = null;   // never reuse the last account's friend code; wait for this user's
+                appState._loadedKey = null;
                 appState.currentUser = user;
                 appState.activeEmail = user.email;
                 appState.activeUser = user.displayName || 'Member';
@@ -4874,7 +4891,8 @@ async function initUniversalEngine() {
                     if (uData.primary_platform) {
                         await appState.switchPlatform(uData.primary_platform.toLowerCase(), false);
                     }
-                } catch (e) {}
+                } catch (e) { console.warn('[Profile load]', e && e.message); }
+                if (!appState.myFriendCode) appState.updateStatus("Couldn't load your friend code, so progress can't load or save yet. Refresh to retry.");
 
                 // Follow whatever game (and platform) this player is on: PSN card and/or Steam profile.
                 startLiveGameFollow(appState.psnGamertag).catch(e => console.warn('[Live game follow]', e));
@@ -4889,6 +4907,7 @@ async function initUniversalEngine() {
                 }
             } else {
                 appState.currentUser = null;
+                appState.myFriendCode = null;
                 try { localStorage.removeItem('ww_user_avatar'); window.dispatchEvent(new Event('ww-avatar')); } catch (e) {}
                 appState.psnGamertag = null;
                 appState.steamId = null;
