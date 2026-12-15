@@ -1,7 +1,10 @@
 /* theHunter: COTW - animals by map + kill tracker for you and your squad.
    Kills are saved in your own game save (Firestore user/{friend_code}/platform/{platform}/game/{game},
    field harvestLog) through the universal page's appState, so they sit with the rest of your
-   progress, and your friends' kills come from the squad saves the page already loads. */
+   progress, and your friends' kills come from the squad saves the page already loads.
+   Each logged kill is ALSO copied to the shared group list (Realtime Database site/cotw_kills,
+   same layout as before PR 128: {animal, map, tier, hunter, uid, at}), and the "Group kills" feed
+    below listens to that list live, so friends see a kill as soon as it is logged. */
 (function () {
     'use strict';
     var TIERS = [
@@ -177,6 +180,17 @@
         .kt-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f87171; border-radius: 6px; min-width: 36px; min-height: 36px; cursor: pointer; }
         .kt-card .grind-input-label { font-size: 0.8rem; color: #94a3b8; font-weight: 700; margin-bottom: 6px; display: block; }
         .kt-card .grind-input, .kt-card .grind-select { width: 100%; min-height: 44px; background: #1e293b; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; color: #fff; font-size: 16px; font-weight: 600; padding: 8px 12px; }
+        /* iPhone Safari painted these selects white with white text: force dark background + light text */
+        .kt-card select.grind-select { -webkit-appearance: none; appearance: none; background-color: #1e293b !important; color: #ffffff !important; color-scheme: dark;
+            background-image: linear-gradient(45deg, transparent 50%, #fff 50%), linear-gradient(135deg, #fff 50%, transparent 50%);
+            background-size: 6px 6px, 6px 6px; background-position: calc(100% - 18px) 50%, calc(100% - 12px) 50%; background-repeat: no-repeat; padding-right: 34px; }
+        .kt-card select.grind-select option { background-color: #1e293b; color: #ffffff; }
+        .kt-group-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 18px 0 8px; }
+        .kt-group-head h3 { margin: 0; margin-right: auto; }
+        .kt-group-head label { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #94a3b8; font-weight: 700; }
+        .kt-group-head select { min-height: 40px; width: auto; }
+        .kt-live { font-size: 0.72rem; font-weight: 800; color: #22c55e; }
+        .kt-log li.kt-mine { border-color: var(--user-theme-accent, #ff5500); }
         .kt-card .log-harvest-btn { min-height: 48px; width: 100%; background: var(--user-theme-accent, #ff5500); color: #fff; border: none; border-radius: 10px; font-size: 1rem; font-weight: 900; cursor: pointer; }
 `;
     var HTML = `
@@ -206,6 +220,16 @@
     <h3 style="margin:18px 0 8px;">Your kills on this map</h3>
     <div id="kt-totals" class="kt-tiers" style="margin-bottom:12px;"></div>
     <ul id="kt-list" class="kt-log"></ul>
+    <div class="kt-group-head">
+        <h3>👥 Group kills <span id="kt-group-live" class="kt-live"></span></h3>
+        <label>Show
+            <select id="kt-group-filter" class="grind-select">
+                <option value="map">This map</option>
+                <option value="all">All maps</option>
+            </select></label>
+    </div>
+    <p id="kt-group-status" class="kt-note" role="status" aria-live="polite">Loading group kills…</p>
+    <ul id="kt-group-list" class="kt-log"></ul>
 </section>
 `;
 
@@ -233,6 +257,116 @@
         };
         window.addEventListener('ww-game', function (e) { sync(e.detail); });
         sync(currentGameKey());
+    }
+
+    // ---- Group kills: live shared list in RTDB site/cotw_kills ----
+    var group = [];          // [{id, animal, map, tier, hunter, uid, at}]
+    var groupState = 'loading';   // loading | live | denied | error | off
+    var groupRef = null;
+
+    function myUid() {
+        var A = app();
+        if (A && A.currentUser && A.currentUser.uid) return A.currentUser.uid;
+        try { return firebase.auth && firebase.auth().currentUser ? firebase.auth().currentUser.uid : null; } catch (e) { return null; }
+    }
+
+    function hunterName() {
+        var A = app() || {};
+        var u = A.currentUser || {};
+        var n = String(A.activeUser || u.displayName || String(u.email || '').split('@')[0] || 'Hunter').trim().slice(0, 40);
+        return n || 'Hunter';
+    }
+
+    function renderGroup() {
+        if (!$('kt-group-list')) return;
+        var f = $('kt-group-filter').value;
+        var map = $('kt-map').value;
+        var uid = myUid();
+        var st = $('kt-group-status'), live = $('kt-group-live');
+        live.textContent = groupState === 'live' ? '● LIVE' : '';
+        if (groupState === 'denied') {
+            st.textContent = 'The group kill list cannot be read yet. Your own kills above still save as usual.';
+            $('kt-group-list').innerHTML = '';
+            return;
+        }
+        if (groupState === 'error' || groupState === 'off') {
+            st.textContent = 'Could not reach the group kill list right now.';
+            return;
+        }
+        if (groupState === 'loading') { st.textContent = 'Loading group kills…'; return; }
+        var list = group.filter(function (k) { return f === 'all' || k.map === map; })
+            .sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
+        st.textContent = (list.length ? list.length + (list.length === 1 ? ' kill' : ' kills') + (f === 'all' ? ' from the group on all maps. ' : ' from the group on ' + map + '. ') : (f === 'all' ? 'No group kills logged yet. ' : 'No group kills logged on ' + map + ' yet. ')) +
+            (uid ? 'Kills you log show here for everyone right away.' : 'Everyone can see the group kills. Sign in to log your own.');
+        $('kt-group-list').innerHTML = list.length ? list.map(function (k) {
+            return '<li' + (uid && k.uid === uid ? ' class="kt-mine"' : '') + '><span class="kt-tier t-' + esc(k.tier) + '">' + esc(TIER_LABEL[k.tier] || k.tier) + '</span>' +
+                '<b>' + esc(k.animal) + '</b>' +
+                (f === 'all' ? '<span class="kt-tier">' + esc(k.map) + '</span>' : '') +
+                '<span class="kt-meta">' + esc(k.hunter || 'Hunter') + (k.at ? ' · ' + esc(new Date(k.at).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })) : '') + '</span>' +
+                '</li>';
+        }).join('') : '<li>Nothing here yet.</li>';
+    }
+
+    function startGroupFeed() {
+        if (groupRef) return;
+        if (!window.firebase || !firebase.database) { groupState = 'off'; renderGroup(); return; }
+        try { groupRef = firebase.database().ref('site/cotw_kills'); } catch (e) { groupState = 'off'; renderGroup(); return; }
+        groupRef.on('value', function (snap) {
+            group = [];
+            snap.forEach(function (c) {
+                var k = c.val();
+                if (k && typeof k === 'object') group.push({ id: c.key, animal: k.animal, map: k.map, tier: k.tier, hunter: k.hunter, uid: k.uid, at: +k.at || 0 });
+            });
+            groupState = 'live';
+            renderGroup();
+        }, function (e) {
+            groupState = /permission/i.test((e && e.message) || '') ? 'denied' : 'error';
+            groupRef = null;
+            renderGroup();
+        });
+    }
+
+    // Copy one kill you just logged to the shared list (does not touch your own save).
+    function shareKill(entry) {
+        var uid = myUid();
+        if (!uid || !window.firebase || !firebase.database) return;
+        var tier = /^(bronze|silver|gold|diamond|greatone)$/.test(entry.tier) ? entry.tier : 'bronze';
+        firebase.database().ref('site/cotw_kills').push({
+            animal: String(entry.species).slice(0, 60), map: String(entry.map).slice(0, 80), tier: tier,
+            hunter: hunterName(), uid: uid, at: firebase.database.ServerValue.TIMESTAMP
+        }).then(function () {
+            try { localStorage.setItem('cotw_kt_share_' + entry.id, '1'); } catch (e) {}
+        }).catch(function (e) {
+            console.warn('[COTW] kill not shared to the group list:', e && e.message);
+        });
+    }
+
+    // Remove only YOUR shared copy of a kill you deleted: the imported key, or your own entry with the
+    // same map, animal and trophy logged at about the same time.
+    function unshareKill(h) {
+        var uid = myUid();
+        if (!uid || !h || !window.firebase || !firebase.database) return;
+        var db = firebase.database();
+        var id = String(h.id || '');
+        if (id.indexOf('rtdb_') === 0) {
+            var key = id.slice(5);
+            return db.ref('site/cotw_kills/' + key).once('value').then(function (s) {
+                if (s.exists() && (s.val() || {}).uid === uid) return db.ref('site/cotw_kills/' + key).remove();
+            }).catch(function (e) { console.warn('[COTW] group copy not removed:', e && e.message); });
+        }
+        var t = /^h(\d+)$/.exec(id);
+        var when = t ? +t[1] : Date.parse(h.date || '');
+        if (!when) return;
+        return db.ref('site/cotw_kills').orderByChild('uid').equalTo(uid).once('value').then(function (snap) {
+            var best = null, bestDiff = 10 * 60 * 1000;   // within 10 minutes
+            snap.forEach(function (c) {
+                var k = c.val() || {};
+                if (k.uid !== uid || k.map !== h.map || k.animal !== h.species || (k.tier || '') !== (h.tier || '')) return;
+                var d = Math.abs((+k.at || 0) - when);
+                if (d < bestDiff) { bestDiff = d; best = c.key; }
+            });
+            if (best) return db.ref('site/cotw_kills/' + best).remove();
+        }).catch(function (e) { console.warn('[COTW] group copy not removed:', e && e.message); });
     }
 
     // One-time move of kills logged on 2026-12-09 into the old shared list (RTDB site/cotw_kills,
@@ -288,15 +422,17 @@
         $('kt-map').onchange = function () {
             try { localStorage.setItem(MAP_KEY, this.value); } catch (e) {}
             fillSelect($('kt-animal'), animalsFor(this.value));
-            render();
+            render(); renderGroup();
         };
+        $('kt-group-filter').onchange = renderGroup;
+        startGroupFeed();
         $('kt-animals').onclick = function (ev) {
             var b = ev.target.closest('.kt-animal');
             if (b) { $('kt-animal').value = b.dataset.animal; $('kt-tier').focus(); }
         };
         render();
 
-        window.addEventListener('ww-state', function () { render(); importOldKills(); });
+        window.addEventListener('ww-state', function () { render(); renderGroup(); importOldKills(); });
         importOldKills();   // fired by Universal.js whenever your save or a friend's changes
 
         $('kt-form').onsubmit = function (ev) {
@@ -310,11 +446,13 @@
                 $('kt-status').textContent = 'Your saved progress is still loading. Try again in a moment.';
                 return;
             }
-            A.harvestLog.push({
+            var logged = {
                 id: 'h' + Date.now(), species: $('kt-animal').value, map: $('kt-map').value, tier: $('kt-tier').value,
                 credits: 0, xp: 0, taxidermy: false,
                 gameDay: A.wallet && A.wallet.gameDay, gameTime: A.wallet && A.wallet.gameTime, date: new Date().toLocaleString()
-            });
+            };
+            A.harvestLog.push(logged);
+            shareKill(logged);   // also post it to the live group list
             A.applyStateToUI();
             var what = $('kt-animal').value + ($('kt-tier').value ? ' (' + $('kt-tier').value + ')' : '') + ' on ' + $('kt-map').value;
             $('kt-status').textContent = '✓ Added ' + what + ' to your kill log.';
@@ -331,7 +469,13 @@
 
         $('kt-list').onclick = function (ev) {
             var b = ev.target.closest('.kt-del');
-            if (b && confirm('Delete this kill?')) app().deleteHarvest(b.dataset.id);
+            if (b && confirm('Delete this kill?')) {
+                var A = app() || {};
+                var gone = (A.harvestLog || []).find(function (h) { return h && h.id === b.dataset.id; });
+                gone = gone ? Object.assign({}, gone) : null;
+                A.deleteHarvest(b.dataset.id);
+                if (gone && !(A.harvestLog || []).some(function (h) { return h && h.id === gone.id; })) unshareKill(gone);
+            }
         };
     }
 
