@@ -5,8 +5,11 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: 'compare (read-only) or apply (publish database.rules.json)'
+        description: 'compare (read-only), apply (publish database.rules.json), or merge-cotw-kills (add only site/cotw_kills to the live rules, keep everything else)'
         default: compare
+      dry_run:
+        description: 'merge-cotw-kills only: 1 = back up and check, do not publish'
+        default: '0'
 permissions:
   contents: read
 jobs:
@@ -15,7 +18,18 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install --quiet google-auth requests
-      - run: python scripts/rules-sync.py
+      - if: github.event.inputs.mode != 'merge-cotw-kills'
+        run: python scripts/rules-sync.py
         env:
           GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
           RULES_MODE: ${{ github.event.inputs.mode }}
+      - if: github.event.inputs.mode == 'merge-cotw-kills'
+        run: python scripts/merge-cotw-rules.py
+        env:
+          GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
+          MERGE_DRY_RUN: ${{ github.event.inputs.dry_run }}
+      - if: github.event.inputs.mode == 'merge-cotw-kills'
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-rules-backup
+          path: rules-backup/
