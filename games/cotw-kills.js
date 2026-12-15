@@ -394,7 +394,7 @@
             A.harvestLog.push.apply(A.harvestLog, add);
             A.applyStateToUI();
             A._saveLabel = 'Brought back ' + add.length + ' earlier kill' + (add.length > 1 ? 's' : '');
-            return Promise.resolve(A.saveProgress()).then(function (ok) {
+            return Promise.resolve(A.saveProgress(['harvestLog'])).then(function (ok) {   // save only the kill list
                 if (ok === true) try { localStorage.setItem(flag, '1'); } catch (e) {}
             });
         }).catch(function (e) {
@@ -460,7 +460,7 @@
             // The button itself shows the save: dark "Saving…", then "✓ Saved" (or "⚠ Not saved"), then back.
             var btn = this.querySelector('button[type=submit]');
             btn.disabled = true; btn.textContent = 'Saving…'; btn.style.filter = 'brightness(.55)';
-            Promise.resolve(A.saveProgress()).then(function (ok) {
+            Promise.resolve(A.saveProgress(['harvestLog'])).then(function (ok) {   // save only the kill list
                 btn.textContent = ok === false ? '⚠ Not saved' : '✓ Saved';
                 btn.style.filter = ''; btn.style.background = ok === false ? '#ef4444' : '#22c55e';
                 setTimeout(function () { btn.disabled = false; btn.textContent = 'Log Kill'; btn.style.background = ''; }, 2000);
@@ -473,7 +473,12 @@
                 var A = app() || {};
                 var gone = (A.harvestLog || []).find(function (h) { return h && h.id === b.dataset.id; });
                 gone = gone ? Object.assign({}, gone) : null;
-                A.deleteHarvest(b.dataset.id);
+                // deleteHarvest saves the whole game; make this one delete save only the kill list.
+                var origSave = A.saveProgress, restore = function () { if (A.saveProgress !== origSave) A.saveProgress = origSave; };
+                if (typeof origSave === 'function') {
+                    A.saveProgress = function () { restore(); return origSave.call(this, ['harvestLog']); };
+                }
+                try { A.deleteHarvest(b.dataset.id); } finally { restore(); }
                 if (gone && !(A.harvestLog || []).some(function (h) { return h && h.id === gone.id; })) unshareKill(gone);
             }
         };
