@@ -148,5 +148,62 @@ def main():
     print("after identical to merged text:", after.decode("utf-8") == merged)
     if not (ok_block and a2 == live): sys.exit(1)
 
+
+def remove_main():
+    """Remove ONLY site/cotw_kills from the live rules (cuts that member and its comma out of the text)."""
+    tok = token()
+    code, raw = call("GET", tok)
+    if code != 200: sys.exit(f"Could not read the live rules: HTTP {code} {raw[:300]!r}")
+    os.makedirs("rules-backup", exist_ok=True)
+    open("rules-backup/live_rules_backup.json", "wb").write(raw)
+    s = raw.decode("utf-8")
+    print("live rules bytes:", len(raw))
+    root_ms, _ = members(s, skip_ws(s, 0))
+    rules_m = find(root_ms, "rules")
+    top_ms, _ = members(s, rules_m[2])
+    site_m = find(top_ms, "site")
+    site_ms, site_close = members(s, site_m[2])
+    print("live site children:", [m[0] for m in site_ms])
+    idx = [i for i, m in enumerate(site_ms) if m[0] == "cotw_kills"]
+    if not idx:
+        print("site/cotw_kills is not in the live rules. Nothing to remove."); return
+    i = idx[0]
+    key, ks, vs, ve = site_ms[i]
+    cur = json.loads(s[vs:ve])
+    if cur != BLOCK: sys.exit("live site/cotw_kills differs from the block this script added; not removing automatically: " + json.dumps(cur))
+    if i > 0:
+        a, b = site_ms[i - 1][3], ve
+    elif len(site_ms) > 1:
+        j = skip_ws(s, ve); assert s[j] == ","
+        a, b = ks, j + 1
+    else:
+        a, b = ks, ve
+    merged = s[:a] + s[b:]
+    m = json.loads(merged)
+    if "cotw_kills" in m["rules"]["site"]: sys.exit("removal failed")
+    expect = json.loads(s); del expect["rules"]["site"]["cotw_kills"]
+    if m != expect: sys.exit("result differs from live outside site/cotw_kills; aborting")
+    open("rules-backup/live_rules_merged.json", "w", encoding="utf-8").write(merged)
+    print("removed chars:", b - a)
+    print("kept bytes identical outside the cut: prefix", s[:a] == merged[:a], "suffix", s[b:] == merged[a:])
+    print("check: parsed result == live minus site/cotw_kills : OK")
+    if os.environ.get("MERGE_DRY_RUN") == "1":
+        print("DRY RUN: not publishing."); return
+    code, body = call("PUT", tok, merged.encode("utf-8"))
+    print(f"PUBLISH -> HTTP {code} {body[:300]!r}")
+    if code != 200: sys.exit(1)
+    code, after = call("GET", tok)
+    if code != 200: sys.exit(f"Could not re-read rules: HTTP {code}")
+    open("rules-backup/live_rules_after.json", "wb").write(after)
+    a2 = json.loads(after)
+    gone = "cotw_kills" not in a2["rules"].get("site", {})
+    print("after: cotw_kills gone:", gone, "| everything else identical to backup:", a2 == expect)
+    aft = after.decode("utf-8")
+    print("after identical to merged text:", aft == merged)
+    print("after prefix/suffix byte-identical to backup:", aft[:a] == s[:a], aft[a:] == s[b:])
+    if not (gone and a2 == expect): sys.exit(1)
+
+
 if __name__ == "__main__":
-    main()
+    if os.environ.get("MERGE_ACTION") == "remove": remove_main()
+    else: main()
