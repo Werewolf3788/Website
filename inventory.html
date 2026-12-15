@@ -98,25 +98,35 @@ function render(){
    ${it.at?`<div class="meta">Updated ${new Date(it.at).toLocaleString()}${it.by?' by '+esc(it.by):''}</div>`:''}
   </div>`}).join('');
 }
+// Seed only when the database node is empty, so a save can never replace the live list.
+function seeded(){return ref.transaction(cur=>cur===null?JSON.parse(JSON.stringify(SEED)):undefined,undefined,false)}
+const who=()=>user.displayName||(user.email||'').split('@')[0];
 function save(k,patch){
  Object.assign(items[k],patch);render();
  if(!user)return;
- const it=items[k],data=usingSeed?{...items}:null;
- patch.at=Date.now();patch.by=user.displayName||(user.email||'').split('@')[0];
- // First save writes the whole seed list so the database gets every item.
- (data?ref.set(Object.fromEntries(Object.entries(data).map(([kk,v])=>[kk,kk===k?{...v,...patch}:v]))):ref.child(k).update(patch))
-  .then(()=>{usingSeed=false})
+ seeded().then(()=>ref.child(k).update({...patch,at:Date.now(),by:who()}))
   .catch(e=>{$('status').textContent='Could not save: '+e.message})
 }
-$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;const k=b.closest('.card').dataset.k,f=b.dataset.f;save(k,{[f]:Math.max(0,num(items[k][f])+ +b.dataset.d)})});
+function step(k,f,d){
+ items[k][f]=Math.max(0,num(items[k][f])+d);render();
+ if(!user)return;
+ // Transaction so two people tapping at once both count.
+ seeded().then(()=>ref.child(k+'/'+f).transaction(v=>Math.max(0,num(v)+d)))
+  .then(()=>ref.child(k).update({at:Date.now(),by:who()}))
+  .catch(e=>{$('status').textContent='Could not save: '+e.message})
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b)return;step(b.closest('.card').dataset.k,b.dataset.f,+b.dataset.d)});
 $('list').addEventListener('change',e=>{const i=e.target.closest('input[data-f]');if(!i)return;const k=i.closest('.card').dataset.k,f=i.dataset.f;save(k,{[f]:f==='note'?i.value.slice(0,200):num(i.value)})});
 $('addForm').addEventListener('submit',e=>{e.preventDefault();if(!user){$('status').textContent='Sign in first to add items.';return}
- const k='i'+Date.now().toString(36);items[k]={name:$('aName').value.trim().slice(0,80),part:'',per:num($('aPer').value),boxes:0,loose:num($('aLoose').value),note:'',o:Object.keys(items).length+1};save(k,{});e.target.reset()});
+ const k='i'+Date.now().toString(36);items[k]={name:$('aName').value.trim().slice(0,80),part:'',per:num($('aPer').value),boxes:0,loose:num($('aLoose').value),note:'',o:Object.keys(items).length+1};save(k,items[k]);e.target.reset()});
 
 function status(){ $('status').textContent=(user?'Signed in as '+(user.displayName||user.email)+'. Changes save for everyone.':'View only. Sign in (top of page) to change counts.')+(usingSeed?' Showing the first count from photos.':'') }
 render();status();
 firebase.auth().onAuthStateChanged(u=>{user=u;status();render()});
-ref.on('value',s=>{const v=s.val();usingSeed=!v;items=v||JSON.parse(JSON.stringify(SEED));status();render()},
+// Don't redraw while someone is typing in a box; catch up when they leave it.
+let pending=false;const typing=()=>$('list').contains(document.activeElement)&&document.activeElement.tagName==='INPUT';
+$('list').addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!typing()){pending=false;render()}}));
+ref.on('value',s=>{const v=s.val();usingSeed=!v;items=v||JSON.parse(JSON.stringify(SEED));status();typing()?pending=true:render()},
  e=>{usingSeed=true;items=JSON.parse(JSON.stringify(SEED));$('status').textContent='Could not reach the database ('+e.code+'). Showing the first count from photos.';render()});
 </script>
 <script defer src="assets/ww-shell.js"></script>
