@@ -1,0 +1,26 @@
+# Manual, READ ONLY: lists Firestore user/ doc ids and their platform/game saves, and flags any
+# saves kept under an email-style key instead of the friend code. Nothing is written.
+# Actions -> "Firestore User Audit" -> Run workflow (or it runs once when this file/script changes on Claude-Test).
+name: Firestore User Audit
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - Claude-Test
+    paths:
+      - '.github/workflows/firestore-user-audit.yml'
+      - 'scripts/firestore-user-audit.js'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-save firebase-admin
+      - run: node scripts/firestore-user-audit.js
+        env:
+          GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
