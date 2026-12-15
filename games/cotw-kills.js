@@ -77,12 +77,24 @@
         squad = [];
         if (!A) return [];
         (A.friendsProgress || []).forEach(function (f) {
-            var log = f && f.save && f.save.harvestLog;
-            var list = (Array.isArray(log) ? log : Object.values(log || {})).filter(function (h) { return h && h.map; });
-            if (f && f.hasSave) squad.push({ name: f.name || f.code, avatar: f.avatar || '', color: f.color || '', kills: list });
+            if (f && f.hasSave) squad.push({ name: f.name || f.code, avatar: f.avatar || '', color: f.color || '', kills: friendKills(f) });
         });
         return (A.harvestLog || []).filter(function (h) { return h && h.map; })
             .slice().sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
+    }
+
+    // A friend's kills from every platform save they have for COTW (Universal.js f.killLogs), de-duplicated by id.
+    function friendKills(f) {
+        var logs = f.killLogs && Object.keys(f.killLogs).length ? Object.values(f.killLogs) : [f.save && f.save.harvestLog];
+        var seen = {}, out = [];
+        logs.forEach(function (log) {
+            (Array.isArray(log) ? log : Object.values(log || {})).forEach(function (h) {
+                if (!h || !h.map || seen[h.id]) return;
+                if (h.id) seen[h.id] = 1;
+                out.push(h);
+            });
+        });
+        return out;
     }
 
     function squadLine(fn) {
@@ -295,7 +307,7 @@
         (Array.isArray(fp) ? fp : Object.values(fp)).forEach(function (fr) {
             // hidden = this friend set "Game & trophy tracking" to No One, or Close friends only and you are not one
             if (!fr || fr.hidden || !fr.save) return;
-            rows = rows.concat(killRows(fr.save.harvestLog, fr.name || fr.code, false));
+            rows = rows.concat(killRows(friendKills(fr), fr.name || fr.code, false));
         });
         var list = rows.filter(function (k) { return f === 'all' || k.map === map; })
             .sort(function (a, b) { return (b.at || 0) - (a.at || 0); });
