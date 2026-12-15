@@ -102,7 +102,9 @@
         return squad.map(function (f) {
             var c = f.color || '#64748b';
             var face = f.avatar ? '<img src="' + esc(f.avatar) + '" alt="">' : '<span class="kt-pill-init">' + esc(String(f.name).charAt(0).toUpperCase()) + '</span>';
-            return '<span class="kt-pill" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;">' + face + '<b>' + f.kills.filter(fn).length + '</b></span>';
+            var mine = f.kills.filter(fn);
+            // Trophy rank as words (Gold 1, Silver 2...) next to the count, so the rank isn't shown by color alone
+            return '<span class="kt-pill" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;">' + face + '<b>' + mine.length + '</b>' + tierChips(countTiers(mine)) + '</span>';
         }).join('');
     }
 
@@ -187,7 +189,8 @@
         .kt-log li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); border-radius: 8px; padding: 8px 12px; }
         .kt-log .kt-meta { color: var(--text-muted, #94a3b8); font-size: 0.8rem; margin-left: auto; }
         .kt-squad { margin-top: 6px; font-size: 0.75rem; color: var(--text-muted, #94a3b8); display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
-        .kt-pill { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border: 2px solid; border-radius: 999px; color: #fff; font-size: 0.75rem; }
+        .kt-pill { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; border: 2px solid; border-radius: 999px; color: #fff; font-size: 0.75rem; }
+        .kt-pill .kt-tier { font-size: 0.65rem; padding: 1px 6px; }
         .kt-pill img, .kt-pill-init { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
         .kt-pill-init { display: inline-flex; align-items: center; justify-content: center; background: #1e293b; font-weight: 800; font-size: 0.7rem; }
         .kt-del { background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #f87171; border-radius: 6px; min-width: 36px; min-height: 36px; cursor: pointer; }
