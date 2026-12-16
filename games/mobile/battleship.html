@@ -23,6 +23,12 @@
   #top{position:sticky;top:0;z-index:5;width:100%;padding:6px 12px;font-size:.82rem;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center;background:#0f172a;line-height:1.5}
   #top button,#top a{color:#e2e8f0;background:none;border:0;font:inherit;cursor:pointer;text-decoration:none;padding:0 2px}
   #status{text-align:center;font-weight:800;font-size:1.05rem;padding:8px 10px 2px;min-height:2em}
+  #status.mine,#status.wait{width:max-content;max-width:94vw;margin:8px auto 4px;padding:8px 18px;border-radius:999px;min-height:0}
+  #status.mine{background:#22c55e;color:#04210f;box-shadow:0 0 0 0 #22c55e99;animation:turnPulse 1.6s ease-out infinite}
+  #status.wait{background:#1e293b;color:#cbd5e1}
+  #enemy.live{box-shadow:0 0 0 3px #22c55e,0 0 22px #22c55e88}
+  @keyframes turnPulse{0%{box-shadow:0 0 0 0 #22c55e99}100%{box-shadow:0 0 0 14px #22c55e00}}
+  @media(prefers-reduced-motion:reduce){#status.mine{animation:none}}
   #call{text-align:center;color:#fde68a;font-weight:700;min-height:1.5em;padding:0 10px 4px;text-shadow:0 1px 4px #000}
   #main{display:flex;gap:18px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:4px 8px 16px;width:100%;max-width:90vw;margin:0 auto}
   @media(max-width:899px){#main{max-width:none}}
@@ -246,7 +252,7 @@
     if (placing) s2 = !op ? 'Waiting for a second player… share the invite.' : !iReady ? 'Place your ships, then press Ready.' : 'Ready. Waiting for ' + pname(R, op) + ' to finish placing…';
     else if (phase === 'battle') s2 = st.turn === ME ? '🎯 Your turn: pick a square to fire at' : '⏳ ' + pname(R, op) + ' is aiming…';
     else if (phase === 'over') s2 = st.winner === ME ? '🏆 You sank the whole fleet!' : '💀 Your fleet was sunk.';
-    $('status').textContent = s2; layout();
+    $('status').textContent = s2; $('status').className = phase === 'battle' ? (st.turn === ME ? 'mine' : 'wait') : ''; layout();
   }
 
   // ------------------------------------------------------------ reacting to changes (same path for solo and online)
