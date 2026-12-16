@@ -13,6 +13,7 @@ Browser board games that run on Android, iOS and desktop. Same setup as Neighbor
 - `flight.html` + `js/flight3d.js` – Werewolf Wings: 3D flight game (three.js from `js/three.min.js`, plays offline). Fly the Skyrunner over Howl Island: First Flight (circuit + landing), Canyon Ring Run (16 timed rings), Landing Challenge, Mail Run to the Pine Ridge strip, Free Flight. Chase / cockpit / wide views with a lit instrument panel and HUD (speed, altitude, heading), day or sunset. Keyboard + mouse, touch stick + throttle, or a controller. Best ring-run time goes to `mobilegames/leaders/flight` (lower is better); stars, bests and settings stay on the device (`ww_flight_v1`).
 - `js/gamepad.js` – shared Bluetooth/USB controller support (`window.WWPad`: PS5, PS4, Xbox and other standard controllers through the browser Gamepad API, with rumble where supported). Used by Werewolf Racing; other games can add it the same way.
 - `js/common.js` – Firebase init, login, friend codes, saves, local (guest) fallback
+- `FRIEND-CODES.md` – how friend codes, friends, saves, history and presence are stored (RTDB + Firestore)
 
 Planned next: a life-path game, built on the same table/seat/turn pattern.
 
