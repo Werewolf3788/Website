@@ -19,7 +19,7 @@
 <title>Wahoo</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;min-height:100%;background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;overscroll-behavior:none;overflow-x:hidden;touch-action:manipulation}
+  html,body{margin:0;min-height:100%;background:#0f172a;color:#e2e8f0;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:manipulation} body{overflow-x:clip}
   button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:#334155;color:#e2e8f0;cursor:pointer}
   button.go{background:#22c55e;color:#04210f;font-weight:700} button:disabled{opacity:.4;cursor:default}
   #top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;padding:8px 10px;font-size:.85rem;background:#1e293b}
@@ -28,7 +28,7 @@
   @media(min-width:860px){#main{grid-template-columns:minmax(0,640px) 1fr;align-items:start}}
   @media(min-width:860px){#main{max-width:none;width:90vw;grid-template-columns:minmax(0,min(calc(100vh - 70px),60%)) 1fr} #boardWrap{max-width:none}}
   #boardWrap{width:100%;max-width:min(640px,calc(100vh - 20px));max-width:min(640px,calc(100dvh - 20px));margin:0 auto;touch-action:manipulation}
-  #board{display:block;width:100%;height:auto;border-radius:14px;background:#0b1220;touch-action:none}
+  #board{display:block;width:100%;height:auto;border-radius:14px;background:#0b1220;touch-action:manipulation} .peg,.ghost{touch-action:none}   /* swipe the board to scroll; only pegs and move spots capture drags */
   .ghost{cursor:pointer;animation:pulse .9s infinite;transform-box:fill-box;transform-origin:center}
   #die.throw{animation:throw .55s ease-out}
   @keyframes throw{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-26px) rotate(260deg)}70%{transform:translateY(0) rotate(560deg)}85%{transform:translateY(-6px) rotate(700deg)}100%{transform:translateY(0) rotate(720deg)}}
@@ -76,7 +76,7 @@
     <div id="actions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
     <div id="emotes"></div>
     <details id="hist"><summary>📜 Win / loss history</summary><div id="histBody" style="margin-top:8px"></div></details>
-    <div class="muted" id="rules" style="margin-top:10px">Roll a 1 or 6 to bring a peg out. A 1 must bring a peg out if your start spot is free. A 6 gives another roll. You can never jump over or land on your own peg. Land on a rival to send it home. Fill all four slots of your home lane to win.<br><br><b>Controls:</b> tap the die, flick it, shake your phone or press Space to roll. Tap or drag a glowing peg onto a dashed spot (or tap the spot, or press 1-4) to move. Use the emoji row to react.<br><br>A table only runs while at least one human is playing: if the last person leaves, the game ends. If someone leaves while others stay, a bot takes their seat. A game only counts toward your record if you played it from the first move to the last.</div>
+    <div class="muted" id="rules" style="margin-top:10px">Roll a 1 or 6 to bring a peg out. A 1 must bring a peg out if your start spot is free. A 6 gives another roll. You can never jump over or land on your own peg. Land on a rival to send it home. Partners sit across (Red + Yellow, Green + Blue): once all your pegs are home you roll for your partner, and a team wins when both are home. People are seated across from each other, so humans team up and bots team up. In your home lane a roll that is too big still counts: the peg goes as deep as it can. Fill all four slots of your home lane to win.<br><br><b>Controls:</b> tap the die, flick it, shake your phone or press Space to roll. Tap or drag a glowing peg onto a dashed spot (or tap the spot, or press 1-4) to move. Use the emoji row to react.<br><br>A table only runs while at least one human is playing: if the last person leaves, the game ends. If someone leaves while others stay, a bot takes their seat. A game only counts toward your record if you played it from the first move to the last.</div>
   </div>
 </div>
 <div id="gate"><div id="gateText">Sign in to play</div><button class="go" id="gateBtn">Sign in with Google</button><button id="soloBtn">Play solo instead</button></div>
@@ -131,15 +131,25 @@
   function seatOf(s, i) { return (s.seats && s.seats[i]) || null; }
   function pegsOf(s, p) { var v = s.pegs && s.pegs[p]; return v ? [+v[0], +v[1], +v[2], +v[3]] : [-1, -1, -1, -1]; }
   function seated(s) { var a = []; for (var i = 0; i < 4; i++) if (seatOf(s, i)) a.push(i); return a; }
+  // partners sit across (Red+Yellow, Green+Blue); once you are all home you roll for your partner
+  function partner(s, p) { var q = (p + 2) % 4; return s.teams && seated(s).length === 4 && seatOf(s, q) ? q : -1; }   // teams only in a full 4-player game started with team rules
+  function allHome(s, p) { return pegsOf(s, p).every(function (v) { return v >= 51; }); }
+  function mover(s, p) { var q = partner(s, p); return q >= 0 && allHome(s, p) ? q : p; }
+  function hits(s, p, to) {   // true when moving p's peg to 'to' sends a rival home
+    if (to < 0 || to > 50) return false; var cell = cellIdx(p, to);
+    return seated(s).some(function (q) { return q !== p && q !== partner(s, p) && pegsOf(s, q).some(function (v) { return v >= 0 && v <= 50 && cellIdx(q, v) === cell; }); });
+  }
   function legal(s, p, roll) {
+    p = mover(s, p);
     var pg = pegsOf(s, p), out = [], i, k, to, bad;
     for (i = 0; i < 4; i++) {
       var a = pg[i];
       if (a === -1) { if ((roll === 1 || roll === 6) && pg.indexOf(0) === -1) out.push({ i: i, to: 0 }); continue; }
-      to = a + roll; if (to > 54) continue;
-      bad = false;
-      for (k = a + 1; k <= to; k++) if (pg.indexOf(k) > -1) { bad = true; break; }   // never jump over or land on your own peg, anywhere
-      if (!bad) out.push({ i: i, to: to });
+      to = Math.min(a + roll, 54);
+      for (k = a + 1; k <= to; k++) if (pg.indexOf(k) > -1) break;   // never jump over or land on your own peg, anywhere
+      if (k <= to) to = k - 1;
+      // a roll that is too big for the home lane still counts: go as deep as you can (Kevin's rule)
+      if (to === a + roll || (to >= 51 && to > a)) out.push({ i: i, to: to });
     }
     // a 1 must bring a peg out whenever one can come out (your start spot is free)
     if (roll === 1) { var ins = out.filter(function (m) { return pg[m.i] === -1; }); if (ins.length) return ins; }
@@ -150,8 +160,8 @@
     for (var k = 1; k <= 4; k++) { var n = (s.turn + k) % 4; if (seatOf(s, n)) { s.turn = n; return; } }
   }
   function doMove(s, i) {
-    var p = s.turn, roll = s.roll, m = null;
-    legal(s, p, roll).forEach(function (x) { if (x.i === i) m = x; });
+    var roll = s.roll, m = null, p = mover(s, s.turn);
+    legal(s, s.turn, roll).forEach(function (x) { if (x.i === i) m = x; });
     if (!m) return false;
     if (!s.pegs) s.pegs = {};
     var pg = pegsOf(s, p), msg = NAMES[p] + ' moved ' + roll;
@@ -160,15 +170,16 @@
     if (m.to <= 50) {
       var cell = cellIdx(p, m.to);
       seated(s).forEach(function (q) {
-        if (q === p) return;
+        if (q === p || q === partner(s, p)) return;   // never send your partner home
         var pq = pegsOf(s, q), hit = false;
         pq.forEach(function (v, j) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) { pq[j] = -1; hit = true; } });
         if (hit) { s.pegs[q] = pq; msg = NAMES[p] + ' sent ' + NAMES[q] + ' home!'; }
       });
     } else if (m.to >= 51) msg = NAMES[p] + ' reached the home lane';
     s.pegs[p] = pg; s.lr = roll; s.lp = p; s.msg = msg; s.roll = 0;
-    if (pg.every(function (v) { return v >= 51; })) { s.status = 'done'; s.winner = p; s.msg = NAMES[p] + ' wins!'; }
-    else advanceTurn(s, roll === 6);
+    var q = partner(s, p);
+    if (allHome(s, p) && (q < 0 || allHome(s, q))) { s.status = 'done'; s.winner = p; s.msg = (q < 0 ? NAMES[p] : NAMES[p] + ' & ' + NAMES[q]) + ' win!'; }
+    else { if (allHome(s, p) && p === s.turn) s.msg += ' · ' + NAMES[p] + ' is all home and now rolls for ' + NAMES[q] + '!'; advanceTurn(s, roll === 6); }
     return true;
   }
   function doPass(s) {
@@ -177,14 +188,14 @@
     var six = s.roll === 6; s.roll = 0; advanceTurn(s, six); return true;
   }
   function botPick(s, L) {
-    var p = s.turn, pg = pegsOf(s, p), best = L[0].i, bs = -1e9;
+    var p = mover(s, s.turn), pg = pegsOf(s, p), best = L[0].i, bs = -1e9;
     L.forEach(function (m) {
       var sc = Math.random() * 3, a = pg[m.i];
       if (m.to >= 51) sc += 60 + m.to;
       else {
         if (m.to === 0) sc += 45;
         var cell = cellIdx(p, m.to);
-        seated(s).forEach(function (q) { if (q !== p) pegsOf(s, q).forEach(function (v) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) sc += 100; }); });
+        seated(s).forEach(function (q) { if (q !== p && q !== partner(s, p)) pegsOf(s, q).forEach(function (v) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) sc += 200; }); });   // a knockout always beats any home move
         if (a >= 0) sc += (m.to - a) * 0.2 + a * 0.1;
       }
       if (sc > bs) { bs = sc; best = m.i; }
@@ -293,7 +304,7 @@
     var dr = drag; drag = null; dr.g.style.transition = ''; if (!dr.moved) return;
     dragEnd = Date.now();
     var pt = svgPt(e), hit = false;
-    if (S && S.roll) legal(S, S.turn, S.roll).forEach(function (m) { if (m.i === dr.i) { var xy = pegXY(S.turn, m.to, m.i); if (Math.hypot(pt[0] - xy[0], pt[1] - xy[1]) < 1.4) hit = true; } });
+    if (S && S.roll) legal(S, S.turn, S.roll).forEach(function (m) { if (m.i === dr.i) { var xy = pegXY(mover(S, S.turn), m.to, m.i); if (Math.hypot(pt[0] - xy[0], pt[1] - xy[1]) < 1.4) hit = true; } });
     if (hit) actMove(dr.i); else render();
   });
   document.addEventListener('keydown', function (e) {
@@ -469,7 +480,7 @@
   function resetToLobby(s) { s.status = 'lobby'; s.pegs = {}; s.roll = 0; s.winner = -1; s.msg = ''; }
   function beginGame(s) {
     s.pegs = {}; seated(s).forEach(function (p) { s.pegs[p] = [-1, -1, -1, -1]; });
-    s.status = 'playing'; s.turn = seated(s)[0]; s.roll = 0; s.winner = -1; s.gid = (s.gid | 0) + 1; s.lr = 0; s.msg = 'Game on! ' + NAMES[s.turn] + ' rolls first.'; markStarted(s);
+    s.teams = 1; s.status = 'playing'; s.turn = seated(s)[0]; s.roll = 0; s.winner = -1; s.gid = (s.gid | 0) + 1; s.lr = 0; s.msg = 'Game on! ' + NAMES[s.turn] + ' rolls first.'; markStarted(s);
   }
   function startGame() { mutate(function (s) { if (s.status !== 'lobby' || s.hostUid !== me.uid || seated(s).length < 2) return false; beginGame(s); }); }
   function rematch() { mutate(function (s) { if (s.status !== 'done' || s.hostUid !== me.uid) return false; resetToLobby(s); }); }
@@ -532,13 +543,14 @@
         var g = pegEls[p][i];
         g.style.display = st ? '' : 'none';
         var xy = pegXY(p, pg[i], i); g.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px)';
-        g.classList.toggle('can', p === s.turn && !!canMove[i]);
+        g.classList.toggle('can', p === mover(s, s.turn) && !!canMove[i]);
+        if (p === mover(s, s.turn) && canMove[i]) g.parentNode.appendChild(g);   // movable pegs sit on top so a stacked partner peg can't block the tap
       }
     }
-    var gh = '';
+    var gh = '', koMove = false;
     if (s.status === 'playing' && s.roll && ms === s.turn) legal(s, s.turn, s.roll).forEach(function (m) {
-      var xy = pegXY(s.turn, m.to, m.i);
-      gh += '<circle class="ghost" data-i="' + m.i + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r=".42" fill="' + COLORS[s.turn] + '" fill-opacity=".35" stroke="#fff" stroke-width=".07" stroke-dasharray=".18 .12"/>';
+      var xy = pegXY(mover(s, s.turn), m.to, m.i), ko = hits(s, mover(s, s.turn), m.to); if (ko) koMove = true;
+      gh += '<circle class="ghost" data-i="' + m.i + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="' + (ko ? '.55' : '.42') + '" fill="' + (ko ? '#ffffff' : COLORS[mover(s, s.turn)]) + '" fill-opacity="' + (ko ? '.85' : '.35') + '" stroke="' + (ko ? '#fde047' : '#fff') + '" stroke-width=".07" stroke-dasharray=".18 .12"/>';
     });
     $('ghosts').innerHTML = gh;
     var eo = '';
@@ -551,12 +563,13 @@
       var cs = seatOf(s, s.turn);
       $('turn').innerHTML = dot(s.turn) + (ms === s.turn ? 'Your turn' : (cs ? cs.name : NAMES[s.turn]) + '’s turn');
       if (myTurn) say('Tap the die to roll.');
+      else if (ms === s.turn && s.roll && koMove) say('💥 The big white spot with a yellow ring knocks a rival home - tap it!');
       else if (ms === s.turn && s.roll && Object.keys(canMove).length > 1) say('Tap a glowing peg to move it.');
       else say(s.msg || '');
     } else if (s.status === 'lobby') { $('turn').textContent = 'Get ready'; say('Pick your seat, add bots or invite friends, then start.'); }
-    else { $('turn').innerHTML = dot(s.winner) + NAMES[s.winner] + ' won'; say(''); }
+    else { $('turn').innerHTML = dot(s.winner) + NAMES[s.winner] + (partner(s, s.winner) >= 0 ? ' & ' + NAMES[partner(s, s.winner)] : '') + ' won'; say(''); }
     var ban = $('banner');
-    if (s.status === 'done') { ban.style.display = ''; var w = seatOf(s, s.winner); ban.textContent = '🎉 ' + (w ? w.name : NAMES[s.winner]) + ' (' + NAMES[s.winner] + ') wins!'; } else ban.style.display = 'none';
+    if (s.status === 'done') { ban.style.display = ''; var w = seatOf(s, s.winner), wq = partner(s, s.winner), w2 = wq >= 0 ? seatOf(s, wq) : null; ban.textContent = '🎉 ' + (w ? w.name : NAMES[s.winner]) + (w2 ? ' & ' + w2.name : '') + ' win!'; } else ban.style.display = 'none';
     // seats
     var h = '';
     for (p = 0; p < 4; p++) {
@@ -630,28 +643,34 @@
     var mst = seatOf(s, ms); if (!mst || mst.bot || mst.uid !== me.uid || mst.f !== s.gid) return; // only players who played from the first move to the last get credit
     var key = 'wahoo_' + (cloudCode || 'solo') + '_' + s.gid; if (statKey === key) return; statKey = key;
     var opp = [], win = null;
-    seated(s).forEach(function (p) { var st = seatOf(s, p), o = { n: st.name, b: !!st.bot }; if (!st.bot) o.u = st.uid; if (p === s.winner) win = o; if (p !== ms) opp.push(o); });
-    var added = await WW.recordResult(key, { game: 'wahoo', title: 'Wahoo', room: cloudCode || 'solo', result: s.winner === ms ? 'win' : 'loss', opp: opp, winner: win });
+    seated(s).forEach(function (p) { var st = seatOf(s, p), o = { n: st.name, b: !!st.bot }; if (!st.bot) o.u = st.uid; if (p === s.winner || p === partner(s, s.winner)) win = o; if (p !== ms && p !== partner(s, ms)) opp.push(o); });
+    var added = await WW.recordResult(key, { game: 'wahoo', title: 'Wahoo', room: cloudCode || 'solo', result: (s.winner === ms || partner(s, s.winner) === ms) ? 'win' : 'loss', opp: opp, winner: win });
     if (!added) return;
     var sv = (await WW.loadSave('wahoo')) || {};
-    sv.played = (sv.played | 0) + 1; if (s.winner === ms) sv.wins = (sv.wins | 0) + 1;
+    sv.played = (sv.played | 0) + 1; if (s.winner === ms || partner(s, s.winner) === ms) sv.wins = (sv.wins | 0) + 1;
     wins = sv.wins | 0; $('wins').textContent = wins; WW.writeSave('wahoo', sv);
     refreshHistory();
   }
 
   // waits for the presence list so a friend's fresh start never mistakes the host for gone
+  // prefer the seat across from a human so people team up and bots team up
+  function pickSeat(ok) {
+    var first = -1;
+    for (var i = 0; i < 4; i++) { if (!ok(seatOf(S, i))) continue; if (first < 0) first = i; var o = seatOf(S, (i + 2) % 4); if (o && !o.bot) return i; }
+    return first;
+  }
   function autoSeat() {
     if (autoSeatTried || !S || (WW.mode === 'cloud' && !playersLoaded)) return;
     if (!autoSeatTried && mySeat() < 0 && S.status === 'lobby') {
       autoSeatTried = true;
-      for (var i = 0; i < 4; i++) { var st = seatOf(S, i); if (!st) { sit(i); break; } }
+      var ls = pickSeat(function (st) { return !st; }); if (ls >= 0) sit(ls);
     }
     if (S.status === 'playing' && mySeat() < 0 && !autoSeatTried) { autoSeatTried = true;
       var back = -1; for (var bi = 0; bi < 4; bi++) { var bs = seatOf(S, bi); if (bs && bs.bot && bs.was === me.uid) { back = bi; break; } }
       if (back >= 0) { sit(back); say('Welcome back - you are in your seat again.'); }
-      else { var free = -1; for (var fi = 0; fi < 4 && free < 0; fi++) { var fs = seatOf(S, fi); if (!fs || fs.bot) free = fi; } if (free >= 0) sit(free); else say('Table is full - watching.'); } }
+      else { var free = pickSeat(function (st) { return !st || st.bot; }); if (free >= 0) sit(free); else say('Table is full - watching.'); } }
     if (S.status === 'done' && mySeat() < 0 && !autoSeatTried) { autoSeatTried = true;
-      for (var di = 0; di < 4; di++) { var ds = seatOf(S, di); if (!ds || ds.bot) { sit(di); break; } } }
+      var ds = pickSeat(function (st) { return !st || st.bot; }); if (ds >= 0) sit(ds); }
     autoSeatTried = true;
   }
   async function begin(user, code) {
