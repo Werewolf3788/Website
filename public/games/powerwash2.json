@@ -1,0 +1,935 @@
+{
+  "schema_version": 1,
+  "game": "PowerWash Simulator 2",
+  "gameId": "powerwash2",
+  "platforms": {
+    "playstation": {}
+  },
+  "overallProgress": 0,
+  "metrics": [
+    {
+      "id": "metric_1",
+      "icon": "🧽",
+      "label": "Hidden finds & challenges",
+      "current": 0,
+      "total": 40,
+      "step": 1
+    }
+  ],
+  "collectible_notes": "PowerWash Simulator 2 has no numbered collectibles: these are the Home Base finds, the hidden job challenges, and the gear and cosmetics sets that each unlock a trophy. Earning the trophy (PlayStation or Steam) ticks the matching items. DLC packs (Adventure Time, Star Wars, Barbie...) add their own secrets; not listed yet. The trophy list here is from a guide and gets swapped for PlayStation's own list (real order and grades) automatically once the PSN sync sees the game.",
+  "sources": [
+    "https://www.thegamer.com/powerwash-simulator-2-all-achievements-trophies/"
+  ],
+  "collectibles": {
+    "home_base": {
+      "quest_name": "Home Base finds",
+      "region": "Home Base",
+      "description": "Things to find and do around your Home Base.",
+      "total_count": 6,
+      "trophy_completes": [
+        {
+          "trophy": "Gnome From Home",
+          "categories": [
+            "Gnome From Home"
+          ]
+        },
+        {
+          "trophy": "Purr Bonding",
+          "categories": [
+            "Purr Bonding"
+          ]
+        },
+        {
+          "trophy": "Taking Note",
+          "categories": [
+            "Taking Note"
+          ]
+        },
+        {
+          "trophy": "Geo-Cashing",
+          "categories": [
+            "Geo-Cashing"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "hb_01",
+          "name": "Hidden Gnome",
+          "region": "Home Base",
+          "category": "Gnome From Home",
+          "location": "Home Base",
+          "guide": "Pick up the gnome tucked by the door before the stairs to upstairs.",
+          "trophy": "Gnome From Home"
+        },
+        {
+          "id": "hb_02",
+          "name": "Cat #1 (pet it)",
+          "region": "Home Base - upstairs",
+          "category": "Purr Bonding",
+          "location": "Home Base - upstairs",
+          "guide": "Pet the cat. All three cats upstairs count for Purr Bonding.",
+          "trophy": "Purr Bonding"
+        },
+        {
+          "id": "hb_03",
+          "name": "Cat #2 (pet it)",
+          "region": "Home Base - upstairs",
+          "category": "Purr Bonding",
+          "location": "Home Base - upstairs",
+          "guide": "Pet the cat. All three cats upstairs count for Purr Bonding.",
+          "trophy": "Purr Bonding"
+        },
+        {
+          "id": "hb_04",
+          "name": "Cat #3 (pet it)",
+          "region": "Home Base - upstairs",
+          "category": "Purr Bonding",
+          "location": "Home Base - upstairs",
+          "guide": "Pet the cat. All three cats upstairs count for Purr Bonding.",
+          "trophy": "Purr Bonding"
+        },
+        {
+          "id": "hb_05",
+          "name": "Bulletin board note",
+          "region": "Home Base - upstairs office",
+          "category": "Taking Note",
+          "location": "Home Base - upstairs office",
+          "guide": "Examine any note or clipping on the bulletin board.",
+          "trophy": "Taking Note"
+        },
+        {
+          "id": "hb_06",
+          "name": "Job map",
+          "region": "Home Base - office",
+          "category": "Geo-Cashing",
+          "location": "Home Base - office",
+          "guide": "Pick a job from the map in the office.",
+          "trophy": "Geo-Cashing"
+        }
+      ]
+    },
+    "hidden_job_challenges": {
+      "quest_name": "Hidden job challenges",
+      "region": "Career jobs",
+      "description": "Secret tasks inside jobs. Most need doing in a set order (clean X first/last), so read the tip before you start the job.",
+      "total_count": 21,
+      "trophy_completes": [
+        {
+          "trophy": "Hit The Lights",
+          "categories": [
+            "Hit The Lights"
+          ]
+        },
+        {
+          "trophy": "Where's Woolly?",
+          "categories": [
+            "Where's Woolly?"
+          ]
+        },
+        {
+          "trophy": "Drop The Ball",
+          "categories": [
+            "Drop The Ball"
+          ]
+        },
+        {
+          "trophy": "Tea Time",
+          "categories": [
+            "Tea Time"
+          ]
+        },
+        {
+          "trophy": "Hatching A Plan",
+          "categories": [
+            "Hatching A Plan"
+          ]
+        },
+        {
+          "trophy": "Floor Is Lava",
+          "categories": [
+            "Floor Is Lava"
+          ]
+        },
+        {
+          "trophy": "Flying Start",
+          "categories": [
+            "Flying Start"
+          ]
+        },
+        {
+          "trophy": "Make It All Shine",
+          "categories": [
+            "Make It All Shine"
+          ]
+        },
+        {
+          "trophy": "Deep Lore",
+          "categories": [
+            "Deep Lore"
+          ]
+        },
+        {
+          "trophy": "Message Received",
+          "categories": [
+            "Message Received"
+          ]
+        },
+        {
+          "trophy": "Door To Door",
+          "categories": [
+            "Door To Door"
+          ]
+        },
+        {
+          "trophy": "Front Row Seats",
+          "categories": [
+            "Front Row Seats"
+          ]
+        },
+        {
+          "trophy": "Ticket To Ride",
+          "categories": [
+            "Ticket To Ride"
+          ]
+        },
+        {
+          "trophy": "Cosmic Ordering",
+          "categories": [
+            "Cosmic Ordering"
+          ]
+        },
+        {
+          "trophy": "Spin Doctor",
+          "categories": [
+            "Spin Doctor"
+          ]
+        },
+        {
+          "trophy": "Glissando!",
+          "categories": [
+            "Glissando!"
+          ]
+        },
+        {
+          "trophy": "Wise Decision",
+          "categories": [
+            "Wise Decision"
+          ]
+        },
+        {
+          "trophy": "Squeaky Clean",
+          "categories": [
+            "Squeaky Clean"
+          ]
+        },
+        {
+          "trophy": "Doggy Bath",
+          "categories": [
+            "Doggy Bath"
+          ]
+        },
+        {
+          "trophy": "Rise And Shine",
+          "categories": [
+            "Rise And Shine"
+          ]
+        },
+        {
+          "trophy": "High Pressure",
+          "categories": [
+            "High Pressure"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "job_01",
+          "name": "Campsite: Hit The Lights",
+          "region": "Campsite",
+          "category": "Hit The Lights",
+          "location": "Campsite",
+          "guide": "Campsite: clean all the lanterns (not the hanging one over the door) with the red small nozzle setting before anything else.",
+          "trophy": "Hit The Lights"
+        },
+        {
+          "id": "job_02",
+          "name": "Shooting Gallery: Where's Woolly?",
+          "region": "Shooting Gallery",
+          "category": "Where's Woolly?",
+          "location": "Shooting Gallery",
+          "guide": "Shooting Gallery: clean the Bigfoot Target first.",
+          "trophy": "Where's Woolly?"
+        },
+        {
+          "id": "job_03",
+          "name": "Gas Station: Drop The Ball",
+          "region": "Gas Station",
+          "category": "Drop The Ball",
+          "location": "Gas Station",
+          "guide": "Gas Station: roll the soccer ball down the playground slide.",
+          "trophy": "Drop The Ball"
+        },
+        {
+          "id": "job_04",
+          "name": "Teapot Tea Room: Tea Time",
+          "region": "Teapot Tea Room",
+          "category": "Tea Time",
+          "location": "Teapot Tea Room",
+          "guide": "Teapot Tea Room: place a Gnome in each of the six seats.",
+          "trophy": "Tea Time"
+        },
+        {
+          "id": "job_05",
+          "name": "Bandstand: Hatching A Plan",
+          "region": "Bandstand",
+          "category": "Hatching A Plan",
+          "location": "Bandstand",
+          "guide": "Bandstand: clean the hatch last.",
+          "trophy": "Hatching A Plan"
+        },
+        {
+          "id": "job_06",
+          "name": "Stone Circle: Floor Is Lava",
+          "region": "Stone Circle",
+          "category": "Floor Is Lava",
+          "location": "Stone Circle",
+          "guide": "Stone Circle: stand on all six pillars without touching the floor between them.",
+          "trophy": "Floor Is Lava"
+        },
+        {
+          "id": "job_07",
+          "name": "Rock Climbing Park: Flying Start",
+          "region": "Rock Climbing Park",
+          "category": "Flying Start",
+          "location": "Rock Climbing Park",
+          "guide": "Rock Climbing Park: clean the Pterodactyl first (not its perch).",
+          "trophy": "Flying Start"
+        },
+        {
+          "id": "job_08",
+          "name": "Roller Disco: Make It All Shine",
+          "region": "Roller Disco",
+          "category": "Make It All Shine",
+          "location": "Roller Disco",
+          "guide": "Roller Disco: clean the Disco Ball first.",
+          "trophy": "Make It All Shine"
+        },
+        {
+          "id": "job_09",
+          "name": "Temple Interior: Deep Lore",
+          "region": "Temple Interior",
+          "category": "Deep Lore",
+          "location": "Temple Interior",
+          "guide": "Enter the hidden room in the Temple Interior.",
+          "trophy": "Deep Lore"
+        },
+        {
+          "id": "job_10",
+          "name": "Car and Trailer: Message Received",
+          "region": "Car and Trailer",
+          "category": "Message Received",
+          "location": "Car and Trailer",
+          "guide": "Car and Trailer: clean the Satellite Dish first.",
+          "trophy": "Message Received"
+        },
+        {
+          "id": "job_11",
+          "name": "Motel: Door To Door",
+          "region": "Motel",
+          "category": "Door To Door",
+          "location": "Motel",
+          "guide": "Motel: clean all six doors, including numbers and handles, first.",
+          "trophy": "Door To Door"
+        },
+        {
+          "id": "job_12",
+          "name": "Theater: Front Row Seats",
+          "region": "Theater",
+          "category": "Front Row Seats",
+          "location": "Theater",
+          "guide": "Theater: clean the front row of seats first.",
+          "trophy": "Front Row Seats"
+        },
+        {
+          "id": "job_13",
+          "name": "Mini Roller Coaster: Ticket To Ride",
+          "region": "Mini Roller Coaster",
+          "category": "Ticket To Ride",
+          "location": "Mini Roller Coaster",
+          "guide": "Ride the Mini Roller Coaster from start to finish.",
+          "trophy": "Ticket To Ride"
+        },
+        {
+          "id": "job_14",
+          "name": "Solar System Exhibit: Cosmic Ordering",
+          "region": "Solar System Exhibit",
+          "category": "Cosmic Ordering",
+          "location": "Solar System Exhibit",
+          "guide": "Solar System Exhibit: clean the Sun, then the planets in order.",
+          "trophy": "Cosmic Ordering"
+        },
+        {
+          "id": "job_15",
+          "name": "Fun House: Spin Doctor",
+          "region": "Fun House",
+          "category": "Spin Doctor",
+          "location": "Fun House",
+          "guide": "Fun House: clean any Rotating Floor Disc with the SwirlForce.",
+          "trophy": "Spin Doctor"
+        },
+        {
+          "id": "job_16",
+          "name": "Fun House: Glissando!",
+          "region": "Fun House",
+          "category": "Glissando!",
+          "location": "Fun House",
+          "guide": "Fun House: hit all the piano keys in order from left to right.",
+          "trophy": "Glissando!"
+        },
+        {
+          "id": "job_17",
+          "name": "Shopping Mall: Wise Decision",
+          "region": "Shopping Mall",
+          "category": "Wise Decision",
+          "location": "Shopping Mall",
+          "guide": "Shopping Mall: clean the Owl Statue first.",
+          "trophy": "Wise Decision"
+        },
+        {
+          "id": "job_18",
+          "name": "Town Floats: Squeaky Clean",
+          "region": "Town Floats",
+          "category": "Squeaky Clean",
+          "location": "Town Floats",
+          "guide": "Town Floats: clean the Country Mouse last.",
+          "trophy": "Squeaky Clean"
+        },
+        {
+          "id": "job_19",
+          "name": "Dog Car: Doggy Bath",
+          "region": "Dog Car",
+          "category": "Doggy Bath",
+          "location": "Dog Car",
+          "guide": "Have soap on every cleanable part of the Dog Car at once.",
+          "trophy": "Doggy Bath"
+        },
+        {
+          "id": "job_20",
+          "name": "Any job with a Scissor Lift: Rise And Shine",
+          "region": "Any job with a Scissor Lift",
+          "category": "Rise And Shine",
+          "location": "Any job with a Scissor Lift",
+          "guide": "Place a Gnome on the Scissor Lift and raise it fully.",
+          "trophy": "Rise And Shine"
+        },
+        {
+          "id": "job_21",
+          "name": "Any job with abseiling: High Pressure",
+          "region": "Any job with abseiling",
+          "category": "High Pressure",
+          "location": "Any job with abseiling",
+          "guide": "Complete any task while abseiling.",
+          "trophy": "High Pressure"
+        }
+      ]
+    },
+    "equipment": {
+      "quest_name": "Washers, attachments & nozzle runs",
+      "region": "Shop / any job",
+      "description": "Own full washer sets, or finish a whole job with one nozzle.",
+      "total_count": 9,
+      "trophy_completes": [
+        {
+          "trophy": "Flush Surface",
+          "categories": [
+            "Flush Surface"
+          ]
+        },
+        {
+          "trophy": "Leading Light",
+          "categories": [
+            "Leading Light"
+          ]
+        },
+        {
+          "trophy": "Happy Medium",
+          "categories": [
+            "Happy Medium"
+          ]
+        },
+        {
+          "trophy": "Heavy Water",
+          "categories": [
+            "Heavy Water"
+          ]
+        },
+        {
+          "trophy": "Consummate Professional",
+          "categories": [
+            "Consummate Professional"
+          ]
+        },
+        {
+          "trophy": "Maxed Out",
+          "categories": [
+            "Maxed Out"
+          ]
+        },
+        {
+          "trophy": "Staying Adaptable",
+          "categories": [
+            "Staying Adaptable"
+          ]
+        },
+        {
+          "trophy": "Three-Pronged Approach",
+          "categories": [
+            "Three-Pronged Approach"
+          ]
+        },
+        {
+          "trophy": "Double Top",
+          "categories": [
+            "Double Top"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "gear_01",
+          "name": "Flush Surface",
+          "region": "Shop",
+          "category": "Flush Surface",
+          "location": "Shop",
+          "guide": "Own the SwirlForce surface cleaner and all its attachments.",
+          "trophy": "Flush Surface"
+        },
+        {
+          "id": "gear_02",
+          "name": "Leading Light",
+          "region": "Shop",
+          "category": "Leading Light",
+          "location": "Shop",
+          "guide": "Own any Light Duty washer and all its attachments.",
+          "trophy": "Leading Light"
+        },
+        {
+          "id": "gear_03",
+          "name": "Happy Medium",
+          "region": "Shop",
+          "category": "Happy Medium",
+          "location": "Shop",
+          "guide": "Own any Medium Duty washer and all its attachments.",
+          "trophy": "Happy Medium"
+        },
+        {
+          "id": "gear_04",
+          "name": "Heavy Water",
+          "region": "Shop",
+          "category": "Heavy Water",
+          "location": "Shop",
+          "guide": "Own any Heavy Duty washer and all its attachments.",
+          "trophy": "Heavy Water"
+        },
+        {
+          "id": "gear_05",
+          "name": "Consummate Professional",
+          "region": "Shop",
+          "category": "Consummate Professional",
+          "location": "Shop",
+          "guide": "Own any Professional Duty washer and all its attachments.",
+          "trophy": "Consummate Professional"
+        },
+        {
+          "id": "gear_06",
+          "name": "Maxed Out",
+          "region": "Shop",
+          "category": "Maxed Out",
+          "location": "Shop",
+          "guide": "Own all washers and attachments at once.",
+          "trophy": "Maxed Out"
+        },
+        {
+          "id": "gear_07",
+          "name": "Staying Adaptable",
+          "region": "Any job",
+          "category": "Staying Adaptable",
+          "location": "Any job",
+          "guide": "Complete any job using only the Adaptable Nozzle.",
+          "trophy": "Staying Adaptable"
+        },
+        {
+          "id": "gear_08",
+          "name": "Three-Pronged Approach",
+          "region": "Any job",
+          "category": "Three-Pronged Approach",
+          "location": "Any job",
+          "guide": "Complete any job using only the Prime Vista Triple-Tip Nozzle.",
+          "trophy": "Three-Pronged Approach"
+        },
+        {
+          "id": "gear_09",
+          "name": "Double Top",
+          "region": "Any job",
+          "category": "Double Top",
+          "location": "Any job",
+          "guide": "Complete any job using only the UrbanX Double Turbo Nozzle.",
+          "trophy": "Double Top"
+        }
+      ]
+    },
+    "cosmetics": {
+      "quest_name": "Cosmetics & decor",
+      "region": "Home Base / Shop",
+      "description": "Buy and use one of each kind of cosmetic.",
+      "total_count": 4,
+      "trophy_completes": [
+        {
+          "trophy": "Home Decor",
+          "categories": [
+            "Home Decor"
+          ]
+        },
+        {
+          "trophy": "Dressed For Success",
+          "categories": [
+            "Dressed For Success"
+          ]
+        },
+        {
+          "trophy": "Radical Rebrand",
+          "categories": [
+            "Radical Rebrand"
+          ]
+        },
+        {
+          "trophy": "Washing In Style",
+          "categories": [
+            "Washing In Style"
+          ]
+        }
+      ],
+      "items": [
+        {
+          "id": "look_01",
+          "name": "Home Decor",
+          "region": "Home Base / Shop",
+          "category": "Home Decor",
+          "location": "Home Base / Shop",
+          "guide": "Buy, clean and place a piece of furniture.",
+          "trophy": "Home Decor"
+        },
+        {
+          "id": "look_02",
+          "name": "Dressed For Success",
+          "region": "Home Base / Shop",
+          "category": "Dressed For Success",
+          "location": "Home Base / Shop",
+          "guide": "Buy and equip any outfit cosmetic.",
+          "trophy": "Dressed For Success"
+        },
+        {
+          "id": "look_03",
+          "name": "Radical Rebrand",
+          "region": "Home Base / Shop",
+          "category": "Radical Rebrand",
+          "location": "Home Base / Shop",
+          "guide": "Buy and equip a van skin.",
+          "trophy": "Radical Rebrand"
+        },
+        {
+          "id": "look_04",
+          "name": "Washing In Style",
+          "region": "Home Base / Shop",
+          "category": "Washing In Style",
+          "location": "Home Base / Shop",
+          "guide": "Buy and equip a washer skin.",
+          "trophy": "Washing In Style"
+        }
+      ]
+    }
+  },
+  "trophies": [
+    {
+      "trophyId": 0,
+      "name": "Flush Surface",
+      "description": "Own the SwirlForce surface cleaner and all its attachments.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 1,
+      "name": "Leading Light",
+      "description": "Own any Light Duty washer and all its attachments.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 2,
+      "name": "Happy Medium",
+      "description": "Own any Medium Duty washer and all its attachments.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 3,
+      "name": "Heavy Water",
+      "description": "Own any Heavy Duty washer and all its attachments.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 4,
+      "name": "Consummate Professional",
+      "description": "Own any Professional Duty washer and all its attachments.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 5,
+      "name": "Maxed Out",
+      "description": "Own all washers and attachments at once.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 6,
+      "name": "Staying Adaptable",
+      "description": "Complete any job using only the Adaptable Nozzle.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 7,
+      "name": "Three-Pronged Approach",
+      "description": "Complete any job using only the Prime Vista Triple-Tip Nozzle.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 8,
+      "name": "Double Top",
+      "description": "Complete any job using only the UrbanX Double Turbo Nozzle.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 9,
+      "name": "Purr Bonding",
+      "description": "Pet all three cats in the Home Base.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 10,
+      "name": "Gnome From Home",
+      "description": "Pick up the hidden Gnome in the Home Base.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 11,
+      "name": "Taking Note",
+      "description": "Examine any note on the bulletin board.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 12,
+      "name": "Geo-Cashing",
+      "description": "Select a job from the map in the office.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 13,
+      "name": "Home Decor",
+      "description": "Buy, clean and place a piece of furniture.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 14,
+      "name": "Dressed For Success",
+      "description": "Buy and equip any outfit cosmetic.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 15,
+      "name": "Radical Rebrand",
+      "description": "Buy and equip a van skin.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 16,
+      "name": "Washing In Style",
+      "description": "Buy and equip a washer skin.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 17,
+      "name": "All Moved In",
+      "description": "Complete the first Career job.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 18,
+      "name": "Hit The Lights",
+      "description": "Campsite: clean all the lanterns (not the hanging one over the door) with the red small nozzle setting before anything else.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 19,
+      "name": "High Pressure",
+      "description": "Complete any task while abseiling.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 20,
+      "name": "Doggy Bath",
+      "description": "Have soap on every cleanable part of the Dog Car at once.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 21,
+      "name": "Tea Time",
+      "description": "Teapot Tea Room: place a Gnome in each of the six seats.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 22,
+      "name": "Rise And Shine",
+      "description": "Place a Gnome on the Scissor Lift and raise it fully.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 23,
+      "name": "Where's Woolly?",
+      "description": "Shooting Gallery: clean the Bigfoot Target first.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 24,
+      "name": "Drop The Ball",
+      "description": "Gas Station: roll the soccer ball down the playground slide.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 25,
+      "name": "Hatching A Plan",
+      "description": "Bandstand: clean the hatch last.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 26,
+      "name": "Floor Is Lava",
+      "description": "Stone Circle: stand on all six pillars without touching the floor between them.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 27,
+      "name": "Flying Start",
+      "description": "Rock Climbing Park: clean the Pterodactyl first (not its perch).",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 28,
+      "name": "Make It All Shine",
+      "description": "Roller Disco: clean the Disco Ball first.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 29,
+      "name": "Deep Lore",
+      "description": "Enter the hidden room in the Temple Interior.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 30,
+      "name": "Message Received",
+      "description": "Car and Trailer: clean the Satellite Dish first.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 31,
+      "name": "Door To Door",
+      "description": "Motel: clean all six doors, including numbers and handles, first.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 32,
+      "name": "Front Row Seats",
+      "description": "Theater: clean the front row of seats first.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 33,
+      "name": "Ticket To Ride",
+      "description": "Ride the Mini Roller Coaster from start to finish.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 34,
+      "name": "Cosmic Ordering",
+      "description": "Solar System Exhibit: clean the Sun, then the planets in order.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 35,
+      "name": "Spin Doctor",
+      "description": "Fun House: clean any Rotating Floor Disc with the SwirlForce.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 36,
+      "name": "Glissando!",
+      "description": "Fun House: hit all the piano keys in order from left to right.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 37,
+      "name": "Wise Decision",
+      "description": "Shopping Mall: clean the Owl Statue first.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 38,
+      "name": "Squeaky Clean",
+      "description": "Town Floats: clean the Country Mouse last.",
+      "rank": "TROPHY",
+      "unverified": true
+    },
+    {
+      "trophyId": 39,
+      "name": "It All Comes Out In The Wash",
+      "description": "Complete every job in Career Mode.",
+      "rank": "TROPHY",
+      "unverified": true
+    }
+  ]
+}

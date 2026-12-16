@@ -89,6 +89,7 @@ function decide(file, psnList) {
     const have = allTrophies(file);
     if (!psnList || !psnList.length) return "ok";
     if (!have.length) return "fill";
+    if (have.every((t) => t.unverified)) return "replace";   // guide-made list (no PSN order/grades yet)
     if (Array.isArray(file.general_trophies) || Object.values(file.missions || {}).some((m) => m && Array.isArray(m.trophies))) return "ok";   // split by mission: hand-built, leave it
     const psnNames = new Set(psnList.map((t) => norm(t.name)));
     const hits = have.filter((t) => psnNames.has(norm(t.name))).length;
@@ -102,7 +103,7 @@ function mergeTrophies(file, psnList) {
     file.trophies = psnList.map((t) => {
         const o = old[norm(t.name)] || {};
         const keep = {};
-        Object.keys(o).forEach((k) => { if (!(k in t) && !["trophyId", "rank", "description", "name", "detail", "type"].includes(k)) keep[k] = o[k]; });
+        Object.keys(o).forEach((k) => { if (!(k in t) && !["trophyId", "rank", "description", "name", "detail", "type", "unverified"].includes(k)) keep[k] = o[k]; });
         return Object.assign({}, t, keep);
     });
     return file;
@@ -259,6 +260,7 @@ function selfTest() {
     assert.strictEqual(decide({ trophies: [{ name: "A" }, { name: "B" }] }, psn), "ok");
     assert.strictEqual(decide({ trophies: [{ name: "X" }, { name: "Y" }, { name: "A" }] }, psn), "replace");
     assert.strictEqual(decide({ general_trophies: [{ name: "X" }] }, psn), "ok");
+    assert.strictEqual(decide({ trophies: [{ name: "A", unverified: true }, { name: "B", unverified: true }] }, psn), "replace");
     const m = mergeTrophies({ trophies: [{ trophyId: 9, name: "A", tip: "do it" }] }, psn);
     assert.deepStrictEqual(m.trophies[1], { trophyId: 1, name: "A", rank: "BRONZE", tip: "do it" });
     assert.deepStrictEqual([...commIdsOf({ platforms: { playstation: { commId: "npwr123_00" } } })], ["NPWR123_00"]);
