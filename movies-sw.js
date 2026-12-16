@@ -70,7 +70,7 @@ self.addEventListener('fetch', event => {
   if (url.origin === self.location.origin && /\/(icons\/|movies-manifest\.json)/.test(url.pathname)) {
     event.respondWith((async () => {
       const hit = await caches.match(req);
-      const net = fetch(req).then(res => { if (res.ok) caches.open(SHELL).then(c => c.put(req, res.clone())); return res; }).catch(() => hit);
+      const net = fetch(req).then(res => { if (res.ok) { const copy = res.clone(); caches.open(SHELL).then(c => c.put(req, copy)); } return res; }).catch(() => hit);
       return hit || net;
     })());
   }
