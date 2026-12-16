@@ -39,6 +39,9 @@
     // "Site banner" display unit at the end of every page that loads this file
     var banner = function () {
       if (document.querySelector('ins.adsbygoogle[data-ad-slot="7536100738"]')) return;
+      // full-screen pages (games) lock scrolling; a banner there would sit hidden under the game, which AdSense forbids
+      var lock = function (el) { var o = getComputedStyle(el); return o.overflow === 'hidden' || o.overflowY === 'hidden'; };
+      if (lock(document.documentElement) || lock(document.body)) return;
       var ins = document.createElement('ins');
       ins.className = 'adsbygoogle';
       ins.style.display = 'block';
