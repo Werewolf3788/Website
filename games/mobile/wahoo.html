@@ -409,7 +409,7 @@
   function sit(slot) {
     var wasMine = !!S && seated(S).some(function (p) { var st = seatOf(S, p); return st && st.bot && st.was === me.uid; });
     var othersHere = otherHumansPresent();
-    var restart = !!S && S.status !== 'lobby' && !wasMine;
+    var restart = !!S && S.status !== 'lobby' && !(wasMine && S.status === 'playing');   // a finished table always restarts
     mutate(function (s) {
       var cur = seatOf(s, slot); if (cur && !cur.bot) return false;
       for (var i = 0; i < 4; i++) { var o = seatOf(s, i); if (o && !o.bot && o.uid === me.uid) return false; }
