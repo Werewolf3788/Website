@@ -135,6 +135,10 @@
   function partner(s, p) { var q = (p + 2) % 4; return seated(s).length === 4 && seatOf(s, q) ? q : -1; }   // teams only in a full 4-player game
   function allHome(s, p) { return pegsOf(s, p).every(function (v) { return v >= 51; }); }
   function mover(s, p) { var q = partner(s, p); return q >= 0 && allHome(s, p) ? q : p; }
+  function hits(s, p, to) {   // true when moving p's peg to 'to' sends a rival home
+    if (to < 0 || to > 50) return false; var cell = cellIdx(p, to);
+    return seated(s).some(function (q) { return q !== p && q !== partner(s, p) && pegsOf(s, q).some(function (v) { return v >= 0 && v <= 50 && cellIdx(q, v) === cell; }); });
+  }
   function legal(s, p, roll) {
     p = mover(s, p);
     var pg = pegsOf(s, p), out = [], i, k, to, bad;
@@ -542,10 +546,10 @@
         g.classList.toggle('can', p === mover(s, s.turn) && !!canMove[i]);
       }
     }
-    var gh = '';
+    var gh = '', koMove = false;
     if (s.status === 'playing' && s.roll && ms === s.turn) legal(s, s.turn, s.roll).forEach(function (m) {
-      var xy = pegXY(mover(s, s.turn), m.to, m.i);
-      gh += '<circle class="ghost" data-i="' + m.i + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r=".42" fill="' + COLORS[mover(s, s.turn)] + '" fill-opacity=".35" stroke="#fff" stroke-width=".07" stroke-dasharray=".18 .12"/>';
+      var xy = pegXY(mover(s, s.turn), m.to, m.i), ko = hits(s, mover(s, s.turn), m.to); if (ko) koMove = true;
+      gh += '<circle class="ghost" data-i="' + m.i + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="' + (ko ? '.55' : '.42') + '" fill="' + (ko ? '#ef4444' : COLORS[mover(s, s.turn)]) + '" fill-opacity="' + (ko ? '.6' : '.35') + '" stroke="' + (ko ? '#fde047' : '#fff') + '" stroke-width=".07" stroke-dasharray=".18 .12"/>';
     });
     $('ghosts').innerHTML = gh;
     var eo = '';
@@ -558,6 +562,7 @@
       var cs = seatOf(s, s.turn);
       $('turn').innerHTML = dot(s.turn) + (ms === s.turn ? 'Your turn' : (cs ? cs.name : NAMES[s.turn]) + '’s turn');
       if (myTurn) say('Tap the die to roll.');
+      else if (ms === s.turn && s.roll && koMove) say('💥 A red spot knocks a rival home - tap it!');
       else if (ms === s.turn && s.roll && Object.keys(canMove).length > 1) say('Tap a glowing peg to move it.');
       else say(s.msg || '');
     } else if (s.status === 'lobby') { $('turn').textContent = 'Get ready'; say('Pick your seat, add bots or invite friends, then start.'); }
