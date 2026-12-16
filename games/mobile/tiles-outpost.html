@@ -372,6 +372,7 @@ function endBattle(won){
 }
 
 function finishWin(){
+  window.WWAds && WWAds.gameBreak('battle_won'); 
   var m = B.m;
   S.gold += B.gain;
   if (!B.ambush) {

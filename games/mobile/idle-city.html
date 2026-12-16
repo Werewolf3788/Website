@@ -322,6 +322,7 @@ function clearDistrict(){
 }
 
 function loseDistrict(){
+  window.WWAds && WWAds.gameBreak('district_closed'); 
   G.over = true; G.running = false;
   pause();
   save();

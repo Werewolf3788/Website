@@ -823,7 +823,7 @@
   }
   function buzz(p) { if (!muted && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
   function events(a, b) {
-    if (b.status === 'done' && a.status !== 'done') { sfx('win'); buzz([80, 60, 80]); return; }
+    if (b.status === 'done' && a.status !== 'done') { window.WWAds && WWAds.gameBreak('game_over'); sfx('win'); buzz([80, 60, 80]); return; }
     if (a.phase === 'roll' && b.phase !== 'roll' && b.dice && (a.dice || [])[0] !== b.dice[0]) sfx('roll');
     if (a.pl && b.pl) for (var jp = 0; jp < 4; jp++) if (a.pl[jp] && b.pl[jp] && !a.pl[jp].jail && b.pl[jp].jail) siren(NAMES[jp]);
     var ms = mySeat();

@@ -722,7 +722,7 @@ function die() {
   P.mode = 'dead'; P.deadT = now(); P.hp = 0; $('center').textContent = '';
   setTimeout(deathScreen, 700);
 }
-function deathScreen() {     // the countdown ran out: get revived where you fell, or reset at the rally point
+function deathScreen() { window.WWAds && WWAds.gameBreak('respawn');      // the countdown ran out: get revived where you fell, or reset at the rally point
   if (P.mode !== 'dead') return; show('ov');
   $('ovBox').innerHTML = '<h2>💀 You bled out</h2><div class="muted">Your squad couldn\u2019t reach you in time. Get back in the fight where you fell, or reset at the rally point ⛺ (camps calm down, full ammo).</div>'
     + '<div style="margin-top:10px"><button id="dRev">⛑️ Revive here</button><button class="alt" id="dReset">⟲ Reset at rally point</button></div>';

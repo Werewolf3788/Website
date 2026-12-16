@@ -457,7 +457,7 @@ function goalsMet(){
   }
   return true;
 }
-function missionWin(){
+function missionWin(){ window.WWAds && WWAds.gameBreak('mission_won'); 
   state = 'done';
   var st = 1;
   if (lostLives === 0) st++;
@@ -479,7 +479,7 @@ function missionWin(){
     showOverlay('🏆 City secured', sub + '\nYou cleared every Breaker Corps mission.', 'Mission list', openCampaign, 'Endless mode', startEndless);
   hud();
 }
-function missionFail(reason){
+function missionFail(reason){ window.WWAds && WWAds.gameBreak('mission_failed'); 
   state = 'done';
   save.coins += coinsRun; persist(); coinsRun = 0;
   beep(200, 0.3, 0.06);
@@ -487,7 +487,7 @@ function missionFail(reason){
     'Retry', function(){ startMission(missionIndex); }, 'Mission list', openCampaign);
   hud();
 }
-function endlessOver(){
+function endlessOver(){ window.WWAds && WWAds.gameBreak('game_over'); 
   state = 'done';
   save.coins += coinsRun; persist(); coinsRun = 0;
   var beat = score > best;
