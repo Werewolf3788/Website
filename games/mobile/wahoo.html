@@ -23,8 +23,9 @@
   button{font:inherit;border:0;border-radius:10px;padding:10px 14px;background:#334155;color:#e2e8f0;cursor:pointer}
   button.go{background:#22c55e;color:#04210f;font-weight:700} button:disabled{opacity:.4;cursor:default}
   #top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;padding:8px 10px;font-size:.85rem;background:#1e293b}
-  #top span{white-space:nowrap} #top b{color:#fff} #top a,#top button{color:#94a3b8;text-decoration:none;background:none;padding:0}
-  #main{display:grid;grid-template-columns:1fr;gap:10px;padding:10px;max-width:1000px;margin:0 auto}
+  #top span{white-space:nowrap} #top span:last-child{white-space:normal} #top b{color:#fff} #top a,#top button{color:#94a3b8;text-decoration:none;background:none;padding:0}
+  #main{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;padding:10px;max-width:1000px;margin:0 auto}
+  #main>*{min-width:0} #panel{overflow-wrap:anywhere}
   @media(min-width:860px){#main{grid-template-columns:minmax(0,640px) 1fr;align-items:start}}
   @media(min-width:860px){#main{max-width:none;width:90vw;grid-template-columns:minmax(0,min(calc(100vh - 70px),60%)) 1fr} #boardWrap{max-width:none}}
   #boardWrap{width:100%;max-width:640px;margin:0 auto;touch-action:manipulation}
