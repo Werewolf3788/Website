@@ -145,7 +145,7 @@
     return out;
   }
   function advanceTurn(s, again) {
-    if (again) return;
+    if (again) { s.msg = (s.msg ? s.msg + ' · ' : '') + 'Rolled a 6 - ' + NAMES[s.turn] + ' rolls again!'; return; }
     for (var k = 1; k <= 4; k++) { var n = (s.turn + k) % 4; if (seatOf(s, n)) { s.turn = n; return; } }
   }
   function doMove(s, i) {
