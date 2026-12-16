@@ -433,6 +433,16 @@
       }
     });
   }
+  // Moving to an empty or bot seat (e.g. across from a friend to team up); a running game starts fresh.
+  function moveSeat(slot) {
+    mutate(function (s) {
+      var me0 = -1; for (var i = 0; i < 4; i++) { var o = seatOf(s, i); if (o && !o.bot && o.uid === me.uid) me0 = i; }
+      var t = seatOf(s, slot); if (me0 < 0 || me0 === slot || (t && !t.bot)) return false;
+      s.seats[slot] = s.seats[me0];
+      if (t) s.seats[me0] = { uid: 'bot' + me0, name: NAMES[me0] + ' Bot', bot: true }; else delete s.seats[me0];
+      if (s.status !== 'lobby') beginGame(s);
+    });
+  }
   // Leaving hands your seat to a bot. If you were the last human the game ends and the table empties.
   function leave(slot) {
     autoSeatTried = true;
@@ -577,11 +587,13 @@
       var homeN = pegsOf(s, p).filter(function (v) { return v >= 51; }).length, outN = pegsOf(s, p).filter(function (v) { return v >= 0 && v <= 50; }).length;
       if (!q) {
         if (ms < 0) btn += '<button data-a="sit" data-p="' + p + '">Sit here</button>';
+        else btn += '<button data-a="move" data-p="' + p + '">Move here</button>';
         if (s.status === 'lobby' && isHost()) btn += ' <button data-a="bot" data-p="' + p + '">+ Bot</button>';
         h += '<div class="seat">' + dot(p) + '<span class="nm muted">' + NAMES[p] + ' - empty</span>' + btn + '</div>';
       } else {
         var tag = q.bot ? ' 🤖' : (q.uid === me.uid ? ' (you)' : '');
         if (!q.bot && q.uid === me.uid && s.status === 'playing' && (q.f | 0) !== (s.gid | 0)) tag += ' · joined late, not counted';
+        if (q.bot && ms >= 0) btn += '<button data-a="move" data-p="' + p + '">Move here</button>';
         if (q.bot && ms < 0) btn += '<button data-a="sit" data-p="' + p + '">' + (s.status === 'lobby' ? 'Take seat' : 'Jump in') + '</button>';
         if (q.bot && s.status === 'lobby' && isHost()) btn += ' <button data-a="rm" data-p="' + p + '">Remove</button>';
         if (!q.bot && q.uid === me.uid) btn += '<button data-a="leave" data-p="' + p + '">Leave</button>';
@@ -602,7 +614,7 @@
   $('panel').addEventListener('click', function (e) {
     var b = e.target.closest ? e.target.closest('button[data-a]') : null; if (!b || b.disabled) return;
     var a = b.dataset.a, p = +b.dataset.p;
-    if (a === 'sit') sit(p); else if (a === 'bot') addBot(p); else if (a === 'rm') removeBot(p);
+    if (a === 'sit') sit(p); else if (a === 'move') { if (!S || S.status !== 'playing' || confirm('Move to ' + NAMES[p] + '? This starts a fresh game.')) moveSeat(p); } else if (a === 'bot') addBot(p); else if (a === 'rm') removeBot(p);
     else if (a === 'leave') { if (!S || S.status !== 'playing' || confirm('Leave this game? If you are the last player the game ends, and this game will not count toward your record.')) leave(p); } else if (a === 'start') startGame(); else if (a === 'fill') fillBots(); else if (a === 'again') rematch();
   });
   $('shareBtn').onclick = function () {
