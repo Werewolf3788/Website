@@ -7,7 +7,6 @@
   'use strict';
   var KEY = 'ww_noads_until', CLIENT = 'ca-pub-2509348249117288';
   var DB = 'https://entertainment-71888-default-rtdb.firebaseio.com/';
-  var OWNER_EMAIL = 'raykevin71888@gmail.com';
   var me = document.currentScript;
   var until = function () { return +localStorage.getItem(KEY) || 0; };
   var paid = Date.now() < until();
@@ -45,8 +44,6 @@
       apps.forEach(function (app) {
         var u = app.auth && app.auth().currentUser;
         if (!u) return;
-        // the site owner never sees ads (renewed on every visit while signed in; same email as games/mobile/js/config.js)
-        if ((u.email || '').toLowerCase() === OWNER_EMAIL) return WWAds.extend(Date.now() + 30 * 864e5);
         u.getIdToken().then(function (tok) {
           return fetch(DB + 'noads/' + u.uid + '/until.json?auth=' + tok);
         }).then(function (r) { return r.json(); }).then(function (t) {
