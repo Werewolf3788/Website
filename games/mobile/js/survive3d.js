@@ -1155,8 +1155,9 @@ function tbTick() {
   if (tbDmg > 0 && tbRef) { const d = Math.round(tbDmg); tbDmg = 0; const me = uid;
     tbRef.transaction(v => { if (!v || v.hp <= 0) return v; v.hp = Math.max(0, v.hp - d); v.dmg = v.dmg || {}; v.dmg[me] = (v.dmg[me] || 0) + d; return v; }).catch(() => {}); }
 }
+let adMute = false; // sound setting to restore after an ad break
 function tbWin() {
-  if (!tb || tb.won) return; tb.won = true; window.WWAds && WWAds.gameBreak('battle_won'); 
+  if (!tb || tb.won) return; tb.won = true; window.WWAds && WWAds.gameBreak('battle_won', () => { adMute = muted; muted = true; }, () => { muted = adMute; }); 
   if (tbBoss) { burst(tbBoss.x, tbBoss.z); tbBoss.dead = true; scene.remove(tbBoss.mesh); tbBoss = null; }
   const H = tour ? tour.home : st, key = tb.room + '_' + tb.id; H.tbClaim = H.tbClaim || {};
   const hit = (tb.dmg || {})[uid] || tb.mine; if (!hit || H.tbClaim[key]) { if (!hit) toast('👹 ' + (tb.by || 'Your ally') + '’s team beat the boss!', 3500); return; }
@@ -1235,7 +1236,7 @@ function duelSwing() {
   return true;
 }
 function duelLose(left) {
-  if (!tour || !tour.arena || tour.arena.over) return; tour.arena.over = true; window.WWAds && WWAds.gameBreak('duel_lost'); 
+  if (!tour || !tour.arena || tour.arena.over) return; tour.arena.over = true; window.WWAds && WWAds.gameBreak('duel_lost', () => { adMute = muted; muted = true; }, () => { muted = adMute; }); 
   const H = tour.home, loss = {};
   if (!left) ['wood', 'food', 'metal'].forEach(k => { const n = Math.min(150, Math.floor((H.res[k] || 0) * DUEL_TAKE)); if (n > 0) { H.res[k] -= n; loss[k] = n; } });
   try { duelRef.child('state/result').set({ loser: uid, loot: loss, left: left ? 1 : 0, at: NOW() }); } catch (e) {}

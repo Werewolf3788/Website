@@ -17,7 +17,14 @@
     // only ever moves the end time forward
     extend: function (t) { if (t > until()) localStorage.setItem(KEY, String(t)); },
     // H5 Games Ads: an interstitial at a natural pause (game over, level done). Google's frequency hint caps how often one shows.
-    gameBreak: function (name) { window.adsbygoogle.push({ type: 'next', name: name }); }
+    // before/after: pause or mute the game while the ad shows. Checks the pass at call time, since a pass synced from the account can arrive after load.
+    gameBreak: function (name, before, after) {
+      if (WWAds.adFree()) return;
+      var o = { type: 'next', name: name };
+      if (before) o.beforeAd = before;
+      if (after) o.afterAd = after;
+      window.adsbygoogle.push(o);
+    }
   };
 
   window.adsbygoogle = window.adsbygoogle || [];
