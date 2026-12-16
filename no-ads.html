@@ -32,7 +32,8 @@
 <script>
 const PAY_API = 'https://us-central1-entertainment-71888.cloudfunctions.net';
 const q = new URLSearchParams(location.search);
-const back = /^\/(?!\/)/.test(q.get('return') || '') ? q.get('return') : '/';
+const ret = q.get('return') || '';
+const back = /^\/(?!\/)[^\s\\]*$/.test(ret) && ret.length <= 300 ? ret : '/'; // same check as createCheckout: no //host or /\host
 const msg = document.getElementById('msg');
 document.getElementById('back').href = back;
 
