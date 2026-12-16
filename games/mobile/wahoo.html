@@ -76,7 +76,7 @@
     <div id="actions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
     <div id="emotes"></div>
     <details id="hist"><summary>📜 Win / loss history</summary><div id="histBody" style="margin-top:8px"></div></details>
-    <div class="muted" id="rules" style="margin-top:10px">Roll a 1 or 6 to bring a peg out. A 1 must bring a peg out if your start spot is free. A 6 gives another roll. You can never jump over or land on your own peg. Land on a rival to send it home. Partners sit across (Red + Yellow, Green + Blue): once all your pegs are home you roll for your partner, and a team wins when both are home. People are seated across from each other, so humans team up and bots team up. Fill all four slots of your home lane to win.<br><br><b>Controls:</b> tap the die, flick it, shake your phone or press Space to roll. Tap or drag a glowing peg onto a dashed spot (or tap the spot, or press 1-4) to move. Use the emoji row to react.<br><br>A table only runs while at least one human is playing: if the last person leaves, the game ends. If someone leaves while others stay, a bot takes their seat. A game only counts toward your record if you played it from the first move to the last.</div>
+    <div class="muted" id="rules" style="margin-top:10px">Roll a 1 or 6 to bring a peg out. A 1 must bring a peg out if your start spot is free. A 6 gives another roll. You can never jump over or land on your own peg. Land on a rival to send it home. Partners sit across (Red + Yellow, Green + Blue): once all your pegs are home you roll for your partner, and a team wins when both are home. People are seated across from each other, so humans team up and bots team up. In your home lane a roll that is too big still counts: the peg goes as deep as it can. Fill all four slots of your home lane to win.<br><br><b>Controls:</b> tap the die, flick it, shake your phone or press Space to roll. Tap or drag a glowing peg onto a dashed spot (or tap the spot, or press 1-4) to move. Use the emoji row to react.<br><br>A table only runs while at least one human is playing: if the last person leaves, the game ends. If someone leaves while others stay, a bot takes their seat. A game only counts toward your record if you played it from the first move to the last.</div>
   </div>
 </div>
 <div id="gate"><div id="gateText">Sign in to play</div><button class="go" id="gateBtn">Sign in with Google</button><button id="soloBtn">Play solo instead</button></div>
@@ -141,10 +141,11 @@
     for (i = 0; i < 4; i++) {
       var a = pg[i];
       if (a === -1) { if ((roll === 1 || roll === 6) && pg.indexOf(0) === -1) out.push({ i: i, to: 0 }); continue; }
-      to = a + roll; if (to > 54) continue;
-      bad = false;
-      for (k = a + 1; k <= to; k++) if (pg.indexOf(k) > -1) { bad = true; break; }   // never jump over or land on your own peg, anywhere
-      if (!bad) out.push({ i: i, to: to });
+      to = Math.min(a + roll, 54);
+      for (k = a + 1; k <= to; k++) if (pg.indexOf(k) > -1) break;   // never jump over or land on your own peg, anywhere
+      if (k <= to) to = k - 1;
+      // a roll that is too big for the home lane still counts: go as deep as you can (Kevin's rule)
+      if (to === a + roll || (to >= 51 && to > a)) out.push({ i: i, to: to });
     }
     // a 1 must bring a peg out whenever one can come out (your start spot is free)
     if (roll === 1) { var ins = out.filter(function (m) { return pg[m.i] === -1; }); if (ins.length) return ins; }
