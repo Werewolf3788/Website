@@ -1,4 +1,5 @@
 {
+  "functions": { "source": "functions" },
   "hosting": {
     "public": ".",
     "ignore": [
@@ -19,7 +20,8 @@
       "server/**/*.yaml",
       "server/**/*.gs",
       "server/**/test/**",
-      "server/**/lib/**"
+      "server/**/lib/**",
+      "functions/**"
     ],
     "cleanUrls": true,
     "trailingSlash": false,
