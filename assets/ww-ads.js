@@ -35,6 +35,24 @@
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
     if (me) for (var k in me.dataset) s.dataset[k] = me.dataset[k];
     document.head.appendChild(s);
+
+    // "Site banner" display unit at the end of every page that loads this file
+    var banner = function () {
+      if (document.querySelector('ins.adsbygoogle[data-ad-slot="7536100738"]')) return;
+      // full-screen pages (games) lock scrolling; a banner there would sit hidden under the game, which AdSense forbids
+      var lock = function (el) { var o = getComputedStyle(el); return o.overflow === 'hidden' || o.overflowY === 'hidden'; };
+      if (lock(document.documentElement) || lock(document.body)) return;
+      var ins = document.createElement('ins');
+      ins.className = 'adsbygoogle';
+      ins.style.display = 'block';
+      ins.setAttribute('data-ad-client', CLIENT);
+      ins.setAttribute('data-ad-slot', '7536100738');
+      ins.setAttribute('data-ad-format', 'auto');
+      ins.setAttribute('data-full-width-responsive', 'true');
+      document.body.appendChild(ins);
+      window.adsbygoogle.push({});
+    };
+    if (document.body) banner(); else addEventListener('DOMContentLoaded', banner);
   }
 
   // pick up a pass saved on the signed-in account (pages that load Firebase sign-in)
