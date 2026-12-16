@@ -82,6 +82,7 @@
   var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
   if (!page || page === 'mobile') page = 'index';
   var justUpdated = /[?&]v=/.test(location.search);
+  if (justUpdated) try { var u = new URL(location.href); u.searchParams.delete('v'); history.replaceState(history.state, '', u.toString()); } catch (e) {}   // toast once, not on every refresh
   function onBody(f) { if (document.body) f(); else addEventListener('DOMContentLoaded', f); }
   function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
   function toast() {
@@ -93,10 +94,10 @@
     });
   }
   fetch(root + 'games/mobile/changelog.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
-    var KEY = 'mg_changelog_seen', list = (j && j.entries) || [];
+    var KEY = 'mg_changelog_seen_' + page, list = (j && j.entries) || [];
     if (!list.length) { if (justUpdated) toast(); return; }
     var ids = list.map(function (e) { return +e.id || 0; }).sort(function (a, b) { return b - a; });
-    var seen = +(localStorage.getItem(KEY) || 0);
+    var seen = +(localStorage.getItem(KEY) || localStorage.getItem('mg_changelog_seen') || 0);   // per game, so one game's popup doesn't hide another's
     localStorage.setItem(KEY, String(ids[0]));
     if (!seen) seen = ids[2] || 0;                              // first time on this device: show the two newest notes
     var fresh = list.filter(function (e) { return (+e.id || 0) > seen && (e.game === 'all' || e.game === page || (page === 'index' && e.game)); });
