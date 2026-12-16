@@ -1,0 +1,55 @@
+/* Werewolf Project - shared ad loader. Every page with ads loads this instead of Google's ad tag.
+   If this visitor bought "No ads" (see no-ads.html), Google's ad script is never loaded, so no ads anywhere.
+   data-* attributes on this script tag are copied onto Google's tag (e.g. data-ad-frequency-hint for game ad breaks).
+   Ad-free end time: localStorage "ww_noads_until" (ms). Signed-in buyers also have it at RTDB noads/{uid}/until,
+   which is copied here so a pass bought on one device works on the others after a page load. */
+(function () {
+  'use strict';
+  var KEY = 'ww_noads_until', CLIENT = 'ca-pub-2509348249117288';
+  var DB = 'https://entertainment-71888-default-rtdb.firebaseio.com/';
+  var me = document.currentScript;
+  var until = function () { return +localStorage.getItem(KEY) || 0; };
+  var paid = Date.now() < until();
+
+  window.WWAds = {
+    adFree: function () { return Date.now() < until(); },
+    until: until,
+    // only ever moves the end time forward
+    extend: function (t) { if (t > until()) localStorage.setItem(KEY, String(t)); }
+  };
+
+  window.adsbygoogle = window.adsbygoogle || [];
+  if (paid) {
+    // games call adBreak/adConfig -> adsbygoogle.push(o); answer "no ad" so the game carries on
+    window.adsbygoogle.push = function (o) {
+      if (o && o.adBreakDone) setTimeout(function () { o.adBreakDone({ breakStatus: 'frequencyCapped' }); });
+      return 0;
+    };
+    document.documentElement.classList.add('ww-noads');
+    var st = document.createElement('style');
+    st.textContent = '.ww-noads ins.adsbygoogle{display:none!important}';
+    document.head.appendChild(st);
+  } else {
+    var s = document.createElement('script');
+    s.async = true; s.crossOrigin = 'anonymous';
+    s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
+    if (me) for (var k in me.dataset) s.dataset[k] = me.dataset[k];
+    document.head.appendChild(s);
+  }
+
+  // pick up a pass saved on the signed-in account (pages that load Firebase sign-in)
+  addEventListener('load', function () {
+    setTimeout(function () {
+      var apps = (window.firebase && firebase.apps) || [];
+      apps.forEach(function (app) {
+        var u = app.auth && app.auth().currentUser;
+        if (!u) return;
+        u.getIdToken().then(function (tok) {
+          return fetch(DB + 'noads/' + u.uid + '/until.json?auth=' + tok);
+        }).then(function (r) { return r.json(); }).then(function (t) {
+          if (typeof t === 'number') WWAds.extend(t);
+        }).catch(function () {});
+      });
+    }, 3000);
+  });
+})();

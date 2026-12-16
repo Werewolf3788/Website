@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>No ads</title>
+<link rel="stylesheet" href="assets/ww-shell.css">
+<script defer src="assets/ww-shell.js"></script>
+<script src="assets/ww-ads.js"></script>
+<style>
+  body{margin:0;min-height:100vh;background:#0f1020;color:#eef;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  main{padding:32px 20px;max-width:none}
+  h1{margin:0 0 6px}
+  .plans{display:flex;flex-wrap:wrap;gap:14px;margin:22px 0}
+  .plans button{flex:1 1 180px;padding:18px;border:1px solid #7c6cf5;border-radius:14px;background:#1b1c38;color:#fff;font:700 18px inherit;cursor:pointer}
+  .plans button small{display:block;font-weight:400;opacity:.8}
+  #msg{font-weight:700;min-height:1.5em}
+</style>
+</head>
+<body>
+<main>
+  <h1>No ads</h1>
+  <p>One purchase removes ads from every page and game on this site, on this device. Sign in first and it also works on your other devices.</p>
+  <p id="msg"></p>
+  <div class="plans">
+    <button data-days="1">1 day<small>$0.99</small></button>
+    <button data-days="7">7 days<small>$5.00</small></button>
+    <button data-days="30">30 days<small>$10.00</small></button>
+  </div>
+  <p><a id="back" href="/" style="color:#a9a0ff">Back</a></p>
+</main>
+<script>
+const PAY_API = 'https://us-central1-entertainment-71888.cloudfunctions.net';
+const q = new URLSearchParams(location.search);
+const back = /^\/(?!\/)/.test(q.get('return') || '') ? q.get('return') : '/';
+const msg = document.getElementById('msg');
+document.getElementById('back').href = back;
+
+function left() {
+  const d = Math.ceil((WWAds.until() - Date.now()) / 864e5);
+  msg.textContent = d > 0 ? `Ad-free for ${d} more day${d > 1 ? 's' : ''}. Buying more adds time.` : '';
+}
+async function idToken() {
+  for (const app of (window.firebase && firebase.apps) || []) {
+    const u = app.auth && app.auth().currentUser;
+    if (u) return u.getIdToken();
+  }
+  return null;
+}
+left();
+
+for (const b of document.querySelectorAll('.plans button')) b.onclick = async () => {
+  msg.textContent = 'Opening checkout...';
+  try {
+    const r = await fetch(PAY_API + '/createCheckout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ days: +b.dataset.days, return: back }) });
+    const { url } = await r.json(); if (!url) throw 0;
+    location.href = url;
+  } catch (e) { msg.textContent = 'Payments are not available right now. Please try again later.'; }
+};
+
+// back from Stripe: ask the server whether this checkout was really paid (wait a moment for sign-in to restore)
+const session = q.get('session_id');
+if (session) {
+  msg.textContent = 'Confirming your payment...';
+  history.replaceState(null, '', location.pathname + '?return=' + encodeURIComponent(back));
+  setTimeout(async () => {
+    try {
+      const tok = await idToken();
+      const r = await fetch(PAY_API + '/claimNoAds?session_id=' + encodeURIComponent(session), tok ? { headers: { Authorization: 'Bearer ' + tok } } : {});
+      const { until, days } = await r.json();
+      if (!until) throw 0;
+      // signed in: the server already stacked the days on the account. Signed out: stack them here, once per checkout.
+      const claimed = JSON.parse(localStorage.getItem('ww_noads_claimed') || '[]');
+      if (tok) WWAds.extend(until);
+      else if (!claimed.includes(session)) {
+        WWAds.extend(Math.max(WWAds.until(), Date.now()) + days * 864e5);
+        localStorage.setItem('ww_noads_claimed', JSON.stringify(claimed.concat(session).slice(-50)));
+      }
+      msg.textContent = `Thanks! No ads for ${days} day${days > 1 ? 's' : ''}. Taking you back...`;
+      setTimeout(() => location.href = back, 2000);
+    } catch (e) { msg.textContent = 'Could not confirm your payment yet. Reload this page in a minute.'; }
+  }, 2500);
+}
+</script>
+</body>
+</html>

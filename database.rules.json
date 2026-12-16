@@ -300,6 +300,12 @@
           ".write": "auth != null && $uid === auth.uid"
         }
       }
+    },
+    "noads": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
     }
   }
 }
