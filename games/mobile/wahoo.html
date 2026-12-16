@@ -165,7 +165,7 @@
     if (m.to <= 50) {
       var cell = cellIdx(p, m.to);
       seated(s).forEach(function (q) {
-        if (q === p) return;
+        if (q === p || q === partner(s, p)) return;   // never send your partner home
         var pq = pegsOf(s, q), hit = false;
         pq.forEach(function (v, j) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) { pq[j] = -1; hit = true; } });
         if (hit) { s.pegs[q] = pq; msg = NAMES[p] + ' sent ' + NAMES[q] + ' home!'; }
@@ -174,8 +174,7 @@
     s.pegs[p] = pg; s.lr = roll; s.lp = p; s.msg = msg; s.roll = 0;
     var q = partner(s, p);
     if (allHome(s, p) && (q < 0 || allHome(s, q))) { s.status = 'done'; s.winner = p; s.msg = (q < 0 ? NAMES[p] : NAMES[p] + ' & ' + NAMES[q]) + ' win!'; }
-    else if (allHome(s, p) && p === s.turn) s.msg += ' · ' + NAMES[p] + ' is all home and now rolls for ' + NAMES[q] + '!';
-    else advanceTurn(s, roll === 6);
+    else { if (allHome(s, p) && p === s.turn) s.msg += ' · ' + NAMES[p] + ' is all home and now rolls for ' + NAMES[q] + '!'; advanceTurn(s, roll === 6); }
     return true;
   }
   function doPass(s) {
@@ -191,7 +190,7 @@
       else {
         if (m.to === 0) sc += 45;
         var cell = cellIdx(p, m.to);
-        seated(s).forEach(function (q) { if (q !== p) pegsOf(s, q).forEach(function (v) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) sc += 100; }); });
+        seated(s).forEach(function (q) { if (q !== p && q !== partner(s, p)) pegsOf(s, q).forEach(function (v) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) sc += 100; }); });
         if (a >= 0) sc += (m.to - a) * 0.2 + a * 0.1;
       }
       if (sc > bs) { bs = sc; best = m.i; }
