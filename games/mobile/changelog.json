@@ -1,6 +1,7 @@
 {
  "_comment": "What's new: shown once to each player after an update. Newest first. id must go up by 1 with every new entry. game = page name without .html (farm, race, tycoon ...) or all.",
  "entries": [
+  {"id": 67, "date": "Dec 16", "game": "wahoo", "items": ["🤝 Partner play: Red teams with Yellow, Green with Blue. Once your pegs are home you roll for your partner", "🔁 Move here: switch to an empty or bot seat to sit across from a friend", "🏁 Big rolls near home now count, so you move as far as you can", "📱 The page scrolls again on phones"]},
   {"id": 66, "date": "Dec 15", "game": "wahoo", "items": ["🎲 A 1 now brings a peg out, and a 6 says you roll again", "🚫 A peg can never jump over one of your own pegs", "🆕 A friend joining a running or finished table starts a fresh game", "👀 Each seat shows how many pegs are out"]},
   {"id": 65, "date": "Dec 15", "game": "battleship", "items": ["🟢 A green pulsing 'Your turn' banner and a glowing enemy board tell you when it's your shot"]},
   {"id": 64, "date": "Dec 15", "game": "ironhold", "items": ["ℹ️ When a building can't upgrade, it now tells you why"]},
