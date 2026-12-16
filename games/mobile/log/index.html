@@ -56,6 +56,11 @@ try {
   const d = JSON.parse(localStorage.getItem(KEY));
   if (d) { Object.assign(s, d, { lv: { ...s.lv, ...d.lv }, piles: { ...s.piles, ...d.piles } }); }
 } catch (e) {}
+// map 2 unlocks once every upgrade in map 1 is maxed; it costs and pays 3x
+const MAP = s.map || 1, MX = MAP === 2 ? 3 : 1;
+const TH = MAP === 2
+  ? { name: 'Snowy Pines', sky: '#c9dff0', grass: '#eef4f7', yard: '#c7b8a3', leaf: ['#1f5e46', '#2a6f52', '#245a48'] }
+  : { name: 'Green Valley', sky: '#8fd0ef', grass: '#78c25a', yard: '#d9b77e', leaf: ['#2f7d2a', '#3c9a35', '#2b6e2e'] };
 
 // ---------- scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -63,8 +68,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
 document.body.prepend(renderer.domElement);
 const scene = new THREE.Scene();
-scene.background = new THREE.Color('#8fd0ef');
-scene.fog = new THREE.Fog('#8fd0ef', 30, 60);
+scene.background = new THREE.Color(TH.sky);
+scene.fog = new THREE.Fog(TH.sky, 30, 60);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 200);
 scene.add(new THREE.HemisphereLight('#ffffff', '#6b8f4e', 1.6));
 const sun = new THREE.DirectionalLight('#fff4d6', 2.2);
@@ -105,9 +110,9 @@ function label(lines, x, y, z, w = 3) {
 }
 
 // ground, yard and road
-const grass = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), mat('#78c25a'));
+const grass = new THREE.Mesh(new THREE.PlaneGeometry(120, 120), mat(TH.grass));
 grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; scene.add(grass);
-box(18, 0.02, 20, '#d9b77e', -1, 0.01, 0);
+box(18, 0.02, 20, TH.yard, -1, 0.01, 0);
 box(3, 0.03, 120, '#5b5b5b', -9, 0.02, 0);
 for (let z = -58; z < 60; z += 4) box(0.2, 0.04, 1.8, '#f5f5f5', -9, 0.03, z);
 
@@ -189,8 +194,9 @@ for (let i = 0; i < 24; i++) {
   cyl(0.32, 0.3, '#6b4020', x, 0.15, z);
   const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
   cyl(0.28, 1.6, '#7a4b26', 0, 0.8, 0, g);
-  const pine = i % 3 === 0, leaf = ['#2f7d2a', '#3c9a35', '#2b6e2e'][i % 3];
-  if (pine) { for (const [y, r] of [[1.6, 1.1], [2.3, 0.85], [2.9, 0.55]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, 1.1, 7), mat(leaf)); c.position.y = y; c.castShadow = true; g.add(c); } }
+  const pine = MAP === 2 || i % 3 === 0, leaf = TH.leaf[i % 3];
+  if (pine) { for (const [y, r] of [[1.6, 1.1], [2.3, 0.85], [2.9, 0.55]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, 1.1, 7), mat(leaf)); c.position.y = y; c.castShadow = true; g.add(c); }
+    if (MAP === 2) { const sn = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.5, 7), mat('#ffffff')); sn.position.y = 3.25; g.add(sn); } }
   else { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 0), mat(leaf)); c.position.y = 2.3; c.castShadow = true; g.add(c); }
   trees.push({ g, pos: V(x, z), hp: 1, state: 'up', t: 0, by: null });
 }
@@ -230,19 +236,24 @@ truck.g.position.set(-9, 0, truck.z);
 s.piles.dock += s.truckLoad || 0; s.truckLoad = 0; // cargo on a truck at reload goes back on the dock
 
 // ---------- upgrades ----------
-const cost = (base, mult, lvl) => Math.round(base * mult ** lvl);
+const cost = (base, mult, lvl) => Math.round(base * mult ** lvl * MX);
 const ups = [
   { k: 'axe', name: 'Sharper axe', z: -16, max: 10, cost: () => cost(15, 1.6, s.lv.axe - 1) },
   { k: 'bag', name: 'Carry more', z: -12.5, max: 10, cost: () => cost(20, 1.7, s.lv.bag - 1) },
   { k: 'jack', name: 'Lumberjack', z: -9, max: 4, cost: () => cost(60, 2.2, s.lv.jack) },
   { k: 'mill', name: 'Faster mill', z: -5.5, max: 10, cost: () => cost(40, 1.8, s.lv.mill - 1) },
-  { k: 'belt1', name: 'Mill belt', z: -2, max: 1, cost: () => 120 },
-  { k: 'belt2', name: 'Shop belt', z: 1.5, max: 1, cost: () => 200 },
+  { k: 'belt1', name: 'Mill belt', z: -2, max: 1, cost: () => 120 * MX },
+  { k: 'belt2', name: 'Shop belt', z: 1.5, max: 1, cost: () => 200 * MX },
   { k: 'dock', name: 'Dock crew', z: 5, max: 3, cost: () => cost(100, 2, s.lv.dock) },
   { k: 'truck', name: 'Bigger trucks', z: 8.5, max: 10, cost: () => cost(80, 1.9, s.lv.truck - 1) },
 ];
 for (const u of ups) { u.pos = V(7, u.z); u.ring = disc(1.1, '#ffd23f', 7, u.z, 0.8); disc(0.8, '#fff3b0', 7, u.z, 0.9, 0.05); u.lab = label('', 7, 1.6, u.z, 3); }
+label(TH.name, 0, 1.8, -11, 3.4);
+const gate = { pos: V(2, 9.5), ring: disc(1.3, '#7fd4ff', 2, 9.5, 0.8), lab: label('', 2, 1.8, 9.5, 3.4) };
 function syncUps() {
+  gate.open = MAP === 1 && ups.every(u => s.lv[u.k] >= u.max);
+  gate.ring.visible = gate.lab.visible = gate.open;
+  gate.lab.set('Snowy Pines\nNEW YARD ->', '#1565c0ee');
   for (const u of ups) {
     u.maxed = s.lv[u.k] >= u.max;
     const lvl = s.lv[u.k], tag = u.max === 1 ? (lvl ? 'BUILT' : '') : u.k === 'jack' || u.k === 'dock' ? `${lvl}/${u.max} hired` : `Lv ${lvl}/${u.max}`;
@@ -266,7 +277,7 @@ const cap = () => 4 + 2 * (s.lv.bag - 1);
 const chopRate = () => 0.6 * (1 + 0.35 * (s.lv.axe - 1));
 const millTime = () => 2 / (1 + 0.5 * (s.lv.mill - 1));
 const truckCap = () => 4 + 2 * s.lv.truck;
-const price = () => Math.round(12 * (1 + 0.3 * (s.lv.truck - 1)));
+const price = () => Math.round(12 * (1 + 0.3 * (s.lv.truck - 1)) * MX);
 const stations = [
   { from: 'millIn', to: 'millOut', need: 1, make: 2, time: millTime, t: 0, anim: (dt, on) => { if (on) blade.rotation.y += dt * 20; } },
   { from: 'shopIn', to: 'shopOut', need: 3, make: 1, time: () => 2.4 / (1 + 0.3 * (s.lv.mill - 1)), t: 0, anim: (dt, on, t) => { hammer.rotation.z = on ? Math.sin(t * 18) * 0.8 : 0; } },
@@ -403,6 +414,10 @@ function update(dt) {
   const u = ups.find(u => u.pos.distanceTo(P.clone().setY(0)) < 1.1);
   if (u && u !== onUp) buy(u);
   onUp = u;
+  if (gate.open && gate.pos.distanceTo(P.clone().setY(0)) < 1.2) {
+    // new yard: coins carry over, everything else starts fresh
+    gate.open = false; localStorage.setItem(KEY, JSON.stringify({ coins: s.coins, earned: s.earned, map: 2 })); s.gone = true; location.reload(); return;
+  }
   for (const u of ups) u.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.06);
   syncStack(player, s.carry.type, s.carry.n);
   animWorker(player, t, chopping);
@@ -495,6 +510,7 @@ function update(dt) {
 }
 
 function save() {
+  if (s.gone) return;
   s.px = player.g.position.x; s.pz = player.g.position.z;
   s.ground = groundLogs.map(m => [m.position.x, m.position.z]);
   // items riding a conveyor are saved as already arrived
