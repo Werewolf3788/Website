@@ -1008,6 +1008,21 @@ function seededShuffle(list, seedText) {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
+// Holiday row on the home page: picked by the current month, matched on title, collection, genre and description
+const HOLIDAYS = [
+  { months: [12], label: 'Christmas movies', title: /christmas|xmas|\bsanta\b|grinch|\belf\b|scrooge|nutcracker|north pole|reindeer|snowman|frosty|rudolph|mistletoe|jingle|sleigh|krampus|polar express|\bnoel\b|nativity|holiday inn|the holiday\b|home alone/i, text: /christmas|santa claus|north pole|holiday season|christmas eve/i, genre: /christmas|holiday/i },
+  { months: [1], label: "New Year's movies", title: /new year/i, text: /new year'?s eve|new year'?s day/i },
+  { months: [2], label: "Valentine's Day movies", title: /valentine|\blove\b|cupid/i, text: /valentine/i, genre: /romance/i },
+  { months: [3], label: "St. Patrick's Day movies", title: /leprechaun|st\.? patrick|\bireland\b/i, text: /st\.? patrick|leprechaun/i },
+  { months: [4], label: 'Easter movies', title: /\beaster\b|\bbunny\b|^hop$|passion of the christ|ten commandments|prince of egypt/i, text: /\beaster\b|resurrection/i },
+  { months: [5], label: "Mother's Day movies", title: /\bmom\b|\bmother\b|\bmama\b/i, text: /mother'?s day/i },
+  { months: [6], label: "Father's Day movies", title: /\bdad\b|\bfather\b|\bdaddy\b|\bpapa\b/i, text: /father'?s day/i },
+  { months: [7], label: 'Fourth of July movies', title: /independence day|fourth of july|4th of july|\bpatriot\b|\bliberty\b|1776/i, text: /fourth of july|independence day/i },
+  { months: [10], label: 'Halloween movies', title: /halloween|hocus pocus|\bwitch|vampire|\bghost|zombie|\bhaunt|\bmonster|pumpkin|trick ?r treat|frankenstein|dracula|werewolf|wolfman|\bmummy\b|addams|beetlejuice|nightmare before/i, text: /halloween|haunted|vampire|werewolf|zombie|witch/i, genre: /horror|halloween/i },
+  { months: [11], label: 'Thanksgiving movies', title: /thanksgiving|\bturkey\b|pilgrim|planes, trains/i, text: /thanksgiving/i }
+];
+const holidayNow = (d = new Date()) => HOLIDAYS.find(h => h.months.includes(d.getMonth() + 1));
+const isHolidayFilm = (h, m) => h.title.test(m.title) || h.title.test(m.collection) || h.text.test(m.description) || (h.genre ? m.genres.some(g => h.genre.test(g)) : false);
 function viewHome() {
   const base = filtered({ view: 'home', q: '', genre: '', rating: '', collection: '', sort: 'added' });
   heroList = base.filter(m => m.poster).slice(0, 5);
@@ -1036,6 +1051,8 @@ function viewHome() {
   if (!base.length) return html + emptyHtml();
   html += R('Added today', pick(today), qs({ view: 'browse', sort: 'added' }), { count: today.length });
   html += R(st ? `Recently added on ${st}` : 'Recently added', pick(base.filter(m => !m.isToday)), qs({ view: 'browse', sort: 'added' }));
+  const hol = holidayNow();
+  if (hol) { const hl = base.filter(m => isHolidayFilm(hol, m)); html += R(hol.label, pick(hl, true), null, { count: hl.length }); }
   html += R('Picks from the library', pick(base, true), qs({ view: 'browse', sort: 'az' }), { count: base.length });
   if (!state.store) html += R('On Movies Anywhere', pick(base.filter(m => m.isMA), true), qs({ view: 'browse', store: 'moviesanywhere' }), { count: base.filter(m => m.isMA).length });
   html += R('Free with ads on YouTube', pick(base.filter(m => m.ytFree), true), qs({ view: 'browse', store: 'youtube' }));
