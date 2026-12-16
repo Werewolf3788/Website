@@ -590,6 +590,7 @@
     if (C.placed >= 12) { C.cur = null; finishCool(); } else newStone();
   }
   function finishCool() {
+    window.WWAds && WWAds.gameBreak('cairn_done'); 
     C.msg = 'Cairn finished. Take one slow breath. 🌿'; chime(523, 1); setTimeout(function () { chime(659, 1); }, 220); setTimeout(function () { chime(784, 1.2); }, 440);
     award('cool'); $('heatAfter').value = $('heatBefore').value; $('heatAfterV').textContent = $('heatBefore').value; $('heatMsg').textContent = ''; $('heatAfterBox').style.display = '';
     setTimeout(function () { C.on = false; }, 1800);

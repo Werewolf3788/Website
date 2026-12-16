@@ -255,6 +255,7 @@ function standings() {
   return [...cars.values()].map(c => ({ c, p: progress(c) })).sort((a, b) => b.p - a.p).map(o => o.c);
 }
 function showResults() {
+  window.WWAds && WWAds.gameBreak('race_result'); 
   race.results = true; race.phase = 'done';
   const fin = Object.assign({}, race.fin), list = standings();
   const rows = list.map(c => { const f = fin[c.id] || (c.kind === 'me' && c.fin ? { ms: c.fin - race.start, best: c.best } : null); return { c, f }; })

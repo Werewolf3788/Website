@@ -308,6 +308,7 @@
     if (!isMP) $('best').parentNode.style.display = ''; else $('best').parentNode.style.display = '';
   }
   function gameOver() {
+    window.WWAds && WWAds.gameBreak('game_over'); 
     over = true; try { WW.postBest('frogger', Math.max(best, score)); } catch (e) {} $('ovT').textContent = '💀 Game over'; $('ovS').textContent = 'Score ' + score + ' · best ' + best + ' · level ' + level;
     $('ovBtn').textContent = 'Play again'; $('ovBtn').onclick = restartSolo; $('ovBtn2').style.display = 'none'; $('ov').style.display = 'flex';
   }

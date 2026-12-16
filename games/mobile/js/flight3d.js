@@ -813,6 +813,7 @@ function showMenu() {
   });
 }
 function showResult(title, body, stars) {
+  window.WWAds && WWAds.gameBreak('flight_result'); 
   paused = true; ov.style.display = 'flex';
   box.innerHTML = '<h2>' + title + '</h2>' + (stars ? '<div class="bigstars">' + starsTxt(stars) + '</div>' : '') + '<div class="muted" style="font-size:.95rem;line-height:1.5">' + body + '</div>' +
     '<div class="optrow"><button data-r="1">↻ Fly it again</button><button class="alt" data-menu="1">☰ All flights</button></div>';

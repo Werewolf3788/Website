@@ -450,6 +450,7 @@ function doScan(i){
 }
 
 function lose(hit){
+  window.WWAds && WWAds.gameBreak('lose'); 
   over = true; clearInterval(timer);
   scanMode = false;
   for (var i = 0; i < N * N; i++) {
@@ -464,6 +465,7 @@ function lose(hit){
 }
 
 function win(){
+  window.WWAds && WWAds.gameBreak('win'); 
   over = true; clearInterval(timer);
   scanMode = false;
   var secs = Math.round((Date.now() - t0) / 1000);

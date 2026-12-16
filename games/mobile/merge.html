@@ -238,6 +238,7 @@ function flash(msg){
 
 /* ---------------- game setup ---------------- */
 function newGame(){
+  window.WWAds && WWAds.gameBreak('new_game'); 
   g = blank(); score = 0; stack = []; popped = {}; won = false; over = false;
   combo = 0; surged = {}; hammerMode = false;
   addTile(); addTile();

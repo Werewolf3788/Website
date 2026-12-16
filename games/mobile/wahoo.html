@@ -352,7 +352,7 @@
   }
   function buzz(p) { if (!muted && navigator.vibrate) try { navigator.vibrate(p); } catch (e) {} }
   function events(a, b) {
-    if (b.status === 'done' && a.status !== 'done') { sfx('win'); buzz([80, 60, 80]); return; }
+    if (b.status === 'done' && a.status !== 'done') { window.WWAds && WWAds.gameBreak('game_over'); sfx('win'); buzz([80, 60, 80]); return; }
     if (!a.roll && b.roll) sfx('roll');
     else if (a.roll && !b.roll) {
       var m = b.msg || '';

@@ -15,7 +15,16 @@
     adFree: function () { return Date.now() < until(); },
     until: until,
     // only ever moves the end time forward
-    extend: function (t) { if (t > until()) localStorage.setItem(KEY, String(t)); }
+    extend: function (t) { if (t > until()) localStorage.setItem(KEY, String(t)); },
+    // H5 Games Ads: an interstitial at a natural pause (game over, level done). Google's frequency hint caps how often one shows.
+    // before/after: pause or mute the game while the ad shows. Checks the pass at call time, since a pass synced from the account can arrive after load.
+    gameBreak: function (name, before, after) {
+      if (WWAds.adFree()) return;
+      var o = { type: 'next', name: name };
+      if (before) o.beforeAd = before;
+      if (after) o.afterAd = after;
+      window.adsbygoogle.push(o);
+    }
   };
 
   window.adsbygoogle = window.adsbygoogle || [];
@@ -34,7 +43,11 @@
     s.async = true; s.crossOrigin = 'anonymous';
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
     if (me) for (var k in me.dataset) s.dataset[k] = me.dataset[k];
+    // mobile games get H5 game ad breaks; a page that sets its own hint (the Log game) also runs its own adConfig
+    var h5 = /\/games\/mobile\//.test(location.pathname) && !s.dataset.adFrequencyHint;
+    if (h5) s.dataset.adFrequencyHint = '60s';
     document.head.appendChild(s);
+    if (h5) window.adsbygoogle.push({ preloadAdBreaks: 'on' });
 
     // "Site banner" display unit at the end of every page that loads this file
     var banner = function () {

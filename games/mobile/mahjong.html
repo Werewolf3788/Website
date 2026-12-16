@@ -161,6 +161,7 @@
   function fmt(s) { s = Math.floor(s); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
   function updateUi() { $('left').textContent = alive().length; $('undo').disabled = !history.length; }
   function win() {
+    window.WWAds && WWAds.gameBreak('board_cleared'); 
     ended = true; elapsed = (performance.now() - startT) / 1000; beep(660, .15); setTimeout(function () { beep(880, .25); }, 160);
     var key = 'best' + level, prev = progress[key], isBest = !prev || elapsed < prev; if (isBest) progress[key] = Math.round(elapsed);
     progress.level = Math.max(progress.level | 0, level + 1); progress.cleared = (progress.cleared | 0) + 1; try { localStorage.setItem('mj_progress', JSON.stringify(progress)); } catch (e) {}
