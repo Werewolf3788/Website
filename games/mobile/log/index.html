@@ -31,7 +31,7 @@
   gtag('config', 'G-K3PWT321ND');
 </script>
 <!-- Google AdSense for games (H5 Games Ads). Add data-adbreak-test="on" to see test ads while checking it. -->
-<script async data-ad-client="ca-pub-2509348249117288" data-ad-frequency-hint="45s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2509348249117288" crossorigin="anonymous"></script>
+<script src="../../../assets/ww-ads.js" data-ad-client="ca-pub-2509348249117288" data-ad-frequency-hint="45s"></script>
 <script>
   window.adsbygoogle = window.adsbygoogle || [];
   var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
@@ -52,7 +52,7 @@
   addEventListener('error', e => { if (e.filename && !/googlesyndication|googletagmanager/.test(e.filename)) document.getElementById('oops').style.display = 'block'; });
 </script>
 <div id="shop"><div>
-  <b style="font-size:20px">Remove ads</b><p id="adleft">Play with no break ads.</p>
+  <b style="font-size:20px">Remove ads</b><p id="adleft">No ads on every page and game of the site.</p>
   <a data-days="1">1 day · $0.99</a><a data-days="7">7 days · $5.00</a><a data-days="30">30 days · $10.00</a>
   <button id="shopclose">Close</button>
 </div></div>
@@ -95,7 +95,8 @@ const THEMES = [
 // ---------- remove ads (Stripe Checkout, verified by our Firebase functions) ----------
 const PAY_API = 'https://us-central1-entertainment-71888.cloudfunctions.net';
 const paidSession = new URLSearchParams(location.search).get('session_id');
-const adsOff = () => Date.now() < (s.noAdsUntil || 0);
+const adsOff = () => Date.now() < Math.max(s.noAdsUntil || 0, WWAds.until()); // old in-game passes still count
+WWAds.extend(s.noAdsUntil || 0); // passes bought inside the game before it went site-wide cover the whole site too
 const MAP = s.map || 1, MX = 3 ** (MAP - 1), TH = THEMES[(MAP - 1) % 5], NEXT = THEMES[MAP % 5];
 
 // ---------- scene ----------
@@ -559,15 +560,9 @@ function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = i
 addEventListener('resize', resize); resize();
 for (const k in piles) syncPile(k);
 applyLevels(); syncUps(); hud();
-for (const a of document.querySelectorAll('#shop a')) a.onclick = async () => {
-  a.textContent = 'Opening checkout...';
-  try {
-    const r = await fetch(PAY_API + '/createCheckout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ days: +a.dataset.days }) });
-    const { url } = await r.json(); if (!url) throw 0;
-    save(); location.href = url;
-  } catch (e) { alert('Payments are not available right now. Please try again later.'); location.reload(); }
-};
-// back from Stripe: ask the server whether this checkout was really paid
+// the pass is site-wide now: buy it on the shared No ads page, which sends the player back here
+for (const a of document.querySelectorAll('#shop a')) a.onclick = () => { save(); location.href = '/no-ads?return=' + encodeURIComponent(location.pathname); };
+// checkouts started before the site-wide pass came back here: ask the server whether it was really paid
 if (paidSession) {
   history.replaceState(null, '', location.pathname);
   s.claimed = s.claimed || [];
@@ -579,8 +574,8 @@ if (paidSession) {
     }).catch(() => alert('Could not confirm your payment yet. Reload this page in a minute.'));
 }
 $('noads').onclick = () => {
-  const d = Math.ceil(((s.noAdsUntil || 0) - Date.now()) / 864e5);
-  $('adleft').textContent = d > 0 ? `Ad-free for ${d} more day${d > 1 ? 's' : ''}. Buying more adds time.` : 'Play with no break ads.';
+  const d = Math.ceil((Math.max(s.noAdsUntil || 0, WWAds.until()) - Date.now()) / 864e5);
+  $('adleft').textContent = d > 0 ? `Ad-free for ${d} more day${d > 1 ? 's' : ''}. Buying more adds time.` : 'No ads on every page and game of the site.';
   $('shop').style.display = 'flex';
 };
 $('shopclose').onclick = () => $('shop').style.display = 'none';
