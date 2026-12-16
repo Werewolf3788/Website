@@ -98,7 +98,7 @@ function label(lines, x, y, z, w = 3) {
     const ls = txt.split('\n');
     c.fillStyle = bg; c.beginPath(); c.roundRect(8, 64 - ls.length * 24, 240, ls.length * 48, 20); c.fill();
     c.fillStyle = '#fff'; c.font = 'bold 38px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle';
-    ls.forEach((l, i) => c.fillText(l, 128, 64 + (i - (ls.length - 1) / 2) * 44));
+    ls.forEach((l, i) => { c.font = 'bold 38px system-ui'; c.font = `bold ${Math.min(38, 38 * 228 / c.measureText(l).width)}px system-ui`; c.fillText(l, 128, 64 + (i - (ls.length - 1) / 2) * 44); });
     tex.needsUpdate = true;
   };
   sp.set(lines); return sp;
@@ -245,7 +245,8 @@ for (const u of ups) { u.pos = V(7, u.z); u.ring = disc(1.1, '#ffd23f', 7, u.z, 
 function syncUps() {
   for (const u of ups) {
     u.maxed = s.lv[u.k] >= u.max;
-    u.lab.set(u.maxed ? `${u.name}\nDONE` : `${u.name}\n${u.cost()} coins`, u.maxed ? '#555a' : s.coins >= u.cost() ? '#2e8b3aee' : '#000a');
+    const lvl = s.lv[u.k], tag = u.max === 1 ? (lvl ? 'BUILT' : '') : u.k === 'jack' || u.k === 'dock' ? `${lvl}/${u.max} hired` : `Lv ${lvl}/${u.max}`;
+    u.lab.set(u.maxed ? `${u.name}\n${tag === 'BUILT' ? tag : 'MAX ' + tag}` : `${u.name}\n${tag ? tag + ' · ' : ''}${u.cost()} coins`, u.maxed ? '#555a' : s.coins >= u.cost() ? '#2e8b3aee' : '#000a');
   }
 }
 function buy(u) {
