@@ -76,7 +76,7 @@
     <div id="actions" style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"></div>
     <div id="emotes"></div>
     <details id="hist"><summary>📜 Win / loss history</summary><div id="histBody" style="margin-top:8px"></div></details>
-    <div class="muted" id="rules" style="margin-top:10px">Roll a 1 or 6 to bring a peg out. A 6 gives another roll. Land on a rival to send it home. Fill all four slots of your home lane to win.<br><br><b>Controls:</b> tap the die, flick it, shake your phone or press Space to roll. Tap or drag a glowing peg onto a dashed spot (or tap the spot, or press 1-4) to move. Use the emoji row to react.<br><br>A table only runs while at least one human is playing: if the last person leaves, the game ends. If someone leaves while others stay, a bot takes their seat. A game only counts toward your record if you played it from the first move to the last.</div>
+    <div class="muted" id="rules" style="margin-top:10px">Roll a 1 or 6 to bring a peg out. A 1 must bring a peg out if your start spot is free. A 6 gives another roll. Land on a rival to send it home. Fill all four slots of your home lane to win.<br><br><b>Controls:</b> tap the die, flick it, shake your phone or press Space to roll. Tap or drag a glowing peg onto a dashed spot (or tap the spot, or press 1-4) to move. Use the emoji row to react.<br><br>A table only runs while at least one human is playing: if the last person leaves, the game ends. If someone leaves while others stay, a bot takes their seat. A game only counts toward your record if you played it from the first move to the last.</div>
   </div>
 </div>
 <div id="gate"><div id="gateText">Sign in to play</div><button class="go" id="gateBtn">Sign in with Google</button><button id="soloBtn">Play solo instead</button></div>
@@ -142,10 +142,12 @@
       if (!bad && to <= 50 && pg.indexOf(to) > -1) bad = true;
       if (!bad) out.push({ i: i, to: to });
     }
+    // a 1 must bring a peg out whenever one can come out (your start spot is free)
+    if (roll === 1) { var ins = out.filter(function (m) { return pg[m.i] === -1; }); if (ins.length) return ins; }
     return out;
   }
   function advanceTurn(s, again) {
-    if (again) return;
+    if (again) { s.msg = (s.msg ? s.msg + ' · ' : '') + 'Rolled a 6 - ' + NAMES[s.turn] + ' rolls again!'; return; }
     for (var k = 1; k <= 4; k++) { var n = (s.turn + k) % 4; if (seatOf(s, n)) { s.turn = n; return; } }
   }
   function doMove(s, i) {
@@ -194,7 +196,7 @@
   // ---------- session
   var me = null, myName = 'Player', cloudCode = null, myCode = null, stateRef = null, presenceRef = null;
   var beat = null;
-  var S = null, players = {}, rolling = false, acted = { k: '', t: 0 }, autoSeatTried = false, statKey = '', wins = 0;
+  var S = null, players = {}, playersLoaded = false, rolling = false, acted = { k: '', t: 0 }, autoSeatTried = false, statKey = '', wins = 0;
 
   function say(t) { $('msg').textContent = t || ''; }
   function gate(text, showBtn) { $('gateText').textContent = text; $('gateBtn').style.display = showBtn ? '' : 'none'; $('gate').style.display = 'flex'; }
@@ -403,10 +405,11 @@
   function toBot(s, slot) { var o = s.seats[slot] || {}, was = !o.bot ? o.uid : o.was; s.seats[slot] = { uid: 'bot' + slot, name: NAMES[slot] + ' Bot', bot: true }; if (was) s.seats[slot].was = was; }   // remember who sat here so they get the seat back
   function humanCount(s) { return seated(s).filter(function (p) { var st = seatOf(s, p); return st && !st.bot; }).length; }
   function markStarted(s) { seated(s).forEach(function (p) { var st = seatOf(s, p); if (st && !st.bot) st.f = s.gid; }); }
-  // Jumping into a table nobody else is playing restarts it; otherwise you take over a bot's seat in the running game.
+  // A friend joining a running or finished table always starts a fresh game (Kevin's rule); coming back to your own seat never does.
   function sit(slot) {
     var wasMine = !!S && seated(S).some(function (p) { var st = seatOf(S, p); return st && st.bot && st.was === me.uid; });
-    var restart = !!S && S.status !== 'lobby' && !otherHumansPresent() && !wasMine;   // your own game is never restarted: you just get your seat back
+    var othersHere = otherHumansPresent();
+    var restart = !!S && S.status !== 'lobby' && !(wasMine && S.status === 'playing');   // a finished table always restarts
     mutate(function (s) {
       var cur = seatOf(s, slot); if (cur && !cur.bot) return false;
       for (var i = 0; i < 4; i++) { var o = seatOf(s, i); if (o && !o.bot && o.uid === me.uid) return false; }
@@ -415,8 +418,8 @@
       s.seats[slot] = { uid: me.uid, name: firstName(), bot: false, avatar: WW.avatar || '', f: (cur && cur.was === me.uid && s.status === 'playing') ? s.gid : 0 };
       if (!others) s.hostUid = me.uid;
       if (restart && s.status !== 'lobby') {
-        for (var j = 0; j < 4; j++) { var oo = seatOf(s, j); if (oo && !oo.bot && oo.uid !== me.uid) toBot(s, j); }
-        s.hostUid = me.uid; beginGame(s);
+        if (!othersHere) { for (var j = 0; j < 4; j++) { var oo = seatOf(s, j); if (oo && !oo.bot && oo.uid !== me.uid) toBot(s, j); } s.hostUid = me.uid; }
+        beginGame(s); s.msg = firstName() + ' joined - fresh game! ' + NAMES[s.turn] + ' rolls first.';
       }
     });
   }
@@ -559,7 +562,7 @@
     var h = '';
     for (p = 0; p < 4; p++) {
       var q = seatOf(s, p), btn = '';
-      var homeN = pegsOf(s, p).filter(function (v) { return v >= 51; }).length;
+      var homeN = pegsOf(s, p).filter(function (v) { return v >= 51; }).length, outN = pegsOf(s, p).filter(function (v) { return v >= 0 && v <= 50; }).length;
       if (!q) {
         if (ms < 0) btn += '<button data-a="sit" data-p="' + p + '">Sit here</button>';
         if (s.status === 'lobby' && isHost()) btn += ' <button data-a="bot" data-p="' + p + '">+ Bot</button>';
@@ -570,7 +573,7 @@
         if (q.bot && ms < 0) btn += '<button data-a="sit" data-p="' + p + '">' + (s.status === 'lobby' ? 'Take seat' : 'Jump in') + '</button>';
         if (q.bot && s.status === 'lobby' && isHost()) btn += ' <button data-a="rm" data-p="' + p + '">Remove</button>';
         if (!q.bot && q.uid === me.uid) btn += '<button data-a="leave" data-p="' + p + '">Leave</button>';
-        h += '<div class="seat' + (s.status === 'playing' && s.turn === p ? ' cur' : '') + '">' + dot(p) + (q.bot ? '' : WW.avatarHtml(q.avatar, q.name, 22)) + '<span class="nm">' + q.name + tag + (s.status !== 'lobby' ? ' · ' + homeN + '/4 home' : '') + '</span>' + emoOf(p) + btn + '</div>';
+        h += '<div class="seat' + (s.status === 'playing' && s.turn === p ? ' cur' : '') + '">' + dot(p) + (q.bot ? '' : WW.avatarHtml(q.avatar, q.name, 22)) + '<span class="nm">' + q.name + tag + (s.status !== 'lobby' ? ' · ' + outN + ' out · ' + homeN + '/4 home' : '') + '</span>' + emoOf(p) + btn + '</div>';
       }
     }
     $('seats').innerHTML = h;
@@ -637,6 +640,21 @@
     refreshHistory();
   }
 
+  // waits for the presence list so a friend's fresh start never mistakes the host for gone
+  function autoSeat() {
+    if (autoSeatTried || !S || (WW.mode === 'cloud' && !playersLoaded)) return;
+    if (!autoSeatTried && mySeat() < 0 && S.status === 'lobby') {
+      autoSeatTried = true;
+      for (var i = 0; i < 4; i++) { var st = seatOf(S, i); if (!st) { sit(i); break; } }
+    }
+    if (S.status === 'playing' && mySeat() < 0 && !autoSeatTried) { autoSeatTried = true;
+      var back = -1; for (var bi = 0; bi < 4; bi++) { var bs = seatOf(S, bi); if (bs && bs.bot && bs.was === me.uid) { back = bi; break; } }
+      if (back >= 0) { sit(back); say('Welcome back - you are in your seat again.'); }
+      else { var free = -1; for (var fi = 0; fi < 4 && free < 0; fi++) { var fs = seatOf(S, fi); if (!fs || fs.bot) free = fi; } if (free >= 0) sit(free); else say('Table is full - watching.'); } }
+    if (S.status === 'done' && mySeat() < 0 && !autoSeatTried) { autoSeatTried = true;
+      for (var di = 0; di < 4; di++) { var ds = seatOf(S, di); if (!ds || ds.bot) { sit(di); break; } } }
+    autoSeatTried = true;
+  }
   async function begin(user, code) {
     myCode = code;
     var roomId = roomCode || (user ? code : null), ref = null;
@@ -674,7 +692,7 @@
       });
     }
     if (WW.mode === 'cloud') {
-      ref.child('players').on('value', function (snap) { players = snap.val() || {}; render(); });
+      ref.child('players').on('value', function (snap) { players = snap.val() || {}; playersLoaded = true; autoSeat(); render(); });
       presenceRef = ref.child('players/' + me.uid);
       presenceRef.onDisconnect().remove();
       beat = function () { presenceRef.set({ n: myName, a: iAmActive() ? 1 : 0, t: firebase.database.ServerValue.TIMESTAMP }); };
@@ -685,14 +703,8 @@
       if (S && prev && prev.rid !== S.rid) events(prev, S);
       if (!S) { gate('This table is not open yet. Ask the host to open it first.', false); return; }
       $('gate').style.display = 'none';
-      if (!autoSeatTried && mySeat() < 0 && S.status === 'lobby') {
-        autoSeatTried = true;
-        for (var i = 0; i < 4; i++) { var st = seatOf(S, i); if (!st) { sit(i); break; } }
-      }
-      if (S.status === 'playing' && mySeat() < 0 && !autoSeatTried) { autoSeatTried = true;
-        var back = -1; for (var bi = 0; bi < 4; bi++) { var bs = seatOf(S, bi); if (bs && bs.bot && bs.was === me.uid) { back = bi; break; } }
-        if (back >= 0) { sit(back); say('Welcome back - you are in your seat again.'); } else say('Game in progress - tap a bot seat to jump in.'); }
-      autoSeatTried = true; checkStale(); render(); tick(); recordStats(S); publishSoon();
+      autoSeat();
+      checkStale(); render(); tick(); recordStats(S); publishSoon();
     });
   }
 
