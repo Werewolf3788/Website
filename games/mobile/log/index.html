@@ -64,11 +64,15 @@ try {
   const d = JSON.parse(localStorage.getItem(KEY));
   if (d) { Object.assign(s, d, { lv: { ...s.lv, ...d.lv }, piles: { ...s.piles, ...d.piles } }); }
 } catch (e) {}
-// map 2 unlocks once every upgrade in map 1 is maxed; it costs and pays 3x
-const MAP = s.map || 1, MX = MAP === 2 ? 3 : 1;
-const TH = MAP === 2
-  ? { name: 'Snowy Pines', sky: '#c9dff0', grass: '#eef4f7', yard: '#c7b8a3', leaf: ['#1f5e46', '#2a6f52', '#245a48'] }
-  : { name: 'Green Valley', sky: '#8fd0ef', grass: '#78c25a', yard: '#d9b77e', leaf: ['#2f7d2a', '#3c9a35', '#2b6e2e'] };
+// maxing every upgrade unlocks the next yard; 5 themes repeat, and each yard costs and pays 3x the last
+const THEMES = [
+  { name: 'Green Valley', sky: '#8fd0ef', grass: '#78c25a', yard: '#d9b77e', leaf: ['#2f7d2a', '#3c9a35', '#2b6e2e'] },
+  { name: 'Snowy Pines', sky: '#c9dff0', grass: '#eef4f7', yard: '#c7b8a3', leaf: ['#1f5e46', '#2a6f52', '#245a48'], pine: 1, snow: 1 },
+  { name: 'Autumn Woods', sky: '#f3c98b', grass: '#b5a04a', yard: '#d8a868', leaf: ['#d9731f', '#e8a325', '#b8431f'] },
+  { name: 'Desert Canyon', sky: '#f7d9a8', grass: '#e2b878', yard: '#c98d5b', leaf: ['#7d8f3a', '#93a046', '#6b7a33'], pine: 1 },
+  { name: 'Cherry Grove', sky: '#f6d6e8', grass: '#8fcf7a', yard: '#e3c49a', leaf: ['#f28bb5', '#f7a8c8', '#e06c9f'] },
+];
+const MAP = s.map || 1, MX = 3 ** (MAP - 1), TH = THEMES[(MAP - 1) % 5], NEXT = THEMES[MAP % 5];
 
 // ---------- scene ----------
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -202,9 +206,9 @@ for (let i = 0; i < 24; i++) {
   cyl(0.32, 0.3, '#6b4020', x, 0.15, z);
   const g = new THREE.Group(); g.position.set(x, 0, z); scene.add(g);
   cyl(0.28, 1.6, '#7a4b26', 0, 0.8, 0, g);
-  const pine = MAP === 2 || i % 3 === 0, leaf = TH.leaf[i % 3];
+  const pine = TH.pine || i % 3 === 0, leaf = TH.leaf[i % 3];
   if (pine) { for (const [y, r] of [[1.6, 1.1], [2.3, 0.85], [2.9, 0.55]]) { const c = new THREE.Mesh(new THREE.ConeGeometry(r, 1.1, 7), mat(leaf)); c.position.y = y; c.castShadow = true; g.add(c); }
-    if (MAP === 2) { const sn = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.5, 7), mat('#ffffff')); sn.position.y = 3.25; g.add(sn); } }
+    if (TH.snow) { const sn = new THREE.Mesh(new THREE.ConeGeometry(0.45, 0.5, 7), mat('#ffffff')); sn.position.y = 3.25; g.add(sn); } }
   else { const c = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 0), mat(leaf)); c.position.y = 2.3; c.castShadow = true; g.add(c); }
   trees.push({ g, pos: V(x, z), hp: 1, state: 'up', t: 0, by: null });
 }
@@ -256,12 +260,12 @@ const ups = [
   { k: 'truck', name: 'Bigger trucks', z: 8.5, max: 10, cost: () => cost(80, 1.9, s.lv.truck - 1) },
 ];
 for (const u of ups) { u.pos = V(7, u.z); u.ring = disc(1.1, '#ffd23f', 7, u.z, 0.8); disc(0.8, '#fff3b0', 7, u.z, 0.9, 0.05); u.lab = label('', 7, 1.6, u.z, 3); }
-label(TH.name, 0, 1.8, -11, 3.4);
+label(`Yard ${MAP}: ${TH.name}`, 0, 1.8, -11, 3.4);
 const gate = { pos: V(2, 9.5), ring: disc(1.3, '#7fd4ff', 2, 9.5, 0.8), lab: label('', 2, 1.8, 9.5, 3.4) };
 function syncUps() {
-  gate.open = MAP === 1 && ups.every(u => s.lv[u.k] >= u.max);
+  gate.open = ups.every(u => s.lv[u.k] >= u.max);
   gate.ring.visible = gate.lab.visible = gate.open;
-  gate.lab.set('Snowy Pines\nNEW YARD ->', '#1565c0ee');
+  gate.lab.set(`${NEXT.name}\nYARD ${MAP + 1} ->`, '#1565c0ee');
   for (const u of ups) {
     u.maxed = s.lv[u.k] >= u.max;
     const lvl = s.lv[u.k], tag = u.max === 1 ? (lvl ? 'BUILT' : '') : u.k === 'jack' || u.k === 'dock' ? `${lvl}/${u.max} hired` : `Lv ${lvl}/${u.max}`;
@@ -424,7 +428,7 @@ function update(dt) {
   onUp = u;
   if (gate.open && gate.pos.distanceTo(P.clone().setY(0)) < 1.2) {
     // new yard: coins carry over, everything else starts fresh
-    gate.open = false; localStorage.setItem(KEY, JSON.stringify({ coins: s.coins, earned: s.earned, map: 2 })); s.gone = true; location.reload(); return;
+    gate.open = false; localStorage.setItem(KEY, JSON.stringify({ coins: s.coins, earned: s.earned, map: MAP + 1 })); s.gone = true; location.reload(); return;
   }
   for (const u of ups) u.ring.scale.setScalar(1 + Math.sin(t * 4) * 0.06);
   syncStack(player, s.carry.type, s.carry.n);
