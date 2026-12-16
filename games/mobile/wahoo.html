@@ -132,7 +132,7 @@
   function pegsOf(s, p) { var v = s.pegs && s.pegs[p]; return v ? [+v[0], +v[1], +v[2], +v[3]] : [-1, -1, -1, -1]; }
   function seated(s) { var a = []; for (var i = 0; i < 4; i++) if (seatOf(s, i)) a.push(i); return a; }
   // partners sit across (Red+Yellow, Green+Blue); once you are all home you roll for your partner
-  function partner(s, p) { var q = (p + 2) % 4; return seated(s).length === 4 && seatOf(s, q) ? q : -1; }   // teams only in a full 4-player game
+  function partner(s, p) { var q = (p + 2) % 4; return s.teams && seated(s).length === 4 && seatOf(s, q) ? q : -1; }   // teams only in a full 4-player game started with team rules
   function allHome(s, p) { return pegsOf(s, p).every(function (v) { return v >= 51; }); }
   function mover(s, p) { var q = partner(s, p); return q >= 0 && allHome(s, p) ? q : p; }
   function hits(s, p, to) {   // true when moving p's peg to 'to' sends a rival home
@@ -195,7 +195,7 @@
       else {
         if (m.to === 0) sc += 45;
         var cell = cellIdx(p, m.to);
-        seated(s).forEach(function (q) { if (q !== p && q !== partner(s, p)) pegsOf(s, q).forEach(function (v) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) sc += 100; }); });
+        seated(s).forEach(function (q) { if (q !== p && q !== partner(s, p)) pegsOf(s, q).forEach(function (v) { if (v >= 0 && v <= 50 && cellIdx(q, v) === cell) sc += 200; }); });   // a knockout always beats any home move
         if (a >= 0) sc += (m.to - a) * 0.2 + a * 0.1;
       }
       if (sc > bs) { bs = sc; best = m.i; }
@@ -480,7 +480,7 @@
   function resetToLobby(s) { s.status = 'lobby'; s.pegs = {}; s.roll = 0; s.winner = -1; s.msg = ''; }
   function beginGame(s) {
     s.pegs = {}; seated(s).forEach(function (p) { s.pegs[p] = [-1, -1, -1, -1]; });
-    s.status = 'playing'; s.turn = seated(s)[0]; s.roll = 0; s.winner = -1; s.gid = (s.gid | 0) + 1; s.lr = 0; s.msg = 'Game on! ' + NAMES[s.turn] + ' rolls first.'; markStarted(s);
+    s.teams = 1; s.status = 'playing'; s.turn = seated(s)[0]; s.roll = 0; s.winner = -1; s.gid = (s.gid | 0) + 1; s.lr = 0; s.msg = 'Game on! ' + NAMES[s.turn] + ' rolls first.'; markStarted(s);
   }
   function startGame() { mutate(function (s) { if (s.status !== 'lobby' || s.hostUid !== me.uid || seated(s).length < 2) return false; beginGame(s); }); }
   function rematch() { mutate(function (s) { if (s.status !== 'done' || s.hostUid !== me.uid) return false; resetToLobby(s); }); }
@@ -544,6 +544,7 @@
         g.style.display = st ? '' : 'none';
         var xy = pegXY(p, pg[i], i); g.style.transform = 'translate(' + xy[0] + 'px,' + xy[1] + 'px)';
         g.classList.toggle('can', p === mover(s, s.turn) && !!canMove[i]);
+        if (p === mover(s, s.turn) && canMove[i]) g.parentNode.appendChild(g);   // movable pegs sit on top so a stacked partner peg can't block the tap
       }
     }
     var gh = '', koMove = false;
@@ -642,7 +643,7 @@
     var mst = seatOf(s, ms); if (!mst || mst.bot || mst.uid !== me.uid || mst.f !== s.gid) return; // only players who played from the first move to the last get credit
     var key = 'wahoo_' + (cloudCode || 'solo') + '_' + s.gid; if (statKey === key) return; statKey = key;
     var opp = [], win = null;
-    seated(s).forEach(function (p) { var st = seatOf(s, p), o = { n: st.name, b: !!st.bot }; if (!st.bot) o.u = st.uid; if (p === s.winner || p === partner(s, s.winner)) win = o; if (p !== ms) opp.push(o); });
+    seated(s).forEach(function (p) { var st = seatOf(s, p), o = { n: st.name, b: !!st.bot }; if (!st.bot) o.u = st.uid; if (p === s.winner || p === partner(s, s.winner)) win = o; if (p !== ms && p !== partner(s, ms)) opp.push(o); });
     var added = await WW.recordResult(key, { game: 'wahoo', title: 'Wahoo', room: cloudCode || 'solo', result: (s.winner === ms || partner(s, s.winner) === ms) ? 'win' : 'loss', opp: opp, winner: win });
     if (!added) return;
     var sv = (await WW.loadSave('wahoo')) || {};
