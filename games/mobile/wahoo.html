@@ -549,7 +549,7 @@
     var gh = '', koMove = false;
     if (s.status === 'playing' && s.roll && ms === s.turn) legal(s, s.turn, s.roll).forEach(function (m) {
       var xy = pegXY(mover(s, s.turn), m.to, m.i), ko = hits(s, mover(s, s.turn), m.to); if (ko) koMove = true;
-      gh += '<circle class="ghost" data-i="' + m.i + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="' + (ko ? '.55' : '.42') + '" fill="' + (ko ? '#ef4444' : COLORS[mover(s, s.turn)]) + '" fill-opacity="' + (ko ? '.6' : '.35') + '" stroke="' + (ko ? '#fde047' : '#fff') + '" stroke-width=".07" stroke-dasharray=".18 .12"/>';
+      gh += '<circle class="ghost" data-i="' + m.i + '" cx="' + xy[0] + '" cy="' + xy[1] + '" r="' + (ko ? '.55' : '.42') + '" fill="' + (ko ? '#ffffff' : COLORS[mover(s, s.turn)]) + '" fill-opacity="' + (ko ? '.85' : '.35') + '" stroke="' + (ko ? '#fde047' : '#fff') + '" stroke-width=".07" stroke-dasharray=".18 .12"/>';
     });
     $('ghosts').innerHTML = gh;
     var eo = '';
@@ -562,7 +562,7 @@
       var cs = seatOf(s, s.turn);
       $('turn').innerHTML = dot(s.turn) + (ms === s.turn ? 'Your turn' : (cs ? cs.name : NAMES[s.turn]) + '’s turn');
       if (myTurn) say('Tap the die to roll.');
-      else if (ms === s.turn && s.roll && koMove) say('💥 A red spot knocks a rival home - tap it!');
+      else if (ms === s.turn && s.roll && koMove) say('💥 The big white spot with a yellow ring knocks a rival home - tap it!');
       else if (ms === s.turn && s.roll && Object.keys(canMove).length > 1) say('Tap a glowing peg to move it.');
       else say(s.msg || '');
     } else if (s.status === 'lobby') { $('turn').textContent = 'Get ready'; say('Pick your seat, add bots or invite friends, then start.'); }
