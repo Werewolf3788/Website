@@ -1,6 +1,9 @@
 {
  "_comment": "What's new: shown once to each player after an update. Newest first. id must go up by 1 with every new entry. game = page name without .html (farm, race, tycoon ...) or all.",
  "entries": [
+  {"id": 66, "date": "Dec 15", "game": "wahoo", "items": ["🎲 A 1 now brings a peg out, and a 6 says you roll again", "🚫 A peg can never jump over one of your own pegs", "🆕 A friend joining a running or finished table starts a fresh game", "👀 Each seat shows how many pegs are out"]},
+  {"id": 65, "date": "Dec 15", "game": "battleship", "items": ["🟢 A green pulsing 'Your turn' banner and a glowing enemy board tell you when it's your shot"]},
+  {"id": 64, "date": "Dec 15", "game": "ironhold", "items": ["ℹ️ When a building can't upgrade, it now tells you why"]},
   {
    "id": 63,
    "date": "Dec 15",

@@ -6,6 +6,8 @@
 //   (e.g. Bastion outside a battle, Monopoly / Wahoo when you are not in a running game, the hub). Every other
 //   page, and any game in progress, just shows a small "Update ready" bar to tap: an update never resets a game.
 //   - window.WW_BEFORE_RELOAD (optional, may return a promise): lets a game save before the reload.
+//   After an update each game shows a one-time "What's new" popup from games/mobile/changelog.json
+//   (add an entry there with every game change), or a short "Updated" toast when there is no note for it.
 //   Site pages (loaded by assets/ww-shell.js, window.WW_SITE_PAGE): a page that is open just shows the bar;
 //   the new version loads when the app comes back to the screen, unless you are typing or have unsaved changes.
 (function () {
@@ -73,4 +75,42 @@
   setInterval(check, 60000);
   setInterval(maybeReload, 4000);
   check();
+
+  // What's new: once per update, list what changed in this game (games/mobile/changelog.json). Game pages only.
+  // If the page just reloaded itself for an update and there is no note for this game, a short toast still says so.
+  if (!m || window.WW_SITE_PAGE) return;
+  var page = (location.pathname.split('/').pop() || '').replace(/\.html$/, '');
+  if (!page || page === 'mobile') page = 'index';
+  var justUpdated = /[?&]v=/.test(location.search);
+  function onBody(f) { if (document.body) f(); else addEventListener('DOMContentLoaded', f); }
+  function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; }); }
+  function toast() {
+    onBody(function () {
+      var t = document.createElement('div');
+      t.textContent = '✅ Updated to the newest version';
+      t.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top));z-index:2147483050;border-radius:999px;padding:9px 16px;font:700 14px system-ui,sans-serif;background:#16a34a;color:#fff;box-shadow:0 6px 20px rgba(0,0,0,.45);pointer-events:none';
+      document.body.appendChild(t); setTimeout(function () { t.remove(); }, 4000);
+    });
+  }
+  fetch(root + 'games/mobile/changelog.json', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    var KEY = 'mg_changelog_seen', list = (j && j.entries) || [];
+    if (!list.length) { if (justUpdated) toast(); return; }
+    var ids = list.map(function (e) { return +e.id || 0; }).sort(function (a, b) { return b - a; });
+    var seen = +(localStorage.getItem(KEY) || 0);
+    localStorage.setItem(KEY, String(ids[0]));
+    if (!seen) seen = ids[2] || 0;                              // first time on this device: show the two newest notes
+    var fresh = list.filter(function (e) { return (+e.id || 0) > seen && (e.game === 'all' || e.game === page || (page === 'index' && e.game)); });
+    if (!fresh.length) { if (justUpdated) toast(); return; }
+    var items = []; fresh.forEach(function (e) { (e.items || []).forEach(function (it) { items.push(it); }); });
+    var box = document.createElement('div');
+    box.style.cssText = 'position:fixed;inset:0;z-index:2147483050;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px;font:14px/1.45 system-ui,sans-serif';
+    box.innerHTML = '<div style="background:#1e293b;color:#e2e8f0;border:2px solid #22c55e;border-radius:16px;padding:16px 18px;width:min(94vw,440px);max-height:80vh;overflow:auto;box-shadow:0 14px 40px #000a">' +
+      '<div style="font-weight:800;font-size:18px;margin-bottom:6px">🆕 What\u2019s new' + (fresh[0].date ? ' <small style="font-weight:500;opacity:.7">· ' + esc(fresh[0].date) + '</small>' : '') + '</div>' +
+      '<ul style="margin:0;padding-left:20px">' + items.slice(0, 30).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
+      '<button style="margin-top:12px;width:100%;background:#16a34a;color:#fff;border:0;border-radius:10px;padding:11px;font:700 15px system-ui,sans-serif;cursor:pointer">Got it</button></div>';
+    var close = function () { box.remove(); };
+    box.querySelector('button').onclick = close; box.addEventListener('pointerdown', function (e) { if (e.target === box) close(); });
+    addEventListener('keydown', function k(e) { if (!box.isConnected) return removeEventListener('keydown', k, true); if (e.key === 'Escape' || e.key === 'Enter') close(); e.stopPropagation(); }, true);
+    onBody(function () { document.body.appendChild(box); });
+  }).catch(function () { if (justUpdated) toast(); });
 })();
