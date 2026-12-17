@@ -118,6 +118,20 @@ test('plans route lists tiers and founder spots left', async () => {
   } finally { h.srv.close(); }
 });
 
+test('exists route checks Twitch, YouTube and Kick names', async () => {
+  const h = boot();
+  try {
+    const q = (pl, c) => h.get('/overlay/exists?platform=' + pl + '&channel=' + c).then(r => r.j.exists);
+    assert.strictEqual(await q('twitch', 'smallguy'), true);
+    assert.strictEqual(await q('twitch', 'nobody'), false);
+    assert.strictEqual(await q('youtube', 'werewolf3788'), true);
+    assert.strictEqual(await q('youtube', 'nobody'), false);
+    assert.strictEqual(await q('kick', 'werewolf71888'), true);
+    assert.strictEqual(await q('kick', 'walled'), null);   // blocked check is "couldn't tell", never an error
+    assert.strictEqual(await q('kick', 'x'), false);       // malformed
+  } finally { h.srv.close(); }
+});
+
 test('same account gets its open founder claim back (no spot hoarding)', async () => {
   const h = boot({ 'ext_meta/founders': { taken: 0 } });
   try {
