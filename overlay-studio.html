@@ -276,7 +276,9 @@
           <p style="margin:.375rem 0 0;font-size:.85em">That's werewolf's referral link: you get 25% off your first month, and werewolf may get a referral reward from Lightstream.</p>
         </div>
         <div style="margin-top:0.625rem;display:none" id="extBox">
-          <p class="hint" style="margin:0 0 .5rem"><b>Werewolf Twitch extension</b> — your game, poster and (with a pass) tracker and allies show <b>on top of your stream</b> for viewers on the Twitch website and app, no OBS needed. Install it from your Twitch Creator Dashboard → Extensions, open its settings, and enter the pair code it shows here.</p>
+          <p class="hint" style="margin:0 0 .5rem"><b>Werewolf Twitch extension</b> — your game, poster and (with a pass) tracker and allies show <b>on top of your stream</b> for viewers on the Twitch website and app, no OBS needed. </p>
+          <p style="margin:0 0 .5rem"><b>1.</b> <a class="btn main" id="extInstall" href="https://dashboard.twitch.tv/extensions" target="_blank" rel="noopener"><i class="fa-brands fa-twitch"></i> Install the Werewolf extension on Twitch</a></p>
+          <p class="hint" style="margin:0 0 .5rem"><b>2.</b> On Twitch, click <b>Install</b>, then <b>Configure</b> (activate it as an Overlay). <b>3.</b> Its settings show a pair code: enter it here.</p>
           <div class="link"><input type="text" id="extCode" placeholder="Pair code, e.g. WOLF-K7Q2M9XD" maxlength="13" autocomplete="off" autocapitalize="characters" spellcheck="false"><button class="btn sm main" id="extFind" type="button">Find</button></div>
           <div id="extStatus" class="hint" style="margin-top:.5rem"></div>
           <p class="hint" style="margin:.5rem 0 0">The extension shows this overlay's logo &amp; name, Now playing, Twitch poster and stream title in the same spots, with the same colors, font, corners and glow. Changed your look? <button class="btn sm" id="extLookBtn" type="button">Update extension look</button> (saving your overlay updates it too).</p>
@@ -637,6 +639,8 @@
 
   /* ---------- Twitch extension pairing (ww-stream-sync /ext/pair) ---------- */
   var SYNC = 'https://ww-stream-sync.onrender.com';
+  // the extension's own Twitch page (the server knows its id and version); the Extensions manager until it answers
+  fetch(SYNC + '/ext/install').then(function (r) { return r.json(); }).then(function (j) { if (j && /^https:\/\/dashboard\.twitch\.tv\//.test(j.url)) $('#extInstall').href = j.url; }).catch(function () {});
   function siteUser() { try { var a = (window.WW && WW.auth) || (window.firebase && firebase.auth && firebase.auth()); return a && a.currentUser; } catch (e) { return null; } }
   function extFind() {
     var code = $('#extCode').value.trim().toUpperCase(), st = $('#extStatus');

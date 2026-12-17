@@ -45,7 +45,8 @@ function setup(opts) {
         extKeys: async () => ({ clientId: "c", ownerId: "111" }),
         verifyViewer: async (t) => (t === "bcast" ? { role: "broadcaster", channel_id: "999" } : t === "viewer" ? { role: "viewer", channel_id: "999" } : null),
         pushCard: async (cid, card) => { pushes.push({ cid, card }); }, saveCard: async (cid, card) => { saves.push({ cid, card }); },
-        sharedChatParticipants: async () => opts.shared || []
+        sharedChatParticipants: async () => opts.shared || [],
+        installUrl: async () => "https://dashboard.twitch.tv/extensions/c-0.0.1"
     };
     const store = {
         get: async (p) => rtdb[p] == null ? null : rtdb[p], secrets: async () => secrets, saveSecret: async (k, f, v) => { secrets[f] = v; },
@@ -448,4 +449,10 @@ test("primary platform xbox moves xbox games first", async () => {
         const games = (await h.get("/ext/more/999")).j.games;
         assert.deepStrictEqual(games.map((g) => g.platform), ["xbox", "playstation"]);
     } finally { close(h); }
+});
+
+test("install link for Overlay Studio", async () => {
+    const h = setup();
+    try { const r = await h.get("/ext/install"); assert.strictEqual(r.s, 200); assert.strictEqual(r.j.url, "https://dashboard.twitch.tv/extensions/c-0.0.1"); }
+    finally { close(h); }
 });

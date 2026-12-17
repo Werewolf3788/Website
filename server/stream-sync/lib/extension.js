@@ -10,6 +10,7 @@
  *   GET  /ext/pair/:code        Overlay Studio -> { login, paired }
  *   POST /ext/pair              Overlay Studio (code, idToken?) -> links the site account (friend code, PSN); the code then changes
  *   GET  /ext/more/:channelId   viewers' "View more" (server-cached tracker, so Firestore isn't read per viewer)
+ *   GET  /ext/install          Overlay Studio's "Install the extension" button -> { url }
  *   GET  /ext/mark/:login       the streamer's browser overlay: when to show the credit (same moment as the extension)
  *   POST /webhooks/twitch-eventsub   stream.online/offline, channel.update, channel.shared_chat.*
  * Watermark (free tier): after a random 20-40 min of live time since the last one (live time carries over
@@ -298,6 +299,12 @@ function createExtension(deps) {
                 await runChannel(cid, true);
                 res.json({ pairCode: d.pairCode, paired: !!d.userKey, login: d.login });
             } catch (e) { console.warn("[ext register] " + e.message); res.status(500).json({ error: "Could not set up the extension. Try again in a minute." }); }
+        });
+
+        app.get("/ext/install", async (req, res) => {
+            const url = await cached("install-url", 60 * MIN, () => extapi.installUrl());
+            res.setHeader("Cache-Control", "public, max-age=3600");
+            res.json({ url });
         });
 
         app.get("/ext/pair/:code", async (req, res) => {
