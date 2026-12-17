@@ -5,7 +5,7 @@
  * then copies a link for their OBS / Streamlabs Browser Source.
  *   - design is packed into the link (overlay-core.js), nothing stored, no sign-in
  *   - Twitch info comes from the username they type (overlay/live.html)
- *   - free overlays show a "made at" banner once an hour; $5/month or $50/year removes it
+ *   - free overlays show an "Overlay by werewolf3788" credit every 20-40 min of live time (2+ viewers); a pass removes it
  *     (paid on Buy Me a Coffee, matched by ww-discord-auth /bmc/... with a claim code)
  * ========================================================================== -->
 <html lang="en">
@@ -303,7 +303,7 @@
 
       <div class="preview pro" id="proBox">
         <div class="pv-top"><b><i class="fa-solid fa-crown" style="color:#ffd700"></i> Werewolf pass: no watermark + more</b><span id="proStatus"></span></div>
-        <p class="hint" style="margin:0 0 0.625rem">Free overlays show a small “Overlay made at …” banner once an hour. A pass hides it for your channel — all of your overlay links <b>and</b> the Werewolf Twitch extension — and unlocks <b>Match my game</b>.</p>
+        <p class="hint" style="margin:0 0 0.625rem">Free overlays show a small “Overlay by werewolf3788” credit in a corner every 20–40 minutes of live time, only while 2+ people are watching. A pass hides it for your channel — all of your overlay links <b>and</b> the Werewolf Twitch extension — and unlocks <b>Match my game</b>.</p>
         <div class="tierPick" id="pickMain"></div>
         <p class="hint lockline"><i class="fa-solid fa-lock"></i> Locked-in prices — they never go up. One pass covers Overlay Studio and the Werewolf Twitch extension.</p>
         <div id="checkoutBox" style="margin-top:0.75rem;min-height:2.875rem"></div>
@@ -913,7 +913,7 @@
       if (a.platform === 'twitch' && pl.found === false) { st.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:#fbbf24"></i> Couldn\'t find ' + esc(C.accountLabel(a)) + ' — check the spelling.'; return; }
       st.innerHTML = '<i class="' + P.icon + '" style="font-size:1.6rem;color:var(--accent)"></i><div><b>' + esc(C.accountLabel(a)) + '</b><br>' +
         (pro.tier ? '<span class="tag">' + esc(passText(pro)) + '</span> <span class="hint">Paying now adds the time on (or upgrades).</span>'
-                 : '<span class="hint">' + (pro.until ? 'Pass ended ' + new Date(pro.until).toLocaleDateString() + ' — watermark is showing.' : 'Not paid yet — watermark shows once an hour.') + '</span>') + '</div>';
+                 : '<span class="hint">' + (pro.until ? 'Pass ended ' + new Date(pro.until).toLocaleDateString() + ' — watermark is showing.' : 'Not paid yet — watermark shows every 20–40 min of live time (2+ viewers).') + '</span>') + '</div>';
     }).catch(function () { st.innerHTML = '<span class="hint">The payment server is waking up — give it a few seconds.</span>'; setTimeout(payRefresh, 8000); });
   }
   function openPay() {
