@@ -40,7 +40,9 @@ function fakeAdmin(rtdb, users) {
 }
 
 // fetch stand-in for Twitch: names containing "bigstar" are partners; "nobody" doesn't exist
-const fakeFetch = async url => ({ ok: true, status: 200, json: async () => url.includes('oauth2') ? { access_token: 't', expires_in: 3600 }
+const fakeFetch = async url => /youtube\.com|kick\.com/.test(url)
+  ? { ok: !url.includes('nobody') && !url.includes('walled'), status: url.includes('nobody') ? 404 : url.includes('walled') ? 403 : 200, json: async () => ({}) }
+  : ({ ok: true, status: 200, json: async () => url.includes('oauth2') ? { access_token: 't', expires_in: 3600 }
   : url.includes('nobody') ? { data: [] } : { data: [{ broadcaster_type: url.includes('bigstar') ? 'partner' : '' }] } });
 
 function start(app) {

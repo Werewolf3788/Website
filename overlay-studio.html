@@ -731,6 +731,9 @@
     youtube: 'YouTube and Kick: your colors, pictures, screens, clock, socials and scrolling text all work. For chat and alerts, choose <b>StreamElements</b> under “Get your overlay” — it brings in your follows, subs, members and Super Chats.',
     kick: 'YouTube and Kick: your colors, pictures, screens, clock, socials and scrolling text all work. For chat and alerts, choose <b>StreamElements</b> under “Get your overlay” — it brings in your follows and subs.'
   };
+  var PASS_NOTE = 'Your no-watermark pass is tied to this name.';
+  function chanLink(a) { return '<a href="https://' + esc(C.accountLabel(a)) + '" target="_blank" rel="noopener" style="color:inherit">' + esc(C.accountLabel(a)) + '</a>'; }
+  function notFound(a) { return '<i class="fa-solid fa-triangle-exclamation" style="color:#fbbf24"></i> Couldn\'t find ' + esc(C.accountLabel(a)) + ' — check the spelling.'; }
   function lookupTwitch() {
     clearTimeout(lt);
     var a = acct(), c = a.name, card = $('#twcard'), P = C.PLATFORMS[a.platform];
@@ -739,7 +742,18 @@
     if ($('#platHint')) $('#platHint').innerHTML = PLAT_HINT[a.platform];
     if (a.platform !== 'twitch') {
       card.style.display = C.accountOk(a) ? 'flex' : 'none';
-      if (C.accountOk(a)) card.innerHTML = '<i class="' + P.icon + '" style="font-size:1.6rem;color:var(--accent)"></i><div><b>' + esc(C.accountLabel(a)) + '</b><br><span class="hint">Double-check the spelling — your no-watermark pass is tied to this name.</span></div>';
+      if (!C.accountOk(a)) { checkPro(); return; }
+      var head = '<i class="' + P.icon + '" style="font-size:1.6rem;color:var(--accent)"></i><div><b>' + chanLink(a) + '</b><br><span class="hint">';
+      card.innerHTML = head + 'Checking ' + esc(P.label) + '…</span></div>';
+      lt = setTimeout(function () {
+        fetch(AUTH + '/overlay/exists?platform=' + a.platform + '&channel=' + encodeURIComponent(a.name)).then(function (r) { return r.json(); })
+          .catch(function () { return { exists: null }; }).then(function (r) {
+            if (C.accountLabel(acct()) !== C.accountLabel(a)) return;   // they kept typing
+            if (r.exists === false) { card.innerHTML = notFound(a); return; }
+            card.innerHTML = head + (r.exists ? PASS_NOTE + '</span></div><span class="tag" style="margin-left:auto">Found</span>'
+              : 'Tap the name to open your channel and make sure it\'s yours. ' + PASS_NOTE + '</span></div>');
+          });
+      }, 600);
       checkPro(); return;
     }
     if (!/^[a-z0-9_]{3,25}$/.test(c)) { card.style.display = 'none'; checkPro(); return; }
@@ -748,10 +762,10 @@
       Promise.all([g('avatar'), g('game'), g('followcount'), g('title')]).then(function (r) {
         var bad = function (t) { return !t || /error|not found|no user|invalid/i.test(t); };
         twInfo = { name: c, avatar: bad(r[0]) ? '' : r[0], game: bad(r[1]) ? '' : r[1], title: bad(r[3]) ? '' : r[3] }; sendExtPreview();
-        if (bad(r[0])) { card.style.display = 'flex'; card.innerHTML = '<i class="fa-solid fa-triangle-exclamation" style="color:#fbbf24"></i> Couldn\'t find twitch.tv/' + esc(c) + ' — check the spelling.'; return; }
+        if (bad(r[0])) { card.style.display = 'flex'; card.innerHTML = notFound(a); return; }
         card.style.display = 'flex';
-        card.innerHTML = '<img src="' + esc(r[0]) + '" alt=""><div><b>twitch.tv/' + esc(c) + '</b><br><span class="hint">' +
-          (bad(r[1]) ? '' : 'Game: ' + esc(r[1]) + ' · ') + (bad(r[2]) ? '' : esc(r[2]) + ' followers') + '</span></div><span class="tag" style="margin-left:auto">Found</span>';
+        card.innerHTML = '<img src="' + esc(r[0]) + '" alt=""><div><b>' + chanLink(a) + '</b><br><span class="hint">' +
+          (bad(r[1]) ? '' : 'Game: ' + esc(r[1]) + ' · ') + (bad(r[2]) ? '' : esc(r[2]) + ' followers · ') + PASS_NOTE + '</span></div><span class="tag" style="margin-left:auto">Found</span>';
       });
       checkPro();
     }, 600);

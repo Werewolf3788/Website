@@ -73,6 +73,28 @@ function mountOverlayPro(app, { admin, fetchFn, cors: baseCors }) {
     tierCache.set(ch, { at: Date.now(), v }); return v;
   }
 
+  // ---- Does this YouTube / Kick channel exist? (public pages, no key) -> true | false | null (couldn't tell) ----
+  const existsCache = new Map();
+  async function channelExists(a) {
+    if (a.platform === 'twitch') return (await channelTier(a.name)).found;
+    const hit = existsCache.get(a.id); if (hit && Date.now() - hit.at < 3600000) return hit.v;
+    const url = a.platform === 'youtube' ? 'https://www.youtube.com/@' + a.name : 'https://kick.com/api/v2/channels/' + a.name;
+    let v = null;
+    try {
+      const r = await fetchFn(url, { headers: { 'User-Agent': 'Mozilla/5.0 (compatible; WerewolfOverlay/1.0)', Accept: a.platform === 'kick' ? 'application/json' : 'text/html' }, redirect: 'follow' });
+      v = r.status === 404 ? false : r.ok ? true : null;   // Kick's bot wall answers 403: that's "couldn't tell", not "missing"
+    } catch (e) { v = null; }
+    if (v !== null) existsCache.set(a.id, { at: Date.now(), v });
+    return v;
+  }
+  // /overlay/exists?channel&platform -> { exists: true|false|null, account }
+  app.get('/overlay/exists', async (req, res) => {
+    cors(req, res);
+    const a = account(req.query.platform, req.query.channel); if (!a) return res.json({ exists: false, account: '' });
+    let exists = null; try { exists = await channelExists(a); } catch (e) { console.error('[overlay exists]', e && e.message); }
+    res.json({ exists, account: a.label });
+  });
+
   // ---- Allies: the owner's friends list (users/{owner}/friends) gets "Match my game" free ----
   // friend code -> accounts/friend_codes/{CODE} -> user key -> users/{key}/twitch_username
   // Kept as a set of lower-case Twitch names, rebuilt at most every 10 minutes.
