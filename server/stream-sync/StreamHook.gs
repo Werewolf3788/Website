@@ -16,6 +16,8 @@
 //      "Is anyone online?" is read from Ray's PlayStation database (public read, no
 //      password needed): /psn/gamertags/<player>/online, written by each PSN sync run.
 //      To see what the timer sees, run testPsnTimer and open the Execution log.
+//   4. runPresenceSyncsOnTime() starts the Steam Sync and Xbox Sync workflows every 15 minutes,
+//      so friends' "now playing" on the home page stays current. Same token as step 3.
 //
 // The old chat-to-Twitch code is gone on purpose: ww-stream-sync now posts the
 // YouTube/TikTok chat itself, with a Twitch login that refreshes on its own.
@@ -43,13 +45,45 @@ const STREAM_HOOK = {
   psnEveryMinutes: 60,          // gap while nobody is online (also used if the online status can't be read)
   psnOnlineEveryMinutes: 21,    // gap while at least one tracked player is online
   // Ray's PlayStation database. Each player card has online: true/false from the last PSN sync.
-  psnCardsUrl: "https://playstation-stats-default-rtdb.firebaseio.com/psn/gamertags"
+  psnCardsUrl: "https://playstation-stats-default-rtdb.firebaseio.com/psn/gamertags",
+  // Steam and Xbox syncs carry friends' "now playing". GitHub's cron for them fires only a few times a day.
+  presenceWorkflows: ["steam.yml", "xbox.yml"],
+  presenceEveryMinutes: 15
 };
 
 // Trigger: every minute. One trigger runs both timers.
 function everyMinute() {
   wakeStreamSync();
   runPsnSyncOnTime();
+  runPresenceSyncsOnTime();
+}
+
+// Starts the Steam and Xbox syncs every presenceEveryMinutes (skipped when one already ran inside that gap).
+// Uses the same GITHUB_ACTIONS_TOKEN as the PSN timer.
+function runPresenceSyncsOnTime() {
+  const p = PropertiesService.getScriptProperties();
+  const token = p.getProperty("GITHUB_ACTIONS_TOKEN");
+  const now = Date.now(), gap = STREAM_HOOK.presenceEveryMinutes * 60000;
+  if (!token || now - Number(p.getProperty("PRESENCE_LAST_CHECK") || 0) < gap) return;
+  p.setProperty("PRESENCE_LAST_CHECK", String(now));
+  const gh = function (method, path, body) {
+    return UrlFetchApp.fetch("https://api.github.com/repos/" + STREAM_HOOK.repo + path, {
+      method: method, muteHttpExceptions: true, contentType: "application/json",
+      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" },
+      payload: body ? JSON.stringify(body) : undefined
+    });
+  };
+  STREAM_HOOK.presenceWorkflows.forEach(function (wf) {
+    try {
+      const runs = gh("get", "/actions/workflows/" + wf + "/runs?per_page=1");
+      const latest = runs.getResponseCode() === 200 && JSON.parse(runs.getContentText()).workflow_runs[0];
+      if (latest && now - Date.parse(latest.created_at) < gap) return;
+      const res = gh("post", "/actions/workflows/" + wf + "/dispatches", { ref: "main" });
+      Logger.log("Presence timer: " + wf + (res.getResponseCode() === 204 ? " started." : " start failed (" + res.getResponseCode() + "): " + res.getContentText().substring(0, 200)));
+    } catch (err) {
+      Logger.log("Presence timer error (" + wf + "): " + err);
+    }
+  });
 }
 
 // Reads who is online on PlayStation from the last PSN sync (public read).
