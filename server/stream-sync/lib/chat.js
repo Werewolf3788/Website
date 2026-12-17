@@ -108,14 +108,14 @@ function start(key, ctx) {
         try {
             const { LiveChat } = require("youtube-chat");
             const yt = new LiveChat({ channelId: chatCfg.youtube_channel_id });
-            yt.on("start", (id) => { r.ytState = "live"; console.log(`[chat ${key}] YouTube connected ${id}`); });
+            yt.on("start", (id) => { r.ytState = "live"; r.ytVideoId = id; console.log(`[chat ${key}] YouTube connected ${id}`); });
             yt.on("chat", (c) => relay("YouTube", c.author && c.author.name, (c.message || []).map((m) => m.text || m.emojiText || "").join("")));
-            yt.on("end", () => { r.ytState = "ended"; r.yt = null; });
+            yt.on("end", () => { r.ytState = "ended"; r.yt = null; r.ytVideoId = null; });
             yt.on("error", (e) => {
                 r.ytState = "error: " + (e && e.message ? e.message : String(e));
                 console.warn(`[chat ${key}] YouTube: ${r.ytState}`);
                 try { yt.stop(); } catch (x) {}
-                r.yt = null;
+                r.yt = null; r.ytVideoId = null;
             });
             r.yt = yt;
             yt.start()
@@ -168,10 +168,13 @@ function status(key) {
     const r = relays.get(key);
     if (!r) return { youtube: false, tiktok: false, queued: 0, sent: 0, dropped: 0, last_error: null };
     return {
-        youtube: !!r.yt, youtube_state: r.ytState,
+        youtube: !!r.yt, youtube_state: r.ytState, youtube_video_id: r.ytVideoId || null,
         tiktok: !!r.tt, tiktok_state: r.ttState,
         queued: r.queue.length, sent: r.sent, dropped: r.dropped, last_error: r.lastError
     };
 }
 
-module.exports = { start, stop, status, push, remember, flush };
+/** The live YouTube video the chat reader found on the channel page (no API quota), or null. */
+function youtubeVideoId(key) { const r = relays.get(key); return (r && r.ytVideoId) || null; }
+
+module.exports = { start, stop, status, push, remember, flush, youtubeVideoId };

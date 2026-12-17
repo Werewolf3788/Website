@@ -9,7 +9,7 @@ function fake(rel, exportsObj) {
     require.cache[p] = { id: p, filename: p, loaded: true, exports: exportsObj };
 }
 
-const calls = { patch: [], yt: [], announce: [], state: [], discord: 0 };
+const calls = { patch: [], yt: [], ytVid: [], announce: [], state: [], discord: 0 };
 const kickCalls = { update: [], chat: [] };
 let psnCalls = 0;
 let secretsVal = { youtube_hook_url: "https://hook", youtube_hook_secret: "s", discord_webhook: "https://discord" };
@@ -35,7 +35,7 @@ fake("twitch.js", {
     sendChat: async () => true
 });
 fake("psn.js", { snapshot: async () => { psnCalls++; return { ...presence, source: "psn" }; } });
-fake("chat.js", { start: () => {}, stop: () => {}, status: () => ({}), remember: () => {} });
+fake("chat.js", { start: () => {}, stop: () => {}, status: () => ({}), remember: () => {}, youtubeVideoId: () => "liveVid1" });
 fake("kick.js", {
     searchCategories: async () => [{ id: "12", name: "Tom Clancy's Ghost Recon: Wildlands" }],
     updateChannel: async (k, patch) => { kickCalls.update.push(patch); return true; },
@@ -46,7 +46,7 @@ global.fetch = async (url, opt) => {
     if (url === "https://hook") {
         const body = JSON.parse(opt.body);
         if (body.type === "youtube_chat") { calls.announce.push(body.text); return { text: async () => "ok updated" }; }
-        calls.yt.push(body.title);
+        calls.yt.push(body.title); calls.ytVid.push(body.video_id);
         return { text: async () => "ok updated" };
     }
     if (url === "https://discord") { calls.discord++; return { ok: true }; }
@@ -158,4 +158,9 @@ test("announce_title: false stops chat announcements", async () => {
     assert.strictEqual(calls.announce.length, yt);
     assert.strictEqual(kickCalls.chat.length, kc);
     secretsVal = { youtube_hook_url: "https://hook", youtube_hook_secret: "s", discord_webhook: "https://discord" };
+});
+
+test("the YouTube title goes to the live video the chat reader found", () => {
+    assert.ok(calls.ytVid.length > 0);
+    assert.ok(calls.ytVid.every((v) => v === "liveVid1"));
 });
