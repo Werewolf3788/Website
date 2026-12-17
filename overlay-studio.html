@@ -348,6 +348,8 @@
   function getK(path) { return path.split('.').reduce(function (o, k) { return o == null ? undefined : o[k]; }, cfg); }
   function setK(path, v) { var ks = path.split('.'), o = cfg; ks.slice(0, -1).forEach(function (k) { o = o[k] = o[k] || {}; }); o[ks[ks.length - 1]] = v; }
   function acct() { return C.parseAccount(cfg.channel, cfg.platform); }   // { platform, name } of the overlay being built
+  // Each platform keeps its own username. Older overlays had one: it becomes the current platform's.
+  function keepChannels() { cfg.channels = cfg.channels || {}; if (cfg.channel) cfg.channels[cfg.platform] = cfg.channel; }
   function chan() { return acct().name; }
 
   /* ---------- the element cards (built from this list) ---------- */
@@ -421,6 +423,7 @@
 
   /* ---------- fill form from cfg ---------- */
   function fill() {
+    keepChannels();
     $$('[data-k]').forEach(function (inp) {
       var v = getK(inp.dataset.k);
       if (inp.type === 'checkbox') inp.checked = !!v; else inp.value = v == null ? '' : v;
@@ -459,6 +462,7 @@
       if (t.dataset.k === 'channel') {
         var pa = C.parseAccount(t.value, cfg.platform);
         if (/(twitch\.tv|youtube\.com|kick\.com)\//i.test(t.value) && pa.platform !== cfg.platform) { cfg.platform = pa.platform; fill(); }
+        cfg.channels[cfg.platform] = cfg.channel;
         lookupTwitch();
       }
       changed();
@@ -473,6 +477,7 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
     var seg = b.closest('[data-seg]'), pos = b.closest('[data-pos]');
+    if (seg && seg.dataset.seg === 'platform') { keepChannels(); cfg.platform = b.dataset.v; cfg.channel = cfg.channels[cfg.platform] || ''; }
     if (seg) { setK(seg.dataset.seg, b.hasAttribute('data-json') ? JSON.parse(b.dataset.v) : b.dataset.v); fill(); changed(); if (seg.dataset.seg === 'platform') lookupTwitch(); return; }
     if (pos) { setK(pos.dataset.pos, b.dataset.v); fill(); changed(); return; }
     if (b.dataset.preset) {

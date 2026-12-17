@@ -46,7 +46,8 @@
   var DEFAULTS = {
     v: 1,
     platform: 'twitch',            // twitch | youtube | kick  (the pass + watermark are tied to platform + username)
-    channel: '',
+    channel: '',                   // username on the selected platform (what the overlay uses)
+    channels: { twitch: '', youtube: '', kick: '' },   // each platform's own username; picking a platform swaps channel to it
     scene: 'live',                 // live | starting | brb | ending
     preset: 'werewolf',
     accent: '#ff5f1f', accent2: '#ffd700', panel: '#0b0b10', text: '#ffffff',
