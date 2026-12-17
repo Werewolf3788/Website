@@ -1602,21 +1602,11 @@ window.appState.syncFriendsProgress = async function() {
                     });
                 } catch (e) {}
             }
-            // Live "playing now": PlayStation / Steam only (this page is the console/PC tracker, not the mobile games).
-            const nowPlays = [];
-            try {
-                if (psnTag) {
-                    // Presence is written by Playstation/psn.js to the playstation-stats project, not entertainment-71888.
-                    const psKey = String(psnTag).replace(/[.$#\[\]\/]/g, '_');
-                    let ps = null;
-                    if (psnRtdb) { await psnReady; ps = (await psnRtdb.ref(`/psn/gamertags/${psKey}`).once('value').catch(() => null))?.val() || null; }
-                    if (!ps) ps = (await rtdb.ref(`/psn/gamertags/${psKey}`).once('value').catch(() => null))?.val() || null;
-                    if (ps && (ps.online === true || ps.online === 'true') && ps.currentGame && String(ps.currentGame).toLowerCase() !== 'idle') nowPlays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: ps.gameStatus || '' });
-                }
-                var sid = String(profile.steam_id || '').trim();
-                if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; }
-                if (sid) { const sp = (await rtdb.ref(`/platforms/steam_users/${sid}/profile`).once('value')).val(); if (sp && sp.currentGame) nowPlays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' }); }
-            } catch (e) {}
+            // Live "playing now" on every platform (mobile games, PlayStation, Xbox, Steam): the shared reader in assets/now-playing.js
+            const nowWho = { code, psn: psnTag, xbox: profile.xbox_gamertag || fObj.xbox_gamertag, steam: profile.steam_id, nowPlaying: profile.now_playing };
+            const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
+            var sid = String(profile.steam_id || '').trim();
+            try { if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; } } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
             const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
             if (appid && friendPlat === 'steam' && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
@@ -1629,7 +1619,7 @@ window.appState.syncFriendsProgress = async function() {
             const { done, ribbons, medalProg, rankProg } = friendDoneSet(save && save.data, psnEarned);
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
-                code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
+                code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, nowWho, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
                 platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
                 done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data, killLogs: (save && save.killLogs) || {},
                 // kept so a live Firestore update can recompute done/ribbons without re-running
@@ -1669,44 +1659,17 @@ window.appState.syncFriendsProgress = async function() {
         if (rosterContainer) rosterContainer.innerHTML = `<div style="font-size:0.8rem; color:#f87171;">Couldn't load squad progress: ${escapeHtml(e.message || String(e))}</div>`;
     }
 };
-// Live "Playing now": follow each friend's status in Firebase (PlayStation presence in the
-// playstation-stats project, Steam profile) so the cards change
-// the moment Firebase does, without reloading. Only the few small presence fields are
-// watched, not the whole player card, to keep downloads tiny on the free plan.
+// Live "Playing now": re-read every friend's status each minute with the shared reader (assets/now-playing.js),
+// so mobile games, PlayStation, Xbox and Steam all stay current without reloading.
 function watchFriendPresence(results, token) {
-    const PS_FIELDS = ['online', 'currentGame', 'gameStatus', 'displayPlatform', 'platform'];
-    let redraw = null;
-    const schedule = () => { clearTimeout(redraw); redraw = setTimeout(() => { if (token === friendSyncToken) renderSquadRoster(); }, 200); };
-    const setPlays = (cur) => {
-        const plays = [];
-        const ps = cur._ps || {};
-        if ((ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|dashboard)$/i.test(String(ps.currentGame))) plays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: ps.gameStatus || '' });
-        const sp = cur._steam;
-        if (sp && sp.currentGame && sp.state !== 'offline') plays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' });
-        cur.nowPlays = plays;
-        schedule();
-    };
-    const listen = (ref, onVal) => {
-        const cb = snap => { if (token === friendSyncToken) onVal(snap.val()); };
-        ref.on('value', cb, err => console.warn('[Squad presence]', err && err.message));
-        friendSnapshotUnsubs.push(() => ref.off('value', cb));
-    };
-    toArr(results).forEach(entry => {
-        if (!entry || entry.hidden) return;
-        const cur = () => toArr(appState.friendsProgress).find(x => x.code === entry.code);
-        if (entry.psnTag) {
-            const key = String(entry.psnTag).replace(/[.$#\[\]\/]/g, '_');
-            const db = psnRtdb || rtdb;
-            Promise.resolve(psnRtdb ? psnReady : null).then(() => {
-                if (token !== friendSyncToken) return;
-                PS_FIELDS.forEach(field => listen(db.ref(`/psn/gamertags/${key}/${field}`), v => {
-                    const c = cur(); if (!c) return;
-                    c._ps = Object.assign({}, c._ps, { [field]: v }); setPlays(c);
-                }));
-            });
-        }
-        if (entry.steamId) listen(rtdb.ref(`/platforms/steam_users/${entry.steamId}/profile`), v => { const c = cur(); if (!c) return; c._steam = v; setPlays(c); });
-    });
+    if (!window.WWNowPlaying) return;
+    const iv = setInterval(async () => {
+        if (token !== friendSyncToken) return clearInterval(iv);
+        if (document.hidden) return;
+        await Promise.all(toArr(appState.friendsProgress).filter(f => f && !f.hidden && f.nowWho).map(async f => { f.nowPlays = await window.WWNowPlaying.read(rtdb, f.nowWho).catch(() => f.nowPlays); }));
+        if (token === friendSyncToken) renderSquadRoster();
+    }, 60000);
+    friendSnapshotUnsubs.push(() => clearInterval(iv));
 }
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function friendBadge(f, extra, notDone) {

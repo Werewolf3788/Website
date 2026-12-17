@@ -322,7 +322,7 @@
     return h;
   };
 
-  // ---- what friends are playing right now (mobile games live, plus PlayStation / Steam when the site has it)
+  // ---- what friends are playing right now: every platform, read by assets/now-playing.js (shared with the home page, profiles and the game tracker)
   WW.loadFriendsNow = async function () {
     if (!WW.user || !WW.user.email) return [];
     var key = WW.emailKey(WW.user.email), out = [], now = WW.now();
@@ -331,36 +331,18 @@
       var fo = friends[fk] || {}, code = fo.friend_code || fk;
       var item = { code: code, name: fo.username || code, avatar: fo.avatar_url || '', plays: [] };
       try {
-        // 1) the friend's status, straight from their friend code
-        var pr = (await db.ref('mobilegames/rooms/presence/' + code).once('value')).val();
-        if (pr && pr.t && now - pr.t < 150000) item.plays.push({ kind: 'mobile', game: pr.game, title: pr.title, status: pr.status || '', room: pr.room || code, open: pr.open | 0, solo: !!pr.solo });
-      } catch (e) { console.warn('friend presence', e); }
-      try {
-        // 2) optional extras (avatar, privacy setting, PlayStation / Steam) when their profile can be found
-        var uk = await ownerKeyOfCode((await db.ref('accounts/friend_codes/' + code).once('value')).val(), code);
-        if (uk) {
-          var prof = (await db.ref('users/' + uk).once('value')).val() || {};
-          var scope = prof.tracking_scope || 'friends';
-          if (scope === 'private') { out.push({ code: code, name: item.name, avatar: item.avatar, plays: [], note: 'private' }); return; }
-          item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || fo.avatar_url || '';
-          var np = prof.now_playing;
-          if (!item.plays.length && np && np.t && now - np.t < 150000) item.plays.push({ kind: 'mobile', game: np.game, title: np.title, status: np.status || '', room: np.room, open: np.open | 0 });
-          var tag = prof.psn_username || fo.psn_username;
-          if (tag) {
-            // PlayStation presence lives in the playstation-stats database, not the site's own one.
-            var ps = null, psTags = [tag]; if (String(tag).toLowerCase() !== tag) psTags.push(String(tag).toLowerCase());
-            for (var pi = 0; pi < psTags.length && !ps; pi++) { try { var pr2 = await fetch('https://playstation-stats-default-rtdb.firebaseio.com/psn/gamertags/' + encodeURIComponent(psTags[pi]) + '.json?t=' + Date.now()); if (pr2.ok) ps = await pr2.json(); } catch (e) {} }
-            if (ps && (ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|standby)$/i.test(String(ps.currentGame))) { var gs = String(ps.gameStatus || ps.currentGameActivity || '').trim(); item.plays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: gs && gs.toLowerCase() !== String(ps.currentGame).toLowerCase() ? gs : '' }); }
-          }
-          var xt = String(prof.xbox_gamertag || fo.xbox_gamertag || '').trim();
-          if (xt) { try { var xr = await fetch('https://playstation-stats-default-rtdb.firebaseio.com/xbox/gamertags/' + encodeURIComponent(xt) + '.json?t=' + Date.now()); var xd = xr.ok ? await xr.json() : null; if (xd && /online/i.test(xd.presenceState || '') && xd.presenceText && !/^(home|online)$/i.test(String(xd.presenceText).trim())) item.plays.push({ kind: 'console', platform: 'Xbox', title: String(xd.presenceText), status: '' }); } catch (e) {} }
-          var sid = String(prof.steam_id || '').trim();
-          if (sid) {
-            if (!/^7656119\d{10}$/.test(sid)) { var vn = (await db.ref('platforms/steam_vanity/' + sid.toLowerCase()).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; }
-            if (sid) { var sp = (await db.ref('platforms/steam_users/' + sid + '/profile').once('value')).val(); if (sp && sp.currentGame) item.plays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' }); }
-          }
-        }
-      } catch (e) { console.warn('friend extras', e); }
+        // privacy, name and avatar from their profile; every platform's status from the shared reader (assets/now-playing.js)
+        var uk = null, prof = {};
+        try { uk = await ownerKeyOfCode((await db.ref('accounts/friend_codes/' + code).once('value')).val(), code); if (uk) prof = (await db.ref('users/' + uk).once('value')).val() || {}; } catch (e) { console.warn('friend profile', e); }
+        if ((prof.tracking_scope || 'friends') === 'private') { out.push({ code: code, name: item.name, avatar: item.avatar, plays: [], note: 'private' }); return; }
+        if (uk) { item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || fo.avatar_url || ''; }
+        var plays = await window.WWNowPlaying.read(db, { code: code, psn: prof.psn_username || fo.psn_username, xbox: prof.xbox_gamertag || fo.xbox_gamertag, steam: prof.steam_id, nowPlaying: prof.now_playing });
+        item.plays = plays.map(function (p) {
+          if (p.src !== 'mobile') return { kind: 'console', platform: p.platform, title: p.title, status: p.status };
+          var m = p.mobile; return { kind: 'mobile', game: m.game, title: m.title, status: m.status || '', room: m.room || code, open: m.open | 0, solo: !!m.solo };
+        });
+        if (!item.avatar && plays.avatars[0]) item.avatar = plays.avatars[0];
+      } catch (e) { console.warn('friend now playing', e); }
       out.push(item);
     }));
     return out;

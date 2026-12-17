@@ -16,7 +16,7 @@ Source of truth is `games/mobile/js/common.js` (the `WW` object). Use its helper
 | `accounts/friend_codes/{CODE}` | Who owns the code. Newer records: the owner's `emailKey` as text. Older records: an object (look for `user_key`, `email_key`, `email`, `uid`...). Resolve either shape with `ownerKeyOfCode` in `common.js` or `WW.ownerKeyOfCode(code)` in `assets/ww-social.js`. Rules: anyone signed in can read; only the owner can write. |
 | `users/{emailKey}/friends/{CODE}` | Friends list, keyed by the friend's code: `{ friend_code, username, avatar_url, added_at, close_friend? }`. Added in `assets/ww-social.js` / `security/setting.html`. |
 | `accounts/friend_requests/{emailKey}/{CODE}` | Pending friend requests. |
-| `mobilegames/rooms/presence/{CODE}` | "Playing now" status friends see. Mirrored to `users/{emailKey}/now_playing` for older readers. |
+| `mobilegames/rooms/presence/{CODE}` | "Playing now" status friends see. Mirrored to `users/{emailKey}/now_playing` for older readers. Read it (and PlayStation/Xbox/Steam status) only through `assets/now-playing.js`. |
 | `mobilegames/rooms/{game}/{CODE}` | Live tables / rooms. The host's friend code is the room code. |
 | `mobilegames/leaders/{game}/{uid}` | Shared leaderboards (keyed by Firebase uid, not code). |
 | `mobilegames/saves/{uid}/{game}` | OLD save location. Read once as a fallback and moved to Firestore on the next save. Don't write here. |

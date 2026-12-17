@@ -1,0 +1,68 @@
+# File: .github/workflows/presence.yml
+# Keeps friends' "now playing" current for PlayStation, Xbox and Steam (mobile games are already live).
+# One long run re-runs the existing sync scripts every few minutes for ~5.5 hours, then starts the next run
+# itself, so it does not depend on GitHub's cron (which only fires a few times a day). The hourly cron is a backup.
+# Pages read the results through assets/now-playing.js.
+name: Presence Loop
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '5 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/presence.yml'
+
+permissions:
+  contents: read
+  actions: write   # to start the next loop run
+
+concurrency:
+  group: presence-loop
+  cancel-in-progress: false
+
+env:
+  STEAM_EVERY: 180   # seconds between Steam checks
+  XBOX_EVERY: 300    # OpenXBL free plan allows 150 calls an hour per key; one check is ~3 per account
+  PSN_EVERY: 300     # raise this if PlayStation starts refusing the accounts
+  LOOP_SECONDS: 19800
+
+jobs:
+  presence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Dependencies
+        run: npm install psn-api firebase-admin
+
+      - name: Poll every platform
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          PSN_NPSSO_WEREWOLF: ${{ secrets.PSN_NPSSO_WEREWOLF }}
+          PSN_NPSSO_RAY: ${{ secrets.PSN_NPSSO_RAY }}
+          PSN_NPSSO_DARKWING: ${{ secrets.PSN_NPSSO_DARKWING }}
+          PSN_NPSSO_MARC: ${{ secrets.PSN_NPSSO_MARC }}
+          FIREBASE_SERVICE_RAY: ${{ secrets.FIREBASE_SERVICE_RAY }}
+          FIREBASE_AUTH_SECRET: ${{ secrets.FIREBASE_AUTH_SECRET }}
+          GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
+          PSN_RUN_MODE: scheduled
+        run: |
+          end=$((SECONDS + LOOP_SECONDS)); steam=-99999; xbox=-99999; psn=-99999
+          run() { echo "== $(date -u +%H:%M:%S) $1"; timeout 600 node "$1" > out.log 2>&1 || echo "   $1 failed"; grep -E "Done|Synced|SKIP|ONLINE|failed|error" out.log | tail -n 8; }
+          while [ $SECONDS -lt $end ]; do
+            if [ $((SECONDS - steam)) -ge $STEAM_EVERY ]; then steam=$SECONDS; run scripts/steam-sync.js; fi
+            if [ $((SECONDS - xbox)) -ge $XBOX_EVERY ]; then xbox=$SECONDS; run Xbox/xbox.js; fi
+            if [ $((SECONDS - psn)) -ge $PSN_EVERY ]; then psn=$SECONDS; run Playstation/psn.js; fi
+            sleep 20
+          done
+
+      - name: Start the next loop run
+        if: success() || failure()   # a cancelled run stays stopped
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/actions/workflows/presence.yml/dispatches -f ref=main
