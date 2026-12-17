@@ -79,6 +79,18 @@ async function sharedChatParticipants(channelId) {
     return s ? (s.participants || []).map((p) => String(p.broadcaster_id)).filter((id) => id !== String(channelId)) : [];
 }
 
+const EXT_MANAGER = "https://dashboard.twitch.tv/extensions";
+/** Link streamers open to install the extension: its page in the Twitch Creator Dashboard (id-version), or the
+ *  Extensions manager when Twitch can't be asked. */
+async function installUrl() {
+    try {
+        const k = await extKeys();
+        const r = await fetch(HELIX + "/extensions?extension_id=" + encodeURIComponent(k.clientId), { headers: { "Client-Id": k.clientId, Authorization: "Bearer " + await signEbs(k.ownerId) } });
+        const v = r.ok ? (((await r.json()).data || [])[0] || {}).version : null;
+        return v ? EXT_MANAGER + "/" + encodeURIComponent(k.clientId) + "-" + encodeURIComponent(v) : EXT_MANAGER;
+    } catch (e) { return EXT_MANAGER; }
+}
+
 function _reset() { keys = null; }
 
-module.exports = { extKeys, signEbs, verifyViewer, pushCard, saveCard, sharedChatParticipants, _reset };
+module.exports = { extKeys, signEbs, verifyViewer, pushCard, saveCard, sharedChatParticipants, installUrl, EXT_MANAGER, _reset };
