@@ -3,7 +3,9 @@
   "game": "PowerWash Simulator 2",
   "gameId": "powerwash2",
   "platforms": {
-    "playstation": {}
+    "playstation": {
+      "commId": "NPWR44566_00"
+    }
   },
   "overallProgress": 0,
   "metrics": [
@@ -693,363 +695,610 @@
   "trophies": [
     {
       "trophyId": 0,
-      "name": "Flush Surface",
-      "description": "Own the SwirlForce surface cleaner and all its attachments.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "own",
-      "tip": "Co-op: each player has to do this themselves."
+      "name": "The Complete Performance",
+      "description": "Obtain all trophies",
+      "rank": "PLATINUM",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/68c24bb8-d600-479a-8e3c-5d7620c611ec.png"
     },
     {
       "trophyId": 1,
-      "name": "Leading Light",
-      "description": "Own any Light Duty washer and all its attachments.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "own",
-      "tip": "Co-op: each player has to do this themselves."
+      "name": "All Moved In",
+      "description": "Complete the Removals Van job in Career Mode",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/c735814e-726c-440e-8805-345f840f143c.png",
+      "coop": "shared",
+      "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 2,
-      "name": "Happy Medium",
-      "description": "Own any Medium Duty washer and all its attachments.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "own",
-      "tip": "Co-op: each player has to do this themselves."
+      "name": "It All Comes Out in the Wash",
+      "description": "Complete all jobs in the Career Mode",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/09dc2635-e695-40f6-8c10-f62cf3c69787.png",
+      "coop": "shared",
+      "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 3,
-      "name": "Heavy Water",
-      "description": "Own any Heavy Duty washer and all its attachments.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Leading Light",
+      "description": "Own a light duty washer and all of its attachments at the same time",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/79688118-3e2b-41e8-8dfb-b416ab7067cd.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 4,
-      "name": "Consummate Professional",
-      "description": "Own any Professional Duty washer and all its attachments.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Happy Medium",
+      "description": "Own a medium duty washer and all of its attachments at the same time",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/63109961-0e18-4aa3-8311-c6d6d4fb8d93.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 5,
-      "name": "Maxed Out",
-      "description": "Own all washers and attachments at once.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Heavy Water",
+      "description": "Own a heavy duty washer and all of its attachments at the same time",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/4c54002b-20e7-4634-814e-9b6fe531d236.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 6,
-      "name": "Staying Adaptable",
-      "description": "Complete any job using only the Adaptable Nozzle.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Consummate Professional",
+      "description": "Own a professional duty washer and all of its attachments at the same time",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/9528b2ca-43ac-4d98-822a-834dcceccc3d.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 7,
-      "name": "Three-Pronged Approach",
-      "description": "Complete any job using only the Prime Vista Triple-Tip Nozzle.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Maxed Out",
+      "description": "Own all washers and attachments at the same time",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/b6e8eda9-df0d-41b6-88b7-cbb7e7060ec9.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 8,
-      "name": "Double Top",
-      "description": "Complete any job using only the UrbanX Double Turbo Nozzle.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Home Decor",
+      "description": "In the Home Base, clean and place a piece of furniture",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/c80dac18-6f97-45b1-b0af-0798a8db82c0.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 9,
-      "name": "Purr Bonding",
-      "description": "Pet all three cats in the Home Base.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Taking Note",
+      "description": "In the Home Base, examine an item on Harper's pinboard",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/4093da74-c79c-4793-a97f-7535f3bd90bd.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 10,
-      "name": "Gnome From Home",
-      "description": "Pick up the hidden Gnome in the Home Base.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Geo-Cashing",
+      "description": "In the Home Base, select a job using the Job Map",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/34c4adc6-90a1-4298-b63f-24cd43f4c1cb.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 11,
-      "name": "Taking Note",
-      "description": "Examine any note on the bulletin board.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Gnome from Home",
+      "description": "In the Home Base, find and pick up the hidden gnome",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/d9875680-245e-4108-8490-fb8319d6d8ae.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 12,
-      "name": "Geo-Cashing",
-      "description": "Select a job from the map in the office.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Purr Bonding",
+      "description": "In the Home Base, pet all three cats",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/074be2bb-5c4b-44e3-8e6c-b417f05101f2.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 13,
-      "name": "Home Decor",
-      "description": "Buy, clean and place a piece of furniture.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Dressed for Success",
+      "description": "Equip an item of clothing",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/25e3ba3e-f754-4884-872e-5e4f25cbcef0.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 14,
-      "name": "Dressed For Success",
-      "description": "Buy and equip any outfit cosmetic.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Radical Rebrand",
+      "description": "Apply a skin to your Van",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/7f534eb8-0b64-4d38-8d3a-a4ac6042b48f.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 15,
-      "name": "Radical Rebrand",
-      "description": "Buy and equip a van skin.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "own",
-      "tip": "Co-op: each player has to do this themselves."
+      "name": "Washing with Style",
+      "description": "Apply a skin to a Washer",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/cf4f2f0f-e501-4bef-ae67-b51483a6188e.png"
     },
     {
       "trophyId": 16,
-      "name": "Washing In Style",
-      "description": "Buy and equip a washer skin.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Spin Doctor",
+      "description": "In the Fun House job, clean a Rotating Floor Disc with the surface cleaner",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/f1cf1c91-8c48-47f3-b11b-280c8bb0c4f2.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 17,
-      "name": "All Moved In",
-      "description": "Complete the first Career job.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Message Received",
+      "description": "In the Car and Trailer job, clean the Satellite Dish first",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/30a8f4c0-0351-43e5-ab5b-c7177ca4661c.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 18,
-      "name": "Hit The Lights",
-      "description": "Campsite: clean all the lanterns (not the hanging one over the door) with the red small nozzle setting before anything else.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "shared",
-      "tip": "Co-op: pops for everyone in the session at the same time."
+      "name": "Flush Surface",
+      "description": "Own the surface cleaner and all of its attachments at the same time",
+      "rank": "GOLD",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/0879ad03-2dad-4f57-beeb-ddeb34ba5b96.png",
+      "coop": "own",
+      "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 19,
-      "name": "High Pressure",
-      "description": "Complete any task while abseiling.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Double Top",
+      "description": "Complete any job using only the UrbanX Double Turbo Nozzle",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/b2873cf7-11b6-4975-b2f6-b15c1d625051.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 20,
-      "name": "Doggy Bath",
-      "description": "Have soap on every cleanable part of the Dog Car at once.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Hatching a Plan",
+      "description": "In the Bandstand job, clean the Hatch last",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/402cfaca-6289-4bd7-958a-333a17e610eb.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 21,
-      "name": "Tea Time",
-      "description": "Teapot Tea Room: place a Gnome in each of the six seats.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Flying Start",
+      "description": "In the Rock Climbing Park job, clean the Pterodactyl first",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/340ba77f-ac20-4221-bf0d-dedbbfc23dd1.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 22,
-      "name": "Rise And Shine",
-      "description": "Place a Gnome on the Scissor Lift and raise it fully.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "maybe",
-      "tip": "Co-op: not confirmed whether it pops for everyone; do it yourself to be safe."
+      "name": "Doggy Bath",
+      "description": "In the Dog Car job, have soap on every wash task at the same time",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/7fa722fb-8681-45c6-9b81-06a60d1c51b8.png",
+      "coop": "shared",
+      "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 23,
-      "name": "Where's Woolly?",
-      "description": "Shooting Gallery: clean the Bigfoot Target first.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Make it all Shine",
+      "description": "In the Roller Disco job, clean the Disco Ball first",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/4d9d40d5-1caa-485e-aa0f-a1f18b893291.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 24,
-      "name": "Drop The Ball",
-      "description": "Gas Station: roll the soccer ball down the playground slide.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "maybe",
-      "tip": "Co-op: not confirmed whether it pops for everyone; do it yourself to be safe."
+      "name": "Staying Adaptable",
+      "description": "Complete any job using only the Adaptable Nozzle",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/219aed37-514e-4ee6-885a-eb816aa46f22.png",
+      "coop": "own",
+      "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 25,
-      "name": "Hatching A Plan",
-      "description": "Bandstand: clean the hatch last.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Cosmic Ordering",
+      "description": "In the Solar System job, clean the Sun, then all of the planets in order from the Sun",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/6ce00f81-a002-4da7-957c-8eed606e8130.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 26,
-      "name": "Floor Is Lava",
-      "description": "Stone Circle: stand on all six pillars without touching the floor between them.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "own",
-      "tip": "Co-op: each player has to do this themselves."
+      "name": "Wise Decision",
+      "description": "In the Shopping Mall job, clean the Owl first",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/af46ebdb-b312-42b2-b6f4-34a73fba4391.png",
+      "coop": "shared",
+      "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 27,
-      "name": "Flying Start",
-      "description": "Rock Climbing Park: clean the Pterodactyl first (not its perch).",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Squeaky Clean",
+      "description": "In the Town Floats job, clean the Mouse last",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/7efce40a-9b9a-461f-8f70-224e35ee7099.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 28,
-      "name": "Make It All Shine",
-      "description": "Roller Disco: clean the Disco Ball first.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "shared",
-      "tip": "Co-op: pops for everyone in the session at the same time."
+      "name": "Three-Pronged Approach",
+      "description": "Complete any job using only the Prime Vista Triple-Tip nozzle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/4e25d925-b0d7-45a8-a0b5-a2ba0d49b165.png",
+      "coop": "own",
+      "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 29,
-      "name": "Deep Lore",
-      "description": "Enter the hidden room in the Temple Interior.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Floor is Lava",
+      "description": "In the Stone Circle job, stand on all of the Pillars without touching the floor",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/1a4ba27d-01a9-4eab-bb50-d46a380b3afc.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 30,
-      "name": "Message Received",
-      "description": "Car and Trailer: clean the Satellite Dish first.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "shared",
-      "tip": "Co-op: pops for everyone in the session at the same time."
-    },
-    {
-      "trophyId": 31,
-      "name": "Door To Door",
-      "description": "Motel: clean all six doors, including numbers and handles, first.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "shared",
-      "tip": "Co-op: pops for everyone in the session at the same time."
-    },
-    {
-      "trophyId": 32,
-      "name": "Front Row Seats",
-      "description": "Theater: clean the front row of seats first.",
-      "rank": "TROPHY",
-      "unverified": true,
-      "coop": "shared",
-      "tip": "Co-op: pops for everyone in the session at the same time."
-    },
-    {
-      "trophyId": 33,
-      "name": "Ticket To Ride",
-      "description": "Ride the Mini Roller Coaster from start to finish.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "High Pressure",
+      "description": "Complete a wash task while abseiling",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/6e49ba77-d236-4928-a6b5-1b0cb475949c.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
+      "trophyId": 31,
+      "name": "Deep Lore",
+      "description": "In the Temple Interior job, descend the stairs",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/8dd82c49-c266-45d9-83c0-0cf7442ff8dc.png",
+      "coop": "own",
+      "tip": "Co-op: each player has to do this themselves."
+    },
+    {
+      "trophyId": 32,
+      "name": "Drop the Ball",
+      "description": "In the Gas Station job, roll the ball down the Playground Slide",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/a3689566-8ce9-442a-951c-8f220b622697.png",
+      "coop": "maybe",
+      "tip": "Co-op: not confirmed whether it pops for everyone; do it yourself to be safe."
+    },
+    {
+      "trophyId": 33,
+      "name": "Tea Time",
+      "description": "In the Teapot Tea Room job, place a gnome on each seat",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/113d889a-9b78-46aa-8bf4-f28ae6b9e8a6.png",
+      "coop": "shared",
+      "tip": "Co-op: pops for everyone in the session at the same time."
+    },
+    {
       "trophyId": 34,
-      "name": "Cosmic Ordering",
-      "description": "Solar System Exhibit: clean the Sun, then the planets in order.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Where's Woolly?",
+      "description": "In the Shooting Gallery job, complete the Bigfoot Target first",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/fbb65e94-db51-406f-9180-c20b04cceb6b.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 35,
-      "name": "Spin Doctor",
-      "description": "Fun House: clean any Rotating Floor Disc with the SwirlForce.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Ticket to Ride",
+      "description": "In the Mini Roller Coaster job, ride the Roller Coaster for a full loop",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/33c2d9f9-d2af-4c45-8196-c0873889cdc4.png",
       "coop": "own",
       "tip": "Co-op: each player has to do this themselves."
     },
     {
       "trophyId": 36,
       "name": "Glissando!",
-      "description": "Fun House: hit all the piano keys in order from left to right.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "description": "In the Fun House job, hit all the Giant Piano keys in order from low to high",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/1b9bbbc8-2403-4cf3-839b-b81a912028ae.png",
       "coop": "maybe",
       "tip": "Co-op: not confirmed whether it pops for everyone; do it yourself to be safe."
     },
     {
       "trophyId": 37,
-      "name": "Wise Decision",
-      "description": "Shopping Mall: clean the Owl Statue first.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Door to Door",
+      "description": "In the Motel job, clean all the room Doors, Door Handles and Door Numbers first",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/befb7404-1f72-4bd0-b214-3c0eb84a62ca.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 38,
-      "name": "Squeaky Clean",
-      "description": "Town Floats: clean the Country Mouse last.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Front Row Seats",
+      "description": "In the Theater job, clean the entire Front Seating Row first",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/46765966-0644-4abd-ae6e-f2a4a2834485.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
     },
     {
       "trophyId": 39,
-      "name": "It All Comes Out In The Wash",
-      "description": "Complete every job in Career Mode.",
-      "rank": "TROPHY",
-      "unverified": true,
+      "name": "Hit the Lights",
+      "description": "In the Campsite job, clean the Lanterns first using only the red nozzle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/98f50e24-afc2-4fe0-841a-cbf4936b13c8.png",
       "coop": "shared",
       "tip": "Co-op: pops for everyone in the session at the same time."
+    },
+    {
+      "trophyId": 40,
+      "name": "Rise and Shine",
+      "description": "In any job, fully extend the Scissor Lift with a gnome on it",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/3f727b38-13b6-4c9b-825b-e4ee532eb585.png",
+      "coop": "maybe",
+      "tip": "Co-op: not confirmed whether it pops for everyone; do it yourself to be safe."
+    },
+    {
+      "trophyId": 41,
+      "name": "Homies Help Homies",
+      "description": "Complete the Living Room job",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/4f67bf77-340a-4a9c-9d5f-2a83c987bbc6.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 42,
+      "name": "Give Me a Hug, Hero",
+      "description": "Complete the Pizza Sassy’s job",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/05bf229d-cb8a-46a4-83ef-319446f88c3a.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 43,
+      "name": "King of Cool",
+      "description": "Complete the Ice King’s Castle job",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/b07aff8f-6995-4da2-b4fc-83bea3cd08a6.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 44,
+      "name": "Mmm… Acceptable!!!",
+      "description": "Complete the Candy Vehicles job",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/e2ecd1c5-6947-4b49-a1ba-1b358e7e6a87.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 45,
+      "name": "Party God!",
+      "description": "Complete the Tree House job",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/80befe39-1c8e-48f3-ab1c-2e15ad2d9ff7.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 46,
+      "name": "Who Wants to Play Videogames?",
+      "description": "Pet BMO in the Living Room job",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/1a92d75e-5b88-4ba2-9d8a-aaff37f2e084.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 47,
+      "name": "Door Lord",
+      "description": "In the Pizza Sassy’s job, clean all three doors first",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/5824a12b-1a46-422b-8454-2b7b80db96e8.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 48,
+      "name": "Oh My Glob!",
+      "description": "In the Ice King’s Castle job, clean the Handbag last with the Cage Door closed",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/006375d4-d3cd-4542-9658-5f7885f2296b.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 49,
+      "name": "ONLY ONE!!!",
+      "description": "Complete the Candy Vehicles job using only the Adaptable Nozzle",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/bc4bac33-2ccc-4921-866a-60dcede99e7c.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 50,
+      "name": "The Limit",
+      "description": "In the Tree House job, reach max height on the Jake Scissor Lift",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/b2a4bc46-fd18-46a2-8e8e-d376a5c7cfa9.png",
+      "dlcGroup": "PowerWash Simulator 2 - Adventure Time Pack"
+    },
+    {
+      "trophyId": 51,
+      "name": "What a Desolate Place This Is",
+      "description": "Complete the Lars Homestead Job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/10004735-4ffb-421e-ae9c-21d16b490ce8.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 52,
+      "name": "Sorry About the Mess",
+      "description": "Complete the Mos Eisley Cantina job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/d12e559e-84c6-4471-8958-f6af3be11487.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 53,
+      "name": "Woah, That Got Him!",
+      "description": "Complete the AT-AT job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/ca4fb22a-d934-4418-8520-4a33faafb698.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 54,
+      "name": "We Don’t Need That Scum",
+      "description": "Complete the Super Star Destroyer Bridge job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/c13779c3-b61e-4e6e-931c-35f4eca8aa5f.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 55,
+      "name": "Red Leader Standing By",
+      "description": "Complete the X-wing Fighter job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/98e0e494-b47f-46ac-8a1e-1d9e42aa3640.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 56,
+      "name": "The Force Will Be With You, Always",
+      "description": "Complete the Millennium Falcon job.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/e52304e0-2231-418e-ad98-63eb1f661358.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 57,
+      "name": "Great Shot Kid, That Was One in a Million!",
+      "description": "In the Lars Homestead job, spray Luke’s T-16 Skyhopper while standing on the EG-6 Power Droid.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/5b0a824f-5641-47ab-aa75-a6bb7ad7656b.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 58,
+      "name": "I Find Your Lack of Soap Disturbing",
+      "description": "Complete the AT-AT job without using any soap.",
+      "rank": "SILVER",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/b57e52ee-d019-44ea-b579-dbd3af6f13ab.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 59,
+      "name": "There is a Great Disturbance in the Force",
+      "description": "Block the MSE-6 Repair Droid from performing its patrol.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/fa55a3ee-769e-4c42-a5c3-0235ab90f4ad.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 60,
+      "name": "She's Got it Where it Counts, Kid",
+      "description": "In the Millennium Falcon job, find and clean the hidden blaster cannon.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/0057e603-50f5-49d4-b131-a7de3e2b2fd5.png",
+      "dlcGroup": "PowerWash Simulator 2 - STAR WARS Pack"
+    },
+    {
+      "trophyId": 61,
+      "name": "Country Camper",
+      "description": "Complete the Dream Camper job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/d8b2e0e2-3297-464c-9c23-d943b9ceb2aa.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 62,
+      "name": "Sparkle Beach",
+      "description": "Complete the Beach Party Job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/02fbac47-cfd8-4467-ae5b-407d4d463464.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 63,
+      "name": "Stylin' Pup",
+      "description": "Complete the Pet Park Job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/ad639994-a332-43b5-83ea-bf5177a2f2d3.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 64,
+      "name": "Space Pioneer",
+      "description": "Complete the Runway job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/e83e5952-da20-4f3e-afdb-4d8ee9c6b168.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 65,
+      "name": "Life in the DreamHouse",
+      "description": "Complete the DreamHouse job.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/ba9a1fb0-b458-4f20-ba97-c8cfc90823bb.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 66,
+      "name": "Trailblazer",
+      "description": "In the Dream Camper job, wash the fire pit last.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/eb0bd0cf-f7c9-430d-8c52-67d77956594a.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 67,
+      "name": "Barbie Loves the Ocean",
+      "description": "In the Beach Party job, help all the fish reach the ocean.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/819223ce-72a9-4c70-85b8-92102d99e6b5.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 68,
+      "name": "Stacie to the Rescue",
+      "description": "In the Pet Park job, wash all the dogs first.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/d938dce8-eb13-4216-862d-835556185e02.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 69,
+      "name": "Above and Beyond",
+      "description": "On the Runway job, stand on the wing tip in its raised position.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/235c783f-0e28-4a1b-850b-f9bb88f8bf7f.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
+    },
+    {
+      "trophyId": 70,
+      "name": "DreamHouse Adventures",
+      "description": "In the DreamHouse job, ride the lift all the way from the bottom to the top.",
+      "rank": "BRONZE",
+      "icon": "https://psnobj.prod.dl.playstation.net/psnobj/NPWR44566_00/df0e4495-fe25-43d1-aabb-5a1206d9e818.png",
+      "dlcGroup": "PowerWash Simulator 2 - Barbie™ Pack"
     }
-  ]
+  ],
+  "commId": "NPWR44566_00",
+  "collectibles_total": 40
 }
