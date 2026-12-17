@@ -87,6 +87,7 @@ jobs:
               "farcrynewdawn",         # Far Cry New Dawn
               "wildlands",             # Tom Clancy's Ghost Recon Wildlands
               "fs25",                  # Farming Simulator 25
+              "powerwash2",            # PowerWash Simulator 2
           }
 
           target_dir = "public/games"
