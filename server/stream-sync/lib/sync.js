@@ -58,7 +58,9 @@ async function youtubeTitle(key, sec, title) {
     const r = await fetch(sec.youtube_hook_url, {
         method: "POST", redirect: "follow",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "youtube_title", secret: sec.youtube_hook_secret, title })
+        /* video_id: the live video the chat reader found, so the hook renames that exact video
+         * instead of relying on its own broadcast search (which found nothing on some streams). */
+        body: JSON.stringify({ type: "youtube_title", secret: sec.youtube_hook_secret, title, video_id: (chat.youtubeVideoId && chat.youtubeVideoId(key)) || undefined })
     });
     return (await r.text()).slice(0, 120);
 }
@@ -209,7 +211,7 @@ async function runUser({ key, cfg, user }) {
         try {
             const kp = {};
             const kTitle = B.buildTitle({ status: me.status, game: me.title, mentions, max: B.KICK_TITLE_MAX, ...fmt });
-            if (kTitle !== m.kickTitle) kp.stream_title = kTitle;
+            if (kTitle && kTitle !== m.kickTitle) kp.stream_title = kTitle;   // never blank the Kick title
             const kc = await kickCategory(key, me.title, overrides);
             if (kc && kc.id !== m.kickCat) kp.category_id = Number(kc.id);
             if (Object.keys(kp).length) { await kick.updateChannel(key, kp); m.kickTitle = kTitle; if (kc) m.kickCat = kc.id; out.kick = "updated"; }

@@ -246,14 +246,14 @@ function wakeStreamSync() {
   }
 }
 
-// Called by ww-stream-sync: {"type":"youtube_title","secret":"...","title":"..."}
+// Called by ww-stream-sync: {"type":"youtube_title","secret":"...","title":"...","video_id":"..."}
 function doPost(e) {
   const out = function (s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); };
   let data;
   try { data = JSON.parse((e && e.postData && e.postData.contents) || "{}"); } catch (err) { return out("bad json"); }
   const secret = PropertiesService.getScriptProperties().getProperty("STREAM_HOOK_SECRET");
   if (!secret || data.secret !== secret) return out("denied");
-  if (data.type === "youtube_title") return out(setYouTubeTitle_(String(data.title || "")));
+  if (data.type === "youtube_title") return out(setYouTubeTitle_(String(data.title || ""), String(data.video_id || "")));
   if (data.type === "youtube_chat") return out(postYouTubeChat_(String(data.text || "")));
   return out("unknown type");
 }
@@ -262,15 +262,28 @@ function doGet() {
   return ContentService.createTextOutput("StreamHook running").setMimeType(ContentService.MimeType.TEXT);
 }
 
-function setYouTubeTitle_(title) {
-  title = title.trim().substring(0, 100);
+// The live broadcast on this Google account's channel. "active" alone missed some
+// streams started from streaming software, so all of mine are checked too.
+function liveBroadcast_() {
+  const active = YouTube.LiveBroadcasts.list("id,snippet,status", { broadcastStatus: "active", broadcastType: "all", maxResults: 5 });
+  if (active && active.items && active.items.length) return active.items[0];
+  const mine = YouTube.LiveBroadcasts.list("id,snippet,status", { mine: true, broadcastType: "all", maxResults: 25 });
+  const live = ((mine && mine.items) || []).filter(function (b) { return b.status && /^(live|liveStarting|testing)$/.test(b.status.lifeCycleStatus); });
+  return live[0] || null;
+}
+
+// videoId comes from ww-stream-sync (the live video its chat reader found); without it the broadcast is looked up here.
+function setYouTubeTitle_(title, videoId) {
+  title = title.replace(/[<>]/g, "").trim().substring(0, 100);   // YouTube refuses < and > in titles
   if (!title) return "empty title";
   try {
-    const list = YouTube.LiveBroadcasts.list("id,snippet", { broadcastStatus: "active", broadcastType: "all", maxResults: 5 });
-    const items = (list && list.items) || [];
-    if (!items.length) return "no active YouTube broadcast";
-    const vids = YouTube.Videos.list("id,snippet", { id: items[0].id });
-    if (!vids.items || !vids.items.length) return "broadcast video not found";
+    if (!videoId) {
+      const b = liveBroadcast_();
+      if (!b) return "no live YouTube broadcast on " + channelName_() + " (is this script on the Google account that owns the channel?)";
+      videoId = b.id;
+    }
+    const vids = YouTube.Videos.list("id,snippet", { id: videoId });
+    if (!vids.items || !vids.items.length) return "video " + videoId + " not found";
     const v = vids.items[0];
     if (v.snippet.title === title) return "ok same";
     v.snippet.title = title;
@@ -278,8 +291,13 @@ function setYouTubeTitle_(title) {
     return "ok updated";
   } catch (err) {
     Logger.log("YouTube title error: " + err);
-    return "error: " + err;
+    return "error: " + err + (/forbidden|permission|403/i.test(String(err)) ? " - this script's Google account (" + channelName_() + ") can't edit that video; deploy it from the account that owns the channel" : "");
   }
+}
+
+function channelName_() {
+  try { const c = YouTube.Channels.list("snippet", { mine: true }); return c.items && c.items.length ? c.items[0].snippet.title : "no channel"; }
+  catch (err) { return "unknown channel"; }
 }
 
 // Called by ww-stream-sync: {"type":"youtube_chat","secret":"...","text":"..."}
@@ -288,10 +306,9 @@ function postYouTubeChat_(text) {
   text = String(text || "").trim().substring(0, 200);
   if (!text) return "empty message";
   try {
-    const list = YouTube.LiveBroadcasts.list("id,snippet", { broadcastStatus: "active", broadcastType: "all", maxResults: 5 });
-    const items = (list && list.items) || [];
-    if (!items.length) return "no active YouTube broadcast";
-    const chatId = items[0].snippet && items[0].snippet.liveChatId;
+    const b = liveBroadcast_();
+    if (!b) return "no live YouTube broadcast on " + channelName_();
+    const chatId = b.snippet && b.snippet.liveChatId;
     if (!chatId) return "no live chat on the broadcast";
     YouTube.LiveChatMessages.insert({
       snippet: { liveChatId: chatId, type: "textMessageEvent", textMessageDetails: { messageText: text } }
@@ -325,7 +342,8 @@ function setupStreamHook() {
 
 // Optional: run by hand while live to test the YouTube side.
 function testYouTubeTitle() {
-  Logger.log(setYouTubeTitle_("Test title from StreamHook"));
+  Logger.log("Script channel: " + channelName_());
+  Logger.log(setYouTubeTitle_("Test title from StreamHook", ""));
 }
 
 // Optional: run by hand while live to check the chat announcement.

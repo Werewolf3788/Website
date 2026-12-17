@@ -73,6 +73,8 @@ Firebase keys can't contain `.` `#` `$` `[` `]` `/` - leave those characters out
 | `discord_webhook` | each streamer (optional) | paste a Discord channel webhook URL |
 | `youtube_hook_url`, `youtube_hook_secret` | each streamer (optional) | printed by `setupStreamHook()` in StreamHook.gs; paste them into the setup page's owner box (or straight into Firebase) |
 
+The service sends the hook the live video ID that the YouTube chat reader found on your channel page, so the hook renames that exact video. Without one, the hook looks for the live broadcast on its own Google account. That account must own the YouTube channel. If the title still doesn't change, check the `youtube` line under Last pass on the setup page while you're live. It names the channel the script sees and the reason. After changing StreamHook.gs, deploy it again as a new version.
+
 The same hook also posts the title announcement into the YouTube live chat (`youtube_chat`). That needs the current StreamHook.gs (the one with `postYouTubeChat_`) redeployed as a new version, and the script's permissions approved again (`YouTube.LiveChatMessages.insert` needs `youtube.force-ssl`). Kick chat posting needs the `chat:write` permission, so a Kick account connected before that was added has to be reconnected on the setup page once.
 
 ## Render
