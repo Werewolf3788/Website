@@ -9,6 +9,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '*/23 * * * *'
+  # GitHub's own cron here fires only a few times a day, so friends' "now playing" went hours stale.
+  # Also run right after every PSN sync (StreamHook timer + pushes), and from StreamHook's own timer (workflow_dispatch).
+  workflow_run:
+    workflows: ['PSN Sync and Deploy']
+    types: [completed]
   push:
     branches: [main]
     paths:
