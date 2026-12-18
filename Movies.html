@@ -830,7 +830,7 @@ function applyCsv(text, fromNetwork) {
   lastSig = sig;
   catalog = built.list; stats = built.stats; byKey = new Map(catalog.map(m => [m.key, m]));
   if (fromNetwork) writeCachedCsv(text);
-  render(); injectListSchema(); localAlertCheck();
+  render(); injectListSchema(); localAlertCheck(); fillStudios();
   return true;
 }
 function setSync(cls, text) { const s = $('#sync'); s.className = cls; $('#sync-text').textContent = text; }
@@ -1025,7 +1025,34 @@ const HOLIDAYS = [
 let STUDIOS = {};
 const PARAMOUNT = /paramount|nickelodeon|mtv (films|entertainment|productions)|cbs (films|studios|productions|television)|republic pictures|showtime|bet films|desilu|comedy central|pluto tv/i;
 const addStudios = m => { m.studios = STUDIOS[m.id] || []; m.isParamount = m.studios.some(s => PARAMOUNT.test(s)); m.search = m.search.replace(/ \|studios\|.*$/, '') + ' |studios| ' + m.studios.join(' ').toLowerCase() + (m.isParamount ? ' paramount' : ''); };
-fetch('data/movie-studios.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(d => { STUDIOS = d || {}; if (catalog.length) { catalog.forEach(addStudios); render(); } }).catch(() => {});
+// 1) data/movie-studios.json (Movie studios workflow)  2) titles it doesn't have yet: Wikidata, no key needed, cached a day per browser
+const STUDIO_LS = 'ww_movie_studios_v1';
+let studioPending = true;
+const studiosReady = fetch('data/movie-studios.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(d => {
+  let c = {}; try { c = JSON.parse(localStorage.getItem(STUDIO_LS) || '{}'); } catch (e) {}
+  STUDIOS = Object.assign(Date.now() - (c.at || 0) < 864e5 ? c.ids || {} : {}, d || {});
+});
+let studioRun = null;
+function fillStudios() {
+  if (studioRun) return studioRun;
+  let changed = studioPending;
+  studioRun = studiosReady.then(async () => {
+    const todo = [...new Set(catalog.map(m => m.id).filter(id => /^tt\d+$/.test(id) && !(id in STUDIOS)))];
+    for (let i = 0; i < todo.length; i += 250) {
+      const ids = todo.slice(i, i + 250);
+      const q = `SELECT ?imdb ?coLabel WHERE { VALUES ?imdb {${ids.map(x => '"' + x + '"').join(' ')}} ?f wdt:P345 ?imdb. {?f wdt:P272 ?co} UNION {?f wdt:P750 ?co} SERVICE wikibase:label { bd:serviceParam wikibase:language "en". } }`;
+      try {
+        const r = await fetch('https://query.wikidata.org/sparql', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/sparql-results+json' }, body: 'query=' + encodeURIComponent(q) });
+        if (!r.ok) continue;
+        changed = true;
+        ids.forEach(x => { STUDIOS[x] = STUDIOS[x] || []; });
+        (await r.json()).results.bindings.forEach(b => { const a = STUDIOS[b.imdb.value]; if (!a.includes(b.coLabel.value)) a.push(b.coLabel.value); });
+      } catch (e) { /* offline: try again next load */ }
+    }
+    try { localStorage.setItem(STUDIO_LS, JSON.stringify({ at: Date.now(), ids: STUDIOS })); } catch (e) {}
+  }).finally(() => { studioPending = false; studioRun = null; if (changed && catalog.length) { catalog.forEach(addStudios); render(); } });
+  return studioRun;
+}
 const holidayNow = (d = new Date()) => HOLIDAYS.find(h => h.months.includes(d.getMonth() + 1));
 const isHolidayFilm = (h, m) => h.title.test(m.title) || h.title.test(m.collection) || h.text.test(m.description) || (h.genre ? m.genres.some(g => h.genre.test(g)) : false);
 function viewHome() {
@@ -1059,7 +1086,8 @@ function viewHome() {
   const hol = holidayNow();
   if (hol) { const hl = base.filter(m => isHolidayFilm(hol, m)); html += R(hol.label, pick(hl, true), null, { count: hl.length }); }
   const para = base.filter(m => m.isParamount);
-  html += R('Paramount', pick(para, true), qs({ view: 'search', q: 'paramount', sort: 'az' }), { count: para.length });
+  html += para.length ? R('Paramount', pick(para, true), qs({ view: 'search', q: 'paramount', sort: 'az' }), { count: para.length })
+    : `<section class="section" data-list="Paramount"><div class="row-head"><h2>Paramount</h2></div><p style="padding:0 var(--pad);color:var(--muted,#aaa)">${studioPending ? 'Finding your Paramount titles…' : 'No Paramount titles found in this store.'}</p></section>`;
   html += R('Picks from the library', pick(base, true), qs({ view: 'browse', sort: 'az' }), { count: base.length });
   if (!state.store) html += R('On Movies Anywhere', pick(base.filter(m => m.isMA), true), qs({ view: 'browse', store: 'moviesanywhere' }), { count: base.filter(m => m.isMA).length });
   html += R('Free with ads on YouTube', pick(base.filter(m => m.ytFree), true), qs({ view: 'browse', store: 'youtube' }));

@@ -4,6 +4,7 @@ Reads the same published sheet CSV as Movies.html, and looks up each title's pro
 companies on TMDb once (by IMDb, TMDb or TheTVDB id). Titles already in the file are skipped,
 so a run only calls TMDb for new titles. REFRESH=1 looks everything up again.
 
+Without a TMDb key it uses Wikidata instead (IMDb ids only, no key needed).
 Key: TMDB_API_KEY repo secret, else tmdb_api_key from the Key Vault (/user_secrets/<owner>).
 Either a v3 API key or a v4 read access token works. No key is stored in code.
 """
@@ -78,6 +79,19 @@ def studios(tid):
     return []
 
 
+def wikidata(ids):
+    """Production companies + distributors for IMDb ids, from Wikidata (same query Movies.html uses)."""
+    out = {i: set() for i in ids}
+    vals = " ".join(f'"{i}"' for i in ids)
+    q = f'SELECT ?imdb ?coLabel WHERE {{ VALUES ?imdb {{{vals}}} ?f wdt:P345 ?imdb. {{?f wdt:P272 ?co}} UNION {{?f wdt:P750 ?co}} SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}'
+    req = urllib.request.Request("https://query.wikidata.org/sparql", data=urllib.parse.urlencode({"query": q}).encode(),
+                                 headers={"Accept": "application/sparql-results+json", "User-Agent": "werewolf-cinema-studios/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        for b in json.loads(r.read().decode())["results"]["bindings"]:
+            out[b["imdb"]["value"]].add(b["coLabel"]["value"])
+    return {i: sorted(v) for i, v in out.items()}
+
+
 def main():
     global KEY
     page = (ROOT / "Movies.html").read_text(encoding="utf-8")
@@ -92,7 +106,11 @@ def main():
         return
     KEY = (os.environ.get("TMDB_API_KEY") or "").strip() or str(vault().get("tmdb_api_key") or "").strip()
     if not KEY:
-        sys.exit("No TMDb key: add a tmdb_api_key row to the Key Vault (or the TMDB_API_KEY repo secret).")
+        print("No TMDb key: using Wikidata for IMDb ids")
+        tt = [i for i in todo if re.fullmatch(r"tt\d+", i)]
+        for n in range(0, len(tt), 250):
+            data.update(wikidata(tt[n:n + 250]))
+        todo = []
     for n, i in enumerate(todo, 1):
         s = studios(i)
         if s is not None:
