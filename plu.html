@@ -201,7 +201,7 @@ body.hasplayer #sayhint{bottom:104px}
     <div class="sub"><button id="sType" aria-pressed="true">Name → type code</button><button id="sPick" aria-pressed="false">Code → pick name</button></div>
     <div class="card" id="card"></div>
     <div class="stats"><span>Streak <b id="sStreak">0</b></span><span>Right <b id="sRight">0</b></span><span>Missed <b id="sMiss">0</b></span></div>
-    <p class="foot">Ones you miss come back more often. Pick a section above to practice just that sheet.</p>
+    <p class="foot">Ones you miss come back more often. Tap ⭐ Sold more above to practice just the ones you ring most.</p>
   </section>
   <section id="game" hidden>
     <p class="boardmsg" id="gstat">Flip two cards — a code and the produce it belongs to.</p>
@@ -293,12 +293,13 @@ let G=null,gtick=null,gpeek=null;
 let R=null,RS={cust:0,items:0,right:0,tries:0,streak:0,best:0};
 let weak={};try{weak=JSON.parse(localStorage.getItem('pluWeak')||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem('pluWeak',JSON.stringify(weak))}catch(e){}};
-const chips=()=>{$('chips').innerHTML=['All',...S].map((n,k)=>`<button data-s="${k-1}" aria-pressed="${k===sec+1}">${esc(n)}</button>`).join('')};chips();
+const inSec=d=>sec===-1||(sec===-2?d.top:d.s===sec);
+const chips=()=>{if(sec===-2&&!D.some(d=>d.top))sec=-1;$('chips').innerHTML=`<button data-s="-1" aria-pressed="${sec===-1}">All</button>`+(D.some(d=>d.top)?`<button data-s="-2" aria-pressed="${sec===-2}">⭐ Sold more</button>`:'')+S.map((n,k)=>`<button data-s="${k}" aria-pressed="${k===sec}">${esc(n)}</button>`).join('')};chips();
 $('chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;sec=+b.dataset.s;for(const x of $('chips').children)x.setAttribute('aria-pressed',x===b);mode==='look'?draw():mode==='game'?newGame():mode==='reg'?newCustomer():next()};
 function draw(){
   if(allOn||playing)stopSound();
   const q=$('q').value.trim().toLowerCase();
-  const list=D.filter(d=>(sec<0||d.s===sec)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q)||Object.keys(d.L||{}).some(k=>String(d.L[k]).toLowerCase().includes(q)))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
+  const list=D.filter(d=>inSec(d)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q)||Object.keys(d.L||{}).some(k=>String(d.L[k]).toLowerCase().includes(q)))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
   shown=list;
   $('count').textContent=list.length+(list.length===1?' item':' items');
   $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div>${altName(d)}<div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
@@ -367,8 +368,8 @@ function setMode(m){if(allOn||playing)stopSound();if((mode==='find')!==(m==='fin
 $('mLook').onclick=()=>setMode('look');$('mFind').onclick=()=>setMode('find');$('mPrac').onclick=()=>setMode('prac');$('mGame').onclick=()=>setMode('game');$('mReg').onclick=()=>setMode('reg');
 function setSub(m){sub=m;$('sType').setAttribute('aria-pressed',m==='type');$('sPick').setAttribute('aria-pressed',m==='pick');next()}
 $('sType').onclick=()=>setSub('type');$('sPick').onclick=()=>setSub('pick');
-const pool=()=>D.filter(d=>d.c&&(sec<0||d.s===sec));
-function pick(){const p=pool();let tot=0;const w=p.map(d=>{const v=1+3*(weak[d.c+d.n]||0);tot+=v;return v});let r=Math.random()*tot;for(let k=0;k<p.length;k++){r-=w[k];if(r<=0&&p[k]!==cur)return p[k]}return p[0]}
+const pool=()=>D.filter(d=>d.c&&inSec(d));
+function pick(){const p=pool();let tot=0;const w=p.map(d=>{const v=(d.top?3:1)+3*(weak[d.c+d.n]||0);tot+=v;return v});let r=Math.random()*tot;for(let k=0;k<p.length;k++){r-=w[k];if(r<=0&&p[k]!==cur)return p[k]}return p[0]}
 const shuffle=a=>{for(let k=a.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[a[k],a[j]]=[a[j],a[k]]}return a};
 function next(){
   cur=pick();locked=false;const c=$('card');
