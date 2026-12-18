@@ -1,0 +1,44 @@
+# Studios for the Movies page -> data/movie-studios.json (Paramount row in Movies.html)
+# Daily: looks up production companies on TMDb for titles new to the sheet. Commits only when something changed.
+# Key: tmdb_api_key from the Key Vault (user_secrets), or the TMDB_API_KEY repo secret. No key is stored in code.
+name: Movie studios (TMDb)
+
+on:
+  schedule:
+    - cron: '23 9 * * *'
+  workflow_dispatch:
+    inputs:
+      refresh:
+        description: 'Look up every title again'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: movie-studios
+  cancel-in-progress: false
+
+jobs:
+  studios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install --quiet google-auth requests
+      - name: Look up studios
+        env:
+          GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+          REFRESH: ${{ github.event.inputs.refresh }}
+        run: python3 scripts/movie-studios.py
+      - name: Commit if anything changed
+        run: |
+          if git diff --quiet -- data/movie-studios.json && ! git ls-files --others --exclude-standard data | grep -q .; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add data/movie-studios.json
+          git commit -m "Movie studios: new titles from TMDb"
+          git pull --rebase --autostash
+          git push

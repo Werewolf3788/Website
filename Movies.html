@@ -800,6 +800,7 @@ function buildCatalog(csvText) {
   }
 
   const list = [...out.values()];
+  list.forEach(addStudios);
   const latest = Math.max(0, ...list.map(m => m.ts));
   list.forEach(m => { m.isNew = m.ts && latest - m.ts <= 14 * 86400000; });
   const sum = Object.values(storeCounts).reduce((a, b) => a + b, 0);
@@ -1020,6 +1021,11 @@ const HOLIDAYS = [
   { months: [10], label: 'Halloween movies', title: /halloween|hocus pocus|\bwitch|vampire|\bghost|zombie|\bhaunt|\bmonster|pumpkin|trick ?r treat|frankenstein|dracula|werewolf|wolfman|\bmummy\b|addams|beetlejuice|nightmare before/i, text: /halloween|haunted|vampire|werewolf|zombie|witch/i, genre: /horror|halloween/i },
   { months: [11], label: 'Thanksgiving movies', title: /thanksgiving|\bturkey\b|pilgrim|planes, trains/i, text: /thanksgiving/i }
 ];
+// Studios per sheet id, from data/movie-studios.json (Movie studios workflow, TMDb)
+let STUDIOS = {};
+const PARAMOUNT = /paramount|nickelodeon|mtv (films|entertainment|productions)|cbs (films|studios|productions|television)|republic pictures|showtime|bet films|desilu|comedy central|pluto tv/i;
+const addStudios = m => { m.studios = STUDIOS[m.id] || []; m.isParamount = m.studios.some(s => PARAMOUNT.test(s)); m.search = m.search.replace(/ \|studios\|.*$/, '') + ' |studios| ' + m.studios.join(' ').toLowerCase() + (m.isParamount ? ' paramount' : ''); };
+fetch('data/movie-studios.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).then(d => { STUDIOS = d || {}; if (catalog.length) { catalog.forEach(addStudios); render(); } }).catch(() => {});
 const holidayNow = (d = new Date()) => HOLIDAYS.find(h => h.months.includes(d.getMonth() + 1));
 const isHolidayFilm = (h, m) => h.title.test(m.title) || h.title.test(m.collection) || h.text.test(m.description) || (h.genre ? m.genres.some(g => h.genre.test(g)) : false);
 function viewHome() {
@@ -1052,6 +1058,8 @@ function viewHome() {
   html += R(st ? `Recently added on ${st}` : 'Recently added', pick(base.filter(m => !m.isToday)), qs({ view: 'browse', sort: 'added' }));
   const hol = holidayNow();
   if (hol) { const hl = base.filter(m => isHolidayFilm(hol, m)); html += R(hol.label, pick(hl, true), null, { count: hl.length }); }
+  const para = base.filter(m => m.isParamount);
+  html += R('Paramount', pick(para, true), qs({ view: 'search', q: 'paramount', sort: 'az' }), { count: para.length });
   html += R('Picks from the library', pick(base, true), qs({ view: 'browse', sort: 'az' }), { count: base.length });
   if (!state.store) html += R('On Movies Anywhere', pick(base.filter(m => m.isMA), true), qs({ view: 'browse', store: 'moviesanywhere' }), { count: base.filter(m => m.isMA).length });
   html += R('Free with ads on YouTube', pick(base.filter(m => m.ytFree), true), qs({ view: 'browse', store: 'youtube' }));

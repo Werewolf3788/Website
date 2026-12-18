@@ -16,7 +16,7 @@ on:
       - '.github/workflows/psn.yml'
       - '.github/workflows/sync-games-rtdb.yml'
   workflow_run:
-    workflows: ["Sync Game JSONs to Firebase RTDB"]
+    workflows: ["Sync Game JSONs to Firebase RTDB", "Movie studios (TMDb)"]
     types:
       - completed
   workflow_dispatch:
