@@ -707,10 +707,15 @@ function useRows(R){const h=R[0].map(x=>x.trim().toLowerCase());const col=k=>h.i
 function applyLive(R){if(!useRows(R))return false;if(sec>=S.length)sec=-1;chips();mode==='look'?draw():mode==='find'?0:mode==='game'?newGame():mode==='reg'?newCustomer():next();return true}
 window.pluItem=i=>D[i];window.pluHint=t=>hint(t);window.pluSpeak=(d,w,lang)=>say(d,w,null,lang);window.pluNameIn=(d,k)=>nameIn(d,k);window.pluLang=()=>spoken;window.pluSetLang=k=>setLang(k);window.pluStop=()=>stopSound();
 try{const c=localStorage.getItem('pluSheet');if(c)applyLive(JSON.parse(c))}catch(e){}
-fetch(SHEET,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);if(applyLive(R)){try{localStorage.setItem('pluSheet',JSON.stringify(R))}catch(e){}}}).catch(()=>{});
 try{const c=localStorage.getItem('pluGrid');if(c)useAny(JSON.parse(c))}catch(e){}
-const getTab=(u,key)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{const R=parseCSV(t);useAny(R);if(!A.length)return Promise.reject();try{localStorage.setItem(key,JSON.stringify(R))}catch(e){}});
-getTab(GRID,'pluGrid').catch(()=>getTab(AISLES,'pluAisles')).catch(()=>{});
+/* Stays current with no reload: re-reads the sheet every 30s (and when the tab comes back into view)
+   and redraws only if something changed. Waits while Play all is talking so it never cuts in. */
+const seen={};let first=true;
+const poll=(u,key,apply)=>fetch(u,{cache:'no-store'}).then(r=>r.ok?r.text():Promise.reject()).then(t=>{if(t===seen[key])return;const R=parseCSV(t);if(!apply(R))return;seen[key]=t;try{localStorage.setItem(key,JSON.stringify(R))}catch(e){}});
+const applyPlu=R=>{if(first){first=false;return applyLive(R)}if(allOn||playing||!useRows(R))return false;if(sec>=S.length)sec=-1;chips();if(mode==='look')draw();return true};
+const applyAisles=R=>{useAny(R);if(!A.length)return false;if(mode==='find'&&!allOn&&!playing)drawFind();return true};
+const tick=()=>{if(document.hidden)return;poll(SHEET,'pluSheet',applyPlu).catch(()=>{});poll(GRID,'pluGrid',applyAisles).catch(()=>poll(AISLES,'pluAisles',applyAisles)).catch(()=>{})};
+tick();setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
 // reopen the tab you were on before a refresh
 try{const m=localStorage.getItem('pluMode');if(['find','prac','game','reg'].includes(m))setMode(m)}catch(e){}
 }
