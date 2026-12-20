@@ -166,6 +166,13 @@ main{max-width:none;width:min(94vw,2400px)}
 .langchips button{flex:none;min-height:38px;padding:0 14px;border-radius:99px;border:1px solid #ffffff59;background:#ffffff14;color:#fff;font:600 15px Barlow;cursor:pointer;white-space:nowrap}
 .langchips button[aria-pressed=true]{background:#fff;color:var(--field);border-color:#fff;font-weight:700}
 .alt{font-size:15px;font-weight:600;color:var(--ink);margin-top:3px;line-height:1.25}
+/* v2.5.3 — big square photo on top, code/name/note/category underneath */
+#grid.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#grid .item{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;position:relative}
+#grid .item .pic{width:100%;height:auto;aspect-ratio:1}
+#grid .item .say{position:absolute;top:14px;right:14px;box-shadow:0 1px 6px #0004}
+#grid .item .cat{font-size:13px;margin-top:2px}
+#grid .item>div{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;text-align:center}#grid .item>div>*{margin:0}#grid .item .code{font-size:30px}
 .item{transition:border-color .15s,box-shadow .15s}
 .item:hover{border-color:color-mix(in srgb,var(--field) 45%,var(--line));box-shadow:0 4px 16px #00000012}
 .item.playing{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 28%,transparent)}
@@ -302,7 +309,7 @@ function draw(){
   const list=D.filter(d=>inSec(d)&&(!q||d.n.toLowerCase().includes(q)||d.c.startsWith(q)||d.t.toLowerCase().includes(q)||Object.keys(d.L||{}).some(k=>String(d.L[k]).toLowerCase().includes(q)))).sort((a,b)=>(b.top?1:0)-(a.top?1:0));
   shown=list;
   $('count').textContent=list.length+(list.length===1?' item':' items');
-  $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div>${altName(d)}<div class="note">${esc(d.t||S[d.s])}</div>${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
+  $('grid').innerHTML=list.length?list.map(d=>`<div class="item"><span class="pic">${img(d)}</span><div><span class="code notranslate${d.c?'':' none'}" translate="no">${d.c||'—'}</span><div class="name">${esc(d.n)}${d.top?'<span class="hot">Sold more</span>':''}</div>${altName(d)}${d.t?`<div class="note">${esc(d.t)}</div>`:''}${S[d.s]?`<div class="cat">${esc(S[d.s])}</div>`:''}${d.pr?`<div class="price">${esc(d.pr)}</div>`:''}</div>${sayBtn(d)}</div>`).join(''):'<p class="empty">Nothing matches that. Try part of the name, like "pom" or "mango".</p>';
 }
 $('q').oninput=()=>mode==='find'?drawFind():draw();
 /* Find an item: reads the "Aisles" tab of the same sheet. */
