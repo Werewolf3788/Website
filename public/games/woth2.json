@@ -161,6 +161,36 @@
       "area_sq_km": 100
     },
     {
+      "id": "sampurna_mountains",
+      "name": "Sampurna Mountains",
+      "region": "Central Asia",
+      "map_image_url": null,
+      "status": "announced",
+      "releaseDate": "2027-01-07",
+      "areas": [
+        "Pending release — sub-areas not announced yet"
+      ],
+      "species": [
+        "Wild yak",
+        "Himalayan ibex"
+      ],
+      "species_check": "Partial list from the official announcement: Wild yak and Himalayan ibex. Remaining species pending release.",
+      "area_sq_km": 144,
+      "note": "Announced DLC reserve, releasing January 7, 2027. High-altitude Central Asian mountain reserve with snowy peaks and steep cliffs (55 sq mi / 144 km²). Map image pending release.",
+      "description": "Upcoming high-altitude Central Asian mountain reserve with snowy peaks and steep cliffs. Quests, missions, trophies, collectibles, remaining species, and a reserve map image are pending release.",
+      "pending": {
+        "map_image": true,
+        "areas": true,
+        "species": true,
+        "quests": true,
+        "missions": true,
+        "trophies": true,
+        "collectibles": true,
+        "guides": true,
+        "note": "More species to be revealed. Sub-areas, quests/missions, trophies, collectibles, and guides stay pending until the DLC is out."
+      }
+    },
+    {
       "id": "hearth_and_hunt_estate",
       "name": "Hearth & Hunt Headquarters",
       "map_image_url": "/Images/woth2/maps/hearth_and_hunt_estate.jpg",
@@ -2509,7 +2539,7 @@
   "species_status": {
     "active_count": 28,
     "active_count_verified": true,
-    "note": "28 species (15 + 13), confirmed by the in-game encyclopedia and both wikis.",
+    "note": "28 species (15 + 13), confirmed by the in-game encyclopedia and both wikis. Sampurna Mountains (announced, January 7, 2027) has confirmed Wild yak and Himalayan ibex; remaining species pending release.",
     "upcoming_update_count": 2,
     "upcoming_verified": false,
     "total": 28,
@@ -3667,7 +3697,17 @@
       "'Qalakum Shore' fixed to 'Slalakum Shore'",
       "Two lifecycle files merged; conflicts kept side by side",
       "Aggression notes flagged: only Southern lion, Common hippopotamus and Cape buffalo charge in 1.0 (per both wikis)"
-    ]
+    ],
+    "sampurna_mountains": {
+      "status": "announced",
+      "releaseDate": "2027-01-07",
+      "sources": [
+        "https://ninerocksgames.com/posts/sampurna-mountains-announcement-trailer",
+        "https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729714",
+        "https://youtu.be/6mIs5NKUhlc"
+      ],
+      "note": "Official Nine Rocks Games post (December 16, 2026), Steam Community announcement (December 17, 2026), and THQ Nordic announcement trailer. Confirmed: Central Asia, 55 sq mi / 144 km², snowy peaks and steep cliffs, Wild yak and Himalayan ibex, release January 7, 2027, accompanied by the first batch of January fixes and improvements. Remaining species, sub-areas, quests/missions, trophies, collectibles, guides, and map image pending release."
+    }
   },
   "player_levels": {
     "xp_to_next_level": {
@@ -3900,11 +3940,12 @@
         "id": "maps",
         "title": "The maps",
         "verified": true,
-        "source": "Nine Rocks Games Kilimaya update post; Steam store page",
+        "source": "Nine Rocks Games Kilimaya update post; Steam store page; Nine Rocks Games Sampurna Mountains announcement",
         "bullets": [
           "New Laurentia (Canada): 100 km² (about 40 sq mi).",
           "Kilimaya Reserve (Africa): 100 km² (about 40 sq mi).",
           "Hearth & Hunt Headquarters: 16 km² (about 6 sq mi), the lodge hub.",
+          "Sampurna Mountains (Central Asia): 144 km² (55 sq mi), announced DLC releasing January 7, 2027. Confirmed species so far: Wild yak and Himalayan ibex.",
           "The first game's maps were 144 km² each."
         ]
       },
@@ -4062,6 +4103,17 @@
       "name": "Camper",
       "description": "You can now travel here directly. And reload your ammo!",
       "rank": "BRONZE"
+    }
+  ],
+  "dlc": [
+    {
+      "id": "central-asia",
+      "name": "Sampurna Mountains",
+      "releaseDate": "2027-01-07",
+      "status": "announced",
+      "note": "Announced DLC reserve in Central Asia, releasing January 7, 2027. High-altitude mountain reserve with snowy peaks and steep cliffs, 55 sq mi / 144 km². Confirmed species so far: Wild yak and Himalayan ibex; more species to be revealed. Remaining species, sub-areas, quests/missions, trophies, collectibles, and guides pending release. Accompanied by the first batch of January fixes and improvements. Sources: https://ninerocksgames.com/posts/sampurna-mountains-announcement-trailer and https://steamstore-a.akamaihd.net/news/externalpost/steam_community_announcements/1852363463729714",
+      "videoUrl": "https://youtu.be/6mIs5NKUhlc",
+      "image": "https://i.ytimg.com/vi/6mIs5NKUhlc/hqdefault.jpg"
     }
   ]
 }
