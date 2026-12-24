@@ -296,6 +296,7 @@ window.appState = {
         }
 
         await this.loadProgress();
+        surfacePcSettingsPanel();
         if (window.__gamesCatalog) renderGameDropdown(window.__gamesCatalog);
         if (this.currentUser) {
             this.syncFriendsProgress();
@@ -697,6 +698,15 @@ window.appState = {
             }
         }
 
+        if (payload.wildlandsLoadout && typeof payload.wildlandsLoadout === 'object') {
+            this.wildlandsLoadout = {
+                primary: payload.wildlandsLoadout.primary || '',
+                secondary: payload.wildlandsLoadout.secondary || '',
+                pistol: payload.wildlandsLoadout.pistol || ''
+            };
+            try { localStorage.setItem(myLoadoutStorageKey(), JSON.stringify(this.wildlandsLoadout)); } catch (e) {}
+        }
+
         this.applyStateToUI();
     }
 };
@@ -1045,6 +1055,9 @@ window.appState.applyStateToUI = function() {
     });
 
     updateWorldMap();
+    refreshGunUpgradeFinder();
+    refreshRecommendedLoadouts();
+    addWeaponUpgradeButtons();
     if (reconcileBonusLinks(this)) { clearTimeout(this._bonusSaveTimer); this._bonusSaveTimer = setTimeout(() => this.saveProgress(), 800); }
     applyTrophyCompletions(this);
 
@@ -2217,6 +2230,33 @@ function ensureUniversalStyles() {
         .item-code { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 6px; background: #0f172a; border: 1px solid #334155; color: #fbbf24; font: 800 .72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; vertical-align: middle; user-select: all; }
         .wm-view-btn { margin-top: 8px; min-height: 44px; padding: 8px 12px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #93c5fd; font-size: .78rem; font-weight: 800; cursor: pointer; }
         .wm-view-btn:hover { background: #1e293b; color: #fff; }
+        .gun-upgrade-btn { margin-top: 8px; margin-left: 6px; min-height: 44px; padding: 8px 12px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #fdba74; font-size: .78rem; font-weight: 800; cursor: pointer; }
+        .gun-upgrade-btn:hover { background: #1e293b; color: #fff; }
+        .guide-tool-note { color: #94a3b8; font-size: 0.8rem; margin: 0 0 10px; }
+        .guide-tool-count { font-weight: 800; color: #e2e8f0; font-size: 0.85rem; margin: 8px 0; }
+        .gun-finder-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+        .gun-finder-controls input, .gun-finder-controls select { flex: 1 1 220px; min-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
+        .gun-slot { margin: 10px 0 4px; font-weight: 800; color: #e2e8f0; font-size: 0.82rem; }
+        .gun-upgrade-row, .loadout-gun-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; width: 100%; text-align: left; background: #0f172a; border: 1px solid #334155; border-radius: 10px; padding: 8px 10px; margin: 0 0 6px; color: #e2e8f0; cursor: pointer; min-height: 44px; }
+        .gun-upgrade-row:hover, .loadout-gun-row:hover { border-color: var(--user-theme-accent, #ff5500); }
+        .gun-upgrade-row.is-got, .loadout-gun-row.is-got { border-color: rgba(34,197,94,0.45); }
+        .gun-upgrade-check { width: 1.2em; color: #86efac; font-weight: 900; }
+        .gun-upgrade-meta { color: #94a3b8; font-size: 0.72rem; }
+        .loadout-build { border: 1px solid #334155; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; }
+        .loadout-build h3 { margin: 0 0 4px; color: #fff; font-size: 0.95rem; }
+        .loadout-role { font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #94a3b8; margin: 8px 0 4px; }
+        .loadout-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+        .loadout-actions button { min-height: 36px; padding: 6px 10px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .pc-settings-list { margin: 0 0 10px; padding-left: 18px; color: #cbd5e1; font-size: 0.85rem; line-height: 1.5; }
+        .card-jump-flash { outline: 2px solid #fbbf24; box-shadow: 0 0 0 4px rgba(251,191,36,0.25); }
+        .my-loadout-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; margin: 8px 0 12px; }
+        .my-loadout-slot { background: #0f172a; border: 1px solid #334155; border-radius: 12px; padding: 10px; }
+        .my-loadout-slot label { display: block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; color: #94a3b8; margin-bottom: 6px; }
+        .my-loadout-slot input, .my-loadout-slot select { width: 100%; min-height: 44px; margin-bottom: 6px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 8px 10px; }
+        .my-loadout-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+        .my-loadout-tabs button { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
+        .my-loadout-tabs button.is-on { background: #2563eb; color: #fff; border-color: #2563eb; }
+        .fixed-attach-note { color: #fbbf24; font-size: 0.78rem; margin: 6px 0; }
         .wm-pop img.loc-photo { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin: 6px 0; display: block; }
         .collectible-filter-bar { position: sticky; top: calc(var(--ww-bar-h, 64px) + 62px); z-index: 490; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg-surface, #131d31); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
         .collectible-filter-bar select, .collectible-filter-bar .hide-done-btn { min-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
@@ -2276,8 +2316,10 @@ function ensureUniversalStyles() {
         .rc-hint { color: #64748b; font-weight: 400; font-size: 0.7rem; }
         .res-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
         .res-box { display: flex; flex-direction: column; gap: 5px; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(15,23,42,0.5); }
+        .res-box-weapon { grid-column: span 2; min-width: min(100%, 240px); }
         .res-name { font-size: 0.78rem; font-weight: 700; color: #fff; }
         .res-input { width: 100%; flex: 0 0 auto; height: auto; min-height: 0; padding: 8px 10px; font-size: 1.05rem; font-weight: 700; text-align: center; }   /* flex: 0 stops the search box's 260px flex size turning into a 260px-tall box inside these columns */
+        .res-box-weapon .res-input { text-align: left; font-size: 0.95rem; min-height: 44px; }
         .res-hint { font-size: 0.68rem; color: #94a3b8; line-height: 1.3; }
         .wallet-meter { font-size: 0.78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
         .wm-num { font-weight: 800; color: #fbbf24; }
@@ -2595,13 +2637,13 @@ function wmCenterOn(px, py, s) {
     wmState.s = s; wmState.x = wrap.clientWidth / 2 - px * s; wmState.y = wrap.clientHeight / 2 - py * s; wmApply();
 }
 // "📍 View on map" on an item: open the map, zoom in on that pin, select it and make it pulse.
-function wmFocus(g, id) {
+function wmFocus(g, id, opts) {
     const sec = document.getElementById('worldMapSection'), wrap = document.getElementById('wmWrap'); if (!sec || !wrap) return;
     sec.classList.remove('section-collapsed');
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (!pin) return;
     document.querySelectorAll('.wm-pin.focus').forEach(p => p.classList.remove('focus'));
     pin.classList.remove('miss'); void pin.offsetWidth; pin.classList.add('focus');
-    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!opts || opts.scroll !== false) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     requestAnimationFrame(() => {
         wmCenterOn(pin.offsetLeft, pin.offsetTop, Math.max(wmState.s, 6));
         wmState.sel = { g, id }; wmShowPop();
@@ -3892,7 +3934,20 @@ window.appState.applyLevelUps = function() {
 };
 window.appState.setWalletText = function(field, value) {
     if (!/^pf_[a-z0-9_]+$/.test(field)) return;
-    this.wallet[field] = String(value || '').trim().slice(0, 40);
+    const weaponField = /^pf_(favweapon2?|loadout_(primary|secondary|pistol))$/.test(field);
+    this.wallet[field] = String(value || '').trim().slice(0, weaponField ? 60 : 40);
+    if (weaponField && /^pf_loadout_/.test(field)) {
+        try {
+            const loadout = {
+                primary: this.wallet.pf_loadout_primary || '',
+                secondary: this.wallet.pf_loadout_secondary || '',
+                pistol: this.wallet.pf_loadout_pistol || ''
+            };
+            this.wildlandsLoadout = loadout;
+            localStorage.setItem(myLoadoutStorageKey(), JSON.stringify(loadout));
+        } catch (e) {}
+        if (typeof refreshGunUpgradeFinder === 'function') refreshGunUpgradeFinder();
+    }
     // Saves while typing (debounced) so nothing is lost if the page reloads mid-entry.
     clearTimeout(this._pfSaveTimer);
     this._pfSaveTimer = setTimeout(() => this.saveProgress(), 700);
@@ -4099,10 +4154,42 @@ function guidesHtml(data) {
     </section>`).join('');
 }
 
+function weaponDatalistOptions(data, slot) {
+    return listFinderGuns(data).filter(g => {
+        if (slot === 'pistol') return g.slot === 'pistol';
+        if (slot === 'long') return g.slot !== 'pistol';
+        return true;
+    }).map(g => `<option value="${escapeHtml(g.name)}"></option>`).join('');
+}
+
+function weaponDatalistsHtml(data) {
+    return `<datalist id="wlGunsAll">${weaponDatalistOptions(data, 'all')}</datalist>
+        <datalist id="wlGunsLong">${weaponDatalistOptions(data, 'long')}</datalist>
+        <datalist id="wlGunsPistol">${weaponDatalistOptions(data, 'pistol')}</datalist>`;
+}
+
+function profileFieldHtml(f, w, data) {
+    const weapon = /^(favweapon2?|loadout_(primary|secondary|pistol))$/.test(f.id);
+    const list = f.id === 'loadout_pistol' ? 'wlGunsPistol' : (f.id === 'loadout_primary' || f.id === 'loadout_secondary' ? 'wlGunsLong' : (weapon ? 'wlGunsAll' : ''));
+    const max = weapon ? 60 : 40;
+    return `<label class="res-box${weapon ? ' res-box-weapon' : ''}"><span class="res-name">${escapeHtml(f.emoji || '')} ${escapeHtml(f.name)}${f.unit ? ' <span style="color:#94a3b8">(' + escapeHtml(f.unit.trim()) + ')</span>' : ''}</span>
+                    <input class="uni-search-input res-input" data-pf="${escapeHtml(f.id)}" type="text" maxlength="${max}" ${list && data && data.gun_upgrade_finder ? `list="${list}"` : ''} placeholder="${escapeHtml(f.hint || '')}" value="${escapeHtml(w['pf_' + f.id] || '')}" oninput="appState.setWalletText('pf_${escapeHtml(f.id)}', this.value)"></label>`;
+}
+
 function profilePanelHtml(data) {
     const pp = data && data.player_profile; if (!pp) return '';
     const w = (appState.wallet) || {};
     const groups = toArr(pp.groups).filter(g => g && toArr(g.fields).length);
+    if (data && data.gun_upgrade_finder && !groups.some(g => g && g.name === 'Loadout')) {
+        groups.push({
+            name: 'Loadout',
+            fields: [
+                { id: 'loadout_primary', name: 'Primary weapon', emoji: '🎯', hint: 'Type ACR, HTI, M4…' },
+                { id: 'loadout_secondary', name: 'Secondary weapon', emoji: '🎯', hint: 'Type SR25, Vector…' },
+                { id: 'loadout_pistol', name: 'Pistol', emoji: '🔫', hint: 'Type 5.7, P45T…' }
+            ]
+        });
+    }
     return `
     <section class="category-section">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🪪 ${escapeHtml(pp.title || 'My profile')}</h2><span>▾</span></div>
@@ -4112,9 +4199,8 @@ function profilePanelHtml(data) {
                 <label class="res-box"><span class="res-name">🎖️ Player Level</span>
                     <input class="uni-search-input res-input" id="wildlandsLevelInput2" type="number" min="1" inputmode="numeric" value="${Number(w.level) || 1}" onchange="appState.setWallet('level', this.value)"></label>
             </div>
-            ${groups.map(g => `<div style="font-weight:700;color:#e2e8f0;margin:10px 0 4px">${escapeHtml(g.name)}</div><div class="res-grid">${toArr(g.fields).filter(f => f && f.id).map(f => `
-                <label class="res-box"><span class="res-name">${escapeHtml(f.emoji || '')} ${escapeHtml(f.name)}${f.unit ? ' <span style="color:#94a3b8">(' + escapeHtml(f.unit.trim()) + ')</span>' : ''}</span>
-                    <input class="uni-search-input res-input" data-pf="${escapeHtml(f.id)}" type="text" maxlength="40" placeholder="${escapeHtml(f.hint || '')}" value="${escapeHtml(w['pf_' + f.id] || '')}" oninput="appState.setWalletText('pf_${escapeHtml(f.id)}', this.value)"></label>`).join('')}</div>`).join('')}
+            ${groups.map(g => `<div style="font-weight:700;color:#e2e8f0;margin:10px 0 4px">${escapeHtml(g.name)}</div><div class="res-grid">${toArr(g.fields).filter(f => f && f.id).map(f => profileFieldHtml(f, w, data)).join('')}</div>`).join('')}
+            ${data && data.gun_upgrade_finder ? weaponDatalistsHtml(data) : ''}
         </div>
     </section>`;
 }
@@ -4419,7 +4505,7 @@ function renderUniversalCompanion(data) {
 
     // Legacy fallback renderer
     let html = '';
-    let pinnedHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
+    let pinnedHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + gunUpgradeFinderHtml(appState.gameData) + recommendedLoadoutsHtml(appState.gameData) + pcSettingsHtml(appState.gameData) + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
     // Pinned groups (e.g. tech_upgrades) render first, above missions, trophies,
     // and every other collectible category, so progress toward them — and what
     // each one costs — is always visible at the top of the page.
@@ -4600,6 +4686,9 @@ function renderUniversalCompanion(data) {
     appState.applyStateToUI();
     setupUniversalSearch();
     setupCollectibleFilters();
+    setupGunUpgradeFinder();
+    addWeaponUpgradeButtons();
+    surfacePcSettingsPanel();
 }
 
 function locPhotoUrls(o) {
@@ -4874,14 +4963,32 @@ function safeHttpUrl(url) {
 
 async function ensureGamePlaytime(data) {
     if (!data || typeof data !== 'object') return data;
-    if (isPlaytimeBreakdown(data.playtime)) return data;
+    const needPlaytime = !isPlaytimeBreakdown(data.playtime);
+    const needGuides = !(data.gun_upgrade_finder || data.recommended_loadouts || data.pc_settings);
+    const needProfileLoadout = !!(data.player_profile && !toArr(data.player_profile.groups).some(g => g && g.name === 'Loadout'));
+    if (!needPlaytime && !needGuides && !needProfileLoadout) return data;
     const key = String((data.gameId || CURRENT_GAME_KEY || '')).toLowerCase();
     if (!key) return data;
     try {
         const res = await fetch(`../public/games/${encodeURIComponent(key)}.json`, { cache: 'no-cache' });
         if (!res.ok) return data;
         const file = await res.json();
-        if (isPlaytimeBreakdown(file && file.playtime)) data.playtime = file.playtime;
+        if (needPlaytime && isPlaytimeBreakdown(file && file.playtime)) data.playtime = file.playtime;
+        if (file && typeof file === 'object') {
+            if (!data.gun_upgrade_finder && file.gun_upgrade_finder) data.gun_upgrade_finder = file.gun_upgrade_finder;
+            if (!data.recommended_loadouts && file.recommended_loadouts) data.recommended_loadouts = file.recommended_loadouts;
+            if (!data.pc_settings && file.pc_settings) data.pc_settings = file.pc_settings;
+            if (file.player_profile && data.player_profile) {
+                const liveGroups = toArr(data.player_profile.groups);
+                const fileGroups = toArr(file.player_profile.groups);
+                if (!liveGroups.some(g => g && g.name === 'Loadout')) {
+                    const loadoutGroup = fileGroups.find(g => g && g.name === 'Loadout');
+                    if (loadoutGroup) data.player_profile.groups = liveGroups.concat([loadoutGroup]);
+                }
+            } else if (!data.player_profile && file.player_profile) {
+                data.player_profile = file.player_profile;
+            }
+        }
     } catch (e) { /* static JSON is optional; RTDB remains the live source */ }
     return data;
 }
@@ -4917,6 +5024,400 @@ function renderGamePlaytime(data) {
     host.innerHTML = `<span class="game-playtime-kicker">Playtime</span>${pills}${dlcHtml}${sourceHtml}`;
 }
 
+function wildlandsCollectibleItems(groupKey) {
+    const grp = appState.collectibles && appState.collectibles[groupKey];
+    return grp && grp.items ? Object.entries(grp.items).map(([id, it]) => ({ id, ...it })) : [];
+}
+
+function normalizeGunName(name) {
+    return String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+}
+
+function normalizeWeaponClass(raw, aliases) {
+    const s = String(raw || '').trim();
+    if (!s) return '';
+    const map = aliases || {};
+    return map[s] || s;
+}
+
+function accessoryFitsClasses(item, finder) {
+    const overrides = (finder && finder.accessory_fits) || {};
+    if (item && item.id && overrides[item.id]) return toArr(overrides[item.id]);
+    const blob = `${item && item.guide || ''} ${item && item.location || ''}`;
+    const m = blob.match(/Fits:\s*([^.]+)/i);
+    if (!m) return [];
+    return m[1].split(',').map(s => normalizeWeaponClass(s, finder && finder.class_aliases)).filter(Boolean);
+}
+
+function listFinderGuns(data) {
+    const finder = (data && data.gun_upgrade_finder) || {};
+    const aliases = finder.class_aliases || {};
+    const roster = toArr(finder.weapon_roster).filter(g => g && g.name);
+    if (roster.length) {
+        return roster.map(g => ({
+            id: g.id || `roster_${normalizeGunName(g.name)}`,
+            name: g.name,
+            class: normalizeWeaponClass(g.class, aliases) || 'Other',
+            group: g.case_id ? 'weapons_by_province' : '',
+            collectible: !!g.case_id,
+            case_id: g.case_id || '',
+            code: g.case_code || '',
+            unlock: g.unlock || '',
+            customizable: g.customizable !== false,
+            slot: g.slot || (normalizeWeaponClass(g.class, aliases) === 'Handgun' ? 'pistol' : 'long'),
+            note: g.unlock || g.note || ''
+        }));
+    }
+    const guns = [];
+    const seen = new Set();
+    const add = (gun) => {
+        const key = normalizeGunName(gun.name);
+        if (!key || seen.has(key)) return;
+        seen.add(key);
+        guns.push(gun);
+    };
+    wildlandsCollectibleItems('weapons_by_province').forEach(it => {
+        add({
+            id: it.id,
+            name: it.name,
+            class: normalizeWeaponClass(it.category, aliases) || 'Other',
+            group: 'weapons_by_province',
+            collectible: true,
+            case_id: it.id,
+            code: it.code || '',
+            tags: it.tags || '',
+            customizable: !/boss weapon/i.test(it.tags || ''),
+            slot: /handgun|compact machine gun/i.test(it.category || '') ? 'pistol' : 'long'
+        });
+    });
+    toArr(finder.extra_guns).forEach(g => {
+        if (!g || !g.name) return;
+        add({
+            id: g.id || `extra_${normalizeGunName(g.name)}`,
+            name: g.name,
+            class: normalizeWeaponClass(g.class, aliases) || 'Handgun',
+            group: '',
+            collectible: false,
+            customizable: true,
+            slot: 'pistol',
+            note: g.note || ''
+        });
+    });
+    return guns;
+}
+
+function finderGunById(data, gunId) {
+    if (!gunId) return null;
+    return listFinderGuns(data).find(g => g.id === gunId || g.case_id === gunId) || null;
+}
+
+function myLoadoutStorageKey() {
+    const game = (window.appState && (appState.gameId || appState.gameData && appState.gameData.gameId)) || 'wildlands';
+    const plat = (window.appState && appState.platform) || 'ps';
+    return `wildlands_my_loadout_${game}_${plat}`;
+}
+
+function readMyLoadout() {
+    if (window.appState && appState.wildlandsLoadout && typeof appState.wildlandsLoadout === 'object') {
+        return {
+            primary: appState.wildlandsLoadout.primary || '',
+            secondary: appState.wildlandsLoadout.secondary || '',
+            pistol: appState.wildlandsLoadout.pistol || ''
+        };
+    }
+    try {
+        const raw = JSON.parse(localStorage.getItem(myLoadoutStorageKey()) || '{}');
+        return { primary: raw.primary || '', secondary: raw.secondary || '', pistol: raw.pistol || '' };
+    } catch (e) {
+        return { primary: '', secondary: '', pistol: '' };
+    }
+}
+
+function persistMyLoadout(next) {
+    const loadout = {
+        primary: next.primary || '',
+        secondary: next.secondary || '',
+        pistol: next.pistol || ''
+    };
+    if (window.appState) appState.wildlandsLoadout = loadout;
+    try { localStorage.setItem(myLoadoutStorageKey(), JSON.stringify(loadout)); } catch (e) {}
+    const st = window.appState;
+    if (!st || !st.currentUser || !firestore) return;
+    const userKey = st.getUserKey && st.getUserKey();
+    if (!userKey) return;
+    const gameName = st.getCanonicalGameName ? st.getCanonicalGameName() : st.gameId;
+    firestore.collection('user').doc(userKey).collection('platform').doc(st.platform).collection('game').doc(gameName)
+        .set({ wildlandsLoadout: loadout, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch(err => console.warn('[My Loadout save]', err));
+}
+
+function findGunByName(data, name) {
+    const want = normalizeGunName(name);
+    if (!want) return null;
+    const guns = listFinderGuns(data);
+    return guns.find(g => normalizeGunName(g.name) === want)
+        || guns.find(g => normalizeGunName(g.name).includes(want) || want.includes(normalizeGunName(g.name)))
+        || null;
+}
+
+function compatibleAccessories(data, gun) {
+    if (!gun) return [];
+    const finder = (data && data.gun_upgrade_finder) || {};
+    const gunClass = normalizeWeaponClass(gun.class, finder.class_aliases);
+    return wildlandsCollectibleItems('accessory_cases').filter(it => accessoryFitsClasses(it, finder).includes(gunClass));
+}
+
+function jumpToCollectibleCard(group, id) {
+    if (!group || !id) return;
+    const card = document.querySelector(`.game-item-card[data-group="${CSS.escape(group)}"][data-id="${CSS.escape(id)}"]`);
+    if (!card) return;
+    card.classList.remove('search-hidden', 'filter-hidden');
+    const section = card.closest('.category-section');
+    if (section) {
+        section.classList.remove('section-collapsed', 'search-hidden', 'filter-hidden');
+    }
+    card.classList.add('more-open', 'card-jump-flash');
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    setTimeout(() => card.classList.remove('card-jump-flash'), 1800);
+    const map = document.getElementById('worldMapSection');
+    if (map && !map.classList.contains('section-collapsed') && typeof wmFocus === 'function') wmFocus(group, id, { scroll: false });
+}
+window.jumpToCollectibleCard = jumpToCollectibleCard;
+
+function gunUpgradeFinderHtml(data) {
+    const finder = data && data.gun_upgrade_finder;
+    if (!finder || !data.collectibles || !data.collectibles.accessory_cases) return '';
+    return `
+    <section class="category-section section-collapsed" id="gunUpgradeFinderSection">
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🔫 ${escapeHtml(finder.title || 'Gun Upgrade Finder')}</h2><span>▾</span></div>
+        <div class="section-content">
+            <p class="guide-tool-note">${escapeHtml(finder.note || 'Pick a gun to see compatible Accessory Cases.')}</p>
+            <div class="my-loadout-tabs" id="gunFinderLoadoutTabs">
+                <button type="button" data-loadout-tab="primary">Primary</button>
+                <button type="button" data-loadout-tab="secondary">Secondary</button>
+                <button type="button" data-loadout-tab="pistol">Pistol</button>
+                <button type="button" data-loadout-tab="all" class="is-on">All 3</button>
+                <button type="button" data-loadout-tab="any">Any gun</button>
+            </div>
+            <div class="gun-finder-controls" id="gunFinderAnyControls">
+                <input type="search" id="gunFinderSearch" placeholder="Search guns" autocomplete="off">
+                <select id="gunFinderSelect" aria-label="Choose a gun"></select>
+            </div>
+            <div id="gunFinderResults"></div>
+        </div>
+    </section>`;
+}
+
+function profileLoadoutNames() {
+    const w = (appState && appState.wallet) || {};
+    const stored = readMyLoadout();
+    return {
+        primary: w.pf_loadout_primary || stored.primary || '',
+        secondary: w.pf_loadout_secondary || stored.secondary || '',
+        pistol: w.pf_loadout_pistol || stored.pistol || ''
+    };
+}
+
+function accessoryResultsHtml(data, gun, heading) {
+    if (!gun) return `<p class="guide-tool-note">${escapeHtml(heading || 'Choose a gun')} — set it in My Wildlands profile → Loadout, or pick Any gun.</p>`;
+    const finder = data.gun_upgrade_finder || {};
+    const parts = gun.customizable === false ? [] : compatibleAccessories(data, gun);
+    const got = parts.filter(p => p.collected).length;
+    const slotOrder = toArr(finder.slot_order);
+    const labels = finder.slot_labels || {};
+    const bySlot = {};
+    parts.forEach(p => { const slot = p.category || 'Other'; (bySlot[slot] || (bySlot[slot] = [])).push(p); });
+    const slots = [...slotOrder.filter(s => bySlot[s]), ...Object.keys(bySlot).filter(s => !slotOrder.includes(s))];
+    const caseId = gun.case_id || (gun.collectible ? gun.id : '');
+    const gunTick = caseId && appState.collectibles.weapons_by_province?.items?.[caseId]?.collected ? '✓ ' : '';
+    const fixed = gun.customizable === false ? `<p class="fixed-attach-note">${escapeHtml(gun.name)} uses fixed attachments, so Accessory Cases do not change this variant.</p>` : '';
+    return `<div class="guide-tool-count">${escapeHtml(heading ? heading + ': ' : '')}${gunTick}${escapeHtml(gun.name)} · ${got} / ${parts.length} compatible upgrades collected</div>`
+        + fixed
+        + (caseId ? `<button type="button" class="uni-search-btn" onclick="jumpToCollectibleCard('weapons_by_province','${escapeHtml(caseId)}')">Jump to Weapon Case</button>` : `<p class="guide-tool-note">${escapeHtml(gun.unlock || gun.note || 'No Weapon Case card for this gun.')}</p>`)
+        + (gun.customizable === false ? '' : (slots.length ? slots.map(slot => `<div class="gun-slot">${escapeHtml(labels[slot] || slot)}</div>` + bySlot[slot].map(p => {
+            const coords = (p.lat != null && p.long != null) ? `${p.lat}, ${p.long}` : '';
+            return `<button type="button" class="gun-upgrade-row${p.collected ? ' is-got' : ''}" onclick="jumpToCollectibleCard('accessory_cases','${escapeHtml(p.id)}')">
+                <span class="gun-upgrade-check">${p.collected ? '✓' : '☐'}</span>
+                <span><b>${escapeHtml(p.name || p.id)}</b><div class="gun-upgrade-meta">${escapeHtml([p.region, coords, p.code].filter(Boolean).join(' · '))}</div></span>
+            </button>`;
+        }).join('')).join('') : '<p class="guide-tool-note">No Accessory Cases list this weapon class.</p>'));
+}
+
+function fillGunFinderSelect(query) {
+    const sel = document.getElementById('gunFinderSelect');
+    if (!sel) return;
+    const data = appState.gameData || {};
+    const q = String(query || '').trim().toLowerCase();
+    const guns = listFinderGuns(data).filter(g => !q || `${g.name} ${g.class} ${g.code || ''}`.toLowerCase().includes(q));
+    const groups = {};
+    guns.forEach(g => { (groups[g.class] || (groups[g.class] = [])).push(g); });
+    const current = sel.value;
+    sel.innerHTML = `<option value="">Choose a gun</option>` + Object.keys(groups).sort().map(cls =>
+        `<optgroup label="${escapeHtml(cls)}">${groups[cls].map(g => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.name)}</option>`).join('')}</optgroup>`
+    ).join('');
+    if (current && [...sel.options].some(o => o.value === current)) sel.value = current;
+}
+
+let gunFinderTab = 'all';
+
+function renderGunFinderResults(gunId) {
+    const host = document.getElementById('gunFinderResults');
+    if (!host) return;
+    const data = appState.gameData || {};
+    const anyControls = document.getElementById('gunFinderAnyControls');
+    if (anyControls) anyControls.hidden = gunFinderTab !== 'any';
+    document.querySelectorAll('#gunFinderLoadoutTabs [data-loadout-tab]').forEach(btn => {
+        btn.classList.toggle('is-on', btn.getAttribute('data-loadout-tab') === gunFinderTab);
+    });
+    if (gunFinderTab === 'any') {
+        const gun = finderGunById(data, gunId);
+        host.innerHTML = gun ? accessoryResultsHtml(data, gun) : '<p class="guide-tool-note">Choose a gun to list compatible Accessory Cases.</p>';
+        return;
+    }
+    const names = profileLoadoutNames();
+    const slots = gunFinderTab === 'all' ? ['primary', 'secondary', 'pistol'] : [gunFinderTab];
+    host.innerHTML = slots.map(slot => {
+        const gun = findGunByName(data, names[slot]);
+        const label = slot === 'primary' ? 'Primary' : slot === 'secondary' ? 'Secondary' : 'Pistol';
+        return `<div class="loadout-build">${accessoryResultsHtml(data, gun, label)}</div>`;
+    }).join('');
+}
+
+function refreshGunUpgradeFinder() {
+    const sel = document.getElementById('gunFinderSelect');
+    if (!document.getElementById('gunFinderResults')) return;
+    renderGunFinderResults(sel ? sel.value : '');
+}
+
+function setupGunUpgradeFinder() {
+    const names = profileLoadoutNames();
+    if (appState.wallet) {
+        if (!appState.wallet.pf_loadout_primary && names.primary) appState.wallet.pf_loadout_primary = names.primary;
+        if (!appState.wallet.pf_loadout_secondary && names.secondary) appState.wallet.pf_loadout_secondary = names.secondary;
+        if (!appState.wallet.pf_loadout_pistol && names.pistol) appState.wallet.pf_loadout_pistol = names.pistol;
+    }
+    const search = document.getElementById('gunFinderSearch');
+    const sel = document.getElementById('gunFinderSelect');
+    if (!sel) return;
+    fillGunFinderSelect('');
+    document.querySelectorAll('#gunFinderLoadoutTabs [data-loadout-tab]').forEach(btn => {
+        btn.onclick = () => { gunFinderTab = btn.getAttribute('data-loadout-tab') || 'all'; renderGunFinderResults(sel.value); };
+    });
+    renderGunFinderResults(sel.value);
+    if (search) search.oninput = () => { fillGunFinderSelect(search.value); renderGunFinderResults(sel.value); };
+    sel.onchange = () => { gunFinderTab = 'any'; renderGunFinderResults(sel.value); };
+}
+
+function openGunUpgradeFinder(gunId) {
+    const section = document.getElementById('gunUpgradeFinderSection');
+    if (!section) return;
+    section.classList.remove('section-collapsed');
+    const search = document.getElementById('gunFinderSearch');
+    if (search) search.value = '';
+    fillGunFinderSelect('');
+    const gun = finderGunById(appState.gameData, gunId);
+    const sel = document.getElementById('gunFinderSelect');
+    gunFinderTab = 'any';
+    if (sel && gun) sel.value = gun.id;
+    renderGunFinderResults(sel ? sel.value : gunId);
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.openGunUpgradeFinder = openGunUpgradeFinder;
+
+function addWeaponUpgradeButtons() {
+    document.querySelectorAll('#section-container .game-item-card[data-group="weapons_by_province"]').forEach(card => {
+        if (card.querySelector('.gun-upgrade-btn')) return;
+        const id = card.getAttribute('data-id');
+        const it = appState.collectibles.weapons_by_province?.items?.[id];
+        if (!it || !/weapon case/i.test(it.tags || '')) return;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'gun-upgrade-btn';
+        b.textContent = 'Find upgrades';
+        b.onclick = (e) => { e.stopPropagation(); openGunUpgradeFinder(id); };
+        card.appendChild(b);
+    });
+}
+
+function recommendedLoadoutsHtml(data) {
+    const lo = data && data.recommended_loadouts;
+    const builds = toArr(lo && lo.builds).filter(b => b && b.name);
+    if (!builds.length) return '';
+    return `
+    <section class="category-section section-collapsed" id="recommendedLoadoutsSection">
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎯 ${escapeHtml(lo.title || 'Recommended Loadouts')}</h2><span>▾</span></div>
+        <div class="section-content">
+            <p class="guide-tool-note">${escapeHtml(lo.note || '')}</p>
+            <div id="recommendedLoadoutsBody">${builds.map(loadoutBuildHtml).join('')}</div>
+        </div>
+    </section>`;
+}
+
+function loadoutGunCollected(data, name) {
+    const gun = findGunByName(data, name);
+    const caseId = gun && (gun.case_id || (gun.collectible ? gun.id : ''));
+    if (!caseId) return false;
+    return !!(appState.collectibles.weapons_by_province?.items?.[caseId]?.collected);
+}
+
+function loadoutBuildHtml(build) {
+    const slots = toArr(build.slots).map(slot => {
+            const rows = toArr(slot.options).map(opt => {
+            const finderName = opt.finder_gun || opt.name;
+            const caseGun = findGunByName(appState.gameData, opt.name);
+            const finderGun = findGunByName(appState.gameData, finderName);
+            const accessory = wildlandsCollectibleItems('accessory_cases').find(a => normalizeGunName(a.name).includes(normalizeGunName(opt.name)));
+            const collected = loadoutGunCollected(appState.gameData, opt.name) || !!(accessory && accessory.collected);
+            const upgrades = toArr(opt.upgrades).join(', ');
+            return `<div class="loadout-gun-row${collected ? ' is-got' : ''}">
+                <span class="gun-upgrade-check">${collected ? '✓' : '☐'}</span>
+                <span><b>${escapeHtml(opt.name)}</b>${opt.note ? ` <span class="gun-upgrade-meta">${escapeHtml(opt.note)}</span>` : ''}${upgrades ? `<div class="gun-upgrade-meta">Upgrades: ${escapeHtml(upgrades)}</div>` : ''}</span>
+                <span class="loadout-actions">
+                    ${caseGun && (caseGun.case_id || caseGun.collectible) ? `<button type="button" onclick="jumpToCollectibleCard('weapons_by_province','${escapeHtml(caseGun.case_id || caseGun.id)}')">Weapon Case</button>` : ''}
+                    ${accessory ? `<button type="button" onclick="jumpToCollectibleCard('accessory_cases','${escapeHtml(accessory.id)}')">Accessory Case</button>` : ''}
+                    ${finderGun ? `<button type="button" onclick="openGunUpgradeFinder('${escapeHtml(finderGun.id)}')">Compatible attachments</button>` : ''}
+                </span>
+            </div>`;
+        }).join('');
+        return `<div class="loadout-role">${escapeHtml(slot.role || 'Weapon')}</div>${rows}`;
+    }).join('');
+    return `<div class="loadout-build"><h3>${escapeHtml(build.name)}</h3>${build.summary ? `<p class="guide-tool-note">${escapeHtml(build.summary)}</p>` : ''}${slots}${build.gadgets ? `<p class="guide-tool-note"><b>Gadgets:</b> ${escapeHtml(build.gadgets)}</p>` : ''}</div>`;
+}
+
+function refreshRecommendedLoadouts() {
+    const host = document.getElementById('recommendedLoadoutsBody');
+    const lo = appState.gameData && appState.gameData.recommended_loadouts;
+    if (!host || !lo) return;
+    host.innerHTML = toArr(lo.builds).filter(b => b && b.name).map(loadoutBuildHtml).join('');
+}
+
+function pcSettingsHtml(data) {
+    const pc = data && data.pc_settings;
+    if (!pc) return '';
+    const list = (items) => `<ul class="pc-settings-list">${toArr(items).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
+    return `
+    <section class="category-section section-collapsed" id="pcSettingsSection">
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🖥️ ${escapeHtml(pc.title || 'PC Settings & Specs')}</h2><span>▾</span></div>
+        <div class="section-content">
+            <p class="guide-tool-note">${escapeHtml(pc.note || '')}</p>
+            <div class="gun-slot">Smooth FPS setup</div>
+            ${list(pc.fps_setup)}
+            <div class="gun-slot">Controls, audio, and HUD</div>
+            ${list(pc.controls_audio_hud)}
+            <div class="gun-slot">${escapeHtml(pc.specs_title || 'Recommended specs')}</div>
+            ${list(pc.specs)}
+            ${sourcesLineHtml(pc.sources)}
+        </div>
+    </section>`;
+}
+
+function surfacePcSettingsPanel() {
+    const section = document.getElementById('pcSettingsSection');
+    if (!section) return;
+    const plat = (appState && appState.platform) || '';
+    if (plat === 'pc' || plat === 'steam') section.classList.remove('section-collapsed');
+}
+
 function applyGameSeo(data) {
     const title = (data && (data.game || data.title)) || 'Game Companion';
     let collectibles = 0;
@@ -4948,6 +5449,22 @@ function applyGameSeo(data) {
             '@type': 'Question',
             name: `How long does ${title} take to beat?`,
             acceptedAnswer: { '@type': 'Answer', text: playtimeText }
+        });
+    }
+    const loadouts = toArr(data && data.recommended_loadouts && data.recommended_loadouts.builds).filter(b => b && b.name);
+    if (loadouts.length) {
+        faq.push({
+            '@type': 'Question',
+            name: `What are good ${title} loadouts?`,
+            acceptedAnswer: { '@type': 'Answer', text: loadouts.map(b => `${b.name}: ${b.summary || ''}`).join(' ') }
+        });
+    }
+    if (data && data.pc_settings) {
+        const pc = data.pc_settings;
+        faq.push({
+            '@type': 'Question',
+            name: `What PC settings work well for ${title}?`,
+            acceptedAnswer: { '@type': 'Answer', text: [...toArr(pc.fps_setup), ...toArr(pc.specs)].join(' ') }
         });
     }
     const ld = document.getElementById('gameJsonLd');
