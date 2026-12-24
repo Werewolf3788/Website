@@ -10988,17 +10988,21 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -16.2707,
-          "long": -59.8528,
+          "lat": -16.2586,
+          "long": -59.8572,
           "id": "ac_villa_verde_02",
           "name": "Stock: Short Stock",
-          "location": "🔫 Assault Rifle · At Leipez Cooperative · 📍 -16.2707, -59.8528",
+          "location": "🔫 Assault Rifle · At Leipez Cooperative · 📍 -16.2586, -59.8572",
           "category": "Stock",
-          "guide": "Very short for mobility, but gives less stability while aiming. Fits: Assault Rifle. At Leipez Cooperative (A cocaleros cooperative controlled by the cartel). 📍 Lat -16.2707, Long -59.8528.",
+          "guide": "Very short for mobility, but gives less stability while aiming. Fits: Assault Rifle. At Leipez Cooperative (A cocaleros cooperative controlled by the cartel). The case sits on top of a crate inside the open shipping container/trailer under the large metal canopy. 📍 Lat -16.2586, Long -59.8572.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
-          "map_x": 0.87842,
-          "map_y": 0.3989,
+          "location_image_url": "/Images/wildlands/spots/ac_villa_verde_02.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ac_villa_verde_02_canopy.jpg",
+            "/Images/wildlands/spots/ac_villa_verde_02.jpg"
+          ],
+          "map_x": 0.87791,
+          "map_y": 0.39749,
           "code": "AC-VVE-02"
         },
         {
