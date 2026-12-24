@@ -3,6 +3,18 @@
   "gameId": "wildlands",
   "commId": "NPWR09395_00",
   "image_url": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/460930/header.jpg",
+  "playtime": {
+    "main_story": "~27.5h",
+    "main_plus_sides": "~57h",
+    "completionist": "~90h",
+    "coop": "~51h",
+    "dlcs": [
+      { "name": "Narco Road", "range": "~5–19h" },
+      { "name": "Fallen Ghosts", "range": "~6–14h" }
+    ],
+    "source": "HowLongToBeat",
+    "source_url": "https://howlongtobeat.com/game/43499"
+  },
   "platforms": {
     "playstation": {
       "commId": "NPWR09395_00",
