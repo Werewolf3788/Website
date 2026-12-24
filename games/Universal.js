@@ -758,13 +758,32 @@ window.appState.saveProgress = function(onlyFields) {
             this.updateStatus(`Firestore Sync Error: ${err.message}`);
         });
     }
+    // A real mark/unmark (click, tap, or key) happened just now: tell friends this player is on the tracker.
+    if (Date.now() - (window.__wwLastUserInput || 0) < 10000) publishTrackerPresence();
 };
+// Lightweight "I'm marking the tracker" heartbeat. Writes only users/{emailKey}/trackerPresence
+// (lastActiveAt + activeGame). Never write tracker presence into the collectible save.
+let trackerPresenceLastWrite = 0;
+function publishTrackerPresence() {
+    const st = window.appState;
+    if (!st || !st.currentUser || !st.currentUser.email || !rtdb) return;
+    const now = Date.now();
+    if (now - trackerPresenceLastWrite < 60000) return;
+    trackerPresenceLastWrite = now;
+    const emailKey = st.currentUser.email.replace(/@/g, '_at_').replace(/\./g, '_');
+    const activeGame = (st.getCanonicalGameName && st.getCanonicalGameName()) || st.gameId || '';
+    rtdb.ref(`/users/${emailKey}/trackerPresence`).set({
+        lastActiveAt: firebase.database.ServerValue.TIMESTAMP,
+        activeGame: String(activeGame).slice(0, 80),
+        platform: String(st.platform || '').slice(0, 16)
+    }).catch((err) => console.warn('[Tracker presence]', err && err.message));
+}
 
 // Live updates: your save (changed by another device, a sync or a friend action) and your PSN
 // trophies show up on the open page by themselves - no refresh. A change that arrives while you
 // are clicking waits a few seconds so it never undoes what you just ticked.
 let liveSaveUnsub = null, livePsnUnsubs = [], lastUserInput = 0, liveApplyTimer = null, livePsnTimer = null;
-['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { lastUserInput = Date.now(); }, { passive: true, capture: true }));
+['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { lastUserInput = Date.now(); window.__wwLastUserInput = lastUserInput; }, { passive: true, capture: true }));
 function stopLiveSync() {
     if (window.appState) window.appState.psnTimes = {};
     if (liveSaveUnsub) { try { liveSaveUnsub(); } catch (e) {} liveSaveUnsub = null; }
@@ -1638,11 +1657,21 @@ window.appState.syncFriendsProgress = async function() {
                 const myCode = this.myFriendCode;
                 if (userKey && myCode) { try { allowed = (await rtdb.ref(`/users/${userKey}/friends/${myCode}/close_friend`).once('value')).val() === true; } catch (e) {} }
             }
-            if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0 };
+            const psnTagEarly = profile.psn_username || fObj.psn_username || '';
+            const nowWho = {
+                code, userKey, psn: psnTagEarly, xbox: profile.xbox_gamertag || fObj.xbox_gamertag, steam: profile.steam_id,
+                nowPlaying: profile.now_playing, trackerPresence: profile.trackerPresence, profile,
+                mobileGameActive: profile.mobileGameActive, activeMobileGame: profile.activeMobileGame,
+                presence: profile.presence, lastActiveAt: profile.lastActiveAt, activeGame: profile.activeGame
+            };
+            const squad = window.WWNowPlaying && window.WWNowPlaying.squadStatus
+                ? await window.WWNowPlaying.squadStatus(rtdb, nowWho).catch(() => ({ online: false, kind: '', label: '', game: '' }))
+                : { online: false, kind: '', label: '', game: '' };
+            if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0, nowWho, squad, nowPlays: [], psnTag: psnTagEarly };
             const avatar = fObj.avatar_url || profile.avatar_url || '';
             const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), this.platform, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
             const save = await readFriendSave([code], plats, gameName);   // friend saves live under the friend code only
-            const psnTag = profile.psn_username || fObj.psn_username || '';
+            const psnTag = psnTagEarly;
             const psnEarned = [], trophyProg = {}, psnTimes = {};
             let psnRank = null;
             const friendPlat = save ? save.platform : (plats[0] || '');   // keep each friend's platforms apart too
@@ -1660,23 +1689,10 @@ window.appState.syncFriendsProgress = async function() {
                     });
                 } catch (e) {}
             }
-            // Live "playing now": the mobile board games (joinable), plus PlayStation / Steam when the site has it.
-            const nowPlays = [];
-            try {
-                const np = profile.now_playing;
-                if (np && np.t && Date.now() - Number(np.t) < 150000 && /^[a-z0-9_-]+$/.test(String(np.game || ''))) nowPlays.push({ kind: 'mobile', game: np.game, title: np.title || np.game, status: np.status || '', room: np.room || '', open: Number(np.open) || 0 });
-                if (psnTag) {
-                    // Presence is written by Playstation/psn.js to the playstation-stats project, not entertainment-71888.
-                    const psKey = String(psnTag).replace(/[.$#\[\]\/]/g, '_');
-                    let ps = null;
-                    if (psnRtdb) { await psnReady; ps = (await psnRtdb.ref(`/psn/gamertags/${psKey}`).once('value').catch(() => null))?.val() || null; }
-                    if (!ps) ps = (await rtdb.ref(`/psn/gamertags/${psKey}`).once('value').catch(() => null))?.val() || null;
-                    if (ps && (ps.online === true || ps.online === 'true') && ps.currentGame && String(ps.currentGame).toLowerCase() !== 'idle') nowPlays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: ps.gameStatus || '' });
-                }
-                var sid = String(profile.steam_id || '').trim();
-                if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; }
-                if (sid) { const sp = (await rtdb.ref(`/platforms/steam_users/${sid}/profile`).once('value')).val(); if (sp && sp.currentGame) nowPlays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' }); }
-            } catch (e) {}
+            // Live "playing now" on every platform: the shared reader in assets/now-playing.js
+            const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
+            var sid = String(profile.steam_id || '').trim();
+            try { if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; } } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
             const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
             if (appid && friendPlat === 'steam' && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
@@ -1689,7 +1705,7 @@ window.appState.syncFriendsProgress = async function() {
             const { done, ribbons, medalProg, rankProg } = friendDoneSet(save && save.data, psnEarned);
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
-                code, userKey, name, avatar, nowPlays, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
+                code, userKey, name, avatar, nowPlays, nowWho, squad, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
                 platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
                 done, ribbons, medalProg, rankProg, trophyProg, psnTimes, rank, save: save && save.data, killLogs: (save && save.killLogs) || {},
                 // kept so a live Firestore update can recompute done/ribbons without re-running
@@ -1729,23 +1745,17 @@ window.appState.syncFriendsProgress = async function() {
         if (rosterContainer) rosterContainer.innerHTML = `<div style="font-size:0.8rem; color:#f87171;">Couldn't load squad progress: ${escapeHtml(e.message || String(e))}</div>`;
     }
 };
-// Live "Playing now": follow each friend's status in Firebase (PlayStation presence in the
-// playstation-stats project, Steam profile, mobile board-game presence) so the cards change
-// the moment Firebase does, without reloading. Only the few small presence fields are
-// watched, not the whole player card, to keep downloads tiny on the free plan.
+// Live squad online status: PlayStation / mobile / tracker presence, via assets/now-playing.js.
+// Tracker marks and mobile heartbeats are watched live; PSN is re-read on the same minute tick.
 function watchFriendPresence(results, token) {
-    const PS_FIELDS = ['online', 'currentGame', 'gameStatus', 'displayPlatform', 'platform'];
     let redraw = null;
     const schedule = () => { clearTimeout(redraw); redraw = setTimeout(() => { if (token === friendSyncToken) renderSquadRoster(); }, 200); };
-    const setPlays = (cur) => {
-        const plays = [];
-        const np = cur._np;
-        if (np && np.t && Date.now() - Number(np.t) < 150000 && /^[a-z0-9_-]+$/.test(String(np.game || ''))) plays.push({ kind: 'mobile', game: np.game, title: np.title || np.game, status: np.status || '', room: np.room || '', open: Number(np.open) || 0 });
-        const ps = cur._ps || {};
-        if ((ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|dashboard)$/i.test(String(ps.currentGame))) plays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: ps.gameStatus || '' });
-        const sp = cur._steam;
-        if (sp && sp.currentGame && sp.state !== 'offline') plays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' });
-        cur.nowPlays = plays;
+    const refreshOne = async (cur) => {
+        if (!cur || !cur.nowWho || !window.WWNowPlaying) return;
+        try {
+            cur.nowPlays = await window.WWNowPlaying.read(rtdb, cur.nowWho).catch(() => cur.nowPlays || []);
+            if (window.WWNowPlaying.squadStatus) cur.squad = await window.WWNowPlaying.squadStatus(rtdb, cur.nowWho).catch(() => cur.squad || { online: false });
+        } catch (e) {}
         schedule();
     };
     const listen = (ref, onVal) => {
@@ -1754,24 +1764,39 @@ function watchFriendPresence(results, token) {
         friendSnapshotUnsubs.push(() => ref.off('value', cb));
     };
     toArr(results).forEach(entry => {
-        if (!entry || entry.hidden) return;
+        if (!entry) return;
         const cur = () => toArr(appState.friendsProgress).find(x => x.code === entry.code);
+        if (entry.userKey) {
+            listen(rtdb.ref(`/users/${entry.userKey}/trackerPresence`), v => {
+                const c = cur(); if (!c || !c.nowWho) return;
+                c.nowWho.trackerPresence = v; refreshOne(c);
+            });
+            listen(rtdb.ref(`/users/${entry.userKey}/now_playing`), v => {
+                const c = cur(); if (!c || !c.nowWho) return;
+                c.nowWho.nowPlaying = v; refreshOne(c);
+            });
+        }
+        if (entry.code) {
+            listen(rtdb.ref(`/mobilegames/rooms/presence/${String(entry.code).toUpperCase()}`), () => {
+                const c = cur(); if (c) refreshOne(c);
+            });
+        }
         if (entry.psnTag) {
             const key = String(entry.psnTag).replace(/[.$#\[\]\/]/g, '_');
             const db = psnRtdb || rtdb;
             Promise.resolve(psnRtdb ? psnReady : null).then(() => {
                 if (token !== friendSyncToken) return;
-                PS_FIELDS.forEach(field => listen(db.ref(`/psn/gamertags/${key}/${field}`), v => {
-                    const c = cur(); if (!c) return;
-                    c._ps = Object.assign({}, c._ps, { [field]: v }); setPlays(c);
+                ['online', 'onlineStatus', 'currentGame'].forEach(field => listen(db.ref(`/psn/gamertags/${key}/${field}`), () => {
+                    const c = cur(); if (c) refreshOne(c);
                 }));
             });
         }
-        if (entry.steamId) listen(rtdb.ref(`/platforms/steam_users/${entry.steamId}/profile`), v => { const c = cur(); if (!c) return; c._steam = v; setPlays(c); });
-        if (entry.userKey) listen(rtdb.ref(`/users/${entry.userKey}/now_playing`), v => { const c = cur(); if (!c) return; c._np = v; setPlays(c); });
     });
-    // Mobile presence goes stale after 2.5 min without a new write; re-check now and then.
-    const t = setInterval(() => { if (token !== friendSyncToken) return clearInterval(t); toArr(appState.friendsProgress).forEach(c => { if (c._np) setPlays(c); }); }, 60000);
+    const t = setInterval(() => {
+        if (token !== friendSyncToken) return clearInterval(t);
+        if (document.hidden) return;
+        toArr(appState.friendsProgress).forEach(c => refreshOne(c));
+    }, 60000);
     friendSnapshotUnsubs.push(() => clearInterval(t));
 }
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
@@ -1779,47 +1804,75 @@ function friendBadge(f, extra, notDone) {
     const first = String(f.name || '').trim().split(/\s+/)[0];
     return `<span class="fm-chip" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : ' has this'}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.remove()">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓ '}${escapeHtml(first)}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
-function liveBlock(list) {
-    const live = list.filter(f => f.nowPlays && f.nowPlays.length);
-    if (!live.length) return '';
-    return '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#22c55e;margin:2px 0 6px;letter-spacing:.06em;">● PLAYING NOW</div>' + live.map(f => {
-        const lines = f.nowPlays.map(p => p.kind === 'mobile'
-            ? `<div style="display:flex;align-items:center;gap:8px;margin-top:4px;"><div style="flex:1;min-width:0;font-size:0.8rem;color:#e2e8f0;">🎲 <b>${escapeHtml(p.title)}</b><div style="font-size:0.7rem;color:#94a3b8;">${escapeHtml(p.status)}</div></div>${p.room ? `<a class="pack-btn" style="text-decoration:none;" target="_blank" rel="noopener" href="/games/mobile/${escapeHtml(p.game)}.html?room=${encodeURIComponent(p.room)}">${p.open ? 'Join' : 'Watch'}</a>` : ''}</div>`
-            : `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
-        return `<div class="squad-card" style="border-left:3px solid #22c55e;">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
-    }).join('');
+function friendIsOnline(f) { return !!(f && f.squad && f.squad.online); }
+function squadStatusPill(f) {
+    if (!friendIsOnline(f)) return '';
+    const label = (f.squad && f.squad.label) || (f.squad.kind === 'ps' ? 'Online on PS' : f.squad.kind === 'mobile' ? 'Active on mobile' : 'Active on tracker');
+    return `<div class="squad-online-pill">🟢 ${escapeHtml(label)}</div>`;
+}
+function squadFriendCode() {
+    const shown = document.getElementById('myFriendCodeDisplay');
+    return (appState && appState.myFriendCode) || (shown && shown.textContent) || '--';
+}
+window.appState.toggleOfflineSquad = function() {
+    window._squadShowOffline = !window._squadShowOffline;
+    renderSquadRoster();
+};
+function squadCardHtml(f, cards, total, hunting) {
+    const doneHere = cards.filter(c => c.getAttribute('data-type') !== 'ribbon' && f.done && f.done.has(c.getAttribute('data-id'))).length;
+    const trophies = cards.filter(c => c.getAttribute('data-type') === 'trophy');
+    const tDone = trophies.filter(c => f.done && f.done.has(c.getAttribute('data-id'))).length;
+    const ribbonTotal = Object.values(f.ribbons || {}).reduce((a, b) => a + b, 0);
+    const sv = f.save || {};
+    const stats = hunting
+        ? `<span>Level <strong>${escapeHtml(String(sv.wallet?.level || '?'))}</strong></span><span>Kills <strong>${toArr(sv.harvestLog).length}</strong></span><span>🏆 <strong>${toArr(sv.harvestLog).filter(h => h.taxidermy).length}</strong></span>`
+        : `${f.rank ? `<span>Rank <strong>${f.rank}</strong></span>` : ''}<span>Checklist <strong>${doneHere}/${total}</strong></span>${trophies.length ? `<span>Trophies <strong>${tDone}/${trophies.length}</strong></span>` : ''}${ribbonTotal ? `<span>Ribbons <strong>${fmtNum(ribbonTotal)}</strong></span>` : ''}`;
+    const onlineCls = friendIsOnline(f) ? ' is-online' : ' is-offline';
+    if (f.hidden) return `<div class="squad-card${onlineCls}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+        <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${squadStatusPill(f)}<div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
+    const note = !f.hasSave && !f.psnCount ? 'No save for this game yet' : [f.hasSave ? `Save on ${String(f.platform || '').toUpperCase()}` : 'No site save', f.psnTag ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
+    return `<div class="squad-card${onlineCls}">
+        ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+        <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>
+        ${squadStatusPill(f)}
+        <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
+        <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>
+        <div class="squad-all" data-for="${escapeHtml(f.code)}"></div></div></div>`;
 }
 function renderSquadRoster() {
     const el = document.getElementById('friendsRosterContainer'); if (!el) return;
+    const panel = el.closest('.squad-panel');
     const list = toArr(appState.friendsProgress);
     addFriendTrophyCompletions(list);
     const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => !String(c.getAttribute('data-id')).startsWith('wpn_'));
     const total = cards.filter(c => c.getAttribute('data-type') !== 'ribbon').length;
     const data = appState.gameData || {};
     const hunting = !isMissionSchema(data) && Array.isArray(data.species);
-    // Anyone shown under PLAYING NOW isn't repeated in the main squad list.
-    const isLive = f => f.nowPlays && f.nowPlays.length;
-    const rest = list.filter(f => !isLive(f));
-    const squadLabel = list.some(isLive) && rest.length ? '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#94a3b8;margin:8px 0 6px;letter-spacing:.06em;">SQUAD</div>' : '';
-    el.innerHTML = liveBlock(list) + squadLabel + rest.map(f => {
-        const doneHere = cards.filter(c => c.getAttribute('data-type') !== 'ribbon' && f.done.has(c.getAttribute('data-id'))).length;
-        const trophies = cards.filter(c => c.getAttribute('data-type') === 'trophy');
-        const tDone = trophies.filter(c => f.done.has(c.getAttribute('data-id'))).length;
-        const ribbonTotal = Object.values(f.ribbons).reduce((a, b) => a + b, 0);
-        const sv = f.save || {};
-        const stats = hunting
-            ? `<span>Level <strong>${escapeHtml(String(sv.wallet?.level || '?'))}</strong></span><span>Kills <strong>${toArr(sv.harvestLog).length}</strong></span><span>🏆 <strong>${toArr(sv.harvestLog).filter(h => h.taxidermy).length}</strong></span>`
-            : `${f.rank ? `<span>Rank <strong>${f.rank}</strong></span>` : ''}<span>Checklist <strong>${doneHere}/${total}</strong></span>${trophies.length ? `<span>Trophies <strong>${tDone}/${trophies.length}</strong></span>` : ''}${ribbonTotal ? `<span>Ribbons <strong>${fmtNum(ribbonTotal)}</strong></span>` : ''}`;
-        if (f.hidden) return `<div class="squad-card">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
-            <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div><div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
-        const note = !f.hasSave && !f.psnCount ? 'No save for this game yet' : [f.hasSave ? `Save on ${f.platform.toUpperCase()}` : 'No site save', f.psnTag ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
-        return `<div class="squad-card">
-            ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
-            <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>
-            <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
-            <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>
-            <div class="squad-all" data-for="${escapeHtml(f.code)}"></div></div></div>`;
-    }).join('') || (list.length ? '' : '<div style="font-size:0.8rem; color:#94a3b8;">No squad members linked.</div>');
+    if (!list.length) {
+        if (panel) panel.classList.remove('squad-collapsed');
+        el.innerHTML = '<div style="font-size:0.8rem; color:#94a3b8;">No squad members linked.</div>';
+        return;
+    }
+    const online = list.filter(friendIsOnline);
+    const offline = list.filter(f => !friendIsOnline(f));
+    const showOffline = !!window._squadShowOffline;
+    const visible = showOffline ? online.concat(offline) : online;
+    const toggleLabel = online.length
+        ? (showOffline ? `Hide offline (${offline.length})` : `Show offline (${offline.length})`)
+        : (showOffline ? `Hide offline squad (${offline.length})` : `Show offline squad (${offline.length})`);
+    const toggle = offline.length ? `<button type="button" class="squad-offline-toggle" onclick="appState.toggleOfflineSquad()">${toggleLabel}</button>` : '';
+    if (!online.length && !showOffline) {
+        if (panel) panel.classList.add('squad-collapsed');
+        el.innerHTML = `<div class="squad-compact">
+            <div class="squad-compact-code">Your Friend Code: <strong>${escapeHtml(String(squadFriendCode()))}</strong></div>
+            <div class="squad-compact-note">No squad members online right now.</div>
+            ${toggle}
+        </div>`;
+        return;
+    }
+    if (panel) panel.classList.remove('squad-collapsed');
+    const bar = `<div class="squad-online-bar">${online.length ? `<span>${online.length} online</span>` : '<span>Showing offline squad</span>'}${toggle}</div>`;
+    el.innerHTML = bar + visible.map(f => squadCardHtml(f, cards, total, hunting)).join('');
 }
 function canonicalFor(key, g) {
     const k = String(key).toLowerCase();
@@ -2351,9 +2404,21 @@ function ensureUniversalStyles() {
         .sa-row a { color: #fff; font-weight: 700; text-decoration: none; }
         .sa-row small { color: #64748b; }
         .squad-card { background: var(--bg-card, #1e293b); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 12px; display: flex; align-items: center; gap: 12px; }
+        .squad-card.is-online { border-color: rgba(34,197,94,0.45); box-shadow: inset 3px 0 0 #22c55e; }
+        .squad-card.is-offline { opacity: 0.82; }
         .squad-av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
         .squad-ini { background: #334155; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
         .squad-stats { font-size: 0.75rem; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: 10px; }
+        .squad-online-pill { display: inline-flex; align-items: center; gap: 4px; margin: 4px 0 2px; padding: 2px 8px; border-radius: 999px; background: rgba(34,197,94,0.16); border: 1px solid rgba(34,197,94,0.45); color: #86efac; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.01em; max-width: 100%; }
+        .squad-online-bar, .squad-compact { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+        .squad-online-bar { font-size: 0.72rem; font-weight: 800; color: #86efac; }
+        .squad-compact { background: rgba(15,23,42,0.45); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px; padding: 10px 12px; }
+        .squad-compact-code { font-size: 0.78rem; color: #94a3b8; }
+        .squad-compact-code strong { color: #fff; letter-spacing: 1px; }
+        .squad-compact-note { font-size: 0.75rem; color: #94a3b8; flex: 1 1 160px; }
+        .squad-offline-toggle { background: #1e293b; border: 1px solid #334155; color: #cbd5e1; border-radius: 999px; font-size: 0.72rem; font-weight: 700; padding: 6px 10px; cursor: pointer; min-height: 32px; }
+        .squad-offline-toggle:hover { border-color: #22c55e; color: #86efac; }
+        .squad-panel.squad-collapsed .squad-roster-grid { margin-top: 10px; }
         .form-title { color: #fff; font-size: 0.85rem; margin: 12px 0 6px; }
         .form-title:first-child { margin-top: 0; }
         .carry-panel { background: rgba(2,6,23,0.35); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; }
