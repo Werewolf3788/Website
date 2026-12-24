@@ -2138,7 +2138,7 @@ function ensureUniversalStyles() {
     style.textContent = `
         .metric-card-collectibles { grid-column: 1 / -1; }
         .metric-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-        .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: normal; }
+        .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
         .metric-chip b { font-weight: 800; color: #e2e8f0; font-variant-numeric: tabular-nums; }
         .metric-chip.is-partial b { color: #fbbf24; }
         .metric-chip.is-done { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.38); color: #86efac; }
