@@ -1175,6 +1175,7 @@ function applyGameBackground(data) {
 function updateGameMetrics() {
     const grid = document.querySelector('.metrics-grid');
     if (!grid) return;
+    ensureUniversalStyles();
     if (grid.dataset.original === undefined) grid.dataset.original = grid.innerHTML;
     const st = window.appState, data = st.gameData || {};
     const box = (label, value, sub) => `<div class="metric-card"><span class="metric-label">${escapeHtml(label)}</span><span class="metric-value">${value}</span>${sub ? `<span class="metric-sub">${sub}</span>` : ''}</div>`;
@@ -1189,7 +1190,13 @@ function updateGameMetrics() {
         boxes.push(box('Species Harvested', `${species.size}/${totalSpecies}`, `${toArr(st.watchlist).length} on watchlist`));
         boxes.push(box(`Level ${w.level || 1}`, `${fmtNum(w.credits)} cr`, (w.xpNext || xpNeededFor(w.level)) ? `${fmtNum(w.xp)}/${fmtNum(w.xpNext || xpNeededFor(w.level))} XP` : `${fmtNum(w.xp)} XP`));
     } else {
-        const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => !/^(wpn_|gnome_|poi_)/.test(String(c.getAttribute('data-id'))));
+        const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => {
+            const id = String(c.getAttribute('data-id'));
+            if (/^(gnome_|poi_)/.test(id)) return false;
+            // Arsenal cards use wpn_ ids; Wildlands weapon collectibles use the same prefix and must still count.
+            if (/^wpn_/.test(id) && c.getAttribute('data-type') !== 'collectible') return false;
+            return true;
+        });
         if (!cards.length) { if (grid.innerHTML !== grid.dataset.original) grid.innerHTML = grid.dataset.original; return; }
         const of = (type) => cards.filter(c => c.getAttribute('data-type') === type);
         const doneOf = (list) => list.filter(c => c.classList.contains('completed')).length;
@@ -1206,10 +1213,25 @@ function updateGameMetrics() {
         }
         const coll = of('collectible');
         if (coll.length) {
+            const rawGroups = {};
+            coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (rawGroups[g] = rawGroups[g] || []).push(c); });
+            const rawKeys = Object.keys(rawGroups);
+            const regionOf = (k) => data.collectibles && data.collectibles[k] && String(data.collectibles[k].region || '').trim();
             const groups = {};
-            coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (groups[g] = groups[g] || []).push(c); });
-            const sub = Object.entries(groups).map(([g, list]) => `${escapeHtml((COLLECTIBLE_LABELS[g] || humanize(g)).split(' ')[0])} ${doneOf(list)}/${list.length}`).join(' · ');
-            boxes.push(box('Collectibles', `${doneOf(coll)}/${coll.length}`, sub));
+            // COTW has dozens of reserve folders; roll those up so the summary stays compact.
+            // Wildlands has ~21 named categories and must keep each one visible.
+            if (rawKeys.length > 24 && rawKeys.every(regionOf)) {
+                rawKeys.forEach(k => { const region = regionOf(k); (groups[region] = groups[region] || []).push(...rawGroups[k]); });
+            } else {
+                Object.assign(groups, rawGroups);
+            }
+            const chips = Object.entries(groups).map(([g, list]) => {
+                const done = doneOf(list), total = list.length;
+                const cls = done === total && total > 0 ? ' is-done' : (done > 0 ? ' is-partial' : '');
+                return `<span class="metric-chip${cls}">${escapeHtml(collectibleGroupLabel(g, data))} <b>${done}/${total}</b></span>`;
+            }).join('');
+            const wide = Object.keys(groups).length > 6 ? ' metric-card-collectibles' : '';
+            boxes.push(`<div class="metric-card${wide}"><span class="metric-label">Collectibles</span><span class="metric-value">${doneOf(coll)}/${coll.length}</span><span class="metric-sub"><span class="metric-chips">${chips}</span></span></div>`);
         }
         const ribbons = of('ribbon');
         if (ribbons.length) {
@@ -2077,6 +2099,13 @@ function ensureUniversalStyles() {
     const style = document.createElement('style');
     style.id = 'universal-extra-styles';
     style.textContent = `
+        .metric-card-collectibles { grid-column: 1 / -1; }
+        .metric-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+        .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+        .metric-chip b { font-weight: 800; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+        .metric-chip.is-partial b { color: #fbbf24; }
+        .metric-chip.is-done { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.38); color: #86efac; }
+        .metric-chip.is-done b { color: #bbf7d0; }
         .search-hidden { display: none !important; }
         .category-section.section-collapsed > .section-content { display: none; }
         .category-section .category-section { margin-top: 10px; margin-left: 4px; }
@@ -2315,6 +2344,35 @@ const COLLECTIBLE_LABELS = {
 };
 
 const COLLECTIBLE_PLURALS = { letters_to_home: '✉️ Letters to Home', letters_from_home: '📬 Letters from Home' };
+
+function stripCollectibleEmoji(label) {
+    return String(label || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+}
+// Full category name for the Collectibles summary card. Prefer the game's own
+// title/quest_name when it matches the group; never chop to the first word.
+function collectibleGroupLabel(g, data) {
+    const key = String(g || 'other');
+    if (key === 'workbenches') return 'Workbenches';
+    if (COLLECTIBLE_PLURALS[key]) return stripCollectibleEmoji(COLLECTIBLE_PLURALS[key]) || COLLECTIBLE_PLURALS[key];
+    if (COLLECTIBLE_LABELS[key]) {
+        const base = stripCollectibleEmoji(COLLECTIBLE_LABELS[key]) || String(COLLECTIBLE_LABELS[key]);
+        return /s$/i.test(base) ? base : `${base}s`;
+    }
+    const meta = (data && data.collectibles && typeof data.collectibles === 'object' && data.collectibles[key]) || {};
+    if (!meta.title && !meta.quest_name && /\s/.test(key)) return key;
+    const title = String(meta.title || '').trim();
+    if (title) return title;
+    const human = humanize(key);
+    const quest = String(meta.quest_name || '').trim();
+    if (quest) {
+        const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+        const qn = norm(quest), hn = norm(human), kn = norm(key);
+        const smashed = !/[_ ]/.test(key) && /\s/.test(quest);
+        const subseq = (needle, hay) => { let i = 0; for (const ch of hay) if (ch === needle[i]) i++; return i === needle.length; };
+        if (qn && (qn === hn || qn === kn || (hn && qn.includes(hn)) || (kn && qn.includes(kn)) || (smashed && kn && subseq(kn, qn)))) return quest;
+    }
+    return human || 'Other';
+}
 // Timestamp of an item in its guide video as m:ss ('' when it has none).
 function vidAt(it) {
     if (!it || !it.video_url || it.video_time === undefined || it.video_time === null || it.video_time === '') return '';
