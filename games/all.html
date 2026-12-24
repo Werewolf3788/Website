@@ -15,7 +15,9 @@
      crossorigin="anonymous"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title id="pageHeaderTitle">Universal Companion & Field Ledger</title>
+    <title id="pageHeaderTitle">Game Companion & Collectible Tracker | Werewolf Project</title>
+    <meta name="description" id="metaDescription" content="Track game collectibles, trophies, and missions. Interactive maps, coordinate search, and location guides for PlayStation, Xbox, Steam, and PC.">
+    <link rel="canonical" id="canonicalLink" href="https://entertainment-71888.web.app/games/all">
     
     <link id="dynamicFavicon" rel="icon" href="//raw.githubusercontent.com/Werewolf3788/Website/main/favicon.ico" type="image/x-icon">
     <link id="dynamicAppleIcon" rel="apple-touch-icon" href="//raw.githubusercontent.com/Werewolf3788/Website/main/favicon.ico">
@@ -26,9 +28,48 @@
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#0b0f19">
 
-    <meta property="og:title" content="Universal Game Companion & Live Telemetry Ledger">
-    <meta property="og:description" content="Tactical progress tracker, dynamic collectibles, co-op squad ledgers, and live PSN telemetry synchronizer.">
+    <meta property="og:title" id="ogTitle" content="Game Companion & Collectible Tracker">
+    <meta property="og:description" id="ogDescription" content="Track game collectibles, trophies, and missions. Interactive maps, coordinate search, and location guides.">
     <meta property="og:type" content="website">
+    <meta property="og:url" id="ogUrl" content="https://entertainment-71888.web.app/games/all">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" id="twitterTitle" content="Game Companion & Collectible Tracker">
+    <meta name="twitter:description" id="twitterDescription" content="Track game collectibles, trophies, and missions. Interactive maps, coordinate search, and location guides.">
+    <script type="application/ld+json" id="gameJsonLd">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "name": "Werewolf Project",
+          "url": "https://entertainment-71888.web.app/"
+        },
+        {
+          "@type": "WebApplication",
+          "name": "Werewolf Game Companion",
+          "url": "https://entertainment-71888.web.app/games/all",
+          "applicationCategory": "GameApplication",
+          "operatingSystem": "Web",
+          "description": "Collectible tracker with interactive maps, coordinate search, and location guides."
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "How do I track collectibles on this site?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Open a game tracker, tick each collectible, and filter by province or category. Guests save on this device; Google sign-in syncs across devices." }
+            },
+            {
+              "@type": "Question",
+              "name": "Which game has an interactive map?",
+              "acceptedAnswer": { "@type": "Answer", "text": "Ghost Recon Wildlands has an interactive map. Cards with coordinates include a Show on map button." }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 
     <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="preconnect" href="//fonts.googleapis.com">
@@ -185,9 +226,10 @@
 
         .main-container { 
             flex: 1; 
-            width: 92%; 
-            max-width: 1380px; 
+            width: 85vw; 
+            max-width: 85vw; 
             margin: 1.5rem auto; 
+            margin-inline: auto;
             display: flex; 
             flex-direction: column; 
             gap: 1.5rem; 
@@ -234,19 +276,126 @@
         }
 
         /* ======================================================== */
-        /* GAME SELECTION PILL CONTAINER                            */
+        /* GAME SELECTION DROPDOWN (3 visible rows, then scroll)    */
         /* ======================================================== */
         .game-pills-bar {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            overflow-x: auto;
+            display: block;
+            position: relative;
             padding: 4px 0 12px 0;
             border-bottom: 1px solid var(--border-subtle);
             margin-bottom: 12px;
-            scrollbar-width: thin;
-            scrollbar-color: var(--border-highlight) transparent;
         }
+        .game-dropdown-btn {
+            width: 100%;
+            min-height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            color: #fff;
+            font-family: var(--font-display);
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-align: left;
+        }
+        .game-dropdown-btn:hover, .game-dropdown-btn[aria-expanded="true"] {
+            border-color: var(--user-theme-accent);
+        }
+        .game-dropdown-panel {
+            display: none;
+            position: absolute;
+            left: 0; right: 0;
+            top: calc(100% - 4px);
+            z-index: 40;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+            padding: 8px;
+        }
+        .game-dropdown-panel.is-open { display: block; }
+        .game-dropdown-search {
+            width: 100%;
+            min-height: 44px;
+            margin-bottom: 8px;
+            padding: 10px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-card);
+            color: #fff;
+            font-size: 0.9rem;
+        }
+        .game-dropdown-list {
+            max-height: 144px; /* 3 rows x 48px */
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+        .game-dropdown-list .game-pill {
+            width: 100%;
+            min-height: 44px;
+            border-radius: 8px;
+            justify-content: flex-start;
+        }
+        .filter-hidden { display: none !important; }
+        .collectible-filter-bar {
+            position: sticky;
+            top: calc(var(--ww-bar-h, 64px) + 62px);
+            z-index: 490;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 14px;
+        }
+        .collectible-filter-bar label {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.4px;
+        }
+        .collectible-filter-bar select,
+        .collectible-filter-bar .hide-done-btn {
+            min-height: 44px;
+            background: var(--bg-card);
+            color: #fff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .hide-done-btn { cursor: pointer; }
+        .hide-done-btn.is-on { border-color: #22c55e; color: #86efac; }
+        .metric-chip { cursor: pointer; }
+        .metric-chip:hover { border-color: var(--user-theme-accent); color: #fff; }
+        .guest-sync-banner {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 85, 0, 0.12);
+            border: 1px solid rgba(255, 85, 0, 0.35);
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.88rem;
+        }
+        .guest-sync-banner button { min-height: 44px; }
+        .guest-sync-banner[hidden] { display: none !important; }
+        .wm-pop img.loc-photo { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin: 6px 0; }
 
         .game-pill {
             display: inline-flex;
@@ -339,7 +488,7 @@
         .metric-sub { display:block; font-size:0.72rem; color:#94a3b8; margin-top:6px; font-weight:600; letter-spacing:0; text-transform:none; }
         .metric-card-collectibles { grid-column: 1 / -1; }
         .metric-chips { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
-        .metric-chip { display:inline-flex; align-items:baseline; gap:5px; max-width:100%; padding:2px 7px; border-radius:999px; background:rgba(148,163,184,0.12); border:1px solid rgba(148,163,184,0.2); color:#cbd5e1; font-size:0.68rem; font-weight:700; line-height:1.35; white-space:nowrap; }
+        .metric-chip { display:inline-flex; align-items:baseline; gap:5px; max-width:100%; min-height:32px; padding:2px 7px; border-radius:999px; background:rgba(148,163,184,0.12); border:1px solid rgba(148,163,184,0.2); color:#cbd5e1; font-size:0.68rem; font-weight:700; line-height:1.35; white-space:nowrap; cursor:pointer; }
         .metric-chip b { font-weight:800; color:#e2e8f0; font-variant-numeric:tabular-nums; }
         .metric-chip.is-partial b { color:#fbbf24; }
         .metric-chip.is-done { background:rgba(34,197,94,0.14); border-color:rgba(34,197,94,0.38); color:#86efac; }
@@ -510,9 +659,17 @@
                 padding-bottom: calc(75px + var(--safe-bottom)); 
             }
             .main-container { 
-                width: 85% !important; 
+                width: calc(100% - 24px) !important; 
+                max-width: calc(100% - 24px) !important;
                 margin: 1rem auto !important; 
             }
+            .site-header { padding: 0 12px; }
+            .hud-select, .game-dropdown-btn, .nav-btn, .btn-accent, .check-btn, .app-check-btn {
+                min-height: 44px;
+            }
+            .collectible-filter-bar { top: calc(var(--ww-bar-h, 64px) + 8px); }
+            .trophy-grid { grid-template-columns: 1fr; }
+            html, body { overflow-x: hidden; }
             .mobile-toggle { display: block; }
             .dynamic-nav { 
                 display: none; 
@@ -585,6 +742,11 @@
 
     <main class="main-container" id="app-root" data-game="farcry5">
 
+        <div id="guestSyncBanner" class="guest-sync-banner">
+            <span>Guest mode: ticks save on this device. Sign in with Google to sync across devices.</span>
+            <button type="button" class="btn-accent" id="guestSignInBtn">Sign in with Google to sync across devices</button>
+        </div>
+
         <section class="hud-panel">
             <div class="hud-header">
                 <div class="hud-title">
@@ -592,7 +754,7 @@
                     <span id="resistance-name">GUEST [PS]</span>
                 </div>
                 <div style="display:flex; align-items:center; flex-wrap:wrap; gap:10px;">
-                    <button type="button" id="liveFollowBtn" class="live-follow-btn hidden" title="Move the game pill to whatever you're playing on PlayStation">
+                    <button type="button" id="liveFollowBtn" class="live-follow-btn hidden" title="Jump to the PlayStation game you are playing, when PSN ID and NPSSO (or shared squad NPSSO) are available">
                         <i class="fas fa-tower-broadcast"></i> <span>AUTO-SWITCH: ON</span>
                     </button>
                     <div>
@@ -607,7 +769,7 @@
                 </div>
             </div>
 
-            <!-- Dynamic Game Selector Pills Mount -->
+            <!-- Dynamic Game Selector Dropdown Mount -->
             <div class="game-pills-bar" id="gamePillsContainer">
                 <!-- Generated dynamically via Universal.js -->
             </div>
@@ -653,6 +815,19 @@
             <!-- Dynamic Category Content Injected Here -->
         </div>
 
+        <noscript>
+            <section class="hud-panel">
+                <h1>Game collectible trackers</h1>
+                <p>Open a tracker: <a href="/games/all?game=wildlands">Ghost Recon Wildlands</a> (1003 collectibles, interactive map),
+                <a href="/games/all?game=farcry5">Far Cry 5</a> (68 collectibles),
+                <a href="/games/all?game=cotw">theHunter: Call of the Wild</a>,
+                <a href="/games/all?game=fs25">Farming Simulator 25</a>,
+                <a href="/games/all?game=powerwash2">PowerWash Simulator 2</a>,
+                <a href="/games/all?game=snresistance">Sniper Elite: Resistance</a>.
+                Full list: <a href="/games/">game index</a>.</p>
+            </section>
+        </noscript>
+
     </main>
 
     <div id="authModal" class="modal-overlay hidden">
@@ -684,8 +859,8 @@
     </footer>
 
     <!-- Direct neighbor script binding (Same /games/ directory) -->
-    <script src="./coord-search.js?v=20261224a"></script>
-    <script src="./Universal.js?v=20261224b"></script>
+    <script src="./coord-search.js?v=20261224b"></script>
+    <script src="./Universal.js?v=20261224c"></script>
     <script src="./cotw-kills.js?v=20261214a"></script>
 </body>
 </html>

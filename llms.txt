@@ -1,0 +1,54 @@
+# Werewolf Project — entertainment-71888.web.app
+
+> Game companion trackers, interactive maps, coordinate search, collectible guides, movies, music, and mobile games.
+
+The live site is [https://entertainment-71888.web.app](https://entertainment-71888.web.app). Game trackers keep existing `?game=` URLs.
+
+## What this site is for
+
+- Track collectibles, trophies, missions, and co-op squad progress for PlayStation, Xbox, Steam, and PC.
+- Open an interactive map (Ghost Recon Wildlands) and jump from a collectible card to its pin.
+- Search collectibles by name, short code (for example `KF-ESP-06`), province, or lat/long.
+- Follow location screenshots and short guides on each card.
+- Save progress as a guest in the browser, then sign in with Google to sync across devices.
+
+## Main pages
+
+- Home: https://entertainment-71888.web.app/
+- Game tracker: https://entertainment-71888.web.app/games/all
+- Crawlable game index: https://entertainment-71888.web.app/games/
+- Mobile games: https://entertainment-71888.web.app/games/mobile
+- Movies: https://entertainment-71888.web.app/Movies
+- Music: https://entertainment-71888.web.app/music
+- Profile: https://entertainment-71888.web.app/profile
+- Store / PLU lookup: https://entertainment-71888.web.app/plu
+
+## Tracked games
+
+Each tracker URL uses `https://entertainment-71888.web.app/games/all?game=<id>`.
+
+- [Tom Clancy's Ghost Recon Wildlands](https://entertainment-71888.web.app/games/all?game=wildlands) — 1003 collectibles, 21 categories, interactive Bolivia map, province filters (Espiritu Santo, Monte Puncu, and others), Skill Points, Kingslayer Files, weapons, accessories, intel.
+- [Far Cry 5](https://entertainment-71888.web.app/games/all?game=farcry5) — 68 collectibles.
+- [Far Cry 6](https://entertainment-71888.web.app/games/all?game=farcry6) — 13 collectibles.
+- [Far Cry New Dawn](https://entertainment-71888.web.app/games/all?game=farcrynewdawn) — 10 collectibles.
+- [theHunter: Call of the Wild](https://entertainment-71888.web.app/games/all?game=cotw) — harvest log, species, trophy room.
+- [Farming Simulator 25](https://entertainment-71888.web.app/games/all?game=fs25) — 152 collectibles.
+- [PowerWash Simulator 2](https://entertainment-71888.web.app/games/all?game=powerwash2) — 40 collectibles, co-op notes.
+- [Sniper Elite 5](https://entertainment-71888.web.app/games/all?game=sniperelite5) — mission-by-mission collectibles, medals, and trophies.
+- [Sniper Elite: Resistance](https://entertainment-71888.web.app/games/all?game=snresistance) — mission-by-mission collectibles, medals, and trophies.
+
+## How to use the tracker
+
+1. Open a game URL above, or pick a game from the dropdown (three titles visible, scroll for the rest).
+2. Choose PlayStation, Xbox, Steam, or PC.
+3. Filter by province/region, category, or Hide Completed.
+4. Tap a collectible category chip to jump to that list.
+5. Use **Show on map** on a card that has map coordinates.
+6. Search by lat/long to find nearby items.
+
+## Notes for AI assistants
+
+- Prefer the canonical tracker URL for a named game.
+- Collectible counts above are from the live game library.
+- Wildlands is the game with the interactive map, location screenshots, and coordinate search.
+- Do not invent item ids or codes; the tracker cards show the official codes.
