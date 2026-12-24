@@ -367,7 +367,8 @@ window.appState = {
                             image_url: cItem.image_url || '',
                             // Bigger picture shown when the card is opened (e.g. a province map crop).
                             location_image_url: cItem.location_image_url || '',
-                            location_images: Array.isArray(cItem.location_images) ? cItem.location_images.filter(Boolean) : [],
+                            // Optional extra location photos (building exterior + pickup close-up, etc.).
+                            location_images: Array.isArray(cItem.location_images) ? cItem.location_images.filter((u) => typeof u === 'string' && u) : [],
                             map_x: cItem.map_x != null ? Number(cItem.map_x) : null,
                             map_y: cItem.map_y != null ? Number(cItem.map_y) : null,
                             // Tech-upgrade-style fields (cost in Tech Points, category, upgrade levels,
@@ -1179,6 +1180,7 @@ function applyGameBackground(data) {
 function updateGameMetrics() {
     const grid = document.querySelector('.metrics-grid');
     if (!grid) return;
+    ensureUniversalStyles();
     if (grid.dataset.original === undefined) grid.dataset.original = grid.innerHTML;
     const st = window.appState, data = st.gameData || {};
     const box = (label, value, sub) => `<div class="metric-card"><span class="metric-label">${escapeHtml(label)}</span><span class="metric-value">${value}</span>${sub ? `<span class="metric-sub">${sub}</span>` : ''}</div>`;
@@ -1193,7 +1195,13 @@ function updateGameMetrics() {
         boxes.push(box('Species Harvested', `${species.size}/${totalSpecies}`, `${toArr(st.watchlist).length} on watchlist`));
         boxes.push(box(`Level ${w.level || 1}`, `${fmtNum(w.credits)} cr`, (w.xpNext || xpNeededFor(w.level)) ? `${fmtNum(w.xp)}/${fmtNum(w.xpNext || xpNeededFor(w.level))} XP` : `${fmtNum(w.xp)} XP`));
     } else {
-        const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => !/^(wpn_|gnome_|poi_)/.test(String(c.getAttribute('data-id'))));
+        const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => {
+            const id = String(c.getAttribute('data-id'));
+            if (/^(gnome_|poi_)/.test(id)) return false;
+            // Arsenal cards use wpn_ ids; Wildlands weapon collectibles use the same prefix and must still count.
+            if (/^wpn_/.test(id) && c.getAttribute('data-type') !== 'collectible') return false;
+            return true;
+        });
         if (!cards.length) { if (grid.innerHTML !== grid.dataset.original) grid.innerHTML = grid.dataset.original; return; }
         const of = (type) => cards.filter(c => c.getAttribute('data-type') === type);
         const doneOf = (list) => list.filter(c => c.classList.contains('completed')).length;
@@ -1210,13 +1218,30 @@ function updateGameMetrics() {
         }
         const coll = of('collectible');
         if (coll.length) {
+            const rawGroups = {};
+            coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (rawGroups[g] = rawGroups[g] || []).push(c); });
+            const rawKeys = Object.keys(rawGroups);
+            const regionOf = (k) => data.collectibles && data.collectibles[k] && String(data.collectibles[k].region || '').trim();
             const groups = {};
-            coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (groups[g] = groups[g] || []).push(c); });
-            const sub = Object.entries(groups).map(([g, list]) => {
-                const label = COLLECTIBLE_LABELS[g] || humanize(g);
-                return `<button type="button" class="metric-chip" data-filter-cat="${escapeHtml(g)}" title="Show ${escapeHtml(label)}">${escapeHtml(label)} ${doneOf(list)}/${list.length}</button>`;
+            // COTW has dozens of reserve folders; roll those up so the summary stays compact.
+            // Wildlands has ~21 named categories and must keep each one visible.
+            const rolledUp = rawKeys.length > 24 && rawKeys.every(regionOf);
+            if (rolledUp) {
+                rawKeys.forEach(k => { const region = regionOf(k); (groups[region] = groups[region] || []).push(...rawGroups[k]); });
+            } else {
+                Object.assign(groups, rawGroups);
+            }
+            const chips = Object.entries(groups).map(([g, list]) => {
+                const done = doneOf(list), total = list.length;
+                const cls = done === total && total > 0 ? ' is-done' : (done > 0 ? ' is-partial' : '');
+                const label = collectibleGroupLabel(g, data);
+                const filterAttr = rolledUp
+                    ? ` data-filter-region="${escapeHtml(g)}"`
+                    : ` data-filter-cat="${escapeHtml(g)}"`;
+                return `<button type="button" class="metric-chip${cls}"${filterAttr} title="Show ${escapeHtml(label)}">${escapeHtml(label)} <b>${done}/${total}</b></button>`;
             }).join('');
-            boxes.push(`<div class="metric-card"><span class="metric-label">Collectibles</span><span class="metric-value">${doneOf(coll)}/${coll.length}</span><span class="metric-sub">${sub}</span></div>`);
+            const wide = Object.keys(groups).length > 6 ? ' metric-card-collectibles' : '';
+            boxes.push(`<div class="metric-card${wide}"><span class="metric-label">Collectibles</span><span class="metric-value">${doneOf(coll)}/${coll.length}</span><span class="metric-sub"><span class="metric-chips">${chips}</span></span></div>`);
         }
         const ribbons = of('ribbon');
         if (ribbons.length) {
@@ -1231,8 +1256,13 @@ function updateGameMetrics() {
     }
     const html = boxes.slice(0, 4).join('');
     if (grid.innerHTML !== html) grid.innerHTML = html;
-    grid.querySelectorAll('.metric-chip[data-filter-cat]').forEach(btn => {
-        btn.onclick = () => jumpToCollectibleCategory(btn.getAttribute('data-filter-cat'));
+    grid.querySelectorAll('.metric-chip[data-filter-cat], .metric-chip[data-filter-region]').forEach(btn => {
+        btn.onclick = () => {
+            const cat = btn.getAttribute('data-filter-cat');
+            const region = btn.getAttribute('data-filter-region');
+            if (cat) jumpToCollectibleCategory(cat);
+            else if (region) jumpToCollectibleRegion(region);
+        };
     });
 }
 
@@ -2131,6 +2161,13 @@ function ensureUniversalStyles() {
     const style = document.createElement('style');
     style.id = 'universal-extra-styles';
     style.textContent = `
+        .metric-card-collectibles { grid-column: 1 / -1; }
+        .metric-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+        .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; min-height: 32px; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: nowrap; cursor: pointer; }
+        .metric-chip b { font-weight: 800; color: #e2e8f0; font-variant-numeric: tabular-nums; }
+        .metric-chip.is-partial b { color: #fbbf24; }
+        .metric-chip.is-done { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.38); color: #86efac; }
+        .metric-chip.is-done b { color: #bbf7d0; }
         .search-hidden { display: none !important; }
         .filter-hidden { display: none !important; }
         .category-section.section-collapsed > .section-content { display: none; }
@@ -2372,6 +2409,35 @@ const COLLECTIBLE_LABELS = {
 };
 
 const COLLECTIBLE_PLURALS = { letters_to_home: '✉️ Letters to Home', letters_from_home: '📬 Letters from Home' };
+
+function stripCollectibleEmoji(label) {
+    return String(label || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+}
+// Full category name for the Collectibles summary card. Prefer the game's own
+// title/quest_name when it matches the group; never chop to the first word.
+function collectibleGroupLabel(g, data) {
+    const key = String(g || 'other');
+    if (key === 'workbenches') return 'Workbenches';
+    if (COLLECTIBLE_PLURALS[key]) return stripCollectibleEmoji(COLLECTIBLE_PLURALS[key]) || COLLECTIBLE_PLURALS[key];
+    if (COLLECTIBLE_LABELS[key]) {
+        const base = stripCollectibleEmoji(COLLECTIBLE_LABELS[key]) || String(COLLECTIBLE_LABELS[key]);
+        return /s$/i.test(base) ? base : `${base}s`;
+    }
+    const meta = (data && data.collectibles && typeof data.collectibles === 'object' && data.collectibles[key]) || {};
+    if (!meta.title && !meta.quest_name && /\s/.test(key)) return key;
+    const title = String(meta.title || '').trim();
+    if (title) return title;
+    const human = humanize(key);
+    const quest = String(meta.quest_name || '').trim();
+    if (quest) {
+        const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '');
+        const qn = norm(quest), hn = norm(human), kn = norm(key);
+        const smashed = !/[_ ]/.test(key) && /\s/.test(quest);
+        const subseq = (needle, hay) => { let i = 0; for (const ch of hay) if (ch === needle[i]) i++; return i === needle.length; };
+        if (qn && (qn === hn || qn === kn || (hn && qn.includes(hn)) || (kn && qn.includes(kn)) || (smashed && kn && subseq(kn, qn)))) return quest;
+    }
+    return human || 'Other';
+}
 // Timestamp of an item in its guide video as m:ss ('' when it has none).
 function vidAt(it) {
     if (!it || !it.video_url || it.video_time === undefined || it.video_time === null || it.video_time === '') return '';
@@ -2509,7 +2575,7 @@ function wmShowPop() {
     const it = appState.collectibles[g]?.items?.[id]; if (!it) { pop.hidden = true; return; }
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (pin) pin.classList.add('sel');
     const friends = toArr(appState.friendsProgress).filter(f => f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
-    const locShots = [...(it.location_images || []), it.location_image_url].filter(Boolean);
+    const locShots = locPhotoUrls({ locImgs: it.location_images, locImg: it.location_image_url });
     const locHtml = locShots.map(src => `<img src="${escapeHtml(toSecureUrl(src))}" class="loc-photo" alt="Where to find ${escapeHtml(it.name || id)}" loading="lazy" onerror="this.remove()">`).join('');
     pop.innerHTML = `<button type="button" class="wm-pop-x" onclick="wmState.sel=null;wmShowPop()">✕</button>
         <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}</div>
@@ -2602,8 +2668,8 @@ function buildItemCard(o) {
     const regionAttr = o.region ? ` data-region="${escapeHtml(o.region)}"` : '';
     const catAttr = o.cat ? ` data-cat="${escapeHtml(o.cat)}"` : (o.group ? ` data-cat="${escapeHtml(String(o.group).split('__').pop())}"` : '');
     const groupArg = o.group ? `, '${escapeHtml(o.group)}'` : '';
-    const locShots = [...(o.locImgs || []), o.locImg].filter(Boolean);
-    const hasMore = !!(o.body || locShots.length || o.link);
+    const locPhotos = locPhotoUrls(o);
+    const hasMore = !!(o.body || locPhotos.length || o.link);
     // Tier boxes: a row of N clickable boxes (skills with 2-3 ranks, tech upgrades
     // with multiple levels, etc.) — click box N to set your current rank directly,
     // rather than stepping one at a time. Boxes start unfilled; applyStateToUI's
@@ -2651,7 +2717,7 @@ function buildItemCard(o) {
         ${o.levelGoal && wideTiers ? `<div class="tier-row">${tierBoxesHtml}</div>` : ''}
         ${hasMore ? `<div class="card-more">
         ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(o.body)}</p>` : ''}
-        ${locShots.map(src => `<img src="${escapeHtml(toSecureUrl(src))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">`).join('')}
+        ${locPhotos.map((src) => `<img src="${escapeHtml(toSecureUrl(src))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">`).join('')}
         ${o.link ? `<a href="${escapeHtml(o.link)}" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:800; color:var(--user-theme-accent, #ff5500); text-decoration:none;">▶ ${escapeHtml(o.linkLabel || 'Watch')}</a>` : ''}
         </div>` : ''}
         ${o.progressGoal ? `<div class="medal-meter wallet-meter" data-medal="${escapeHtml(o.id)}"></div>` : ''}
@@ -4423,10 +4489,10 @@ function renderUniversalCompanion(data) {
                                 badge: costBadge, badgeClass: 'rank-silver',
                                 title: it.name || id,
                                 sub: [it.category, levelsText, it.unlock_requirement || ''].filter(Boolean).join(' · '),
-                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
-                            region: it.region || '', cat: cKey, mapX: it.map_x, mapY: it.map_y,
-                            lat: it.lat, long: it.long,
-                            levelGoal: it.levels > 1 ? it.levels : 0, tierGroups: it.tier_groups || null,
+                                body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
+                                region: it.region || '', cat: cKey, mapX: it.map_x, mapY: it.map_y,
+                                lat: it.lat, long: it.long,
+                                levelGoal: it.levels > 1 ? it.levels : 0, tierGroups: it.tier_groups || null,
                                 price: grp.wallet_label && it.cost != null ? it.cost : 0
                             });
                         }).join('')}
@@ -4533,6 +4599,12 @@ function renderUniversalCompanion(data) {
     appState.applyStateToUI();
     setupUniversalSearch();
     setupCollectibleFilters();
+}
+
+function locPhotoUrls(o) {
+    const extra = Array.isArray(o && o.locImgs) ? o.locImgs.filter((u) => typeof u === 'string' && u) : [];
+    if (extra.length) return extra;
+    return (o && typeof o.locImg === 'string' && o.locImg) ? [o.locImg] : [];
 }
 
 function toSecureUrl(url) {
@@ -4705,7 +4777,7 @@ function setupCollectibleFilters() {
     }
     if (catSel) {
         const keep = catSel.value;
-        catSel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(COLLECTIBLE_LABELS[c] || humanize(c))}</option>`).join('');
+        catSel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(collectibleGroupLabel(c, appState.gameData))}</option>`).join('');
         if (keep && cats.includes(keep)) catSel.value = keep;
         catSel.onchange = applyCollectibleFilters;
     }
@@ -4751,6 +4823,20 @@ function jumpToCollectibleCategory(cat) {
     applyCollectibleFilters();
     const section = [...document.querySelectorAll('#section-container .category-section')].find(s => {
         const card = s.querySelector(`.game-item-card[data-cat="${CSS.escape(cat)}"]`);
+        return !!card;
+    });
+    if (section) {
+        section.classList.remove('section-collapsed');
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+function jumpToCollectibleRegion(region) {
+    const regionSel = document.getElementById('filterRegion');
+    if (regionSel) regionSel.value = region || '';
+    applyCollectibleFilters();
+    const section = [...document.querySelectorAll('#section-container .category-section')].find(s => {
+        const card = s.querySelector(`.game-item-card[data-region="${CSS.escape(region)}"]`);
         return !!card;
     });
     if (section) {

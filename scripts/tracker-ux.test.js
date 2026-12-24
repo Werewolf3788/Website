@@ -22,6 +22,9 @@ assert.ok(uni.includes('Hide Completed') || all.includes('Hide Completed'), 'hid
 assert.ok(uni.includes('Show on map'), 'show on map button');
 assert.ok(uni.includes('mergeGuestProgressIntoState'), 'guest progress merge');
 assert.ok(uni.includes('metric-chip'), 'clickable collectible chips');
+assert.ok(uni.includes('collectibleGroupLabel'), 'full collectible category labels');
+assert.ok(uni.includes('data-filter-cat'), 'chips jump to a category');
+assert.ok(!uni.includes(".split(' ')[0]"), 'summary chips are not chopped to the first word');
 assert.ok(fs.existsSync(path.join(root, 'robots.txt')), 'robots.txt');
 assert.ok(fs.existsSync(path.join(root, 'sitemap.xml')), 'sitemap.xml');
 assert.ok(fs.existsSync(path.join(root, 'llms.txt')), 'llms.txt');
