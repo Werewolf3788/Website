@@ -335,6 +335,10 @@ window.appState = {
                             region: cItem.region || group.region || '',
                             location: cItem.location || '',
                             guide: cItem.guide || '',
+                            // Geographic coords for proximity search. Prefer JSON lat/long;
+                            // otherwise parse a pair out of location/guide text.
+                            lat: (window.WWCoordSearch && WWCoordSearch.itemCoords(cItem) || {}).lat ?? null,
+                            long: (window.WWCoordSearch && WWCoordSearch.itemCoords(cItem) || {}).long ?? null,
                             image_url: cItem.image_url || '',
                             // Bigger picture shown when the card is opened (e.g. a province map crop).
                             location_image_url: cItem.location_image_url || '',
@@ -2087,6 +2091,8 @@ function ensureUniversalStyles() {
             border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
         .uni-search-btn:hover { border-color: var(--user-theme-accent, #ff5500); color: #fff; }
         .uni-search-count { flex-basis: 100%; font-size: 0.75rem; color: #94a3b8; min-height: 1em; }
+        .coord-near { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+            background: rgba(56,189,248,0.16); color: #7dd3fc; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; }
         .card-more { display: none; margin-top: 2px; }
         .game-item-card.more-open .card-more { display: block; }
         .card-more-toggle h3 { display: flex; align-items: center; gap: 6px; }
@@ -2520,9 +2526,12 @@ function updateWorldMap() {
     if (wmState.sel) wmShowPop();
 }
 function buildItemCard(o) {
-    const search = [o.code, o.code ? String(o.code).replace(/-/g, '') : '', o.title, o.sub, o.body, o.badge, o.ctx, o.type].filter(Boolean).join(' ').toLowerCase();
+    const coordBits = (o.lat != null && o.long != null) ? `${o.lat} ${o.long}` : '';
+    const search = [o.code, o.code ? String(o.code).replace(/-/g, '') : '', o.title, o.sub, o.body, o.badge, o.ctx, o.type, coordBits].filter(Boolean).join(' ').toLowerCase();
     const img = o.img ? toSecureUrl(o.img) : '';
     const groupAttr = (o.group ? ` data-group="${escapeHtml(o.group)}"` : '') + (o.bonusFor ? ` data-bonus-for="${escapeHtml(o.bonusFor)}"` : '');
+    const coordAttr = (o.lat != null && o.long != null && Number.isFinite(Number(o.lat)) && Number.isFinite(Number(o.long)))
+        ? ` data-lat="${Number(o.lat)}" data-long="${Number(o.long)}"` : '';
     const groupArg = o.group ? `, '${escapeHtml(o.group)}'` : '';
     const hasMore = !!(o.body || o.locImg || o.link);
     // Tier boxes: a row of N clickable boxes (skills with 2-3 ranks, tech upgrades
@@ -2546,13 +2555,13 @@ function buildItemCard(o) {
         ? `<button type="button" class="bonus-star-btn" data-bonus-id="${escapeHtml(o.id)}" data-bonus-group="${escapeHtml(o.group || '')}" title="${escapeHtml(o.bonus.name || 'Bonus Medal')}: ${escapeHtml(o.bonus.desc || '')}" onclick="appState.toggleBonus('${escapeHtml(o.id)}', '${escapeHtml(o.group || '')}')">★</button>`
         : '';
     return `
-    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
+    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div class="${hasMore ? 'card-more-toggle' : ''}" style="display:flex; gap:10px; align-items:center; min-width:0; flex:1 1 auto; ${hasMore ? 'cursor:pointer;' : ''}"${hasMore ? ` onclick="this.closest('.game-item-card').classList.toggle('more-open')"` : ''}>
                 ${img ? `<img src="${img}" alt="" loading="lazy" style="${o.wideImg ? 'width:96px; height:40px; object-fit:contain; background:#0f172a;' : 'width:40px; height:40px; object-fit:cover;'} border-radius:6px; flex:0 0 auto;" onerror="this.style.display='none'">` : ''}
                 <div style="min-width:0;">
                     <span class="trophy-rank ${o.badgeClass || 'rank-bronze'}">${escapeHtml(o.badge || '')}</span>${o.code ? ` <span class="item-code" title="Type this code in search to jump to it">${escapeHtml(o.code)}</span>` : ''}
-                    <h3 style="color:#fff; font-size:0.95rem; margin-top:4px;">${escapeHtml(o.title || '')}${hasMore ? ' <span class="card-chevron">▾</span>' : ''}</h3>
+                    <h3 style="color:#fff; font-size:0.95rem; margin-top:4px;">${escapeHtml(o.title || '')}${hasMore ? ' <span class="card-chevron">▾</span>' : ''}<span class="coord-near" hidden></span></h3>
                     ${o.sub ? `<div class="card-sub" style="font-size:0.75rem; color:#94a3b8;">${escapeHtml(o.sub)}</div>` : ''}
                 </div>
             </div>
@@ -2967,6 +2976,75 @@ function searchNear(t, w) {
     }
     return prev[w.length] <= max;
 }
+function cardCoordPair(card) {
+    if (!window.WWCoordSearch) return null;
+    if (card.hasAttribute('data-lat') && card.hasAttribute('data-long')) {
+        const lat = Number(card.getAttribute('data-lat')), lng = Number(card.getAttribute('data-long'));
+        if (WWCoordSearch.isGeo(lat, lng)) return { lat, long: lng };
+    }
+    return WWCoordSearch.parsePairFromText(card.getAttribute('data-search') || '');
+}
+function rememberCardOrder(container) {
+    container.querySelectorAll('.trophy-grid').forEach(grid => {
+        [...grid.children].forEach((c, i) => { if (c.dataset.ord == null) c.dataset.ord = String(i); });
+    });
+}
+function restoreCardOrder(container) {
+    container.querySelectorAll('.trophy-grid').forEach(grid => {
+        const cards = [...grid.children].filter(c => c.classList && c.classList.contains('game-item-card'));
+        if (!cards.some(c => c.dataset.ord != null)) return;
+        cards.sort((a, b) => Number(a.dataset.ord || 0) - Number(b.dataset.ord || 0));
+        cards.forEach(c => grid.appendChild(c));
+    });
+}
+function clearCoordBadges(container) {
+    container.querySelectorAll('.coord-near').forEach(el => { el.hidden = true; el.textContent = ''; });
+}
+function applyCoordSearch(container, cards, sections, countEl, query) {
+    const CS = window.WWCoordSearch;
+    rememberCardOrder(container);
+    clearCoordBadges(container);
+    const scored = [];
+    cards.forEach(c => {
+        const pair = cardCoordPair(c);
+        if (!pair) { c.classList.add('search-hidden'); return; }
+        const km = CS.haversineKm(query, pair);
+        if (km <= CS.RADIUS_KM) scored.push({ c, km });
+        else c.classList.add('search-hidden');
+    });
+    scored.sort((a, b) => a.km - b.km);
+    scored.forEach((row, i) => {
+        row.c.classList.remove('search-hidden');
+        const badge = row.c.querySelector('.coord-near');
+        if (badge) { badge.hidden = false; badge.textContent = `#${i + 1} · ${CS.formatKm(row.km)}`; }
+    });
+    // Nearest-first inside each grid so the closest card in a folder is on top.
+    container.querySelectorAll('.trophy-grid').forEach(grid => {
+        const vis = [...grid.children].filter(c => c.classList && c.classList.contains('game-item-card') && !c.classList.contains('search-hidden'));
+        vis.sort((a, b) => {
+            const ia = scored.findIndex(r => r.c === a), ib = scored.findIndex(r => r.c === b);
+            return ia - ib;
+        });
+        vis.forEach(c => grid.appendChild(c));
+    });
+    sections.slice().reverse().forEach(s => {
+        if (s.dataset.prevCollapsed === undefined) s.dataset.prevCollapsed = s.classList.contains('section-collapsed') ? '1' : '0';
+        const has = !!s.querySelector('.game-item-card:not(.search-hidden)');
+        s.classList.toggle('search-hidden', !has);
+        if (has) s.classList.remove('section-collapsed');
+    });
+    const closest = scored[0];
+    const closestCode = closest && (closest.c.querySelector('.item-code') || {}).textContent;
+    if (countEl) {
+        countEl.innerText = scored.length
+            ? `${scored.length} nearby · closest ${closestCode || 'match'} (${CS.formatKm(closest.km)})`
+            : 'No nearby items';
+    }
+    document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !scored.length; });
+    updateWorldMap();
+    if (closest) closest.c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
 function runUniversalSearch(raw) {
     const container = document.getElementById('section-container');
     const countEl = document.getElementById('universalSearchCount');
@@ -2975,6 +3053,9 @@ function runUniversalSearch(raw) {
     const q = String(raw || '').trim().toLowerCase();
     const cards = container.querySelectorAll('.game-item-card');
     const sections = Array.from(container.querySelectorAll('.category-section')).filter(s => s.id !== 'worldMapSection');
+
+    restoreCardOrder(container);
+    clearCoordBadges(container);
 
     if (!q) {
         cards.forEach(c => c.classList.remove('search-hidden'));
@@ -2988,6 +3069,15 @@ function runUniversalSearch(raw) {
         if (countEl) countEl.innerText = '';
         document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = true; }); updateWorldMap();
         return;
+    }
+
+    if (window.WWCoordSearch) {
+        const items = [...cards].map(c => cardCoordPair(c)).filter(Boolean);
+        const coordQ = WWCoordSearch.parseSearchQuery(raw, WWCoordSearch.boundsOf(items));
+        if (coordQ) {
+            applyCoordSearch(container, cards, sections, countEl, coordQ);
+            return;
+        }
     }
 
     // A code like "ac-ita-05" / "acita05" / "AC ITA 05" jumps straight to that one item.
@@ -4320,6 +4410,7 @@ function renderUniversalCompanion(data) {
         // Section name + item type are searchable too ("koani kingslayer", "barvechos weapon case").
         ctx: [humanize(cKey), data.collectibles && data.collectibles[cKey] && data.collectibles[cKey].quest_name, it.category, it.tags].filter(Boolean).join(' '),
         title: it.name || id, sub: it.location || '', code: it.code || '',
+        lat: it.lat, long: it.long,
         bonusFor: it.bonus_for && it.bonus_for.id,
         body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
         levelGoal: it.levels > 1 ? it.levels : 0, bonus: it.bonus || null,
@@ -4378,7 +4469,7 @@ function renderUniversalCompanion(data) {
     // e.g. "libertad #4", "skill point #3", "interview", "ak-47".
     const searchBar = `<div class="uni-search-wrap">
             <input type="search" id="universalSearchInput" class="uni-search-input" autocomplete="off"
-                   placeholder="Search: name, code (AC-ITA-05), #number, province or place (e.g. libertad #4, skill point #3)">
+                   placeholder="Search: name, code (AC-ITA-05), coords (-14.4811 -61.9255), province or place">
             <span class="mark-shown-bar" hidden>
                 <button type="button" class="uni-search-btn" onclick="appState.markShown(true)">✓ Mark all shown</button>
                 <button type="button" class="uni-search-btn" onclick="appState.markShown(false)">Clear shown</button>
