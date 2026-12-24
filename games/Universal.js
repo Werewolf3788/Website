@@ -261,6 +261,7 @@ window.appState = {
                 pill.classList.remove('active');
             }
         });
+        refreshGameDropdownLabel();
 
         this.friendsProgress = [];
         await loadAndHydrateGame(CURRENT_GAME_KEY);
@@ -295,11 +296,14 @@ window.appState = {
         }
 
         await this.loadProgress();
+        if (window.__gamesCatalog) renderGameDropdown(window.__gamesCatalog);
         if (this.currentUser) {
             this.syncFriendsProgress();
             if (this.psnGamertag) {
                 await autoCheckUserPsnTrophies();
             }
+            const ok = await refreshPsnAutoJumpEligibility();
+            if (ok && this.psnGamertag) startLiveGameFollow(this.psnGamertag).catch(e => console.warn('[Live game follow]', e));
         }
     },
 
@@ -320,6 +324,7 @@ window.appState = {
         if (titleHeader) titleHeader.innerText = this.gameTitle;
         const pageTitle = document.getElementById('pageHeaderTitle');
         if (pageTitle) pageTitle.innerText = `${this.gameTitle} — Field Companion`;
+        applyGameSeo(data);
 
         searchGamePosterArt(ACTIVE_COMM_ID, this.gameTitle);
 
@@ -362,6 +367,9 @@ window.appState = {
                             image_url: cItem.image_url || '',
                             // Bigger picture shown when the card is opened (e.g. a province map crop).
                             location_image_url: cItem.location_image_url || '',
+                            location_images: Array.isArray(cItem.location_images) ? cItem.location_images.filter(Boolean) : [],
+                            map_x: cItem.map_x != null ? Number(cItem.map_x) : null,
+                            map_y: cItem.map_y != null ? Number(cItem.map_y) : null,
                             // Tech-upgrade-style fields (cost in Tech Points, category, upgrade levels,
                             // and a Defiance-style unlock condition); harmless passthrough for any
                             // game that doesn't use them.
@@ -830,7 +838,9 @@ window.appState.loadProgress = async function() {
             } else {
                 this.applyStateToUI();
             }
+            const mergedGuest = mergeGuestProgressIntoState(this, !doc.exists);
             this._loadedKey = wantKey;
+            if (mergedGuest) this.saveProgress();
             startLiveSave(this, docRef, wantKey);
             psnReady.then(() => { if (wantKey === this.saveKey()) startLivePsn(this); });
         } catch (err) {
@@ -1140,6 +1150,7 @@ window.appState.applyStateToUI = function() {
     });
     applyFriendMarks();
     updateGameMetrics();
+    applyCollectibleFilters();
 };
 
 // Game poster art as the page wallpaper (cards stay 75% opaque on top).
@@ -1201,8 +1212,11 @@ function updateGameMetrics() {
         if (coll.length) {
             const groups = {};
             coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (groups[g] = groups[g] || []).push(c); });
-            const sub = Object.entries(groups).map(([g, list]) => `${escapeHtml((COLLECTIBLE_LABELS[g] || humanize(g)).split(' ')[0])} ${doneOf(list)}/${list.length}`).join(' · ');
-            boxes.push(box('Collectibles', `${doneOf(coll)}/${coll.length}`, sub));
+            const sub = Object.entries(groups).map(([g, list]) => {
+                const label = COLLECTIBLE_LABELS[g] || humanize(g);
+                return `<button type="button" class="metric-chip" data-filter-cat="${escapeHtml(g)}" title="Show ${escapeHtml(label)}">${escapeHtml(label)} ${doneOf(list)}/${list.length}</button>`;
+            }).join('');
+            boxes.push(`<div class="metric-card"><span class="metric-label">Collectibles</span><span class="metric-value">${doneOf(coll)}/${coll.length}</span><span class="metric-sub">${sub}</span></div>`);
         }
         const ribbons = of('ribbon');
         if (ribbons.length) {
@@ -1217,6 +1231,9 @@ function updateGameMetrics() {
     }
     const html = boxes.slice(0, 4).join('');
     if (grid.innerHTML !== html) grid.innerHTML = html;
+    grid.querySelectorAll('.metric-chip[data-filter-cat]').forEach(btn => {
+        btn.onclick = () => jumpToCollectibleCategory(btn.getAttribute('data-filter-cat'));
+    });
 }
 
 // The mission picked here shows on the stream overlay's tracker panel.
@@ -2115,6 +2132,7 @@ function ensureUniversalStyles() {
     style.id = 'universal-extra-styles';
     style.textContent = `
         .search-hidden { display: none !important; }
+        .filter-hidden { display: none !important; }
         .category-section.section-collapsed > .section-content { display: none; }
         .category-section .category-section { margin-top: 10px; margin-left: 4px; }
         .category-section .category-section > .category-header { opacity: 0.95; }
@@ -2159,8 +2177,12 @@ function ensureUniversalStyles() {
         .wm-pin.focus { animation: wmPulse 1.2s ease-out 3; }
         @keyframes wmPulse { 0% { box-shadow: 0 0 0 3px #fff, 0 0 0 0 rgba(250,204,21,.9); } 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 22px rgba(250,204,21,0); } }
         .item-code { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 6px; background: #0f172a; border: 1px solid #334155; color: #fbbf24; font: 800 .72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; vertical-align: middle; user-select: all; }
-        .wm-view-btn { margin-top: 8px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #93c5fd; font-size: .78rem; font-weight: 800; cursor: pointer; }
+        .wm-view-btn { margin-top: 8px; min-height: 44px; padding: 8px 12px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #93c5fd; font-size: .78rem; font-weight: 800; cursor: pointer; }
         .wm-view-btn:hover { background: #1e293b; color: #fff; }
+        .wm-pop img.loc-photo { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin: 6px 0; display: block; }
+        .collectible-filter-bar { position: sticky; top: calc(var(--ww-bar-h, 64px) + 62px); z-index: 490; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg-surface, #131d31); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
+        .collectible-filter-bar select, .collectible-filter-bar .hide-done-btn { min-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
+        .hide-done-btn.is-on { border-color: #22c55e; color: #86efac; }
         .wm-bar { position: relative; z-index: 6; min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
         .wm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .75rem; font-weight: 800; cursor: pointer; }
         .wm-chip.off { opacity: .4; }
@@ -2422,7 +2444,7 @@ function worldMapHtml(data) {
                 <div class="wm-zoom"><button type="button" data-z="in">+</button><button type="button" data-z="out">−</button><button type="button" data-z="reset">⟲</button></div>
                 <div class="wm-pop" id="wmPop" hidden></div>
             </div>
-            <div style="font-size:.7rem;color:#64748b;margin-top:6px;">Drag to move, scroll or pinch to zoom. Bright pins are what you still need; tap one for details. Searching above zooms the map to what matches, and every item has a 📍 View on map button.</div>
+            <div style="font-size:.7rem;color:#64748b;margin-top:6px;">Drag to move, scroll or pinch to zoom. Bright pins are what you still need; tap one for details. Searching above zooms the map to what matches, and every item with a pin has a Show on map button.</div>
         </div></div>`;
 }
 function wmApply() {
@@ -2487,13 +2509,16 @@ function wmShowPop() {
     const it = appState.collectibles[g]?.items?.[id]; if (!it) { pop.hidden = true; return; }
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (pin) pin.classList.add('sel');
     const friends = toArr(appState.friendsProgress).filter(f => f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
+    const locShots = [...(it.location_images || []), it.location_image_url].filter(Boolean);
+    const locHtml = locShots.map(src => `<img src="${escapeHtml(toSecureUrl(src))}" class="loc-photo" alt="Where to find ${escapeHtml(it.name || id)}" loading="lazy" onerror="this.remove()">`).join('');
     pop.innerHTML = `<button type="button" class="wm-pop-x" onclick="wmState.sel=null;wmShowPop()">✕</button>
         <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}</div>
         <b>${escapeHtml(it.name || id)}</b>
         <div style="margin:3px 0 6px;color:#cbd5e1;">${escapeHtml(it.location || '')}</div>
-        ${it.guide ? `<div style="color:#94a3b8;max-height:5.5em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
+        ${locHtml}
+        ${it.guide ? `<div style="color:#94a3b8;max-height:8em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
         ${friends ? `<div style="margin-top:6px;">${friends}</div>` : ''}
-        <button type="button" class="uni-search-btn" style="margin-top:8px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${it.collected ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
+        <button type="button" class="uni-search-btn" style="margin-top:8px;min-height:44px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${it.collected ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
     pop.hidden = false;
 }
 window.wmState = wmState; window.wmShowPop = wmShowPop;
@@ -2521,8 +2546,11 @@ function wmAddCardButtons() {
     const have = new Set([...document.querySelectorAll('#wmInner .wm-pin')].map(p => p.dataset.g + '|' + p.dataset.id));
     document.querySelectorAll('#section-container .game-item-card[data-group][data-id]').forEach(card => {
         const g = card.getAttribute('data-group'), id = card.getAttribute('data-id');
-        if (!have.has(g + '|' + id) || card.querySelector('.wm-view-btn')) return;
-        const b = document.createElement('button'); b.type = 'button'; b.className = 'wm-view-btn'; b.textContent = '📍 View on map';
+        const hasPin = have.has(g + '|' + id);
+        const hasCoords = card.hasAttribute('data-lat') || card.hasAttribute('data-map');
+        if ((!hasPin && !hasCoords) || card.querySelector('.wm-view-btn')) return;
+        if (!hasPin) return;
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'wm-view-btn'; b.textContent = 'Show on map';
         b.onclick = (e) => { e.stopPropagation(); wmFocus(g, id); };
         card.appendChild(b);
     });
@@ -2569,8 +2597,13 @@ function buildItemCard(o) {
     const groupAttr = (o.group ? ` data-group="${escapeHtml(o.group)}"` : '') + (o.bonusFor ? ` data-bonus-for="${escapeHtml(o.bonusFor)}"` : '');
     const coordAttr = (o.lat != null && o.long != null && Number.isFinite(Number(o.lat)) && Number.isFinite(Number(o.long)))
         ? ` data-lat="${Number(o.lat)}" data-long="${Number(o.long)}"` : '';
+    const mapAttr = (o.mapX != null && o.mapY != null && Number.isFinite(Number(o.mapX)) && Number.isFinite(Number(o.mapY)))
+        ? ` data-map="1"` : '';
+    const regionAttr = o.region ? ` data-region="${escapeHtml(o.region)}"` : '';
+    const catAttr = o.cat ? ` data-cat="${escapeHtml(o.cat)}"` : (o.group ? ` data-cat="${escapeHtml(String(o.group).split('__').pop())}"` : '');
     const groupArg = o.group ? `, '${escapeHtml(o.group)}'` : '';
-    const hasMore = !!(o.body || o.locImg || o.link);
+    const locShots = [...(o.locImgs || []), o.locImg].filter(Boolean);
+    const hasMore = !!(o.body || locShots.length || o.link);
     // Tier boxes: a row of N clickable boxes (skills with 2-3 ranks, tech upgrades
     // with multiple levels, etc.) — click box N to set your current rank directly,
     // rather than stepping one at a time. Boxes start unfilled; applyStateToUI's
@@ -2592,7 +2625,7 @@ function buildItemCard(o) {
         ? `<button type="button" class="bonus-star-btn" data-bonus-id="${escapeHtml(o.id)}" data-bonus-group="${escapeHtml(o.group || '')}" title="${escapeHtml(o.bonus.name || 'Bonus Medal')}: ${escapeHtml(o.bonus.desc || '')}" onclick="appState.toggleBonus('${escapeHtml(o.id)}', '${escapeHtml(o.group || '')}')">★</button>`
         : '';
     return `
-    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
+    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${mapAttr}${regionAttr}${catAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div class="${hasMore ? 'card-more-toggle' : ''}" style="display:flex; gap:10px; align-items:center; min-width:0; flex:1 1 auto; ${hasMore ? 'cursor:pointer;' : ''}"${hasMore ? ` onclick="this.closest('.game-item-card').classList.toggle('more-open')"` : ''}>
                 ${img ? `<img src="${img}" alt="" loading="lazy" style="${o.wideImg ? 'width:96px; height:40px; object-fit:contain; background:#0f172a;' : 'width:40px; height:40px; object-fit:cover;'} border-radius:6px; flex:0 0 auto;" onerror="this.style.display='none'">` : ''}
@@ -2618,7 +2651,7 @@ function buildItemCard(o) {
         ${o.levelGoal && wideTiers ? `<div class="tier-row">${tierBoxesHtml}</div>` : ''}
         ${hasMore ? `<div class="card-more">
         ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(o.body)}</p>` : ''}
-        ${o.locImg ? `<img src="${escapeHtml(toSecureUrl(o.locImg))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">` : ''}
+        ${locShots.map(src => `<img src="${escapeHtml(toSecureUrl(src))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">`).join('')}
         ${o.link ? `<a href="${escapeHtml(o.link)}" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:800; color:var(--user-theme-accent, #ff5500); text-decoration:none;">▶ ${escapeHtml(o.linkLabel || 'Watch')}</a>` : ''}
         </div>` : ''}
         ${o.progressGoal ? `<div class="medal-meter wallet-meter" data-medal="${escapeHtml(o.id)}"></div>` : ''}
@@ -2824,7 +2857,8 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
                 badge: COLLECTIBLE_LABELS[cat] || humanize(cat), badgeClass: 'rank-bronze',
                 title: it.name, sub: [vidAt(it) ? `🎬 Guide video ${vidAt(it)}` : '', it.location].filter(Boolean).join(' · '),
                 body: [it.headline, it.author ? `— ${it.author}` : '', it.summary, it.unlocks ? `Unlocks: ${it.unlocks}` : ''].filter(Boolean).join(' '),
-                img: it.image_url, ctx, locImg: it.location_image_url,
+                img: it.image_url, ctx, locImg: it.location_image_url, locImgs: it.location_images,
+                region: it.region || m.region || '', cat, lat: it.lat, long: it.long, mapX: it.map_x, mapY: it.map_y,
                 link: it.video_url, linkLabel: vidAt(it) ? `Watch at ${vidAt(it)}` : 'Watch guide'
             }));
             groupCards.push(colCards[colCards.length - 1]);
@@ -2941,7 +2975,7 @@ function renderMissionSchema(data) {
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             <div class="uni-search-count" id="universalSearchCount"></div>
-        </div>`;
+        </div>` + collectibleFilterBarHtml();
 
     const chips = [];
     if (data.crossplay && data.crossplay.supported) chips.push(`<span class="game-chip on" title="${escapeHtml(data.crossplay.toggle || '')}">✔ Cross-play</span>`);
@@ -3104,7 +3138,9 @@ function runUniversalSearch(raw) {
             }
         });
         if (countEl) countEl.innerText = '';
-        document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = true; }); updateWorldMap();
+        document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = true; });
+        applyCollectibleFilters();
+        updateWorldMap();
         return;
     }
 
@@ -3172,7 +3208,9 @@ function runUniversalSearch(raw) {
     });
 
     if (countEl) countEl.innerText = matches ? `${closest ? 'No exact match - showing any word: ' : ''}${matches} result${matches === 1 ? '' : 's'}` : 'No results';
-    document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !matches; }); updateWorldMap();
+    document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !matches; });
+    applyCollectibleFilters();
+    updateWorldMap();
 }
 // Bulk marking: with a search active, tick (or clear) every checkbox card still showing,
 // e.g. search "koani skill point" then "Mark all shown". Cards with rank boxes are skipped.
@@ -4180,7 +4218,7 @@ function renderHuntingSchema(data) {
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             <div class="uni-search-count" id="universalSearchCount"></div>
-        </div>`;
+        </div>` + collectibleFilterBarHtml();
     const chips = [];
     if (data.crossplay) chips.push(`<span class="game-chip${data.crossplay.supported ? ' on' : ''}" title="${escapeHtml(data.crossplay.note || '')}">${data.crossplay.supported ? '✔ Cross-play' : '✖ No cross-play'}</span>`);
     if (data.multiplayer) chips.push(`<span class="game-chip">${escapeHtml(data.multiplayer)}</span>`);
@@ -4300,6 +4338,7 @@ function renderUniversalCompanion(data) {
         renderPsnTrophyList(data);
         appState.applyStateToUI();
         setupUniversalSearch();
+        setupCollectibleFilters();
         return;
     }
 
@@ -4307,6 +4346,7 @@ function renderUniversalCompanion(data) {
         container.innerHTML = renderMissionSchema(data);
         appState.applyStateToUI();
         setupUniversalSearch();
+        setupCollectibleFilters();
         return;
     }
 
@@ -4383,8 +4423,10 @@ function renderUniversalCompanion(data) {
                                 badge: costBadge, badgeClass: 'rank-silver',
                                 title: it.name || id,
                                 sub: [it.category, levelsText, it.unlock_requirement || ''].filter(Boolean).join(' · '),
-                                body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
-                                levelGoal: it.levels > 1 ? it.levels : 0, tierGroups: it.tier_groups || null,
+                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
+                            region: it.region || '', cat: cKey, mapX: it.map_x, mapY: it.map_y,
+                            lat: it.lat, long: it.long,
+                            levelGoal: it.levels > 1 ? it.levels : 0, tierGroups: it.tier_groups || null,
                                 price: grp.wallet_label && it.cost != null ? it.cost : 0
                             });
                         }).join('')}
@@ -4458,9 +4500,10 @@ function renderUniversalCompanion(data) {
                             // Section name + item type are searchable too ("koani kingslayer", "barvechos weapon case").
                             ctx: [humanize(cKey), data.collectibles && data.collectibles[cKey] && data.collectibles[cKey].quest_name, it.category, it.tags].filter(Boolean).join(' '),
                             title: it.name || id, sub: it.location || '', code: it.code || '',
-                            lat: it.lat, long: it.long,
+                            lat: it.lat, long: it.long, mapX: it.map_x, mapY: it.map_y,
+                            region: it.region || '', cat: cKey,
                             bonusFor: it.bonus_for && it.bonus_for.id,
-                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
+                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
                             levelGoal: it.levels > 1 ? it.levels : 0, bonus: it.bonus || null,
                             rankCosts: !!(it.rank_costs && it.rank_costs.length),
                             tierGroups: it.tier_groups || null
@@ -4485,10 +4528,11 @@ function renderUniversalCompanion(data) {
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
-    container.innerHTML = searchBar + worldMapHtml(data) + pinnedHtml + html;
+    container.innerHTML = searchBar + worldMapHtml(data) + collectibleFilterBarHtml() + pinnedHtml + html;
     setupWorldMap(data);
     appState.applyStateToUI();
     setupUniversalSearch();
+    setupCollectibleFilters();
 }
 
 function toSecureUrl(url) {
@@ -4528,7 +4572,93 @@ async function ownerKeyOfCode(v, code, readVal) {
   return null;
 }
 
-// Section 12: Game Pills Bar
+const CORE_SQUAD_TAGS = ['wildhorse_spirit', 'onelividman', 'darkwing69420', 'desdemonatiger'];
+const CORE_SQUAD_EMAIL_BITS = ['raykevin71888', 'cartnalray9'];
+
+function gameMatchesPlatform(gData, platform) {
+    const plats = gData && gData.platforms;
+    if (!plats || typeof plats !== 'object') return true;
+    const keys = Object.keys(plats).map(k => k.toLowerCase());
+    if (!keys.length) return true;
+    if (platform === 'ps') return keys.includes('playstation') || keys.includes('ps') || keys.includes('ps4') || keys.includes('ps5');
+    if (platform === 'xbox') return keys.includes('xbox');
+    if (platform === 'steam' || platform === 'pc') return keys.includes('steam') || keys.includes('pc') || keys.includes('windows') || keys.includes('microsoft');
+    return true;
+}
+
+function refreshGameDropdownLabel() {
+    const btn = document.getElementById('gameDropdownBtn');
+    if (!btn) return;
+    const active = document.querySelector('.game-pill.active span');
+    const title = (active && active.textContent) || (window.appState && window.appState.gameTitle) || 'Choose a game';
+    const label = btn.querySelector('.game-dropdown-label');
+    if (label) label.textContent = title;
+}
+
+function closeGameDropdown() {
+    const panel = document.getElementById('gameDropdownPanel');
+    const btn = document.getElementById('gameDropdownBtn');
+    if (panel) panel.classList.remove('is-open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+}
+
+function renderGameDropdown(gamesCatalog) {
+    const container = document.getElementById('gamePillsContainer');
+    if (!container || !gamesCatalog) return;
+    const platform = (window.appState && window.appState.platform) || 'ps';
+    const keys = Object.keys(gamesCatalog).filter(gKey => gameMatchesPlatform(gamesCatalog[gKey], platform) || gKey.toLowerCase() === CURRENT_GAME_KEY);
+    const pillsHtml = keys.map(gKey => {
+        const gData = gamesCatalog[gKey];
+        const gTitle = gData?.game || gData?.title || gKey.toUpperCase();
+        const isActive = (gKey.toLowerCase() === CURRENT_GAME_KEY);
+        return `<button type="button" class="game-pill ${isActive ? 'active' : ''}" data-game-key="${escapeHtml(gKey)}" data-game-title="${escapeHtml(String(gTitle).toLowerCase())}">
+                    <i class="fas fa-gamepad game-pill-icon"></i>
+                    <span>${escapeHtml(gTitle)}</span>
+                </button>`;
+    }).join('');
+    const activeTitle = (gamesCatalog[CURRENT_GAME_KEY] && (gamesCatalog[CURRENT_GAME_KEY].game || gamesCatalog[CURRENT_GAME_KEY].title)) || CURRENT_GAME_KEY;
+    container.innerHTML = `
+        <button type="button" class="game-dropdown-btn" id="gameDropdownBtn" aria-haspopup="listbox" aria-expanded="false">
+            <span class="game-dropdown-label">${escapeHtml(activeTitle)}</span>
+            <span aria-hidden="true">▾</span>
+        </button>
+        <div class="game-dropdown-panel" id="gameDropdownPanel">
+            <input type="search" class="game-dropdown-search" id="gameDropdownSearch" placeholder="Search games" autocomplete="off">
+            <div class="game-dropdown-list" id="gameDropdownList" role="listbox">${pillsHtml}</div>
+        </div>`;
+    const btn = document.getElementById('gameDropdownBtn');
+    const panel = document.getElementById('gameDropdownPanel');
+    const search = document.getElementById('gameDropdownSearch');
+    btn.onclick = (e) => {
+        e.stopPropagation();
+        const open = !panel.classList.contains('is-open');
+        panel.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && search) { search.value = ''; filterGameDropdown(''); search.focus(); }
+    };
+    container.querySelectorAll('.game-pill').forEach(pill => {
+        pill.onclick = () => {
+            closeGameDropdown();
+            appState.switchGame(pill.getAttribute('data-game-key'));
+        };
+    });
+    if (search) search.oninput = () => filterGameDropdown(search.value);
+    refreshGameDropdownLabel();
+}
+
+function filterGameDropdown(raw) {
+    const q = String(raw || '').trim().toLowerCase();
+    document.querySelectorAll('#gameDropdownList .game-pill').forEach(pill => {
+        const hay = (pill.getAttribute('data-game-title') || '') + ' ' + (pill.getAttribute('data-game-key') || '');
+        pill.style.display = !q || hay.includes(q) ? '' : 'none';
+    });
+}
+
+document.addEventListener('click', (e) => {
+    if (!e.target.closest('#gamePillsContainer')) closeGameDropdown();
+});
+
+// Section 12: Game dropdown
 async function buildGamePillsBar() {
     const container = document.getElementById('gamePillsContainer');
     if (!container || !rtdb) return;
@@ -4538,28 +4668,229 @@ async function buildGamePillsBar() {
         const gamesCatalog = snap.val();
         if (!gamesCatalog) return;
         window.__gamesCatalog = gamesCatalog;
-
-        let pillsHtml = '';
-        Object.keys(gamesCatalog).forEach(gKey => {
-            const gData = gamesCatalog[gKey];
-            const gTitle = gData?.game || gData?.title || gKey.toUpperCase();
-            const isActive = (gKey.toLowerCase() === CURRENT_GAME_KEY);
-
-            pillsHtml += `
-                <button type="button" 
-                        class="game-pill ${isActive ? 'active' : ''}" 
-                        data-game-key="${escapeHtml(gKey)}"
-                        onclick="appState.switchGame('${escapeHtml(gKey)}')">
-                    <i class="fas fa-gamepad game-pill-icon"></i>
-                    <span>${escapeHtml(gTitle)}</span>
-                </button>
-            `;
-        });
-
-        container.innerHTML = pillsHtml;
+        renderGameDropdown(gamesCatalog);
     } catch (err) {
-        console.warn("[Game Pills Build Error]:", err);
+        console.warn("[Game Dropdown Build Error]:", err);
     }
+}
+
+function collectibleFilterBarHtml() {
+    return `<div class="collectible-filter-bar" id="collectibleFilterBar">
+        <label for="filterRegion">Province / Region</label>
+        <select id="filterRegion"><option value="">All regions</option></select>
+        <label for="filterCategory">Category</label>
+        <select id="filterCategory"><option value="">All categories</option></select>
+        <button type="button" class="hide-done-btn" id="hideCompletedBtn">Hide Completed</button>
+    </div>`;
+}
+
+function setupCollectibleFilters() {
+    const bar = document.getElementById('collectibleFilterBar');
+    if (!bar) return;
+    const regionSel = document.getElementById('filterRegion');
+    const catSel = document.getElementById('filterCategory');
+    const hideBtn = document.getElementById('hideCompletedBtn');
+    const cards = [...document.querySelectorAll('#section-container .game-item-card[data-type="collectible"]')];
+    const regions = [...new Set(cards.map(c => c.getAttribute('data-region')).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+    const cats = [...new Set(cards.map(c => c.getAttribute('data-cat')).filter(Boolean))];
+    if (regionSel) {
+        const keep = regionSel.value;
+        regionSel.innerHTML = '<option value="">All regions</option>' + regions.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join('');
+        if (keep && regions.includes(keep)) regionSel.value = keep;
+        regionSel.onchange = applyCollectibleFilters;
+        regionSel.parentElement && (regionSel.hidden = !regions.length);
+        const regionLabel = bar.querySelector('label[for="filterRegion"]');
+        if (regionLabel) regionLabel.hidden = !regions.length;
+        regionSel.hidden = !regions.length;
+    }
+    if (catSel) {
+        const keep = catSel.value;
+        catSel.innerHTML = '<option value="">All categories</option>' + cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(COLLECTIBLE_LABELS[c] || humanize(c))}</option>`).join('');
+        if (keep && cats.includes(keep)) catSel.value = keep;
+        catSel.onchange = applyCollectibleFilters;
+    }
+    if (hideBtn) {
+        hideBtn.onclick = () => {
+            hideBtn.classList.toggle('is-on');
+            applyCollectibleFilters();
+        };
+    }
+    applyCollectibleFilters();
+}
+
+function applyCollectibleFilters() {
+    const region = ((document.getElementById('filterRegion') || {}).value || '');
+    const cat = ((document.getElementById('filterCategory') || {}).value || '');
+    const hideDone = !!(document.getElementById('hideCompletedBtn') && document.getElementById('hideCompletedBtn').classList.contains('is-on'));
+    if (!region && !cat && !hideDone) {
+        document.querySelectorAll('#section-container .game-item-card.filter-hidden').forEach(c => c.classList.remove('filter-hidden'));
+        return;
+    }
+    document.querySelectorAll('#section-container .game-item-card').forEach(card => {
+        if (card.getAttribute('data-type') !== 'collectible') {
+            card.classList.remove('filter-hidden');
+            return;
+        }
+        const regionOk = !region || card.getAttribute('data-region') === region;
+        const catOk = !cat || card.getAttribute('data-cat') === cat;
+        const doneOk = !hideDone || !card.classList.contains('completed');
+        card.classList.toggle('filter-hidden', !(regionOk && catOk && doneOk));
+    });
+    document.querySelectorAll('#section-container .category-section').forEach(s => {
+        if (s.id === 'worldMapSection') return;
+        const cards = s.querySelectorAll('.game-item-card[data-type="collectible"]');
+        if (!cards.length) return;
+        const visible = [...cards].some(c => !c.classList.contains('filter-hidden') && !c.classList.contains('search-hidden'));
+        if (!visible && (region || cat || hideDone)) s.classList.add('section-collapsed');
+    });
+}
+
+function jumpToCollectibleCategory(cat) {
+    const catSel = document.getElementById('filterCategory');
+    if (catSel) catSel.value = cat || '';
+    applyCollectibleFilters();
+    const section = [...document.querySelectorAll('#section-container .category-section')].find(s => {
+        const card = s.querySelector(`.game-item-card[data-cat="${CSS.escape(cat)}"]`);
+        return !!card;
+    });
+    if (section) {
+        section.classList.remove('section-collapsed');
+        section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+}
+
+function applyGameSeo(data) {
+    const title = (data && (data.game || data.title)) || 'Game Companion';
+    let collectibles = 0;
+    const groups = (data && data.collectibles) || {};
+    Object.values(groups).forEach(g => {
+        const items = g && g.items ? (Array.isArray(g.items) ? g.items : Object.values(g.items)) : [];
+        collectibles += items.length;
+    });
+    const desc = `${title} collectible tracker${collectibles ? ` with ${collectibles} items` : ''}. Filter by province and category, search coordinates, and open map pins with location guides.`;
+    const url = `https://entertainment-71888.web.app/games/all?game=${encodeURIComponent(CURRENT_GAME_KEY)}`;
+    const set = (id, attr, value) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, value); };
+    const pageTitle = document.getElementById('pageHeaderTitle');
+    if (pageTitle) pageTitle.textContent = `${title} Collectibles & Tracker | Werewolf Project`;
+    document.title = `${title} Collectibles & Tracker | Werewolf Project`;
+    set('metaDescription', 'content', desc);
+    set('canonicalLink', 'href', url);
+    set('ogTitle', 'content', `${title} Collectibles & Tracker`);
+    set('ogDescription', 'content', desc);
+    set('ogUrl', 'content', url);
+    set('twitterTitle', 'content', `${title} Collectibles & Tracker`);
+    set('twitterDescription', 'content', desc);
+    const ld = document.getElementById('gameJsonLd');
+    if (ld) {
+        ld.textContent = JSON.stringify({
+            '@context': 'https://schema.org',
+            '@graph': [
+                { '@type': 'WebSite', name: 'Werewolf Project', url: 'https://entertainment-71888.web.app/' },
+                { '@type': 'WebApplication', name: `${title} Tracker`, url, applicationCategory: 'GameApplication', operatingSystem: 'Web', description: desc },
+                { '@type': 'VideoGame', name: title, url, description: desc, gameItem: collectibles ? `${collectibles} tracked collectibles` : undefined },
+                { '@type': 'HowTo', name: `Track ${title} collectibles`, step: [
+                    { '@type': 'HowToStep', text: 'Open the game tracker and pick the title from the dropdown.' },
+                    { '@type': 'HowToStep', text: 'Filter by province or category, or hide completed items.' },
+                    { '@type': 'HowToStep', text: 'Tick each collectible. Guests save on this device; sign in to sync.' }
+                ] }
+            ]
+        });
+    }
+}
+
+function guestProgressKey(st) {
+    return `guest_progress_${st.gameId}_${st.platform}`;
+}
+
+function mergeGuestProgressIntoState(st, cloudWasEmpty) {
+    let raw = null;
+    try { raw = localStorage.getItem(guestProgressKey(st)); } catch (e) { return false; }
+    if (!raw) return false;
+    let guest;
+    try { guest = JSON.parse(raw); } catch (e) { return false; }
+    if (!guest || typeof guest !== 'object') return false;
+    let changed = false;
+    if (cloudWasEmpty) {
+        st.applyPayload(guest);
+        changed = true;
+    } else {
+        Object.entries(guest.collectibles || {}).forEach(([g, grp]) => {
+            Object.entries((grp && grp.items) || {}).forEach(([id, it]) => {
+                const cur = st.collectibles[g] && st.collectibles[g].items && st.collectibles[g].items[id];
+                if (!cur || !it) return;
+                if (it.collected && !cur.collected) { cur.collected = true; changed = true; }
+                const lvl = Number(it.level);
+                if (Number.isFinite(lvl) && lvl > (Number(cur.level) || 0)) { cur.level = lvl; changed = true; }
+                if (it.bonusEarned && !cur.bonusEarned) { cur.bonusEarned = true; changed = true; }
+            });
+        });
+        Object.entries(guest.missions || {}).forEach(([id, m]) => {
+            if (m && m.completed && st.missions[id] && !st.missions[id].completed) { st.missions[id].completed = true; changed = true; }
+        });
+        Object.entries(guest.trophies || {}).forEach(([id, t]) => {
+            if (t && t.earned && st.trophies[id] && !st.trophies[id].earned) { st.trophies[id].earned = true; changed = true; }
+        });
+        Object.entries(guest.medals || {}).forEach(([id, m]) => {
+            if (m && m.earned && st.medals[id] && !st.medals[id].earned) { st.medals[id].earned = true; changed = true; }
+        });
+    }
+    try { localStorage.removeItem(guestProgressKey(st)); } catch (e) {}
+    if (changed) st.applyStateToUI();
+    return changed;
+}
+
+function refreshGuestBanner() {
+    const banner = document.getElementById('guestSyncBanner');
+    if (!banner) return;
+    banner.hidden = !!(window.appState && window.appState.currentUser);
+}
+
+async function userHasSharedSquadNpsso(emailKey, uData) {
+    const tag = String((uData && (uData.psn_username || uData.psn_online_id)) || '').trim().toLowerCase();
+    if (CORE_SQUAD_TAGS.includes(tag)) return true;
+    if (CORE_SQUAD_EMAIL_BITS.some(bit => String(emailKey || '').toLowerCase().includes(bit))) return true;
+    try {
+        const friends = (await rtdb.ref(`/users/${emailKey}/friends`).once('value')).val() || {};
+        for (const [fKey, fObj] of Object.entries(friends)) {
+            const code = (fObj && fObj.friend_code) || fKey;
+            let userKey = null;
+            try {
+                const raw = (await rtdb.ref(`/accounts/friend_codes/${code}`).once('value')).val();
+                userKey = await ownerKeyOfCode(raw, code, async (pth) => (await rtdb.ref('/' + pth).once('value')).val());
+            } catch (e) {}
+            if (!userKey) continue;
+            const profile = (await rtdb.ref(`/users/${userKey}`).once('value')).val() || {};
+            const fTag = String(profile.psn_username || (fObj && fObj.psn_username) || '').trim().toLowerCase();
+            if (CORE_SQUAD_TAGS.includes(fTag) || CORE_SQUAD_EMAIL_BITS.some(bit => String(userKey).toLowerCase().includes(bit))) return true;
+        }
+    } catch (e) {}
+    return false;
+}
+
+async function refreshPsnAutoJumpEligibility() {
+    const st = window.appState;
+    st.psnAutoJumpOk = false;
+    if (!st.currentUser || !st.currentUser.email || st.platform !== 'ps' || !rtdb) {
+        stopLiveGameFollow();
+        stopSteamFollow();
+        refreshLiveFollowButton();
+        return false;
+    }
+    const emailKey = st.currentUser.email.replace(/@/g, '_at_').replace(/\./g, '_');
+    let uData = {};
+    try { uData = (await rtdb.ref(`/users/${emailKey}`).once('value')).val() || {}; } catch (e) {}
+    const psnId = String(uData.psn_account_id || uData.psn_username || st.psnGamertag || '').trim();
+    let ownNpsso = '';
+    try { ownNpsso = String((await rtdb.ref(`/user_secrets/${emailKey}/psn_npsso`).once('value')).val() || '').trim(); } catch (e) {}
+    const hasOwn = !!(psnId && /^[A-Za-z0-9]{64}$/.test(ownNpsso));
+    const shared = !!(psnId && await userHasSharedSquadNpsso(emailKey, uData));
+    st.psnAutoJumpOk = hasOwn || shared;
+    if (!st.psnAutoJumpOk) {
+        stopLiveGameFollow();
+        stopSteamFollow();
+    }
+    refreshLiveFollowButton();
+    return st.psnAutoJumpOk;
 }
 
 // ---------------------------------------------------------------------------
@@ -4666,6 +4997,7 @@ function paintLivePills(liveKey) {
 
 function evaluateLiveGame(force) {
     const lf = liveFollow;
+    if (!window.appState || !window.appState.psnAutoJumpOk || window.appState.platform !== 'ps') return;
     if (!lf.tag && !steamFollow.id) return;
     if (!initialGameLoadDone) { lf.pending = true; return; }   // never race the first game load
     const catalog = window.__gamesCatalog;
@@ -4767,6 +5099,7 @@ function stopLiveGameFollow() {
 }
 
 async function startLiveGameFollow(tag) {
+    if (!window.appState || !window.appState.psnAutoJumpOk || window.appState.platform !== 'ps') { stopLiveGameFollow(); return; }
     if (!tag || !psnRtdb) { stopLiveGameFollow(); return; }
     if (liveFollow.tag === tag) return;
     stopLiveGameFollow();
@@ -4882,6 +5215,7 @@ async function initUniversalEngine() {
             appState.switchPlatform(e.target.value, true);
         });
     }
+    refreshGuestBanner();
 
     const liveBtn = document.getElementById('liveFollowBtn');
     if (liveBtn) {
@@ -4905,8 +5239,11 @@ async function initUniversalEngine() {
     const authModal = document.getElementById('authModal');
     const authClose = document.getElementById('authModalClose');
     const googleBtn = document.getElementById('googleSignInBtn');
+    const guestSignInBtn = document.getElementById('guestSignInBtn');
+    refreshGuestBanner();
 
     if (authBtn && authModal) authBtn.addEventListener('click', () => authModal.classList.remove('hidden'));
+    if (guestSignInBtn && authModal) guestSignInBtn.addEventListener('click', () => authModal.classList.remove('hidden'));
     if (authClose && authModal) authClose.addEventListener('click', () => authModal.classList.add('hidden'));
 
     if (googleBtn && auth) {
@@ -4932,6 +5269,7 @@ async function initUniversalEngine() {
                 if (nameEl) nameEl.innerText = `${appState.activeUser.toUpperCase()} [${appState.platform.toUpperCase()}]`;
 
                 if (authBtn) authBtn.classList.add('hidden');
+                refreshGuestBanner();
                 const badge = document.getElementById('userProfileBadge');
                 const avatar = document.getElementById('headerUserAvatar');
                 const nameBadge = document.getElementById('userDisplayName');
@@ -4976,9 +5314,10 @@ async function initUniversalEngine() {
                 } catch (e) { console.warn('[Profile load]', e && e.message); }
                 if (!appState.myFriendCode) appState.updateStatus("Couldn't load your friend code, so progress can't load or save yet. Refresh to retry.");
 
-                // Follow whatever game (and platform) this player is on: PSN card and/or Steam profile.
-                startLiveGameFollow(appState.psnGamertag).catch(e => console.warn('[Live game follow]', e));
-                startSteamFollow(appState.steamId).catch(e => console.warn('[Live game follow] steam', e));
+                // Auto-jump only for signed-in PlayStation users who have a PSN ID plus their own
+                // NPSSO, or who share squad NPSSO with Kevin's linked friends (and vice versa).
+                const canJump = await refreshPsnAutoJumpEligibility();
+                if (canJump) startLiveGameFollow(appState.psnGamertag).catch(e => console.warn('[Live game follow]', e));
 
                 if (appState.gameData) {
                     await appState.loadProgress();
@@ -4993,8 +5332,10 @@ async function initUniversalEngine() {
                 try { localStorage.removeItem('ww_user_avatar'); window.dispatchEvent(new Event('ww-avatar')); } catch (e) {}
                 appState.psnGamertag = null;
                 appState.steamId = null;
+                appState.psnAutoJumpOk = false;
                 stopLiveGameFollow();
                 stopSteamFollow();
+                refreshGuestBanner();
 
                 const nameEl = document.getElementById('resistance-name');
                 if (nameEl) nameEl.innerText = `GUEST [${appState.platform.toUpperCase()}]`;

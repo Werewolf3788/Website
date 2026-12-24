@@ -18,11 +18,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0f172a">
 <title>Werewolf Mobile Games</title>
+<meta name="description" content="Play Werewolf mobile games on your phone or computer. Sign in to save wins and share a friend code.">
+<link rel="canonical" href="https://entertainment-71888.web.app/games/mobile">
+<meta property="og:title" content="Werewolf Mobile Games">
+<meta property="og:description" content="Play Werewolf mobile games on your phone or computer.">
+<meta property="og:url" content="https://entertainment-71888.web.app/games/mobile">
 <style>
   *{box-sizing:border-box} body{margin:0 auto;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;padding:16px;max-width:560px}
-  /* desktop: use about 80% of the screen width, cards side by side; phones keep one column */
+  button,input{min-height:44px}
+  /* desktop: 85% of the viewport; phones keep one column and no sideways scroll */
   @media (min-width:900px){
-    body{max-width:none;width:90vw}
+    body{max-width:85vw;width:85vw}
     .top,.games,.bottom{display:grid;gap:0 16px;align-items:start}
     .top{grid-template-columns:2fr 1fr} .top #nowCard[style*="none"]+#authCard{grid-column:1/-1}
     .games{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:stretch}
