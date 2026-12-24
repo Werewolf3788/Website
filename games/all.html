@@ -580,10 +580,22 @@
             border-radius: 12px; 
             padding: 1.25rem; 
         }
+        .squad-panel.squad-collapsed { padding: 0.85rem 1.25rem; }
+        .squad-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid var(--border-subtle);
+            padding-bottom: 10px;
+        }
+        .squad-panel.squad-collapsed .squad-head { border-bottom: none; padding-bottom: 0; }
+        .squad-panel.squad-collapsed .squad-head-code { display: none; }
 
         .squad-roster-grid { 
             display: grid; 
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr)); 
             gap: 12px; 
             margin-top: 12px; 
         }
@@ -858,11 +870,11 @@
         </section>
 
         <section class="squad-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
+            <div class="squad-head">
                 <h3 style="font-family:var(--font-display); font-size:1.1rem; color:#fff;">
                     <i class="fas fa-users" style="color:var(--user-theme-accent); margin-right:6px;"></i> Squad Co-Op Ledger
                 </h3>
-                <div style="font-size:0.75rem; color:var(--text-muted);">
+                <div class="squad-head-code" style="font-size:0.75rem; color:var(--text-muted);">
                     Your Friend Code: <strong id="myFriendCodeDisplay" style="color:#fff; letter-spacing:1px;">--</strong>
                 </div>
             </div>
@@ -923,7 +935,8 @@
 
     <!-- Direct neighbor script binding (Same /games/ directory) -->
     <script src="./coord-search.js?v=20261224b"></script>
-    <script src="./Universal.js?v=20261224h"></script>
+    <script src="../assets/now-playing.js?v=20261224a"></script>
+    <script src="./Universal.js?v=20261224i"></script>
     <script src="./cotw-kills.js?v=20261214a"></script>
 </body>
 </html>

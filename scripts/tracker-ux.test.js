@@ -42,6 +42,8 @@ assert.strictEqual(wildlands.playtime.source_url, 'https://howlongtobeat.com/gam
 assert.ok(Array.isArray(wildlands.playtime.dlcs) && wildlands.playtime.dlcs.length === 2, 'wildlands DLC playtimes');
 assert.ok(all.includes('gamePlaytimeStrip'), 'playtime strip mount');
 assert.ok(uni.includes('renderGamePlaytime'), 'playtime strip renderer');
+assert.ok(all.includes('../assets/now-playing.js'), 'tracker loads shared now-playing reader');
+assert.ok(uni.includes('Show offline squad'), 'offline squad members stay hidden until asked');
 assert.ok(uni.includes('playtimeSummaryText'), 'playtime SEO summary');
 assert.ok(uni.includes('How long does ${title} take to beat?'), 'playtime FAQ JSON-LD');
 assert.ok(wildlands.gun_upgrade_finder && wildlands.gun_upgrade_finder.title, 'gun upgrade finder data');
