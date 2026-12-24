@@ -16601,12 +16601,12 @@
       {
         "group": "major_intel",
         "label": "Major Intel",
-        "color": "#eab308"
+        "color": "#f43f5e"
       },
       {
         "group": "intel",
         "label": "Intel",
-        "color": "#ffffff"
+        "color": "#4ade80"
       }
     ]
   },
