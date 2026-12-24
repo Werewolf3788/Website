@@ -6,8 +6,8 @@
 //   (e.g. Bastion outside a battle, Monopoly / Wahoo when you are not in a running game, the hub). Every other
 //   page, and any game in progress, just shows a small "Update ready" bar to tap: an update never resets a game.
 //   - window.WW_BEFORE_RELOAD (optional, may return a promise): lets a game save before the reload.
-//   Site pages (loaded by assets/ww-shell.js, window.WW_SITE_PAGE): a page that is open just shows the bar;
-//   the new version loads when the app comes back to the screen, unless you are typing or have unsaved changes.
+//   Site pages (loaded by assets/ww-shell.js, window.WW_SITE_PAGE): a page that is open never reloads by itself.
+//   It shows the "Update ready" bar; the new version loads when you tap the bar or open another page.
 (function () {
   'use strict';
   if (window.__wwAutoUpdate) return; window.__wwAutoUpdate = true;
@@ -66,7 +66,9 @@
 
   document.addEventListener('visibilitychange', function () {
     if (document.hidden) return;
-    if (pending && !busy()) return reload();                  // coming back to the app: load the new version first thing
+    // Mobile games that said they are idle may load the new version on return.
+    // Site pages (tracker, map, profile, home) stay as they are until the user taps the bar.
+    if (pending && !window.WW_SITE_PAGE && !busy()) return reload();
     check();
   });
   addEventListener('pageshow', function (e) { if (e.persisted) check(); });

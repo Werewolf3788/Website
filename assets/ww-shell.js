@@ -515,7 +515,8 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     let pageSettled = false;
     window.addEventListener('load', () => { pageSettled = true; });
     // New deploys reach installed-app users too (no refresh button there): watch version.json
-    // with the same script the mobile games use. See games/mobile/js/autoupdate.js.
+    // with the same script the mobile games use. Site pages only show a tap-to-update bar;
+    // they never reload out from under the page you are using. See games/mobile/js/autoupdate.js.
     window.WW_SITE_PAGE = true;
     window.WW_SITE_ROOT = new URL(SITE_ROOT).pathname;
     if (!window.__wwAutoUpdate && location.protocol !== 'file:') {

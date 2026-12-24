@@ -4787,16 +4787,24 @@ async function startLiveGameFollow(tag) {
     });
 }
 
-// Live game data: when GitHub syncs a new version of /games/{key}, re-render
-// in place (keeping your progress, open sections and scroll position).
+// Live game data: when THIS game's file actually changes, re-render in place
+// (keeping progress, open sections, search, map zoom and scroll position).
+// The RTDB sync rewrites _meta.synced_at for every game on every run, even when
+// that game's JSON did not change, so watching synced_at rebuilt the tracker
+// (and the Wildlands map) under the user. Watch updated_at instead.
 let gameWatch = null;
-function watchGameData(gameKey, loadedSync) {
+function gameDataStamp(meta) {
+    if (!meta || typeof meta !== 'object') return null;
+    return meta.updated_at || meta.commit || null;
+}
+function watchGameData(gameKey, loadedMeta) {
     if (!rtdb) return;
     if (gameWatch) { gameWatch.ref.off('value', gameWatch.cb); gameWatch = null; }
-    const ref = rtdb.ref(`/platforms/games/${gameKey}/_meta/synced_at`);
-    let current = loadedSync || null;
+    const ref = rtdb.ref(`/platforms/games/${gameKey}/_meta`);
+    let current = gameDataStamp(loadedMeta);
     const cb = async (snap) => {
-        const v = snap.val();
+        const meta = snap.val() || {};
+        const v = gameDataStamp(meta);
         if (!v || v === current) return;
         if (!current) { current = v; return; }
         current = v;
@@ -4807,6 +4815,8 @@ function watchGameData(gameKey, loadedSync) {
             await attachPsnTrophiesIfMissing(data);
             const open = new Set([...document.querySelectorAll('#section-container .category-section:not(.section-collapsed) > .category-header h2')].map(h => h.innerText));
             const y = window.scrollY;
+            const q = ((document.getElementById('universalSearchInput') || {}).value || '');
+            const mapView = { s: wmState.s, x: wmState.x, y: wmState.y, sel: wmState.sel };
             const keep = appState.buildPayload();
             const wasLoaded = appState._loadedKey;
             const friends = appState.friendsProgress;
@@ -4818,8 +4828,15 @@ function watchGameData(gameKey, loadedSync) {
             document.querySelectorAll('#section-container .category-section > .category-header h2').forEach(h => { if (open.has(h.innerText)) h.closest('.category-section').classList.remove('section-collapsed'); });
             appState.applyStateToUI();
             applyPsnTrophyIcons();
+            if (q) {
+                const input = document.getElementById('universalSearchInput');
+                if (input) { input.value = q; runUniversalSearch(q); }
+            }
+            wmState.s = mapView.s; wmState.x = mapView.x; wmState.y = mapView.y; wmState.sel = mapView.sel;
+            wmApply();
+            if (wmState.sel) wmShowPop();
             window.scrollTo(0, y);
-            appState.updateStatus(`[Live update] New game data synced ${new Date(v).toLocaleTimeString()}`);
+            appState.updateStatus(`[Live update] New game data synced ${new Date(meta.synced_at || v).toLocaleTimeString()}`);
         } catch (e) { console.warn('[Live game update]', e); }
     };
     ref.on('value', cb);
@@ -4838,7 +4855,7 @@ async function loadAndHydrateGame(gameKey) {
                 appState.updateStatus(`[Connected] Authoritative ledger active for /games/${gameKey}`);
                 renderUniversalCompanion(data);
                 await appState.loadProgress();
-                watchGameData(gameKey, data && data._meta && data._meta.synced_at);
+                watchGameData(gameKey, data && data._meta);
                 applyPsnTrophyIcons();
 
                 if (appState.psnGamertag) {
