@@ -50,6 +50,8 @@ assert.ok(wildlands.gun_upgrade_finder.weapon_roster.some(g => g.name === 'SR25 
 assert.ok(wildlands.player_profile.groups.some(g => g.name === 'Loadout'), 'profile loadout row');
 assert.ok(uni.includes('profileFieldHtml'), 'profile weapon pickers');
 assert.ok(uni.includes('wlGunsLong'), 'searchable loadout datalist');
+assert.ok(uni.includes('gun.case_id || (gun.collectible ? gun.id : \'\')') || uni.includes('caseGun.case_id || caseGun.id'), 'loadout jumps use Weapon Case ids');
+assert.ok(uni.includes('wmFocus(group, id, { scroll: false })'), 'card jump keeps the card in view when the map is open');
 assert.ok(Array.isArray(wildlands.recommended_loadouts && wildlands.recommended_loadouts.builds) && wildlands.recommended_loadouts.builds.length === 3, 'three recommended loadouts');
 assert.ok(wildlands.pc_settings && Array.isArray(wildlands.pc_settings.fps_setup), 'pc settings data');
 assert.ok(uni.includes('gunUpgradeFinderHtml'), 'gun upgrade finder panel');

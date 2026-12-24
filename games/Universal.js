@@ -2637,13 +2637,13 @@ function wmCenterOn(px, py, s) {
     wmState.s = s; wmState.x = wrap.clientWidth / 2 - px * s; wmState.y = wrap.clientHeight / 2 - py * s; wmApply();
 }
 // "📍 View on map" on an item: open the map, zoom in on that pin, select it and make it pulse.
-function wmFocus(g, id) {
+function wmFocus(g, id, opts) {
     const sec = document.getElementById('worldMapSection'), wrap = document.getElementById('wmWrap'); if (!sec || !wrap) return;
     sec.classList.remove('section-collapsed');
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (!pin) return;
     document.querySelectorAll('.wm-pin.focus').forEach(p => p.classList.remove('focus'));
     pin.classList.remove('miss'); void pin.offsetWidth; pin.classList.add('focus');
-    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!opts || opts.scroll !== false) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
     requestAnimationFrame(() => {
         wmCenterOn(pin.offsetLeft, pin.offsetTop, Math.max(wmState.s, 6));
         wmState.sel = { g, id }; wmShowPop();
@@ -5180,7 +5180,7 @@ function jumpToCollectibleCard(group, id) {
     card.scrollIntoView({ behavior: 'smooth', block: 'center' });
     setTimeout(() => card.classList.remove('card-jump-flash'), 1800);
     const map = document.getElementById('worldMapSection');
-    if (map && !map.classList.contains('section-collapsed') && typeof wmFocus === 'function') wmFocus(group, id);
+    if (map && !map.classList.contains('section-collapsed') && typeof wmFocus === 'function') wmFocus(group, id, { scroll: false });
 }
 window.jumpToCollectibleCard = jumpToCollectibleCard;
 
@@ -5355,8 +5355,9 @@ function recommendedLoadoutsHtml(data) {
 
 function loadoutGunCollected(data, name) {
     const gun = findGunByName(data, name);
-    if (!gun || !gun.collectible) return false;
-    return !!(appState.collectibles.weapons_by_province?.items?.[gun.id]?.collected);
+    const caseId = gun && (gun.case_id || (gun.collectible ? gun.id : ''));
+    if (!caseId) return false;
+    return !!(appState.collectibles.weapons_by_province?.items?.[caseId]?.collected);
 }
 
 function loadoutBuildHtml(build) {
@@ -5372,7 +5373,7 @@ function loadoutBuildHtml(build) {
                 <span class="gun-upgrade-check">${collected ? '✓' : '☐'}</span>
                 <span><b>${escapeHtml(opt.name)}</b>${opt.note ? ` <span class="gun-upgrade-meta">${escapeHtml(opt.note)}</span>` : ''}${upgrades ? `<div class="gun-upgrade-meta">Upgrades: ${escapeHtml(upgrades)}</div>` : ''}</span>
                 <span class="loadout-actions">
-                    ${caseGun && caseGun.collectible ? `<button type="button" onclick="jumpToCollectibleCard('weapons_by_province','${escapeHtml(caseGun.id)}')">Weapon Case</button>` : ''}
+                    ${caseGun && (caseGun.case_id || caseGun.collectible) ? `<button type="button" onclick="jumpToCollectibleCard('weapons_by_province','${escapeHtml(caseGun.case_id || caseGun.id)}')">Weapon Case</button>` : ''}
                     ${accessory ? `<button type="button" onclick="jumpToCollectibleCard('accessory_cases','${escapeHtml(accessory.id)}')">Accessory Case</button>` : ''}
                     ${finderGun ? `<button type="button" onclick="openGunUpgradeFinder('${escapeHtml(finderGun.id)}')">Compatible attachments</button>` : ''}
                 </span>
