@@ -9481,16 +9481,16 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.9693,
-          "long": -60.3409,
+          "lat": -15.9558,
+          "long": -60.3439,
           "id": "sp_villa_verde_04",
           "name": "Skill Point #4 (+1)",
-          "location": "At Prospecting Black Site · 📍 -15.9693, -60.3409",
-          "guide": "At Prospecting Black Site (Secret prospectors looking for gold). 📍 Lat -15.9693, Long -60.3409.",
+          "location": "At Prospecting Black Site · 📍 -15.9558, -60.3439",
+          "guide": "At Prospecting Black Site (Secret prospectors looking for gold). The skill point is just outside the small stone jungle shack, to the left of the doorway, next to the glowing lantern and bench. 📍 Lat -15.9558, Long -60.3439.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
-          "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
-          "map_x": 0.82204,
-          "map_y": 0.36366,
+          "location_image_url": "/Images/wildlands/spots/sp_villa_verde_04.jpg",
+          "map_x": 0.82169,
+          "map_y": 0.36208,
           "code": "SP-VVE-04"
         },
         {
