@@ -362,6 +362,8 @@ window.appState = {
                             image_url: cItem.image_url || '',
                             // Bigger picture shown when the card is opened (e.g. a province map crop).
                             location_image_url: cItem.location_image_url || '',
+                            // Optional extra location photos (building exterior + pickup close-up, etc.).
+                            location_images: Array.isArray(cItem.location_images) ? cItem.location_images.filter((u) => typeof u === 'string' && u) : null,
                             // Tech-upgrade-style fields (cost in Tech Points, category, upgrade levels,
                             // and a Defiance-style unlock condition); harmless passthrough for any
                             // game that doesn't use them.
@@ -2628,7 +2630,8 @@ function buildItemCard(o) {
     const coordAttr = (o.lat != null && o.long != null && Number.isFinite(Number(o.lat)) && Number.isFinite(Number(o.long)))
         ? ` data-lat="${Number(o.lat)}" data-long="${Number(o.long)}"` : '';
     const groupArg = o.group ? `, '${escapeHtml(o.group)}'` : '';
-    const hasMore = !!(o.body || o.locImg || o.link);
+    const locPhotos = locPhotoUrls(o);
+    const hasMore = !!(o.body || locPhotos.length || o.link);
     // Tier boxes: a row of N clickable boxes (skills with 2-3 ranks, tech upgrades
     // with multiple levels, etc.) — click box N to set your current rank directly,
     // rather than stepping one at a time. Boxes start unfilled; applyStateToUI's
@@ -2676,7 +2679,7 @@ function buildItemCard(o) {
         ${o.levelGoal && wideTiers ? `<div class="tier-row">${tierBoxesHtml}</div>` : ''}
         ${hasMore ? `<div class="card-more">
         ${o.body ? `<p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(o.body)}</p>` : ''}
-        ${o.locImg ? `<img src="${escapeHtml(toSecureUrl(o.locImg))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">` : ''}
+        ${locPhotos.map((src) => `<img src="${escapeHtml(toSecureUrl(src))}" alt="Where to find ${escapeHtml(o.title || '')}" loading="lazy" class="loc-photo" title="Tap to enlarge" onerror="this.remove()">`).join('')}
         ${o.link ? `<a href="${escapeHtml(o.link)}" target="_blank" rel="noopener" style="font-size:0.75rem; font-weight:800; color:var(--user-theme-accent, #ff5500); text-decoration:none;">▶ ${escapeHtml(o.linkLabel || 'Watch')}</a>` : ''}
         </div>` : ''}
         ${o.progressGoal ? `<div class="medal-meter wallet-meter" data-medal="${escapeHtml(o.id)}"></div>` : ''}
@@ -4441,7 +4444,7 @@ function renderUniversalCompanion(data) {
                                 badge: costBadge, badgeClass: 'rank-silver',
                                 title: it.name || id,
                                 sub: [it.category, levelsText, it.unlock_requirement || ''].filter(Boolean).join(' · '),
-                                body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
+                                body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
                                 levelGoal: it.levels > 1 ? it.levels : 0, tierGroups: it.tier_groups || null,
                                 price: grp.wallet_label && it.cost != null ? it.cost : 0
                             });
@@ -4518,7 +4521,7 @@ function renderUniversalCompanion(data) {
                             title: it.name || id, sub: it.location || '', code: it.code || '',
                             lat: it.lat, long: it.long,
                             bonusFor: it.bonus_for && it.bonus_for.id,
-                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url,
+                            body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
                             levelGoal: it.levels > 1 ? it.levels : 0, bonus: it.bonus || null,
                             rankCosts: !!(it.rank_costs && it.rank_costs.length),
                             tierGroups: it.tier_groups || null
@@ -4547,6 +4550,12 @@ function renderUniversalCompanion(data) {
     setupWorldMap(data);
     appState.applyStateToUI();
     setupUniversalSearch();
+}
+
+function locPhotoUrls(o) {
+    const extra = Array.isArray(o && o.locImgs) ? o.locImgs.filter((u) => typeof u === 'string' && u) : [];
+    if (extra.length) return extra;
+    return (o && typeof o.locImg === 'string' && o.locImg) ? [o.locImg] : [];
 }
 
 function toSecureUrl(url) {
