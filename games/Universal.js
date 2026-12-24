@@ -325,6 +325,7 @@ window.appState = {
         const pageTitle = document.getElementById('pageHeaderTitle');
         if (pageTitle) pageTitle.innerText = `${this.gameTitle} — Field Companion`;
         applyGameSeo(data);
+        renderGamePlaytime(data);
 
         searchGamePosterArt(ACTIVE_COMM_ID, this.gameTitle);
 
@@ -4845,6 +4846,77 @@ function jumpToCollectibleRegion(region) {
     }
 }
 
+function isPlaytimeBreakdown(pt) {
+    return !!(pt && typeof pt === 'object' && !Array.isArray(pt) && (pt.main_story || pt.main_plus_sides || pt.completionist || pt.coop));
+}
+
+function playtimeDlcs(pt) {
+    return toArr(pt && pt.dlcs).filter(d => d && (d.name || d.range));
+}
+
+function playtimeSummaryText(pt) {
+    if (!isPlaytimeBreakdown(pt)) return '';
+    const bits = [];
+    if (pt.main_story) bits.push(`Main Story ${pt.main_story}`);
+    if (pt.main_plus_sides) bits.push(`Main + Sides ${pt.main_plus_sides}`);
+    if (pt.completionist) bits.push(`100% ${pt.completionist}`);
+    if (pt.coop) bits.push(`Co-op ${pt.coop}`);
+    const dlcs = playtimeDlcs(pt).map(d => `${d.name || 'DLC'} ${d.range || ''}`.trim()).filter(Boolean);
+    if (dlcs.length) bits.push(`DLC: ${dlcs.join(', ')}`);
+    const src = pt.source ? ` Source: ${pt.source}.` : '';
+    return bits.length ? `Estimated playtime: ${bits.join('; ')}.${src}` : '';
+}
+
+function safeHttpUrl(url) {
+    const s = String(url || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+}
+
+async function ensureGamePlaytime(data) {
+    if (!data || typeof data !== 'object') return data;
+    if (isPlaytimeBreakdown(data.playtime)) return data;
+    const key = String((data.gameId || CURRENT_GAME_KEY || '')).toLowerCase();
+    if (!key) return data;
+    try {
+        const res = await fetch(`../public/games/${encodeURIComponent(key)}.json`, { cache: 'no-cache' });
+        if (!res.ok) return data;
+        const file = await res.json();
+        if (isPlaytimeBreakdown(file && file.playtime)) data.playtime = file.playtime;
+    } catch (e) { /* static JSON is optional; RTDB remains the live source */ }
+    return data;
+}
+
+function renderGamePlaytime(data) {
+    const host = document.getElementById('gamePlaytimeStrip');
+    if (!host) return;
+    const pt = data && data.playtime;
+    if (!isPlaytimeBreakdown(pt)) {
+        host.hidden = true;
+        host.innerHTML = '';
+        return;
+    }
+    const pills = [
+        pt.main_story ? ['Main Story', pt.main_story] : null,
+        pt.main_plus_sides ? ['Main + Sides', pt.main_plus_sides] : null,
+        pt.completionist ? ['100%', pt.completionist] : null,
+        pt.coop ? ['Co-op', pt.coop] : null
+    ].filter(Boolean).map(([label, value]) =>
+        `<span class="game-playtime-pill">${escapeHtml(label)} <b>${escapeHtml(value)}</b></span>`
+    ).join('');
+    const dlcBits = playtimeDlcs(pt).map(d => `${d.name || 'DLC'} ${d.range || ''}`.trim()).filter(Boolean);
+    const dlcText = dlcBits.join(' · ');
+    const dlcHtml = dlcText
+        ? `<span class="game-playtime-dlc">${escapeHtml(dlcText)}</span>`
+        : '';
+    const sourceUrl = safeHttpUrl(pt.source_url);
+    const sourceLabel = pt.source || 'HowLongToBeat';
+    const sourceHtml = sourceUrl
+        ? `<a class="game-playtime-source" href="${escapeHtml(sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(sourceLabel)}</a>`
+        : (pt.source ? `<span class="game-playtime-source">${escapeHtml(sourceLabel)}</span>` : '');
+    host.hidden = false;
+    host.innerHTML = `<span class="game-playtime-kicker">Playtime</span>${pills}${dlcHtml}${sourceHtml}`;
+}
+
 function applyGameSeo(data) {
     const title = (data && (data.game || data.title)) || 'Game Companion';
     let collectibles = 0;
@@ -4853,7 +4925,8 @@ function applyGameSeo(data) {
         const items = g && g.items ? (Array.isArray(g.items) ? g.items : Object.values(g.items)) : [];
         collectibles += items.length;
     });
-    const desc = `${title} collectible tracker${collectibles ? ` with ${collectibles} items` : ''}. Filter by province and category, search coordinates, and open map pins with location guides.`;
+    const playtimeText = playtimeSummaryText(data && data.playtime);
+    const desc = `${title} collectible tracker${collectibles ? ` with ${collectibles} items` : ''}. Filter by province and category, search coordinates, and open map pins with location guides.${playtimeText ? ` ${playtimeText}` : ''}`;
     const url = `https://entertainment-71888.web.app/games/all?game=${encodeURIComponent(CURRENT_GAME_KEY)}`;
     const set = (id, attr, value) => { const el = document.getElementById(id); if (el) el.setAttribute(attr, value); };
     const pageTitle = document.getElementById('pageHeaderTitle');
@@ -4866,6 +4939,17 @@ function applyGameSeo(data) {
     set('ogUrl', 'content', url);
     set('twitterTitle', 'content', `${title} Collectibles & Tracker`);
     set('twitterDescription', 'content', desc);
+    const faq = [
+        { '@type': 'Question', name: 'How do I track collectibles on this site?', acceptedAnswer: { '@type': 'Answer', text: 'Open a game tracker, tick each collectible, and filter by province or category. Guests save on this device; Google sign-in syncs across devices.' } },
+        { '@type': 'Question', name: 'Which game has an interactive map?', acceptedAnswer: { '@type': 'Answer', text: 'Ghost Recon Wildlands has an interactive map. Cards with coordinates include a Show on map button.' } }
+    ];
+    if (playtimeText) {
+        faq.push({
+            '@type': 'Question',
+            name: `How long does ${title} take to beat?`,
+            acceptedAnswer: { '@type': 'Answer', text: playtimeText }
+        });
+    }
     const ld = document.getElementById('gameJsonLd');
     if (ld) {
         ld.textContent = JSON.stringify({
@@ -4874,6 +4958,7 @@ function applyGameSeo(data) {
                 { '@type': 'WebSite', name: 'Werewolf Project', url: 'https://entertainment-71888.web.app/' },
                 { '@type': 'WebApplication', name: `${title} Tracker`, url, applicationCategory: 'GameApplication', operatingSystem: 'Web', description: desc },
                 { '@type': 'VideoGame', name: title, url, description: desc, gameItem: collectibles ? `${collectibles} tracked collectibles` : undefined },
+                { '@type': 'FAQPage', mainEntity: faq },
                 { '@type': 'HowTo', name: `Track ${title} collectibles`, step: [
                     { '@type': 'HowToStep', text: 'Open the game tracker and pick the title from the dropdown.' },
                     { '@type': 'HowToStep', text: 'Filter by province or category, or hide completed items.' },
@@ -5232,6 +5317,7 @@ function watchGameData(gameKey, loadedMeta) {
             const data = (await rtdb.ref(`/platforms/games/${gameKey}`).once('value')).val();
             if (!data) return;
             await attachPsnTrophiesIfMissing(data);
+            await ensureGamePlaytime(data);
             const open = new Set([...document.querySelectorAll('#section-container .category-section:not(.section-collapsed) > .category-header h2')].map(h => h.innerText));
             const y = window.scrollY;
             const q = ((document.getElementById('universalSearchInput') || {}).value || '');
@@ -5270,6 +5356,7 @@ async function loadAndHydrateGame(gameKey) {
             const data = snap.val();
             if (data) {
                 await attachPsnTrophiesIfMissing(data);
+                await ensureGamePlaytime(data);
                 appState.hydrateFromRawJson(data);
                 appState.updateStatus(`[Connected] Authoritative ledger active for /games/${gameKey}`);
                 renderUniversalCompanion(data);
