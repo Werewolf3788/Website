@@ -1669,7 +1669,7 @@
           "name": "Vehicle Drop-Off",
           "region": "Rebel Support",
           "location": "Tier 1: Request an SUV.",
-          "guide": "Calls in Rebel forces to drop off a vehicle nearby. Power 1: an SUV; Power 2: an armored vehicle; Power 3: a helicopter. Armed/Gatling choppers are unlocked from crates or packs. See the \"How to get the Gatling chopper\" guide.",
+          "guide": "Calls in Rebel forces to drop off a vehicle nearby. Power 1: an SUV; Power 2: an armored vehicle; Power 3: a helicopter. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle/Prestige Crates were removed from sale in the August 2026 Last Rites update. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC. See the \"How to get the Gatling chopper\" guide.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/vehicle_drop_off.png",
           "tier_groups": [
@@ -2198,6 +2198,570 @@
           "region": "Fallen Ghosts",
           "location": "Unlocked by playing the Fallen Ghosts expansion",
           "guide": "The expansion adds exclusive weapons. Their names are not recorded yet."
+        }
+      ]
+    },
+    "store_highlights": {
+      "quest_name": "Store Highlights",
+      "region": "In-game Store",
+      "description": "In-game Store Highlights packs. Each pack lists its Store path, credit price, and the items in that pack. Tick a pack when you own it, and tick each included item once it is unlocked. Weapons Collection 2, R6 Collection, and Virtuous Venom are listed as packs; open each pack in the Store to see its full item list.",
+      "items": [
+        {
+          "id": "store_hl_weapons_collection_2",
+          "name": "Weapons Collection 2",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 1600 credits",
+          "category": "Store pack",
+          "tags": "store highlights dlc collection weapons",
+          "guide": "How to get: In-game Store → Highlights → Weapons Collection 2. Price: 1600 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-HL-01"
+        },
+        {
+          "id": "store_hl_santa_blanca_fleet",
+          "name": "Santa Blanca Fleet",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 1000 credits",
+          "category": "Store pack",
+          "tags": "store highlights dlc vehicle pack santa blanca helicopter fleet",
+          "guide": "How to get: In-game Store → Highlights → Santa Blanca Fleet. Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Santa Blanca Helicopter; Santa Blanca Trophy Buggy; Santa Blanca APC; Trophy Truck.\n\nThis is a vehicle pack. The Santa Blanca Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-HL-02"
+        },
+        {
+          "id": "store_hl_el_patron",
+          "name": "El Patrón",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights tile · pack page is Store → Collections → El Patrón · 1000 credits",
+          "category": "Store pack",
+          "tags": "store highlights collections dlc el patron vip gold",
+          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-HL-03"
+        },
+        {
+          "id": "store_hl_unidad_fleet",
+          "name": "Unidad Fleet",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 800 credits",
+          "category": "Store pack",
+          "tags": "store highlights dlc vehicle pack unidad helicopter fleet",
+          "guide": "How to get: In-game Store → Highlights → Unidad Fleet. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Unidad Helicopter; Unidad Buggy; Unidad APC.\n\nThis is a vehicle pack. The Unidad Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-HL-04"
+        },
+        {
+          "id": "store_hl_r6_collection",
+          "name": "R6 Collection",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 4800 credits, sale price 3600 credits (−25%)",
+          "category": "Store pack",
+          "tags": "store highlights dlc collection r6 rainbow six",
+          "guide": "How to get: In-game Store → Highlights → R6 Collection. Price: 4800 credits, shown on sale for 3600 credits (−25%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-HL-05"
+        },
+        {
+          "id": "store_hl_virtuous_venom",
+          "name": "Virtuous Venom",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 2700 credits, sale price 1500 credits (−44%)",
+          "category": "Store pack",
+          "tags": "store highlights dlc collection virtuous venom",
+          "guide": "How to get: In-game Store → Highlights → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-HL-06"
+        },
+        {
+          "id": "store_sb_helicopter",
+          "name": "Santa Blanca Helicopter",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Highlights → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle helicopter armed santa blanca drop-off",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Highlights → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nRebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nStore text: a famous Santa Blanca drug lord left these vehicles behind after a deadly raid.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-07"
+        },
+        {
+          "id": "store_sb_trophy_buggy",
+          "name": "Santa Blanca Trophy Buggy",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Highlights → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle santa blanca trophy buggy fleet",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Highlights → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-08"
+        },
+        {
+          "id": "store_sb_apc",
+          "name": "Santa Blanca APC",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Highlights → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle santa blanca apc fleet",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Highlights → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-09"
+        },
+        {
+          "id": "store_sb_trophy_truck",
+          "name": "Trophy Truck",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Highlights → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle trophy truck santa blanca fleet",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Highlights → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-10"
+        },
+        {
+          "id": "store_un_helicopter",
+          "name": "Unidad Helicopter",
+          "region": "Store · Unidad Fleet",
+          "location": "In-game Store → Highlights → Unidad Fleet · 800 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle helicopter armed unidad drop-off",
+          "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Highlights → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nRebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nStore text: with this set of vehicles, the power of the Unidad is within easy reach.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-11"
+        },
+        {
+          "id": "store_un_buggy",
+          "name": "Unidad Buggy",
+          "region": "Store · Unidad Fleet",
+          "location": "In-game Store → Highlights → Unidad Fleet · 800 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle unidad buggy fleet",
+          "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Highlights → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-12"
+        },
+        {
+          "id": "store_un_apc",
+          "name": "Unidad APC",
+          "region": "Store · Unidad Fleet",
+          "location": "In-game Store → Highlights → Unidad Fleet · 800 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store vehicle unidad apc fleet",
+          "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Highlights → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-HL-13"
+        }
+      ]
+    },
+    "store_collections": {
+      "quest_name": "Store Collections",
+      "region": "In-game Store",
+      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone.",
+      "items": [
+        {
+          "id": "store_cl_ghost_raccoon",
+          "name": "Ghost Raccoon",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 1700 credits, sale price 800 credits (−53%)",
+          "category": "Store pack",
+          "tags": "store collections dlc weapons ghost raccoon",
+          "guide": "How to get: In-game Store → Collections → Ghost Raccoon. Price: 1700 credits, shown on sale for 800 credits (−53%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: 6P41 Reaper; SRSA1 Black Widow; Vector Spectra; Whisper; Sun's Out? Guns Out!.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-01"
+        },
+        {
+          "id": "store_cl_el_patron",
+          "name": "El Patrón pack",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits",
+          "category": "Store pack",
+          "tags": "store collections dlc el patron vip gold",
+          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-02"
+        },
+        {
+          "id": "store_cl_motors_rotors",
+          "name": "Motors & Rotors",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 1200 credits",
+          "category": "Store pack",
+          "tags": "store collections dlc vehicles motors rotors helicopter jet",
+          "guide": "How to get: In-game Store → Collections → Motors & Rotors. Price: 1200 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Private Jet; Rescue Helicopter; Zeus SUV; Armored Digger; Supercharged Sedan.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nVehicle pack for Store Collections. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-03"
+        },
+        {
+          "id": "store_cl_equipment_collection",
+          "name": "Equipment Collection",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 1700 credits, sale price 1200 credits (−29%)",
+          "category": "Store pack",
+          "tags": "store collections dlc weapons equipment",
+          "guide": "How to get: In-game Store → Collections → Equipment Collection. Price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: M40A5 Golden Sun; MK 17 Tiger Fang; Tracker; Traditional; Tracker.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-04"
+        },
+        {
+          "id": "store_cl_challenge_rewards",
+          "name": "Challenge Rewards",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · FREE",
+          "category": "Store pack",
+          "tags": "store collections challenge rewards free honey badger",
+          "guide": "How to get: In-game Store → Collections → Challenge Rewards. Price: FREE.\n\nOpen the in-game Store from the main menu or pause menu. Claim this collection for free; it does not spend Ghost Recon credits.\n\nClaiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Honey Badger; Caiman T-Shirt; Rainbow Six T-Shirt; Evil Sun T-Shirt; El Tio Pants.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nStore text: rewards from long-lost challenges, free of charge. Title Update 1.32 made past Daily Challenge rewards free instead of a paid pack. Claim this collection even if you never finished those old challenges. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-05"
+        },
+        {
+          "id": "store_cl_drilling",
+          "name": "Drilling",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 700 credits",
+          "category": "Store pack",
+          "tags": "store collections dlc drilling thermite msr",
+          "guide": "How to get: In-game Store → Collections → Drilling. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: MSR Thermite; Thermite Tank Top; Thermite C; Thermite A; Thermite B.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-06"
+        },
+        {
+          "id": "store_cl_facial_paints",
+          "name": "Facial Paints",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 400 credits",
+          "category": "Store pack",
+          "tags": "store collections dlc facial paints london",
+          "guide": "How to get: In-game Store → Collections → Facial Paints. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: L115A3 London Call; London Calling T-Shirt; Ankle Boots; United Kingdom; Russia.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-07"
+        },
+        {
+          "id": "store_gr_6p41_reaper",
+          "name": "6P41 Reaper",
+          "region": "Store · Ghost Raccoon",
+          "location": "In-game Store → Collections → Ghost Raccoon · pack sale price 800 credits (from 1700)",
+          "category": "Weapon",
+          "tags": "store collections ghost raccoon weapon",
+          "guide": "How to get: included in the Ghost Raccoon pack. In-game Store → Collections → Ghost Raccoon. Pack price: 1700 credits, shown on sale for 800 credits (−53%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nStore text: it keeps Hell stocked with souls.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-08"
+        },
+        {
+          "id": "store_gr_srsa1_black_widow",
+          "name": "SRSA1 Black Widow",
+          "region": "Store · Ghost Raccoon",
+          "location": "In-game Store → Collections → Ghost Raccoon · pack sale price 800 credits (from 1700)",
+          "category": "Weapon",
+          "tags": "store collections ghost raccoon weapon",
+          "guide": "How to get: included in the Ghost Raccoon pack. In-game Store → Collections → Ghost Raccoon. Pack price: 1700 credits, shown on sale for 800 credits (−53%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-09"
+        },
+        {
+          "id": "store_gr_vector_spectra",
+          "name": "Vector Spectra",
+          "region": "Store · Ghost Raccoon",
+          "location": "In-game Store → Collections → Ghost Raccoon · pack sale price 800 credits (from 1700)",
+          "category": "Weapon",
+          "tags": "store collections ghost raccoon weapon",
+          "guide": "How to get: included in the Ghost Raccoon pack. In-game Store → Collections → Ghost Raccoon. Pack price: 1700 credits, shown on sale for 800 credits (−53%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-10"
+        },
+        {
+          "id": "store_gr_whisper",
+          "name": "Whisper",
+          "region": "Store · Ghost Raccoon",
+          "location": "In-game Store → Collections → Ghost Raccoon · pack sale price 800 credits (from 1700)",
+          "category": "Weapon",
+          "tags": "store collections ghost raccoon weapon",
+          "guide": "How to get: included in the Ghost Raccoon pack. In-game Store → Collections → Ghost Raccoon. Pack price: 1700 credits, shown on sale for 800 credits (−53%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-11"
+        },
+        {
+          "id": "store_gr_suns_out",
+          "name": "Sun's Out? Guns Out!",
+          "region": "Store · Ghost Raccoon",
+          "location": "In-game Store → Collections → Ghost Raccoon · pack sale price 800 credits (from 1700)",
+          "category": "Cosmetic",
+          "tags": "store collections ghost raccoon cosmetic",
+          "guide": "How to get: included in the Ghost Raccoon pack. In-game Store → Collections → Ghost Raccoon. Pack price: 1700 credits, shown on sale for 800 credits (−53%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-12"
+        },
+        {
+          "id": "store_ep_vip_muscle_car",
+          "name": "VIP Muscle Car",
+          "region": "Store · El Patrón",
+          "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections el patron vehicle",
+          "guide": "How to get: included in the El Patrón pack. In-game Store → Collections → El Patrón (also listed on Highlights). Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nStore text: delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo. You can also spawn it anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-13"
+        },
+        {
+          "id": "store_ep_vip_sports_car",
+          "name": "VIP Sports Car",
+          "region": "Store · El Patrón",
+          "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections el patron vehicle",
+          "guide": "How to get: included in the El Patrón pack. In-game Store → Collections → El Patrón (also listed on Highlights). Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-14"
+        },
+        {
+          "id": "store_ep_vip_suv",
+          "name": "VIP SUV",
+          "region": "Store · El Patrón",
+          "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections el patron vehicle",
+          "guide": "How to get: included in the El Patrón pack. In-game Store → Collections → El Patrón (also listed on Highlights). Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-15"
+        },
+        {
+          "id": "store_ep_gold",
+          "name": "Gold",
+          "region": "Store · El Patrón",
+          "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits for the pack",
+          "category": "Pack item",
+          "tags": "store collections el patron pack item",
+          "guide": "How to get: included in the El Patrón pack. In-game Store → Collections → El Patrón (also listed on Highlights). Pack price: 1000 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nListed in the El Patrón pack as Gold.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-16"
+        },
+        {
+          "id": "store_mr_private_jet",
+          "name": "Private Jet",
+          "region": "Store · Motors & Rotors",
+          "location": "In-game Store → Collections → Motors & Rotors · 1200 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections motors rotors vehicle",
+          "guide": "How to get: included in the Motors & Rotors pack. In-game Store → Collections → Motors & Rotors. Pack price: 1200 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-17"
+        },
+        {
+          "id": "store_mr_rescue_helicopter",
+          "name": "Rescue Helicopter",
+          "region": "Store · Motors & Rotors",
+          "location": "In-game Store → Collections → Motors & Rotors · 1200 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections motors rotors vehicle",
+          "guide": "How to get: included in the Motors & Rotors pack. In-game Store → Collections → Motors & Rotors. Pack price: 1200 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nRescue helicopter from the Motors & Rotors vehicle pack.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-18"
+        },
+        {
+          "id": "store_mr_zeus_suv",
+          "name": "Zeus SUV",
+          "region": "Store · Motors & Rotors",
+          "location": "In-game Store → Collections → Motors & Rotors · 1200 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections motors rotors vehicle",
+          "guide": "How to get: included in the Motors & Rotors pack. In-game Store → Collections → Motors & Rotors. Pack price: 1200 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-19"
+        },
+        {
+          "id": "store_mr_armored_digger",
+          "name": "Armored Digger",
+          "region": "Store · Motors & Rotors",
+          "location": "In-game Store → Collections → Motors & Rotors · 1200 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections motors rotors vehicle",
+          "guide": "How to get: included in the Motors & Rotors pack. In-game Store → Collections → Motors & Rotors. Pack price: 1200 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-20"
+        },
+        {
+          "id": "store_mr_supercharged_sedan",
+          "name": "Supercharged Sedan",
+          "region": "Store · Motors & Rotors",
+          "location": "In-game Store → Collections → Motors & Rotors · 1200 credits for the pack",
+          "category": "Vehicle",
+          "tags": "store collections motors rotors vehicle",
+          "guide": "How to get: included in the Motors & Rotors pack. In-game Store → Collections → Motors & Rotors. Pack price: 1200 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-21"
+        },
+        {
+          "id": "store_eq_m40a5_golden_sun",
+          "name": "M40A5 Golden Sun",
+          "region": "Store · Equipment Collection",
+          "location": "In-game Store → Collections → Equipment Collection · pack sale price 1200 credits (from 1700)",
+          "category": "Weapon",
+          "tags": "store collections equipment weapon",
+          "guide": "How to get: included in the Equipment Collection pack. In-game Store → Collections → Equipment Collection. Pack price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nStore text: where the sun shines, professional snipers never miss their shot.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-22"
+        },
+        {
+          "id": "store_eq_mk17_tiger_fang",
+          "name": "MK 17 Tiger Fang",
+          "region": "Store · Equipment Collection",
+          "location": "In-game Store → Collections → Equipment Collection · pack sale price 1200 credits (from 1700)",
+          "category": "Weapon",
+          "tags": "store collections equipment weapon",
+          "guide": "How to get: included in the Equipment Collection pack. In-game Store → Collections → Equipment Collection. Pack price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-23"
+        },
+        {
+          "id": "store_eq_tracker_1",
+          "name": "Tracker",
+          "region": "Store · Equipment Collection",
+          "location": "In-game Store → Collections → Equipment Collection · pack sale price 1200 credits (from 1700)",
+          "category": "Pack item",
+          "tags": "store collections equipment pack item",
+          "guide": "How to get: included in the Equipment Collection pack. In-game Store → Collections → Equipment Collection. Pack price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nFirst Tracker row shown in the Equipment Collection list.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-24"
+        },
+        {
+          "id": "store_eq_traditional",
+          "name": "Traditional",
+          "region": "Store · Equipment Collection",
+          "location": "In-game Store → Collections → Equipment Collection · pack sale price 1200 credits (from 1700)",
+          "category": "Pack item",
+          "tags": "store collections equipment pack item",
+          "guide": "How to get: included in the Equipment Collection pack. In-game Store → Collections → Equipment Collection. Pack price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-25"
+        },
+        {
+          "id": "store_eq_tracker_2",
+          "name": "Tracker (second listing)",
+          "region": "Store · Equipment Collection",
+          "location": "In-game Store → Collections → Equipment Collection · pack sale price 1200 credits (from 1700)",
+          "category": "Pack item",
+          "tags": "store collections equipment pack item",
+          "guide": "How to get: included in the Equipment Collection pack. In-game Store → Collections → Equipment Collection. Pack price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nSecond Tracker row shown in the Equipment Collection list. The store page shows the name Tracker twice.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-26"
+        },
+        {
+          "id": "store_cr_honey_badger",
+          "name": "Honey Badger",
+          "region": "Store · Challenge Rewards",
+          "location": "In-game Store → Collections → Challenge Rewards · FREE",
+          "category": "Weapon",
+          "tags": "store collections challenge rewards free weapon",
+          "guide": "How to get: included in the Challenge Rewards pack. In-game Store → Collections → Challenge Rewards. Pack price: FREE.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nStore text: superior ballistics in a light and silent package. Claim the free Challenge Rewards collection in Store → Collections.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-27"
+        },
+        {
+          "id": "store_cr_caiman_tshirt",
+          "name": "Caiman T-Shirt",
+          "region": "Store · Challenge Rewards",
+          "location": "In-game Store → Collections → Challenge Rewards · FREE",
+          "category": "Cosmetic",
+          "tags": "store collections challenge rewards free cosmetic",
+          "guide": "How to get: included in the Challenge Rewards pack. In-game Store → Collections → Challenge Rewards. Pack price: FREE.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nClaim the free Challenge Rewards collection in Store → Collections.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-28"
+        },
+        {
+          "id": "store_cr_rainbow_six_tshirt",
+          "name": "Rainbow Six T-Shirt",
+          "region": "Store · Challenge Rewards",
+          "location": "In-game Store → Collections → Challenge Rewards · FREE",
+          "category": "Cosmetic",
+          "tags": "store collections challenge rewards free cosmetic",
+          "guide": "How to get: included in the Challenge Rewards pack. In-game Store → Collections → Challenge Rewards. Pack price: FREE.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nClaim the free Challenge Rewards collection in Store → Collections.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-29"
+        },
+        {
+          "id": "store_cr_evil_sun_tshirt",
+          "name": "Evil Sun T-Shirt",
+          "region": "Store · Challenge Rewards",
+          "location": "In-game Store → Collections → Challenge Rewards · FREE",
+          "category": "Cosmetic",
+          "tags": "store collections challenge rewards free cosmetic",
+          "guide": "How to get: included in the Challenge Rewards pack. In-game Store → Collections → Challenge Rewards. Pack price: FREE.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nClaim the free Challenge Rewards collection in Store → Collections.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-30"
+        },
+        {
+          "id": "store_cr_el_tio_pants",
+          "name": "El Tio Pants",
+          "region": "Store · Challenge Rewards",
+          "location": "In-game Store → Collections → Challenge Rewards · FREE",
+          "category": "Cosmetic",
+          "tags": "store collections challenge rewards free cosmetic",
+          "guide": "How to get: included in the Challenge Rewards pack. In-game Store → Collections → Challenge Rewards. Pack price: FREE.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nClaim the free Challenge Rewards collection in Store → Collections.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-31"
+        },
+        {
+          "id": "store_dr_msr_thermite",
+          "name": "MSR Thermite",
+          "region": "Store · Drilling",
+          "location": "In-game Store → Collections → Drilling · 700 credits for the pack",
+          "category": "Weapon",
+          "tags": "store collections drilling weapon",
+          "guide": "How to get: included in the Drilling pack. In-game Store → Collections → Drilling. Pack price: 700 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nStore text: when you need to bring on the heat.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-32"
+        },
+        {
+          "id": "store_dr_thermite_tank_top",
+          "name": "Thermite Tank Top",
+          "region": "Store · Drilling",
+          "location": "In-game Store → Collections → Drilling · 700 credits for the pack",
+          "category": "Cosmetic",
+          "tags": "store collections drilling cosmetic",
+          "guide": "How to get: included in the Drilling pack. In-game Store → Collections → Drilling. Pack price: 700 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-33"
+        },
+        {
+          "id": "store_dr_thermite_c",
+          "name": "Thermite C",
+          "region": "Store · Drilling",
+          "location": "In-game Store → Collections → Drilling · 700 credits for the pack",
+          "category": "Pack item",
+          "tags": "store collections drilling pack item",
+          "guide": "How to get: included in the Drilling pack. In-game Store → Collections → Drilling. Pack price: 700 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-34"
+        },
+        {
+          "id": "store_dr_thermite_a",
+          "name": "Thermite A",
+          "region": "Store · Drilling",
+          "location": "In-game Store → Collections → Drilling · 700 credits for the pack",
+          "category": "Pack item",
+          "tags": "store collections drilling pack item",
+          "guide": "How to get: included in the Drilling pack. In-game Store → Collections → Drilling. Pack price: 700 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-35"
+        },
+        {
+          "id": "store_dr_thermite_b",
+          "name": "Thermite B",
+          "region": "Store · Drilling",
+          "location": "In-game Store → Collections → Drilling · 700 credits for the pack",
+          "category": "Pack item",
+          "tags": "store collections drilling pack item",
+          "guide": "How to get: included in the Drilling pack. In-game Store → Collections → Drilling. Pack price: 700 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-36"
+        },
+        {
+          "id": "store_fp_l115a3_london_call",
+          "name": "L115A3 London Call",
+          "region": "Store · Facial Paints",
+          "location": "In-game Store → Collections → Facial Paints · 400 credits for the pack",
+          "category": "Weapon",
+          "tags": "store collections facial paints weapon",
+          "guide": "How to get: included in the Facial Paints pack. In-game Store → Collections → Facial Paints. Pack price: 400 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nStore text: it makes for a fine cricket bat.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-37"
+        },
+        {
+          "id": "store_fp_london_calling_tshirt",
+          "name": "London Calling T-Shirt",
+          "region": "Store · Facial Paints",
+          "location": "In-game Store → Collections → Facial Paints · 400 credits for the pack",
+          "category": "Cosmetic",
+          "tags": "store collections facial paints cosmetic",
+          "guide": "How to get: included in the Facial Paints pack. In-game Store → Collections → Facial Paints. Pack price: 400 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-38"
+        },
+        {
+          "id": "store_fp_ankle_boots",
+          "name": "Ankle Boots",
+          "region": "Store · Facial Paints",
+          "location": "In-game Store → Collections → Facial Paints · 400 credits for the pack",
+          "category": "Cosmetic",
+          "tags": "store collections facial paints cosmetic",
+          "guide": "How to get: included in the Facial Paints pack. In-game Store → Collections → Facial Paints. Pack price: 400 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-39"
+        },
+        {
+          "id": "store_fp_united_kingdom",
+          "name": "United Kingdom",
+          "region": "Store · Facial Paints",
+          "location": "In-game Store → Collections → Facial Paints · 400 credits for the pack",
+          "category": "Cosmetic",
+          "tags": "store collections facial paints cosmetic",
+          "guide": "How to get: included in the Facial Paints pack. In-game Store → Collections → Facial Paints. Pack price: 400 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nFacial paint listed in the Facial Paints pack.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-40"
+        },
+        {
+          "id": "store_fp_russia",
+          "name": "Russia",
+          "region": "Store · Facial Paints",
+          "location": "In-game Store → Collections → Facial Paints · 400 credits for the pack",
+          "category": "Cosmetic",
+          "tags": "store collections facial paints cosmetic",
+          "guide": "How to get: included in the Facial Paints pack. In-game Store → Collections → Facial Paints. Pack price: 400 credits.\n\nTick this card once it is unlocked in your loadout, Gunsmith, or Character Smith.\n\nFacial paint listed in the Facial Paints pack.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-41"
+        },
+        {
+          "id": "store_gatling_chopper",
+          "name": "Gatling Chopper",
+          "region": "Store · Vehicle Drop-Off",
+          "location": "Not found in the world · Store Collections / Vehicle Packs or free Challenge Rewards",
+          "category": "Vehicle",
+          "tags": "store vehicle helicopter gatling chopper drop-off armed",
+          "guide": "How to get the Gatling Chopper.\n\nRebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe Gatling Chopper is a light chopper with miniguns. Rebel Ops only raise Vehicle Drop-Off to the basic unarmed helicopter. Tick this card once the Gatling Chopper is unlocked and you can cycle to it in the Vehicle Drop-Off wheel.\n\nSee the guides \"How to get the Gatling chopper\" and \"In-game Store: Highlights, Collections, and credits\".",
+          "code": "ST-CL-42"
         }
       ]
     },
@@ -16416,7 +16980,8 @@
             "Completion rewards for Last Rites, from the patch notes: two new Operator skins and one new Iconic skin. The individual names were not in the official notes (pending). A 25th Anniversary dirt-bike skin is at various Last Rites rally points and some Campaign rally points, and is not one of those three skins.",
             "Unlocked for everyone, no mission required: the Ghost Recon Unit Est. 2001 Character Smith set, several unreleased camos, Mercenaries and Guerrilla rewards, old challenge rewards that could no longer be earned, and every Ghost War class in the in-game store.",
             "PlayStation Plus, from PlayStation Blog: a La Llorona Iconic Skin, the P416 Micteca, and 4-SHUR Blue Leader sunglasses. The patch notes list those, plus more eyewear and Santa Blanca items, as platform or Twitch exclusives that are planned to be free for everyone later. They are not the two Operator skins from finishing the mission.",
-            "Paid, and not required: Predator Premium Pack ($11.99). Cold Eye and Nightfall Protocol are separate packs sold on their own, in the in-game store, or inside the Definitive Edition. They are not part of the free mission."
+            "Paid, and not required: Predator Premium Pack ($11.99). Cold Eye and Nightfall Protocol are separate packs sold on their own, in the in-game store, or inside the Definitive Edition. They are not part of the free mission.",
+            "Store after Last Rites: Battle Crates and Prestige Crates were removed from sale. Items formerly locked in those crates were rebundled as Collections, some at a reduced price, and Challenge Rewards is free. Armed Vehicle Drop-Off helicopters now come from Store Collections / Vehicle Packs and free Challenge Rewards. See the Store and Gatling chopper guides."
           ]
         }
       ],
@@ -16459,23 +17024,25 @@
     {
       "id": "gatling_chopper",
       "title": "How to get the Gatling chopper",
-      "summary": "The Gatling helicopter is a light chopper fitted with miniguns. You don't find it in the world. You unlock it from crates or store packs, then call it in with Rebel Vehicle Drop-Off.",
+      "summary": "The Gatling helicopter is a light chopper fitted with miniguns. You do not find it in the world. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers, including the Gatling Chopper, Santa Blanca Helicopter, and Unidad Helicopter, come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update.",
       "sections": [
         {
           "title": "Unlocking it",
           "points": [
-            "Prestige Crates: earn Prestige Credits from Daily Challenges and open Prestige Crates. These can drop armed or Gatling helicopters.",
-            "Spec Ops Crates & store packs: armed helicopters also come from Spec Ops Crates or certain vehicle/store packs.",
-            "Basic (unarmed) choppers come from Rebel Vehicle Drop-Off itself. Armed and exclusive choppers come from crates or packs."
+            "Rebel Vehicle Drop-Off Power 3 only gives the basic unarmed helicopter. Finishing more Rebel Ops does not unlock the Gatling Chopper.",
+            "Armed choppers come from Store Collections / Vehicle Packs and free Challenge Rewards. Open Store → Highlights for Santa Blanca Fleet (Santa Blanca Helicopter) and Unidad Fleet (Unidad Helicopter). Open Store → Collections for Motors & Rotors and the free Challenge Rewards collection.",
+            "Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Crates you already owned can still be opened. New unlocks come from the Store.",
+            "Challenge Rewards is FREE in Store → Collections. Claim it even if you never finished the old Daily Challenges."
           ]
         },
         {
           "title": "Calling it in (Rebel Drop-Off)",
           "ordered": true,
           "points": [
-            "Unlock Vehicle Drop-Off (Rebel Support tree) by doing Rebel Ops side missions. Helicopters need rank 3 (Power 3).",
-            "Open the Rebel Support wheel: PlayStation, hold R1. PC, hold Tab and cycle with Q / E.",
-            "Pick Vehicle Drop-Off, then choose the Gatling chopper from your unlocked vehicles. The rebels drop it near you."
+            "Unlock Vehicle Drop-Off in the Rebel Support tree by doing Rebel Ops side missions. Helicopters need Power 3.",
+            "Open the Rebel Support wheel: PlayStation, hold R1. PC, hold Tab.",
+            "Pick Vehicle Drop-Off, then cycle unlocked vehicles with Left/Right D-pad on console or Q/E on PC.",
+            "Choose the Gatling Chopper, or another armed chopper you own. The rebels drop it near you."
           ]
         },
         {
@@ -16486,24 +17053,104 @@
         }
       ],
       "related_items": [
-        "skill_vehicle_drop_off"
+        "skill_vehicle_drop_off",
+        "store_gatling_chopper",
+        "store_sb_helicopter",
+        "store_un_helicopter",
+        "store_cl_motors_rotors",
+        "store_cl_challenge_rewards"
       ],
       "sources": [
+        {
+          "title": "Ubisoft Steam news: Ghost Recon Wildlands: Last Rites",
+          "url": "https://store.steampowered.com/news/app/460930/view/683008485012539981"
+        },
+        {
+          "title": "MP1st: Title Update 1.32 patch notes (6 Aug 2026)",
+          "url": "https://mp1st.com/title-updates-and-patches/ghost-recon-wildlands-last-rites-update-new-story-content-free-patch-1-32"
+        },
         {
           "title": "Steam discussion: Gatling helicopter",
           "url": "https://steamcommunity.com/app/460930/discussions/0/4843149419123595345/"
         },
         {
-          "title": "Reddit r/Wildlands: How do I have the Gatling helicopter?",
-          "url": "https://www.reddit.com/r/Wildlands/comments/fl34f6/how_do_i_have_the_gatling_helicopter/"
-        },
-        {
-          "title": "GameFAQs board thread",
-          "url": "https://gamefaqs.gamespot.com/boards/168639-tom-clancys-ghost-recon-wildlands/76328533"
-        },
-        {
           "title": "Reddit r/Wildlands: Viper attack helicopter location",
           "url": "https://www.reddit.com/r/Wildlands/comments/6oywyg/viper_attack_helicopter_location/"
+        }
+      ]
+    },
+    {
+      "id": "store_collections_howto",
+      "title": "In-game Store: Highlights, Collections, and credits",
+      "summary": "Wildlands sells vehicles, weapons, and cosmetics in the in-game Store for Ghost Recon credits, plus a free Challenge Rewards collection. After the August 2026 Last Rites update, Battle Crates and Prestige Crates are no longer sold. Packs sit under Highlights or Collections and can be bought or claimed directly. Prices below are the December 2026 Store prices; sale prices can change.",
+      "sections": [
+        {
+          "title": "Open the Store and read a pack",
+          "ordered": true,
+          "points": [
+            "From the Wildlands main menu or the pause menu, open Store.",
+            "Highlights shows featured packs: Weapons Collection 2 (1600 credits), Santa Blanca Fleet (1000), El Patrón (1000), Unidad Fleet (800), R6 Collection (4800, sale 3600), and Virtuous Venom (2700, sale 1500).",
+            "Collections holds the rebundled packs, including Ghost Raccoon, El Patrón, Motors & Rotors, Equipment Collection, Challenge Rewards (FREE), Drilling, and Facial Paints.",
+            "Open a pack to see its item list, credit price, and the caution that many packs are unavailable in Ghost War.",
+            "Buy with the blue Ghost Recon credit balance, or claim Challenge Rewards for free. Buy Credits is on the Store if you need more credits.",
+            "Sale prices move. Check the price the Store shows when you buy."
+          ]
+        },
+        {
+          "title": "Packs and items in the Store",
+          "ordered": false,
+          "points": [
+            "Santa Blanca Fleet, 1000 credits, Highlights: Santa Blanca Helicopter, Santa Blanca Trophy Buggy, Santa Blanca APC, Trophy Truck.",
+            "Unidad Fleet, 800 credits, Highlights: Unidad Helicopter, Unidad Buggy, Unidad APC.",
+            "El Patrón, 1000 credits, Collections (also on Highlights): VIP Muscle Car, VIP Sports Car, VIP SUV, Gold. The VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and pack vehicles can also be spawned with Rebel Vehicle Drop-Off.",
+            "Ghost Raccoon, 1700 / sale 800, Collections: 6P41 Reaper, SRSA1 Black Widow, Vector Spectra, Whisper, Sun's Out? Guns Out!",
+            "Motors & Rotors, 1200 credits, Collections: Private Jet, Rescue Helicopter, Zeus SUV, Armored Digger, Supercharged Sedan. The list scrolls, so more vehicles may be in the pack.",
+            "Equipment Collection, 1700 / sale 1200, Collections: M40A5 Golden Sun, MK 17 Tiger Fang, Tracker, Traditional, Tracker. The list scrolls.",
+            "Challenge Rewards, FREE, Collections: Honey Badger, Caiman T-Shirt, Rainbow Six T-Shirt, Evil Sun T-Shirt, El Tio Pants. The list scrolls.",
+            "Drilling, 700 credits, Collections: MSR Thermite, Thermite Tank Top, Thermite C, Thermite A, Thermite B. The list scrolls.",
+            "Facial Paints, 400 credits, Collections: L115A3 London Call, London Calling T-Shirt, Ankle Boots, United Kingdom, Russia. The list scrolls.",
+            "Weapons Collection 2, R6 Collection, and Virtuous Venom appear on Highlights. Open each pack in the Store to see its full item list."
+          ]
+        },
+        {
+          "title": "Vehicle Drop-Off helicopters",
+          "ordered": true,
+          "points": [
+            "Do Rebel Ops until Vehicle Drop-Off reaches Power 3. That skill only unlocks up to the basic unarmed helicopter.",
+            "Armed choppers, including the Santa Blanca Helicopter, Unidad Helicopter, and Gatling Chopper, come from Store Collections / Vehicle Packs and free Challenge Rewards.",
+            "Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update (Title Update 1.32). Crates bought before the update can still be opened.",
+            "Buy Santa Blanca Fleet or Unidad Fleet on Highlights if you want those armed faction helicopters. Check Motors & Rotors and the free Challenge Rewards collection for other Store vehicles.",
+            "Hold the Rebel Support wheel (PlayStation R1, PC Tab), choose Vehicle Drop-Off, then cycle unlocked vehicles with Left/Right D-pad on console or Q/E on PC."
+          ]
+        },
+        {
+          "title": "Crates after Last Rites",
+          "ordered": false,
+          "points": [
+            "Ubisoft's Title Update 1.32 notes: Battle Crates and Prestige Crates were removed from sale, items formerly locked in Battle Crates were rebundled as Collections at a reduced price, and a large selection of crate items were unlocked by default.",
+            "Past Daily Challenge rewards that were a paid Store pack are now free. That is the Challenge Rewards collection.",
+            "Daily Challenges in Campaign were removed with the crates."
+          ]
+        }
+      ],
+      "related_items": [
+        "skill_vehicle_drop_off",
+        "store_hl_santa_blanca_fleet",
+        "store_hl_unidad_fleet",
+        "store_sb_helicopter",
+        "store_un_helicopter",
+        "store_cl_motors_rotors",
+        "store_cl_challenge_rewards",
+        "store_gatling_chopper"
+      ],
+      "sources": [
+        {
+          "title": "Ubisoft Steam news: Ghost Recon Wildlands: Last Rites",
+          "url": "https://store.steampowered.com/news/app/460930/view/683008485012539981"
+        },
+        {
+          "title": "MP1st: Title Update 1.32 patch notes (6 Aug 2026)",
+          "url": "https://mp1st.com/title-updates-and-patches/ghost-recon-wildlands-last-rites-update-new-story-content-free-patch-1-32"
         }
       ]
     }
@@ -16623,7 +17270,8 @@
       "IN": "Intel Cache",
       "LT": "Lieutenant",
       "LR": "Last Rites (free Title Update 1.32)",
-      "PR": "Predator mission The Jungle Moved"
+      "PR": "Predator mission The Jungle Moved",
+      "ST": "In-game Store pack or item"
     },
     "provinces": {
       "PNV": "P.N. de Agua Verde",
@@ -16999,5 +17647,5 @@
       "rank": "BRONZE"
     }
   ],
-  "collectibles_total": 946
+  "collectibles_total": 1003
 }
