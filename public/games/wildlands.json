@@ -9541,16 +9541,16 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.5219,
-          "long": -59.1628,
+          "lat": -15.5060,
+          "long": -59.1684,
           "id": "sp_villa_verde_08",
           "name": "Skill Point #8 (+1)",
-          "location": "At Road Market · 📍 -15.5219, -59.1628",
-          "guide": "At Road Market (An improvised market). 📍 Lat -15.5219, Long -59.1628.",
+          "location": "At Road Market · 📍 -15.5060, -59.1684",
+          "guide": "At Road Market (An improvised market). On the wooden workbench against the tall wooden fence beside the supply sacks and draped table. 📍 Lat -15.5060, Long -59.1684.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
-          "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
-          "map_x": 0.95801,
-          "map_y": 0.31161,
+          "location_image_url": "/Images/wildlands/spots/sp_villa_verde_08.jpg",
+          "map_x": 0.95736,
+          "map_y": 0.30975,
           "code": "SP-VVE-08"
         }
       ]
