@@ -15,6 +15,983 @@
     "source": "HowLongToBeat",
     "source_url": "https://howlongtobeat.com/game/43499"
   },
+  "gun_upgrade_finder": {
+    "title": "Gun Upgrade Finder",
+    "note": "Pick any Wildlands gun to list compatible Accessory Cases by slot. Checkmarks follow your tracker progress.",
+    "weapon_roster": [
+          {
+                "id": "roster_p416",
+                "name": "P416",
+                "class": "Assault Rifle",
+                "unlock": "Starter",
+                "customizable": true,
+                "slot": "long"
+          },
+          {
+                "id": "roster_556xi",
+                "name": "556xi",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Caimanes",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_caimanes_02",
+                "case_code": "WC-CAI-02"
+          },
+          {
+                "id": "roster_ak_47",
+                "name": "AK-47",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Libertad",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_libertad_02",
+                "case_code": "WC-LIB-02"
+          },
+          {
+                "id": "roster_m4a1",
+                "name": "M4A1",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Flor de Oro",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_flor_de_oro_01",
+                "case_code": "WC-FLO-01"
+          },
+          {
+                "id": "roster_mk17",
+                "name": "MK17",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Flor de Oro",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_flor_de_oro_02",
+                "case_code": "WC-FLO-02"
+          },
+          {
+                "id": "roster_tar_21",
+                "name": "TAR-21",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Montuyoc",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_montuyoc_03",
+                "case_code": "WC-MTY-03"
+          },
+          {
+                "id": "roster_sr3m",
+                "name": "SR3M",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · P.N. de Agua Verde",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_p_n_de_agua_verde_03",
+                "case_code": "WC-PNV-03"
+          },
+          {
+                "id": "roster_ak_12",
+                "name": "AK-12",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Tabacal",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_tabacal_01",
+                "case_code": "WC-TAB-01"
+          },
+          {
+                "id": "roster_aug_a3",
+                "name": "AUG A3",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Barvechos",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_barvechos_01",
+                "case_code": "WC-BAR-01"
+          },
+          {
+                "id": "roster_805_bren_a2",
+                "name": "805 Bren A2",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Villa Verde",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_villa_verde_02",
+                "case_code": "WC-VVE-02"
+          },
+          {
+                "id": "roster_g2",
+                "name": "G2",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Inca Camina",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_inca_camina_02",
+                "case_code": "WC-INC-02"
+          },
+          {
+                "id": "roster_l85a2",
+                "name": "L85A2",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Espiritu Santo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_espiritu_santo_01",
+                "case_code": "WC-ESP-01"
+          },
+          {
+                "id": "roster_r5_rgp",
+                "name": "R5 RGP",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Monte Puncu",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_monte_puncu_01",
+                "case_code": "WC-MPU-01"
+          },
+          {
+                "id": "roster_acr",
+                "name": "ACR",
+                "class": "Assault Rifle",
+                "unlock": "Weapon Case · Media Luna",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_media_luna_01",
+                "case_code": "WC-MED-01"
+          },
+          {
+                "id": "roster_his_ak_47",
+                "name": "His AK-47",
+                "class": "Assault Rifle",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_her_ak_47",
+                "name": "Her AK-47",
+                "class": "Assault Rifle",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_m4a1_tactical",
+                "name": "M4A1 Tactical",
+                "class": "Assault Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_ritmo",
+                "name": "Ritmo",
+                "class": "Assault Rifle",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_ak_47_uprising",
+                "name": "AK-47 Uprising",
+                "class": "Assault Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_mk_17_tiger_fang",
+                "name": "Mk 17 Tiger Fang",
+                "class": "Assault Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_g36c",
+                "name": "G36C",
+                "class": "Assault Rifle",
+                "unlock": "Store / special variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_sig556_llama",
+                "name": "SIG556 Llama",
+                "class": "Assault Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_ak12_gr_network",
+                "name": "AK12 GR Network",
+                "class": "Assault Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_mg121",
+                "name": "MG121",
+                "class": "Light Machine Gun",
+                "unlock": "Starter",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_itacua_03",
+                "case_code": "WC-ITA-03"
+          },
+          {
+                "id": "roster_stoner_lmg_a1",
+                "name": "Stoner LMG A1",
+                "class": "Light Machine Gun",
+                "unlock": "Weapon Case · Pucara",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_pucara_02",
+                "case_code": "WC-PUC-02"
+          },
+          {
+                "id": "roster_mk249",
+                "name": "Mk249",
+                "class": "Light Machine Gun",
+                "unlock": "Weapon Case · Malca",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_malca_02",
+                "case_code": "WC-MAL-02"
+          },
+          {
+                "id": "roster_mk_48",
+                "name": "MK-48",
+                "class": "Light Machine Gun",
+                "unlock": "Weapon Case · Espiritu Santo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_espiritu_santo_02",
+                "case_code": "WC-ESP-02"
+          },
+          {
+                "id": "roster_type_95",
+                "name": "Type 95",
+                "class": "Light Machine Gun",
+                "unlock": "Weapon Case · Remanzo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_remanzo_01",
+                "case_code": "WC-REM-01"
+          },
+          {
+                "id": "roster_6p41",
+                "name": "6P41",
+                "class": "Light Machine Gun",
+                "unlock": "Weapon Case · Media Luna",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_media_luna_03",
+                "case_code": "WC-MED-03"
+          },
+          {
+                "id": "roster_el_bast_n",
+                "name": "El Bastón",
+                "class": "Light Machine Gun",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_llamativo",
+                "name": "Llamativo",
+                "class": "Light Machine Gun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "long",
+                "case_id": "wpn_boss_llamativo",
+                "case_code": "BW-PNV-01"
+          },
+          {
+                "id": "roster_mp5",
+                "name": "MP5",
+                "class": "Submachine Gun",
+                "unlock": "Starter",
+                "customizable": true,
+                "slot": "long"
+          },
+          {
+                "id": "roster_mpx",
+                "name": "MPX",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Mojocoyo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_mojocoyo_01",
+                "case_code": "WC-MOJ-01"
+          },
+          {
+                "id": "roster_sr_635",
+                "name": "SR-635",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Ocoro",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_ocoro_01",
+                "case_code": "WC-OCO-01"
+          },
+          {
+                "id": "roster_p90",
+                "name": "P90",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · La Cruz",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_la_cruz_03",
+                "case_code": "WC-LCR-03"
+          },
+          {
+                "id": "roster_pp19",
+                "name": "PP19",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · P.N. de Agua Verde",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_p_n_de_agua_verde_02",
+                "case_code": "WC-PNV-02"
+          },
+          {
+                "id": "roster_mp7",
+                "name": "MP7",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Barvechos",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_barvechos_02",
+                "case_code": "WC-BAR-02"
+          },
+          {
+                "id": "roster_psg",
+                "name": "PSG",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · San Mateo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_san_mateo_02",
+                "case_code": "WC-SMT-02"
+          },
+          {
+                "id": "roster_9mm_c1",
+                "name": "9mm C1",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Remanzo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_remanzo_02",
+                "case_code": "WC-REM-02"
+          },
+          {
+                "id": "roster_9x19vsn",
+                "name": "9x19VSN",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Inca Camina",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_inca_camina_01",
+                "case_code": "WC-INC-01"
+          },
+          {
+                "id": "roster_scorpion_evo_3",
+                "name": "Scorpion EVO 3",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Koani",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_koani_02",
+                "case_code": "WC-KOA-02"
+          },
+          {
+                "id": "roster_vector_45_acp",
+                "name": "Vector .45 ACP",
+                "class": "Submachine Gun",
+                "unlock": "Weapon Case · Media Luna",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_media_luna_02",
+                "case_code": "WC-MED-02"
+          },
+          {
+                "id": "roster_mendeleyev",
+                "name": "Mendeleyev",
+                "class": "Submachine Gun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "long",
+                "case_id": "wpn_boss_mendeleyev",
+                "case_code": "BW-LIB-01"
+          },
+          {
+                "id": "roster_uy",
+                "name": "¡UY!",
+                "class": "Submachine Gun",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_experimento_42",
+                "name": "Experimento #42",
+                "class": "Submachine Gun",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_residuos",
+                "name": "Residuos",
+                "class": "Submachine Gun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "long",
+                "case_id": "wpn_boss_residuos",
+                "case_code": "BW-SMT-01"
+          },
+          {
+                "id": "roster_p90_doorkicker",
+                "name": "P90 Doorkicker",
+                "class": "Submachine Gun",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_m40a5",
+                "name": "M40A5",
+                "class": "Sniper Rifle",
+                "unlock": "Starter",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_itacua_01",
+                "case_code": "WC-ITA-01"
+          },
+          {
+                "id": "roster_g28",
+                "name": "G28",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · San Mateo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_san_mateo_01",
+                "case_code": "WC-SMT-01"
+          },
+          {
+                "id": "roster_srsa1",
+                "name": "SRSA1",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Mojocoyo",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_mojocoyo_02",
+                "case_code": "WC-MOJ-02"
+          },
+          {
+                "id": "roster_hti",
+                "name": "HTI",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Montuyoc",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_montuyoc_01",
+                "case_code": "WC-MTY-01"
+          },
+          {
+                "id": "roster_mk14",
+                "name": "MK14",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Koani",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_koani_01",
+                "case_code": "WC-KOA-01"
+          },
+          {
+                "id": "roster_msr",
+                "name": "MSR",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Montuyoc",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_montuyoc_02",
+                "case_code": "WC-MTY-02"
+          },
+          {
+                "id": "roster_m1891",
+                "name": "M1891",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · La Cruz",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_la_cruz_02",
+                "case_code": "WC-LCR-02"
+          },
+          {
+                "id": "roster_sr25",
+                "name": "SR25",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Caimanes",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_caimanes_01",
+                "case_code": "WC-CAI-01"
+          },
+          {
+                "id": "roster_sr25_liberator",
+                "name": "SR25 Liberator",
+                "class": "Sniper Rifle",
+                "unlock": "Store / special variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_dragunov_svd",
+                "name": "Dragunov (SVD)",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Villa Verde",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_villa_verde_03",
+                "case_code": "WC-VVE-03"
+          },
+          {
+                "id": "roster_sr_1",
+                "name": "SR-1",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Koani",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_koani_03",
+                "case_code": "WC-KOA-03"
+          },
+          {
+                "id": "roster_l115a3",
+                "name": "L115A3",
+                "class": "Sniper Rifle",
+                "unlock": "Weapon Case · Monte Puncu",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_monte_puncu_02",
+                "case_code": "WC-MPU-02"
+          },
+          {
+                "id": "roster_msr_thermite",
+                "name": "MSR Thermite",
+                "class": "Sniper Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_stampede",
+                "name": "Stampede",
+                "class": "Sniper Rifle",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_srsa1_black_widow",
+                "name": "SRSA1 Black Widow",
+                "class": "Sniper Rifle",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_lanza_sagrada",
+                "name": "Lanza Sagrada",
+                "class": "Sniper Rifle",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_the_warhawk",
+                "name": "The Warhawk",
+                "class": "Sniper Rifle",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "long",
+                "case_id": "wpn_boss_the_warhawk",
+                "case_code": "BW-KOA-01"
+          },
+          {
+                "id": "roster_super_shorty",
+                "name": "Super Shorty",
+                "class": "Shotgun",
+                "unlock": "Starter",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_itacua_02",
+                "case_code": "WC-ITA-02"
+          },
+          {
+                "id": "roster_sasg_12",
+                "name": "SASG-12",
+                "class": "Shotgun",
+                "unlock": "Weapon Case · P.N. de Agua Verde",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_p_n_de_agua_verde_01",
+                "case_code": "WC-PNV-01"
+          },
+          {
+                "id": "roster_spas_12",
+                "name": "SPAS-12",
+                "class": "Shotgun",
+                "unlock": "Weapon Case · La Cruz",
+                "customizable": true,
+                "slot": "long",
+                "case_id": "wc_la_cruz_01",
+                "case_code": "WC-LCR-01"
+          },
+          {
+                "id": "roster_wilderness",
+                "name": "Wilderness",
+                "class": "Shotgun",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_ice_shard",
+                "name": "Ice Shard",
+                "class": "Shotgun",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_silencio",
+                "name": "¡SILENCIO!",
+                "class": "Shotgun",
+                "unlock": "Boss / store variant",
+                "customizable": false,
+                "slot": "long"
+          },
+          {
+                "id": "roster_el_obsequio",
+                "name": "El Obsequio",
+                "class": "Shotgun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "long",
+                "case_id": "wpn_boss_el_obsequio",
+                "case_code": "BW-CAI-01"
+          },
+          {
+                "id": "roster_el_cuentista",
+                "name": "El Cuentista",
+                "class": "Shotgun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "long",
+                "case_id": "wpn_boss_el_cuentista",
+                "case_code": "BW-MAL-01"
+          },
+          {
+                "id": "roster_p45t",
+                "name": "P45T",
+                "class": "Handgun",
+                "unlock": "Starter",
+                "customizable": true,
+                "slot": "pistol"
+          },
+          {
+                "id": "roster_smg_11",
+                "name": "SMG-11",
+                "class": "Handgun",
+                "unlock": "Sidearm / compact machine pistol",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_pucara_01",
+                "case_code": "WC-PUC-01"
+          },
+          {
+                "id": "roster_skorpion",
+                "name": "Skorpion",
+                "class": "Handgun",
+                "unlock": "Sidearm / compact machine pistol",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_remanzo_03",
+                "case_code": "WC-REM-03"
+          },
+          {
+                "id": "roster_p227",
+                "name": "P227",
+                "class": "Handgun",
+                "unlock": "Weapon Case · Malca",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_malca_01",
+                "case_code": "WC-MAL-01"
+          },
+          {
+                "id": "roster_d_50",
+                "name": "D-50",
+                "class": "Handgun",
+                "unlock": "Weapon Case · Libertad",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_libertad_01",
+                "case_code": "WC-LIB-01"
+          },
+          {
+                "id": "roster_5_7_usg",
+                "name": "5.7 USG",
+                "class": "Handgun",
+                "unlock": "Weapon Case · Ocoro",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_ocoro_03",
+                "case_code": "WC-OCO-03"
+          },
+          {
+                "id": "roster_m1911",
+                "name": "M1911",
+                "class": "Handgun",
+                "unlock": "Weapon Case · Ocoro",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_ocoro_02",
+                "case_code": "WC-OCO-02"
+          },
+          {
+                "id": "roster_p12",
+                "name": "P12",
+                "class": "Handgun",
+                "unlock": "Weapon Case · Tabacal",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_tabacal_02",
+                "case_code": "WC-TAB-02"
+          },
+          {
+                "id": "roster_m9",
+                "name": "M9",
+                "class": "Handgun",
+                "unlock": "Weapon Case · Villa Verde",
+                "customizable": true,
+                "slot": "pistol",
+                "case_id": "wc_villa_verde_01",
+                "case_code": "WC-VVE-01"
+          },
+          {
+                "id": "roster_la_novena",
+                "name": "La Novena",
+                "class": "Handgun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "pistol",
+                "case_id": "wpn_boss_la_novena",
+                "case_code": "BW-ESP-01"
+          },
+          {
+                "id": "roster_el_general",
+                "name": "El General",
+                "class": "Handgun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "pistol",
+                "case_id": "wpn_boss_el_general",
+                "case_code": "BW-FLO-01"
+          },
+          {
+                "id": "roster_lady_killer",
+                "name": "Lady Killer",
+                "class": "Handgun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "pistol",
+                "case_id": "wpn_boss_lady_killer",
+                "case_code": "BW-MOJ-01"
+          },
+          {
+                "id": "roster_the_bff",
+                "name": "The BFF",
+                "class": "Handgun",
+                "unlock": "Boss weapon",
+                "customizable": false,
+                "slot": "pistol",
+                "case_id": "wpn_boss_the_bff",
+                "case_code": "BW-REM-01"
+          },
+          {
+                "id": "roster_smg_11_dragon",
+                "name": "SMG 11 Dragon",
+                "class": "Handgun",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "pistol"
+          },
+          {
+                "id": "roster_santa_blanca_skorpion",
+                "name": "Santa Blanca Skorpion",
+                "class": "Handgun",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "pistol"
+          },
+          {
+                "id": "roster_357_joker",
+                "name": ".357 Joker",
+                "class": "Handgun",
+                "unlock": "Store variant",
+                "customizable": false,
+                "slot": "pistol"
+          },
+          {
+                "id": "roster_whisper",
+                "name": "Whisper",
+                "class": "Handgun",
+                "unlock": "Special sidearm",
+                "customizable": true,
+                "slot": "pistol"
+          }
+    ],
+    "class_aliases": {
+      "SMG": "Submachine Gun",
+      "LMG": "Light Machine Gun",
+      "Sniper": "Sniper Rifle",
+      "Compact Machine Gun": "Submachine Gun"
+    },
+    "accessory_fits": {
+      "ac_remanzo_02": ["Assault Rifle"]
+    },
+    "slot_order": ["Scope", "Magazine", "Barrel", "Stock", "Underbarrel", "Rail", "Muzzle"],
+    "slot_labels": {
+      "Scope": "Scopes",
+      "Magazine": "Magazines",
+      "Barrel": "Barrels",
+      "Stock": "Stocks",
+      "Underbarrel": "Underbarrel / Grips",
+      "Rail": "Rails",
+      "Muzzle": "Muzzles"
+    }
+  },
+  "recommended_loadouts": {
+    "title": "Recommended Loadouts",
+    "note": "Three field builds. Tap a gun to jump to its Weapon Case, or open compatible Accessory Cases in the Gun Upgrade Finder.",
+    "builds": [
+      {
+        "id": "all_around",
+        "name": "Best All-Around (Stealth-to-Loud)",
+        "summary": "A quiet rifle for most fights, a hard-hitting or fast follow-up secondary, and a suppressed pistol.",
+        "slots": [
+          {
+            "role": "Primary",
+            "options": [
+              { "name": "ACR", "class": "Assault Rifle", "upgrades": ["Scope", "Muzzle", "Magazine", "Stock"] },
+              { "name": "TAR-21", "class": "Assault Rifle", "upgrades": ["Scope", "Muzzle", "Magazine"] }
+            ]
+          },
+          {
+            "role": "Secondary",
+            "options": [
+              { "name": "HTI", "class": "Sniper Rifle", "note": "Vehicles and armor", "upgrades": ["Scope", "Muzzle", "Magazine"] },
+              { "name": "SR25", "class": "Sniper Rifle", "note": "Follow-up shots", "upgrades": ["Scope", "Muzzle", "Magazine"] },
+              { "name": "MK14", "class": "Sniper Rifle", "note": "Follow-up shots", "upgrades": ["Scope", "Muzzle", "Magazine"] }
+            ]
+          },
+          {
+            "role": "Sidearm",
+            "options": [
+              { "name": "5.7 USG", "class": "Handgun", "note": "Suppressed pistol", "upgrades": ["Muzzle", "Magazine"] },
+              { "name": "P45T", "class": "Handgun", "note": "Suppressed pistol", "upgrades": ["Muzzle", "Magazine"] },
+              { "name": "P227", "class": "Handgun", "note": "SIG P227, suppressed pistol", "upgrades": ["Muzzle", "Magazine"] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "stealth",
+        "name": "Pure Stealth / Infiltration",
+        "summary": "Suppressed SMG or M4A1 up close, a quiet marksman rifle for medium range, plus distraction and recon gadgets.",
+        "slots": [
+          {
+            "role": "Primary",
+            "options": [
+              { "name": "Vector .45 ACP", "class": "Submachine Gun", "upgrades": ["Muzzle", "Magazine", "Stock", "Underbarrel"] },
+              { "name": "Scorpion EVO 3", "class": "Submachine Gun", "upgrades": ["Muzzle", "Barrel", "Underbarrel"] },
+              { "name": "M4A1", "class": "Assault Rifle", "upgrades": ["Muzzle", "Scope", "Magazine"] }
+            ]
+          },
+          {
+            "role": "Secondary",
+            "options": [
+              { "name": "G28", "class": "Sniper Rifle", "upgrades": ["Muzzle", "Scope"] },
+              { "name": "MK14", "class": "Sniper Rifle", "upgrades": ["Muzzle", "Scope"] },
+              { "name": "SR25", "class": "Sniper Rifle", "upgrades": ["Muzzle", "Scope"] }
+            ]
+          }
+        ],
+        "gadgets": "Diversion lures, C4 or mines, and the drone for tagging before you move in."
+      },
+      {
+        "id": "convoys",
+        "name": "Convoys & Loud Firefights",
+        "summary": "A heavy LMG for suppression, paired with the HTI or an underbarrel grenade launcher.",
+        "slots": [
+          {
+            "role": "Primary",
+            "options": [
+              { "name": "Mk249", "class": "Light Machine Gun", "upgrades": ["Magazine", "Barrel", "Stock"] },
+              { "name": "MK-48", "class": "Light Machine Gun", "upgrades": ["Magazine", "Barrel", "Stock"] }
+            ]
+          },
+          {
+            "role": "Secondary",
+            "options": [
+              { "name": "HTI", "class": "Sniper Rifle", "note": "Vehicles and armor", "upgrades": ["Scope", "Magazine"] },
+              { "name": "M203 GL", "class": "Assault Rifle", "note": "Underbarrel grenade launcher on an assault rifle", "finder_gun": "ACR", "upgrades": ["Underbarrel"] }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "pc_settings": {
+    "title": "PC Settings & Specs",
+    "note": "Collapsed by default so console players stay uncluttered. Opens automatically when PC or Steam is selected.",
+    "fps_setup": [
+      "Use Exclusive Fullscreen.",
+      "Cap FPS to your monitor refresh rate.",
+      "Turn V-Sync off, or use triple buffering if you need it.",
+      "Anti-aliasing: TAA.",
+      "Anisotropic Filtering: 16x.",
+      "Ambient Occlusion: SSBC.",
+      "Shadows: Medium to High.",
+      "Turf Effects: OFF.",
+      "Long Range Shadows: OFF.",
+      "Motion Blur: OFF.",
+      "Lens Flare: OFF."
+    ],
+    "controls_audio_hud": [
+      "Use over-the-shoulder aiming.",
+      "Set mouse acceleration to zero.",
+      "Enable the new helicopter controls.",
+      "Set audio output to Headphones.",
+      "Keep master volume around 80%."
+    ],
+    "specs_title": "Baseline recommended specs (1080p / 60 FPS)",
+    "specs": [
+      "Windows 10/11 64-bit",
+      "Intel Core i7-3770 or AMD FX-8350",
+      "8 GB dual-channel RAM",
+      "NVIDIA GTX 1060 4 GB or AMD RX 480 4 GB",
+      "DirectX 11",
+      "About 80 GB on SSD"
+    ],
+    "sources": [
+      { "title": "ROG Graphics Guide", "url": "https://rog.asus.com/articles/ghost-recon-wildlands-graphics-performance-guide/" },
+      { "title": "SteamDB Config", "url": "https://steamdb.info/app/460930/config/" }
+    ]
+  },
   "platforms": {
     "playstation": {
       "commId": "NPWR09395_00",
@@ -16433,6 +17410,32 @@
             "emoji": "🔫",
             "unit": "",
             "hint": ""
+          }
+        ]
+      },
+      {
+        "name": "Loadout",
+        "fields": [
+          {
+            "id": "loadout_primary",
+            "name": "Primary weapon",
+            "emoji": "🎯",
+            "unit": "",
+            "hint": "Type ACR, HTI, M4…"
+          },
+          {
+            "id": "loadout_secondary",
+            "name": "Secondary weapon",
+            "emoji": "🎯",
+            "unit": "",
+            "hint": "Type SR25, Vector…"
+          },
+          {
+            "id": "loadout_pistol",
+            "name": "Pistol",
+            "emoji": "🔫",
+            "unit": "",
+            "hint": "Type 5.7, P45T…"
           }
         ]
       },
