@@ -1673,9 +1673,11 @@ function watchFriendPresence(results, token) {
 }
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function friendBadge(f, extra, notDone) {
-    // Pill tinted with the friend's primary colour; avatar only, name stays in the hover tooltip.
-    const c = f.color || '#64748b';
-    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    // Avatar only, name stays in the hover tooltip. The friend's colour means done or part-way; "not yet" is grey with a ✗
+    // (a faded pill in their colour looked like they had it).
+    const none = notDone && !extra;
+    const c = none ? '#64748b' : (f.color || '#64748b');
+    return `<span class="fm-chip${none ? ' fm-none' : notDone ? ' fm-not' : ''}" style="border-color:${c};background:${none ? 'transparent' : c + '33'};" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${none ? '✗' : notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
     const live = list.filter(f => f.nowPlays && f.nowPlays.length);
@@ -1783,7 +1785,7 @@ function applyFriendMarks() {
             html = list.filter(f => f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
         } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id) || (f.trophyProg && f.trophyProg[id]))).map(f => {
-            // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, faded when not yet.
+            // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, grey ✗ when not yet.
             const done = f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor));
             const extras = [];
             if (done && isRibbon) extras.push(`×${f.ribbons[id] || 0}`);
@@ -2197,8 +2199,9 @@ function ensureUniversalStyles() {
         .loc-photo { width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; margin-top: 4px; display: block; }
         .friend-marks { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 8px; padding-top: 6px; border-top: 1px dashed rgba(255,255,255,0.1); width: 100%; }
         .fm-chip { display: inline-flex; align-items: center; gap: 3px; border: 2px solid; border-radius: 999px; padding: 1px 6px 1px 1px; font-size: 0.65rem; color: #fff; }
-        .fm-chip.fm-not { opacity: 0.45; padding-right: 1px; }
-        .fm-chip.fm-not:has(i) { opacity: 0.8; padding-right: 6px; }
+        .fm-chip.fm-not { opacity: 0.8; }
+        .fm-chip.fm-none { border: 1px dashed; color: #94a3b8; }
+        .fm-chip.fm-none img, .fm-chip.fm-none b { filter: grayscale(1); opacity: 0.4; }
         .fm-chip img, .fm-chip b { width: 18px; height: 18px; border-radius: 50%; object-fit: cover; display: inline-flex; align-items: center; justify-content: center; background: #065f46; color: #fff; font-size: 0.55rem; }
         .fm-chip i { font-style: normal; font-weight: 700; }
         .squad-all { margin-top: 6px; }
