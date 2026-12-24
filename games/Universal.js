@@ -1188,7 +1188,13 @@ function updateGameMetrics() {
         boxes.push(box('Species Harvested', `${species.size}/${totalSpecies}`, `${toArr(st.watchlist).length} on watchlist`));
         boxes.push(box(`Level ${w.level || 1}`, `${fmtNum(w.credits)} cr`, (w.xpNext || xpNeededFor(w.level)) ? `${fmtNum(w.xp)}/${fmtNum(w.xpNext || xpNeededFor(w.level))} XP` : `${fmtNum(w.xp)} XP`));
     } else {
-        const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => !/^(wpn_|gnome_|poi_)/.test(String(c.getAttribute('data-id'))));
+        const cards = [...document.querySelectorAll('#section-container .game-item-card')].filter(c => {
+            const id = String(c.getAttribute('data-id'));
+            if (/^(gnome_|poi_)/.test(id)) return false;
+            // Arsenal cards use wpn_ ids; Wildlands weapon collectibles use the same prefix and must still count.
+            if (/^wpn_/.test(id) && c.getAttribute('data-type') !== 'collectible') return false;
+            return true;
+        });
         if (!cards.length) { if (grid.innerHTML !== grid.dataset.original) grid.innerHTML = grid.dataset.original; return; }
         const of = (type) => cards.filter(c => c.getAttribute('data-type') === type);
         const doneOf = (list) => list.filter(c => c.classList.contains('completed')).length;
@@ -1205,8 +1211,18 @@ function updateGameMetrics() {
         }
         const coll = of('collectible');
         if (coll.length) {
+            const rawGroups = {};
+            coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (rawGroups[g] = rawGroups[g] || []).push(c); });
+            const rawKeys = Object.keys(rawGroups);
+            const regionOf = (k) => data.collectibles && data.collectibles[k] && String(data.collectibles[k].region || '').trim();
             const groups = {};
-            coll.forEach(c => { const g = (c.getAttribute('data-group') || 'other').split('__').pop(); (groups[g] = groups[g] || []).push(c); });
+            // COTW has dozens of reserve folders; roll those up so the summary stays compact.
+            // Wildlands has ~21 named categories and must keep each one visible.
+            if (rawKeys.length > 24 && rawKeys.every(regionOf)) {
+                rawKeys.forEach(k => { const region = regionOf(k); (groups[region] = groups[region] || []).push(...rawGroups[k]); });
+            } else {
+                Object.assign(groups, rawGroups);
+            }
             const chips = Object.entries(groups).map(([g, list]) => {
                 const done = doneOf(list), total = list.length;
                 const cls = done === total && total > 0 ? ' is-done' : (done > 0 ? ' is-partial' : '');
@@ -2083,7 +2099,7 @@ function ensureUniversalStyles() {
     style.textContent = `
         .metric-card-collectibles { grid-column: 1 / -1; }
         .metric-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
-        .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+        .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: normal; }
         .metric-chip b { font-weight: 800; color: #e2e8f0; font-variant-numeric: tabular-nums; }
         .metric-chip.is-partial b { color: #fbbf24; }
         .metric-chip.is-done { background: rgba(34,197,94,0.14); border-color: rgba(34,197,94,0.38); color: #86efac; }
@@ -2341,6 +2357,7 @@ function collectibleGroupLabel(g, data) {
         return /s$/i.test(base) ? base : `${base}s`;
     }
     const meta = (data && data.collectibles && typeof data.collectibles === 'object' && data.collectibles[key]) || {};
+    if (!meta.title && !meta.quest_name && /\s/.test(key)) return key;
     const title = String(meta.title || '').trim();
     if (title) return title;
     const human = humanize(key);
