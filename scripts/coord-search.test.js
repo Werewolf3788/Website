@@ -149,5 +149,8 @@ assert.strictEqual(CS.formatWildlandsCoordInput('-16.4989, -62.9937'.slice(0, -1
 
 assert.strictEqual(CS.caretAfterCoordDigits('-16.4989', 6), 8);
 assert.strictEqual(CS.caretAfterCoordDigits('-16.4989, -62.9937', 12), 18);
+assert.strictEqual(CS.coordCaretAfterFormat('-16.498 ', '-16.498, -', 8), '-16.498, -'.length);
+assert.strictEqual(CS.formatWildlandsCoordInput('-16.498, -6', { inputType: 'insertText' }), '-16.498, -6');
+assert.strictEqual(typeCoord('16498 62993'), '-16.498, -62.993');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);

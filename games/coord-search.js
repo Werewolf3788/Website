@@ -240,6 +240,14 @@
         return s.length;
     }
 
+    function coordCaretAfterFormat(raw, formatted, selectionStart) {
+        const src = String(raw || '');
+        const out = String(formatted || '');
+        if (selectionStart == null || selectionStart >= src.length) return out.length;
+        const digitsBefore = src.slice(0, selectionStart).replace(/\D/g, '').length;
+        return caretAfterCoordDigits(out, digitsBefore);
+    }
+
     return {
         RADIUS_KM,
         isGeo,
@@ -252,6 +260,7 @@
         rankNearby,
         isWildlandsCoordTyping,
         formatWildlandsCoordInput,
-        caretAfterCoordDigits
+        caretAfterCoordDigits,
+        coordCaretAfterFormat
     };
 });

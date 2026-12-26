@@ -3105,11 +3105,12 @@ function applyWildlandsCoordTyping(input, ev, previousValue) {
     });
     if (next === raw) return;
     const start = input.selectionStart;
-    const digitsBefore = String(raw.slice(0, start == null ? raw.length : start)).replace(/\D/g, '').length;
     input.value = next;
     try {
-        const pos = WWCoordSearch.caretAfterCoordDigits
-            ? WWCoordSearch.caretAfterCoordDigits(next, digitsBefore)
+        // Typing and paste keep the caret at the end so the next digit goes into
+        // longitude after we insert ", -". Mid-field edits keep the same digit index.
+        const pos = WWCoordSearch.coordCaretAfterFormat
+            ? WWCoordSearch.coordCaretAfterFormat(raw, next, start)
             : next.length;
         input.setSelectionRange(pos, pos);
     } catch (_) {}
