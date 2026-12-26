@@ -5,7 +5,7 @@ const SID = '76561190000000000', APP = 460930;
 const game = {
     gameId: 'wildlands', game: 'Wildlands', commId: 'NPWR1', platforms: { steam: { appId: APP } },
     trophies: [{ trophyId: 0, name: 'Platinum', rank: 'PLATINUM' }, { trophyId: 1, name: 'The Whole Story', rank: 'GOLD' }, { trophyId: 2, name: 'Fearless', rank: 'BRONZE' }],
-    collectibles: { docs: { trophy_completes: [{ trophy: 'The Whole Story' }], items: [{ id: 'd1', name: 'a' }, { id: 'd2', name: 'b' }] }, guns: { items: [{ id: 'm40', name: 'M40A5' }, { id: 'ak', name: 'AK' }] }, sp: { items: [{ id: 's1', name: 'Skill Point #1 (+1)' }, { id: 's5', name: 'Skill Point #2 (+5)' }, { id: 's0', name: 'Skill Point #3' }] } },
+    collectibles: { docs: { trophy_completes: [{ trophy: 'The Whole Story' }], items: [{ id: 'd1', name: 'a' }, { id: 'd2', name: 'b' }] }, guns: { items: [{ id: 'm40', name: 'M40A5' }, { id: 'ak', name: 'AK' }] }, hl: { platforms: ['ps', 'xbox'], items: [{ id: 'h1', name: 'Highlight' }] }, store: { items: [{ id: 'p0', name: 'Both' }, { id: 'p1', name: 'Steam pack', platforms: ['steam', 'pc'] }] }, sp: { items: [{ id: 's1', name: 'Skill Point #1 (+1)' }, { id: 's5', name: 'Skill Point #2 (+5)' }, { id: 's0', name: 'Skill Point #3' }] } },
     resources: [{ id: 'skill_points', name: 'Skill Points', from_collectibles: 'sp' }]
 };
 const rt = {
@@ -108,6 +108,14 @@ const got = () => Object.values(st.collectibles).flatMap(g => Object.entries(g.i
         await st.switchPlatform('xbox', false); await wait(20); assert.equal(sp(), want);
         await st.switchPlatform('steam', false); await wait(20);
     }
+    // 8. Items marked with "platforms" only exist there, and a tick on a hidden one survives a save
+    const has = () => ['h1', 'p0', 'p1'].filter(id => Object.values(st.collectibles).some(g => g.items[id])).join();
+    assert.equal(has(), 'p0,p1');
+    docs[P('xbox')] = { updatedAt: 1, collectibles: { store: tick(['p1']) } };
+    await st.switchPlatform('xbox', false); await wait(20); assert.equal(has(), 'h1,p0');
+    st.toggleItem('p0', 'collectible', 'store'); await wait(1000);
+    assert.equal(docs[P('xbox')].collectibles.store.items.p1.collected, true);
+    await st.switchPlatform('ps', false); await wait(20); assert.equal(has(), 'h1,p0');
     console.log('ok: each platform keeps its own progress, ticked skill points add up');
     process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });

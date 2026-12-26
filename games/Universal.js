@@ -294,6 +294,7 @@ window.appState = {
 
     hydrateFromRawJson: function(data) {
         if (!data || typeof data !== 'object') return;
+        this._platformLists = false;
         this._loadedKey = null; this._keptSaved = null; // state is blank again until the save is read back in
         this.gameData = data;
         applyGameBackground(data);
@@ -321,7 +322,15 @@ window.appState = {
         if (data.collectibles && typeof data.collectibles === 'object') {
             for (const cKey in data.collectibles) {
                 const group = data.collectibles[cKey];
-                const rawItems = group?.items ? (Array.isArray(group.items) ? group.items : Object.values(group.items)) : [];
+                // "platforms" on a group or an item (e.g. ["steam","pc"]) means only those platforms have it (Wildlands Store).
+                const here = (o) => {
+                    if (!o || !Array.isArray(o.platforms)) return true;
+                    this._platformLists = true;
+                    return o.platforms.includes(this.platform);
+                };
+                if (!here(group)) continue;
+                const rawItems = (group?.items ? (Array.isArray(group.items) ? group.items : Object.values(group.items)) : [])
+                    .filter(here);
                 if (!this.collectibles[cKey]) this.collectibles[cKey] = { items: {} };
                 // Pinned-group-only guidance (wallet label + build/priority guidance), passed
                 // through onto the hydrated group so the pinned renderer can read it; harmless
@@ -846,7 +855,11 @@ window.appState.loadProgress = async function() {
     const gameName = this.getCanonicalGameName();
     stopLiveSync();
 
-    if (this.gameData) { this.resetProgress(); this.hydrateFromRawJson(this.gameData); }
+    if (this.gameData) {
+        this.resetProgress(); this.hydrateFromRawJson(this.gameData);
+        // The cards on screen are another platform's list: draw this platform's before its save is read in.
+        if (this._platformLists && this._renderedPlatform !== this.platform) renderUniversalCompanion(this.gameData);
+    }
 
     // Signed in but the friend code hasn't loaded yet: don't read guest storage or any other key.
     // Sign-in calls loadProgress again as soon as the friend code is in.
@@ -4422,6 +4435,7 @@ function renderHuntingSchema(data) {
 function renderUniversalCompanion(data) {
     const container = document.getElementById('section-container');
     if (!container || !data) return;
+    appState._renderedPlatform = appState.platform;
 
     ensureUniversalStyles();
 
