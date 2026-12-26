@@ -136,6 +136,17 @@ function ribbonKeys(data) {
     return Object.keys(data || {}).filter(k => /_ribbons$/.test(k));
 }
 
+// Firestore platform docs are always ps | xbox | steam | pc. Aliases map onto those
+// keys; unknown values stay empty so a save never falls back onto PlayStation.
+const VALID_PLATFORMS = ['ps', 'xbox', 'steam', 'pc'];
+function normalizePlatformKey(p) {
+    const v = String(p || '').toLowerCase().trim();
+    if (!v) return '';
+    if (v.startsWith('play') || v === 'psn' || v === 'ps5' || v === 'ps4') return 'ps';
+    if (v === 'microsoft' || v === 'windows') return 'pc';
+    return VALID_PLATFORMS.includes(v) ? v : '';
+}
+
 // A mission can have one or more sibling keys shaped like the original
 // "gnomes" collectible-checklist group: { medal_id, items: [...] }. Each item
 // is a plain checklist entry (rendered as a type:'mission' card) that, once
@@ -252,6 +263,8 @@ window.appState = {
         this.activeMission = null;
         this.ranks = {};
         this.taggedTally = {};
+        if (typeof cancelPendingSaves === 'function') cancelPendingSaves(this);
+        if (typeof stopLiveSync === 'function') stopLiveSync();
 
         document.querySelectorAll('.game-pill').forEach(pill => {
             const key = pill.getAttribute('data-game-key');
@@ -270,13 +283,22 @@ window.appState = {
 
     switchPlatform: async function(newPlatform, persistPin = true) {
         if (!newPlatform) return;
-        const normalized = newPlatform.toLowerCase();
-        const validPlatforms = ['ps', 'xbox', 'steam', 'pc'];
-        this.platform = validPlatforms.includes(normalized) ? normalized : 'ps';
+        const normalized = normalizePlatformKey(newPlatform);
+        if (!normalized) return;
 
-        const platformSelector = document.getElementById('platformSelector');
-        if (platformSelector && platformSelector.value !== this.platform) {
-            platformSelector.value = this.platform;
+        // Drop the previous platform's timers, listeners, and in-memory ticks
+        // BEFORE this.platform changes, so a late PlayStation save cannot land
+        // on the Steam path (or the reverse).
+        cancelPendingSaves(this);
+        stopLiveSync();
+        this.resetProgressState();
+        this.platform = normalized;
+
+        const platformSelector = document.getElementById('platformSelector') || document.getElementById('platformSelect');
+        if (platformSelector) {
+            const want = [...platformSelector.options].some(o => o.value === this.platform) ? this.platform
+                : (this.platform === 'ps' && [...platformSelector.options].some(o => o.value === 'playstation') ? 'playstation' : this.platform);
+            if (platformSelector.value !== want) platformSelector.value = want;
         }
 
         const nameEl = document.getElementById('resistance-name');
@@ -295,12 +317,13 @@ window.appState = {
             }
         }
 
+        this.updateStatus(`[Platform] Loading ${this.platform.toUpperCase()} progress…`);
         await this.loadProgress();
         surfacePcSettingsPanel();
         if (window.__gamesCatalog) renderGameDropdown(window.__gamesCatalog);
         if (this.currentUser) {
             this.syncFriendsProgress();
-            if (this.psnGamertag) {
+            if (this.platform === 'ps' && this.psnGamertag) {
                 await autoCheckUserPsnTrophies();
             }
             const ok = await refreshPsnAutoJumpEligibility();
@@ -308,9 +331,48 @@ window.appState = {
         }
     },
 
+    // Wipe every in-memory tick back to a blank catalog. loadProgress / hydrate
+    // then rebuild unmarked items and overlay only the save for this.platform.
+    resetProgressState: function() {
+        this.collectibles = {};
+        this.stashes = {};
+        this.roster = {};
+        this.missions = {};
+        this.trophies = {};
+        this.medals = {};
+        this.ribbons = {};
+        this.wallet = { credits: 0, level: 1, xp: 0, xpNext: null, gameDay: 1, gameTime: '06:00' };
+        this.harvestLog = [];
+        this.wishlist = [];
+        this.watchlist = [];
+        this.inventory = [];
+        this.loadouts = [];
+        this.activeLoadout = null;
+        this.carrySlots = 6;
+        this.weaponSetups = [];
+        this.carry = { primary: null, secondary: null, pack: [] };
+        this.campaignRank = null;
+        this.campaignRankSource = null;
+        this.activeMission = null;
+        this.ranks = {};
+        this.taggedTally = {};
+        this.trophies_earned = 0;
+        this.trophies_total = 0;
+        this.trophies_percent = 0;
+        this.steamAchNames = [];
+        this._steamAchKey = null;
+        this.psnTimes = {};
+        this.psnStatus = null;
+        this.psnSkeleton = null;
+        this.wildlandsLoadout = null;
+        this._keptSaved = null;
+        this._loadedKey = null;
+        this._lastLocalSave = 0;
+    },
+
     hydrateFromRawJson: function(data) {
         if (!data || typeof data !== 'object') return;
-        this._loadedKey = null; // state is blank again until the save is read back in
+        this.resetProgressState(); // unmarked catalog; the platform save is applied after this
         this.gameData = data;
         applyGameBackground(data);
         this.gameTitle = data.game || data.title || "Game Companion";
@@ -673,7 +735,17 @@ window.appState = {
 
         if (payload.trophies) {
             for (const tKey in payload.trophies) {
-                if (this.trophies[tKey]) this.trophies[tKey].earned = !!payload.trophies[tKey].earned;
+                if (!this.trophies[tKey]) continue;
+                const saved = payload.trophies[tKey] || {};
+                this.trophies[tKey].earned = !!saved.earned;
+                if (saved.psnSynced) this.trophies[tKey].psnSynced = true;
+                if (saved.steamSynced) this.trophies[tKey].steamSynced = true;
+                // PSN counters belong on the PlayStation save only.
+                if (this.platform === 'ps') {
+                    if (saved.progressValue !== undefined) this.trophies[tKey].progressValue = saved.progressValue;
+                    if (saved.progressTarget !== undefined) this.trophies[tKey].progressTarget = saved.progressTarget;
+                    if (saved.progressRate !== undefined) this.trophies[tKey].progressRate = saved.progressRate;
+                }
             }
         }
 
@@ -712,12 +784,19 @@ window.appState = {
 };
 
 // Section 4: Authoritative Storage Gate
-window.appState.saveKey = function() { return [this.getUserKey(), this.platform, this.getCanonicalGameName()].join('|'); };
+window.appState.saveKey = function() { return [this.getUserKey(), normalizePlatformKey(this.platform) || this.platform, this.getCanonicalGameName()].join('|'); };
 window.appState.saveProgress = function(onlyFields) {
     this._lastLocalSave = Date.now();
     let payload = this.buildPayload();
     const userKey = this.getUserKey();
     const gameName = this.getCanonicalGameName();
+    const platform = normalizePlatformKey(this.platform);
+    if (!platform) {
+        console.warn('[Save blocked] unknown platform', this.platform);
+        return;
+    }
+    this.platform = platform;
+    payload.platform = platform;
     // Signed in but the friend code hasn't loaded yet: save nothing (no email key, no guest storage).
     if (this.currentUser && !userKey) {
         console.warn('[Save blocked] friend code not loaded yet');
@@ -734,10 +813,10 @@ window.appState.saveProgress = function(onlyFields) {
     if (Array.isArray(onlyFields)) { const p = { updatedAt: payload.updatedAt }; onlyFields.forEach(k => { if (payload[k] !== undefined) p[k] = payload[k]; }); payload = p; }
 
     if (!this.currentUser || !userKey) {
-        const guestKey = `guest_progress_${this.gameId}_${this.platform}`;
+        const guestKey = `guest_progress_${this.gameId}_${platform}`;
         try {
             localStorage.setItem(guestKey, JSON.stringify(payload));
-            this.updateStatus(`[Guest Mode] Saved locally [${this.platform.toUpperCase()}].`);
+            this.updateStatus(`[Guest Mode] Saved locally [${platform.toUpperCase()}].`);
         } catch (e) {}
         return;
     }
@@ -747,12 +826,12 @@ window.appState.saveProgress = function(onlyFields) {
             .collection("user")
             .doc(userKey)
             .collection("platform")
-            .doc(this.platform)
+            .doc(platform)
             .collection("game")
             .doc(gameName);
 
         docRef.set(payload, { merge: true }).then(() => {
-            this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${this.platform}/game/${gameName}`);
+            this.updateStatus(`[Cloud Saved] user/${userKey}/platform/${platform}/game/${gameName}`);
         }).catch(err => {
             console.error("[Firestore Save Error]:", err);
             this.updateStatus(`Firestore Sync Error: ${err.message}`);
@@ -784,10 +863,21 @@ function publishTrackerPresence() {
 // are clicking waits a few seconds so it never undoes what you just ticked.
 let liveSaveUnsub = null, livePsnUnsubs = [], lastUserInput = 0, liveApplyTimer = null, livePsnTimer = null;
 ['pointerdown', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { lastUserInput = Date.now(); window.__wwLastUserInput = lastUserInput; }, { passive: true, capture: true }));
+function cancelPendingSaves(st) {
+    if (!st) return;
+    ['_platformFixSave', '_trophyAutoSave', '_bonusSaveTimer', '_medalSaveTimer', '_ribbonSaveTimer',
+     '_taggedSaveTimer', '_techLevelSaveTimer', '_pfSaveTimer', '_flashTimer'].forEach(k => {
+        if (st[k]) { clearTimeout(st[k]); st[k] = null; }
+    });
+    clearTimeout(liveApplyTimer); liveApplyTimer = null;
+    clearTimeout(livePsnTimer); livePsnTimer = null;
+}
 function stopLiveSync() {
     if (window.appState) window.appState.psnTimes = {};
     if (liveSaveUnsub) { try { liveSaveUnsub(); } catch (e) {} liveSaveUnsub = null; }
     livePsnUnsubs.forEach(u => { try { u(); } catch (e) {} }); livePsnUnsubs = [];
+    clearTimeout(liveApplyTimer); liveApplyTimer = null;
+    clearTimeout(livePsnTimer); livePsnTimer = null;
 }
 function startLiveSave(st, docRef, wantKey) {
     let first = true;
@@ -798,6 +888,7 @@ function startLiveSave(st, docRef, wantKey) {
             if (wantKey !== st.saveKey()) return;
             if (Date.now() - lastUserInput < 3000 || Date.now() - (st._lastLocalSave || 0) < 3000) { clearTimeout(liveApplyTimer); liveApplyTimer = setTimeout(apply, 3000); return; }
             const d = snap.data();
+            if (d && d.platform && normalizePlatformKey(d.platform) && normalizePlatformKey(d.platform) !== normalizePlatformKey(st.platform)) return;
             const at = d.updatedAt && typeof d.updatedAt.toMillis === 'function' ? d.updatedAt.toMillis() : 0;
             if (at && st._lastLocalSave && Math.abs(at - st._lastLocalSave) < 15000) return;   // the echo of our own save
             st.applyPayload(d);
@@ -822,9 +913,15 @@ function startLivePsn(st) {
 window.appState.loadProgress = async function() {
     const userKey = this.getUserKey();
     const gameName = this.getCanonicalGameName();
+    const platform = normalizePlatformKey(this.platform);
+    cancelPendingSaves(this);
     stopLiveSync();
+    if (platform) this.platform = platform;
 
+    // Always start from a blank catalog so the previous platform's ticks cannot
+    // stay on screen when this platform has no save yet.
     if (this.gameData) this.hydrateFromRawJson(this.gameData);
+    else this.resetProgressState();
 
     // Signed in but the friend code hasn't loaded yet: don't read guest storage or any other key.
     // Sign-in calls loadProgress again as soon as the friend code is in.
@@ -840,12 +937,15 @@ window.appState.loadProgress = async function() {
         try {
             const raw = localStorage.getItem(guestKey);
             if (raw) {
-                this.applyPayload(JSON.parse(raw));
-                this.updateStatus(`[Guest Mode] Restored local progress.`);
+                const guest = JSON.parse(raw);
+                if (!guest.platform || normalizePlatformKey(guest.platform) === this.platform) this.applyPayload(guest);
+                else this.applyStateToUI();
+                this.updateStatus(`[Guest Mode] Restored local progress [${this.platform.toUpperCase()}].`);
                 return;
             }
         } catch (e) {}
         this.applyStateToUI();
+        this.updateStatus(`[Guest Mode] No local progress on ${this.platform.toUpperCase()} yet.`);
         return;
     }
 
@@ -863,17 +963,28 @@ window.appState.loadProgress = async function() {
 
             const doc = await docRef.get({ source: 'server' }).catch(() => docRef.get());
             if (wantKey !== this.saveKey()) return; // user/game/platform changed while loading
+            let cloudEmpty = !doc.exists;
             if (doc.exists) {
-                this.applyPayload(doc.data());
-                this.updateStatus(`[Cloud Synced] Loaded progress data.`);
+                const data = doc.data() || {};
+                if (data.platform && normalizePlatformKey(data.platform) && normalizePlatformKey(data.platform) !== this.platform) {
+                    cloudEmpty = true;
+                    this.applyStateToUI();
+                    this.updateStatus(`[Cloud Synced] Ignored a save tagged for ${String(data.platform).toUpperCase()} while viewing ${this.platform.toUpperCase()}.`);
+                } else {
+                    this.applyPayload(data);
+                    this.updateStatus(`[Cloud Synced] Loaded progress data.`);
+                }
             } else {
+                // Empty platform: keep the clean 0-progress catalog. Do not write a doc
+                // just because this platform was opened.
                 this.applyStateToUI();
+                this.updateStatus(`[Cloud Synced] No saved progress on ${this.platform.toUpperCase()} yet.`);
             }
-            const mergedGuest = mergeGuestProgressIntoState(this, !doc.exists);
+            const mergedGuest = mergeGuestProgressIntoState(this, cloudEmpty);
             this._loadedKey = wantKey;
             if (mergedGuest) this.saveProgress();
             startLiveSave(this, docRef, wantKey);
-            psnReady.then(() => { if (wantKey === this.saveKey()) startLivePsn(this); });
+            if (this.platform === 'ps') psnReady.then(() => { if (wantKey === this.saveKey()) startLivePsn(this); });
         } catch (err) {
             console.warn("[Firestore Fetch Warning]:", err);
             this.updateStatus(`Couldn't load your saved progress (${err.message}). Changes won't be saved until it loads — refresh to retry.`);
@@ -975,6 +1086,7 @@ function loadSteamAchievementNames(st) {
     ]).then(([u, names]) => {
         const got = toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean);
         const nm = names.val() || {};
+        if (st.platform !== 'steam' || st._steamAchKey !== key) return;
         st.steamAchNames = got.map(api => (nm[api] && nm[api].n) || api);
         if (!st.steamAchNames.length) return;
         const have = new Set(st.steamAchNames.map(xnorm));
@@ -1039,7 +1151,7 @@ window.appState.applyStateToUI = function() {
     // PS5 trophy progress (22/150, 25%) on every game's trophy cards
     document.querySelectorAll('.trophy-psn[data-trophy]').forEach(el => {
         const t = this.trophies[el.dataset.trophy];
-        if (!t || t.earned || !(t.progressTarget || t.progressRate != null)) { el.hidden = true; return; }
+        if (this.platform !== 'ps' || !t || t.earned || !(t.progressTarget || t.progressRate != null)) { el.hidden = true; return; }
         const max = t.progressTarget || 100, v = t.progressTarget ? (t.progressValue || 0) : Math.round(t.progressRate || 0);
         el.innerHTML = `🎮 PSN progress: ${t.progressTarget ? `${fmtNum(v)}/${fmtNum(max)}` : `${v}%`}` + meterHtml(max - v, max, '').replace(/^<span class="wm-num[^>]*>.*?<\/span>/, '');
         el.hidden = false;
@@ -1577,7 +1689,7 @@ window.appState.flashNotice = function(msg) {
 // Section 7: Squad Co-Op Ledger with Clean Avatar Cards & Friend Data
 // Squad progress: load every friend's save for this game (and their PSN
 // trophies), then mark on each card which friends have it done.
-const normPlatform = (p) => { const v = String(p || '').toLowerCase(); if (v.startsWith('play') || v === 'psn' || v === 'ps5' || v === 'ps4') return 'ps'; return ['ps', 'xbox', 'steam', 'pc'].includes(v) ? v : ''; };
+const normPlatform = (p) => normalizePlatformKey(p);
 window.appState.friendsProgress = [];
 let friendSyncToken = 0;
 // Live Firestore listeners on each friend's save doc for the game on screen, so their
@@ -1595,9 +1707,11 @@ async function readFriendSave(keys, platforms, gameName) {
     // than one platform. Read them all and use the one they updated most recently.
     const reads = [];
     for (const key of keys) for (const plat of platforms) {
-        reads.push(firestore.collection('user').doc(key).collection('platform').doc(plat).collection('game').doc(gameName).get()
-            .then(doc => doc.exists ? { data: doc.data(), key, platform: plat } : null)
-            .catch(err => { console.warn('[Squad] could not read', key, plat, err && err.message); return null; }));
+        const platKey = normalizePlatformKey(plat);
+        if (!platKey) continue;
+        reads.push(firestore.collection('user').doc(key).collection('platform').doc(platKey).collection('game').doc(gameName).get()
+            .then(doc => doc.exists ? { data: doc.data(), key, platform: platKey } : null)
+            .catch(err => { console.warn('[Squad] could not read', key, platKey, err && err.message); return null; }));
     }
     const found = (await Promise.all(reads)).filter(Boolean);
     const when = (r) => { const u = r.data && r.data.updatedAt; return u && typeof u.toMillis === 'function' ? u.toMillis() : (Number(u) || 0); };
@@ -1669,12 +1783,15 @@ window.appState.syncFriendsProgress = async function() {
                 : { online: false, kind: '', label: '', game: '' };
             if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0, nowWho, squad, nowPlays: [], psnTag: psnTagEarly };
             const avatar = fObj.avatar_url || profile.avatar_url || '';
-            const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), this.platform, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
-            const save = await readFriendSave([code], plats, gameName);   // friend saves live under the friend code only
+            const viewPlat = normalizePlatformKey(this.platform);
+            const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), viewPlat, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
+            // Squad badges follow the platform on screen. A friend's PlayStation save
+            // must not light up cards while the tracker is showing Steam (or the reverse).
+            const save = viewPlat ? await readFriendSave([code], [viewPlat], gameName) : null;   // friend saves live under the friend code only
             const psnTag = psnTagEarly;
             const psnEarned = [], trophyProg = {}, psnTimes = {};
             let psnRank = null;
-            const friendPlat = save ? save.platform : (plats[0] || '');   // keep each friend's platforms apart too
+            const friendPlat = viewPlat;   // keep each friend's platforms apart too
             if (psnTag && ACTIVE_COMM_ID && friendPlat === 'ps') {
                 try {
                     const live = await readPsnProgress(psnTag, ACTIVE_COMM_ID);
@@ -1706,7 +1823,7 @@ window.appState.syncFriendsProgress = async function() {
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
                 code, userKey, name, avatar, nowPlays, nowWho, squad, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
-                platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
+                platform: save ? save.platform : (viewPlat || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
                 done, ribbons, medalProg, rankProg, trophyProg, psnTimes, rank, save: save && save.data, killLogs: (save && save.killLogs) || {},
                 // kept so a live Firestore update can recompute done/ribbons without re-running
                 // the whole friend fetch (RTDB lookups + PSN) again
@@ -2157,9 +2274,11 @@ async function autoCheckUserPsnTrophies() {
     if (!rtdb || !appState.psnGamertag || !ACTIVE_COMM_ID || appState.platform !== 'ps') return;   // PSN only counts on the PlayStation save
     const commId = ACTIVE_COMM_ID;
     const gamertag = appState.psnGamertag;
+    const wantKey = appState.saveKey();
 
     try {
         const liveTrophies = await readPsnProgress(gamertag, commId);
+        if (wantKey !== appState.saveKey() || appState.platform !== 'ps') return;
         appState.psnStatus = liveTrophies ? 'ok' : 'none';
 
         if (liveTrophies && (Array.isArray(liveTrophies) || typeof liveTrophies === 'object')) {
@@ -3472,7 +3591,9 @@ function fmtGameSpan(days) {
 const trophyPhotoCache = {};
 function photoDocRef(id) {
     const key = appState.getUserKey(); if (!key || !firestore) return null;
-    return firestore.collection('user').doc(key).collection('platform').doc(appState.platform)
+    const platform = normalizePlatformKey(appState.platform);
+    if (!platform) return null;
+    return firestore.collection('user').doc(key).collection('platform').doc(platform)
         .collection('game').doc(appState.getCanonicalGameName()).collection('trophy_photos').doc(id);
 }
 function compressImage(file, maxSide = 1024, quality = 0.72) {
@@ -4832,7 +4953,7 @@ function closeGameDropdown() {
 function renderGameDropdown(gamesCatalog) {
     const container = document.getElementById('gamePillsContainer');
     if (!container || !gamesCatalog) return;
-    const platform = (window.appState && window.appState.platform) || 'ps';
+    const platform = normalizePlatformKey(window.appState && window.appState.platform) || (window.appState && window.appState.platform) || '';
     const keys = Object.keys(gamesCatalog).filter(gKey => gameMatchesPlatform(gamesCatalog[gKey], platform) || gKey.toLowerCase() === CURRENT_GAME_KEY);
     const pillsHtml = keys.map(gKey => {
         const gData = gamesCatalog[gKey];
@@ -5178,7 +5299,7 @@ function finderGunById(data, gunId) {
 
 function myLoadoutStorageKey() {
     const game = (window.appState && (appState.gameId || appState.gameData && appState.gameData.gameId)) || 'wildlands';
-    const plat = (window.appState && appState.platform) || 'ps';
+    const plat = normalizePlatformKey(window.appState && appState.platform) || (window.appState && appState.platform) || '';
     return `wildlands_my_loadout_${game}_${plat}`;
 }
 
@@ -5210,8 +5331,11 @@ function persistMyLoadout(next) {
     if (!st || !st.currentUser || !firestore) return;
     const userKey = st.getUserKey && st.getUserKey();
     if (!userKey) return;
+    const platform = normalizePlatformKey(st.platform);
+    if (!platform) return;
+    if (st._loadedKey !== st.saveKey()) return;   // never write a loadout onto a platform whose save has not loaded
     const gameName = st.getCanonicalGameName ? st.getCanonicalGameName() : st.gameId;
-    firestore.collection('user').doc(userKey).collection('platform').doc(st.platform).collection('game').doc(gameName)
+    firestore.collection('user').doc(userKey).collection('platform').doc(platform).collection('game').doc(gameName)
         .set({ wildlandsLoadout: loadout, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
         .catch(err => console.warn('[My Loadout save]', err));
 }
@@ -5562,6 +5686,7 @@ function mergeGuestProgressIntoState(st, cloudWasEmpty) {
     let guest;
     try { guest = JSON.parse(raw); } catch (e) { return false; }
     if (!guest || typeof guest !== 'object') return false;
+    if (guest.platform && normalizePlatformKey(guest.platform) && normalizePlatformKey(guest.platform) !== normalizePlatformKey(st.platform)) return false;
     let changed = false;
     if (cloudWasEmpty) {
         st.applyPayload(guest);
@@ -5808,8 +5933,11 @@ function evaluateLiveGame(force) {
     appState.updateStatus(playing ? `[Live] ${who} is playing ${cur}${platName ? ' on ' + platName : ''}. Switching to it.` : `[Live] Switching to ${who}'s active game.`);
     if (sameGame) { appState.switchPlatform(plat, false); return; }   // same game, other platform: just reload that platform's save
     if (plat && plat !== appState.platform) {                         // set the platform first so the game loads the right save once
+        cancelPendingSaves(appState);
+        stopLiveSync();
+        appState.resetProgressState();
         appState.platform = plat;
-        const sel = document.getElementById('platformSelector'); if (sel) sel.value = plat;
+        const sel = document.getElementById('platformSelector') || document.getElementById('platformSelect'); if (sel) sel.value = plat;
         const nameEl = document.getElementById('resistance-name');
         if (nameEl) nameEl.innerText = `${appState.currentUser ? appState.activeUser.toUpperCase() : 'GUEST'} [${plat.toUpperCase()}]`;
     }
@@ -5946,7 +6074,7 @@ async function loadAndHydrateGame(gameKey) {
                 watchGameData(gameKey, data && data._meta);
                 applyPsnTrophyIcons();
 
-                if (appState.psnGamertag) {
+                if (appState.platform === 'ps' && appState.psnGamertag) {
                     await autoCheckUserPsnTrophies();
                 }
                 return true;
@@ -6064,7 +6192,7 @@ async function initUniversalEngine() {
                     { const av = uData.avatar_url || user.photoURL || ''; try{if(av){localStorage.setItem('ww_user_avatar',av)}else{localStorage.removeItem('ww_user_avatar')}window.dispatchEvent(new Event('ww-avatar'))}catch(e){} }
 
                     if (uData.primary_platform) {
-                        await appState.switchPlatform(uData.primary_platform.toLowerCase(), false);
+                        await appState.switchPlatform(uData.primary_platform, false);
                     }
                 } catch (e) { console.warn('[Profile load]', e && e.message); }
                 if (!appState.myFriendCode) appState.updateStatus("Couldn't load your friend code, so progress can't load or save yet. Refresh to retry.");
@@ -6077,7 +6205,7 @@ async function initUniversalEngine() {
                 if (appState.gameData) {
                     await appState.loadProgress();
                     await appState.syncFriendsProgress();
-                    if (appState.psnGamertag) {
+                    if (appState.platform === 'ps' && appState.psnGamertag) {
                         await autoCheckUserPsnTrophies();
                     }
                 }
