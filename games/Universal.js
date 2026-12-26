@@ -1046,7 +1046,23 @@ function loadSteamAchievementNames(st) {
     }).catch(e => console.warn('[Steam achievements]', e && e.message));
 }
 
+// Resources with "from_collectibles" in the game JSON (Wildlands Skill Points) follow the ticks in that group: "(+5)" in the name = 5.
+// wallet.counted_* is how much of the number came from ticks, so only what changed since is added or taken off.
+function countResourcePickups(st, typedField) {
+    toArr(st.gameData && st.gameData.resources).forEach(r => {
+        const g = r && r.from_collectibles && st.collectibles[r.from_collectibles]; if (!g) return;
+        const have = 'res_' + r.id, counted = 'counted_' + r.id, w = st.wallet;
+        const ticked = Object.values(g.items).reduce((n, it) => n + (it.collected ? Number((/\(\+(\d+)\)/.exec(it.name) || [])[1]) || 0 : 0), 0);
+        const old = Number(w[have]) || 0;
+        // A typed number is the whole total, pickups ticked so far included. Same for one saved before this existed.
+        const before = typedField === have || (w[counted] == null && old) ? ticked : Number(w[counted]) || 0;
+        w[have] = Math.max(0, old + ticked - before);
+        w[counted] = before + w[have] - old;
+    });
+}
+
 window.appState.applyStateToUI = function() {
+    countResourcePickups(this);
     window.dispatchEvent(new Event('ww-state'));   // lets add-ons like cotw-kills.js re-read your save and your squad's
     // Editable resource counters ("resources" in the game JSON): show the saved amounts.
     document.querySelectorAll('.res-input[data-res]').forEach(el => {
@@ -3924,7 +3940,7 @@ window.appState.setWallet = function(field, value) {
         if (field === 'level') { this.wallet.level = Math.max(1, n); this.wallet.xpNext = null; }
         else if (field === 'xpNext') this.wallet.xpNext = n || null;
         else if (field === 'gameDay') this.wallet.gameDay = Math.max(1, n);
-        else this.wallet[field] = n;
+        else { this.wallet[field] = n; countResourcePickups(this, field); }
         if (field === 'xp') this.applyLevelUps();
     }
     this.applyStateToUI(); this.saveProgress();
