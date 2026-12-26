@@ -52,6 +52,13 @@ function parse(q) { return CS.parseSearchQuery(q, bounds); }
 
 assert.deepStrictEqual(parse('-14.4811 -61.9255'), { lat: -14.4811, long: -61.9255 });
 assert.deepStrictEqual(parse('-14.4811, -61.9255'), { lat: -14.4811, long: -61.9255 });
+assert.deepStrictEqual(parse('-16.498, -62.993'), { lat: -16.498, long: -62.993 });
+assert.deepStrictEqual(parse('-16.4989, -62.9937'), { lat: -16.4989, long: -62.9937 });
+assert.deepStrictEqual(parse('-14.403, -61.6573'), { lat: -14.403, long: -61.6573 });
+assert.deepStrictEqual(parse('164989629937'), { lat: -16.4989, long: -62.9937 });
+assert.deepStrictEqual(parse('164989 629937'), { lat: -16.4989, long: -62.9937 });
+assert.deepStrictEqual(parse('16498 62993'), { lat: -16.498, long: -62.993 });
+assert.deepStrictEqual(parse('16.4989, 62.9937'), { lat: -16.4989, long: -62.9937 });
 assert.deepStrictEqual(parse('-14.4811 / -61.9255'), { lat: -14.4811, long: -61.9255 });
 assert.deepStrictEqual(parse('lat -14.4811 long -61.9255'), { lat: -14.4811, long: -61.9255 });
 assert.deepStrictEqual(parse('Lat/Long -14.4811, -61.9255'), { lat: -14.4811, long: -61.9255 });
@@ -82,5 +89,85 @@ const fromText = CS.itemCoords({ location: 'At Experimental Farm 01 · 📍 -14.
 assert.deepStrictEqual(fromText, { lat: -14.501, long: -61.9223 });
 const fromGuide = CS.itemCoords({ guide: 'White ! intel cache. 📍 Lat/Long -14.4892, -61.9548.' });
 assert.deepStrictEqual(fromGuide, { lat: -14.4892, long: -61.9548 });
+
+function typeDigits(seq) {
+    let v = '';
+    const steps = [];
+    for (const ch of seq) {
+        const typed = v + ch;
+        v = CS.formatWildlandsSearchInput(typed, { inputType: 'insertText', prevValue: v });
+        steps.push(v);
+    }
+    return { value: v, steps };
+}
+function backspace(v) {
+    const next = v.slice(0, -1);
+    return CS.formatWildlandsSearchInput(next, { inputType: 'deleteContentBackward', prevValue: v });
+}
+
+const typed4 = typeDigits('164989629937');
+assert.strictEqual(typed4.steps[0], '-1');
+assert.strictEqual(typed4.steps[1], '-16.');
+assert.strictEqual(typed4.steps[2], '-16.4');
+assert.strictEqual(typed4.steps[5], '-16.4989, -');
+assert.strictEqual(typed4.steps[6], '-16.4989, -6');
+assert.strictEqual(typed4.steps[7], '-16.4989, -62.');
+assert.strictEqual(typed4.value, '-16.4989, -62.9937');
+
+const typedSpace4 = typeDigits('164989 629937');
+assert.strictEqual(typedSpace4.value, '-16.4989, -62.9937');
+
+const typed3 = typeDigits('16498 62993');
+assert.ok(typed3.steps.includes('-16.498, -'), 'space after 3-decimal lat inserts ", -"');
+assert.strictEqual(typed3.value, '-16.498, -62.993');
+
+assert.strictEqual(CS.formatWildlandsSearchInput('164989', { inputType: 'insertText' }), '-16.4989, -');
+assert.strictEqual(CS.formatWildlandsSearchInput('16498', { inputType: 'insertText' }), '-16.498');
+
+// Backspace must not trap on an auto-inserted "." or ", -", and the field can clear to "".
+let cleared = '-16.4989, -62.9937';
+const seen = [];
+while (cleared) {
+    cleared = backspace(cleared);
+    seen.push(cleared);
+    assert.ok(seen.length < 40, 'backspace should reach empty');
+}
+assert.strictEqual(cleared, '');
+assert.ok(seen.includes('-16.4989, -62.9'), 'long keeps remaining decimal digits while deleting');
+assert.ok(seen.includes('-16.4989, -62'), 'deleting the last long decimal does not re-append "."');
+assert.ok(seen.includes('-16.4989'), 'deleting longitude does not re-append ", -"');
+assert.ok(seen.includes('-16'), 'deleting the last lat decimal does not re-append "."');
+assert.ok(!seen.includes('-16.4989, -'), 'backspace from lat-only does not restore ", -"');
+
+assert.strictEqual(CS.formatWildlandsSearchInput('', { inputType: 'deleteContentBackward', prevValue: '-' }), '');
+assert.strictEqual(CS.formatWildlandsSearchInput('-16', { inputType: 'deleteContentBackward', prevValue: '-16.' }), '-16');
+assert.strictEqual(CS.formatWildlandsSearchInput('-16.4989', { inputType: 'deleteContentBackward', prevValue: '-16.4989, -' }), '-16.4989');
+
+assert.strictEqual(CS.formatWildlandsSearchInput('-16.4989, -62.9937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsSearchInput('16.4989, 62.9937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsSearchInput('164989 629937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsSearchInput('164989629937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsSearchInput('16498 62993', { inputType: 'insertFromPaste' }), '-16.498, -62.993');
+
+['Villa Verde', 'KF-VVE-04', 'Muzzle', 'ACR', 'SP-MPU-01', 'lat -14.4811 long -61.9255'].forEach((q) => {
+    assert.strictEqual(CS.formatWildlandsSearchInput(q, { inputType: 'insertText' }), q, `leave text/code search untouched: ${q}`);
+    assert.strictEqual(CS.formatWildlandsSearchInput(q, { inputType: 'insertFromPaste' }), q);
+});
+assert.strictEqual(parse('SP-MPU-01'), null);
+assert.strictEqual(parse('Villa Verde'), null);
+assert.strictEqual(parse('Muzzle'), null);
+assert.strictEqual(parse('ACR'), null);
+
+const pasted = CS.rankNearby(parse('164989 629937'), items);
+assert.ok(pasted.length >= 1, 'pasted digit coords run proximity search');
+const threeDec = CS.rankNearby(parse('-14.403, -61.6573'), items);
+assert.ok(threeDec.some((r) => r.item.id === 'part_scope_digital_scope'), '3-decimal coords find Digital Scope');
+
+const uni = fs.readFileSync(path.join(__dirname, '..', 'games', 'Universal.js'), 'utf8');
+const allHtml = fs.readFileSync(path.join(__dirname, '..', 'games', 'all.html'), 'utf8');
+assert.ok(uni.includes('formatWildlandsSearchInput'), 'Wildlands search formats digit coords');
+assert.ok(uni.includes("id=\"universalSearchInput\""), 'tracker still has the main search box');
+assert.ok(allHtml.includes('Universal.js?v=20261226b'), 'cache-bust Universal.js after coord format');
+assert.ok(allHtml.includes('coord-search.js?v=20261226b'), 'cache-bust coord-search.js after coord format');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);
