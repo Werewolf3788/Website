@@ -63,7 +63,7 @@ file in `public/games/` as a game page.
 | `items_note` | string | says plainly what is still missing, instead of inventing it |
 | `trophy_completes` | array | `{ trophy, note }`: the trophy the section completes, with the exact trophy name from the tracker file |
 
-An `item` is `{ name, region, location, guide }`, plus optional `image_url` and `videoUrl`. Only write a `location` or `guide` you verified. Leave them out rather than guessing. A wrong location is worse than a missing one.
+An `item` is `{ name, region, location, guide }`, plus optional `image_url` and `videoUrl`. An item or a whole section that only some platforms have takes `platforms`, a list of `ps`, `xbox`, `steam`, `pc` (e.g. the Wildlands Store packs); without it, every platform shows it. Only write a `location` or `guide` you verified. Leave them out rather than guessing. A wrong location is worse than a missing one.
 
 ## Rules
 
