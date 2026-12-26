@@ -102,14 +102,13 @@
   "lastUpdated": "",
   "overallProgress": 0,
   "resources_title": "Skill points & resources I have",
-  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically. Ticking a Skill Point pickup adds its points for you, and unticking takes them off.",
+  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically.",
   "resources": [
     {
       "id": "skill_points",
       "name": "Skill Points",
       "emoji": "⬆️",
-      "hint": "Pickups you tick are added for you. Type your total to include levelling up.",
-      "from_collectibles": "skill_points"
+      "hint": "From levelling up and Skill Point pickups."
     },
     {
       "id": "gasoline",
@@ -5582,18 +5581,18 @@
         },
         {
           "region": "Ocoro",
-          "lat": -15.4846,
-          "long": -61.6032,
+          "lat": -15.4673,
+          "long": -61.6087,
           "id": "ksf_ocoro_02",
           "name": "Master and Student",
-          "location": "Recording #2 of 9 · Just southwest of Outpost · 📍 -15.4846, -61.6032",
+          "location": "Recording #2 of 9 · Just southwest of Outpost · 📍 -15.4673, -61.6087",
           "category": "Document",
-          "guide": "A veteran coca paste maker instructs a rookie on how to make the product. Just southwest of Outpost (Storage for the chemicals used in the lab). 📍 Lat -15.4846, Long -61.6032.",
+          "guide": "A veteran coca paste maker instructs a rookie on how to make the product. Just southwest of Outpost (Storage for the chemicals used in the lab). 📍 Lat -15.4673, Long -61.6087.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/ocoro.jpg",
           "tags": "kingslayer file document",
-          "map_x": 0.67627,
-          "map_y": 0.30694,
+          "map_x": 0.67577,
+          "map_y": 0.3047,
           "code": "KF-OCO-02"
         },
         {
@@ -6502,18 +6501,18 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.19,
-          "long": -59.5714,
+          "lat": -15.1720,
+          "long": -59.5767,
           "id": "ksf_villa_verde_04",
           "name": "Union Negotiations",
-          "location": "Recording #4 of 11 · At Outpost · 📍 -15.19, -59.5714",
+          "location": "Recording #4 of 11 · At Outpost, upstairs on a cot inside the two-story wooden building · 📍 -15.1720, -59.5767",
           "category": "Document",
-          "guide": "El Yayo and El Wey discuss the demands of the mining collective. When El Wey threatens to replace them with Brazilians, El Yayo says he'll work it out with the locals. At Outpost (Protects the coca fields from rebel raids). 📍 Lat -15.19, Long -59.5714.",
+          "guide": "El Yayo and El Wey discuss the demands of the mining collective. When El Wey threatens to replace them with Brazilians, El Yayo says he'll work it out with the locals. At Outpost (Protects the coca fields from rebel raids). Head into the two-story wooden building behind the dark barracks at the outpost; the recording is upstairs sitting on a metal-frame cot between two barred windows. 📍 Lat -15.1720, Long -59.5767.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
-          "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
+          "location_image_url": "/Images/wildlands/spots/ksf_villa_verde_04.jpg",
           "tags": "kingslayer file document",
-          "map_x": 0.91081,
-          "map_y": 0.27282,
+          "map_x": 0.9104,
+          "map_y": 0.27023,
           "code": "KF-VVE-04"
         },
         {
