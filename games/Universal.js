@@ -3299,18 +3299,45 @@ function renderMissionSchema(data) {
     return html;
 }
 
+function isWildlandsTracker() {
+    const key = String((window.appState && (appState.gameId || (appState.gameData && appState.gameData.gameId))) || CURRENT_GAME_KEY || '').toLowerCase();
+    return key === 'wildlands';
+}
+function applyWildlandsCoordFormat(input, e, prevValue) {
+    if (!input || !isWildlandsTracker() || !window.WWCoordSearch || !WWCoordSearch.formatWildlandsSearchInput) return;
+    const next = WWCoordSearch.formatWildlandsSearchInput(input.value, {
+        inputType: e && e.inputType,
+        prevValue
+    });
+    if (next === input.value) return;
+    const atEnd = input.selectionStart == null || input.selectionStart === input.value.length;
+    input.value = next;
+    if (atEnd) {
+        try { input.setSelectionRange(next.length, next.length); } catch (err) {}
+    }
+}
 function setupUniversalSearch() {
     const input = document.getElementById('universalSearchInput');
     const container = document.getElementById('section-container');
     if (!input || !container) return;
 
     let timer = null;
-    input.addEventListener('input', () => {
+    let lastSearchVal = input.value;
+    input.addEventListener('input', (e) => {
+        applyWildlandsCoordFormat(input, e, lastSearchVal);
+        lastSearchVal = input.value;
         clearTimeout(timer);
         timer = setTimeout(() => runUniversalSearch(input.value), 120);
     });
+    input.addEventListener('paste', () => {
+        setTimeout(() => {
+            applyWildlandsCoordFormat(input, { inputType: 'insertFromPaste' }, lastSearchVal);
+            lastSearchVal = input.value;
+            runUniversalSearch(input.value);
+        }, 0);
+    });
     input.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { input.value = ''; runUniversalSearch(''); }
+        if (e.key === 'Escape') { input.value = ''; lastSearchVal = ''; runUniversalSearch(''); }
     });
 
     const expandBtn = document.getElementById('uniExpandAll');
@@ -4857,7 +4884,7 @@ function renderUniversalCompanion(data) {
     // e.g. "libertad #4", "skill point #3", "interview", "ak-47".
     const searchBar = `<div class="uni-search-wrap">
             <input type="search" id="universalSearchInput" class="uni-search-input" autocomplete="off"
-                   placeholder="Search: name, code (AC-ITA-05), coords (-14.4811 -61.9255), province or place">
+                   placeholder="Search: name, code (AC-ITA-05), coords (164989 629937), province or place">
             <span class="mark-shown-bar" hidden>
                 <button type="button" class="uni-search-btn" onclick="appState.markShown(true)">✓ Mark all shown</button>
                 <button type="button" class="uni-search-btn" onclick="appState.markShown(false)">Clear shown</button>

@@ -32,7 +32,7 @@ assert.ok(uni.includes("readFriendSave([code], [viewPlat], gameName)"), 'squad r
 assert.ok(uni.includes('.doc(platform)'), 'writes use the normalized platform key');
 assert.ok(!uni.includes(".doc(this.platform)\n            .collection(\"game\")") || uni.includes('normalizePlatformKey(this.platform)'), 'load/save normalize platform before Firestore');
 assert.ok(all.includes('id="platformSelector"'), 'tracker still has the platform selector');
-assert.ok(all.includes('Universal.js?v=20261226a'), 'tracker cache-busts the isolation fix');
+assert.ok(all.includes('Universal.js?v=20261226b'), 'tracker cache-busts the isolation fix');
 
 // Runtime check of the normalizer, copied from Universal.js so Node can run it
 // without booting Firebase.

@@ -71,8 +71,118 @@
         return v >= min - pad && v <= max + pad;
     }
 
-    function parseSearchQuery(raw, bounds) {
+    // Wildlands / Bolivia: lat is always -1x.xxx(x) or -2x.xxx(x), long is -5x.xxx(x) or -6x.xxx(x).
+    // Digit-only entry (phone/tablet) becomes "-16.4989, -62.9937". Letters mean a name/code search.
+    const WILDLANDS_COORD_MAX_DIGITS = 6; // 2 integer + up to 4 decimal
+
+    function isWildlandsCoordTyping(raw) {
+        const s = String(raw || '');
+        if (!s || /[a-zA-Z]/.test(s)) return false;
+        return /\d/.test(s) || /^[-+.,;/\s−–—]*$/.test(s);
+    }
+
+    function wildlandsCoordDeleting(opts, raw) {
+        const inputType = opts && opts.inputType ? String(opts.inputType) : '';
+        if (inputType.startsWith('delete')) return true;
+        if (opts && opts.prevValue != null && String(raw).length < String(opts.prevValue).length) return true;
+        return false;
+    }
+
+    function splitWildlandsCoordDigits(raw) {
+        const s = normText(raw);
+        const digits = s.replace(/\D/g, '');
+        let seenDigits = 0;
+        let splitAt = -1;
+        let sawLatDecimalDigit = false;
+        let latDigitCount = 0;
+        for (let i = 0; i < s.length; i++) {
+            const ch = s[i];
+            if (/\d/.test(ch)) {
+                seenDigits++;
+                if (splitAt < 0) {
+                    latDigitCount++;
+                    if (latDigitCount > 2) sawLatDecimalDigit = true;
+                }
+                continue;
+            }
+            if (splitAt >= 0 || seenDigits < 2) continue;
+            if (/[,;/\s]/.test(ch)) {
+                splitAt = seenDigits;
+                break;
+            }
+            // A minus after the latitude value starts longitude: "-16.4989-62..."
+            if (ch === '-' && (sawLatDecimalDigit || seenDigits >= 5)) {
+                splitAt = seenDigits;
+                break;
+            }
+        }
+        let latDigits, lngDigits;
+        if (splitAt >= 0) {
+            latDigits = digits.slice(0, splitAt);
+            lngDigits = digits.slice(splitAt);
+        } else if (digits.length > WILDLANDS_COORD_MAX_DIGITS) {
+            latDigits = digits.slice(0, WILDLANDS_COORD_MAX_DIGITS);
+            lngDigits = digits.slice(WILDLANDS_COORD_MAX_DIGITS);
+        } else {
+            latDigits = digits;
+            lngDigits = '';
+        }
+        return {
+            latDigits: latDigits.slice(0, WILDLANDS_COORD_MAX_DIGITS),
+            lngDigits: lngDigits.slice(0, WILDLANDS_COORD_MAX_DIGITS),
+            explicitSplit: splitAt >= 0
+        };
+    }
+
+    function formatWildlandsCoordPart(digits, deleting) {
+        if (!digits) return '';
+        if (digits.length <= 2) {
+            if (digits.length === 2 && !deleting) return `-${digits}.`;
+            return `-${digits}`;
+        }
+        return `-${digits.slice(0, 2)}.${digits.slice(2)}`;
+    }
+
+    function formatWildlandsSearchInput(raw, opts) {
+        const s = raw == null ? '' : String(raw);
+        if (!s) return '';
+        if (/[a-zA-Z]/.test(s)) return s;
+        const deleting = wildlandsCoordDeleting(opts, s);
+        const digitsOnly = s.replace(/\D/g, '');
+        if (!digitsOnly) {
+            if (deleting) return '';
+            return /[-−–—]/.test(s) ? '-' : '';
+        }
+        const parts = splitWildlandsCoordDigits(s);
+        const lat = formatWildlandsCoordPart(parts.latDigits, deleting);
+        if (!parts.lngDigits) {
+            const latComplete = parts.latDigits.length >= WILDLANDS_COORD_MAX_DIGITS
+                || (parts.explicitSplit && parts.latDigits.length >= 2);
+            if (latComplete && !deleting) return `${lat.replace(/\.$/, '')}, -`;
+            return lat;
+        }
+        const lng = formatWildlandsCoordPart(parts.lngDigits, deleting);
+        return `${formatWildlandsCoordPart(parts.latDigits, true)}, ${lng}`;
+    }
+
+    function looksLikeWildlandsBounds(bounds) {
+        return !!(bounds && bounds.n
+            && bounds.maxLat < 0 && bounds.minLat > -30
+            && bounds.maxLong < -40 && bounds.minLong > -80);
+    }
+
+    function expandWildlandsDigitQuery(raw, bounds) {
         const s = normText(raw).trim();
+        if (!s || /[a-zA-Z]/.test(s) || !looksLikeWildlandsBounds(bounds)) return s;
+        const digits = s.replace(/\D/g, '');
+        if (digits.length < 6) return s;
+        const formatted = formatWildlandsSearchInput(s, { inputType: 'insertFromPaste' });
+        return formatted || s;
+    }
+
+    function parseSearchQuery(raw, bounds) {
+        const expanded = expandWildlandsDigitQuery(raw, bounds);
+        const s = normText(expanded).trim();
         if (!s) return null;
         const compact = s.replace(/\s+/g, '');
         if (CODE_RE.test(compact) || CODE_RE.test(s.replace(/[\s-]+/g, ''))) return null;
@@ -148,6 +258,8 @@
         itemCoords,
         boundsOf,
         parseSearchQuery,
+        formatWildlandsSearchInput,
+        isWildlandsCoordTyping,
         haversineKm,
         formatKm,
         rankNearby
