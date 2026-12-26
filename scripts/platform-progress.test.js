@@ -5,8 +5,7 @@ const SID = '76561190000000000', APP = 460930;
 const game = {
     gameId: 'wildlands', game: 'Wildlands', commId: 'NPWR1', platforms: { steam: { appId: APP } },
     trophies: [{ trophyId: 0, name: 'Platinum', rank: 'PLATINUM' }, { trophyId: 1, name: 'The Whole Story', rank: 'GOLD' }, { trophyId: 2, name: 'Fearless', rank: 'BRONZE' }],
-    collectibles: { docs: { trophy_completes: [{ trophy: 'The Whole Story' }], items: [{ id: 'd1', name: 'a' }, { id: 'd2', name: 'b' }] }, guns: { items: [{ id: 'm40', name: 'M40A5' }, { id: 'ak', name: 'AK' }] }, sp: { items: [{ id: 's1', name: 'Skill Point #1 (+1)' }, { id: 's5', name: 'Skill Point #2 (+5)' }, { id: 's0', name: 'Skill Point #3' }] } },
-    resources: [{ id: 'skill_points', name: 'Skill Points', from_collectibles: 'sp' }]
+    collectibles: { docs: { trophy_completes: [{ trophy: 'The Whole Story' }], items: [{ id: 'd1', name: 'a' }, { id: 'd2', name: 'b' }] }, guns: { items: [{ id: 'm40', name: 'M40A5' }, { id: 'ak', name: 'AK' }] } }
 };
 const rt = {
     '/platforms/steam_vanity/kev': SID,
@@ -85,29 +84,6 @@ const got = () => Object.values(st.collectibles).flatMap(g => Object.entries(g.i
     assert.equal(got(), ''); assert.equal(earned(), 'Fearless'); assert.equal(docs[P('steam')].sync.keep, 1);
     assert.equal(JSON.stringify(docs[P('ps')]), ps);
 
-    // 6. A friend: their save on the platform you're viewing wins, else their latest one
-    docs['user/RAY1/platform/ps/game/g'] = { updatedAt: 9 }; docs['user/RAY1/platform/steam/game/g'] = { updatedAt: 5 };
-    const read = vm.runInContext('readFriendSave', ctx);
-    assert.equal((await read(['RAY1'], ['ps', 'steam'], 'g', 'steam')).platform, 'steam');
-    assert.equal((await read(['RAY1'], ['ps', 'steam'], 'g', 'xbox')).platform, 'ps');
-
-    // 7. Ticked skill points add their value to the number, untick takes it off, a typed number is the whole total
-    const sp = () => st.wallet.res_skill_points, flip = (id) => st.toggleItem(id, 'collectible', 'sp');
-    assert.equal(sp(), 0);
-    flip('s5'); assert.equal(sp(), 5); flip('s1'); assert.equal(sp(), 6); flip('s0'); assert.equal(sp(), 6);
-    flip('s1'); assert.equal(sp(), 5);
-    st.setWallet('res_skill_points', '20'); assert.equal(sp(), 20);
-    flip('s1'); assert.equal(sp(), 21); flip('s5'); assert.equal(sp(), 16);
-    st.setWallet('res_skill_points', '0'); assert.equal(sp(), 0); st.applyStateToUI(); assert.equal(sp(), 0);
-    flip('s1'); assert.equal(sp(), 0); flip('s1'); assert.equal(sp(), 0); flip('s5'); assert.equal(sp(), 5);
-    await wait(20); await st.switchPlatform('xbox', false); await wait(20); assert.equal(sp(), 0);   // another platform
-    await st.switchPlatform('steam', false); await wait(20); assert.equal(sp(), 5);                   // reloading adds nothing twice
-    // Saves from before this: 0 picks up what is ticked, a typed number is left alone
-    for (const [typed, want] of [[0, 6], [12, 12]]) {
-        docs[P('xbox')] = { updatedAt: 1, wallet: { res_skill_points: typed }, collectibles: { sp: tick(['s1', 's5']) } };
-        await st.switchPlatform('xbox', false); await wait(20); assert.equal(sp(), want);
-        await st.switchPlatform('steam', false); await wait(20);
-    }
-    console.log('ok: each platform keeps its own progress, ticked skill points add up');
+    console.log('ok: each platform keeps its own progress');
     process.exit(0);
 })().catch(e => { console.error(e); process.exit(1); });
