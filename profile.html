@@ -487,8 +487,8 @@ async function readTracking(fs, ids) {
     });
   }
   out.sort((a, b) => num(b.updated) - num(a.updated));
-  // same game saved twice (or on two platforms with identical progress): show it once
-  return dedupeGames(dedupeGames(out, t => normTitle(t.title) + '|' + t.platform, furtherAlong), t => normTitle(t.title) + '|' + (t.progress == null ? 'x' : t.progress), furtherAlong);
+  // same game saved twice on one platform: show it once. Each platform keeps its own row, even when the numbers match.
+  return dedupeGames(out, t => normTitle(t.title) + '|' + t.platform, furtherAlong);
 }
 const idsFor = (code) => [String(code || '').toUpperCase()].filter(Boolean);   // everything is saved under the friend code
 
