@@ -3092,18 +3092,50 @@ function renderMissionSchema(data) {
     return html;
 }
 
+function isWildlandsTracker() {
+    const key = String((typeof CURRENT_GAME_KEY !== 'undefined' && CURRENT_GAME_KEY) || (window.appState && appState.gameId) || '').toLowerCase();
+    return key === 'wildlands' || key.indexOf('wildlands') !== -1;
+}
+function applyWildlandsCoordTyping(input, ev, previousValue) {
+    if (!input || !isWildlandsTracker() || !window.WWCoordSearch || !WWCoordSearch.formatWildlandsCoordInput) return;
+    const raw = input.value;
+    const next = WWCoordSearch.formatWildlandsCoordInput(raw, {
+        inputType: ev && ev.inputType,
+        previousValue: previousValue
+    });
+    if (next === raw) return;
+    const start = input.selectionStart;
+    const digitsBefore = String(raw.slice(0, start == null ? raw.length : start)).replace(/\D/g, '').length;
+    input.value = next;
+    try {
+        const pos = WWCoordSearch.caretAfterCoordDigits
+            ? WWCoordSearch.caretAfterCoordDigits(next, digitsBefore)
+            : next.length;
+        input.setSelectionRange(pos, pos);
+    } catch (_) {}
+}
 function setupUniversalSearch() {
     const input = document.getElementById('universalSearchInput');
     const container = document.getElementById('section-container');
     if (!input || !container) return;
 
     let timer = null;
-    input.addEventListener('input', () => {
+    let prevSearch = input.value;
+    input.addEventListener('input', (e) => {
+        applyWildlandsCoordTyping(input, e, prevSearch);
+        prevSearch = input.value;
         clearTimeout(timer);
         timer = setTimeout(() => runUniversalSearch(input.value), 120);
     });
+    input.addEventListener('paste', () => {
+        setTimeout(() => {
+            applyWildlandsCoordTyping(input, { inputType: 'insertFromPaste' }, prevSearch);
+            prevSearch = input.value;
+            runUniversalSearch(input.value);
+        }, 0);
+    });
     input.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { input.value = ''; runUniversalSearch(''); }
+        if (e.key === 'Escape') { input.value = ''; prevSearch = ''; runUniversalSearch(''); }
     });
 
     const expandBtn = document.getElementById('uniExpandAll');

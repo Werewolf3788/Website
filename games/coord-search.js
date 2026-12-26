@@ -141,6 +141,105 @@
         return ranked;
     }
 
+    // Wildlands / Bolivia: lat -13..-21, long -59..-67, always two integer digits.
+    const COORD_CHARS_RE = /^[0-9\s,;./+\-−–—]*$/;
+
+    function onlyDigits(s) {
+        return String(s || '').replace(/\D/g, '');
+    }
+
+    function boliviaHeads() {
+        const heads = [];
+        for (let i = 13; i <= 21; i++) heads.push(String(i));
+        for (let i = 59; i <= 67; i++) heads.push(String(i));
+        return heads;
+    }
+
+    function isBoliviaCoordPrefix(digits) {
+        const d = String(digits || '');
+        if (!d) return false;
+        const heads = boliviaHeads();
+        if (d.length <= 2) return heads.some((h) => h.startsWith(d));
+        return heads.includes(d.slice(0, 2));
+    }
+
+    function isWildlandsCoordTyping(raw) {
+        const s = normText(raw);
+        if (!s || /[a-zA-Z]/.test(s) || !COORD_CHARS_RE.test(s)) return false;
+        const digits = onlyDigits(s);
+        if (!digits) return false;
+        if (/[.,;/\-]/.test(s) || /\d\s+\d/.test(s) || /\d\s+$/.test(s)) return true;
+        return isBoliviaCoordPrefix(digits);
+    }
+
+    function formatBoliviaCoordDigits(digits, addTrailingDot) {
+        const d = String(digits || '').slice(0, 6);
+        if (!d) return '';
+        if (d.length === 1) return '-' + d;
+        if (d.length === 2) return '-' + d + (addTrailingDot ? '.' : '');
+        return '-' + d.slice(0, 2) + '.' + d.slice(2);
+    }
+
+    function splitWildlandsCoordParts(raw) {
+        const s = normText(raw).trim();
+        let m = s.match(/^(.*?)[,;/](.*)$/);
+        if (!m) m = s.match(/^(.*\d)\s+(.*)$/);
+        if (!m && /\d\s+$/.test(normText(raw))) m = [null, s, ''];
+        if (m) {
+            return {
+                latDigits: onlyDigits(m[1]).slice(0, 6),
+                longDigits: onlyDigits(m[2]).slice(0, 6),
+                split: true
+            };
+        }
+        const digits = onlyDigits(s);
+        if (digits.length > 6) {
+            return { latDigits: digits.slice(0, 6), longDigits: digits.slice(6, 12), split: true };
+        }
+        return { latDigits: digits.slice(0, 6), longDigits: '', split: false };
+    }
+
+    function isCoordDelete(value, meta) {
+        const inputType = meta && meta.inputType != null ? String(meta.inputType) : '';
+        if (inputType.indexOf('delete') === 0) return true;
+        const prev = meta && meta.previousValue;
+        if (!inputType && prev != null && String(value || '').length < String(prev).length) return true;
+        return !!(meta && meta.deleting);
+    }
+
+    // Turn digit-only Wildlands coord entry into "-16.4989, -62.9937".
+    // Letter / code / "#" searches are returned unchanged. Deletes never re-append
+    // a trailing "." or ", -", so backspace and clear keep working.
+    function formatWildlandsCoordInput(raw, meta) {
+        const original = raw == null ? '' : String(raw);
+        if (!original) return '';
+        if (/[a-zA-Z]/.test(original)) return original;
+        if (isCoordDelete(original, meta)) return original;
+        if (!isWildlandsCoordTyping(original)) return original;
+
+        const parts = splitWildlandsCoordParts(original);
+        if (!parts.latDigits) return original;
+        let out = formatBoliviaCoordDigits(parts.latDigits, true);
+        if (parts.split) {
+            out += ', ';
+            out += parts.longDigits ? formatBoliviaCoordDigits(parts.longDigits, true) : '-';
+        }
+        return out;
+    }
+
+    function caretAfterCoordDigits(formatted, digitCount) {
+        const s = String(formatted || '');
+        if (digitCount <= 0) return s.charAt(0) === '-' ? 1 : 0;
+        let seen = 0;
+        for (let i = 0; i < s.length; i++) {
+            if (s.charAt(i) >= '0' && s.charAt(i) <= '9') {
+                seen++;
+                if (seen >= digitCount) return i + 1;
+            }
+        }
+        return s.length;
+    }
+
     return {
         RADIUS_KM,
         isGeo,
@@ -150,6 +249,9 @@
         parseSearchQuery,
         haversineKm,
         formatKm,
-        rankNearby
+        rankNearby,
+        isWildlandsCoordTyping,
+        formatWildlandsCoordInput,
+        caretAfterCoordDigits
     };
 });

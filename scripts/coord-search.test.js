@@ -52,6 +52,9 @@ function parse(q) { return CS.parseSearchQuery(q, bounds); }
 
 assert.deepStrictEqual(parse('-14.4811 -61.9255'), { lat: -14.4811, long: -61.9255 });
 assert.deepStrictEqual(parse('-14.4811, -61.9255'), { lat: -14.4811, long: -61.9255 });
+assert.deepStrictEqual(parse('-16.4989, -62.9937'), { lat: -16.4989, long: -62.9937 });
+assert.deepStrictEqual(parse('-16.498, -62.993'), { lat: -16.498, long: -62.993 });
+assert.deepStrictEqual(parse('-14.403, -61.6573'), { lat: -14.403, long: -61.6573 });
 assert.deepStrictEqual(parse('-14.4811 / -61.9255'), { lat: -14.4811, long: -61.9255 });
 assert.deepStrictEqual(parse('lat -14.4811 long -61.9255'), { lat: -14.4811, long: -61.9255 });
 assert.deepStrictEqual(parse('Lat/Long -14.4811, -61.9255'), { lat: -14.4811, long: -61.9255 });
@@ -78,9 +81,73 @@ assert.ok(ranked[0].km < ranked.find((r) => r.item.code === 'IN-MPU-01').km);
 const commaRanked = CS.rankNearby(parse('-14.4811, -61.9255'), items);
 assert.strictEqual(commaRanked[0].item.code, 'SP-MPU-01');
 
+const threeDec = CS.rankNearby(parse('-14.403, -61.6573'), items);
+assert.ok(threeDec.length >= 1, '3-decimal coords should proximity-search');
+assert.ok(threeDec[0].km < 0.05, '3-decimal query should land on the matching item');
+
 const fromText = CS.itemCoords({ location: 'At Experimental Farm 01 · 📍 -14.501, -61.9223' });
 assert.deepStrictEqual(fromText, { lat: -14.501, long: -61.9223 });
 const fromGuide = CS.itemCoords({ guide: 'White ! intel cache. 📍 Lat/Long -14.4892, -61.9548.' });
 assert.deepStrictEqual(fromGuide, { lat: -14.4892, long: -61.9548 });
+
+function typeCoord(seq) {
+    let v = '';
+    for (const ch of seq) {
+        const prev = v;
+        v += ch;
+        v = CS.formatWildlandsCoordInput(v, { previousValue: prev, inputType: 'insertText' });
+    }
+    return v;
+}
+function backspaceCoord(value) {
+    const prev = String(value);
+    const next = prev.slice(0, -1);
+    return CS.formatWildlandsCoordInput(next, { previousValue: prev, inputType: 'deleteContentBackward' });
+}
+
+assert.strictEqual(typeCoord('1'), '-1');
+assert.strictEqual(typeCoord('16'), '-16.');
+assert.strictEqual(typeCoord('164989'), '-16.4989');
+assert.strictEqual(typeCoord('164989629937'), '-16.4989, -62.9937');
+assert.strictEqual(typeCoord('164989 629937'), '-16.4989, -62.9937');
+assert.strictEqual(typeCoord('16498 62993'), '-16.498, -62.993');
+assert.strictEqual(typeCoord('16498,62993'), '-16.498, -62.993');
+
+assert.strictEqual(CS.formatWildlandsCoordInput('-16.4989, -62.9937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsCoordInput('16.4989, 62.9937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsCoordInput('164989 629937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsCoordInput('164989629937', { inputType: 'insertFromPaste' }), '-16.4989, -62.9937');
+assert.strictEqual(CS.formatWildlandsCoordInput('16498 62993', { inputType: 'insertFromPaste' }), '-16.498, -62.993');
+assert.deepStrictEqual(parse(CS.formatWildlandsCoordInput('164989 629937', { inputType: 'insertFromPaste' })), { lat: -16.4989, long: -62.9937 });
+assert.deepStrictEqual(parse(CS.formatWildlandsCoordInput('16498 62993', { inputType: 'insertFromPaste' })), { lat: -16.498, long: -62.993 });
+
+assert.strictEqual(CS.formatWildlandsCoordInput('Villa Verde'), 'Villa Verde');
+assert.strictEqual(CS.formatWildlandsCoordInput('KF-VVE-04'), 'KF-VVE-04');
+assert.strictEqual(CS.formatWildlandsCoordInput('Muzzle'), 'Muzzle');
+assert.strictEqual(CS.formatWildlandsCoordInput('ACR'), 'ACR');
+assert.strictEqual(CS.formatWildlandsCoordInput('SP-MPU-01'), 'SP-MPU-01');
+assert.strictEqual(typeCoord('Villa Verde'), 'Villa Verde');
+assert.strictEqual(typeCoord('KF-VVE-04'), 'KF-VVE-04');
+assert.strictEqual(CS.formatWildlandsCoordInput('#4'), '#4');
+assert.strictEqual(CS.formatWildlandsCoordInput('4'), '4');
+
+let typed = typeCoord('164989');
+assert.strictEqual(typed, '-16.4989');
+typed = backspaceCoord(typed);
+assert.strictEqual(typed, '-16.498');
+typed = '-16.';
+typed = backspaceCoord(typed);
+assert.strictEqual(typed, '-16');
+assert.notStrictEqual(CS.formatWildlandsCoordInput('-16', { previousValue: '-16.', inputType: 'deleteContentBackward' }), '-16.');
+typed = '-16.4989, -';
+typed = backspaceCoord(typed);
+assert.strictEqual(typed, '-16.4989, ');
+assert.ok(!typed.endsWith(', -'), 'backspace must not re-append ", -"');
+assert.strictEqual(CS.formatWildlandsCoordInput('', { previousValue: '-', inputType: 'deleteContentBackward' }), '');
+assert.strictEqual(CS.formatWildlandsCoordInput('', { previousValue: '-16.', deleting: true }), '');
+assert.strictEqual(CS.formatWildlandsCoordInput('-16.4989, -62.9937'.slice(0, -1), { previousValue: '-16.4989, -62.9937' }), '-16.4989, -62.993');
+
+assert.strictEqual(CS.caretAfterCoordDigits('-16.4989', 6), 8);
+assert.strictEqual(CS.caretAfterCoordDigits('-16.4989, -62.9937', 12), 18);
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);
