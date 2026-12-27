@@ -2413,6 +2413,59 @@ function ensureUniversalStyles() {
         .hunt-photo-empty { height: 80px; display: flex; align-items: center; justify-content: center; color: #64748b; font-size: 0.75rem; }
         .hunt-check, .hunt-file { display: inline-flex; align-items: center; gap: 6px; font-size: 0.8rem; color: #cbd5e1; flex: 1 1 140px; }
         .hunt-file input { max-width: 100%; color: #cbd5e1; font-size: 0.75rem; }
+        .content-tier-legend { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; margin: -4px 0 14px; padding: 8px 10px;
+            border-radius: 10px; background: rgba(15,23,42,0.5); border: 1px solid rgba(255,255,255,0.08); }
+        .content-tier-legend .ctl-kicker { font-size: 0.66rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; color: #94a3b8; }
+        .content-tier-legend .ctl-item { display: inline-flex; align-items: center; gap: 6px; font-size: 0.72rem; font-weight: 700; color: #e2e8f0; }
+        .content-tier-legend i { width: 10px; height: 10px; border-radius: 999px; display: inline-block; box-shadow: 0 0 0 1px rgba(255,255,255,0.25); }
+        .content-tier-legend .tier-main i { background: #38bdf8; }
+        .content-tier-legend .tier-free_update i { background: #2dd4bf; }
+        .content-tier-legend .tier-paid_dlc i { background: #a78bfa; }
+        .content-tier-legend .tier-store i { background: #f59e0b; }
+        .content-tier-pill { display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 0.58rem; font-weight: 900;
+            letter-spacing: 0.04em; vertical-align: middle; line-height: 1.45; }
+        .content-tier-pill.tier-free_update { background: rgba(45,212,191,0.18); color: #5eead4; border: 1px solid rgba(45,212,191,0.4); }
+        .content-tier-pill.tier-paid_dlc { background: rgba(167,139,250,0.2); color: #ddd6fe; border: 1px solid rgba(167,139,250,0.42); }
+        .content-tier-pill.tier-store { background: rgba(245,158,11,0.2); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+        .game-item-card.content-tier-free_update, .trophy-card.content-tier-free_update {
+            border-color: rgba(45,212,191,0.42); border-left: 3px solid #2dd4bf;
+            background: linear-gradient(90deg, rgba(45,212,191,0.13), rgba(30,41,59,0.78) 46%); }
+        .game-item-card.content-tier-paid_dlc, .trophy-card.content-tier-paid_dlc {
+            border-color: rgba(167,139,250,0.45); border-left: 3px solid #a78bfa;
+            background: linear-gradient(90deg, rgba(139,92,246,0.16), rgba(30,41,59,0.78) 46%); }
+        .game-item-card.content-tier-store, .trophy-card.content-tier-store {
+            border-color: rgba(245,158,11,0.45); border-left: 3px solid #f59e0b;
+            background: linear-gradient(90deg, rgba(245,158,11,0.14), rgba(30,41,59,0.78) 46%); }
+        .game-item-card.content-tier-free_update:hover, .trophy-card.content-tier-free_update:hover { border-color: rgba(45,212,191,0.75); }
+        .game-item-card.content-tier-paid_dlc:hover, .trophy-card.content-tier-paid_dlc:hover { border-color: rgba(167,139,250,0.78); }
+        .game-item-card.content-tier-store:hover, .trophy-card.content-tier-store:hover { border-color: rgba(245,158,11,0.78); }
+        .game-item-card.content-tier-free_update.completed, .trophy-card.content-tier-free_update.completed {
+            background: linear-gradient(90deg, rgba(45,212,191,0.18), rgba(16,185,129,0.12) 50%);
+            border-color: rgba(45,212,191,0.58); border-left-color: #2dd4bf; }
+        .game-item-card.content-tier-paid_dlc.completed, .trophy-card.content-tier-paid_dlc.completed {
+            background: linear-gradient(90deg, rgba(139,92,246,0.2), rgba(16,185,129,0.12) 50%);
+            border-color: rgba(167,139,250,0.6); border-left-color: #a78bfa; }
+        .game-item-card.content-tier-store.completed, .trophy-card.content-tier-store.completed {
+            background: linear-gradient(90deg, rgba(245,158,11,0.18), rgba(16,185,129,0.12) 50%);
+            border-color: rgba(245,158,11,0.6); border-left-color: #f59e0b; }
+        .category-section.content-tier-free_update { border-color: rgba(45,212,191,0.38); }
+        .category-section.content-tier-paid_dlc { border-color: rgba(167,139,250,0.4); }
+        .category-section.content-tier-store { border-color: rgba(245,158,11,0.4); }
+        .category-section.content-tier-free_update > .category-header { background: rgba(45,212,191,0.1); box-shadow: inset 3px 0 0 #2dd4bf; }
+        .category-section.content-tier-paid_dlc > .category-header { background: rgba(139,92,246,0.12); box-shadow: inset 3px 0 0 #a78bfa; }
+        .category-section.content-tier-store > .category-header { background: rgba(245,158,11,0.1); box-shadow: inset 3px 0 0 #f59e0b; }
+        .category-section.content-tier-free_update > .category-header h2 { color: #99f6e4; }
+        .category-section.content-tier-paid_dlc > .category-header h2 { color: #ddd6fe; }
+        .category-section.content-tier-store > .category-header h2 { color: #fde68a; }
+        @media (max-width: 768px) {
+            .game-item-card.content-tier-free_update { background: linear-gradient(90deg, rgba(45,212,191,0.16), #1f2937 52%); }
+            .game-item-card.content-tier-paid_dlc { background: linear-gradient(90deg, rgba(139,92,246,0.18), #1f2937 52%); }
+            .game-item-card.content-tier-store { background: linear-gradient(90deg, rgba(245,158,11,0.16), #1f2937 52%); }
+            .game-item-card.content-tier-free_update.completed { background: linear-gradient(90deg, rgba(45,212,191,0.2), rgba(16,185,129,0.14) 55%); }
+            .game-item-card.content-tier-paid_dlc.completed { background: linear-gradient(90deg, rgba(139,92,246,0.22), rgba(16,185,129,0.14) 55%); }
+            .game-item-card.content-tier-store.completed { background: linear-gradient(90deg, rgba(245,158,11,0.2), rgba(16,185,129,0.14) 55%); }
+            .content-tier-legend { margin-top: 0; }
+        }
     `;
     document.head.appendChild(style);
 }
@@ -2477,9 +2530,10 @@ function vidAt(it) {
     return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 }
 
-function buildFolder(titleHtml, innerHtml) {
+function buildFolder(titleHtml, innerHtml, extraClass) {
+    const tierClass = extraClass ? ` ${extraClass}` : '';
     return `
-    <section class="category-section section-collapsed">
+    <section class="category-section section-collapsed${tierClass}">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
             <h2>${titleHtml}</h2>
             <span class="sec-progress"></span>
@@ -2681,9 +2735,143 @@ function updateWorldMap() {
     wmAddCardButtons();
     if (wmState.sel) wmShowPop();
 }
+// Content tier classification (main / free update / paid DLC / store).
+// Uses JSON flags first, then section keys and names. Never used for save paths.
+const CONTENT_TIER_META = {
+    main: { id: 'main', label: 'Main Game', pill: '' },
+    free_update: { id: 'free_update', label: 'Free Update', pill: 'FREE UPDATE' },
+    paid_dlc: { id: 'paid_dlc', label: 'Paid DLC', pill: 'PAID DLC' },
+    store: { id: 'store', label: 'Store', pill: 'STORE' }
+};
+function normTierText(v) {
+    return String(v || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+function tierHaystack(parts) {
+    return parts.map(normTierText).filter(Boolean).join(' | ');
+}
+function looksLikeStoreKey(key) {
+    const k = String(key || '').toLowerCase();
+    return k === 'store' || k.startsWith('store_') || /(^|_)store(_|$)/.test(k);
+}
+function looksLikeStoreText(hay) {
+    return /\bin-game store\b|\bstore highlights\b|\bstore collections\b|\bstore ·|\bstore pack\b|\bcredit pack\b/.test(hay)
+        || /(^|\| )store( \||$)/.test(hay);
+}
+function looksLikePaidDlcKey(key) {
+    const k = String(key || '').toLowerCase();
+    return k === 'dlc' || k.startsWith('dlc_') || k.includes('narco_road') || k.includes('fallen_ghosts') || k.includes('paid_dlc');
+}
+function looksLikePaidDlcText(hay) {
+    return /\bnarco road\b|\bfallen ghosts\b|\byear 2 pass\b|\bpaid dlc\b|\bdlc weapons\b|\bstory expansion\b/.test(hay)
+        || /(^|\| )dlc( \||$)/.test(hay);
+}
+function looksLikePaidExpansionGroup(groupHay) {
+    return /\bexpansion\b/.test(groupHay);
+}
+function looksLikeFreeUpdateKey(key) {
+    const k = String(key || '').toLowerCase();
+    return k.includes('last_rites') || k.includes('jungle_moved') || k.includes('free_update');
+}
+function looksLikeFreeUpdateText(hay) {
+    return /\blast rites\b|\bthe jungle moved\b|\bfree update\b|\btitle update\b|\bfree special operations?\b/.test(hay);
+}
+function classifyContentTier(item, group, key) {
+    const it = item && typeof item === 'object' ? item : {};
+    const grp = group && typeof group === 'object' ? group : {};
+    if (it.paid_dlc === true) return 'paid_dlc';
+    if (it.free_update === true) return 'free_update';
+    const itemHay = tierHaystack([it.id, it.region, it.category, it.tags, it.name, it.title, it.description, it.summary]);
+    const groupHay = tierHaystack([key, grp.quest_name, grp.title, grp.region, grp.id, grp.name, grp.mission_name]);
+    const hay = `${itemHay} | ${groupHay}`;
+    if (it.store === true || looksLikeStoreKey(key) || looksLikeStoreKey(it.id) || looksLikeStoreText(hay)) return 'store';
+    if (grp.paid_dlc === true) return 'paid_dlc';
+    if (grp.free_update === true) return 'free_update';
+    if (looksLikePaidDlcKey(key) || looksLikePaidDlcText(hay) || looksLikePaidExpansionGroup(groupHay)) return 'paid_dlc';
+    if (looksLikeFreeUpdateKey(key) || looksLikeFreeUpdateText(hay)) return 'free_update';
+    return 'main';
+}
+function rawCollectibleGroup(cKey) {
+    const cols = (typeof appState !== 'undefined' && appState.gameData && appState.gameData.collectibles) || {};
+    return (cols && typeof cols === 'object' && cols[cKey]) || {};
+}
+function rawCollectibleItem(cKey, id, fallback) {
+    const grp = rawCollectibleGroup(cKey);
+    const items = grp && grp.items ? (Array.isArray(grp.items) ? grp.items : Object.values(grp.items)) : [];
+    return items.find(it => it && String(it.id) === String(id)) || fallback || {};
+}
+function classifyCollectibleTier(cKey, id, hydrated) {
+    return classifyContentTier(rawCollectibleItem(cKey, id, hydrated), rawCollectibleGroup(cKey), cKey);
+}
+function classifyTrophyTier(trophy) {
+    const t = trophy && typeof trophy === 'object' ? trophy : {};
+    return classifyContentTier(t, t, t.id || t.trophyId || '');
+}
+function classifyGuideTier(guide) {
+    const g = guide && typeof guide === 'object' ? guide : {};
+    return classifyContentTier(g, g, g.id || '');
+}
+function gameContentTiers(data) {
+    const found = new Set();
+    const add = (tier) => { if (tier) found.add(tier); };
+    const cols = data && data.collectibles;
+    if (cols && typeof cols === 'object') {
+        Object.entries(cols).forEach(([cKey, grp]) => {
+            if (!grp || typeof grp !== 'object') return;
+            const items = grp.items ? (Array.isArray(grp.items) ? grp.items : Object.values(grp.items)) : [];
+            if (!items.length) add(classifyContentTier({}, grp, cKey));
+            items.forEach(it => { if (it) add(classifyContentTier(it, grp, cKey)); });
+        });
+    }
+    toArr(data && data.trophies).forEach(t => add(classifyTrophyTier(t)));
+    toArr(data && data.walkthrough_missions).forEach(m => add(classifyContentTier(m, m, m && (m.id || m.mission_name || m.title))));
+    if (data && data.missions && typeof data.missions === 'object') {
+        Object.entries(data.missions).forEach(([mKey, m]) => add(classifyContentTier(m, m, mKey)));
+    }
+    toArr(data && data.guides).forEach(g => add(classifyGuideTier(g)));
+    if (!found.size) found.add('main');
+    return found;
+}
+function contentTierLegendHtml(data) {
+    const tiers = gameContentTiers(data);
+    if (tiers.size < 2) return '';
+    const order = ['main', 'free_update', 'paid_dlc', 'store'];
+    const items = order.filter(t => tiers.has(t)).map(t =>
+        `<span class="ctl-item tier-${t}"><i aria-hidden="true"></i>${CONTENT_TIER_META[t].label}</span>`
+    ).join('');
+    return `<div class="content-tier-legend" role="note" aria-label="Content color legend"><span class="ctl-kicker">Colors</span>${items}</div>`;
+}
+function applySectionTierAccents(root) {
+    if (!root) return;
+    root.querySelectorAll('.category-section').forEach(sec => {
+        const ownCards = [...sec.querySelectorAll('.game-item-card')].filter(c => c.closest('.category-section') === sec);
+        if (!ownCards.length) return;
+        const tiers = new Set(ownCards.map(c => c.getAttribute('data-content-tier') || 'main'));
+        sec.classList.remove('content-tier-free_update', 'content-tier-paid_dlc', 'content-tier-store');
+        if (tiers.size === 1) {
+            const tier = [...tiers][0];
+            if (tier && tier !== 'main') sec.classList.add(`content-tier-${tier}`);
+        }
+    });
+}
+function finishContentTierUi(root, data) {
+    applySectionTierAccents(root);
+    if (!root || root.querySelector('.content-tier-legend')) return;
+    const html = contentTierLegendHtml(data);
+    if (!html) return;
+    const search = root.querySelector('.uni-search-wrap');
+    if (search) search.insertAdjacentHTML('afterend', html);
+    else root.insertAdjacentHTML('afterbegin', html);
+}
+// End content tier classification
+
 function buildItemCard(o) {
     const coordBits = (o.lat != null && o.long != null) ? `${o.lat} ${o.long}` : '';
-    const search = [o.code, o.code ? String(o.code).replace(/-/g, '') : '', o.title, o.sub, o.body, o.badge, o.ctx, o.type, coordBits].filter(Boolean).join(' ').toLowerCase();
+    const tier = o.contentTier
+        || (o.type === 'collectible' && o.group ? classifyCollectibleTier(o.group, o.id, { id: o.id, name: o.title, region: o.badge, tags: o.ctx }) : '')
+        || (o.type === 'trophy' ? classifyTrophyTier({ id: o.id, name: o.title, description: o.body || o.sub }) : '')
+        || 'main';
+    const tierMeta = CONTENT_TIER_META[tier] || CONTENT_TIER_META.main;
+    const search = [o.code, o.code ? String(o.code).replace(/-/g, '') : '', o.title, o.sub, o.body, o.badge, o.ctx, o.type, coordBits, tierMeta.label, tierMeta.pill].filter(Boolean).join(' ').toLowerCase();
     const img = o.img ? toSecureUrl(o.img) : '';
     const groupAttr = (o.group ? ` data-group="${escapeHtml(o.group)}"` : '') + (o.bonusFor ? ` data-bonus-for="${escapeHtml(o.bonusFor)}"` : '');
     const coordAttr = (o.lat != null && o.long != null && Number.isFinite(Number(o.lat)) && Number.isFinite(Number(o.long)))
@@ -2712,12 +2900,12 @@ function buildItemCard(o) {
         ? `<button type="button" class="bonus-star-btn" data-bonus-id="${escapeHtml(o.id)}" data-bonus-group="${escapeHtml(o.group || '')}" title="${escapeHtml(o.bonus.name || 'Bonus Medal')}: ${escapeHtml(o.bonus.desc || '')}" onclick="appState.toggleBonus('${escapeHtml(o.id)}', '${escapeHtml(o.group || '')}')">★</button>`
         : '';
     return `
-    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
+    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}${tier !== 'main' ? ` content-tier-${tier}` : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}" data-content-tier="${escapeHtml(tier)}"${groupAttr}${coordAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div class="${hasMore ? 'card-more-toggle' : ''}" style="display:flex; gap:10px; align-items:center; min-width:0; flex:1 1 auto; ${hasMore ? 'cursor:pointer;' : ''}"${hasMore ? ` onclick="this.closest('.game-item-card').classList.toggle('more-open')"` : ''}>
                 ${img ? `<img src="${img}" alt="" loading="lazy" style="${o.wideImg ? 'width:96px; height:40px; object-fit:contain; background:#0f172a;' : 'width:40px; height:40px; object-fit:cover;'} border-radius:6px; flex:0 0 auto;" onerror="this.style.display='none'">` : ''}
                 <div style="min-width:0;">
-                    <span class="trophy-rank ${o.badgeClass || 'rank-bronze'}">${escapeHtml(o.badge || '')}</span>${o.code ? ` <span class="item-code" title="Type this code in search to jump to it">${escapeHtml(o.code)}</span>` : ''}
+                    <span class="trophy-rank ${o.badgeClass || 'rank-bronze'}">${escapeHtml(o.badge || '')}</span>${o.code ? ` <span class="item-code" title="Type this code in search to jump to it">${escapeHtml(o.code)}</span>` : ''}${tierMeta.pill ? ` <span class="content-tier-pill tier-${tier}">${tierMeta.pill}</span>` : ''}
                     <h3 style="color:#fff; font-size:0.95rem; margin-top:4px;">${escapeHtml(o.title || '')}${hasMore ? ' <span class="card-chevron">▾</span>' : ''}<span class="coord-near" hidden></span></h3>
                     ${o.sub ? `<div class="card-sub" style="font-size:0.75rem; color:#94a3b8;">${escapeHtml(o.sub)}</div>` : ''}
                 </div>
@@ -2903,7 +3091,8 @@ function trophyCardFor(tKey, ctx) {
         id: tKey, type: 'trophy', badge: tType, badgeClass,
         title: t.name, sub: bestM ? `Best done in Mission ${bestM.number}: ${bestM.title}` : '',
         body: [t.description, raw.tip ? `Tip: ${raw.tip}` : ''].filter(Boolean).join(' '), img: t.icon, ctx: `trophy ${ctx || ''}`,
-        link: raw.video_url, linkLabel: raw.video_url ? 'Watch guide' : ''
+        link: raw.video_url, linkLabel: raw.video_url ? 'Watch guide' : '',
+        contentTier: classifyTrophyTier({ ...raw, ...t, name: t.name, description: t.description || raw.description })
     });
 }
 
@@ -2927,7 +3116,8 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
         id: mKey, type: 'mission', badge: m.region || 'Campaign', badgeClass: 'rank-gold',
         title: m.title || mLabel, sub: [`Mission ${m.number}`, m.date].filter(Boolean).join(' · '),
         body: m.walkthrough || '', img: m.image_url, ctx,
-        link: m.guide_video && m.guide_video.url, linkLabel: m.guide_video ? `Full guide video (${m.guide_video.creator || 'YouTube'})` : ''
+        link: m.guide_video && m.guide_video.url, linkLabel: m.guide_video ? `Full guide video (${m.guide_video.creator || 'YouTube'})` : '',
+        contentTier: classifyContentTier(m, m, mKey)
     })]);
 
     const colCards = [];
@@ -2945,7 +3135,8 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
                 title: it.name, sub: [vidAt(it) ? `🎬 Guide video ${vidAt(it)}` : '', it.location].filter(Boolean).join(' · '),
                 body: [it.headline, it.author ? `— ${it.author}` : '', it.summary, it.unlocks ? `Unlocks: ${it.unlocks}` : ''].filter(Boolean).join(' '),
                 img: it.image_url, ctx, locImg: it.location_image_url,
-                link: it.video_url, linkLabel: vidAt(it) ? `Watch at ${vidAt(it)}` : 'Watch guide'
+                link: it.video_url, linkLabel: vidAt(it) ? `Watch at ${vidAt(it)}` : 'Watch guide',
+                contentTier: classifyContentTier(it, m, `${mKey}__${cat}`)
             }));
             groupCards.push(colCards[colCards.length - 1]);
         });
@@ -4104,15 +4295,19 @@ function guidesHtml(data) {
     const guides = toArr(data && data.guides).filter(g => g && g.title);
     if (!guides.length) return '';
     const sec = (s) => { const tag = s.ordered ? 'ol' : 'ul'; return `<div style="break-inside:avoid;margin-bottom:10px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><${tag} style="margin:0;padding-left:20px;color:#cbd5e1;font-size:0.88rem;line-height:1.5">${toArr(s.points).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</${tag}></div>`; };
-    return guides.map(g => `
-    <section class="category-section section-collapsed" id="guide-${escapeHtml(g.id || '')}">
+    return guides.map(g => {
+        const tier = classifyGuideTier(g);
+        const tierClass = tier !== 'main' ? ` content-tier-${tier}` : '';
+        return `
+    <section class="category-section section-collapsed${tierClass}" id="guide-${escapeHtml(g.id || '')}">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}</h2><span>▾</span></div>
         <div class="section-content">
             ${g.summary ? `<p style="color:#cbd5e1;font-size:0.9rem;margin:0 0 10px">${escapeHtml(g.summary)}</p>` : ''}
             <div style="columns:2 320px;column-gap:24px">${toArr(g.sections).map(sec).join('')}</div>
             ${sourcesLineHtml(g.sources)}
         </div>
-    </section>`).join('');
+    </section>`;
+    }).join('');
 }
 
 function profilePanelHtml(data) {
@@ -4252,6 +4447,7 @@ async function renderPsnTrophyList(data) {
         c.progressRate = t.progressRate != null ? parseFloat(t.progressRate) : null;
     });
     box.innerHTML = gridOf(list.map(t => trophyCardFor(`trophy_${appState.gameId}_${t.trophyId}`, 'psn trophy')).filter(Boolean));
+    applySectionTierAccents(document.getElementById('section-container'));
     appState.applyStateToUI();
 }
 
@@ -4418,6 +4614,7 @@ function renderUniversalCompanion(data) {
     if (!isMissionSchema(data) && Array.isArray(data.species)) {
         container.innerHTML = renderHuntingSchema(data);
         const wf = document.getElementById('watchForm'); if (wf) fillWatchDefaults(wf);
+        finishContentTierUi(container, data);
         renderPsnTrophyList(data);
         appState.applyStateToUI();
         setupUniversalSearch();
@@ -4426,6 +4623,7 @@ function renderUniversalCompanion(data) {
 
     if (isMissionSchema(data)) {
         container.innerHTML = renderMissionSchema(data);
+        finishContentTierUi(container, data);
         appState.applyStateToUI();
         setupUniversalSearch();
         return;
@@ -4506,7 +4704,8 @@ function renderUniversalCompanion(data) {
                                 sub: [it.category, levelsText, it.unlock_requirement || ''].filter(Boolean).join(' · '),
                                 body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
                                 levelGoal: it.levels > 1 ? it.levels : 0, tierGroups: it.tier_groups || null,
-                                price: grp.wallet_label && it.cost != null ? it.cost : 0
+                                price: grp.wallet_label && it.cost != null ? it.cost : 0,
+                                contentTier: classifyCollectibleTier(cKey, id, it)
                             });
                         }).join('')}
                     </div>
@@ -4524,18 +4723,21 @@ function renderUniversalCompanion(data) {
             </div>
             <div class="section-content">
                 <div class="trophy-grid">
-                    ${rawMissions.map(m => `
-                        <div class="trophy-card game-item-card" data-id="${m.id}" data-type="mission">
+                    ${rawMissions.map(m => {
+                        const tier = classifyContentTier(m, m, m.id);
+                        const pill = (CONTENT_TIER_META[tier] && CONTENT_TIER_META[tier].pill) ? ` <span class="content-tier-pill tier-${tier}">${CONTENT_TIER_META[tier].pill}</span>` : '';
+                        return `
+                        <div class="trophy-card game-item-card${tier !== 'main' ? ` content-tier-${tier}` : ''}" data-id="${m.id}" data-type="mission" data-content-tier="${tier}">
                             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                                 <div>
-                                    <span class="trophy-rank rank-gold">${escapeHtml(m.region || 'Campaign')}</span>
+                                    <span class="trophy-rank rank-gold">${escapeHtml(m.region || 'Campaign')}</span>${pill}
                                     <h3 style="color:#fff; font-size:1rem; margin-top:4px;">${escapeHtml(m.mission_name || m.title)}</h3>
                                 </div>
                                 <button type="button" class="check-btn" onclick="appState.toggleItem('${m.id}', 'mission')" aria-label="Toggle Mission"></button>
                             </div>
                             <p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(m.guide || '')}</p>
-                        </div>
-                    `).join('')}
+                        </div>`;
+                    }).join('')}
                 </div>
             </div>
         </section>`;
@@ -4573,7 +4775,8 @@ function renderUniversalCompanion(data) {
         body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
         levelGoal: it.levels > 1 ? it.levels : 0, bonus: it.bonus || null,
         rankCosts: !!(it.rank_costs && it.rank_costs.length),
-        tierGroups: it.tier_groups || null
+        tierGroups: it.tier_groups || null,
+        contentTier: classifyCollectibleTier(cKey, id, it)
     }));
     if (data.group_collectibles_by_region) {
         // One folder per map/region, with a sub-folder per type (Outposts, Lookout Points, ...).
@@ -4639,6 +4842,7 @@ function renderUniversalCompanion(data) {
         </div>`;
     container.innerHTML = searchBar + worldMapHtml(data) + pinnedHtml + html;
     setupWorldMap(data);
+    finishContentTierUi(container, data);
     appState.applyStateToUI();
     setupUniversalSearch();
 }
