@@ -1709,7 +1709,7 @@ window.appState.syncFriendsProgress = async function() {
             const psnEarned = [], trophyProg = {};
             let psnRank = null;
             const friendPlat = save ? save.platform : (viewPlat || '');   // keep each friend's platforms apart too
-            if (psnTag && ACTIVE_COMM_ID && friendPlat === 'ps') {
+            if (psnTag && ACTIVE_COMM_ID && (viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps'))) {
                 try {
                     const live = await readPsnProgress(psnTag, ACTIVE_COMM_ID);
                     const entries = Array.isArray(live) ? [...live.entries()] : Object.entries(live || {});
@@ -1727,10 +1727,20 @@ window.appState.syncFriendsProgress = async function() {
             const nowWho = { code, psn: psnTag, xbox: profile.xbox_gamertag || fObj.xbox_gamertag, steam: profile.steam_id, nowPlaying: profile.now_playing };
             const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
             var sid = String(profile.steam_id || '').trim();
-            try { if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; } } catch (e) {}
+            try {
+                if (sid && !/^7656119\d{10}$/.test(sid)) {
+                    const vanity = sid.toLowerCase().replace(/[.$#\[\]\/]/g, '_');
+                    let vn = (await rtdb.ref(`/platforms/steam_vanity/${vanity}`).once('value')).val();
+                    if (typeof vn !== 'string' && /\s/.test(sid)) vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.replace(/\s+/g, '').toLowerCase()}`).once('value')).val();
+                    sid = typeof vn === 'string' ? vn : '';
+                }
+            } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
+            // Use the platform currently on screen, not the friend's Game Companion save platform: a friend who
+            // plays this game on Steam still has Steam progress even if their last tracker save was PlayStation.
             const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
-            if (appid && friendPlat === 'steam' && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
+            const steamView = viewPlat === 'steam' || viewPlat === 'pc';
+            if (appid && steamView && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
                 try {
                     const [u, nm] = await Promise.all([rtdb.ref(`/platforms/steam_users/${sid}/ach/${appid}/u`).once('value'), rtdb.ref(`/platforms/steam_games/${appid}/ach`).once('value')]);
                     const names = nm.val() || {}, got = new Set(toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).map(a => xnorm((names[a] && names[a].n) || a)));

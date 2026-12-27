@@ -1,6 +1,7 @@
 # File: .github/workflows/steam.yml
 # Steam sync -> Kevin's Firebase RTDB (entertainment-71888) /steam_users and /steam_vanity.
-# Needs the STEAM_API_KEY repository secret. The key never goes in the code.
+# Uses STEAM_API_KEY when that repository secret is set. If it is empty, the sync
+# falls back to any steam_api_key already saved in Firebase /user_secrets.
 name: Steam Sync
 
 on:
