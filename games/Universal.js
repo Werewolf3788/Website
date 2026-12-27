@@ -443,6 +443,8 @@ window.appState = {
                             tags: cItem.tags || '',
                             // Short code (e.g. AC-ITA-05) shown on the card and searchable.
                             code: cItem.code || '',
+                            // Older save keys for this same pickup (e.g. Gunsmith Scopes part_scope_*).
+                            legacy_ids: Array.isArray(cItem.legacy_ids) ? cItem.legacy_ids.filter(id => typeof id === 'string' && id) : [],
                             // A location card that is the same thing as a skill's ★ bonus medal: { group, id }.
                             bonus_for: cItem.bonus_for || null,
                             levels: cItem.levels != null ? cItem.levels : null,
@@ -661,7 +663,7 @@ window.appState = {
             trophies_percent: this.trophies_percent,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
             ranks: this.ranks,
-            collectibles: this.collectibles,
+            collectibles: collectiblesForSave(this),
             stashes: this.stashes,
             roster: this.roster,
             missions: this.missions,
@@ -779,9 +781,74 @@ window.appState = {
             try { localStorage.setItem(myLoadoutStorageKey(), JSON.stringify(this.wildlandsLoadout)); } catch (e) {}
         }
 
+        applyLegacyCollectibleProgress(this, payload);
         this.applyStateToUI();
     }
 };
+
+// Older Wildlands Gunsmith part ids still sitting on a save count for the matching Accessory Case.
+function collectibleLegacyIds(it) {
+    return Array.isArray(it && it.legacy_ids) ? it.legacy_ids.filter(id => typeof id === 'string' && id) : [];
+}
+function savedCollectibleCollected(groups, id) {
+    if (!groups || typeof groups !== 'object' || !id) return false;
+    for (const g of Object.values(groups)) {
+        const items = g && g.items;
+        if (!items || typeof items !== 'object') continue;
+        const saved = Array.isArray(items) ? items.find(x => x && x.id === id) : items[id];
+        if (saved === true || (saved && saved.collected)) return true;
+    }
+    return false;
+}
+function applyLegacyCollectibleProgress(st, payload) {
+    const saved = payload && payload.collectibles;
+    if (!st || !saved) return false;
+    let changed = false;
+    Object.values(st.collectibles || {}).forEach(group => {
+        Object.values((group && group.items) || {}).forEach(it => {
+            if (!it || it.collected) return;
+            if (collectibleLegacyIds(it).some(id => savedCollectibleCollected(saved, id))) {
+                it.collected = true;
+                changed = true;
+            }
+        });
+    });
+    st._legacyMigrated = changed;
+    return changed;
+}
+function collectiblesForSave(st) {
+    const src = (st && st.collectibles) || {};
+    const out = {};
+    Object.keys(src).forEach(gk => {
+        const g = src[gk] || {};
+        const items = {};
+        Object.keys(g.items || {}).forEach(id => { items[id] = Object.assign({}, g.items[id]); });
+        out[gk] = Object.assign({}, g, { items });
+    });
+    Object.values(src).forEach(group => {
+        Object.values((group && group.items) || {}).forEach(it => {
+            const legs = collectibleLegacyIds(it);
+            if (!legs.length) return;
+            legs.forEach(lid => {
+                let found = false;
+                Object.values(out).forEach(og => {
+                    if (og.items && og.items[lid]) {
+                        og.items[lid] = Object.assign({}, og.items[lid], { collected: false });
+                        found = true;
+                    }
+                });
+                // Keep leftover Gunsmith keys from sticking the Accessory Case checked after an uncheck,
+                // and from counting twice while the primary id is saved.
+                if (!found) {
+                    if (!out.gunsmith_scopes) out.gunsmith_scopes = { items: {} };
+                    if (!out.gunsmith_scopes.items) out.gunsmith_scopes.items = {};
+                    out.gunsmith_scopes.items[lid] = Object.assign({}, out.gunsmith_scopes.items[lid], { collected: false });
+                }
+            });
+        });
+    });
+    return out;
+}
 
 // Section 4: Authoritative Storage Gate
 window.appState.saveKey = function() { return [this.getUserKey(), normalizePlatformKey(this.platform) || this.platform, this.getCanonicalGameName()].join('|'); };
@@ -940,6 +1007,7 @@ window.appState.loadProgress = async function() {
                 const guest = JSON.parse(raw);
                 if (!guest.platform || normalizePlatformKey(guest.platform) === this.platform) this.applyPayload(guest);
                 else this.applyStateToUI();
+                if (this._legacyMigrated) this.saveProgress();
                 this.updateStatus(`[Guest Mode] Restored local progress [${this.platform.toUpperCase()}].`);
                 return;
             }
@@ -982,7 +1050,7 @@ window.appState.loadProgress = async function() {
             }
             const mergedGuest = mergeGuestProgressIntoState(this, cloudEmpty);
             this._loadedKey = wantKey;
-            if (mergedGuest) this.saveProgress();
+            if (mergedGuest || this._legacyMigrated) this.saveProgress();
             startLiveSave(this, docRef, wantKey);
             if (this.platform === 'ps') psnReady.then(() => { if (wantKey === this.saveKey()) startLivePsn(this); });
         } catch (err) {
@@ -2011,7 +2079,7 @@ window.appState.showFriendAllGames = async function(code, btn) {
         const d = save && save.data;
         const title = (g && (g.game || g.title)) || gKey;
         if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save</span></div>`;
-        let col = 0; Object.values(d.collectibles || {}).forEach(gr => Object.values((gr && gr.items) || {}).forEach(it => { if (it && it.collected) col++; }));
+        let col = 0; Object.entries(d.collectibles || {}).forEach(([gk, gr]) => { if (gk === 'gunsmith_scopes') return; Object.values((gr && gr.items) || {}).forEach(it => { if (it && it.collected) col++; }); });
         const missions = Object.values(d.missions || {}).filter(m => m && m.completed).length;
         const ribbons = Object.values(d.ribbons || {}).reduce((a, r) => a + (Number(r && r.count) || 0), 0);
         const parts = Array.isArray(d.harvestLog)
@@ -5886,6 +5954,7 @@ function mergeGuestProgressIntoState(st, cloudWasEmpty) {
                 if (it.bonusEarned && !cur.bonusEarned) { cur.bonusEarned = true; changed = true; }
             });
         });
+        if (applyLegacyCollectibleProgress(st, guest)) changed = true;
         Object.entries(guest.missions || {}).forEach(([id, m]) => {
             if (m && m.completed && st.missions[id] && !st.missions[id].completed) { st.missions[id].completed = true; changed = true; }
         });

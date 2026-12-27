@@ -83,4 +83,14 @@ assert.strictEqual(syncOnly.done, 12);
 assert.strictEqual(syncOnly.total, 40);
 assert.strictEqual(syncOnly.complete, false);
 
+// Leftover Wildlands Gunsmith Scopes must not inflate totals after the merge into Accessory Cases.
+const mergedScopes = WWTrack.progress({
+  collectibles: {
+    accessory_cases: { items: { ac_ocoro_02: { collected: true } } },
+    gunsmith_scopes: { total: 16, items: { part_scope_compm4: { collected: true } } }
+  }
+});
+assert.strictEqual(mergedScopes.collectibles.done, 1, 'legacy Gunsmith tick is not double-counted');
+assert.strictEqual(mergedScopes.collectibles.total, 1, 'removed Gunsmith group is not in the denominator');
+
 console.log('track-progress.test.js ok');

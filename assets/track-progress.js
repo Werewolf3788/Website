@@ -39,6 +39,7 @@
     var total = 0, done = 0;
     if (!groups || typeof groups !== 'object') return { total: 0, done: 0 };
     Object.keys(groups).forEach(function (gk) {
+      if (gk === 'gunsmith_scopes') return; // merged into Wildlands Accessory Cases
       var g = groups[gk];
       if (!g || typeof g !== 'object') return;
       var items = g.items && typeof g.items === 'object' ? g.items : null;

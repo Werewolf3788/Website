@@ -65,4 +65,11 @@ assert.ok(uni.includes('recommendedLoadoutsHtml'), 'recommended loadouts panel')
 assert.ok(uni.includes('pcSettingsHtml'), 'pc settings panel');
 assert.strictEqual(wildlands.collectibles.weapons_by_province.items[0].id, 'wc_barvechos_01');
 assert.strictEqual(wildlands.collectibles.accessory_cases.items[0].code, 'AC-BAR-01');
+assert.ok(!wildlands.collectibles.gunsmith_scopes, 'Gunsmith Scopes merged into Accessory Cases');
+const acScopes = wildlands.collectibles.accessory_cases.items.filter((it) => it.category === 'Scope');
+assert.strictEqual(acScopes.length, 16, 'all 16 Accessory Case scopes remain');
+assert.ok(acScopes.every((it) => Array.isArray(it.legacy_ids) && it.legacy_ids.length === 1 && /^part_scope_/.test(it.legacy_ids[0])), 'each scope keeps its old Gunsmith id');
+assert.ok(uni.includes('legacy_ids'), 'tracker hydrates legacy_ids');
+assert.ok(uni.includes('applyLegacyCollectibleProgress'), 'old Gunsmith ticks still mark the Accessory Case');
+assert.ok(uni.includes('collectiblesForSave'), 'unchecking clears leftover legacy ids');
 console.log('tracker-ux.test.js ok');

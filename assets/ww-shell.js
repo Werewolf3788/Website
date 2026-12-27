@@ -374,7 +374,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         }
         if (!window.WWTrack) {
             const t = document.createElement('script');
-            t.src = rootUrl('assets/track-progress.js?v=20261227a');
+            t.src = rootUrl('assets/track-progress.js?v=20261227c');
             t.defer = true;
             document.head.appendChild(t);
         }
