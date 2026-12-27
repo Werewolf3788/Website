@@ -2686,7 +2686,7 @@ const WM_MAP_ICONS = {
     weapons_by_province: 'weapon-case.png',
     skill_points: 'skill-point.png',
     kingslayer_files: 'kingslayer-file.png',
-    major_intel: 'intel.png',
+    major_intel: 'major-intel.png',
     intel: 'intel.png'
 };
 function wmMapIconFile(group, label) {
@@ -2698,6 +2698,7 @@ function wmMapIconFile(group, label) {
     if (/weapon/.test(s) && !/skill/.test(s)) return 'weapon-case.png';
     if (/skill[_\s-]*point/.test(s)) return 'skill-point.png';
     if (/kingslayer/.test(s)) return 'kingslayer-file.png';
+    if (/major[_\s-]*intel/.test(s)) return 'major-intel.png';
     if (/intel/.test(s)) return 'intel.png';
     return '';
 }
