@@ -139,7 +139,7 @@ function psnFromSync(onlineId, card, allGames, trophyLists) {
     const profile = {
         name: card.onlineId || onlineId, avatar: card.avatar || null, online: !!card.online, currentGame: card.online ? (card.currentGame || null) : null,
         stats: { level: card.level || 0, trophies: ts.total || 0, platinum: ts.platinum || 0, gold: ts.gold || 0, silver: ts.silver || 0, bronze: ts.bronze || 0, games: card.gamesPlayed || games.length },
-        recent: (card.mostRecentTrophies || []).slice(0, 10).map((t) => ({ n: t.name || "", i: t.icon || "", g: t.gameTitle || "", r: t.type || "", t: t.timestamp || null }))
+        recent: (card.mostRecentTrophies || []).slice(0, 12).map((t) => ({ n: t.name || "", i: t.icon || "", g: t.gameTitle || "", r: t.type || "", t: t.timestamp || null, d: t.detail || t.description || "", rare: t.earnedRate ?? t.trophyRare ?? null }))
     };
     return { profile, games };
 }

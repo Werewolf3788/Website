@@ -19,7 +19,9 @@
  *   settings make them public. Nothing secret is written.
  *   Keys   : each user's own key from /user_secrets/{emailKey}.steam_api_key
  *            (private, set on the Settings page) is used for that user first;
- *            the STEAM_API_KEY repo secret is the fallback. A key Steam rejects
+ *            the STEAM_API_KEY repo secret (or the owner's saved key) is the
+ *            fallback for every member who entered a Steam ID, so friends still
+ *            sync when they have not pasted their own key. A key Steam rejects
  *            sets /users/{emailKey}.steam_api_key_valid = false.
  *   Secrets: STEAM_API_KEY (optional if users saved their own), plus
  *            GCP_SA_KEY_WEBSITE (preferred) or FIREBASE_AUTH_SECRET to reach Kevin's DB.
@@ -28,6 +30,7 @@
 
 const KEVIN_RTDB_URL = "https://entertainment-71888-default-rtdb.firebaseio.com";
 const friendGames = require("./friend-games.js");   // also saves every player's games to Firestore under their friend code
+const { steamArt } = require("./steam-art.js");
 const API = "https://api.steampowered.com";
 let SITE_KEY = (process.env.STEAM_API_KEY || "").trim().toUpperCase();
 const KEY_RX = /^[0-9A-F]{32}$/;
@@ -144,12 +147,12 @@ async function toSteamId64(raw, vanityCache, key) {
 
 const STATES = ["offline", "online", "busy", "away", "snooze", "looking to trade", "looking to play"];
 
-/* Key policy: the site owner's key (SITE_KEY) serves the owner's CLOSE friends first; a member's own key is the backup
- * if the owner's key is rejected. Everyone else uses only their own key. */
+/* Key policy: a member's own key is used first. The site owner's key (SITE_KEY) is the fallback for every
+ * member who saved a Steam ID, so friends who never pasted a key still sync. Close friends still share it. */
 const OWNER_KEY = (process.env.OWNER_EMAIL_KEY || "raykevin71888_at_gmail_com").trim();
 let siteBad = false;
 async function withKey(acct, fn) {
-    const order = acct.close ? [["site", SITE_KEY], ["own", acct.key]] : [["own", acct.key]];
+    const order = acct.key ? [["own", acct.key], ["site", SITE_KEY]] : [["site", SITE_KEY]];
     for (const [kind, key] of order) {
         if (!key || (kind === "own" && acct.badKey) || (kind === "site" && siteBad)) continue;
         try { return await fn(key); }
@@ -187,16 +190,24 @@ async function saveToFriendCodes(id, accounts, users, p, library, ach, achTotals
         games.push({
             title: r.n, hours: (r.t || 0) / 60, lastPlayed: r.l ? r.l * 1000 : null,
             earned: a.total ? a.got : null, total: a.total || null, progress: a.total ? (a.got / a.total) * 100 : null,
-            art: `https://cdn.cloudflare.steamstatic.com/steam/apps/${r.appid}/library_600x900.jpg`,
+            art: await steamArt(r.appid),
             playing: !!p.gameid && String(p.gameid) === String(r.appid), list, extra: { appid: r.appid }
         });
     }
     if (p.gameid && !library[p.gameid]) games.unshift({ title: p.gameextrainfo || `App ${p.gameid}`, playing: true, extra: { appid: String(p.gameid) },
-        art: `https://cdn.cloudflare.steamstatic.com/steam/apps/${p.gameid}/library_600x900.jpg` });
+        art: await steamArt(p.gameid) });
+    const recentUnlocks = [];
+    for (const g of games) {
+        for (const t of g.list || []) {
+            if (t && t.e && t.t) recentUnlocks.push({ n: t.n || "Achievement", i: t.i || "", g: g.title, d: t.d || "", t: t.t, r: "" });
+        }
+    }
+    recentUnlocks.sort((a, b) => (b.t || 0) - (a.t || 0));
     const profile = {
         name: p.personaname || null, avatar: p.avatarfull || p.avatarmedium || null, id,
         online: !!p.personastate, state: STATES[p.personastate] || "offline", currentGame: p.gameextrainfo || null,
-        stats: { games: owned?.response?.game_count || rows.length, achievements: achTotals.got, perfect: achTotals.perfect }
+        stats: { games: owned?.response?.game_count || rows.length, achievements: achTotals.got, perfect: achTotals.perfect },
+        recent: recentUnlocks.slice(0, 12)
     };
     for (const code of codes) {
         const r = await friendGames.savePlatform(code, "steam", profile, games);
@@ -232,7 +243,7 @@ async function main() {
         if (!u || !u.steam_id) continue;
         const own = String((secrets[emailKey] || {}).steam_api_key || "").trim().toUpperCase();
         const acct = { emailKey, key: KEY_RX.test(own) ? own : null, badKey: false, close: closeKeys.has(emailKey) };
-        if (!acct.key && !(acct.close && SITE_KEY)) { console.warn(`[STEAM] ${emailKey}: no Steam API key to use (save your own in Settings; close friends use the owner's).`); continue; }
+        if (!acct.key && !SITE_KEY) { console.warn(`[STEAM] ${emailKey}: no Steam API key to use (save your own in Settings, or add the owner's key).`); continue; }
         try {
             acct.id = await withKey(acct, (k) => toSteamId64(u.steam_id, vanityCache, k));
             if (acct.id) accounts.push(acct);
@@ -248,7 +259,7 @@ async function main() {
     // 2. Profiles: batched with the site key when there is one, otherwise per user
     const profiles = {};
     const all = [...byId.keys()];
-    const batchIds = all.filter((id) => byId.get(id).close);
+    const batchIds = SITE_KEY ? all : [];
     if (SITE_KEY && batchIds.length) {
         for (let i = 0; i < batchIds.length; i += 100) {
             const j = await steam(SITE_KEY, "ISteamUser/GetPlayerSummaries/v2", { steamids: batchIds.slice(i, i + 100).join(",") }).catch(() => null);

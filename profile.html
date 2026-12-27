@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/ww-shell.css">
 <script src="assets/ww-social.js"></script>
+<script src="assets/now-playing.js?v=20261227a"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="assets/ww-shell.js"></script>
 <style>
@@ -97,6 +98,25 @@
   .sticky-save{position:sticky;bottom:0;padding-top:.75rem;background:linear-gradient(to top,var(--panel-solid) 70%,transparent)}
   [hidden]{display:none!important}
   .nowrap-trunc{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .troph-strip{display:flex;gap:.75rem;align-items:stretch;overflow-x:auto;padding:.35rem 0 .15rem;scrollbar-width:thin}
+  .troph-open{display:flex;gap:.85rem;min-width:min(100%,420px);flex:1 1 420px;background:rgba(127,127,127,.1);border:1px solid var(--line);border-radius:1rem;padding:.75rem;transition:opacity .25s ease,transform .25s ease}
+  .troph-open img.t-ico{width:72px;height:72px;border-radius:.7rem;object-fit:cover;flex:none;background:#1a1a22}
+  .troph-icons{display:flex;gap:.45rem;align-items:center;flex:none}
+  .troph-icons button{width:52px;height:52px;padding:0;border-radius:.65rem;border:2px solid transparent;background:#1a1a22;overflow:hidden;cursor:pointer;flex:none}
+  .troph-icons button.sel{border-color:var(--accent)}
+  .troph-icons img{width:100%;height:100%;object-fit:cover;display:block}
+  .troph-nav{display:flex;gap:.4rem;margin-top:.55rem}
+  .cotw-ranks{display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem;margin:.45rem 0 .7rem}
+  .cotw-ranks div{text-align:center;padding:.45rem .2rem;border-radius:.7rem;background:rgba(127,127,127,.12);font-weight:800}
+  .cotw-ranks .k{display:block;font-size:.62rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mute)}
+  .cotw-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.45rem;align-items:end}
+  .cotw-form select,.cotw-form input[type=file]{width:100%;min-height:44px;background:rgba(127,127,127,.14);border:1px solid var(--line);border-radius:.7rem;padding:.45rem .6rem}
+  .cotw-go{display:flex;gap:.6rem;align-items:center;margin-top:.45rem;flex-wrap:wrap}
+  .cotw-go img{width:72px;height:72px;object-fit:cover;border-radius:.6rem}
+  @media(max-width:640px){
+    .troph-open{min-width:100%;flex-basis:100%}
+    .cotw-ranks{grid-template-columns:repeat(3,1fr)}
+  }
 </style>
 </head>
 <body class="">
@@ -168,7 +188,7 @@ const levelOf = (sec) => SCOPE_FIELD[sec]
   : ((S.profile.privacy || {})[sec] || (sec === 'trophies' ? (S.U.tracking_scope || 'friends') : 'friends'));   // trophies follow "Game & trophy tracking" in Settings unless set on the profile
 const canSee = (sec) => viewRank() >= (LV_RANK[levelOf(sec)] ?? 3);
 const platId = (p) => String(S.U[{ psn:'psn_username', xbox:'xbox_gamertag', steam:'steam_id' }[p]] || '').trim();
-const visiblePlats = () => Object.keys(PLATS).filter(p => platId(p) && canSee(p) && S.plat[p]);
+const visiblePlats = () => orderPlats(Object.keys(PLATS).filter(p => platId(p) && canSee(p) && S.plat[p]));
 const displayName = () => S.profile.displayName || S.U.username || S.U.display_name || 'Player';
 const avatarOf = () => S.U.avatar_url || '';
 const safeLinks = () => (Array.isArray(S.U.links) ? S.U.links : []).map(u => String(u).trim()).filter(u => /^https?:\/\//i.test(u)).slice(0, 5);   // http(s) only: no javascript: links
@@ -409,16 +429,33 @@ function fromSummary(p, v, code) {
   const games = Object.entries(v.games || {}).map(([id, g]) => ({
     platform:p, id, code, title:g.t || id, poster:secure(g.art || ''), progress: g.p == null ? 0 : num(g.p),
     earned: g.e == null ? undefined : g.e, total: g.n == null ? undefined : g.n,
-    hours: g.h ? g.h + ' hrs' : '', lastPlayed: g.l || '', playing: !!g.now, achievements:[] }))
+    hours: g.h ? g.h + ' hrs' : '', lastPlayed: g.l || '', playing: !!g.now, achievements:[],
+    appid: (String(g.art || '').match(/\/apps\/(\d+)\//) || [])[1] || '' }))
     .sort((a, b) => (b.playing - a.playing) || (num(b.lastPlayed) - num(a.lastPlayed)) || (parseFloat(b.hours) || 0) - (parseFloat(a.hours) || 0));
   const base = { platform:p, name:pr.name || platId(p), avatar:secure(pr.avatar || ''), online:!!pr.online, currentGame:pr.currentGame || '', activity:'', games, recent:[] };
   if (p === 'psn') return { ...base,
     stats:[['Level', st.level || '--'], ['Trophies', num(st.trophies).toLocaleString()], ['Games', st.games || games.length]],
     breakdown:{ platinum:num(st.platinum), gold:num(st.gold), silver:num(st.silver), bronze:num(st.bronze) },
-    recent: arr(pr.recent).map(t => ({ name:t.n, icon:t.i, gameTitle:t.g, timestamp:t.t })) };
-  if (p === 'xbox') return { ...base,
+    recent: arr(pr.recent).map(t => ({ name:t.n, icon:t.i, gameTitle:t.g, timestamp:t.t, desc:t.d || '', rank:t.r || '', rare:t.rare, platform:'psn' })) };
+  const recent = arr(pr.recent).map(t => ({ name:t.n, icon:t.i, gameTitle:t.g, timestamp:t.t, desc:t.d || '', rank:t.r || '', rare:t.rare, platform:p }));
+  if (p === 'xbox') return { ...base, recent,
     stats:[['Gamerscore', num(st.gamerscore).toLocaleString()], ['Recent games', games.length], ['Achievements', num(st.achievements).toLocaleString()]] };
-  return { ...base, stats:[['Games', st.games || games.length], ['Achievements', num(st.achievements).toLocaleString()], ['Perfect games', num(st.perfect)]] };
+  return { ...base, recent, stats:[['Games', st.games || games.length], ['Achievements', num(st.achievements).toLocaleString()], ['Perfect games', num(st.perfect)]] };
+}
+
+function platformGameFor(gameId, platName) {
+  const plats = Object.values(S.plat || {});
+  const want = normTitle(gameId);
+  for (const d of plats) {
+    if (platName && d.platform && PLATS[d.platform] && PLATS[d.platform].name !== platName && !(platName === 'PC' && d.platform === 'steam')) continue;
+    const hit = (d.games || []).find(g => g.id === gameId || normTitle(g.title) === want || normTitle(g.id) === want);
+    if (hit) return hit;
+  }
+  for (const d of plats) {
+    const hit = (d.games || []).find(g => g.id === gameId || normTitle(g.title) === want || normTitle(g.id) === want);
+    if (hit) return hit;
+  }
+  return null;
 }
 
 /* Game Companion saves (Firestore user/{key}/platform/{p}/game/{name}) */
@@ -485,8 +522,19 @@ async function readTracking(fs, ids) {
       const total = sets.reduce((n, a) => n + a.length, 0);
       const done = sets.reduce((n, a) => n + a.filter(x => x && (x.earned || x.completed)).length, 0)
                  + Object.values(d.collectibles || {}).reduce((n, c) => n + Object.values((c && c.items) || {}).filter(i => i && i.collected).length, 0);
-      out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : doc.id, platform:({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p], status: total && done >= total ? 'Completed' : (done ? 'In progress' : 'Started'),
-        progress: total ? Math.round(Math.min(done, total) / total * 100) : null, poster:'', note: total ? `${Math.min(done, total)}/${total} tracked` : '', updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
+      const platName = ({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p];
+      const platGame = platformGameFor(doc.id, platName);
+      const trophyPct = platGame && platGame.progress != null ? num(platGame.progress) : (d.sync && d.sync.progress != null ? num(d.sync.progress) : null);
+      const earned = platGame && platGame.earned != null ? platGame.earned : (d.sync && d.sync.earned);
+      const totT = platGame && platGame.total != null ? platGame.total : (d.sync && d.sync.total);
+      const isCotw = /^(cotw|thehunter|huntercotw|thehuntercallofthewild)$/i.test(doc.id) || /call of the wild|hunter:?\s*cotw/i.test(doc.id);
+      out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : (isCotw ? 'theHunter: Call of the Wild' : doc.id),
+        id: doc.id, plat: p, platform: platName, status: trophyPct >= 100 ? 'Completed' : (trophyPct > 0 || done ? 'In progress' : 'Started'),
+        progress: trophyPct != null ? Math.round(trophyPct) : (total ? Math.round(Math.min(done, total) / total * 100) : null),
+        poster: (platGame && platGame.poster) || '', note: totT != null && earned != null ? `${earned}/${totT} trophies` : (trophyPct != null ? `${Math.round(trophyPct)}% trophies` : (total ? `${Math.min(done, total)}/${total} tracked` : '')),
+        updated: d.updatedAt || 0, lastPlayed: (platGame && platGame.lastPlayed) || 0,
+        wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet),
+        cotw: isCotw ? (Array.isArray(d.harvestLog) ? d.harvestLog : Object.values(d.harvestLog || {})) : null });
     });
   }
   out.sort((a, b) => num(b.updated) - num(a.updated));
@@ -541,6 +589,7 @@ async function loadFriendProgress() {
       if (!ok) return { code, name, hidden:true, games:[], plays };
       return { code, name, plays, games:(await readTracking(fs, idsFor(code))).slice(0, 4) };
     }));
+    S.friendsProg = S.friendsProg.filter(f => f.hidden || (f.games && f.games.length));
     // friends who are playing right now go to the top
     S.friendsProg.sort((a, b) => (b.plays.length > 0) - (a.plays.length > 0));
     if (!S.friendsNowTimer) S.friendsNowTimer = setInterval(refreshFriendsNow, 60000);
@@ -558,20 +607,14 @@ async function friendNowPlaying(key, code, prof, fo) {
     if (key) { try { act = (await W.db.ref('accounts/profiles/' + key + '/privacy/activity').once('value')).val() || 'friends'; } catch (e) {} }
     if (act === 'private') return plays;
     if (act === 'close' && !(prof.friends && prof.friends[S.U.friend_code] && prof.friends[S.U.friend_code].close_friend === true)) return plays;
+    if (window.WWNowPlaying && window.WWNowPlaying.read) {
+      const rows = await window.WWNowPlaying.read(W.db, { code, psn: prof.psn_username || fo.psn_username, xbox: prof.xbox_gamertag || fo.xbox_gamertag, steam: prof.steam_id, nowPlaying: prof.now_playing });
+      rows.forEach(p => plays.push({ platform: p.platform, title: p.title, status: p.status || '' }));
+      return plays;
+    }
     let mob = null; try { mob = (await W.db.ref('mobilegames/rooms/presence/' + code).once('value')).val(); } catch (e) {}
     if (!(mob && mob.t && now - mob.t < 150000)) mob = prof.now_playing && prof.now_playing.t && now - prof.now_playing.t < 150000 ? prof.now_playing : null;
     if (mob && mob.title) plays.push({ platform:'Mobile games', title:mob.title, status:mob.status || '' });
-    const tag = String(prof.psn_username || fo.psn_username || '').trim();
-    if (tag) for (const t of [...new Set([tag, tag.toLowerCase()])]) {
-      try { const r = await fetch(`${STATS_DB}/psn/gamertags/${encodeURIComponent(t)}.json?t=${now}`); const ps = r.ok ? await r.json() : null;
-        if (ps) { if ((ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|standby)$/i.test(String(ps.currentGame))) plays.push({ platform:ps.displayPlatform || 'PlayStation', title:ps.currentGame, status:String(ps.gameStatus || ps.currentGameActivity || '').trim() }); break; } } catch (e) {}
-    }
-    const xt = String(prof.xbox_gamertag || fo.xbox_gamertag || '').trim();
-    if (xt) { try { const r = await fetch(`${STATS_DB}/xbox/gamertags/${encodeURIComponent(xt)}.json?t=${now}`); const xd = r.ok ? await r.json() : null;
-      if (xd && /online/i.test(xd.presenceState || '') && xd.presenceText && !/^(home|online)$/i.test(String(xd.presenceText).trim())) plays.push({ platform:'Xbox', title:String(xd.presenceText).trim(), status:'' }); } catch (e) {} }
-    let sid = String(prof.steam_id || '').trim();
-    if (sid && !/^7656119\d{10}$/.test(sid)) { try { const v = (await W.db.ref('platforms/steam_vanity/' + sid.toLowerCase().replace(/[.$#\[\]\/]/g, '_')).once('value')).val(); sid = typeof v === 'string' ? v : ''; } catch (e) { sid = ''; } }
-    if (sid) { try { const sp = (await W.db.ref('platforms/steam_users/' + sid + '/profile').once('value')).val(); if (sp && sp.currentGame) plays.push({ platform:'Steam', title:sp.currentGame, status:'' }); } catch (e) {} }
   } catch (e) { console.warn('[friend now playing]', code, e); }
   return plays;
 }
@@ -594,8 +637,10 @@ function friendsInner() {
   if (!S.friendsProg) return '';
   const head = `<div class="h2" style="margin:1rem 0 .5rem"><i class="fas fa-user-group"></i> Friends</div>`;
   if (!S.friendsProg.length) return head + '<div class="mute" style="font-size:.85rem">No friends added yet.</div>';
-  return head + S.friendsProg.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><a href="profile.html#${encodeURIComponent(f.code)}" onclick="setTimeout(()=>location.reload(),0)" style="color:inherit;text-decoration:none" title="Open ${esc(f.name)}'s profile">${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></a>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
-    (f.hidden ? '<div class="mute" style="font-size:.8rem">Keeps their tracking private.</div>' : f.games.length ? trackingRows(f.games) : '<div class="mute" style="font-size:.8rem">No tracked games yet.</div>') + '</div>').join('');
+  const shown = S.friendsProg.filter(f => f.hidden || (f.games && f.games.length));
+  if (!shown.length) return head + '<div class="mute" style="font-size:.85rem">No friends with tracked games yet.</div>';
+  return head + shown.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><a href="profile.html#${encodeURIComponent(f.code)}" onclick="setTimeout(()=>location.reload(),0)" style="color:inherit;text-decoration:none" title="Open ${esc(f.name)}'s profile">${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></a>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
+    (f.hidden ? '<div class="mute" style="font-size:.8rem">Keeps their tracking private.</div>' : trackingRows(f.games)) + '</div>').join('');
 }
 
 /* progress colour: 0% red -> yellow -> green -> blue -> diamond blue at 100%, blended smoothly in between */
@@ -618,14 +663,203 @@ function watchPresence() {
 }
 
 /* ---------- render ---------- */
+const WEEK_MS = 7 * 24 * 3600 * 1000;
+function playedRecently(g) {
+  const t = num(g.lastPlayed);
+  if (!t) return !!g.playing;
+  const ms = t < 1e12 ? t * 1000 : t;
+  return Date.now() - ms < WEEK_MS;
+}
 function status(g) {
   if (g.playing) return { t:'Playing now', c:'live' };
   if (g.progress >= 100) return { t:'Completed', c:'done' };
-  if (g.progress > 0) return { t:'In progress', c:'prog' };
+  if (g.progress > 0 && playedRecently(g)) return { t:'In progress', c:'prog' };
+  if (g.progress > 0) return { t:'Played', c:'' };
   return { t:'Started', c:'' };
+}
+function visibleGame(g) { return g && (g.playing || num(g.progress) >= 2); }
+function platActivity(p) {
+  const d = S.plat[p] || {}, games = d.games || [];
+  const hours = games.reduce((n, g) => n + (parseFloat(g.hours) || 0), 0);
+  const trophies = games.reduce((n, g) => n + num(g.earned), 0);
+  const recentT = Math.max(0, ...(d.recent || []).map(t => num(t.timestamp) || Date.parse(t.timestamp) || 0));
+  const recentP = Math.max(0, ...games.map(g => num(g.lastPlayed)));
+  return { playing: games.some(g => g.playing) || !!d.currentGame ? 1 : 0, hours, trophies, recent: Math.max(recentT, recentP), games: games.length };
+}
+function orderPlats(list) {
+  return list.slice().sort((a, b) => {
+    const A = platActivity(a), B = platActivity(b);
+    return (B.hours - A.hours) || (B.trophies - A.trophies) || (B.recent - A.recent) || (B.playing - A.playing) || (B.games - A.games);
+  });
+}
+function steamAppId(g) {
+  if (g && g.appid) return String(g.appid);
+  const m = String((g && g.poster) || '').match(/\/apps\/(\d+)\//);
+  return m ? m[1] : '';
+}
+function steamFallbacks(appid) {
+  if (!appid) return [];
+  return [
+    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/library_600x900_2x.jpg`,
+    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/library_600x900.jpg`,
+    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg`,
+    `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/capsule_616x353.jpg`
+  ];
+}
+window.posterFail = function (img) {
+  const appid = img.getAttribute('data-appid') || '';
+  const step = Number(img.getAttribute('data-fb') || 0);
+  const list = steamFallbacks(appid);
+  if (appid && step < list.length) { img.setAttribute('data-fb', String(step + 1)); img.src = list[step]; return; }
+  if (appid && !img.getAttribute('data-art')) {
+    img.setAttribute('data-art', '1');
+    const base = (W.config && W.config.discordAuthUrl) || 'https://ww-discord-auth.onrender.com';
+    fetch(base + '/steam/art?appid=' + encodeURIComponent(appid)).then(r => r.ok ? r.json() : null).then(j => {
+      if (j && j.poster) img.src = j.poster; else img.src = ph(300, 450, 'GAME');
+    }).catch(() => { img.src = ph(300, 450, 'GAME'); });
+    return;
+  }
+  img.src = ph(300, 450, 'GAME');
+};
+
+function enrichTracking(list) {
+  if (!Array.isArray(list)) return list;
+  return list.map(t => {
+    const g = platformGameFor(t.id || t.title, t.platform);
+    if (!g) return t;
+    const pct = g.progress != null ? Math.round(num(g.progress)) : t.progress;
+    return Object.assign({}, t, {
+      progress: pct, poster: t.poster || g.poster || '', lastPlayed: g.lastPlayed || t.lastPlayed,
+      note: g.earned != null && g.total != null ? `${g.earned}/${g.total} trophies` : t.note,
+      status: pct >= 100 ? 'Completed' : (pct > 0 ? 'In progress' : t.status)
+    });
+  });
+}
+function latestUnlocks(plats) {
+  const out = [];
+  (plats || []).forEach(p => { ((S.plat[p] && S.plat[p].recent) || []).forEach(t => out.push(Object.assign({ platform: p }, t))); });
+  return out.sort((a, b) => (num(b.timestamp) || Date.parse(b.timestamp) || 0) - (num(a.timestamp) || Date.parse(a.timestamp) || 0)).slice(0, 12);
+}
+let trophyIdx = 0, trophyTimer = null, trophyItems = [];
+function trophyStripHtml(plats) {
+  if (!canSee('trophies')) return '';
+  trophyItems = latestUnlocks(plats);
+  if (!trophyItems.length) return '';
+  if (trophyIdx >= trophyItems.length) trophyIdx = 0;
+  return `<section class="card" style="padding:1rem" id="trophy-strip-card"><div class="h2" style="margin-bottom:.55rem"><i class="fas fa-trophy"></i> Latest trophy unlocks</div><div id="trophy-strip"></div></section>`;
+}
+function paintTrophyStrip() {
+  const box = $('#trophy-strip'); if (!box || !trophyItems.length) return;
+  const t = trophyItems[trophyIdx] || trophyItems[0];
+  const rare = t.rare != null && t.rare !== '' ? (String(t.rare).includes('%') ? t.rare : t.rare + '%') : '';
+  box.innerHTML = `<div class="troph-strip">
+    <div class="troph-open">
+      <img class="t-ico" src="${esc(secure(t.icon || ''))}" alt="" onerror="this.src='${ph(72, 72, '🏆')}'">
+      <div style="min-width:0;flex:1">
+        <div style="font-weight:900">${esc(t.name || 'Trophy')}</div>
+        <div class="mute" style="font-size:.78rem;margin:.15rem 0">${esc(t.desc || '')}</div>
+        <div class="mute" style="font-size:.75rem">${esc(t.gameTitle || '')}${t.rank ? ' · ' + esc(String(t.rank).toUpperCase()) : ''}${rare ? ' · ' + esc(rare) : ''}${t.platform && PLATS[t.platform] ? ' · ' + esc(PLATS[t.platform].name) : ''}</div>
+        <div class="mute" style="font-size:.72rem;margin-top:.2rem">${esc(ago(t.timestamp))}</div>
+      </div>
+    </div>
+    <div class="troph-icons">${trophyItems.map((x, i) => i === trophyIdx ? '' : `<button type="button" data-ti="${i}" title="${esc(x.name || 'Trophy')}"><img src="${esc(secure(x.icon || ''))}" alt="" onerror="this.src='${ph(52, 52, '🏆')}'"></button>`).join('')}</div>
+  </div>
+  <div class="troph-nav"><button class="btn" type="button" id="troph-prev">Prev</button><button class="btn" type="button" id="troph-next">Next</button></div>`;
+  box.querySelectorAll('[data-ti]').forEach(b => b.onclick = () => { trophyIdx = Number(b.dataset.ti); paintTrophyStrip(); restartTrophyTimer(); });
+  const prev = $('#troph-prev'), next = $('#troph-next');
+  if (prev) prev.onclick = () => { trophyIdx = (trophyIdx + trophyItems.length - 1) % trophyItems.length; paintTrophyStrip(); restartTrophyTimer(); };
+  if (next) next.onclick = () => { trophyIdx = (trophyIdx + 1) % trophyItems.length; paintTrophyStrip(); restartTrophyTimer(); };
+}
+function restartTrophyTimer() {
+  clearInterval(trophyTimer);
+  if (trophyItems.length > 1) trophyTimer = setInterval(() => { trophyIdx = (trophyIdx + 1) % trophyItems.length; paintTrophyStrip(); }, 8000);
+}
+
+const COTW_TIERS = [['bronze','Bronze'],['silver','Silver'],['gold','Gold'],['diamond','Diamond'],['greatone','G.O.']];
+let cotwMaps = null;
+function loadCotwMaps() {
+  if (cotwMaps) return Promise.resolve(cotwMaps);
+  return fetch('games/data/cotw_maps.json', { cache: 'force-cache' }).then(r => r.json()).then(j => { cotwMaps = Array.isArray(j) ? j : []; return cotwMaps; }).catch(() => { cotwMaps = []; return cotwMaps; });
+}
+function cotwCounts(log) {
+  const c = { bronze:0, silver:0, gold:0, diamond:0, greatone:0 };
+  (log || []).forEach(k => { const t = String(k && k.tier || '').toLowerCase(); if (c[t] != null) c[t]++; });
+  return c;
+}
+function cotwCard(t) {
+  if (!t || !t.cotw) return '';
+  const log = t.cotw, counts = cotwCounts(log), owner = S.isOwner;
+  const gos = log.filter(k => String(k.tier || '').toLowerCase() === 'greatone');
+  if (!cotwMaps) loadCotwMaps().then(() => { if (!$('#profile-root').hidden) render(); });
+  const maps = cotwMaps || [];
+  const animals = (maps[0] && maps[0].animals) || [];
+  return `<div class="cotw-card" style="margin:.2rem 0 .9rem;padding:.8rem;border-radius:.8rem;background:rgba(127,127,127,.1)" data-cotw-plat="${esc(t.plat || 'ps')}" data-cotw-id="${esc(t.id || 'COTW')}">
+    <div style="font-weight:800;margin-bottom:.35rem"><i class="fas fa-paw"></i> Animal Rank Tracker</div>
+    <div class="cotw-ranks">${COTW_TIERS.map(([k, lab]) => `<div><span class="k">${lab}</span>${counts[k]}</div>`).join('')}</div>
+    ${gos.length ? `<div style="margin:.3rem 0 .6rem">${gos.map(k => `<div class="cotw-go">${k.photoUrl ? `<img src="${esc(k.photoUrl)}" alt="Great One ${esc(k.species || '')}">` : '<span class="mute">Great One</span>'}<div><b>${esc(k.species || 'Unknown')}</b><div class="mute" style="font-size:.75rem">${esc(k.map || '')}${k.date ? ' · ' + esc(k.date) : ''}</div>${owner && !k.photoUrl ? `<label class="btn" style="margin-top:.3rem">Upload photo<input type="file" accept="image/*" hidden data-go-photo="${esc(k.id)}"></label>` : ''}</div></div>`).join('')}</div>` : ''}
+    ${owner ? `<form class="cotw-form" data-cotw-log>
+      <label class="fld"><span class="mute" style="font-size:.7rem">Map</span><select name="map">${maps.map(m => `<option>${esc(m.map)}</option>`).join('')}</select></label>
+      <label class="fld"><span class="mute" style="font-size:.7rem">Animal</span><select name="species">${animals.map(a => `<option>${esc(a)}</option>`).join('')}</select></label>
+      <label class="fld"><span class="mute" style="font-size:.7rem">Rank</span><select name="tier">${COTW_TIERS.map(([k, lab]) => `<option value="${k}">${lab}</option>`).join('')}</select></label>
+      <label class="fld cotw-photo-fld" hidden><span class="mute" style="font-size:.7rem">Great One photo</span><input type="file" name="photo" accept="image/*"></label>
+      <button class="btn primary" type="submit">Log kill</button>
+    </form>` : `<div class="mute" style="font-size:.78rem">${log.length} kill${log.length === 1 ? '' : 's'} logged</div>`}
+  </div>`;
+}
+async function saveCotwKill(form) {
+  if (!S.isOwner) return;
+  const plat = form.closest('.cotw-card').dataset.cotwPlat || 'ps';
+  const gameId = form.closest('.cotw-card').dataset.cotwId || 'COTW';
+  const code = ownerCode(); if (!code) return toast('Friend code missing');
+  const fd = new FormData(form), tier = String(fd.get('tier') || 'bronze');
+  const kill = { id: 'h' + Date.now(), species: String(fd.get('species') || 'Unknown'), map: String(fd.get('map') || ''), tier, credits: 0, xp: 0, taxidermy: false, date: new Date().toLocaleString() };
+  try {
+    const fs = await W.loadFirestore();
+    const ref = fs.collection('user').doc(code).collection('platform').doc(plat).collection('game').doc(gameId);
+    const snap = await ref.get(); const d = snap.exists ? (snap.data() || {}) : {};
+    const log = Array.isArray(d.harvestLog) ? d.harvestLog.slice() : [];
+    log.push(kill);
+    await ref.set({ harvestLog: log, updatedAt: W.firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    const file = form.querySelector('[name=photo]') && form.querySelector('[name=photo]').files[0];
+    if (tier === 'greatone' && file) await uploadGreatOnePhoto(plat, gameId, kill.id, file);
+    toast('Kill logged');
+    await loadTracking();
+  } catch (e) { toast('Could not save kill: ' + (e.code || e.message)); }
+}
+async function uploadGreatOnePhoto(plat, gameId, harvestId, file) {
+  const data = await compressImage(file, 1600, .82, 700000);
+  const idToken = await W.auth.currentUser.getIdToken();
+  const base = (W.config && W.config.discordAuthUrl) || '';
+  const r = await fetch(base + '/cotw/great-one', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ idToken, harvestId, image: data }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.url) throw new Error(j.error || 'Photo upload failed');
+  const fs = await W.loadFirestore(), code = ownerCode();
+  const ref = fs.collection('user').doc(code).collection('platform').doc(plat).collection('game').doc(gameId);
+  const snap = await ref.get(); const d = snap.exists ? (snap.data() || {}) : {};
+  const log = (Array.isArray(d.harvestLog) ? d.harvestLog : []).map(k => k && k.id === harvestId ? Object.assign({}, k, { photoUrl: j.url }) : k);
+  await ref.set({ harvestLog: log, updatedAt: W.firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+}
+function bindCotw(root) {
+  root.querySelectorAll('[data-cotw-log]').forEach(form => {
+    const tier = form.querySelector('[name=tier]'), photo = form.querySelector('.cotw-photo-fld'), map = form.querySelector('[name=map]'), species = form.querySelector('[name=species]');
+    const syncAnimals = () => { const m = (cotwMaps || []).find(x => x.map === map.value); if (m && species) species.innerHTML = m.animals.map(a => `<option>${esc(a)}</option>`).join(''); };
+    if (map) map.onchange = syncAnimals;
+    if (tier) tier.onchange = () => { if (photo) photo.hidden = tier.value !== 'greatone'; };
+    form.onsubmit = (e) => { e.preventDefault(); saveCotwKill(form); };
+  });
+  root.querySelectorAll('[data-go-photo]').forEach(inp => {
+    inp.onchange = async () => {
+      const file = inp.files && inp.files[0]; if (!file) return;
+      const card = inp.closest('.cotw-card');
+      try { await uploadGreatOnePhoto(card.dataset.cotwPlat, card.dataset.cotwId, inp.dataset.goPhoto, file); toast('Great One photo saved'); await loadTracking(); }
+      catch (e) { toast(e.message); }
+    };
+  });
 }
 
 function render() {
+  if (Array.isArray(S.tracking)) S.tracking = enrichTracking(S.tracking);
+  if (Array.isArray(S.friendsProg)) S.friendsProg.forEach(f => { if (f.games) f.games = enrichTracking(f.games); });
   const p = S.profile, vp = visiblePlats();
   if (S.tab !== 'all' && S.tab !== 'tracking' && !vp.includes(S.tab)) S.tab = 'all';
   const root = $('#profile-root');
@@ -713,11 +947,11 @@ function statsHtml(vp, tab) {
 }
 
 function gameCard(g, idx) {
-  const st = status(g), has = g.total != null && g.earned != null;
+  const st = status(g), has = g.total != null && g.earned != null, appid = steamAppId(g);
   return `<div class="game" data-g="${idx}" tabindex="0">
-    <img loading="lazy" src="${esc(g.poster || ph(300, 450, g.title))}" alt="" onerror="this.src='${ph(300, 450, 'GAME')}'">
+    <img loading="lazy" src="${esc(g.poster || (appid ? steamFallbacks(appid)[0] : ph(300, 450, g.title)))}" alt="" data-appid="${esc(appid)}" onerror="posterFail(this)">
     <span class="pf ${g.platform}"><i class="${PLATS[g.platform].icon}"></i></span>
-    <span class="st ${st.c}">${st.t}</span>
+    ${st.t === 'Played' || st.t === 'Started' ? '' : `<span class="st ${st.c}">${st.t}</span>`}
     <div class="ov"><div class="ttl">${esc(g.title)}</div>
       <div class="bar"><i style="width:${Math.min(100, g.progress)}%"></i></div>
       <div class="mono" style="font-size:.68rem;display:flex;justify-content:space-between"><span>${g.progress}%</span><span>${has ? esc(g.earned) + '/' + esc(g.total) : esc(g.hours)}</span></div>
@@ -727,13 +961,15 @@ function gameCard(g, idx) {
 let shownGames = [];
 function renderTab(vp) {
   const body = $('#tab-body'); if (!body) return;
-  if (S.tab === 'tracking') { body.innerHTML = trackingHtml(); return; }
+  if (S.tab === 'tracking') { body.innerHTML = trackingHtml(); bindCotw(body); return; }
   const tab = S.tab, plats = tab === 'all' ? vp : [tab];
   let html = vp.length ? statsHtml(vp, tab) : '';
+  html += trophyStripHtml(plats);
   shownGames = [];
   const sections = plats.map(x => {
-    const d = S.plat[x]; if (!d) return ''; if (d.empty) return `<section class="card mute" style="padding:1rem"><i class="${PLATS[x].icon}"></i> No synced ${esc(PLATS[x].name)} data found for <b>${esc(d.name)}</b> yet. Check the ID in Settings is exact.</section>`; if (!d.games.length) return '';
-    const gs = d.games.slice(0, tab === 'all' ? 6 : 300);
+    const d = S.plat[x]; if (!d) return ''; if (d.empty) return `<section class="card mute" style="padding:1rem"><i class="${PLATS[x].icon}"></i> No synced ${esc(PLATS[x].name)} data found for <b>${esc(d.name)}</b> yet. Check the ID in Settings is exact.</section>`;
+    const gs = (d.games || []).filter(visibleGame).slice(0, tab === 'all' ? 6 : 300);
+    if (!gs.length) return '';
     const start = shownGames.length; shownGames.push(...gs);
     const cur = gs.find(g => g.playing);
     return `<section class="card" style="padding:1rem">
@@ -742,16 +978,6 @@ function renderTab(vp) {
   }).join('');
   html += sections;
   if (tab === 'all' && (viewRank() >= 1 || canSee('tracking'))) html += mobileHtml();
-
-  // latest trophy unlocks (PSN)
-  if (canSee('trophies') && plats.includes('psn') && S.plat.psn && S.plat.psn.recent.length) {
-    html += `<section class="card" style="padding:1rem"><div class="h2"><i class="fas fa-trophy"></i> Latest trophy unlocks</div>` +
-      S.plat.psn.recent.slice(0, 5).map(t => `<div class="row">
-        <img src="${esc(secure(t.icon || ''))}" alt="" onerror="this.src='${ph(64, 64, '🏆')}'">
-        <div style="min-width:0;flex:1"><div style="font-weight:800" class="nowrap-trunc">${esc(t.name || 'Trophy')}</div>
-        <div class="mute nowrap-trunc" style="font-size:.78rem">${esc(t.gameTitle || t.game || '')}</div></div>
-        <div class="mute" style="font-size:.75rem;text-align:right">${esc(ago(t.earnedDate || t.timestamp))}</div></div>`).join('') + '</section>';
-  }
   if (canSee('tracking') && S.tracking && !S.tracking.error && S.tracking.length) {   // tracking is per platform but shown on every tab
     html += `<section class="card" style="padding:1rem"><div class="h2" style="margin-bottom:.6rem"><i class="fas fa-bullseye"></i> Game tracking</div>${trackingRows(S.tracking.slice(0, 5))}
       <button class="btn" style="margin-top:.7rem" data-tab="tracking" id="more-track">See all</button>${friendsInner()}</section>`;
@@ -759,6 +985,7 @@ function renderTab(vp) {
   body.innerHTML = html;
   body.querySelectorAll('.game').forEach(c => { c.onclick = () => openGame(shownGames[c.dataset.g]); c.onkeydown = (e) => { if (e.key === 'Enter') c.click(); }; });
   const mt = $('#more-track'); if (mt) mt.onclick = () => { S.tab = 'tracking'; render(); };
+  paintTrophyStrip(); restartTrophyTimer(); bindCotw(body);
 }
 
 /* ---------- mobile games progress (S.mobileProg, loaded from the friend code by loadMobile) ---------- */
@@ -807,11 +1034,13 @@ function trackingRows(items) {
     <div style="min-width:0;flex:1"><div style="font-weight:800" class="nowrap-trunc">${esc(t.title)}</div>
       <div class="mute" style="font-size:.75rem">${[t.platform, t.status].filter(Boolean).map(esc).join(' &bull; ')}${t.note ? ' &mdash; ' + esc(t.note) : ''}</div>
       ${t.progress != null ? pctBar(t.progress) : ''}</div>
-    ${t.progress != null ? `<div class="mono" style="font-weight:800;color:${t.progress >= 100 ? '#67e8f9' : pctColor(t.progress)}">${t.progress}%</div>` : ''}</div>${t.wl ? wlCard(t.wl) : (t.empty && S.isOwner ? wlCard({}) + `<div class="mute" style="font-size:.75rem;margin:-.5rem 0 .8rem">Fill in My Wildlands profile in the Game Companion and this card updates.</div>` : '')}${t.sk ? wlSkillsCard(t.sk) : ''}`).join('');
+    ${t.progress != null ? `<div class="mono" style="font-weight:800;color:${t.progress >= 100 ? '#67e8f9' : pctColor(t.progress)}">${t.progress}%</div>` : ''}</div>${t.wl ? wlCard(t.wl) : (t.empty && S.isOwner ? wlCard({}) + `<div class="mute" style="font-size:.75rem;margin:-.5rem 0 .8rem">Fill in My Wildlands profile in the Game Companion and this card updates.</div>` : '')}${t.sk ? wlSkillsCard(t.sk) : ''}${t.cotw ? cotwCard(t) : ''}`).join('');
 }
 function trackingHtml() {
   if (!S.tracking || S.tracking.error) return `<div class="card mute" style="padding:1.5rem;text-align:center">Game tracking isn't available right now.</div>`;
-  return `<section class="card" style="padding:1rem"><div class="h2" style="margin-bottom:.6rem"><i class="fas fa-bullseye"></i> Game tracking</div>${S.tracking.length ? trackingRows(S.tracking) : '<div class="mute" style="font-size:.85rem">No tracked games found yet.</div>'}${friendsInner()}</section>`;
+  const html = `<section class="card" style="padding:1rem"><div class="h2" style="margin-bottom:.6rem"><i class="fas fa-bullseye"></i> Game tracking</div>${S.tracking.length ? trackingRows(S.tracking) : '<div class="mute" style="font-size:.85rem">No tracked games found yet.</div>'}${friendsInner()}</section>`;
+  setTimeout(() => { const body = $('#tab-body'); if (body) bindCotw(body); }, 0);
+  return html;
 }
 
 /* ---------- a game's full trophy / achievement list: user/{code}/platform/{ps|xbox|steam}/game/{gameId}.sync.list ---------- */
@@ -823,19 +1052,43 @@ async function syncedList(code, p, gameId) {
     return d.exists ? (((d.data() || {}).sync || {}).list || null) : null;
   } catch (e) { return null; }
 }
-/** Friends who share their PlayStation name (their own privacy setting), with their trophies for this game, from their friend code */
-async function friendTrophyMaps(gameId) {
+/** Friends' trophies/achievements for this game (PlayStation, Xbox, Steam). Guests and non-friends see none. */
+async function friendTrophyMaps(game, gameId) {
   if (!W.me) return [];
+  if (!S.isOwner && S.rel < 1) return [];
   const friends = S.isOwner ? (S.U.friends || {}) : (S.myFriends || {}), out = [];
+  const want = normTitle(game && game.title || gameId);
   await Promise.all(Object.entries(friends).map(async ([fk, fo]) => {
     try {
       fo = fo || {}; const code = String(fo.friend_code || fk).toUpperCase(), key = await W.ownerKeyOfCode(code); if (!key) return;
-      const prof = (await W.db.ref('users/' + key).once('value')).val() || {}, tag = String(prof.psn_username || '').trim(), sc = prof.psn_username_scope || 'private';
-      if (!tag || sc === 'private') return;
-      if (sc === 'close' && !(prof.friends && prof.friends[S.viewerCode || W.me.friendCode] && prof.friends[S.viewerCode || W.me.friendCode].close_friend === true)) return;
-      const list = await syncedList(code, 'psn', gameId); if (!list) return;
-      const map = {}; list.forEach(t => { map[String(t.id)] = { earned: !!t.e, timestamp: t.t }; });
-      out.push({ code, name: prof.username || prof.display_name || tag, map });
+      const prof = (await W.db.ref('users/' + key).once('value')).val() || {};
+      const plats = [
+        { p:'psn', id: String(prof.psn_username || '').trim(), sc: prof.psn_username_scope || 'private' },
+        { p:'xbox', id: String(prof.xbox_gamertag || '').trim(), sc: prof.xbox_gamertag_scope || 'private' },
+        { p:'steam', id: String(prof.steam_id || '').trim(), sc: prof.steam_id_scope || 'private' }
+      ];
+      for (const pl of plats) {
+        if (!pl.id || pl.sc === 'private') continue;
+        if (pl.sc === 'close' && !(prof.friends && prof.friends[W.me.friendCode] && prof.friends[W.me.friendCode].close_friend === true)) continue;
+        let list = await syncedList(code, pl.p, gameId);
+        let earned = 0, total = 0, progress = null;
+        if (!list) {
+          try {
+            const fs = await W.loadFirestore();
+            const sum = await fs.collection('user').doc(code).collection('platform').doc(FS_PLAT[pl.p]).get();
+            const games = (sum.exists && (sum.data() || {}).games) || {};
+            const hit = Object.entries(games).find(([id, g]) => id === gameId || normTitle(g.t || id) === want);
+            if (hit) {
+              list = await syncedList(code, pl.p, hit[0]);
+              earned = hit[1].e; total = hit[1].n; progress = hit[1].p;
+            }
+          } catch (e) {}
+        }
+        if (!list && progress == null && earned == null) continue;
+        const map = {}; (list || []).forEach(t => { map[String(t.id)] = { earned: !!t.e, timestamp: t.t }; });
+        if (list) { earned = list.filter(t => t.e).length; total = list.length; progress = total ? Math.round(earned / total * 100) : progress; }
+        out.push({ code, name: (prof.username || prof.display_name || pl.id) + (pl.p !== (game && game.platform) ? ' · ' + PLATS[pl.p].name : ''), map, earned, total, progress, platform: pl.p });
+      }
     } catch (e) {}
   }));
   return out;
@@ -847,7 +1100,7 @@ async function openGame(g) {
   if (!g) return;
   const st = status(g), m = $('#modal-body');
   m.innerHTML = `<div style="display:flex;gap:1rem;padding:1rem;align-items:center;border-bottom:1px solid var(--line)">
-      <img src="${esc(g.poster || ph(300, 450, g.title))}" style="width:84px;border-radius:.7rem;aspect-ratio:2/3;object-fit:cover" alt="">
+      <img src="${esc(g.poster || ph(300, 450, g.title))}" data-appid="${esc(steamAppId(g))}" onerror="posterFail(this)" style="width:84px;border-radius:.7rem;aspect-ratio:2/3;object-fit:cover" alt="">
       <div style="flex:1;min-width:0"><div class="h2"><i class="${PLATS[g.platform].icon}"></i> ${esc(PLATS[g.platform].name)} &bull; ${st.t}</div>
         <h2 style="font-size:1.3rem;margin:.25rem 0">${esc(g.title)}</h2>
         <div class="bar"><i style="width:${Math.min(100, g.progress)}%"></i></div>
@@ -859,7 +1112,7 @@ async function openGame(g) {
 
   let items = [], friendsMaps = [], note = '';
   if (FS_PLAT[g.platform]) {
-    const [mine, fr] = await Promise.all([syncedList(g.code || ownerCode(), g.platform, g.id), g.platform === 'psn' ? friendTrophyMaps(g.id) : []]);
+    const [mine, fr] = await Promise.all([syncedList(g.code || ownerCode(), g.platform, g.id), friendTrophyMaps(g, g.id)]);
     friendsMaps = fr.filter(f => String(f.code).toUpperCase() !== ownerCode());
     items = arr(mine).map(t => ({ id:String(t.id), name:t.n || 'Trophy', desc:t.d || (t.h ? 'Hidden' : ''), icon:secure(t.i || ''), earned:!!t.e,
       at:t.t || '', rarity: t.rare != null ? t.rare + '%' : '', rank:t.r || '', prog:t.pr || '' }));
@@ -874,7 +1127,7 @@ async function openGame(g) {
   const earnedN = items.filter(t => t.earned).length;
   const frEarned = (f) => items.filter(t => f.map[t.id] && f.map[t.id].earned).length;
   let head = (note ? `<div class="mute" style="font-size:.78rem;margin-bottom:.5rem">${esc(note)}</div>` : '') + `<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem"><span class="chip live">${esc(S.U.username || 'Them')}: ${earnedN}/${items.length} earned</span>` +
-    friendsMaps.map(f => `<span class="chip">${esc(f.name)}: ${frEarned(f)}/${items.length}</span>`).join('') + '</div>';
+    friendsMaps.map(f => `<span class="chip">${esc(f.name)}: ${f.earned != null && f.total ? f.earned + '/' + f.total : frEarned(f) + '/' + items.length}${f.progress != null ? ' · ' + f.progress + '%' : ''}</span>`).join('') + '</div>';
   box.innerHTML = head + items.map(t => {
     const who = friendsMaps.filter(f => t.id && f.map[t.id] && f.map[t.id].earned);
     return `<div class="row" style="${t.earned ? '' : 'opacity:.6'}">
