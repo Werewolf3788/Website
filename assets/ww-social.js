@@ -415,7 +415,7 @@
         var f = v[k] && typeof v[k] === 'object' ? v[k] : {};
         var code = String(f.friend_code || k).toUpperCase();
         var key = await WW.ownerKeyOfCode(code);
-        if (key && key !== WW.me.key) out.push({ key: key, code: code, name: f.username || code });
+        if (key && key !== WW.me.key) out.push({ key: key, code: code, name: f.username || code, avatar: f.avatar_url || '' });
       }));
     } catch (e) { console.warn('[WW] friends', e); }
     friends = out.sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -543,12 +543,12 @@
     var keys = Object.keys(threads).sort(function (a, b) { return (threads[b].ts || 0) - (threads[a].ts || 0); });
     if (keys.length) {
       L.appendChild(el('div', 'sec', 'Conversations'));
-      keys.forEach(function (k) { L.appendChild(rowFor(k, threads[k].name || k, threads[k].last, threads[k].ts, threads[k].unread)); });
+      keys.forEach(function (k) { L.appendChild(rowFor(k, threads[k].name || k, threads[k].last, threads[k].ts, threads[k].unread, codeForKey(k))); });
     }
     var rest = fr.filter(function (f) { return !threads[f.key]; });
     if (rest.length) {
       L.appendChild(el('div', 'sec', 'Friends'));
-      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0)); });
+      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0, f.code, f.avatar)); });
     }
     if (!keys.length && !rest.length) L.appendChild(el('div', 'empty', 'No friends to message yet. Add one with their friend code above.'));
     // presence dots
@@ -560,14 +560,34 @@
     });
   }
 
-  function rowFor(key, name, preview, ts, unread) {
+  function codeForKey(key) {
+    var f = (friends || []).filter(function (x) { return x.key === key; })[0];
+    return f ? f.code : '';
+  }
+  function avatarForKey(key) {
+    var f = (friends || []).filter(function (x) { return x.key === key; })[0];
+    return f ? (f.avatar || '') : '';
+  }
+  function rowFor(key, name, preview, ts, unread, code, avatar) {
     var r = el('div', 'row');
     var av = el('div', 'av', initial(name)); av.dataset.key = key;
+    if (avatar) { av.textContent = ''; var im = document.createElement('img'); im.src = avatar; im.alt = ''; im.style.cssText = 'width:40px;height:40px;border-radius:50%;object-fit:cover'; im.onerror = function () { av.textContent = initial(name); }; av.appendChild(im); }
     var meta = el('div', 'meta'); meta.append(el('div', 'nm', name), el('div', 'pv', preview || ''));
     r.append(av, meta);
     if (unread) r.appendChild(el('span', 'un', String(unread)));
     else if (ts) r.appendChild(el('span', 'pv', ago(ts)));
     r.onclick = function () { openChat(key, name); };
+    if (code) {
+      var openCard = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (window.WWFriend) WWFriend.open({ code: code, name: name, avatar: avatar || avatarForKey(key) });
+        else openChat(key, name);
+      };
+      av.style.cursor = 'pointer';
+      av.onclick = openCard;
+      meta.querySelector('.nm').style.cursor = 'pointer';
+      meta.querySelector('.nm').onclick = openCard;
+    }
     return r;
   }
 

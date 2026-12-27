@@ -280,7 +280,7 @@
       var rows = '', playing = 0;
       list.sort(function (p, q) { return q.plays.length - p.plays.length; });
       list.forEach(function (f) {
-        var avatar = '<div style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:700">' + WW.avatarHtml(f.avatar, f.name, 26) + WW.esc(f.name) + '</div>';
+        var avatar = '<div data-ww-friend-code="' + WW.esc(f.code) + '" data-ww-friend-name="' + WW.esc(f.name) + '" data-ww-friend-avatar="' + WW.esc(f.avatar || '') + '" style="display:flex;align-items:center;gap:8px;color:#fff;font-weight:700;cursor:pointer" role="button" tabindex="0">' + WW.avatarHtml(f.avatar, f.name, 26) + WW.esc(f.name) + '</div>';
         if (!f.plays.length) { rows += '<div style="padding:8px 0;border-top:1px solid #334155">' + avatar + '<div class="muted">' + (f.note === 'private' ? 'keeps game status private' : f.note === 'not found' ? 'profile not found' : 'not playing right now') + '</div></div>'; return; }
         playing++;
         var lines = f.plays.map(function (p) {
