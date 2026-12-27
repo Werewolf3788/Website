@@ -1,0 +1,52 @@
+// node scripts/wildlands-map-icons.test.js
+// Wildlands map pins use the transparent category icons and stay icon-only.
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+
+const root = path.join(__dirname, '..');
+const uni = fs.readFileSync(path.join(root, 'games', 'Universal.js'), 'utf8');
+const allHtml = fs.readFileSync(path.join(root, 'games', 'all.html'), 'utf8');
+const sw = fs.readFileSync(path.join(root, 'sw.js'), 'utf8');
+const wild = JSON.parse(fs.readFileSync(path.join(root, 'public', 'games', 'wildlands.json'), 'utf8'));
+
+const icons = {
+    bonus_medal_locations: 'bonus-medal.png',
+    accessory_cases: 'accessory-case.png',
+    weapons_by_province: 'weapon-case.png',
+    skill_points: 'skill-point.png',
+    kingslayer_files: 'kingslayer-file.png',
+    major_intel: 'intel.png',
+    intel: 'intel.png'
+};
+
+for (const file of new Set(Object.values(icons))) {
+    const p = path.join(root, 'Images', 'wildlands', 'map-icons', file);
+    assert.ok(fs.existsSync(p), `missing map icon ${file}`);
+    const buf = fs.readFileSync(p);
+    assert.strictEqual(buf[0], 0x89, `${file} is a PNG`);
+    assert.ok(buf.includes(Buffer.from('IHDR')), `${file} has PNG IHDR`);
+}
+
+assert.ok(uni.includes("WM_MAP_ICON_DIR = '/Images/wildlands/map-icons/'"), 'pins load icons from /Images/wildlands/map-icons/');
+for (const [group, file] of Object.entries(icons)) {
+    assert.ok(uni.includes(`${group}: '${file}'`), `${group} maps to ${file}`);
+}
+assert.ok(uni.includes("gunsmith_scopes: 'accessory-case.png'"), 'gunsmith parts use the accessory case icon');
+assert.ok(uni.includes('wm-pin-fallback'), 'unknown categories keep an icon-only fallback pin');
+assert.ok(uni.includes('drop-shadow'), 'icon pins have a dark drop-shadow');
+assert.ok(!/wm-pin[^>]*>\$\{escapeHtml\(\(it\.name/.test(uni), 'pins do not render item names beside the icon');
+assert.ok(uni.includes('title="${title}"'), 'pins keep a native title tooltip');
+assert.ok(uni.includes('wmShowPop'), 'clicking a pin still opens the info card');
+
+const layers = (wild.world_map && wild.world_map.layers) || [];
+assert.ok(layers.length >= 7, 'Wildlands world map still has its collectible layers');
+for (const layer of layers) {
+    assert.ok(icons[layer.group], `layer ${layer.group} has a mapped icon`);
+}
+
+assert.ok(allHtml.includes('Universal.js?v=20261227f'), 'cache-bust Universal.js after icon pins and accessory merge');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v12'"), 'bump service worker cache after icon pins and accessory merge');
+
+console.log('wildlands map icons ok');
