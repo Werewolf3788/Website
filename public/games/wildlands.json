@@ -11842,17 +11842,23 @@
         },
         {
           "region": "San Mateo",
-          "lat": -14.8496,
-          "long": -64.8645,
+          "lat": -14.8263,
+          "long": -64.8621,
           "id": "ac_san_mateo_01",
           "name": "Stock: Folded Buttstock",
-          "location": "🔫 Assault Rifle · At La Casa Abandonada · 📍 -14.8496, -64.8645",
+          "location": "🔫 Assault Rifle · La Casa Abandonada, small stone shack with a thatched roof just west of the railroad tracks, south of Acevedo / north of Train Station · 📍 -14.8263, -64.8621",
           "category": "Stock",
-          "guide": "Folded for mobility, but gives less stability while aiming. Fits: Assault Rifle. At La Casa Abandonada (A rebel hideout now controlled by the hostiles). 📍 Lat -14.8496, Long -64.8645.",
+          "guide": "Folded for mobility, but gives less stability while aiming. Fits: Assault Rifle. At La Casa Abandonada (A rebel hideout now controlled by the hostiles), south of Acevedo and north of Train Station: look for the small stone shack with a thatched roof just west of the railroad tracks. Inside, the Accessory Case is on the wooden cabinet in the corner next to the boarded-up door, with red suitcases on the checkered floor and a candlelit table by the window. 📍 Lat -14.8263, Long -64.8621.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.29969,
-          "map_y": 0.23242,
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_01_map.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_01_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_01_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_01.jpg"
+          ],
+          "map_x": 0.3001,
+          "map_y": 0.22988,
           "code": "AC-SMT-01"
         },
         {
