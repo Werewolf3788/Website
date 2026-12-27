@@ -5958,18 +5958,26 @@
         },
         {
           "region": "San Mateo",
-          "lat": -16.1992,
-          "long": -63.6867,
+          "lat": -16.1813,
+          "long": -63.6842,
           "id": "ksf_san_mateo_03",
           "name": "La Cancion del Pozolero",
-          "location": "Recording #3 of 11 · Just southeast of Outpost · 📍 -16.1992, -63.6867",
+          "location": "Recording #3 of 11 · Santa Blanca Outpost (2nd floor of the main concrete communications building with the tire mural & satellite dish, on the back-office desk past the server racks) · 📍 -16.1813, -63.6842",
           "category": "Document",
           "guide": "El Pozolero sings a Mexican nursery rhyme as he dissolves a dead body. Just southeast of Outpost (Communications center controlling the southern border). 📍 Lat -16.1992, Long -63.6867.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_outpost.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_map.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_building.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_upstairs.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_spot.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_file.jpg"
+          ],
           "tags": "kingslayer file document",
-          "map_x": 0.4358,
-          "map_y": 0.39006,
+          "map_x": 0.43611,
+          "map_y": 0.38804,
           "code": "KF-SMT-03"
         },
         {
