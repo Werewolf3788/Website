@@ -167,7 +167,7 @@ const uni = fs.readFileSync(path.join(__dirname, '..', 'games', 'Universal.js'),
 const allHtml = fs.readFileSync(path.join(__dirname, '..', 'games', 'all.html'), 'utf8');
 assert.ok(uni.includes('formatWildlandsSearchInput'), 'Wildlands search formats digit coords');
 assert.ok(uni.includes("id=\"universalSearchInput\""), 'tracker still has the main search box');
-assert.ok(allHtml.includes('Universal.js?v=20261227a'), 'cache-bust Universal.js after coord format');
+assert.ok(allHtml.includes('Universal.js?v=20261227b'), 'cache-bust Universal.js after coord format');
 assert.ok(allHtml.includes('coord-search.js?v=20261226b'), 'cache-bust coord-search.js after coord format');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);

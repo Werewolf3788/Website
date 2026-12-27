@@ -341,7 +341,8 @@
         if (uk) {
           var prof = (await db.ref('users/' + uk).once('value')).val() || {};
           var scope = prof.tracking_scope || 'friends';
-          if (scope === 'private') { out.push({ code: code, name: item.name, avatar: item.avatar, plays: [], note: 'private' }); return; }
+          item.key = uk;
+          if (scope === 'private') { out.push({ code: code, key: uk, name: item.name, avatar: item.avatar, plays: [], note: 'private' }); return; }
           item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || fo.avatar_url || '';
           var np = prof.now_playing;
           if (!item.plays.length && np && np.t && now - np.t < 150000) item.plays.push({ kind: 'mobile', game: np.game, title: np.title, status: np.status || '', room: np.room, open: np.open | 0 });
@@ -405,6 +406,13 @@
   };
 
   // cb(user|null, friendCode|null) on every auth change
+  try {
+    var fc = document.createElement('script');
+    fc.src = (function () { var m = location.pathname.match(/^(.*\/)games\//); return (m ? m[1] : '/') + 'assets/ww-friend-card.js?v=20261227a'; })();
+    fc.defer = true;
+    document.head.appendChild(fc);
+  } catch (e) {}
+
   WW.onReady = function (cb) {
     auth.onAuthStateChanged(async function (user) {
       WW.user = user || null; WW.friendCode = null;

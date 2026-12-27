@@ -73,7 +73,7 @@ assert.strictEqual(Tier.trophyTier((fs25.trophies || []).find((t) => /cotton/i.t
 const all = read('games/all.html');
 const uni = read('games/Universal.js');
 assert.ok(all.includes('content-tier.js?v=20261227a'), 'tracker loads content-tier.js');
-assert.ok(all.includes('Universal.js?v=20261227a'), 'tracker cache-busts Universal.js');
+assert.ok(all.includes('Universal.js?v=20261227b'), 'tracker cache-busts Universal.js');
 assert.ok(uni.includes('contentTierLegendHtml'), 'legend renderer');
 assert.ok(uni.includes('content-tier-pill'), 'tier pills');
 assert.ok(uni.includes('tier-free_update'), 'free update card class');
