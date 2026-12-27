@@ -573,13 +573,13 @@
       L.appendChild(el('div', 'sec', 'Conversations'));
       keys.forEach(function (k) {
         var frMatch = fr.filter(function (f) { return f.key === k; })[0];
-        L.appendChild(rowFor(k, threads[k].name || k, threads[k].last, threads[k].ts, threads[k].unread, frMatch && frMatch.avatar));
+        L.appendChild(rowFor(k, threads[k].name || k, threads[k].last, threads[k].ts, threads[k].unread, codeForKey(k), frMatch && frMatch.avatar));
       });
     }
     var rest = fr.filter(function (f) { return !threads[f.key]; });
     if (rest.length) {
       L.appendChild(el('div', 'sec', 'Friends'));
-      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0, f.avatar)); });
+      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0, f.code, f.avatar)); });
     }
     if (!keys.length && !rest.length) L.appendChild(el('div', 'empty', 'No friends to message yet. Add one with their friend code above.'));
     // presence dots
@@ -591,6 +591,14 @@
     });
   }
 
+  function codeForKey(key) {
+    var f = (friends || []).filter(function (x) { return x.key === key; })[0];
+    return f ? f.code : '';
+  }
+  function avatarForKey(key) {
+    var f = (friends || []).filter(function (x) { return x.key === key; })[0];
+    return f ? (f.avatar || '') : '';
+  }
   function paintAvatar(av, name, url) {
     var dot = av.querySelector('.dot');
     av.textContent = '';
@@ -601,16 +609,27 @@
     } else av.textContent = initial(name);
     if (dot) av.appendChild(dot);
   }
-  function rowFor(key, name, preview, ts, unread, avatar) {
+  function rowFor(key, name, preview, ts, unread, code, avatar) {
     var r = el('div', 'row');
     var av = el('div', 'av'); av.dataset.key = key;
     paintAvatar(av, name, avatar);
-    if (!avatar) WW.loadFriendAvatar(key).then(function (url) { if (url) paintAvatar(av, name, url); }).catch(function () {});
+    if (!avatar) WW.loadFriendAvatar(key, code).then(function (url) { if (url) paintAvatar(av, name, url); }).catch(function () {});
     var meta = el('div', 'meta'); meta.append(el('div', 'nm', name), el('div', 'pv', preview || ''));
     r.append(av, meta);
     if (unread) r.appendChild(el('span', 'un', String(unread)));
     else if (ts) r.appendChild(el('span', 'pv', ago(ts)));
     r.onclick = function () { openChat(key, name); };
+    if (code) {
+      var openCard = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (window.WWFriend) WWFriend.open({ code: code, name: name, avatar: avatar || avatarForKey(key) });
+        else openChat(key, name);
+      };
+      av.style.cursor = 'pointer';
+      av.onclick = openCard;
+      meta.querySelector('.nm').style.cursor = 'pointer';
+      meta.querySelector('.nm').onclick = openCard;
+    }
     return r;
   }
 

@@ -429,6 +429,7 @@
 
 // friend-message pop-ups while playing (who it's from + a short preview, with quick reply)
 (function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-msg-toast.js'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
+(function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-friend.js?v=20261227a'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
 
 // ---- play offline: the site's service worker keeps a copy of the game files (and Firebase's library), so a game you've
 // opened before still starts with no signal. Progress saved meanwhile syncs to your account when you're back online.
