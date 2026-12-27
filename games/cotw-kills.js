@@ -77,7 +77,7 @@
         squad = [];
         if (!A) return [];
         (A.friendsProgress || []).forEach(function (f) {
-            if (f && f.hasSave) squad.push({ name: f.name || f.code, avatar: f.avatar || '', color: f.color || '', kills: friendKills(f) });
+            if (f && f.hasSave) squad.push({ name: f.name || f.code, code: f.code || '', avatar: f.avatar || '', color: f.color || '', kills: friendKills(f) });
         });
         return (A.harvestLog || []).filter(function (h) { return h && h.map; })
             .slice().sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
@@ -102,7 +102,7 @@
         return squad.map(function (f) {
             var c = f.color || '#64748b';
             var face = f.avatar ? '<img src="' + esc(f.avatar) + '" alt="">' : '<span class="kt-pill-init">' + esc(String(f.name).charAt(0).toUpperCase()) + '</span>';
-            return '<span class="kt-pill" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;">' + face + '<b>' + f.kills.filter(fn).length + '</b></span>';
+            return '<span class="kt-pill" data-ww-friend-code="' + esc(f.code || '') + '" data-ww-friend-name="' + esc(f.name) + '" data-ww-friend-avatar="' + esc(f.avatar || '') + '" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;cursor:pointer">' + face + '<b>' + f.kills.filter(fn).length + '</b></span>';
         }).join('');
     }
 

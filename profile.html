@@ -23,6 +23,8 @@
 <link rel="stylesheet" href="assets/ww-shell.css">
 <script src="assets/ww-social.js"></script>
 <script src="assets/now-playing.js"></script>
+<script src="assets/track-score.js?v=20261227b"></script>
+<script src="assets/ww-friend.js?v=20261227a"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="assets/ww-shell.js"></script>
 <style>
@@ -471,20 +473,30 @@ function wlSkillsCard(saved) {
       <div><div style="display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.4rem"><div style="font-weight:800"><i class="fas fa-users"></i> Rebel Support</div><div class="mono" style="font-weight:800;color:#67e8f9">${rDone}/${rTot} ranks</div></div>${rebel}</div>
     </div></div>`;
 }
+const trackCatalogs = {};
+async function loadTrackCatalog(gameId) {
+  const id = (window.WWTrackScore && WWTrackScore.catalogFileId(gameId)) || String(gameId || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
+  if (!id) return null;
+  if (trackCatalogs[id] !== undefined) return trackCatalogs[id];
+  try {
+    const r = await fetch('public/games/' + id + '.json', { cache: 'force-cache' });
+    trackCatalogs[id] = r.ok ? await r.json() : null;
+  } catch (e) { trackCatalogs[id] = null; }
+  return trackCatalogs[id];
+}
 async function readTracking(fs, ids) {
   const out = [], seen = new Set();
   for (const id of ids) for (const p of Object.keys(TRACK_PLATS)) {
     let snap; try { snap = await fs.collection('user').doc(id).collection('platform').doc(p).collection('game').where('updatedAt', '>', new Date(0)).get(); } catch (e) { continue; }
-    snap.forEach(doc => {
-      const sk = p + '|' + doc.id; if (seen.has(sk)) return; seen.add(sk);
+    const docs = []; snap.forEach(doc => docs.push(doc));
+    for (const doc of docs) {
+      const sk = p + '|' + doc.id; if (seen.has(sk)) continue; seen.add(sk);
       const d = doc.data() || {};
-      const sets = [d.trophies, d.medals, d.missions].filter(Boolean).map(o => Object.values(o));
-      const total = sets.reduce((n, a) => n + a.length, 0);
-      const done = sets.reduce((n, a) => n + a.filter(x => x && (x.earned || x.completed)).length, 0)
-                 + Object.values(d.collectibles || {}).reduce((n, c) => n + Object.values((c && c.items) || {}).filter(i => i && i.collected).length, 0);
-      out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : doc.id, platform:({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p], status: total && done >= total ? 'Completed' : (done ? 'In progress' : 'Started'),
-        progress: total ? Math.round(Math.min(done, total) / total * 100) : null, poster:'', note: total ? `${Math.min(done, total)}/${total} tracked` : '', updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
-    });
+      const cat = await loadTrackCatalog(doc.id);
+      const sc = window.WWTrackScore ? WWTrackScore.score(d, cat) : { done:0, total:0, progress:null, complete:false, status:'Started', note:'' };
+      out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : doc.id, platform:({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p], status: sc.status,
+        progress: sc.progress, poster:'', note: sc.note, updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
+    }
   }
   out.sort((a, b) => num(b.updated) - num(a.updated));
   // same game saved twice on one platform: show it once. Each platform keeps its own row, even when the numbers match.
@@ -577,7 +589,7 @@ function friendsInner() {
   if (!S.friendsProg) return '';
   const head = `<div class="h2" style="margin:1rem 0 .5rem"><i class="fas fa-user-group"></i> Friends</div>`;
   if (!S.friendsProg.length) return head + '<div class="mute" style="font-size:.85rem">No friends added yet.</div>';
-  return head + S.friendsProg.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><a href="profile.html#${encodeURIComponent(f.code)}" onclick="setTimeout(()=>location.reload(),0)" style="color:inherit;text-decoration:none" title="Open ${esc(f.name)}'s profile">${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></a>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
+  return head + S.friendsProg.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><a href="profile.html#${encodeURIComponent(f.code)}" data-ww-friend-code="${esc(f.code)}" data-ww-friend-name="${esc(f.name)}" style="color:inherit;text-decoration:none;cursor:pointer" title="Open ${esc(f.name)}'s actions">${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></a>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
     (f.hidden ? '<div class="mute" style="font-size:.8rem">Keeps their tracking private.</div>' : f.games.length ? trackingRows(f.games) : '<div class="mute" style="font-size:.8rem">No tracked games yet.</div>') + '</div>').join('');
 }
 
@@ -856,7 +868,7 @@ async function openGame(g) {
   const earnedN = items.filter(t => t.earned).length;
   const frEarned = (f) => items.filter(t => f.map[t.id] && f.map[t.id].earned).length;
   let head = (note ? `<div class="mute" style="font-size:.78rem;margin-bottom:.5rem">${esc(note)}</div>` : '') + `<div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.6rem"><span class="chip live">${esc(S.U.username || 'Them')}: ${earnedN}/${items.length} earned</span>` +
-    friendsMaps.map(f => `<span class="chip">${esc(f.name)}: ${frEarned(f)}/${items.length}</span>`).join('') + '</div>';
+    friendsMaps.map(f => `<span class="chip" data-ww-friend-code="${esc(f.code)}" data-ww-friend-name="${esc(f.name)}" style="cursor:pointer">${esc(f.name)}: ${frEarned(f)}/${items.length}</span>`).join('') + '</div>';
   box.innerHTML = head + items.map(t => {
     const who = friendsMaps.filter(f => t.id && f.map[t.id] && f.map[t.id].earned);
     return `<div class="row" style="${t.earned ? '' : 'opacity:.6'}">

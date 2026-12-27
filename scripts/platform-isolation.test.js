@@ -31,9 +31,21 @@ assert.ok(src.includes("appState.platform !== 'ps'"), 'PSN sync must stay gated 
 assert.ok(src.includes("st.platform !== 'steam'"), 'Steam achievement sync must stay gated to Steam');
 assert.ok(src.includes('if (wantKey !== appState.saveKey()) return;') || src.includes("wantKey !== appState.saveKey()"),
     'async PSN sync must abort if the platform changed during the fetch');
-assert.ok(src.includes("readFriendSave([code], viewPlat ? [viewPlat] : [], gameName)"),
+assert.ok(src.includes("readFriendSave([code], viewPlat, gameName)"),
     'squad badges must read only the platform currently on screen');
-assert.ok(src.includes(".doc(plat)"), 'Firestore paths must use the normalized platform key');
+assert.ok(src.includes('async function readFriendSave(keys, platform, gameName)'),
+    'friend saves must be read for one platform at a time');
+assert.ok(!/readFriendSave\([^)]*\[(?:'ps'|\"ps\")/.test(src),
+    'squad reads must not pass every platform at once');
+assert.ok(src.includes("const steamView = viewPlat === 'steam' || viewPlat === 'pc'"),
+    'friend Steam achievements must follow the platform on screen, not the friend save platform');
+assert.ok(src.includes("viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps')"),
+    'friend PSN trophies must follow the PlayStation view');
+assert.ok(src.includes('!f.hidden && f.hasSave'),
+    'card badges must only show friends with a save on the platform on screen');
+assert.ok(src.includes('profile.avatar_url, profile.photoURL, profile.photo_url, profile.avatar, fObj.avatar_url'),
+    'squad avatars must prefer the live profile picture over the stale friends-list copy');
+assert.ok(src.includes(".doc(platKey)") || src.includes(".doc(plat)"), 'Firestore paths must use the normalized platform key');
 
 assert.strictEqual(normalizePlatformKey('Steam'), 'steam');
 assert.strictEqual(normalizePlatformKey('PlayStation'), 'ps');
@@ -111,5 +123,30 @@ hydrateAdditive(isolated, game);
 applySave(isolated, psSave);
 assert.strictEqual(collectedCount(isolated), 2);
 assert.strictEqual(isolated.collectibles.drone.items.d1.level, 3);
+
+// Squad view: a Steam-only friend must not appear on PlayStation cards, and vice versa.
+function squadOnPlatform(friends, viewPlat) {
+    return friends.filter(f => f.saves && f.saves[viewPlat]).map(f => f.name);
+}
+const squad = [
+    { name: 'DT', saves: { steam: { weapons: true } } },
+    { name: 'Ray', saves: { ps: { weapons: true } } }
+];
+assert.deepStrictEqual(squadOnPlatform(squad, 'ps'), ['Ray'], 'PlayStation cards must not list a Steam-only friend');
+assert.deepStrictEqual(squadOnPlatform(squad, 'steam'), ['DT'], 'Steam cards must not list a PlayStation-only friend');
+
+function pickFriendAvatar() {
+    for (const v of arguments) {
+        const s = String(v || '').trim().replace(/^http:\/\//i, 'https://');
+        if (/^(https:\/\/|data:image\/|\/)/i.test(s)) return s;
+    }
+    return '';
+}
+assert.strictEqual(
+    pickFriendAvatar('https://cdn.example/live.png', '', 'https://cdn.example/stale.png'),
+    'https://cdn.example/live.png',
+    'live profile avatar must win over the friends-list snapshot'
+);
+assert.strictEqual(pickFriendAvatar('', 'https://cdn.example/stale.png'), 'https://cdn.example/stale.png');
 
 console.log('platform-isolation ok');

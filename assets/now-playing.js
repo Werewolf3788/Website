@@ -57,7 +57,11 @@
     var sid = String(who.steam || '').trim(); if (!sid) return null;
     var m = sid.match(/\b(7656119\d{10})\b/) || sid.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);
     if (m) sid = m[1];
-    if (!/^7656119\d{10}$/.test(sid)) { var vn = await dbGet(db, 'platforms/steam_vanity/' + safe(sid.toLowerCase())); sid = typeof vn === 'string' ? vn : ''; }
+    if (!/^7656119\d{10}$/.test(sid)) {
+      var vn = await dbGet(db, 'platforms/steam_vanity/' + safe(sid.toLowerCase()));
+      if (typeof vn !== 'string' && /\s/.test(sid)) vn = await dbGet(db, 'platforms/steam_vanity/' + safe(sid.replace(/\s+/g, '').toLowerCase()));
+      sid = typeof vn === 'string' ? vn : '';
+    }
     if (!sid) return null;
     var sp = await dbGet(db, 'platforms/steam_users/' + sid + '/profile');
     if (sp) av.push(sp.avatar);

@@ -1781,253 +1781,6 @@
         }
       ]
     },
-    "gunsmith_scopes": {
-      "quest_name": "Gunsmith Scopes",
-      "region": "Bolivia-wide",
-      "description": "All 16 scopes you can find in Accessory Cases, with where each case is and Lat/Long. Iron sights and the Polymer BUIS come with the gun. Ticking a scope here doesn't tick its Accessory Case card (and vice versa); search the scope name to find both.",
-      "items": [
-        {
-          "id": "part_scope_compm4",
-          "name": "CompM4",
-          "region": "Ocoro",
-          "lat": -17.7411,
-          "long": -62.3903,
-          "location": "🔫 SMG, Assault Rifle · Just north of Outpost · 📍 -17.7411, -62.3903",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "Offers 2x zoom. Fits: Submachine Gun, Assault Rifle. Just north of Outpost (Road patrols start here). 📍 Lat -17.7411, Long -62.3903. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/ocoro.jpg",
-          "map_x": 0.58562,
-          "map_y": 0.57016
-        },
-        {
-          "id": "part_scope_digital_scope",
-          "name": "Digital Scope",
-          "region": "Monte Puncu",
-          "lat": -14.403,
-          "long": -61.6573,
-          "location": "🔫 SMG, Assault Rifle, Sniper · East of Secure Barn 01 · 📍 -14.403, -61.6573",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "Adjust the electronic zoom while aiming. Fits: Submachine Gun, Assault Rifle, Sniper Rifle. East of Secure Barn 01 (A barn where the cartel stores dried coca leaves). 📍 Lat -14.403, Long -61.6573. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
-          "map_x": 0.66992,
-          "map_y": 0.18072
-        },
-        {
-          "id": "part_scope_exps_g33",
-          "name": "EXPS & G33",
-          "region": "Monte Puncu",
-          "lat": -14.0757,
-          "long": -61.4929,
-          "location": "🔫 Assault Rifle · West of Outpost · 📍 -14.0757, -61.4929",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A red dot sight plus scope. Toggle the scope while aiming. Fits: Assault Rifle. West of Outpost (A relay for cartel vehicles and convoys). 📍 Lat -14.0757, Long -61.4929. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
-          "map_x": 0.68886,
-          "map_y": 0.14254
-        },
-        {
-          "id": "part_scope_exps3",
-          "name": "EXPS3",
-          "region": "Caimanes",
-          "lat": -16.8021,
-          "long": -60.5734,
-          "location": "🔫 SMG, Shotgun, Assault Rifle, LMG · At Malpaso Farm · 📍 -16.8021, -60.5734",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A holographic sight. Swap reticles while aiming. Fits: Submachine Gun, Shotgun, Assault Rifle, Light Machine Gun. At Malpaso Farm (A corn farm). 📍 Lat -16.8021, Long -60.5734. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/caimanes.jpg",
-          "map_x": 0.79528,
-          "map_y": 0.46082
-        },
-        {
-          "id": "part_scope_g28",
-          "name": "G28",
-          "region": "Inca Camina",
-          "lat": -20.4377,
-          "long": -64.8378,
-          "location": "🔫 Sniper · At Archaeological Site · 📍 -20.4377, -64.8378",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A 5x scope. Switch to a red dot sight while aiming. Fits: Sniper Rifle. At Archaeological Site (A pre-Columbian site studied by archaeologists). 📍 Lat -20.4377, Long -64.8378. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/inca_camina.jpg",
-          "map_x": 0.30332,
-          "map_y": 0.88452
-        },
-        {
-          "id": "part_scope_micro_t_1",
-          "name": "Micro T-1",
-          "region": "Malca",
-          "lat": -20.1349,
-          "long": -63.1337,
-          "location": "🔫 SMG, Shotgun, Assault Rifle, LMG · At Los Críos de la Muerte · 📍 -20.1349, -63.1337",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A red dot scope. Fits: Submachine Gun, Shotgun, Assault Rifle, Light Machine Gun. At Los Críos de la Muerte (A gift from El Cardenal). 📍 Lat -20.1349, Long -63.1337. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/malca.jpg",
-          "map_x": 0.50002,
-          "map_y": 0.84941
-        },
-        {
-          "id": "part_scope_micro_t_1_g33",
-          "name": "Micro T-1 & G33",
-          "region": "Koani",
-          "lat": -14.7162,
-          "long": -66.2979,
-          "location": "🔫 SMG, Assault Rifle · At El Albergue · 📍 -14.7162, -66.2979",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A red dot sight plus scope. Toggle the scope while aiming. Fits: Submachine Gun, Assault Rifle. At El Albergue (A rebel hideout now controlled by hostiles). 📍 Lat -14.7162, Long -66.2979. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/koani.jpg",
-          "map_x": 0.13419,
-          "map_y": 0.21667
-        },
-        {
-          "id": "part_scope_panoramic_sight",
-          "name": "Panoramic Sight",
-          "region": "Itacua",
-          "lat": -17.6687,
-          "long": -63.1447,
-          "location": "🔫 SMG, Shotgun, Assault Rifle, LMG · At Atollo Farm · 📍 -17.6687, -63.1447",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A holographic sight. Swap reticles while aiming. Fits: Submachine Gun, Shotgun, Assault Rifle, Light Machine Gun. At Atollo Farm (A farm occupied by the cartel). 📍 Lat -17.6687, Long -63.1447. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/itacua.jpg",
-          "map_x": 0.49851,
-          "map_y": 0.56161
-        },
-        {
-          "id": "part_scope_pk_as",
-          "name": "PK-AS",
-          "region": "Itacua",
-          "lat": -17.2444,
-          "long": -62.6412,
-          "location": "🔫 SMG, Assault Rifle · Just west of F.O.B. Armadillo · 📍 -17.2444, -62.6412",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A well-made Russian sight, good for CQB. Fits: Submachine Gun, Assault Rifle. Just west of F.O.B. Armadillo (This riverine base controls the eastern border). 📍 Lat -17.2444, Long -62.6412. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/itacua.jpg",
-          "map_x": 0.5566,
-          "map_y": 0.51217
-        },
-        {
-          "id": "part_scope_pks_07",
-          "name": "PKS-07",
-          "region": "San Mateo",
-          "lat": -14.8745,
-          "long": -64.1105,
-          "location": "🔫 Sniper · At Checkpoint · 📍 -14.8745, -64.1105",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine). 📍 Lat -14.8745, Long -64.1105. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.38674,
-          "map_y": 0.23542
-        },
-        {
-          "id": "part_scope_posp",
-          "name": "POSP",
-          "region": "Koani",
-          "lat": -14.1851,
-          "long": -65.491,
-          "location": "🔫 Assault Rifle, Sniper · At Checkpoint · 📍 -14.1851, -65.491",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A 4x scope used by the Chinese Army. Fits: Assault Rifle, Sniper Rifle. At Checkpoint (Controls road traffic). 📍 Lat -14.1851, Long -65.491. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/koani.jpg",
-          "map_x": 0.2273,
-          "map_y": 0.1548
-        },
-        {
-          "id": "part_scope_rus_red_dot_g33",
-          "name": "RUS Red Dot & G33",
-          "region": "Media Luna",
-          "lat": -14.5039,
-          "long": -64.8003,
-          "location": "🔫 Assault Rifle · At Acevedo · 📍 -14.5039, -64.8003",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A red dot sight plus scope. Toggle the scope while aiming. Fits: Assault Rifle. At Acevedo (The center of beef breeding in Media Luna). 📍 Lat -14.5039, Long -64.8003. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
-          "map_x": 0.30707,
-          "map_y": 0.19209
-        },
-        {
-          "id": "part_scope_russian_red_dot",
-          "name": "Russian Red Dot",
-          "region": "Villa Verde",
-          "lat": -14.6001,
-          "long": -59.1902,
-          "location": "🔫 SMG, Shotgun, Assault Rifle, LMG · Just east of Quya Secure Barn · 📍 -14.6001, -59.1902",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A Russian-made red dot sight. Swap the reticle while aiming. Fits: Submachine Gun, Shotgun, Assault Rifle, Light Machine Gun. Just east of Quya Secure Barn (A barn where the cartel stores dried coca leaves). 📍 Lat -14.6001, Long -59.1902. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
-          "map_x": 0.95503,
-          "map_y": 0.20348
-        },
-        {
-          "id": "part_scope_t5xi_tactical",
-          "name": "T5Xi Tactical",
-          "region": "Koani",
-          "lat": -13.4042,
-          "long": -65.5958,
-          "location": "🔫 Sniper · Just north of Huertas Mine · 📍 -13.4042, -65.5958",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A powerful sniper scope. Fits: Sniper Rifle. Just north of Huertas Mine (Exploited by Operación Minera de Zinc Ancoruma). 📍 Lat -13.4042, Long -65.5958. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/koani.jpg",
-          "map_x": 0.21512,
-          "map_y": 0.06366
-        },
-        {
-          "id": "part_scope_ta31h",
-          "name": "TA31H",
-          "region": "Espiritu Santo",
-          "lat": -15.3606,
-          "long": -61.106,
-          "location": "🔫 Assault Rifle, Sniper · At Shrine of Loyalty · 📍 -15.3606, -61.106",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "An ACOG 4x scope with a horseshoe reticle. Fits: Assault Rifle, Sniper Rifle. At Shrine of Loyalty (Praying here protects you from betrayal). 📍 Lat -15.3606, Long -61.106. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/espiritu_santo.jpg",
-          "map_x": 0.73366,
-          "map_y": 0.29253
-        },
-        {
-          "id": "part_scope_tars101",
-          "name": "TARS101",
-          "region": "Pucara",
-          "lat": -18.8913,
-          "long": -63.1444,
-          "location": "🔫 Sniper · At El Nido de Cóndores · 📍 -18.8913, -63.1444",
-          "category": "Scope",
-          "tags": "scope accessory case",
-          "guide": "A 4.5-5.5x advanced combat optic. Fits: Sniper Rifle. At El Nido de Cóndores (A rebel hideout now controlled by hostiles). 📍 Lat -18.8913, Long -63.1444. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
-          "image_url": "/Images/wildlands/icons/accessory_case.png",
-          "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
-          "map_x": 0.49867,
-          "map_y": 0.70428
-        }
-      ]
-    },
     "recommended_weapons": {
       "quest_name": "Recommended Weapons",
       "region": "Bolivia-wide",
@@ -2270,6 +2023,10 @@
       ]
     },
     "store_highlights": {
+      "platforms": [
+        "ps",
+        "xbox"
+      ],
       "quest_name": "Store Highlights",
       "region": "In-game Store",
       "description": "In-game Store Highlights packs. Each pack lists its Store path, credit price, and the items in that pack. Tick a pack when you own it, and tick each included item once it is unlocked. Weapons Collection 2, R6 Collection, and Virtuous Venom are listed as packs; open each pack in the Store to see its full item list.",
@@ -2409,7 +2166,7 @@
     "store_collections": {
       "quest_name": "Store Collections",
       "region": "In-game Store",
-      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone.",
+      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone. The list follows the platform you picked: the Steam Store sells more packs here than PlayStation.",
       "items": [
         {
           "id": "store_cl_ghost_raccoon",
@@ -2830,6 +2587,272 @@
           "tags": "store vehicle helicopter gatling chopper drop-off armed",
           "guide": "How to get the Gatling Chopper.\n\nRebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe Gatling Chopper is a light chopper with miniguns. Rebel Ops only raise Vehicle Drop-Off to the basic unarmed helicopter. Tick this card once the Gatling Chopper is unlocked and you can cycle to it in the Vehicle Drop-Off wheel.\n\nSee the guides \"How to get the Gatling chopper\" and \"In-game Store: Highlights, Collections, and credits\".",
           "code": "ST-CL-42"
+        },
+        {
+          "id": "store_steam_predator",
+          "name": "Predator",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 2197 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections predator",
+          "guide": "How to get: In-game Store → Collections → Predator. Price: 2197 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nThe Store says these items are also available in the Predator Premium Pack DLC. Open the pack in the Store to see every included item.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-43"
+        },
+        {
+          "id": "store_steam_santa_blanca_fleet",
+          "name": "Santa Blanca Fleet",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 1000 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections santa blanca fleet vehicle pack helicopter",
+          "guide": "How to get: In-game Store → Collections → Santa Blanca Fleet. Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nItems in the pack: Santa Blanca Helicopter; Santa Blanca Trophy Buggy; Santa Blanca APC; Trophy Truck.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-44"
+        },
+        {
+          "id": "store_steam_unidad_fleet",
+          "name": "Unidad Fleet",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 800 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections unidad fleet vehicle pack helicopter",
+          "guide": "How to get: In-game Store → Collections → Unidad Fleet. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nItems in the pack: Unidad Helicopter; Unidad Buggy; Unidad APC.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-45"
+        },
+        {
+          "id": "store_steam_splinter_cell_equipment",
+          "name": "Splinter Cell Equipment",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 1117 credits, sale price 700 credits (−37%)",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections splinter cell equipment",
+          "guide": "How to get: In-game Store → Collections → Splinter Cell Equipment. Price: 1117 credits, shown on sale for 700 credits (−37%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-46"
+        },
+        {
+          "id": "store_steam_virtuous_venom",
+          "name": "Virtuous Venom",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 2700 credits, sale price 1500 credits (−44%)",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections virtuous venom",
+          "guide": "How to get: In-game Store → Collections → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-47"
+        },
+        {
+          "id": "store_steam_coalition_slayer",
+          "name": "Coalition Slayer",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 2700 credits, sale price 1500 credits (−44%)",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections coalition slayer",
+          "guide": "How to get: In-game Store → Collections → Coalition Slayer. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-48"
+        },
+        {
+          "id": "store_steam_spartan_general",
+          "name": "Spartan General",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 2300 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections spartan general",
+          "guide": "How to get: In-game Store → Collections → Spartan General. Price: 2300 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-49"
+        },
+        {
+          "id": "store_steam_yeti_hunter",
+          "name": "Yeti Hunter",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 400 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections yeti hunter",
+          "guide": "How to get: In-game Store → Collections → Yeti Hunter. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-50"
+        },
+        {
+          "id": "store_steam_veteran",
+          "name": "Veteran",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 700 credits, sale price 400 credits (−43%)",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections veteran",
+          "guide": "How to get: In-game Store → Collections → Veteran. Price: 700 credits, shown on sale for 400 credits (−43%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-51"
+        },
+        {
+          "id": "store_steam_civil_war",
+          "name": "Civil War",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 700 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections civil war",
+          "guide": "How to get: In-game Store → Collections → Civil War. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-52"
+        },
+        {
+          "id": "store_steam_cyber",
+          "name": "Cyber",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 700 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections cyber",
+          "guide": "How to get: In-game Store → Collections → Cyber. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-53"
+        },
+        {
+          "id": "store_steam_day_of_the_skull",
+          "name": "Day of the Skull",
+          "region": "Store · Collections",
+          "location": "In-game Store → Collections · 700 credits",
+          "category": "Store pack",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store collections day of the skull",
+          "guide": "How to get: In-game Store → Collections → Day of the Skull. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "code": "ST-CL-54"
+        },
+        {
+          "id": "store_steam_sb_helicopter",
+          "name": "Santa Blanca Helicopter",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Collections → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle helicopter armed santa blanca drop-off",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Collections → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nRebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nStore text: a famous Santa Blanca drug lord left these vehicles behind after a deadly raid.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-55"
+        },
+        {
+          "id": "store_steam_sb_trophy_buggy",
+          "name": "Santa Blanca Trophy Buggy",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Collections → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle santa blanca trophy buggy fleet",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Collections → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-56"
+        },
+        {
+          "id": "store_steam_sb_apc",
+          "name": "Santa Blanca APC",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Collections → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle santa blanca apc fleet",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Collections → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-57"
+        },
+        {
+          "id": "store_steam_sb_trophy_truck",
+          "name": "Trophy Truck",
+          "region": "Store · Santa Blanca Fleet",
+          "location": "In-game Store → Collections → Santa Blanca Fleet · 1000 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle trophy truck santa blanca fleet",
+          "guide": "How to get: included in the Santa Blanca Fleet pack. In-game Store → Collections → Santa Blanca Fleet. Pack price: 1000 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-58"
+        },
+        {
+          "id": "store_steam_un_helicopter",
+          "name": "Unidad Helicopter",
+          "region": "Store · Unidad Fleet",
+          "location": "In-game Store → Collections → Unidad Fleet · 800 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle helicopter armed unidad drop-off",
+          "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Collections → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nRebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nStore text: with this set of vehicles, the power of the Unidad is within easy reach.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-59"
+        },
+        {
+          "id": "store_steam_un_buggy",
+          "name": "Unidad Buggy",
+          "region": "Store · Unidad Fleet",
+          "location": "In-game Store → Collections → Unidad Fleet · 800 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle unidad buggy fleet",
+          "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Collections → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-60"
+        },
+        {
+          "id": "store_steam_un_apc",
+          "name": "Unidad APC",
+          "region": "Store · Unidad Fleet",
+          "location": "In-game Store → Collections → Unidad Fleet · 800 credits for the pack",
+          "category": "Vehicle",
+          "platforms": [
+            "steam",
+            "pc"
+          ],
+          "tags": "steam store vehicle unidad apc fleet",
+          "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Collections → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
+          "code": "ST-CL-61"
         }
       ]
     },
@@ -5467,18 +5490,18 @@
         },
         {
           "region": "P.N. de Agua Verde",
-          "lat": -15.2961,
-          "long": -61.578,
+          "lat": -15.2788,
+          "long": -61.5810,
           "id": "ksf_p_n_de_agua_verde_03",
           "name": "An Offer You Can't Refuse",
-          "location": "Recording #3 of 11 · Just north of Arroyo Baya · 📍 -15.2961, -61.578",
+          "location": "Recording #3 of 11 · Just north of Arroyo Baya, upstairs on the counter next to the sink and coffee maker in the gray building with green ALLALOLA lettering · 📍 -15.2788, -61.5810",
           "category": "Document",
-          "guide": "Carzita and a government minister discuss putting a resort and casino inside one of Bolivia's national parks. Carzita overcomes the minister's doubts by pointing out how sloppy the casino can be with its accounting, in the minister's favor. Just north of Arroyo Baya (A pro-rebel cow town). 📍 Lat -15.2961, Long -61.578.",
+          "guide": "Carzita and a government minister discuss putting a resort and casino inside one of Bolivia's national parks. Carzita overcomes the minister's doubts by pointing out how sloppy the casino can be with its accounting, in the minister's favor. Just north of Arroyo Baya (A pro-rebel cow town). Look for the gray building with green \"ALLALOLA\" lettering, a red awning over the front door, and two red-yellow-green flags. Outside the front door, a town sign points right toward Villa Verde and right toward Puerto Grande. To the right of the building is a weathered stone building with a bell: red around the base, stone-colored in the middle, and blue up by the bell, with a red roof and a partially painted cross, and some paint missing. Go upstairs; the recording is on the counter next to the sink and coffee maker, with a trash can to the left. 📍 Lat -15.2788, Long -61.5810.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/p_n_de_agua_verde.jpg",
           "tags": "kingslayer file document",
-          "map_x": 0.67916,
-          "map_y": 0.28495,
+          "map_x": 0.67897,
+          "map_y": 0.2827,
           "code": "KF-PNV-03"
         },
         {
@@ -5935,18 +5958,26 @@
         },
         {
           "region": "San Mateo",
-          "lat": -16.1992,
-          "long": -63.6867,
+          "lat": -16.1813,
+          "long": -63.6842,
           "id": "ksf_san_mateo_03",
           "name": "La Cancion del Pozolero",
-          "location": "Recording #3 of 11 · Just southeast of Outpost · 📍 -16.1992, -63.6867",
+          "location": "Recording #3 of 11 · Santa Blanca Outpost (2nd floor of the main concrete communications building with the tire mural & satellite dish, on the back-office desk past the server racks) · 📍 -16.1813, -63.6842",
           "category": "Document",
           "guide": "El Pozolero sings a Mexican nursery rhyme as he dissolves a dead body. Just southeast of Outpost (Communications center controlling the southern border). 📍 Lat -16.1992, Long -63.6867.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_outpost.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_map.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_building.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_upstairs.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_spot.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_cancion_file.jpg"
+          ],
           "tags": "kingslayer file document",
-          "map_x": 0.4358,
-          "map_y": 0.39006,
+          "map_x": 0.43611,
+          "map_y": 0.38804,
           "code": "KF-SMT-03"
         },
         {
@@ -6063,18 +6094,26 @@
         },
         {
           "region": "San Mateo",
-          "lat": -15.3185,
-          "long": -64.5531,
+          "lat": -15.2968,
+          "long": -64.5498,
           "id": "ksf_san_mateo_11",
           "name": "Pishtacos",
-          "location": "Legend #11 of 11 · At Abandoned House · 📍 -15.3185, -64.5531",
+          "location": "Legend #11 of 11 · Abandoned House in central San Mateo (southeast of the Train Station, east of San Vicente), inside the small weathered hillside house · 📍 -15.2968, -64.5498",
           "category": "Legend",
-          "guide": "According to folklore, the Pishtaco is a kind of vampire or bogeyman, typically from the Andes. Described as a human-like figure with white skin and a pale face, he kidnaps lone travelers at night, sometimes killing them, in order to steal their body fat. Indeed, the body fat is important in the Andes because it is considered a sign of wealth and good health. Note that the Pishtaco's description is a clear reference to Spanish and other European settlers. At Abandoned House (The inhabitants mysteriously disappeared). 📍 Lat -15.3185, Long -64.5531.",
+          "guide": "According to folklore, the Pishtaco is a kind of vampire or bogeyman, typically from the Andes. Described as a human-like figure with white skin and a pale face, he kidnaps lone travelers at night, sometimes killing them, in order to steal their body fat. Indeed, the body fat is important in the Andes because it is considered a sign of wealth and good health. Note that the Pishtaco's description is a clear reference to Spanish and other European settlers. At Abandoned House (The inhabitants mysteriously disappeared) in central San Mateo, southeast of the Train Station and east of San Vicente: go inside the small weathered hillside house with a checkered tile floor. The Kingslayer File is sitting on the floor directly beneath the small candle-lit wooden table/altar with flowers next to the boarded-up green door. 📍 Lat -15.2968, Long -64.5498.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_map.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_map_close.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_building_nv.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_building.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_spot.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_file.jpg"
+          ],
           "tags": "kingslayer file legend",
-          "map_x": 0.33569,
-          "map_y": 0.28718,
+          "map_x": 0.33616,
+          "map_y": 0.2848,
           "code": "KF-SMT-11"
         },
         {
@@ -9664,7 +9703,11 @@
           "location_image_url": "/Images/wildlands/provinces/caimanes.jpg",
           "map_x": 0.79528,
           "map_y": 0.46082,
-          "code": "AC-CAI-01"
+          "code": "AC-CAI-01",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_exps3"
+          ]
         },
         {
           "region": "Caimanes",
@@ -9814,7 +9857,11 @@
           "location_image_url": "/Images/wildlands/provinces/espiritu_santo.jpg",
           "map_x": 0.73366,
           "map_y": 0.29253,
-          "code": "AC-ESP-05"
+          "code": "AC-ESP-05",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_ta31h"
+          ]
         },
         {
           "region": "Flor de Oro",
@@ -9964,7 +10011,11 @@
           "location_image_url": "/Images/wildlands/provinces/inca_camina.jpg",
           "map_x": 0.30332,
           "map_y": 0.88452,
-          "code": "AC-INC-04"
+          "code": "AC-INC-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_g28"
+          ]
         },
         {
           "region": "Itacua",
@@ -10009,7 +10060,11 @@
           "location_image_url": "/Images/wildlands/provinces/itacua.jpg",
           "map_x": 0.5566,
           "map_y": 0.51217,
-          "code": "AC-ITA-03"
+          "code": "AC-ITA-03",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_pk_as"
+          ]
         },
         {
           "region": "Itacua",
@@ -10024,7 +10079,11 @@
           "location_image_url": "/Images/wildlands/provinces/itacua.jpg",
           "map_x": 0.49851,
           "map_y": 0.56161,
-          "code": "AC-ITA-04"
+          "code": "AC-ITA-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_panoramic_sight"
+          ]
         },
         {
           "region": "Itacua",
@@ -10054,7 +10113,11 @@
           "location_image_url": "/Images/wildlands/provinces/koani.jpg",
           "map_x": 0.21512,
           "map_y": 0.06366,
-          "code": "AC-KOA-01"
+          "code": "AC-KOA-01",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_t5xi_tactical"
+          ]
         },
         {
           "region": "Koani",
@@ -10069,7 +10132,11 @@
           "location_image_url": "/Images/wildlands/provinces/koani.jpg",
           "map_x": 0.2273,
           "map_y": 0.1548,
-          "code": "AC-KOA-02"
+          "code": "AC-KOA-02",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_posp"
+          ]
         },
         {
           "region": "Koani",
@@ -10114,7 +10181,11 @@
           "location_image_url": "/Images/wildlands/provinces/koani.jpg",
           "map_x": 0.13419,
           "map_y": 0.21667,
-          "code": "AC-KOA-05"
+          "code": "AC-KOA-05",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_micro_t_1_g33"
+          ]
         },
         {
           "region": "Koani",
@@ -10309,7 +10380,11 @@
           "location_image_url": "/Images/wildlands/provinces/malca.jpg",
           "map_x": 0.50002,
           "map_y": 0.84941,
-          "code": "AC-MAL-04"
+          "code": "AC-MAL-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_micro_t_1"
+          ]
         },
         {
           "region": "Media Luna",
@@ -10369,7 +10444,11 @@
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
           "map_x": 0.30707,
           "map_y": 0.19209,
-          "code": "AC-MED-04"
+          "code": "AC-MED-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_rus_red_dot_g33"
+          ]
         },
         {
           "region": "Media Luna",
@@ -10474,7 +10553,11 @@
           "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
           "map_x": 0.66992,
           "map_y": 0.18072,
-          "code": "AC-MPU-02"
+          "code": "AC-MPU-02",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_digital_scope"
+          ]
         },
         {
           "region": "Monte Puncu",
@@ -10489,7 +10572,11 @@
           "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
           "map_x": 0.68886,
           "map_y": 0.14254,
-          "code": "AC-MPU-03"
+          "code": "AC-MPU-03",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_exps_g33"
+          ]
         },
         {
           "region": "Monte Puncu",
@@ -10609,7 +10696,11 @@
           "location_image_url": "/Images/wildlands/provinces/ocoro.jpg",
           "map_x": 0.58562,
           "map_y": 0.57016,
-          "code": "AC-OCO-02"
+          "code": "AC-OCO-02",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_compm4"
+          ]
         },
         {
           "region": "Ocoro",
@@ -10759,7 +10850,11 @@
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
           "map_x": 0.49867,
           "map_y": 0.70428,
-          "code": "AC-PUC-04"
+          "code": "AC-PUC-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_tars101"
+          ]
         },
         {
           "region": "Pucara",
@@ -10853,32 +10948,45 @@
         },
         {
           "region": "San Mateo",
-          "lat": -14.8496,
-          "long": -64.8645,
+          "lat": -14.8263,
+          "long": -64.8621,
           "id": "ac_san_mateo_01",
           "name": "Stock: Folded Buttstock",
-          "location": "🔫 Assault Rifle · At La Casa Abandonada · 📍 -14.8496, -64.8645",
+          "location": "🔫 Assault Rifle · La Casa Abandonada, small stone shack with a thatched roof just west of the railroad tracks, south of Acevedo / north of Train Station · 📍 -14.8263, -64.8621",
           "category": "Stock",
-          "guide": "Folded for mobility, but gives less stability while aiming. Fits: Assault Rifle. At La Casa Abandonada (A rebel hideout now controlled by the hostiles). 📍 Lat -14.8496, Long -64.8645.",
+          "guide": "Folded for mobility, but gives less stability while aiming. Fits: Assault Rifle. At La Casa Abandonada (A rebel hideout now controlled by the hostiles), south of Acevedo and north of Train Station: look for the small stone shack with a thatched roof just west of the railroad tracks. Inside, the Accessory Case is on the wooden cabinet in the corner next to the boarded-up door, with red suitcases on the checkered floor and a candlelit table by the window. 📍 Lat -14.8263, Long -64.8621.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.29969,
-          "map_y": 0.23242,
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_01_map.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_01_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_01_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_01.jpg"
+          ],
+          "map_x": 0.3001,
+          "map_y": 0.22988,
           "code": "AC-SMT-01"
         },
         {
           "region": "San Mateo",
-          "lat": -16.1465,
-          "long": -63.6942,
+          "lat": -16.1282,
+          "long": -63.6911,
           "id": "ac_san_mateo_02",
           "name": "Barrel: Long Barrel",
-          "location": "🔫 Sniper · Just north of Outpost · 📍 -16.1465, -63.6942",
+          "location": "🔫 Sniper · Santa Blanca Outpost (inside the Armeria building on the blue metal shelf beside the doorway) · 📍 -16.1282, -63.6911",
           "category": "Barrel",
           "guide": "Increases muzzle velocity. Fits: Sniper Rifle. Just north of Outpost (Communications center controlling the southern border). 📍 Lat -16.1465, Long -63.6942.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.43493,
-          "map_y": 0.38391,
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_map_wide.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_outpost.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_spot.jpg"
+          ],
+          "map_x": 0.43531,
+          "map_y": 0.38184,
           "code": "AC-SMT-02"
         },
         {
@@ -10898,18 +11006,28 @@
         },
         {
           "region": "San Mateo",
-          "lat": -14.8745,
-          "long": -64.1105,
+          "lat": -14.8521,
+          "long": -64.1083,
           "id": "ac_san_mateo_04",
           "name": "Scope: PKS-07",
-          "location": "🔫 Sniper · At Checkpoint · 📍 -14.8745, -64.1105",
+          "location": "🔫 Sniper · Roadside brick guardhouse/checkpoint at the highway T-intersection by the gas station, south of Archaeology / west of Cardoza · 📍 -14.8521, -64.1083",
           "category": "Scope",
-          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine). 📍 Lat -14.8745, Long -64.1105.",
+          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine): the roadside brick guardhouse/checkpoint at the highway T-intersection by the gas station, south of Archaeology / west of Cardoza, northwest of Alicia Town. Look for the small brick building with sandbags across the road from the PARE marking. Inside, the Accessory Case is on the lower-middle metal shelving rack right next to the doorway. 📍 Lat -14.8521, Long -64.1083.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.38674,
-          "map_y": 0.23542,
-          "code": "AC-SMT-04"
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_04_map.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04.jpg"
+          ],
+          "map_x": 0.38714,
+          "map_y": 0.23289,
+          "code": "AC-SMT-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_pks_07"
+          ]
         },
         {
           "region": "Tabacal",
@@ -11033,7 +11151,11 @@
           "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
           "map_x": 0.95503,
           "map_y": 0.20348,
-          "code": "AC-VVE-04"
+          "code": "AC-VVE-04",
+          "tags": "scope accessory case",
+          "legacy_ids": [
+            "part_scope_russian_red_dot"
+          ]
         }
       ]
     },
@@ -17165,8 +17287,9 @@
           "ordered": true,
           "points": [
             "From the Wildlands main menu or the pause menu, open Store.",
-            "Highlights shows featured packs: Weapons Collection 2 (1600 credits), Santa Blanca Fleet (1000), El Patrón (1000), Unidad Fleet (800), R6 Collection (4800, sale 3600), and Virtuous Venom (2700, sale 1500).",
+            "On PlayStation, Highlights shows featured packs: Weapons Collection 2 (1600 credits), Santa Blanca Fleet (1000), El Patrón (1000), Unidad Fleet (800), R6 Collection (4800, sale 3600), and Virtuous Venom (2700, sale 1500).",
             "Collections holds the rebundled packs, including Ghost Raccoon, El Patrón, Motors & Rotors, Equipment Collection, Challenge Rewards (FREE), Drilling, and Facial Paints.",
+            "On Steam, Collections also sells Predator (2197 credits), Santa Blanca Fleet (1000), Unidad Fleet (800), Splinter Cell Equipment (1117, sale 700), Virtuous Venom (2700, sale 1500), Coalition Slayer (2700, sale 1500), Spartan General (2300), Yeti Hunter (400), Veteran (700, sale 400), Civil War (700), Cyber (700), and Day of the Skull (700). Pick Steam in the platform menu to track them.",
             "Open a pack to see its item list, credit price, and the caution that many packs are unavailable in Ghost War.",
             "Buy with the blue Ghost Recon credit balance, or claim Challenge Rewards for free. Buy Credits is on the Store if you need more credits.",
             "Sale prices move. Check the price the Store shows when you buy."
@@ -17195,7 +17318,7 @@
             "Do Rebel Ops until Vehicle Drop-Off reaches Power 3. That skill only unlocks up to the basic unarmed helicopter.",
             "Armed choppers, including the Santa Blanca Helicopter, Unidad Helicopter, and Gatling Chopper, come from Store Collections / Vehicle Packs and free Challenge Rewards.",
             "Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update (Title Update 1.32). Crates bought before the update can still be opened.",
-            "Buy Santa Blanca Fleet or Unidad Fleet on Highlights if you want those armed faction helicopters. Check Motors & Rotors and the free Challenge Rewards collection for other Store vehicles.",
+            "Buy Santa Blanca Fleet or Unidad Fleet (Highlights on PlayStation, Collections on Steam) if you want those armed faction helicopters. Check Motors & Rotors and the free Challenge Rewards collection for other Store vehicles.",
             "Hold the Rebel Support wheel (PlayStation R1, PC Tab), choose Vehicle Drop-Off, then cycle unlocked vehicles with Left/Right D-pad on console or Q/E on PC."
           ]
         },
@@ -17723,5 +17846,5 @@
       "rank": "BRONZE"
     }
   ],
-  "collectibles_total": 1003
+  "collectibles_total": 1006
 }

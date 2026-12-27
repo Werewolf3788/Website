@@ -332,6 +332,7 @@ window.appState = {
 
     hydrateFromRawJson: function(data) {
         if (!data || typeof data !== 'object') return;
+        this._platformLists = false;
         this._loadedKey = null; this._keptSaved = null; // state is blank again until the save is read back in
         this.gameData = data;
         applyGameBackground(data);
@@ -359,7 +360,15 @@ window.appState = {
         if (data.collectibles && typeof data.collectibles === 'object') {
             for (const cKey in data.collectibles) {
                 const group = data.collectibles[cKey];
-                const rawItems = group?.items ? (Array.isArray(group.items) ? group.items : Object.values(group.items)) : [];
+                // "platforms" on a group or an item (e.g. ["steam","pc"]) means only those platforms have it (Wildlands Store).
+                const here = (o) => {
+                    if (!o || !Array.isArray(o.platforms)) return true;
+                    this._platformLists = true;
+                    return o.platforms.includes(this.platform);
+                };
+                if (!here(group)) continue;
+                const rawItems = (group?.items ? (Array.isArray(group.items) ? group.items : Object.values(group.items)) : [])
+                    .filter(here);
                 if (!this.collectibles[cKey]) this.collectibles[cKey] = { items: {} };
                 // Pinned-group-only guidance (wallet label + build/priority guidance), passed
                 // through onto the hydrated group so the pinned renderer can read it; harmless
@@ -399,6 +408,8 @@ window.appState = {
                             tags: cItem.tags || '',
                             // Short code (e.g. AC-ITA-05) shown on the card and searchable.
                             code: cItem.code || '',
+                            // Old checklist ids that still count as this item (e.g. a removed Gunsmith card).
+                            legacy_ids: Array.isArray(cItem.legacy_ids) ? cItem.legacy_ids.filter(Boolean) : null,
                             // A location card that is the same thing as a skill's ★ bonus medal: { group, id }.
                             bonus_for: cItem.bonus_for || null,
                             levels: cItem.levels != null ? cItem.levels : null,
@@ -581,7 +592,7 @@ window.appState = {
                 let groupCount = 0;
                 Object.values(group.items).forEach(item => {
                     totalPossibleCollectibles++;
-                    if (item && item.collected) {
+                    if (item && collectibleIsDone(this, item)) {
                         groupCount++;
                         totalCollectiblesCount++;
                     }
@@ -737,6 +748,7 @@ window.appState = {
             }
         }
 
+        reconcileLegacyProgress(this);
         this._steamDue = true;   // Steam's own unlocks are checked against this save once they're read
         this.applyStateToUI();
     }
@@ -758,6 +770,77 @@ function slimCollectibles(cols, kept) {
         out[k] = { items: Object.assign((out[k] && out[k].items) || {}, items) };
     });
     return out;
+}
+function legacyIdList(it) {
+    return Array.isArray(it && it.legacy_ids) ? it.legacy_ids.filter(Boolean) : [];
+}
+function savedIdTruthy(st, id) {
+    if (!st || !id) return false;
+    if (st.missions && st.missions[id] && st.missions[id].completed) return true;
+    for (const g of Object.values(st.collectibles || {})) {
+        const it = g && g.items && g.items[id];
+        if (it && (it.collected || (Number(it.level) || 0) > 0 || it.bonusEarned)) return true;
+    }
+    for (const items of Object.values(st._keptSaved || {})) {
+        const it = items && items[id];
+        if (it && (it.collected || (Number(it.level) || 0) > 0 || it.bonusEarned)) return true;
+    }
+    return false;
+}
+function collectibleIsDone(st, it) {
+    return !!(it && (it.collected || legacyIdList(it).some(id => savedIdTruthy(st, id))));
+}
+function catalogItems(data) {
+    const out = [];
+    Object.values((data && data.collectibles) || {}).forEach(g => {
+        const items = g && g.items;
+        (Array.isArray(items) ? items : Object.values(items || {})).forEach(it => { if (it && it.id) out.push(it); });
+    });
+    return out;
+}
+function aliasLegacyDone(done, data) {
+    catalogItems(data).forEach(it => { if (legacyIdList(it).some(id => done.has(id))) done.add(it.id); });
+    return done;
+}
+function clearLegacyProgress(st, it) {
+    legacyIdList(it).forEach(id => {
+        if (st.missions && st.missions[id]) st.missions[id].completed = false;
+        Object.values(st.collectibles || {}).forEach(g => {
+            const row = g && g.items && g.items[id];
+            if (row) { row.collected = false; if (row.level) row.level = 0; }
+        });
+        Object.values(st._keptSaved || {}).forEach(items => {
+            if (items && items[id]) { items[id].collected = false; items[id].level = 0; }
+        });
+    });
+}
+function setCollectibleDone(st, it, value) {
+    if (!it) return;
+    it.collected = !!value;
+    if (!value) clearLegacyProgress(st, it);
+}
+function reconcileLegacyProgress(st) {
+    Object.values(st.collectibles || {}).forEach(g => Object.values((g && g.items) || {}).forEach(it => {
+        if (it && !it.collected && collectibleIsDone(st, it)) it.collected = true;
+    }));
+}
+function countSavedCollectibles(save, catalog) {
+    const skip = new Set(), aliases = [];
+    catalogItems(catalog).forEach(it => { const lids = legacyIdList(it); if (lids.length) { aliases.push(it); lids.forEach(id => skip.add(id)); } });
+    const seen = new Set();
+    let n = 0;
+    Object.values((save && save.collectibles) || {}).forEach(g => Object.entries((g && g.items) || {}).forEach(([id, it]) => {
+        if (skip.has(id) || !(it && it.collected) || seen.has(id)) return;
+        seen.add(id); n++;
+    }));
+    aliases.forEach(it => {
+        if (seen.has(it.id)) return;
+        if (legacyIdList(it).some(id => {
+            for (const g of Object.values((save && save.collectibles) || {})) if (g && g.items && g.items[id] && g.items[id].collected) return true;
+            return !!(save && save.missions && save.missions[id] && save.missions[id].completed);
+        })) { seen.add(it.id); n++; }
+    });
+    return n;
 }
 window.appState.saveKey = function() { return [this.getUserKey(), this.platformDocKey() || this.platform, this.getCanonicalGameName()].join('|'); };
 window.appState.saveProgress = function(onlyFields) {
@@ -917,6 +1000,8 @@ window.appState.loadProgress = async function() {
     // when the Steam (or Xbox/PC) doc is empty or only partly filled.
     this.resetProgressState();
     if (this.gameData) this.hydrateFromRawJson(this.gameData);
+    // The cards on screen are another platform's list: draw this platform's before its save is read in.
+    if (this._platformLists && this._renderedPlatform !== this.platform) renderUniversalCompanion(this.gameData);
 
     if (!plat) {
         this.applyStateToUI();
@@ -1214,7 +1299,7 @@ window.appState.applyStateToUI = function() {
         if (type === 'collectible') {
             if (group && this.collectibles[group]?.items?.[id]) {
                 const it = this.collectibles[group].items[id];
-                isDone = !!it.collected;
+                isDone = collectibleIsDone(this, it);
                 // Tier boxes: fill box 1..level, leave the rest unfilled.
                 const tierWrap = card.querySelector('.tier-box-wrap');
                 if (tierWrap) {
@@ -1284,18 +1369,28 @@ window.appState.applyStateToUI = function() {
     });
 
     document.querySelectorAll('.category-section').forEach(sec => {
-        const badge = sec.querySelector(':scope > .category-header .sec-progress');
-        if (!badge) return;
-        const cards = sec.querySelectorAll('.game-item-card');
+        const header = sec.querySelector(':scope > .category-header');
+        if (!header) return;
+        let badge = header.querySelector(':scope > .sec-progress');
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'sec-progress';
+            const arrow = header.querySelector(':scope > span:last-child');
+            if (arrow && arrow !== header.querySelector('h2')) header.insertBefore(badge, arrow);
+            else header.appendChild(badge);
+        }
+        const cards = cardsForSectionProgress(sec);
         const total = cards.length;
-        const onlyRibbons = total && [...cards].every(c => c.getAttribute('data-type') === 'ribbon');
+        const onlyRibbons = total && cards.every(c => c.getAttribute('data-type') === 'ribbon');
         if (onlyRibbons) {
-            const earned = [...cards].reduce((n, c) => n + (this.ribbons[c.getAttribute('data-id')]?.count || 0), 0);
+            const earned = cards.reduce((n, c) => n + (this.ribbons[c.getAttribute('data-id')]?.count || 0), 0);
             badge.innerText = `${earned} earned`;
+            badge.classList.remove('is-complete');
             return;
         }
-        const done = sec.querySelectorAll('.game-item-card.completed').length;
+        const done = cards.filter(c => c.classList.contains('completed')).length;
         badge.innerText = total ? `${done}/${total}` : '';
+        badge.classList.toggle('is-complete', total > 0 && done === total);
     });
     document.querySelectorAll('.tagged-tally').forEach(wrap => {
         const mKey = wrap.getAttribute('data-mission');
@@ -1608,7 +1703,7 @@ let markAllUndo = null;
 window.appState.markAllCollectibles = function(missionKey, value) {
     const groups = Object.keys(this.collectibles).filter(g => g.startsWith(missionKey + '__'));
     const before = {};
-    groups.forEach(g => Object.entries(this.collectibles[g].items || {}).forEach(([id, it]) => { before[g + '|' + id] = !!it.collected; it.collected = value; }));
+    groups.forEach(g => Object.entries(this.collectibles[g].items || {}).forEach(([id, it]) => { before[g + '|' + id] = collectibleIsDone(this, it); setCollectibleDone(this, it, value); }));
     if (!groups.length) return;
     markAllUndo = { missionKey, before };
     document.querySelectorAll('.mark-all-bar .mark-undo').forEach(b => { b.hidden = b.closest('.mark-all-bar').dataset.mission !== missionKey; });
@@ -1617,7 +1712,7 @@ window.appState.markAllCollectibles = function(missionKey, value) {
 };
 window.appState.undoMarkAll = function() {
     if (!markAllUndo) return;
-    Object.entries(markAllUndo.before).forEach(([k, v]) => { const [g, id] = k.split('|'); const it = this.collectibles[g]?.items?.[id]; if (it) it.collected = v; });
+    Object.entries(markAllUndo.before).forEach(([k, v]) => { const [g, id] = k.split('|'); const it = this.collectibles[g]?.items?.[id]; if (it) setCollectibleDone(this, it, v); });
     markAllUndo = null;
     document.querySelectorAll('.mark-all-bar .mark-undo').forEach(b => { b.hidden = true; });
     this.applyStateToUI(); this.saveProgress();
@@ -1646,8 +1741,9 @@ function reconcileBonusLinks(st) {
 window.appState.toggleItem = function(itemId, type, group) {
     if (type === 'collectible') {
         if (group && this.collectibles[group]?.items?.[itemId]) {
-            this.collectibles[group].items[itemId].collected = !this.collectibles[group].items[itemId].collected;
-            mirrorStarFromMedal(this, this.collectibles[group].items[itemId]);
+            const it = this.collectibles[group].items[itemId];
+            setCollectibleDone(this, it, !collectibleIsDone(this, it));
+            mirrorStarFromMedal(this, it);
         }
     } else if (type === 'trophy') {
         if (!this.trophies[itemId]) this.trophies[itemId] = { earned: false };
@@ -1703,41 +1799,92 @@ function clearFriendSnapshots() {
     friendSnapshotUnsubs = [];
 }
 window.addEventListener('beforeunload', clearFriendSnapshots);
-async function readFriendSave(keys, platforms, gameName) {
+function usableAvatarUrl(url) {
+    const s = toSecureUrl(String(url || '').trim());
+    if (!s) return '';
+    if (/^(https:\/\/|data:image\/|\/)/i.test(s)) return s;
+    return '';
+}
+function pickFriendAvatar() {
+    for (let i = 0; i < arguments.length; i++) {
+        const v = arguments[i];
+        if (Array.isArray(v)) {
+            const hit = pickFriendAvatar.apply(null, v);
+            if (hit) return hit;
+        } else {
+            const hit = usableAvatarUrl(v);
+            if (hit) return hit;
+        }
+    }
+    return '';
+}
+function friendAvatarHtml(f, cls) {
+    const src = pickFriendAvatar(f && f.avatar);
+    const ini = escapeHtml(friendInitials(f && f.name));
+    if (!src) return cls === 'squad-av' ? `<div class="squad-av squad-ini">${ini}</div>` : `<b>${ini}</b>`;
+    if (cls === 'squad-av') return `<img src="${escapeHtml(src)}" class="squad-av" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'squad-av squad-ini\\'>${ini}</div>'">`;
+    return `<img src="${escapeHtml(src)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">`;
+}
+async function resolveSquadUserKey(code) {
+    const tries = [...new Set([String(code || '').trim(), String(code || '').trim().toUpperCase()].filter(Boolean))];
+    for (const c of tries) {
+        try {
+            const raw = (await rtdb.ref(`/accounts/friend_codes/${c}`).once('value')).val();
+            const k = await ownerKeyOfCode(raw, c, async (pth) => (await rtdb.ref('/' + pth).once('value')).val());
+            if (k) return k;
+        } catch (e) {}
+    }
+    // Same fallback the profile page uses: find the account that owns this friend code.
+    for (const c of tries) {
+        try {
+            const q = (await rtdb.ref('/users').orderByChild('friend_code').equalTo(c).limitToFirst(1).once('value')).val();
+            if (q) return Object.keys(q)[0];
+        } catch (e) {}
+    }
+    return null;
+}
+async function publicProfileAvatar(code) {
+    const tries = [...new Set([String(code || '').trim(), String(code || '').trim().toUpperCase()].filter(Boolean))];
+    for (const c of tries) {
+        try {
+            const snap = (await rtdb.ref('/accounts/public_profiles/' + c.replace(/[.$#\[\]\/]/g, '')).once('value')).val();
+            if (snap && snap.avatar) return snap.avatar;
+        } catch (e) {}
+    }
+    return '';
+}
+async function readFriendSave(keys, platform, gameName) {
     if (!firestore) return null;
-    // A friend's progress lives under their friend code (never an email key), possibly on more
-    // than one platform. Read them all and use the one they updated most recently.
+    // A friend's progress lives under their friend code, and ONLY on the platform asked for.
+    // Never fall back to another platform's doc or keep the newest save across platforms.
+    const platKey = normalizePlatformKey(platform);
+    if (!platKey) return null;
     const reads = [];
-    for (const key of keys) for (const plat of platforms) {
-        const platKey = normalizePlatformKey(plat);
-        if (!platKey) continue;
+    for (const key of keys) {
         reads.push(firestore.collection('user').doc(key).collection('platform').doc(platKey).collection('game').doc(gameName).get()
             .then(doc => doc.exists ? { data: doc.data(), key, platform: platKey } : null)
-            .catch(err => { console.warn('[Squad] could not read', key, plat, err && err.message); return null; }));
+            .catch(err => { console.warn('[Squad] could not read', key, platKey, err && err.message); return null; }));
     }
     const found = (await Promise.all(reads)).filter(Boolean);
-    const when = (r) => { const u = r.data && r.data.updatedAt; return u && typeof u.toMillis === 'function' ? u.toMillis() : (Number(u) || 0); };
-    found.sort((a, b) => when(b) - when(a));
     if (!found[0]) return null;
-    // The newest save wins for ticks, but kills logged on another platform's save still count.
     const killLogs = {};
     found.forEach(r => { if (r.data && r.data.harvestLog) killLogs[r.key + "/" + r.platform] = r.data.harvestLog; });
     return Object.assign({ killLogs }, found[0]);
 }
-function friendDoneSet(save, psnEarned, notEarned) {
+function friendDoneSet(save, psnEarned) {
     const done = new Set(), ribbons = {}, medalProg = {}, rankProg = {};
     const d = save || {};
     Object.values(d.collectibles || {}).forEach(g => Object.entries((g && g.items) || {}).forEach(([id, it]) => { const lv = Number(it && it.level) || 0; if (lv > 0 && !(it && it.collected)) rankProg[id] = lv; }));
     Object.entries(d.medals || {}).forEach(([id, m]) => { const v = Number(m && m.progress) || 0; if (v) medalProg[id] = v; });
     Object.values(d.collectibles || {}).forEach(g => Object.entries((g && g.items) || {}).forEach(([id, it]) => { if (it && it.collected) done.add(id); }));
     Object.entries(d.missions || {}).forEach(([id, m]) => { if (m && m.completed) done.add(id); });
+    aliasLegacyDone(done, appState.gameData);
     Object.entries(d.trophies || {}).forEach(([id, t]) => { if (t && t.earned) done.add(id); });
     Object.entries(d.medals || {}).forEach(([id, m]) => { if (m && m.earned) done.add(id); });
     // Skill bonus medals (the ★ on skill cards): kept as "bonus:<skill id>".
     Object.values(d.collectibles || {}).forEach(g => Object.entries((g && g.items) || {}).forEach(([id, it]) => { if (it && it.bonusEarned) done.add('bonus:' + id); }));
     Object.entries(d.ribbons || {}).forEach(([id, r]) => { const n = Number(r && r.count) || (r && r.earned ? 1 : 0); if (n) { ribbons[id] = n; done.add(id); } });
     (psnEarned || []).forEach(id => done.add(id));
-    (notEarned || []).forEach(id => done.delete(id));   // Steam says they don't have it
     return { done, ribbons, medalProg, rankProg };
 }
 window.appState.syncFriendsProgress = async function() {
@@ -1763,9 +1910,14 @@ window.appState.syncFriendsProgress = async function() {
             fObj = fObj || {};
             const code = fObj.friend_code || fKey;
             let userKey = null, profile = {};
-            try { const raw = (await rtdb.ref(`/accounts/friend_codes/${code}`).once('value')).val(); const k = await ownerKeyOfCode(raw, code, async (pth) => (await rtdb.ref('/' + pth).once('value')).val()); if (k) userKey = k; } catch (e) {}
+            try { userKey = await resolveSquadUserKey(code); } catch (e) {}
             if (userKey) { try { profile = (await rtdb.ref(`/users/${userKey}`).once('value')).val() || {}; } catch (e) {} }
             const name = profile.username || profile.display_name || fObj.username || code;   // their current username wins over the one saved when added
+            // Live profile picture first (same users/{key}/avatar_url the profile page uses).
+            // The copy saved on the friends list can be empty or stale, which is why a friend
+            // can show a real photo on their profile and initials everywhere else.
+            let avatar = pickFriendAvatar(profile.avatar_url, profile.photoURL, profile.photo_url, profile.avatar, fObj.avatar_url);
+            if (!avatar) avatar = pickFriendAvatar(await publicProfileAvatar(code));
             // Respect the friend's "Game & trophy tracking" setting (default: friends can see it).
             const scope = profile.tracking_scope || 'friends';
             let allowed = scope !== 'private';
@@ -1774,19 +1926,20 @@ window.appState.syncFriendsProgress = async function() {
                 const myCode = this.myFriendCode;
                 if (userKey && myCode) { try { allowed = (await rtdb.ref(`/users/${userKey}/friends/${myCode}/close_friend`).once('value')).val() === true; } catch (e) {} }
             }
-            if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0 };
-            const avatar = fObj.avatar_url || profile.avatar_url || '';
+            if (!allowed) return { code, userKey, name, avatar, hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0 };
             const viewPlat = this.platformDocKey();
-            const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), viewPlat, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
-            // Squad badges follow the platform currently on screen. Reading every platform
-            // and keeping the newest save would paint a friend's (or a stale) PlayStation
-            // ticks onto the Steam tracker.
-            const save = await readFriendSave([code], viewPlat ? [viewPlat] : [], gameName);   // friend saves live under the friend code only
+            const plats = viewPlat ? [viewPlat] : [];
+            // Squad badges follow the platform currently on screen. A Steam save must never
+            // light up PlayStation cards, and PlayStation trophies must never fill a Steam view.
+            const save = viewPlat ? await readFriendSave([code], viewPlat, gameName) : null;   // friend saves live under the friend code only
             const psnTag = profile.psn_username || fObj.psn_username || '';
-            const psnEarned = [], notEarned = [], trophyProg = {};
+            const psnEarned = [], trophyProg = {};
             let psnRank = null;
-            const friendPlat = save ? save.platform : (viewPlat || '');   // keep each friend's platforms apart too
-            if (psnTag && ACTIVE_COMM_ID && friendPlat === 'ps') {
+            // Live PSN trophies follow the PlayStation view (#234), never a Steam/Xbox/PC view.
+            // Tracker ticks still come only from this platform's save, so a Steam-only friend
+            // does not appear on PlayStation cards.
+            const friendPlat = viewPlat;
+            if (psnTag && ACTIVE_COMM_ID && (viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps'))) {
                 try {
                     const live = await readPsnProgress(psnTag, ACTIVE_COMM_ID);
                     const entries = Array.isArray(live) ? [...live.entries()] : Object.entries(live || {});
@@ -1803,28 +1956,37 @@ window.appState.syncFriendsProgress = async function() {
             // Live "playing now" on every platform (mobile games, PlayStation, Xbox, Steam): the shared reader in assets/now-playing.js
             const nowWho = { code, psn: psnTag, xbox: profile.xbox_gamertag || fObj.xbox_gamertag, steam: profile.steam_id, nowPlaying: profile.now_playing };
             const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
-            const sid = await resolveSteamId(profile.steam_id);
+            if (!avatar) avatar = pickFriendAvatar(nowPlays && nowPlays.avatars);
+            var sid = String(profile.steam_id || '').trim();
+            try {
+                if (sid && !/^7656119\d{10}$/.test(sid)) {
+                    const vanity = sid.toLowerCase().replace(/[.$#\[\]\/]/g, '_');
+                    let vn = (await rtdb.ref(`/platforms/steam_vanity/${vanity}`).once('value')).val();
+                    if (typeof vn !== 'string' && /\s/.test(sid)) vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.replace(/\s+/g, '').toLowerCase()}`).once('value')).val();
+                    sid = typeof vn === 'string' ? vn : '';
+                }
+            } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
-            const appid = steamAppId(this.gameData);
-            if (appid && friendPlat === 'steam' && sid) {
+            // Use the platform currently on screen, not the friend's Game Companion save platform: a friend who
+            // plays this game on Steam still has Steam progress even if their last tracker save was PlayStation.
+            const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
+            const steamView = viewPlat === 'steam' || viewPlat === 'pc';
+            if (appid && steamView && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
                 try {
-                    const ach = await readSteamAch(sid, appid);
-                    if (ach) Object.entries(this.trophies || {}).forEach(([k, t]) => {
-                        if (!t || !t.name) return;
-                        if (ach.got.has(xnorm(t.name))) psnEarned.push(k);
-                        else if (ach.all.has(xnorm(t.name)) || t.rank === 'PLATINUM') notEarned.push(k);
-                    });
+                    const [u, nm] = await Promise.all([rtdb.ref(`/platforms/steam_users/${sid}/ach/${appid}/u`).once('value'), rtdb.ref(`/platforms/steam_games/${appid}/ach`).once('value')]);
+                    const names = nm.val() || {}, got = new Set(toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).map(a => xnorm((names[a] && names[a].n) || a)));
+                    Object.entries(this.trophies || {}).forEach(([k, t]) => { if (t && t.name && got.has(xnorm(t.name)) && !psnEarned.includes(k)) psnEarned.push(k); });
                 } catch (e) {}
             }
-            const { done, ribbons, medalProg, rankProg } = friendDoneSet(save && save.data, psnEarned, notEarned);
+            const { done, ribbons, medalProg, rankProg } = friendDoneSet(save && save.data, psnEarned);
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
-                code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, nowWho, plats, steamId: sid,
-                platform: friendPlat, hasSave: !!save, psnTag, psnCount: psnEarned.length,
+                code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, nowWho, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
+                platform: viewPlat || '', hasSave: !!save, psnTag, psnCount: psnEarned.length,
                 done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data, killLogs: (save && save.killLogs) || {},
                 // kept so a live Firestore update can recompute done/ribbons without re-running
                 // the whole friend fetch (RTDB lookups + PSN) again
-                saveDocKey: save && save.key, psnEarnedList: psnEarned, notEarnedList: notEarned
+                saveDocKey: save && save.key, psnEarnedList: psnEarned
             };
         }));
         if (token !== friendSyncToken) return;
@@ -1843,7 +2005,7 @@ window.appState.syncFriendsProgress = async function() {
                             const cur = toArr(appState.friendsProgress).find((x) => x.code === entry.code);
                             if (!cur) return;
                             const data = snap.exists ? snap.data() : null;
-                            const live = friendDoneSet(data, cur.psnEarnedList, cur.notEarnedList);
+                            const live = friendDoneSet(data, cur.psnEarnedList);
                             cur.save = data; cur.hasSave = !!data;
                             cur.killLogs = Object.assign({}, cur.killLogs, { [entry.saveDocKey + "/" + entry.platform]: (data && data.harvestLog) || [] });
                             cur.done = live.done; cur.ribbons = live.ribbons; cur.medalProg = live.medalProg; cur.rankProg = live.rankProg;
@@ -1875,14 +2037,14 @@ function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w =
 function friendBadge(f, extra, notDone) {
     // Pill tinted with the friend's primary colour; avatar only, name stays in the hover tooltip.
     const c = f.color || '#64748b';
-    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="border-color:${c};background:${c}33;cursor:pointer;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${friendAvatarHtml(f)}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
     const live = list.filter(f => f.nowPlays && f.nowPlays.length);
     if (!live.length) return '';
     return '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#22c55e;margin:2px 0 6px;letter-spacing:.06em;">● PLAYING NOW</div>' + live.map(f => {
         const lines = f.nowPlays.map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
-        return `<div class="squad-card" style="border-left:3px solid #22c55e;">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
+        return `<div class="squad-card" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="border-left:3px solid #22c55e;cursor:pointer;">${friendAvatarHtml(f, 'squad-av')}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
     }).join('');
 }
 function renderSquadRoster() {
@@ -1906,12 +2068,13 @@ function renderSquadRoster() {
         const stats = hunting
             ? `<span>Level <strong>${escapeHtml(String(sv.wallet?.level || '?'))}</strong></span><span>Kills <strong>${toArr(sv.harvestLog).length}</strong></span><span>🏆 <strong>${toArr(sv.harvestLog).filter(h => h.taxidermy).length}</strong></span>`
             : `${f.rank ? `<span>Rank <strong>${f.rank}</strong></span>` : ''}<span>Checklist <strong>${doneHere}/${total}</strong></span>${trophies.length ? `<span>Trophies <strong>${tDone}/${trophies.length}</strong></span>` : ''}${ribbonTotal ? `<span>Ribbons <strong>${fmtNum(ribbonTotal)}</strong></span>` : ''}`;
-        if (f.hidden) return `<div class="squad-card">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+        if (f.hidden) return `<div class="squad-card" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="cursor:pointer">${friendAvatarHtml(f, 'squad-av')}
             <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div><div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
-        const note = !f.hasSave && !f.psnCount ? 'No save for this game yet' : [f.hasSave ? `Save on ${f.platform.toUpperCase()}` : 'No site save', f.platform === 'steam' ? (f.psnCount ? `Steam: ${f.psnCount} achievements` : '') : f.platform === 'ps' && f.psnTag ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
+        const platLabel = (f.platform || appState.platformDocKey() || '').toUpperCase();
+        const note = !f.hasSave ? `No save on ${platLabel || 'this platform'} yet` : [`Save on ${platLabel}`, f.psnTag && f.platform === 'ps' ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
         return `<div class="squad-card">
-            ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
-            <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>
+            <span data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="display:contents;cursor:pointer">${friendAvatarHtml(f, 'squad-av')}</span>
+            <div style="flex:1;min-width:0;"><div data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="font-weight:900;color:#fff;font-size:0.95rem;cursor:pointer">${escapeHtml(f.name)}</div>
             <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
             <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>
             <div class="squad-all" data-for="${escapeHtml(f.code)}"></div></div></div>`;
@@ -1931,12 +2094,15 @@ window.appState.showFriendAllGames = async function(code, btn) {
     if (box.innerHTML) { box.innerHTML = ''; return; }
     box.innerHTML = '<div style="font-size:0.72rem;color:#94a3b8;">Loading every game…</div>';
     const cat = window.__gamesCatalog || {};
+    const viewPlat = this.platformDocKey();
     const rows = await Promise.all(Object.entries(cat).map(async ([gKey, g]) => {
-        const save = await readFriendSave([...new Set([f.code, f.userKey].filter(Boolean))], f.plats || [this.platform], canonicalFor(gKey, g));
+        // All-games stays on the platform currently on screen. Steam and PlayStation
+        // saves are listed apart; a newer save on another platform is never substituted.
+        const save = viewPlat ? await readFriendSave([f.code], viewPlat, canonicalFor(gKey, g)) : null;
         const d = save && save.data;
         const title = (g && (g.game || g.title)) || gKey;
-        if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save</span></div>`;
-        let col = 0; Object.values(d.collectibles || {}).forEach(gr => Object.values((gr && gr.items) || {}).forEach(it => { if (it && it.collected) col++; }));
+        if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save on ${(viewPlat || '').toUpperCase() || 'this platform'}</span></div>`;
+        const col = countSavedCollectibles(d, cat);
         const missions = Object.values(d.missions || {}).filter(m => m && m.completed).length;
         const ribbons = Object.values(d.ribbons || {}).reduce((a, r) => a + (Number(r && r.count) || 0), 0);
         const parts = Array.isArray(d.harvestLog)
@@ -1953,7 +2119,7 @@ function addFriendTrophyCompletions(list) {
     if (!groups.length) return;
     const nameOf = {}; Object.entries(appState.trophies || {}).forEach(([id, t]) => { if (t && t.name) nameOf[id] = xnorm(t.name); });
     list.forEach(f => {
-        if (!f.done || f._trophyAutoSize === f.done.size) return;
+        if (!f.hasSave || !f.done || f._trophyAutoSize === f.done.size) return;
         const earned = new Set(); f.done.forEach(id => { if (nameOf[id]) earned.add(nameOf[id]); });
         groups.forEach(g => g.trophy_completes.forEach(rule => {
             if (!rule || !earned.has(xnorm(rule.trophy))) return;
@@ -1980,9 +2146,9 @@ function applyFriendMarks() {
         if (shot) {
             // Long shots: everyone's best distance, longest first, so the squad can compare.
             const goal = Number(card.getAttribute('data-goal')) || 0;
-            html = list.filter(f => f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
+            html = list.filter(f => f.hasSave && f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
-        } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id) || (f.trophyProg && f.trophyProg[id]))).map(f => {
+        } else html = list.filter(f => !f.hidden && f.hasSave).map(f => {
             // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, faded when not yet.
             const done = f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor));
             const extras = [];
@@ -2286,7 +2452,18 @@ function ensureUniversalStyles() {
         .category-section .category-section { margin-top: 10px; margin-left: 4px; }
         .category-section .category-section > .category-header { opacity: 0.95; }
         .category-section .category-section .category-header h2 { font-size: 0.95rem; }
-        .sec-progress { font-size: 0.75rem; font-weight: 800; color: #94a3b8; margin-left: auto; margin-right: 10px; }
+        .category-header { gap: 8px; flex-wrap: nowrap; }
+        .category-header h2 { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+        .category-header > span:last-child { flex: 0 0 auto; }
+        .sec-progress { flex: 0 0 auto; margin-left: auto; padding: 2px 8px; border-radius: 999px;
+            background: rgba(15,23,42,0.78); border: 1px solid rgba(226,232,240,0.32); color: #f8fafc;
+            font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+            white-space: nowrap; line-height: 1.4; }
+        .sec-progress:empty { display: none; }
+        .sec-progress.is-complete { background: rgba(34,197,94,0.22); border-color: rgba(34,197,94,0.55); color: #bbf7d0; }
+        @media (max-width: 768px) {
+            .sec-progress { font-size: 0.78rem; padding: 2px 7px; }
+        }
         .uni-search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
             position: sticky; top: var(--ww-bar-h, 60px); z-index: 500; background: var(--bg-surface, #131d31);
             padding: 10px; border-radius: 12px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6); }
@@ -2299,6 +2476,10 @@ function ensureUniversalStyles() {
         .uni-search-count { flex-basis: 100%; font-size: 0.75rem; color: #94a3b8; min-height: 1em; }
         .coord-near { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
             background: rgba(56,189,248,0.16); color: #7dd3fc; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; }
+        .coord-cat { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+            background: rgba(251,191,36,0.14); color: #fde68a; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; }
+        .coord-cat img { width: 14px; height: 14px; object-fit: contain; }
+        #coordNearbySection .trophy-grid { grid-template-columns: 1fr; }
         .card-more { display: none; margin-top: 2px; }
         .game-item-card.more-open .card-more { display: block; }
         .card-more-toggle h3 { display: flex; align-items: center; gap: 6px; }
@@ -2311,33 +2492,43 @@ function ensureUniversalStyles() {
         .wm-legend div { display: flex; align-items: center; gap: 7px; cursor: pointer; }
         .wm-legend div.off { opacity: .35; text-decoration: line-through; }
         .wm-legend i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); display: inline-block; }
+        .wm-legend img, .wm-chip img { width: 16px; height: 16px; display: inline-block; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
         .wm-legend small { color: #94a3b8; font-weight: 700; margin-left: auto; padding-left: 8px; }
         .wm-wrap { position: relative; isolation: isolate; margin-top: 4px; width: 100%; aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab; }
         .wm-wrap.dragging { cursor: grabbing; }
         .wm-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
         .wm-inner > img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-        .wm-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; }
-        .wm-pin.got { opacity: .25; filter: grayscale(1); }
+        .wm-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.75)); }
+        .wm-pin img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+        .wm-pin.wm-pin-fallback { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+        .wm-pin.got { opacity: .5; filter: grayscale(.8) drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
+        .wm-pin.got::after { content: ''; position: absolute; right: -4px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 1px #052e16; }
+        .wm-pin.got::before { content: ''; position: absolute; right: -1px; bottom: 0; width: 3px; height: 6px; border: solid #052e16; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); z-index: 1; }
         .wm-wrap.hide-got .wm-pin.got { display: none; }
         .wm-pin.off, .wm-pin.miss { display: none; }
-        .wm-pin.sel { box-shadow: 0 0 0 3px #fff; z-index: 2; }
-        .wm-pin.hit, .wm-pin.focus { opacity: 1; filter: none; z-index: 2; }
+        .wm-pin.sel { outline: 2px solid #fff; outline-offset: 1px; z-index: 2; }
+        .wm-pin.hit, .wm-pin.focus { opacity: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.75)); z-index: 2; }
         .wm-wrap.hide-got .wm-pin.got.hit, .wm-wrap.hide-got .wm-pin.got.focus, .wm-pin.off.focus { display: block; }
         .wm-pin.focus { animation: wmPulse 1.2s ease-out 3; }
-        @keyframes wmPulse { 0% { box-shadow: 0 0 0 3px #fff, 0 0 0 0 rgba(250,204,21,.9); } 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 22px rgba(250,204,21,0); } }
+        @keyframes wmPulse { 0% { outline: 2px solid #fff; box-shadow: 0 0 0 0 rgba(250,204,21,.9); } 100% { outline: 2px solid #fff; box-shadow: 0 0 0 22px rgba(250,204,21,0); } }
         .item-code { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 6px; background: #0f172a; border: 1px solid #334155; color: #fbbf24; font: 800 .72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; vertical-align: middle; user-select: all; }
         .wm-view-btn { margin-top: 8px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #93c5fd; font-size: .78rem; font-weight: 800; cursor: pointer; }
         .wm-view-btn:hover { background: #1e293b; color: #fff; }
-        .wm-bar { position: relative; z-index: 6; min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+        .wm-bar { position: relative; z-index: 6; min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; overflow: visible; }
         .wm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .75rem; font-weight: 800; cursor: pointer; }
         .wm-chip.off { opacity: .4; }
         .wm-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .wm-chip img { width: 14px; height: 14px; }
         .wm-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
         .wm-zoom button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #334155; background: rgba(15,23,42,.9); color: #fff; font-weight: 900; font-size: 1rem; cursor: pointer; }
         .wm-pop { position: absolute; left: 10px; bottom: 10px; right: 10px; max-width: 420px; background: rgba(15,23,42,.96); border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; color: #e2e8f0; font-size: .8rem; z-index: 4; }
         .wm-pop b { color: #fff; font-size: .9rem; }
         .wm-pop .wm-pop-x { position: absolute; right: 8px; top: 6px; background: none; border: 0; color: #94a3b8; font-size: 1rem; cursor: pointer; }
-        .wm-count { font-size: .75rem; color: #94a3b8; margin-left: auto; }
+        .wm-count { margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+            padding: 5px 14px; border-radius: 999px; border: 1px solid #475569; background: #0b1220; color: #f8fafc;
+            font-size: .75rem; font-weight: 800; letter-spacing: .01em; line-height: 1.35; white-space: nowrap;
+            box-shadow: 0 1px 0 rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+            text-shadow: 0 1px 1px rgba(0,0,0,.85); }
         .tier-row { margin-top: 10px; }
         .tier-box { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22);
             background: #0f172a; color: #94a3b8; font-size: 0.8rem; font-weight: 800; cursor: pointer;
@@ -2389,8 +2580,8 @@ function ensureUniversalStyles() {
         .wallet-meter { font-size: 0.78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
         .wm-num { font-weight: 800; color: #fbbf24; }
         .wm-num.ok { color: #86efac; }
-        .wm-bar { flex: 1 1 120px; height: 6px; border-radius: 999px; background: #0f172a; overflow: hidden; min-width: 80px; }
-        .wm-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e); }
+        .wm-meter { flex: 1 1 120px; height: 6px; border-radius: 999px; background: #0f172a; overflow: hidden; min-width: 80px; }
+        .wm-meter > span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e); }
         .harvest-form { display: flex; flex-wrap: wrap; gap: 8px; }
         .hunt-input { flex: 1 1 140px; padding: 8px 10px; min-width: 0; max-width: 100%; box-sizing: border-box; }
         select.hunt-input { text-overflow: ellipsis; }
@@ -2556,14 +2747,14 @@ function vidAt(it) {
     return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 }
 
+function categoryHeaderHtml(titleHtml) {
+    return `<div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>${titleHtml}</h2><span class="sec-progress"></span><span>▾</span></div>`;
+}
+
 function buildFolder(titleHtml, innerHtml) {
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-            <h2>${titleHtml}</h2>
-            <span class="sec-progress"></span>
-            <span>▾</span>
-        </div>
+        ${categoryHeaderHtml(titleHtml)}
         <div class="section-content">${innerHtml}</div>
     </section>`;
 }
@@ -2592,6 +2783,35 @@ function currentTierGroup(groups, level) {
 // ---------------------------------------------------------------------------
 const wmState = { s: 1, x: 0, y: 0, hideGot: false, layersOn: null, sel: null, lastQ: '' };
 const WM_MAX_ZOOM = 16;
+const WM_MAP_ICON_DIR = '/Images/wildlands/map-icons/';
+const WM_MAP_ICONS = {
+    bonus_medal_locations: 'bonus-medal.png',
+    accessory_cases: 'accessory-case.png',
+    gunsmith_scopes: 'accessory-case.png',
+    weapons_by_province: 'weapon-case.png',
+    skill_points: 'skill-point.png',
+    kingslayer_files: 'kingslayer-file.png',
+    major_intel: 'major-intel.png',
+    intel: 'intel.png'
+};
+function wmMapIconFile(group, label) {
+    const key = String(group || '');
+    if (WM_MAP_ICONS[key]) return WM_MAP_ICONS[key];
+    const s = `${key} ${label || ''}`.toLowerCase();
+    if (/bonus[_\s-]*medal/.test(s)) return 'bonus-medal.png';
+    if (/accessor|gunsmith|attachment/.test(s)) return 'accessory-case.png';
+    if (/weapon/.test(s) && !/skill/.test(s)) return 'weapon-case.png';
+    if (/skill[_\s-]*point/.test(s)) return 'skill-point.png';
+    if (/kingslayer/.test(s)) return 'kingslayer-file.png';
+    if (/major[_\s-]*intel/.test(s)) return 'major-intel.png';
+    if (/intel/.test(s)) return 'intel.png';
+    return '';
+}
+function wmLayerMarkHtml(layer) {
+    const file = wmMapIconFile(layer && layer.group, layer && layer.label);
+    if (file) return `<img src="${WM_MAP_ICON_DIR}${file}" alt="">`;
+    return `<i style="background:${escapeHtml((layer && layer.color) || '#fff')}"></i>`;
+}
 function worldMapHtml(data) {
     const wm = data && data.world_map; if (!wm || !wm.image_url) return '';
     const layers = wm.layers || [];
@@ -2601,22 +2821,29 @@ function worldMapHtml(data) {
     const pins = [];
     layers.forEach(l => {
         const g = data.collectibles && data.collectibles[l.group]; if (!g) return;
-        (g.items || []).forEach(it => {
-            if (it.map_x == null || it.map_y == null) return;
-            pins.push(`<button type="button" class="wm-pin" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="left:${it.map_x * 100}%;top:${it.map_y * 100}%;background:${escapeHtml(l.color || '#fff')}" title="${escapeHtml((it.region ? it.region + ' · ' : '') + (it.name || ''))}"></button>`);
+        const file = wmMapIconFile(l.group, l.label);
+        toArr(g.items).forEach(it => {
+            if (!it || it.map_x == null || it.map_y == null) return;
+            const title = escapeHtml((it.region ? it.region + ' · ' : '') + (it.name || ''));
+            const pos = `left:${it.map_x * 100}%;top:${it.map_y * 100}%;`;
+            if (file) {
+                pins.push(`<button type="button" class="wm-pin" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}" title="${title}" aria-label="${title}"><img src="${WM_MAP_ICON_DIR}${file}" alt=""></button>`);
+            } else {
+                pins.push(`<button type="button" class="wm-pin wm-pin-fallback" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}background:${escapeHtml(l.color || '#fff')}" title="${title}" aria-label="${title}"></button>`);
+            }
         });
     });
     return `<div class="category-section" id="worldMapSection">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🗺️ Interactive Map</h2><span>▾</span></div>
+        ${categoryHeaderHtml('🗺️ Interactive Map')}
         <div class="section-content">
             <div class="wm-bar">
-                ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}"><i style="background:${escapeHtml(l.color)}"></i>${escapeHtml(l.label)}</button>`).join('')}
+                ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}">${wmLayerMarkHtml(l)}${escapeHtml(l.label)}</button>`).join('')}
                 <button type="button" class="wm-chip" id="wmGotBtn">${wmState.hideGot ? '👁 Show collected' : '🙈 Hide collected'}</button>
                 <span class="wm-count" id="wmCount"></span>
             </div>
             <div class="wm-wrap${wmState.hideGot ? ' hide-got' : ''}" id="wmWrap">
                 <div class="wm-inner" id="wmInner"><img src="${escapeHtml(wm.image_url)}" alt="Map">${pins.join('')}</div>
-                <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}><i style="background:${escapeHtml(l.color)}"></i>${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
+                <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}>${wmLayerMarkHtml(l)}${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
                 <div class="wm-zoom"><button type="button" data-z="in">+</button><button type="button" data-z="out">−</button><button type="button" data-z="reset">⟲</button></div>
                 <div class="wm-pop" id="wmPop" hidden></div>
             </div>
@@ -2684,14 +2911,14 @@ function wmShowPop() {
     const { g, id } = wmState.sel;
     const it = appState.collectibles[g]?.items?.[id]; if (!it) { pop.hidden = true; return; }
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (pin) pin.classList.add('sel');
-    const friends = toArr(appState.friendsProgress).filter(f => f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
+    const friends = toArr(appState.friendsProgress).filter(f => f.hasSave && f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
     pop.innerHTML = `<button type="button" class="wm-pop-x" onclick="wmState.sel=null;wmShowPop()">✕</button>
         <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}</div>
         <b>${escapeHtml(it.name || id)}</b>
         <div style="margin:3px 0 6px;color:#cbd5e1;">${escapeHtml(it.location || '')}</div>
         ${it.guide ? `<div style="color:#94a3b8;max-height:5.5em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
         ${friends ? `<div style="margin-top:6px;">${friends}</div>` : ''}
-        <button type="button" class="uni-search-btn" style="margin-top:8px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${it.collected ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
+        <button type="button" class="uni-search-btn" style="margin-top:8px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${collectibleIsDone(appState, it) ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
     pop.hidden = false;
 }
 window.wmState = wmState; window.wmShowPop = wmShowPop;
@@ -2741,7 +2968,7 @@ function updateWorldMap() {
     let need = 0, got = 0; const per = {};
     inner.querySelectorAll('.wm-pin').forEach(p => {
         const g = p.dataset.g, id = p.dataset.id, it = appState.collectibles[g]?.items?.[id];
-        const has = !!(it && it.collected);
+        const has = collectibleIsDone(appState, it);
         p.classList.toggle('got', has);
         p.classList.toggle('off', wmState.layersOn && wmState.layersOn[g] === false);
         p.classList.toggle('miss', !!shown && !shown.has(g + '|' + id));
@@ -2891,7 +3118,7 @@ function collectibleCount(cat) {
     let got = 0, total = 0;
     Object.entries(appState.collectibles || {}).forEach(([g, grp]) => {
         if (g !== cat && !g.endsWith('__' + cat)) return;
-        Object.values((grp && grp.items) || {}).forEach(it => { total++; if (it && it.collected) got++; });
+        Object.values((grp && grp.items) || {}).forEach(it => { total++; if (collectibleIsDone(appState, it)) got++; });
     });
     return { got, total };
 }
@@ -3171,18 +3398,49 @@ function renderMissionSchema(data) {
     return html;
 }
 
+function isWildlandsTracker() {
+    const key = String((window.appState && (appState.gameId || (appState.gameData && appState.gameData.gameId))) || CURRENT_GAME_KEY || '').toLowerCase();
+    return key === 'wildlands';
+}
+function applyWildlandsCoordFormat(input, e, prevValue) {
+    if (!input || !isWildlandsTracker() || !window.WWCoordSearch || !WWCoordSearch.formatWildlandsSearchInput) return;
+    const raw = input.value;
+    const next = WWCoordSearch.formatWildlandsSearchInput(raw, {
+        inputType: e && e.inputType,
+        prevValue
+    });
+    if (next === raw) return;
+    const start = input.selectionStart;
+    input.value = next;
+    try {
+        const pos = WWCoordSearch.coordCaretAfterFormat
+            ? WWCoordSearch.coordCaretAfterFormat(raw, next, start)
+            : next.length;
+        input.setSelectionRange(pos, pos);
+    } catch (err) {}
+}
 function setupUniversalSearch() {
     const input = document.getElementById('universalSearchInput');
     const container = document.getElementById('section-container');
     if (!input || !container) return;
 
     let timer = null;
-    input.addEventListener('input', () => {
+    let lastSearchVal = input.value;
+    input.addEventListener('input', (e) => {
+        applyWildlandsCoordFormat(input, e, lastSearchVal);
+        lastSearchVal = input.value;
         clearTimeout(timer);
         timer = setTimeout(() => runUniversalSearch(input.value), 120);
     });
+    input.addEventListener('paste', () => {
+        setTimeout(() => {
+            applyWildlandsCoordFormat(input, { inputType: 'insertFromPaste' }, lastSearchVal);
+            lastSearchVal = input.value;
+            runUniversalSearch(input.value);
+        }, 0);
+    });
     input.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { input.value = ''; runUniversalSearch(''); }
+        if (e.key === 'Escape') { input.value = ''; lastSearchVal = ''; runUniversalSearch(''); }
     });
 
     const expandBtn = document.getElementById('uniExpandAll');
@@ -3221,17 +3479,78 @@ function cardCoordPair(card) {
     return WWCoordSearch.parsePairFromText(card.getAttribute('data-search') || '');
 }
 function rememberCardOrder(container) {
+    let n = 0;
     container.querySelectorAll('.trophy-grid').forEach(grid => {
-        [...grid.children].forEach((c, i) => { if (c.dataset.ord == null) c.dataset.ord = String(i); });
+        if (grid.closest('#coordNearbySection')) return;
+        if (!grid.dataset.gridId) grid.dataset.gridId = 'g' + (++n);
+        [...grid.children].forEach((c, i) => {
+            if (!c.classList || !c.classList.contains('game-item-card')) return;
+            if (c.dataset.homeGrid == null) c.dataset.homeGrid = grid.dataset.gridId;
+            if (c.dataset.ord == null) c.dataset.ord = String(i);
+        });
     });
 }
 function restoreCardOrder(container) {
-    container.querySelectorAll('.trophy-grid').forEach(grid => {
-        const cards = [...grid.children].filter(c => c.classList && c.classList.contains('game-item-card'));
-        if (!cards.some(c => c.dataset.ord != null)) return;
-        cards.sort((a, b) => Number(a.dataset.ord || 0) - Number(b.dataset.ord || 0));
-        cards.forEach(c => grid.appendChild(c));
+    rememberCardOrder(container);
+    const grids = {};
+    container.querySelectorAll('.trophy-grid[data-grid-id]').forEach(g => { grids[g.dataset.gridId] = g; });
+    const byGrid = {};
+    container.querySelectorAll('.game-item-card[data-home-grid]').forEach(c => {
+        const id = c.dataset.homeGrid;
+        if (!grids[id]) return;
+        (byGrid[id] = byGrid[id] || []).push(c);
     });
+    Object.keys(byGrid).forEach(id => {
+        byGrid[id].sort((a, b) => Number(a.dataset.ord || 0) - Number(b.dataset.ord || 0));
+        byGrid[id].forEach(c => grids[id].appendChild(c));
+    });
+    container.querySelectorAll('.coord-cat').forEach(el => el.remove());
+    const nearby = container.querySelector('#coordNearbySection');
+    if (nearby) nearby.remove();
+}
+function cardsForSectionProgress(sec) {
+    const cards = [...sec.querySelectorAll('.game-item-card')];
+    if (!sec || sec.id === 'coordNearbySection') return cards;
+    const homeIds = new Set([...sec.querySelectorAll('.trophy-grid[data-grid-id]')].map(g => g.dataset.gridId));
+    if (!homeIds.size) return cards;
+    document.querySelectorAll('#coordNearbySection .game-item-card[data-home-grid]').forEach(c => {
+        if (homeIds.has(c.dataset.homeGrid) && !cards.includes(c)) cards.push(c);
+    });
+    return cards;
+}
+function nearbyCategoryLabel(card) {
+    const g = String((card && card.getAttribute('data-group')) || '').split('__').pop();
+    const data = (window.appState && appState.gameData) || {};
+    let label = collectibleGroupLabel(g, data);
+    if (/files$/i.test(label)) label = label.replace(/files$/i, 'File');
+    else if (/cases$/i.test(label)) label = label.replace(/cases$/i, 'Case');
+    else if (/points$/i.test(label)) label = label.replace(/points$/i, 'Point');
+    else if (/locations$/i.test(label)) label = label.replace(/locations$/i, 'Location');
+    return { group: g, label };
+}
+function nearbyCategoryChipHtml(card) {
+    const { group, label } = nearbyCategoryLabel(card);
+    const file = typeof wmMapIconFile === 'function' ? wmMapIconFile(group, label) : '';
+    const icon = file ? `<img src="${WM_MAP_ICON_DIR}${file}" alt="">` : '';
+    return `<span class="coord-cat">${icon}${escapeHtml(label)}</span>`;
+}
+function nearbyDistanceLabel(CS, km, pair, query) {
+    const dir = CS.compass8 && CS.bearingDeg ? CS.compass8(CS.bearingDeg(query, pair)) : '';
+    return CS.formatNearby ? CS.formatNearby(km, dir) : `${CS.formatKm(km)}${dir ? ' ' + dir : ''}`;
+}
+function ensureNearbySection(container) {
+    let sec = container.querySelector('#coordNearbySection');
+    if (sec) return sec;
+    sec = document.createElement('section');
+    sec.className = 'category-section';
+    sec.id = 'coordNearbySection';
+    sec.innerHTML = `${categoryHeaderHtml('📍 Nearby · closest first')}
+        <div class="section-content"><div class="trophy-grid"></div></div>`;
+    const map = container.querySelector('#worldMapSection');
+    if (map && map.nextSibling) container.insertBefore(sec, map.nextSibling);
+    else if (map) container.appendChild(sec);
+    else container.appendChild(sec);
+    return sec;
 }
 function clearCoordBadges(container) {
     container.querySelectorAll('.coord-near').forEach(el => { el.hidden = true; el.textContent = ''; });
@@ -3245,25 +3564,27 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
         const pair = cardCoordPair(c);
         if (!pair) { c.classList.add('search-hidden'); return; }
         const km = CS.haversineKm(query, pair);
-        if (km <= CS.RADIUS_KM) scored.push({ c, km });
+        if (km <= CS.RADIUS_KM) scored.push({ c, km, pair });
         else c.classList.add('search-hidden');
     });
     scored.sort((a, b) => a.km - b.km);
     scored.forEach((row, i) => {
         row.c.classList.remove('search-hidden');
         const badge = row.c.querySelector('.coord-near');
-        if (badge) { badge.hidden = false; badge.textContent = `#${i + 1} · ${CS.formatKm(row.km)}`; }
+        const dist = nearbyDistanceLabel(CS, row.km, row.pair, query);
+        if (badge) { badge.hidden = false; badge.textContent = `#${i + 1} · ${dist}`; }
+        const rank = row.c.querySelector('.trophy-rank');
+        if (rank && !row.c.querySelector('.coord-cat')) rank.insertAdjacentHTML('afterend', nearbyCategoryChipHtml(row.c));
     });
-    // Nearest-first inside each grid so the closest card in a folder is on top.
-    container.querySelectorAll('.trophy-grid').forEach(grid => {
-        const vis = [...grid.children].filter(c => c.classList && c.classList.contains('game-item-card') && !c.classList.contains('search-hidden'));
-        vis.sort((a, b) => {
-            const ia = scored.findIndex(r => r.c === a), ib = scored.findIndex(r => r.c === b);
-            return ia - ib;
-        });
-        vis.forEach(c => grid.appendChild(c));
-    });
+    if (scored.length) {
+        const nearby = ensureNearbySection(container);
+        const grid = nearby.querySelector('.trophy-grid');
+        scored.forEach(row => grid.appendChild(row.c));
+        nearby.classList.remove('search-hidden', 'section-collapsed');
+        if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
+    }
     sections.slice().reverse().forEach(s => {
+        if (s.id === 'coordNearbySection') return;
         if (s.dataset.prevCollapsed === undefined) s.dataset.prevCollapsed = s.classList.contains('section-collapsed') ? '1' : '0';
         const has = !!s.querySelector('.game-item-card:not(.search-hidden)');
         s.classList.toggle('search-hidden', !has);
@@ -3271,9 +3592,10 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
     });
     const closest = scored[0];
     const closestCode = closest && (closest.c.querySelector('.item-code') || {}).textContent;
+    const closestDist = closest ? nearbyDistanceLabel(CS, closest.km, closest.pair, query) : '';
     if (countEl) {
         countEl.innerText = scored.length
-            ? `${scored.length} nearby · closest ${closestCode || 'match'} (${CS.formatKm(closest.km)})`
+            ? `${scored.length} nearby · closest ${closestCode || 'match'} (${closestDist})`
             : 'No nearby items';
     }
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !scored.length; });
@@ -3287,11 +3609,10 @@ function runUniversalSearch(raw) {
     if (!container) return;
 
     const q = String(raw || '').trim().toLowerCase();
-    const cards = container.querySelectorAll('.game-item-card');
-    const sections = Array.from(container.querySelectorAll('.category-section')).filter(s => s.id !== 'worldMapSection');
-
     restoreCardOrder(container);
     clearCoordBadges(container);
+    const cards = container.querySelectorAll('.game-item-card');
+    const sections = Array.from(container.querySelectorAll('.category-section')).filter(s => s.id !== 'worldMapSection');
 
     if (!q) {
         cards.forEach(c => c.classList.remove('search-hidden'));
@@ -3304,6 +3625,7 @@ function runUniversalSearch(raw) {
         });
         if (countEl) countEl.innerText = '';
         document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = true; }); updateWorldMap();
+        if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
         return;
     }
 
@@ -3312,6 +3634,7 @@ function runUniversalSearch(raw) {
         const coordQ = WWCoordSearch.parseSearchQuery(raw, WWCoordSearch.boundsOf(items));
         if (coordQ) {
             applyCoordSearch(container, cards, sections, countEl, coordQ);
+            if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
             return;
         }
     }
@@ -3330,6 +3653,7 @@ function runUniversalSearch(raw) {
             });
             if (countEl) countEl.innerText = `${exact.length} result${exact.length === 1 ? '' : 's'}`;
             document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = false; }); updateWorldMap();
+            if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
             exact[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
@@ -3372,6 +3696,7 @@ function runUniversalSearch(raw) {
 
     if (countEl) countEl.innerText = matches ? `${closest ? 'No exact match - showing any word: ' : ''}${matches} result${matches === 1 ? '' : 's'}` : 'No results';
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !matches; }); updateWorldMap();
+    if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
 }
 // Bulk marking: with a search active, tick (or clear) every checkbox card still showing,
 // e.g. search "koani skill point" then "Mark all shown". Cards with rank boxes are skipped.
@@ -3383,8 +3708,8 @@ window.appState.markShown = function(value) {
         if (card.querySelector('.tier-box-wrap')) return;
         const g = card.getAttribute('data-group'), id = card.getAttribute('data-id');
         const it = g && this.collectibles[g]?.items?.[id]; if (!it) return;
-        before[g + '|' + id] = !!it.collected;
-        if (!!it.collected !== value) { it.collected = value; n++; }
+        before[g + '|' + id] = collectibleIsDone(this, it);
+        if (collectibleIsDone(this, it) !== value) { setCollectibleDone(this, it, value); n++; }
         mirrorStarFromMedal(this, it);
     });
     markShownUndo = before;
@@ -3394,7 +3719,7 @@ window.appState.markShown = function(value) {
 };
 window.appState.undoMarkShown = function() {
     if (!markShownUndo) return;
-    Object.entries(markShownUndo).forEach(([k, v]) => { const i = k.indexOf('|'); const it = this.collectibles[k.slice(0, i)]?.items?.[k.slice(i + 1)]; if (it) { it.collected = v; mirrorStarFromMedal(this, it); } });
+    Object.entries(markShownUndo).forEach(([k, v]) => { const i = k.indexOf('|'); const it = this.collectibles[k.slice(0, i)]?.items?.[k.slice(i + 1)]; if (it) { setCollectibleDone(this, it, v); mirrorStarFromMedal(this, it); } });
     markShownUndo = null;
     document.querySelectorAll('.mark-shown-undo').forEach(b => { b.hidden = true; });
     this.applyStateToUI(); this.saveProgress(); this.updateStatus('Undone.');
@@ -3411,7 +3736,7 @@ function xpNeededFor(level) { const v = (levelsData().xp_to_next_level || {})[St
 function levelReward(level) { return (levelsData().rewards || {})[String(level)] || null; }
 function meterHtml(needed, total, unit) {
     const pct = total ? Math.min(100, Math.round(((total - needed) / total) * 100)) : 0;
-    return `<span class="wm-num${needed <= 0 ? ' ok' : ''}">${needed <= 0 ? '✔ ' : ''}${fmtNum(Math.max(0, needed))}/${fmtNum(total)}${unit ? ' ' + unit : ''}</span><span class="wm-bar"><span style="width:${pct}%"></span></span>`;
+    return `<span class="wm-num${needed <= 0 ? ' ok' : ''}">${needed <= 0 ? '✔ ' : ''}${fmtNum(Math.max(0, needed))}/${fmtNum(total)}${unit ? ' ' + unit : ''}</span><span class="wm-meter"><span style="width:${pct}%"></span></span>`;
 }
 const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
 
@@ -3955,7 +4280,7 @@ function renderWalletUI() {
                 <span class="trophy-rank" style="background:${st.color};color:#020617">${st.urgency}</span>
                 <h3 style="color:#fff;font-size:0.95rem;margin-top:4px;">${escapeHtml(x.name || 'Tracked animal')} — ${escapeHtml(x.species)}${x.sex ? ` (${escapeHtml(x.sex)})` : ''}</h3>
                 <div style="font-size:0.78rem;color:#cbd5e1;">Age now ~${st.ageNow}/${escapeHtml(String(x.maxAge))} yrs${stage ? ` · ${stage}` : ''} · Fitness ${escapeHtml(String(x.fitness || '?'))}%${x.location ? ` · ${escapeHtml(x.location)}` : ''}</div>
-                <div class="wallet-meter"><span class="wm-num">${st.daysLeft > 0 ? `${fmtGameSpan(st.daysLeft)} left` : 'Time is up'}</span><span class="wm-bar"><span style="width:${pct}%;background:${st.color}"></span></span></div>
+                <div class="wallet-meter"><span class="wm-num">${st.daysLeft > 0 ? `${fmtGameSpan(st.daysLeft)} left` : 'Time is up'}</span><span class="wm-meter"><span style="width:${pct}%;background:${st.color}"></span></span></div>
                 <div style="font-size:0.72rem;color:#94a3b8;">Seen game day ${escapeHtml(String(x.sightedDay))} ${escapeHtml(x.sightedTime || '')} · Dies around game day ${Math.floor(st.dieDay)}${lc && lc.conflict ? ' · lifecycle notes disagree, using the shorter max age' : ''}</div>
                 <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;">${st.msg}${x.notes ? ` · ${escapeHtml(x.notes)}` : ''}</div></div>
                 <div style="display:flex;flex-direction:column;gap:6px;">
@@ -4144,7 +4469,7 @@ function playBetterHtml(data) {
     const pb = data && data.play_better; const tips = pb ? toArr(pb.tips) : [];
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🧭 ${escapeHtml((pb && pb.title) || 'What to unlock next')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🧭 ${escapeHtml((pb && pb.title) || 'What to unlock next')}`)}
         <div class="section-content">
             <div id="wlNext">${nextUnlocksHtml()}</div>
             ${tips.length ? `<div style="font-weight:700;color:#e2e8f0;margin:12px 0 4px">Tips</div><ul style="margin:0;padding-left:18px;color:#cbd5e1;font-size:0.82rem;line-height:1.5">${tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : ''}
@@ -4163,7 +4488,7 @@ function controlsHtml(data) {
     const sec = (s) => `<div style="break-inside:avoid;margin-bottom:12px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><table style="width:100%;border-collapse:collapse;font-size:0.88rem">${toArr(s.rows).map(r => `<tr style="border-top:1px solid #334155"><td style="padding:4px 8px 4px 0;color:#93c5fd;white-space:nowrap;vertical-align:top;font-weight:600">${escapeHtml(r.button || '')}</td><td style="padding:4px 0;color:#cbd5e1">${escapeHtml(r.action || '')}</td></tr>`).join('')}</table></div>`;
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎮 ${escapeHtml(c.title || 'Controls')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🎮 ${escapeHtml(c.title || 'Controls')}`)}
         <div class="section-content">
             ${c.note ? `<p style="color:#94a3b8;font-size:0.82rem;margin:0 0 10px">${escapeHtml(c.note)}</p>` : ''}
             ${layouts.length > 1 ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${layouts.map(tabBtn).join('')}</div>` : ''}
@@ -4185,7 +4510,7 @@ function guidesHtml(data) {
     const sec = (s) => { const tag = s.ordered ? 'ol' : 'ul'; return `<div style="break-inside:avoid;margin-bottom:10px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><${tag} style="margin:0;padding-left:20px;color:#cbd5e1;font-size:0.88rem;line-height:1.5">${toArr(s.points).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</${tag}></div>`; };
     return guides.map(g => `
     <section class="category-section section-collapsed" id="guide-${escapeHtml(g.id || '')}">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`📘 ${escapeHtml(g.title)}`)}
         <div class="section-content">
             ${g.summary ? `<p style="color:#cbd5e1;font-size:0.9rem;margin:0 0 10px">${escapeHtml(g.summary)}</p>` : ''}
             <div style="columns:2 320px;column-gap:24px">${toArr(g.sections).map(sec).join('')}</div>
@@ -4200,7 +4525,7 @@ function profilePanelHtml(data) {
     const groups = toArr(pp.groups).filter(g => g && toArr(g.fields).length);
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🪪 ${escapeHtml(pp.title || 'My profile')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🪪 ${escapeHtml(pp.title || 'My profile')}`)}
         <div class="section-content">
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(pp.note || '')}</p>
             <div class="res-grid" style="margin-bottom:8px">
@@ -4219,7 +4544,7 @@ function resourcePanelHtml(data) {
     if (!list.length) return '';
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎒 ${escapeHtml(data.resources_title || 'Resources I have')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🎒 ${escapeHtml(data.resources_title || 'Resources I have')}`)}
         <div class="section-content">
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(data.resources_note || 'Type in what your game shows. It saves automatically.')}</p>
             ${data.resources_cost_note ? `<p style="color:#94a3b8; font-size:0.72rem; margin:-4px 0 10px;">${escapeHtml(data.resources_cost_note)}</p>` : ''}
@@ -4246,7 +4571,7 @@ function walletPanelHtml(data) {
     const two = (formHtml, cardsHtml) => `<div class="hunt-2col"><div class="hunt-form-col">${formHtml}</div><div class="hunt-cards-col">${cardsHtml}</div></div>`;
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>💰 Hunter Wallet & Clock</h2><span class="sec-progress"></span><span>▾</span></div>
+        ${categoryHeaderHtml('💰 Hunter Wallet & Clock')}
         <div class="section-content">
             <div class="mission-detail">
                 <div><h4>Credits</h4><input id="walletCredits" type="number" min="0" ${inp} onchange="appState.setWallet('credits', this.value)"></div>
@@ -4491,6 +4816,7 @@ function renderHuntingSchema(data) {
 function renderUniversalCompanion(data) {
     const container = document.getElementById('section-container');
     if (!container || !data) return;
+    appState._renderedPlatform = appState.platform;
 
     ensureUniversalStyles();
 
@@ -4555,10 +4881,7 @@ function renderUniversalCompanion(data) {
                 </div>` : '';
             pinnedHtml += `
             <section class="category-section section-collapsed" data-pinned="true">
-                <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>📌 ${escapeHtml(humanize(cKey))} (${items.length})</h2>
-                    <span>▾</span>
-                </div>
+                ${categoryHeaderHtml(`📌 ${escapeHtml(humanize(cKey))}`)}
                 <div class="section-content">
                     ${walletBox}${buildGuides}${priorityOrder}
                     <div class="trophy-grid">
@@ -4597,10 +4920,7 @@ function renderUniversalCompanion(data) {
     if (rawMissions.length > 0) {
         html += `
         <section class="category-section section-collapsed">
-            <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                <h2>📖 Story Operations & Quests (${rawMissions.length})</h2>
-                <span>▾</span>
-            </div>
+            ${categoryHeaderHtml('📖 Story Operations & Quests')}
             <div class="section-content">
                 <div class="trophy-grid">
                     ${rawMissions.map(m => `
@@ -4624,10 +4944,7 @@ function renderUniversalCompanion(data) {
     if (trophyEntries.length > 0) {
         html += `
         <section class="category-section section-collapsed">
-            <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                <h2>🏆 Trophies & Achievements (${trophyEntries.length})</h2>
-                <span>▾</span>
-            </div>
+            ${categoryHeaderHtml('🏆 Trophies & Achievements')}
             <div class="section-content">
                 <div class="trophy-grid">
                     ${trophyEntries.map(([tKey]) => trophyCardFor(tKey)).join('')}
@@ -4670,7 +4987,7 @@ function renderUniversalCompanion(data) {
             const folderOf = ([cKey, grp]) => {
                 const meta = data.collectibles[cKey] || {};
                 const label = meta.title || humanize(cKey.split('_').slice(n).join('_'));
-                return buildFolder(`${escapeHtml(label)} (${Object.keys(grp.items).length})`, gridOf(collectibleCards(cKey, grp)));
+                return buildFolder(`${escapeHtml(label)}`, gridOf(collectibleCards(cKey, grp)));
             };
             // Groups with the same "subfolder" (e.g. Missions: main + each side-mission giver) share one folder, after the rest.
             let inner = groups.filter(g => !(data.collectibles[g[0]] || {}).subfolder).map(folderOf).join('');
@@ -4678,21 +4995,16 @@ function renderUniversalCompanion(data) {
             groups.forEach(g => { const sf = (data.collectibles[g[0]] || {}).subfolder; if (sf) subs.set(sf, (subs.get(sf) || []).concat([g])); });
             subs.forEach((list, sf) => {
                 const credit = (data.collectibles[list[0][0]] || {}).credit;
-                const total = list.reduce((t, [, grp]) => t + Object.keys(grp.items).length, 0);
-                inner += buildFolder(`${escapeHtml(sf)} (${total})`,
+                inner += buildFolder(`${escapeHtml(sf)}`,
                     (credit ? `<p class="mission-region" style="margin:0 0 8px;">${escapeHtml(credit)}</p>` : '') + list.map(folderOf).join(''));
             });
             html += buildFolder(`🗺️ ${escapeHtml(region)}`, inner);
         });
     } else if (collectibleGroups.length > 0) {
         collectibleGroups.forEach(([cKey, grp]) => {
-            const items = Object.entries(grp.items || {});
             html += `
             <section class="category-section section-collapsed">
-                <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>🗂️ ${escapeHtml(humanize(cKey))} (${items.length})</h2>
-                    <span>▾</span>
-                </div>
+                ${categoryHeaderHtml(`🗂️ ${escapeHtml(humanize(cKey))}`)}
                 <div class="section-content">
                     <div class="trophy-grid">
                         ${collectibleCards(cKey, grp).join('')}

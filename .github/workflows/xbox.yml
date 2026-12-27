@@ -1,8 +1,9 @@
 # File: .github/workflows/xbox.yml
 # Xbox/Microsoft sync -> Ray's Firebase (RTDB), same project PSN sync writes to.
-# Every tracked account's gamertag + OpenXBL key come from Kevin's DB (the user
-# pastes their key into Settings -> Xbox / Microsoft sync), so no per-person
-# GitHub secret is needed here the way PSN_NPSSO_* secrets are for PSN.
+# Every tracked account's gamertag comes from Kevin's DB. A personal OpenXBL key
+# is optional: members without one borrow the owner's key, a spare member key, or
+# the optional XBOX_API_KEY repository secret. Users with no Xbox gamertag/XUID
+# are skipped. No per-person GitHub secret is required.
 name: Xbox Sync
 
 on:
@@ -48,4 +49,5 @@ jobs:
           FIREBASE_SERVICE_RAY: ${{ secrets.FIREBASE_SERVICE_RAY }}
           FIREBASE_AUTH_SECRET: ${{ secrets.FIREBASE_AUTH_SECRET }}
           GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
+          XBOX_API_KEY: ${{ secrets.XBOX_API_KEY }}
         run: node Xbox/xbox.js
