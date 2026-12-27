@@ -2457,7 +2457,7 @@ function buildCinemaFromCsv(text) {
           if (sk) jobs.push((async function () { if (!/^7656119\d{10}$/.test(sk)) { var vn = await get('platforms/steam_vanity/' + sk.toLowerCase().replace(/[.$#\[\]\/]/g, '_')); sk = typeof vn === 'string' ? vn : ''; } if (!sk) return; var sp = await get('platforms/steam_users/' + sk + '/profile'); if (sp && sp.avatar) pav.push(sp.avatar); if (sp && sp.currentGame) plays.push({ icon: '\uD83D\uDCBB', where: 'Steam', title: sp.currentGame, status: '' }); })());
           await Promise.all(jobs);
         }
-        var name = u.username || u.display_name || c.name || c.code, av = secure(u.avatar_url || u.photoURL || u.photo_url || u.avatar || (u.profile && u.profile.avatar) || pav.filter(Boolean)[0]);
+        var name = u.username || u.display_name || c.name || c.code, av = secure(u.avatar_url || u.avatarUrl || u.photoURL || u.photo_url || u.avatar || u.pfp || (u.profile && u.profile.avatar) || pav.filter(Boolean)[0]);
         var playing = plays.map(function (p) { return p.icon + ' ' + esc(p.title) + ' <span style="opacity:.7">on ' + p.where + (p.status ? ' \u00b7 ' + esc(p.status) : '') + '</span>'; }).join('<br>');
         var idle = hidden ? 'Keeps status private' : 'Not playing right now';
         return '<a href="profile.html#' + encodeURIComponent(c.code) + '" class="custom-card p-5" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">' +

@@ -29,10 +29,22 @@ assert.ok(uni.includes('wantKey !== appState.saveKey() || appState.platform !== 
 assert.ok(uni.includes("if (st.platform !== 'steam' || st._steamAchKey !== key) return;"), 'late Steam reads cannot apply after a platform switch');
 assert.ok(uni.includes('Squad badges follow the platform on screen'), 'squad badges read the platform on screen');
 assert.ok(uni.includes("readFriendSave([code], [viewPlat], gameName)"), 'squad reads only the current platform save');
+assert.ok(uni.includes('Never fall back to another'), 'squad save reader refuses cross-platform fallback');
+assert.ok(!uni.includes('use the one they updated most recently'), 'squad no longer picks the newest save across platforms');
+assert.ok(!uni.includes('kills logged on another platform'), 'kill logs stay on the platform on screen');
+assert.ok(uni.includes("readFriendSave([f.code], [viewPlat], canonicalFor(gKey, g))"), 'all-games list stays on the platform on screen');
+assert.ok(uni.includes('this.friendsProgress = []'), 'platform switch drops the previous squad marks');
+assert.ok(uni.includes('Live profile picture wins over the copy saved when the friend was added'), 'squad avatars prefer the live profile picture');
+assert.ok(uni.includes('profile.avatar_url, profile.avatarUrl, profile.avatar'), 'avatar resolver checks the live profile fields first');
 assert.ok(uni.includes('.doc(platform)'), 'writes use the normalized platform key');
 assert.ok(!uni.includes(".doc(this.platform)\n            .collection(\"game\")") || uni.includes('normalizePlatformKey(this.platform)'), 'load/save normalize platform before Firestore');
 assert.ok(all.includes('id="platformSelector"'), 'tracker still has the platform selector');
-assert.ok(all.includes('Universal.js?v=20261226b'), 'tracker cache-busts the isolation fix');
+assert.ok(all.includes('Universal.js?v=20261227a'), 'tracker cache-busts the isolation fix');
+const profile = read('profile.html');
+assert.ok(profile.includes("t.platform, furtherAlong)"), 'profile tracking keeps each platform as its own row');
+assert.ok(!profile.includes("t.progress == null ? 'x' : t.progress"), 'profile tracking does not collapse the same game across platforms');
+const social = read('assets/ww-social.js');
+assert.ok(social.includes('prof.avatar_url || prof.avatarUrl || prof.avatar || prof.photoURL || f.avatar_url'), 'messenger friends use the live profile avatar');
 
 // Runtime check of the normalizer, copied from Universal.js so Node can run it
 // without booting Firebase.

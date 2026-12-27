@@ -83,9 +83,15 @@
             .slice().sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
     }
 
-    // A friend's kills from every platform save they have for COTW (Universal.js f.killLogs), de-duplicated by id.
+    // A friend's kills from the platform save currently on screen (Universal.js f.killLogs).
     function friendKills(f) {
-        var logs = f.killLogs && Object.keys(f.killLogs).length ? Object.values(f.killLogs) : [f.save && f.save.harvestLog];
+        var plat = window.appState && window.appState.platform;
+        var logs = [];
+        if (f.killLogs && Object.keys(f.killLogs).length) {
+            Object.keys(f.killLogs).forEach(function (k) {
+                if (!plat || String(k).split('/').pop() === String(plat)) logs.push(f.killLogs[k]);
+            });
+        } else logs = [f.save && f.save.harvestLog];
         var seen = {}, out = [];
         logs.forEach(function (log) {
             (Array.isArray(log) ? log : Object.values(log || {})).forEach(function (h) {

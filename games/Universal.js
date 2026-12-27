@@ -292,6 +292,8 @@ window.appState = {
         cancelPendingSaves(this);
         stopLiveSync();
         this.resetProgressState();
+        this.friendsProgress = [];
+        this.applyStateToUI();
         this.platform = normalized;
 
         const platformSelector = document.getElementById('platformSelector') || document.getElementById('platformSelect');
@@ -1701,26 +1703,110 @@ function clearFriendSnapshots() {
     friendSnapshotUnsubs = [];
 }
 window.addEventListener('beforeunload', clearFriendSnapshots);
+function isTrackerSave(data) {
+    if (!data || typeof data !== 'object') return false;
+    // Platform sync jobs write summary docs (sync/profile/games). Those are not Game Companion ticks.
+    return !!(data.updatedAt || data.collectibles || data.missions || data.trophies || data.medals || data.ribbons || data.harvestLog);
+}
+function saveMatchesPlatform(data, platKey) {
+    if (!data || !data.platform) return true;
+    const tagged = normalizePlatformKey(data.platform);
+    return !tagged || tagged === platKey;
+}
 async function readFriendSave(keys, platforms, gameName) {
     if (!firestore) return null;
-    // A friend's progress lives under their friend code (never an email key), possibly on more
-    // than one platform. Read them all and use the one they updated most recently.
+    // Progress does not sync across PlayStation / Steam / Xbox / PC in the real game, so squad
+    // reads stay on ONE platform: the one currently on screen. Never fall back to another
+    // platform's doc and never keep the newest save across platforms.
+    const viewPlat = normalizePlatformKey(window.appState && window.appState.platform);
+    const requested = [...new Set((platforms || []).map(normalizePlatformKey).filter(Boolean))];
+    const platKey = requested.length === 1 ? requested[0] : (viewPlat || requested[0] || '');
+    if (!platKey) return null;
     const reads = [];
-    for (const key of keys) for (const plat of platforms) {
-        const platKey = normalizePlatformKey(plat);
-        if (!platKey) continue;
+    for (const key of keys) {
+        if (!key) continue;
         reads.push(firestore.collection('user').doc(key).collection('platform').doc(platKey).collection('game').doc(gameName).get()
-            .then(doc => doc.exists ? { data: doc.data(), key, platform: platKey } : null)
+            .then(doc => {
+                if (!doc.exists) return null;
+                const data = doc.data() || {};
+                if (!isTrackerSave(data) || !saveMatchesPlatform(data, platKey)) return null;
+                return { data, key, platform: platKey };
+            })
             .catch(err => { console.warn('[Squad] could not read', key, platKey, err && err.message); return null; }));
     }
     const found = (await Promise.all(reads)).filter(Boolean);
-    const when = (r) => { const u = r.data && r.data.updatedAt; return u && typeof u.toMillis === 'function' ? u.toMillis() : (Number(u) || 0); };
-    found.sort((a, b) => when(b) - when(a));
     if (!found[0]) return null;
-    // The newest save wins for ticks, but kills logged on another platform's save still count.
     const killLogs = {};
     found.forEach(r => { if (r.data && r.data.harvestLog) killLogs[r.key + "/" + r.platform] = r.data.harvestLog; });
     return Object.assign({ killLogs }, found[0]);
+}
+function firstAvatarUrl() {
+    for (let i = 0; i < arguments.length; i++) {
+        const v = arguments[i];
+        if (typeof v === 'string' && v.trim()) return v.trim();
+        if (v && typeof v === 'object' && typeof v.url === 'string' && v.url.trim()) return v.url.trim();
+    }
+    return '';
+}
+function avatarFromProfile(profile, snap) {
+    profile = profile || {}; snap = snap || {};
+    // Live profile picture wins over the copy saved when the friend was added. That snapshot
+    // goes stale (and dead CDN links fall back to initials) while profile.html still shows
+    // the current users/{key}/avatar_url.
+    return firstAvatarUrl(
+        profile.avatar_url, profile.avatarUrl, profile.avatar, profile.photoURL, profile.photo_url, profile.pfp,
+        snap.avatar_url, snap.avatarUrl, snap.avatar, snap.photoURL
+    );
+}
+async function resolveFriendAvatar(code, userKey, profile, snap) {
+    const live = avatarFromProfile(profile, snap);
+    if (live) return live;
+    const tryVal = async (path) => { try { return (await rtdb.ref(path).once('value')).val(); } catch (e) { return null; } };
+    if (code) {
+        const pub = await tryVal('/accounts/public_profiles/' + String(code).toUpperCase());
+        const pubAv = pub && firstAvatarUrl(pub.avatar, pub.avatar_url);
+        if (pubAv) return pubAv;
+    }
+    if (firestore && code) {
+        for (const plat of ['ps', 'steam', 'xbox']) {
+            try {
+                const doc = await firestore.collection('user').doc(String(code).toUpperCase()).collection('platform').doc(plat).get();
+                const pr = doc.exists && doc.data() && doc.data().profile;
+                const av = pr && firstAvatarUrl(pr.avatar, pr.avatarUrl, pr.avatar_url);
+                if (av) return av;
+            } catch (e) {}
+        }
+    }
+    const psn = profile && (profile.psn_username || (snap && snap.psn_username));
+    if (psn) {
+        try {
+            await psnReady;
+            const db = psnRtdb || rtdb;
+            for (const tag of [...new Set([String(psn).trim(), String(psn).trim().toLowerCase()])]) {
+                const node = (await db.ref('/psn/gamertags/' + tag.replace(/[.$#\[\]\/]/g, '_')).once('value')).val() || {};
+                const av = firstAvatarUrl(node.avatar, node.avatarUrl, node.avatar_url);
+                if (av) return av;
+            }
+        } catch (e) {}
+    }
+    let sid = String((profile && profile.steam_id) || '').trim();
+    try {
+        if (sid && !/^7656119\d{10}$/.test(sid)) {
+            const vn = await tryVal('/platforms/steam_vanity/' + sid.toLowerCase().replace(/[.$#\[\]\/]/g, '_'));
+            sid = typeof vn === 'string' ? vn : '';
+        }
+        if (/^7656119\d{10}$/.test(sid)) {
+            const sp = await tryVal('/platforms/steam_users/' + sid + '/profile');
+            const av = sp && firstAvatarUrl(sp.avatar, sp.avatarUrl);
+            if (av) return av;
+        }
+    } catch (e) {}
+    return '';
+}
+function friendAvatarImg(url, cls, initials) {
+    const src = toSecureUrl(url);
+    if (!src) return initials;
+    return `<img src="${escapeHtml(src)}" alt="" referrerpolicy="no-referrer"${cls ? ` class="${cls}"` : ''} onerror="this.outerHTML='${initials.replace(/'/g, '')}'">`;
 }
 function friendDoneSet(save, psnEarned) {
     const done = new Set(), ribbons = {}, medalProg = {}, rankProg = {};
@@ -1760,7 +1846,7 @@ window.appState.syncFriendsProgress = async function() {
             fObj = fObj || {};
             const code = fObj.friend_code || fKey;
             let userKey = null, profile = {};
-            try { const raw = (await rtdb.ref(`/accounts/friend_codes/${code}`).once('value')).val(); const k = await ownerKeyOfCode(raw, code, async (pth) => (await rtdb.ref('/' + pth).once('value')).val()); if (k) userKey = k; } catch (e) {}
+            try { const raw = (await rtdb.ref(`/accounts/friend_codes/${String(code).toUpperCase()}`).once('value')).val(); const k = await ownerKeyOfCode(raw, code, async (pth) => (await rtdb.ref('/' + pth).once('value')).val()); if (k) userKey = k; } catch (e) {}
             if (userKey) { try { profile = (await rtdb.ref(`/users/${userKey}`).once('value')).val() || {}; } catch (e) {} }
             const name = profile.username || profile.display_name || fObj.username || code;   // their current username wins over the one saved when added
             // Respect the friend's "Game & trophy tracking" setting (default: friends can see it).
@@ -1781,10 +1867,10 @@ window.appState.syncFriendsProgress = async function() {
             const squad = window.WWNowPlaying && window.WWNowPlaying.squadStatus
                 ? await window.WWNowPlaying.squadStatus(rtdb, nowWho).catch(() => ({ online: false, kind: '', label: '', game: '' }))
                 : { online: false, kind: '', label: '', game: '' };
-            if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0, nowWho, squad, nowPlays: [], psnTag: psnTagEarly };
-            const avatar = fObj.avatar_url || profile.avatar_url || '';
+            const avatar = await resolveFriendAvatar(code, userKey, profile, fObj);
+            if (!allowed) return { code, userKey, name, avatar, hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0, nowWho, squad, nowPlays: [], psnTag: psnTagEarly };
             const viewPlat = normalizePlatformKey(this.platform);
-            const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), viewPlat, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
+            const plats = viewPlat ? [viewPlat] : [];
             // Squad badges follow the platform on screen. A friend's PlayStation save
             // must not light up cards while the tracker is showing Steam (or the reverse).
             const save = viewPlat ? await readFriendSave([code], [viewPlat], gameName) : null;   // friend saves live under the friend code only
@@ -1919,7 +2005,8 @@ function watchFriendPresence(results, token) {
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function friendBadge(f, extra, notDone) {
     const first = String(f.name || '').trim().split(/\s+/)[0];
-    return `<span class="fm-chip" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : ' has this'}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.remove()">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓ '}${escapeHtml(first)}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    const ini = `<b>${escapeHtml(friendInitials(f.name))}</b>`;
+    return `<span class="fm-chip" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : ' has this'}">${f.avatar ? friendAvatarImg(f.avatar, '', ini) : ini}${notDone ? '' : '✓ '}${escapeHtml(first)}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function friendIsOnline(f) { return !!(f && f.squad && f.squad.online); }
 function squadStatusPill(f) {
@@ -1945,11 +2032,11 @@ function squadCardHtml(f, cards, total, hunting) {
         ? `<span>Level <strong>${escapeHtml(String(sv.wallet?.level || '?'))}</strong></span><span>Kills <strong>${toArr(sv.harvestLog).length}</strong></span><span>🏆 <strong>${toArr(sv.harvestLog).filter(h => h.taxidermy).length}</strong></span>`
         : `${f.rank ? `<span>Rank <strong>${f.rank}</strong></span>` : ''}<span>Checklist <strong>${doneHere}/${total}</strong></span>${trophies.length ? `<span>Trophies <strong>${tDone}/${trophies.length}</strong></span>` : ''}${ribbonTotal ? `<span>Ribbons <strong>${fmtNum(ribbonTotal)}</strong></span>` : ''}`;
     const onlineCls = friendIsOnline(f) ? ' is-online' : ' is-offline';
-    if (f.hidden) return `<div class="squad-card${onlineCls}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+    if (f.hidden) return `<div class="squad-card${onlineCls}">${f.avatar ? friendAvatarImg(f.avatar, 'squad-av', `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`) : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
         <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${squadStatusPill(f)}<div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
     const note = !f.hasSave && !f.psnCount ? 'No save for this game yet' : [f.hasSave ? `Save on ${String(f.platform || '').toUpperCase()}` : 'No site save', f.psnTag ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
     return `<div class="squad-card${onlineCls}">
-        ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+        ${f.avatar ? friendAvatarImg(f.avatar, 'squad-av', `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`) : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
         <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>
         ${squadStatusPill(f)}
         <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
@@ -2006,7 +2093,8 @@ window.appState.showFriendAllGames = async function(code, btn) {
     box.innerHTML = '<div style="font-size:0.72rem;color:#94a3b8;">Loading every game…</div>';
     const cat = window.__gamesCatalog || {};
     const rows = await Promise.all(Object.entries(cat).map(async ([gKey, g]) => {
-        const save = await readFriendSave([...new Set([f.code, f.userKey].filter(Boolean))], f.plats || [this.platform], canonicalFor(gKey, g));
+        const viewPlat = normalizePlatformKey(this.platform);
+        const save = viewPlat ? await readFriendSave([f.code], [viewPlat], canonicalFor(gKey, g)) : null;
         const d = save && save.data;
         const title = (g && (g.game || g.title)) || gKey;
         if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save</span></div>`;
@@ -4913,6 +5001,7 @@ function locPhotoUrls(o) {
 function toSecureUrl(url) {
     if (!url || typeof url !== 'string') return '';
     const trimmed = url.trim();
+    if (trimmed.startsWith('//')) return 'https:' + trimmed;
     if (trimmed.startsWith('/')) return trimmed;
     if (trimmed.startsWith('http://static-resource.np.community.playstation.net/')) {
         return trimmed.replace('http://static-resource.np.community.playstation.net/', 'https://static-resource.np.community.playstation.net/');
@@ -4934,16 +5023,32 @@ function escapeHtml(str) {
 // friend_codes/{CODE} is the owner's user key (plain text) in newer records, but a profile-style object in older ones.
 // Returns the owner's user key when it can be worked out, otherwise null.
 async function ownerKeyOfCode(v, code, readVal) {
-  if (typeof v === 'string') return v || null;
-  if (!v || typeof v !== 'object') return null;
-  const cands = [];
-  const add = (x) => { if (typeof x !== 'string') return; x = x.trim(); if (!x || x.length > 120) return; cands.push(x.indexOf('@') > -1 ? x.toLowerCase().replace(/\./g, '_').replace('@', '_at_') : x); };
-  ['user_key', 'userKey', 'email_key', 'emailKey', 'key', 'owner', 'uid', 'email', 'user'].forEach((f) => add(v[f]));
-  Object.keys(v).forEach((f) => add(v[f]));
-  for (const c of new Set(cands)) {
-    if (/[.$#\[\]\/]/.test(c)) continue;
-    try { const fc = await readVal('users/' + c + '/friend_code'); if (String(fc || '').toUpperCase() === String(code).toUpperCase()) return c; } catch (e) {}
+  const want = String(code || '').toUpperCase();
+  const check = async (c) => {
+    if (!c || /[.$#\[\]\/]/.test(c)) return null;
+    try { const fc = await readVal('users/' + c + '/friend_code'); if (String(fc || '').toUpperCase() === want) return c; } catch (e) {}
+    return null;
+  };
+  if (typeof v === 'string' && v.trim()) {
+    const hit = await check(v.trim());
+    if (hit) return hit;
+  } else if (v && typeof v === 'object') {
+    const cands = [];
+    const add = (x) => { if (typeof x !== 'string') return; x = x.trim(); if (!x || x.length > 120) return; cands.push(x.indexOf('@') > -1 ? x.toLowerCase().replace(/\./g, '_').replace('@', '_at_') : x); };
+    ['user_key', 'userKey', 'email_key', 'emailKey', 'key', 'owner', 'uid', 'email', 'user'].forEach((f) => add(v[f]));
+    Object.keys(v).forEach((f) => add(v[f]));
+    for (const c of new Set(cands)) {
+      const hit = await check(c);
+      if (hit) return hit;
+    }
   }
+  try {
+    if (typeof rtdb !== 'undefined' && rtdb && want) {
+      const snap = await rtdb.ref('users').orderByChild('friend_code').equalTo(want).limitToFirst(1).once('value');
+      const q = snap.val();
+      if (q) return Object.keys(q)[0];
+    }
+  } catch (e) {}
   return null;
 }
 

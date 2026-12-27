@@ -368,7 +368,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         // Friend messenger (chat button, unread badge, pop-ups) on every page.
         if (!window.WW) {
             const m = document.createElement('script');
-            m.src = rootUrl('assets/ww-social.js');
+            m.src = rootUrl('assets/ww-social.js') + '?v=20261227a';
             m.defer = true;
             document.head.appendChild(m);
         }

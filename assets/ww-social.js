@@ -415,7 +415,15 @@
         var f = v[k] && typeof v[k] === 'object' ? v[k] : {};
         var code = String(f.friend_code || k).toUpperCase();
         var key = await WW.ownerKeyOfCode(code);
-        if (key && key !== WW.me.key) out.push({ key: key, code: code, name: f.username || code });
+        var name = f.username || code, avatar = '';
+        if (key) {
+          try {
+            var prof = (await WW.db.ref('users/' + key).once('value')).val() || {};
+            name = prof.username || prof.display_name || name;
+            avatar = String(prof.avatar_url || prof.avatarUrl || prof.avatar || prof.photoURL || f.avatar_url || '').trim();
+          } catch (e) { avatar = String(f.avatar_url || '').trim(); }
+        } else avatar = String(f.avatar_url || '').trim();
+        if (key && key !== WW.me.key) out.push({ key: key, code: code, name: name, avatar: avatar });
       }));
     } catch (e) { console.warn('[WW] friends', e); }
     friends = out.sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -560,6 +568,14 @@
     });
   }
 
+  function paintAvatar(av, url, name) {
+    if (!av || !url) return;
+    var img = document.createElement('img');
+    img.alt = ''; img.referrerPolicy = 'no-referrer';
+    img.src = String(url).replace(/^http:\/\//i, 'https://').replace(/^\/\//, 'https://');
+    img.onerror = function () { av.textContent = initial(name); };
+    av.textContent = ''; av.appendChild(img);
+  }
   function rowFor(key, name, preview, ts, unread) {
     var r = el('div', 'row');
     var av = el('div', 'av', initial(name)); av.dataset.key = key;
@@ -568,6 +584,9 @@
     if (unread) r.appendChild(el('span', 'un', String(unread)));
     else if (ts) r.appendChild(el('span', 'pv', ago(ts)));
     r.onclick = function () { openChat(key, name); };
+    WW.db.ref('users/' + key + '/avatar_url').once('value').then(function (s) {
+      paintAvatar(av, s.val() || '', name);
+    }).catch(function () {});
     return r;
   }
 
