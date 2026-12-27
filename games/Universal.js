@@ -330,6 +330,7 @@ window.appState = {
 
     hydrateFromRawJson: function(data) {
         if (!data || typeof data !== 'object') return;
+        this._platformLists = false;
         this._loadedKey = null; this._keptSaved = null; // state is blank again until the save is read back in
         this.gameData = data;
         applyGameBackground(data);
@@ -357,7 +358,15 @@ window.appState = {
         if (data.collectibles && typeof data.collectibles === 'object') {
             for (const cKey in data.collectibles) {
                 const group = data.collectibles[cKey];
-                const rawItems = group?.items ? (Array.isArray(group.items) ? group.items : Object.values(group.items)) : [];
+                // "platforms" on a group or an item (e.g. ["steam","pc"]) means only those platforms have it (Wildlands Store).
+                const here = (o) => {
+                    if (!o || !Array.isArray(o.platforms)) return true;
+                    this._platformLists = true;
+                    return o.platforms.includes(this.platform);
+                };
+                if (!here(group)) continue;
+                const rawItems = (group?.items ? (Array.isArray(group.items) ? group.items : Object.values(group.items)) : [])
+                    .filter(here);
                 if (!this.collectibles[cKey]) this.collectibles[cKey] = { items: {} };
                 // Pinned-group-only guidance (wallet label + build/priority guidance), passed
                 // through onto the hydrated group so the pinned renderer can read it; harmless
@@ -877,6 +886,8 @@ window.appState.loadProgress = async function() {
     // when the Steam (or Xbox/PC) doc is empty or only partly filled.
     this.resetProgressState();
     if (this.gameData) this.hydrateFromRawJson(this.gameData);
+    // The cards on screen are another platform's list: draw this platform's before its save is read in.
+    if (this._platformLists && this._renderedPlatform !== this.platform) renderUniversalCompanion(this.gameData);
 
     if (!plat) {
         this.applyStateToUI();
@@ -1725,7 +1736,7 @@ window.appState.syncFriendsProgress = async function() {
             const psnEarned = [], trophyProg = {};
             let psnRank = null;
             const friendPlat = save ? save.platform : (viewPlat || '');   // keep each friend's platforms apart too
-            if (psnTag && ACTIVE_COMM_ID && friendPlat === 'ps') {
+            if (psnTag && ACTIVE_COMM_ID && (viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps'))) {
                 try {
                     const live = await readPsnProgress(psnTag, ACTIVE_COMM_ID);
                     const entries = Array.isArray(live) ? [...live.entries()] : Object.entries(live || {});
@@ -1743,10 +1754,20 @@ window.appState.syncFriendsProgress = async function() {
             const nowWho = { code, psn: psnTag, xbox: profile.xbox_gamertag || fObj.xbox_gamertag, steam: profile.steam_id, nowPlaying: profile.now_playing };
             const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
             var sid = String(profile.steam_id || '').trim();
-            try { if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; } } catch (e) {}
+            try {
+                if (sid && !/^7656119\d{10}$/.test(sid)) {
+                    const vanity = sid.toLowerCase().replace(/[.$#\[\]\/]/g, '_');
+                    let vn = (await rtdb.ref(`/platforms/steam_vanity/${vanity}`).once('value')).val();
+                    if (typeof vn !== 'string' && /\s/.test(sid)) vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.replace(/\s+/g, '').toLowerCase()}`).once('value')).val();
+                    sid = typeof vn === 'string' ? vn : '';
+                }
+            } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
+            // Use the platform currently on screen, not the friend's Game Companion save platform: a friend who
+            // plays this game on Steam still has Steam progress even if their last tracker save was PlayStation.
             const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
-            if (appid && friendPlat === 'steam' && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
+            const steamView = viewPlat === 'steam' || viewPlat === 'pc';
+            if (appid && steamView && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {
                 try {
                     const [u, nm] = await Promise.all([rtdb.ref(`/platforms/steam_users/${sid}/ach/${appid}/u`).once('value'), rtdb.ref(`/platforms/steam_games/${appid}/ach`).once('value')]);
                     const names = nm.val() || {}, got = new Set(toArr(u.val()).map(x => Array.isArray(x) ? x[0] : x).filter(Boolean).map(a => xnorm((names[a] && names[a].n) || a)));
@@ -4428,6 +4449,7 @@ function renderHuntingSchema(data) {
 function renderUniversalCompanion(data) {
     const container = document.getElementById('section-container');
     if (!container || !data) return;
+    appState._renderedPlatform = appState.platform;
 
     ensureUniversalStyles();
 

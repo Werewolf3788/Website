@@ -33,6 +33,10 @@ assert.ok(src.includes('if (wantKey !== appState.saveKey()) return;') || src.inc
     'async PSN sync must abort if the platform changed during the fetch');
 assert.ok(src.includes("readFriendSave([code], viewPlat ? [viewPlat] : [], gameName)"),
     'squad badges must read only the platform currently on screen');
+assert.ok(src.includes("const steamView = viewPlat === 'steam' || viewPlat === 'pc'"),
+    'friend Steam achievements must follow the platform on screen, not the friend save platform');
+assert.ok(src.includes("viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps')"),
+    'friend PSN trophies must follow the PlayStation view');
 assert.ok(src.includes(".doc(plat)"), 'Firestore paths must use the normalized platform key');
 
 assert.strictEqual(normalizePlatformKey('Steam'), 'steam');
