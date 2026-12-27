@@ -31,8 +31,8 @@ assert.ok(uni.includes('wmAssetUrl(') && uni.includes('wmSiteRoot()'), 'tile URL
 assert.ok(uni.includes('Math.ceil(Math.log2(px / WM_TILE_PX))'), 'zoom level follows rendered map size');
 assert.ok(uni.includes('const WM_MAX_ZOOM = 16'), 'map can zoom in far enough for 7680 detail');
 assert.ok(uni.includes('wmUpdateTiles()'), 'tiles refresh on zoom/pan/resize');
-assert.ok(all.includes('Universal.js?v=20261227g'), 'tracker cache-busts Universal.js');
-assert.ok(read('sw.js').includes("ww-shell-v15"), 'service worker cache version bumped');
+assert.ok(all.includes('Universal.js?v=20261227h'), 'tracker cache-busts Universal.js');
+assert.ok(read('sw.js').includes("ww-shell-v16"), 'service worker cache version bumped');
 
 function siteRoot(scriptSrc) { return new URL('../', scriptSrc).href; }
 function assetUrl(scriptSrc, p) { return new URL(String(p).replace(/^\/+/, ''), siteRoot(scriptSrc)).href; }

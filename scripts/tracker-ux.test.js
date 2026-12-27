@@ -72,4 +72,12 @@ assert.ok(acScopes.every((it) => Array.isArray(it.legacy_ids) && it.legacy_ids.l
 assert.ok(uni.includes('legacy_ids'), 'tracker hydrates legacy_ids');
 assert.ok(uni.includes('applyLegacyCollectibleProgress'), 'old Gunsmith ticks still mark the Accessory Case');
 assert.ok(uni.includes('collectiblesForSave'), 'unchecking clears leftover legacy ids');
+assert.ok(uni.includes('function refreshSectionProgress'), 'section headers refresh found/total counts');
+assert.ok(uni.includes('sectionHeaderToolsHtml'), 'section headers put found/total next to the caret');
+assert.ok(uni.includes('🗂️ ${escapeHtml(humanize(cKey))}${contentTierPillHtml(sectionTier)}'), 'collectible titles drop the old (total) suffix');
+assert.ok(!uni.includes('🗂️ ${escapeHtml(humanize(cKey))} (${items.length})'), 'collectible titles no longer duplicate the total');
+assert.ok(uni.includes('badge.innerText = `${done}/${total}`'), 'headers show found/total');
+assert.ok(uni.includes("badge.classList.toggle('is-complete', done === total)"), 'completed folders highlight the count');
+assert.ok(all.includes('Universal.js?v=20261227h'), 'tracker cache-busts the section count update');
+assert.ok(all.includes('.sec-progress.is-complete'), 'completed count badge is styled');
 console.log('tracker-ux.test.js ok');
