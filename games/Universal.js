@@ -2324,9 +2324,9 @@ function ensureUniversalStyles() {
         .wm-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.75)); }
         .wm-pin img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
         .wm-pin.wm-pin-fallback { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
-        .wm-pin.got { opacity: .32; filter: grayscale(.9) drop-shadow(0 1px 1px rgba(0,0,0,.8)); }
-        .wm-pin.got::after { content: ''; position: absolute; right: -3px; bottom: -2px; width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 1px #052e16; }
-        .wm-pin.got::before { content: ''; position: absolute; right: -1px; bottom: 1px; width: 3px; height: 5px; border: solid #052e16; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); z-index: 1; }
+        .wm-pin.got { opacity: .5; filter: grayscale(.8) drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
+        .wm-pin.got::after { content: ''; position: absolute; right: -4px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 1px #052e16; }
+        .wm-pin.got::before { content: ''; position: absolute; right: -1px; bottom: 0; width: 3px; height: 6px; border: solid #052e16; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); z-index: 1; }
         .wm-wrap.hide-got .wm-pin.got { display: none; }
         .wm-pin.off, .wm-pin.miss { display: none; }
         .wm-pin.sel { outline: 2px solid #fff; outline-offset: 1px; z-index: 2; }
