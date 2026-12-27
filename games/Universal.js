@@ -2509,8 +2509,10 @@ function ensureUniversalStyles() {
         .wm-wrap { position: relative; isolation: isolate; margin-top: 4px; width: 100%; aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab; }
         .wm-wrap.dragging { cursor: grabbing; }
         .wm-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
-        .wm-inner > img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-        .wm-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.92)) drop-shadow(0 0 2px rgba(15,23,42,.9)); }
+        .wm-inner > img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; position: relative; z-index: 0; }
+        .wm-tiles { position: absolute; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+        .wm-tiles img { position: absolute; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+        .wm-pin { position: absolute; z-index: 2; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; display: block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.92)) drop-shadow(0 0 2px rgba(15,23,42,.9)); }
         .wm-pin img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
         .wm-pin-fallback { display: block; width: 12px; height: 12px; margin: 5px auto 0; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
         .wm-pin.got { opacity: .34; filter: grayscale(.55) drop-shadow(0 1px 1px rgba(0,0,0,.92)) drop-shadow(0 0 2px rgba(15,23,42,.9)); }
@@ -2873,6 +2875,9 @@ function currentTierGroup(groups, level) {
 // ---------------------------------------------------------------------------
 const wmState = { s: 1, x: 0, y: 0, hideGot: false, layersOn: null, sel: null, lastQ: '' };
 const WM_MAX_ZOOM = 16;
+const WM_TILE_MAX_Z = 4;
+const WM_TILE_PX = 480;
+const WM_MAP_ASSET_V = '20261227g';
 const WM_PIN_ICONS = {
     bonus_medal_locations: 'bonus-medal.png',
     accessory_cases: 'accessory-case.png',
@@ -2896,6 +2901,72 @@ function wmAssetUrl(path) {
     if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) return raw;
     const rel = raw.replace(/^\/+/, '');
     try { return new URL(rel, wmSiteRoot()).href; } catch (e) { return '../' + rel; }
+}
+function wmMapAssetUrl(path) {
+    const url = wmAssetUrl(path);
+    if (!url) return '';
+    return url + (url.includes('?') ? '&' : '?') + 'v=' + WM_MAP_ASSET_V;
+}
+function wmTileUrl(z, x, y) {
+    return wmMapAssetUrl('Images/wildlands/map-tiles/' + z + '/' + x + '/' + y + '.webp');
+}
+// Pick tile zoom from the rendered map size in device pixels so a tablet only
+// downloads the ~50–70 KB WebP tiles that are actually on screen.
+function wmTileZoomLevel(renderedMapWidthPx) {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const px = Math.max(1, Number(renderedMapWidthPx) || 1) * dpr;
+    return Math.min(WM_TILE_MAX_Z, Math.max(0, Math.ceil(Math.log2(px / WM_TILE_PX))));
+}
+function wmUpdateTiles() {
+    const inner = document.getElementById('wmInner'), wrap = document.getElementById('wmWrap');
+    if (!inner || !wrap) return;
+    let layer = document.getElementById('wmTiles') || inner.querySelector('.wm-tiles');
+    if (!layer) {
+        layer = document.createElement('div');
+        layer.className = 'wm-tiles';
+        layer.id = 'wmTiles';
+        layer.setAttribute('aria-hidden', 'true');
+        const base = inner.querySelector(':scope > img');
+        if (base && base.nextSibling) inner.insertBefore(layer, base.nextSibling);
+        else inner.appendChild(layer);
+    }
+    const W = wrap.clientWidth, H = wrap.clientHeight, s = wmState.s;
+    if (!(W > 0 && H > 0 && s > 0)) return;
+    const z = wmTileZoomLevel(W * s);
+    const n = 1 << z;
+    const x0 = -wmState.x / (W * s), y0 = -wmState.y / (H * s);
+    const x1 = (W - wmState.x) / (W * s), y1 = (H - wmState.y) / (H * s);
+    const tx0 = Math.max(0, Math.floor(x0 * n) - 1);
+    const ty0 = Math.max(0, Math.floor(y0 * n) - 1);
+    const tx1 = Math.min(n - 1, Math.ceil(x1 * n - 1e-9) - 1 + 1);
+    const ty1 = Math.min(n - 1, Math.ceil(y1 * n - 1e-9) - 1 + 1);
+    const want = new Set();
+    const iw = inner.clientWidth || W, ih = inner.clientHeight || H;
+    for (let y = ty0; y <= ty1; y++) {
+        for (let x = tx0; x <= tx1; x++) {
+            const key = z + '/' + x + '/' + y;
+            want.add(key);
+            let tile = layer.querySelector('img[data-k="' + key + '"]');
+            if (!tile) {
+                tile = document.createElement('img');
+                tile.dataset.k = key;
+                tile.alt = '';
+                tile.draggable = false;
+                tile.decoding = 'async';
+                tile.src = wmTileUrl(z, x, y);
+                layer.appendChild(tile);
+            }
+            // Pixel edges that share rounded boundaries so neighbouring tiles
+            // meet exactly after the map's CSS scale transform.
+            const left = Math.round(x * iw / n), top = Math.round(y * ih / n);
+            const right = Math.round((x + 1) * iw / n), bottom = Math.round((y + 1) * ih / n);
+            tile.style.left = left + 'px';
+            tile.style.top = top + 'px';
+            tile.style.width = Math.max(1, right - left) + 'px';
+            tile.style.height = Math.max(1, bottom - top) + 'px';
+        }
+    }
+    layer.querySelectorAll('img[data-k]').forEach(img => { if (!want.has(img.dataset.k)) img.remove(); });
 }
 function wmPinIconFile(group) {
     const g = String(group || '').toLowerCase();
@@ -2946,7 +3017,7 @@ function worldMapHtml(data) {
                 <span class="wm-count" id="wmCount"></span>
             </div>
             <div class="wm-wrap${wmState.hideGot ? ' hide-got' : ''}" id="wmWrap">
-                <div class="wm-inner" id="wmInner"><img src="${escapeHtml(wmAssetUrl(wm.image_url))}" alt="Map">${pins.join('')}</div>
+                <div class="wm-inner" id="wmInner"><img src="${escapeHtml(wmMapAssetUrl(wm.image_url))}" alt="Map"><div class="wm-tiles" id="wmTiles" aria-hidden="true"></div>${pins.join('')}</div>
                 <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}>${wmLayerMarkHtml(l)}${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
                 <div class="wm-zoom"><button type="button" data-z="in">+</button><button type="button" data-z="out">−</button><button type="button" data-z="reset">⟲</button></div>
                 <div class="wm-pop" id="wmPop" hidden></div>
@@ -2962,6 +3033,7 @@ function wmApply() {
     wmState.y = Math.min(0, Math.max(H - H * wmState.s, wmState.y));
     inner.style.transform = `translate(${wmState.x}px,${wmState.y}px) scale(${wmState.s})`;
     inner.style.setProperty('--wm-s', wmState.s);
+    wmUpdateTiles();
 }
 function wmZoomAt(f, cx, cy) {
     const s0 = wmState.s, s1 = Math.min(WM_MAX_ZOOM, Math.max(1, s0 * f));
