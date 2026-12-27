@@ -372,6 +372,18 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
             m.defer = true;
             document.head.appendChild(m);
         }
+        if (!window.WWTrack) {
+            const t = document.createElement('script');
+            t.src = rootUrl('assets/track-progress.js?v=20261227a');
+            t.defer = true;
+            document.head.appendChild(t);
+        }
+        if (!window.WWFriendCard) {
+            const f = document.createElement('script');
+            f.src = rootUrl('assets/ww-friend-card.js?v=20261227a');
+            f.defer = true;
+            document.head.appendChild(f);
+        }
     }
 
     // ------------------------------------------------------- interactions

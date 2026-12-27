@@ -77,7 +77,7 @@
         squad = [];
         if (!A) return [];
         (A.friendsProgress || []).forEach(function (f) {
-            if (f && f.hasSave) squad.push({ name: f.name || f.code, avatar: f.avatar || '', color: f.color || '', kills: friendKills(f) });
+            if (f && f.hasSave) squad.push({ name: f.name || f.code, code: f.code || '', key: f.userKey || '', avatar: f.avatar || '', color: f.color || '', kills: friendKills(f) });
         });
         return (A.harvestLog || []).filter(function (h) { return h && h.map; })
             .slice().sort(function (a, b) { return String(b.id).localeCompare(String(a.id)); });
@@ -104,7 +104,7 @@
             var face = f.avatar ? '<img src="' + esc(f.avatar) + '" alt="">' : '<span class="kt-pill-init">' + esc(String(f.name).charAt(0).toUpperCase()) + '</span>';
             var mine = f.kills.filter(fn);
             // Trophy rank as words (Gold 1, Silver 2...) next to the count, so the rank isn't shown by color alone
-            return '<span class="kt-pill" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;">' + face + '<b>' + mine.length + '</b>' + tierChips(countTiers(mine)) + '</span>';
+            return '<span class="kt-pill" data-ww-friend-open data-code="' + esc(f.code || '') + '" data-key="' + esc(f.key || '') + '" data-name="' + esc(f.name) + '" data-avatar="' + esc(f.avatar || '') + '" title="' + esc(f.name) + '" style="border-color:' + c + ';background:' + c + '33;">' + face + '<b>' + mine.length + '</b>' + tierChips(countTiers(mine)) + '</span>';
         }).join('');
     }
 

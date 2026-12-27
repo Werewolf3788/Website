@@ -1919,7 +1919,7 @@ function watchFriendPresence(results, token) {
 function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase(); }
 function friendBadge(f, extra, notDone) {
     const first = String(f.name || '').trim().split(/\s+/)[0];
-    return `<span class="fm-chip" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : ' has this'}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.remove()">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓ '}${escapeHtml(first)}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    return `<span class="fm-chip" data-ww-friend-open data-code="${escapeHtml(f.code || '')}" data-key="${escapeHtml(f.userKey || '')}" data-name="${escapeHtml(f.name || '')}" data-avatar="${escapeHtml(f.avatar || '')}" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : ' has this'}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.remove()">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓ '}${escapeHtml(first)}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function friendIsOnline(f) { return !!(f && f.squad && f.squad.online); }
 function squadStatusPill(f) {
@@ -1945,12 +1945,13 @@ function squadCardHtml(f, cards, total, hunting) {
         ? `<span>Level <strong>${escapeHtml(String(sv.wallet?.level || '?'))}</strong></span><span>Kills <strong>${toArr(sv.harvestLog).length}</strong></span><span>🏆 <strong>${toArr(sv.harvestLog).filter(h => h.taxidermy).length}</strong></span>`
         : `${f.rank ? `<span>Rank <strong>${f.rank}</strong></span>` : ''}<span>Checklist <strong>${doneHere}/${total}</strong></span>${trophies.length ? `<span>Trophies <strong>${tDone}/${trophies.length}</strong></span>` : ''}${ribbonTotal ? `<span>Ribbons <strong>${fmtNum(ribbonTotal)}</strong></span>` : ''}`;
     const onlineCls = friendIsOnline(f) ? ' is-online' : ' is-offline';
-    if (f.hidden) return `<div class="squad-card${onlineCls}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
-        <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${squadStatusPill(f)}<div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
+    const friendOpen = `data-ww-friend-open data-code="${escapeHtml(f.code || '')}" data-key="${escapeHtml(f.userKey || '')}" data-name="${escapeHtml(f.name || '')}" data-avatar="${escapeHtml(f.avatar || '')}"`;
+    if (f.hidden) return `<div class="squad-card${onlineCls}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" ${friendOpen} onerror="this.style.display='none'">` : `<div class="squad-av squad-ini" ${friendOpen}>${escapeHtml(friendInitials(f.name))}</div>`}
+        <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;" ${friendOpen}>${escapeHtml(f.name)}</div>${squadStatusPill(f)}<div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
     const note = !f.hasSave && !f.psnCount ? 'No save for this game yet' : [f.hasSave ? `Save on ${String(f.platform || '').toUpperCase()}` : 'No site save', f.psnTag ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
     return `<div class="squad-card${onlineCls}">
-        ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
-        <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>
+        ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" ${friendOpen} onerror="this.style.display='none'">` : `<div class="squad-av squad-ini" ${friendOpen}>${escapeHtml(friendInitials(f.name))}</div>`}
+        <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;" ${friendOpen}>${escapeHtml(f.name)}</div>
         ${squadStatusPill(f)}
         <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
         <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>

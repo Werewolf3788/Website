@@ -23,8 +23,9 @@
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/ww-shell.css">
 <script src="assets/ww-social.js"></script>
+<script src="assets/track-progress.js?v=20261227a"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
-    <script defer src="assets/ww-shell.js"></script>
+    <script defer src="assets/ww-shell.js?v=20261227a"></script>
 <style>
   @import url('//fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
   :root{
@@ -481,12 +482,9 @@ async function readTracking(fs, ids) {
     snap.forEach(doc => {
       const sk = p + '|' + doc.id; if (seen.has(sk)) return; seen.add(sk);
       const d = doc.data() || {};
-      const sets = [d.trophies, d.medals, d.missions].filter(Boolean).map(o => Object.values(o));
-      const total = sets.reduce((n, a) => n + a.length, 0);
-      const done = sets.reduce((n, a) => n + a.filter(x => x && (x.earned || x.completed)).length, 0)
-                 + Object.values(d.collectibles || {}).reduce((n, c) => n + Object.values((c && c.items) || {}).filter(i => i && i.collected).length, 0);
-      out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : doc.id, platform:({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p], status: total && done >= total ? 'Completed' : (done ? 'In progress' : 'Started'),
-        progress: total ? Math.round(Math.min(done, total) / total * 100) : null, poster:'', note: total ? `${Math.min(done, total)}/${total} tracked` : '', updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
+      const c = (window.WWTrack && WWTrack.progress(d)) || { done:0, total:0, progress:null, status:'Started', note:'' };
+      out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : doc.id, platform:({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p], status: c.status || (c.done ? 'In progress' : 'Started'),
+        progress: c.progress, poster:'', note: c.note || '', updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
     });
   }
   out.sort((a, b) => num(b.updated) - num(a.updated));
@@ -535,11 +533,12 @@ async function loadFriendProgress() {
       const key = await W.ownerKeyOfCode(code);
       let prof = {}; if (key) { try { prof = (await W.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {} }
       const name = prof.username || prof.display_name || fo.username || code, scope = prof.tracking_scope || 'friends';
+      const avatar = prof.avatar_url || fo.avatar_url || '';
       let ok = scope !== 'private';
       if (scope === 'close') ok = !!(prof.friends && prof.friends[S.U.friend_code] && prof.friends[S.U.friend_code].close_friend === true);
       const plays = await friendNowPlaying(key, code, prof, fo);
-      if (!ok) return { code, name, hidden:true, games:[], plays };
-      return { code, name, plays, games:(await readTracking(fs, idsFor(code))).slice(0, 4) };
+      if (!ok) return { code, key, name, avatar, hidden:true, games:[], plays };
+      return { code, key, name, avatar, plays, games:(await readTracking(fs, idsFor(code))).slice(0, 4) };
     }));
     // friends who are playing right now go to the top
     S.friendsProg.sort((a, b) => (b.plays.length > 0) - (a.plays.length > 0));
@@ -594,7 +593,7 @@ function friendsInner() {
   if (!S.friendsProg) return '';
   const head = `<div class="h2" style="margin:1rem 0 .5rem"><i class="fas fa-user-group"></i> Friends</div>`;
   if (!S.friendsProg.length) return head + '<div class="mute" style="font-size:.85rem">No friends added yet.</div>';
-  return head + S.friendsProg.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><a href="profile.html#${encodeURIComponent(f.code)}" onclick="setTimeout(()=>location.reload(),0)" style="color:inherit;text-decoration:none" title="Open ${esc(f.name)}'s profile">${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></a>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
+  return head + S.friendsProg.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><button type="button" data-ww-friend-open data-code="${esc(f.code)}" data-key="${esc(f.key || '')}" data-name="${esc(f.name)}" data-avatar="${esc(f.avatar || '')}" style="all:unset;cursor:pointer;font-weight:800" title="Open ${esc(f.name)}">${f.avatar ? `<img src="${esc(f.avatar)}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.35rem" onerror="this.remove()">` : ''}${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></button>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
     (f.hidden ? '<div class="mute" style="font-size:.8rem">Keeps their tracking private.</div>' : f.games.length ? trackingRows(f.games) : '<div class="mute" style="font-size:.8rem">No tracked games yet.</div>') + '</div>').join('');
 }
 

@@ -67,7 +67,7 @@ button.danger{background:rgba(231,76,60,.12);border-color:var(--danger);color:va
     <link rel="stylesheet" href="../assets/ww-shell.css">
     <script src="../assets/menu-sheet.js"></script>
     <style id="ww-reserve">html:not(.ww-bar-ready) body::before{content:"";display:block;height:60px}</style>
-    <script defer src="../assets/ww-shell.js"></script>
+    <script defer src="../assets/ww-shell.js?v=20261227a"></script>
 </head>
 <body>
 <div class="container">
@@ -516,7 +516,7 @@ function keepCloseTicks(){document.querySelectorAll('#closeFriends .cf').forEach
 function renderCloseFriends(){
   const fr=Object.entries(D.friends||{});
   $('closeFriends').innerHTML=fr.length?fr.map(([code,f])=>{f=f||{};const c=f.friend_code||code;
-    return `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><label style="display:flex;gap:8px;align-items:center;font-weight:500;margin:0;flex:1"><input type="checkbox" class="cf" data-code="${esc(code)}" style="width:auto"${f.close_friend?' checked':''}> ${esc(f.username||c)} <span class="hint" style="margin:0">${esc(c)}</span></label><button type="button" class="rmfr" data-code="${esc(code)}">Remove</button></div>`}).join('')
+    return `<div style="display:flex;gap:8px;align-items:center;margin:4px 0"><label style="display:flex;gap:8px;align-items:center;font-weight:500;margin:0;flex:1"><input type="checkbox" class="cf" data-code="${esc(code)}" style="width:auto"${f.close_friend?' checked':''}> <span data-ww-friend-open data-code="${esc(c)}" data-name="${esc(f.username||c)}" data-avatar="${esc(f.avatar_url||'')}">${esc(f.username||c)}</span> <span class="hint" style="margin:0">${esc(c)}</span></label><button type="button" class="rmfr" data-code="${esc(code)}">Remove</button></div>`}).join('')
     :'<span class="hint">No friends added yet. Add one with their friend code above.</span>';
   $('closeFriends').querySelectorAll('.rmfr').forEach(b=>b.onclick=async()=>{
     const code=b.dataset.code,f=(D.friends||{})[code]||{};
