@@ -2315,20 +2315,25 @@ function ensureUniversalStyles() {
         .wm-legend div { display: flex; align-items: center; gap: 7px; cursor: pointer; }
         .wm-legend div.off { opacity: .35; text-decoration: line-through; }
         .wm-legend i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); display: inline-block; }
+        .wm-legend img, .wm-chip img { width: 16px; height: 16px; display: inline-block; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
         .wm-legend small { color: #94a3b8; font-weight: 700; margin-left: auto; padding-left: 8px; }
         .wm-wrap { position: relative; isolation: isolate; margin-top: 4px; width: 100%; aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab; }
         .wm-wrap.dragging { cursor: grabbing; }
         .wm-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
         .wm-inner > img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; }
-        .wm-pin { position: absolute; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; }
-        .wm-pin.got { opacity: .25; filter: grayscale(1); }
+        .wm-pin { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border: 0; border-radius: 0; background: transparent; box-shadow: none; transform: scale(calc(1 / var(--wm-s, 1))); cursor: pointer; padding: 0; filter: drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.75)); }
+        .wm-pin img { width: 100%; height: 100%; display: block; object-fit: contain; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+        .wm-pin.wm-pin-fallback { width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); }
+        .wm-pin.got { opacity: .5; filter: grayscale(.8) drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
+        .wm-pin.got::after { content: ''; position: absolute; right: -4px; bottom: -3px; width: 10px; height: 10px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 1px #052e16; }
+        .wm-pin.got::before { content: ''; position: absolute; right: -1px; bottom: 0; width: 3px; height: 6px; border: solid #052e16; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); z-index: 1; }
         .wm-wrap.hide-got .wm-pin.got { display: none; }
         .wm-pin.off, .wm-pin.miss { display: none; }
-        .wm-pin.sel { box-shadow: 0 0 0 3px #fff; z-index: 2; }
-        .wm-pin.hit, .wm-pin.focus { opacity: 1; filter: none; z-index: 2; }
+        .wm-pin.sel { outline: 2px solid #fff; outline-offset: 1px; z-index: 2; }
+        .wm-pin.hit, .wm-pin.focus { opacity: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.75)); z-index: 2; }
         .wm-wrap.hide-got .wm-pin.got.hit, .wm-wrap.hide-got .wm-pin.got.focus, .wm-pin.off.focus { display: block; }
         .wm-pin.focus { animation: wmPulse 1.2s ease-out 3; }
-        @keyframes wmPulse { 0% { box-shadow: 0 0 0 3px #fff, 0 0 0 0 rgba(250,204,21,.9); } 100% { box-shadow: 0 0 0 3px #fff, 0 0 0 22px rgba(250,204,21,0); } }
+        @keyframes wmPulse { 0% { outline: 2px solid #fff; box-shadow: 0 0 0 0 rgba(250,204,21,.9); } 100% { outline: 2px solid #fff; box-shadow: 0 0 0 22px rgba(250,204,21,0); } }
         .item-code { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 6px; background: #0f172a; border: 1px solid #334155; color: #fbbf24; font: 800 .72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; vertical-align: middle; user-select: all; }
         .wm-view-btn { margin-top: 8px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #93c5fd; font-size: .78rem; font-weight: 800; cursor: pointer; }
         .wm-view-btn:hover { background: #1e293b; color: #fff; }
@@ -2336,6 +2341,7 @@ function ensureUniversalStyles() {
         .wm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .75rem; font-weight: 800; cursor: pointer; }
         .wm-chip.off { opacity: .4; }
         .wm-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .wm-chip img { width: 14px; height: 14px; }
         .wm-zoom { position: absolute; right: 10px; top: 10px; display: flex; flex-direction: column; gap: 6px; z-index: 3; }
         .wm-zoom button { width: 34px; height: 34px; border-radius: 8px; border: 1px solid #334155; background: rgba(15,23,42,.9); color: #fff; font-weight: 900; font-size: 1rem; cursor: pointer; }
         .wm-pop { position: absolute; left: 10px; bottom: 10px; right: 10px; max-width: 420px; background: rgba(15,23,42,.96); border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; color: #e2e8f0; font-size: .8rem; z-index: 4; }
@@ -2596,6 +2602,34 @@ function currentTierGroup(groups, level) {
 // ---------------------------------------------------------------------------
 const wmState = { s: 1, x: 0, y: 0, hideGot: false, layersOn: null, sel: null, lastQ: '' };
 const WM_MAX_ZOOM = 16;
+const WM_MAP_ICON_DIR = '/Images/wildlands/map-icons/';
+const WM_MAP_ICONS = {
+    bonus_medal_locations: 'bonus-medal.png',
+    accessory_cases: 'accessory-case.png',
+    gunsmith_scopes: 'accessory-case.png',
+    weapons_by_province: 'weapon-case.png',
+    skill_points: 'skill-point.png',
+    kingslayer_files: 'kingslayer-file.png',
+    major_intel: 'intel.png',
+    intel: 'intel.png'
+};
+function wmMapIconFile(group, label) {
+    const key = String(group || '');
+    if (WM_MAP_ICONS[key]) return WM_MAP_ICONS[key];
+    const s = `${key} ${label || ''}`.toLowerCase();
+    if (/bonus[_\s-]*medal/.test(s)) return 'bonus-medal.png';
+    if (/accessor|gunsmith|attachment/.test(s)) return 'accessory-case.png';
+    if (/weapon/.test(s) && !/skill/.test(s)) return 'weapon-case.png';
+    if (/skill[_\s-]*point/.test(s)) return 'skill-point.png';
+    if (/kingslayer/.test(s)) return 'kingslayer-file.png';
+    if (/intel/.test(s)) return 'intel.png';
+    return '';
+}
+function wmLayerMarkHtml(layer) {
+    const file = wmMapIconFile(layer && layer.group, layer && layer.label);
+    if (file) return `<img src="${WM_MAP_ICON_DIR}${file}" alt="">`;
+    return `<i style="background:${escapeHtml((layer && layer.color) || '#fff')}"></i>`;
+}
 function worldMapHtml(data) {
     const wm = data && data.world_map; if (!wm || !wm.image_url) return '';
     const layers = wm.layers || [];
@@ -2605,22 +2639,29 @@ function worldMapHtml(data) {
     const pins = [];
     layers.forEach(l => {
         const g = data.collectibles && data.collectibles[l.group]; if (!g) return;
-        (g.items || []).forEach(it => {
-            if (it.map_x == null || it.map_y == null) return;
-            pins.push(`<button type="button" class="wm-pin" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="left:${it.map_x * 100}%;top:${it.map_y * 100}%;background:${escapeHtml(l.color || '#fff')}" title="${escapeHtml((it.region ? it.region + ' · ' : '') + (it.name || ''))}"></button>`);
+        const file = wmMapIconFile(l.group, l.label);
+        toArr(g.items).forEach(it => {
+            if (!it || it.map_x == null || it.map_y == null) return;
+            const title = escapeHtml((it.region ? it.region + ' · ' : '') + (it.name || ''));
+            const pos = `left:${it.map_x * 100}%;top:${it.map_y * 100}%;`;
+            if (file) {
+                pins.push(`<button type="button" class="wm-pin" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}" title="${title}" aria-label="${title}"><img src="${WM_MAP_ICON_DIR}${file}" alt=""></button>`);
+            } else {
+                pins.push(`<button type="button" class="wm-pin wm-pin-fallback" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}background:${escapeHtml(l.color || '#fff')}" title="${title}" aria-label="${title}"></button>`);
+            }
         });
     });
     return `<div class="category-section" id="worldMapSection">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🗺️ Interactive Map</h2><span>▾</span></div>
         <div class="section-content">
             <div class="wm-bar">
-                ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}"><i style="background:${escapeHtml(l.color)}"></i>${escapeHtml(l.label)}</button>`).join('')}
+                ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}">${wmLayerMarkHtml(l)}${escapeHtml(l.label)}</button>`).join('')}
                 <button type="button" class="wm-chip" id="wmGotBtn">${wmState.hideGot ? '👁 Show collected' : '🙈 Hide collected'}</button>
                 <span class="wm-count" id="wmCount"></span>
             </div>
             <div class="wm-wrap${wmState.hideGot ? ' hide-got' : ''}" id="wmWrap">
                 <div class="wm-inner" id="wmInner"><img src="${escapeHtml(wm.image_url)}" alt="Map">${pins.join('')}</div>
-                <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}><i style="background:${escapeHtml(l.color)}"></i>${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
+                <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}>${wmLayerMarkHtml(l)}${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
                 <div class="wm-zoom"><button type="button" data-z="in">+</button><button type="button" data-z="out">−</button><button type="button" data-z="reset">⟲</button></div>
                 <div class="wm-pop" id="wmPop" hidden></div>
             </div>
