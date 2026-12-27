@@ -766,6 +766,12 @@
                 border: 1px solid rgba(255, 255, 255, 0.05);
                 transition: transform 0.15s ease, background 0.15s ease;
             }
+            .game-item-card.tier-main { border-left: 4px solid #38bdf8; }
+            .game-item-card.tier-free_update { border-left: 4px solid #2dd4bf; }
+            .game-item-card.tier-paid_dlc { border-left: 4px solid #c084fc; }
+            .game-item-card.tier-store { border-left: 4px solid #f59e0b; }
+            .content-tier-legend { gap: 6px 10px; }
+            .content-tier-pill { font-size: 0.58rem; }
             .game-item-card:active {
                 transform: scale(0.98);
             }
@@ -936,7 +942,8 @@
     <!-- Direct neighbor script binding (Same /games/ directory) -->
     <script src="./coord-search.js?v=20261226b"></script>
     <script src="../assets/now-playing.js?v=20261224a"></script>
-    <script src="./Universal.js?v=20261227a"></script>
+    <script src="./content-tier.js?v=20261227a"></script>
+    <script src="./Universal.js?v=20261227b"></script>
     <script src="./cotw-kills.js?v=20261227a"></script>
 </body>
 </html>

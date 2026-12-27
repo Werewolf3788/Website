@@ -2348,6 +2348,46 @@ function ensureUniversalStyles() {
     const style = document.createElement('style');
     style.id = 'universal-extra-styles';
     style.textContent = `
+        .content-tier-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center;
+            margin: 0 0 14px; padding: 8px 12px; border-radius: 10px; background: rgba(15,23,42,0.55);
+            border: 1px solid rgba(255,255,255,0.08); }
+        .content-tier-legend-label { font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em;
+            text-transform: uppercase; color: #94a3b8; }
+        .content-tier-legend-item { display: inline-flex; align-items: center; gap: 6px;
+            font-size: 0.72rem; font-weight: 800; color: #e2e8f0; }
+        .content-tier-legend-item i { width: 10px; height: 10px; border-radius: 50%; display: inline-block;
+            box-shadow: 0 0 0 1px rgba(255,255,255,0.25); }
+        .content-tier-pill { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+            font-size: 0.62rem; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+            vertical-align: middle; line-height: 1.5; }
+        .content-tier-pill.tier-main { background: rgba(56,189,248,0.16); color: #7dd3fc; }
+        .content-tier-pill.tier-free_update { background: rgba(45,212,191,0.18); color: #5eead4; }
+        .content-tier-pill.tier-paid_dlc { background: rgba(192,132,252,0.18); color: #d8b4fe; }
+        .content-tier-pill.tier-store { background: rgba(245,158,11,0.18); color: #fbbf24; }
+        .category-header h2 .content-tier-pill { margin-left: 8px; }
+        .game-item-card.tier-main { border-left: 4px solid #38bdf8; }
+        .game-item-card.tier-free_update { border-left: 4px solid #2dd4bf; border-color: rgba(45,212,191,0.38);
+            background: linear-gradient(90deg, rgba(45,212,191,0.10), rgba(30,41,59,0.75) 42%); }
+        .game-item-card.tier-paid_dlc { border-left: 4px solid #c084fc; border-color: rgba(192,132,252,0.40);
+            background: linear-gradient(90deg, rgba(192,132,252,0.12), rgba(30,41,59,0.75) 42%); }
+        .game-item-card.tier-store { border-left: 4px solid #f59e0b; border-color: rgba(245,158,11,0.42);
+            background: linear-gradient(90deg, rgba(245,158,11,0.12), rgba(30,41,59,0.75) 42%); }
+        .game-item-card.tier-free_update:hover { border-color: rgba(45,212,191,0.7); }
+        .game-item-card.tier-paid_dlc:hover { border-color: rgba(192,132,252,0.7); }
+        .game-item-card.tier-store:hover { border-color: rgba(245,158,11,0.75); }
+        .game-item-card.completed.tier-main { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.4); border-left-color: #38bdf8; }
+        .game-item-card.completed.tier-free_update { background: linear-gradient(90deg, rgba(45,212,191,0.16), rgba(16,185,129,0.10) 55%);
+            border-color: rgba(45,212,191,0.55); border-left-color: #2dd4bf; }
+        .game-item-card.completed.tier-paid_dlc { background: linear-gradient(90deg, rgba(192,132,252,0.16), rgba(16,185,129,0.10) 55%);
+            border-color: rgba(192,132,252,0.55); border-left-color: #c084fc; }
+        .game-item-card.completed.tier-store { background: linear-gradient(90deg, rgba(245,158,11,0.16), rgba(16,185,129,0.10) 55%);
+            border-color: rgba(245,158,11,0.55); border-left-color: #f59e0b; }
+        .category-section.tier-free_update { border-color: rgba(45,212,191,0.38); }
+        .category-section.tier-paid_dlc { border-color: rgba(192,132,252,0.40); }
+        .category-section.tier-store { border-color: rgba(245,158,11,0.42); }
+        .category-section.tier-free_update > .category-header { box-shadow: inset 4px 0 0 #2dd4bf; background: rgba(45,212,191,0.08); }
+        .category-section.tier-paid_dlc > .category-header { box-shadow: inset 4px 0 0 #c084fc; background: rgba(192,132,252,0.08); }
+        .category-section.tier-store > .category-header { box-shadow: inset 4px 0 0 #f59e0b; background: rgba(245,158,11,0.08); }
         .metric-card-collectibles { grid-column: 1 / -1; }
         .metric-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
         .metric-chip { display: inline-flex; align-items: baseline; gap: 5px; max-width: 100%; min-height: 32px; padding: 2px 7px; border-radius: 999px; background: rgba(148,163,184,0.12); border: 1px solid rgba(148,163,184,0.2); color: #cbd5e1; font-size: 0.68rem; font-weight: 700; line-height: 1.35; white-space: nowrap; cursor: pointer; }
@@ -2674,11 +2714,52 @@ function vidAt(it) {
     return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 }
 
-function buildFolder(titleHtml, innerHtml) {
+function contentTierApi() {
+    return window.WWContentTier || null;
+}
+function contentTierPillHtml(tier) {
+    const api = contentTierApi();
+    if (!api || !tier || tier === 'main' || !api.TIERS[tier]) return '';
+    return `<span class="content-tier-pill tier-${tier}">${escapeHtml(api.TIERS[tier].pill)}</span>`;
+}
+function contentTierLegendHtml(data) {
+    const api = contentTierApi();
+    if (!api) return '';
+    const tiers = api.tiersPresent(data || appState.gameData);
+    if (!tiers || tiers.length < 2) return '';
+    return `<div class="content-tier-legend" role="note" aria-label="Card color key">${
+        `<span class="content-tier-legend-label">Colors</span>` +
+        tiers.map((tier) => {
+            const meta = api.TIERS[tier];
+            return `<span class="content-tier-legend-item"><i style="background:${meta.color}"></i>${escapeHtml(meta.label)}</span>`;
+        }).join('')
+    }</div>`;
+}
+function collectibleCardTier(groupKey, id, hydrated) {
+    const api = contentTierApi();
+    if (!api) return 'main';
+    const data = appState.gameData || {};
+    const group = (data.collectibles && data.collectibles[groupKey]) || {};
+    const raw = api.rawCollectible(data, groupKey, id) || hydrated || {};
+    let mission = null;
+    if (data.missions && groupKey && String(groupKey).includes('__')) {
+        const mKey = String(groupKey).split('__')[0];
+        mission = data.missions[mKey] || null;
+        if (mission) mission = Object.assign({ key: mKey, id: mKey }, mission);
+    }
+    return api.itemTier(raw, groupKey, group, mission);
+}
+function collectibleSectionTier(groupKey, group) {
+    const api = contentTierApi();
+    return api ? api.collectibleSectionTier(groupKey, group) : '';
+}
+
+function buildFolder(titleHtml, innerHtml, tier) {
+    const t = tier && tier !== 'main' ? tier : '';
     return `
-    <section class="category-section section-collapsed">
+    <section class="category-section section-collapsed${t ? ` tier-${t}` : ''}">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-            <h2>${titleHtml}</h2>
+            <h2>${titleHtml}${contentTierPillHtml(t)}</h2>
             <span class="sec-progress"></span>
             <span>▾</span>
         </div>
@@ -2898,6 +2979,9 @@ function buildItemCard(o) {
     const groupArg = o.group ? `, '${escapeHtml(o.group)}'` : '';
     const locPhotos = locPhotoUrls(o);
     const hasMore = !!(o.body || locPhotos.length || o.link);
+    const tier = o.tier || 'main';
+    const tierClass = ` tier-${tier}`;
+    const tierAttr = ` data-tier="${escapeHtml(tier)}"`;
     // Tier boxes: a row of N clickable boxes (skills with 2-3 ranks, tech upgrades
     // with multiple levels, etc.) — click box N to set your current rank directly,
     // rather than stepping one at a time. Boxes start unfilled; applyStateToUI's
@@ -2919,12 +3003,12 @@ function buildItemCard(o) {
         ? `<button type="button" class="bonus-star-btn" data-bonus-id="${escapeHtml(o.id)}" data-bonus-group="${escapeHtml(o.group || '')}" title="${escapeHtml(o.bonus.name || 'Bonus Medal')}: ${escapeHtml(o.bonus.desc || '')}" onclick="appState.toggleBonus('${escapeHtml(o.id)}', '${escapeHtml(o.group || '')}')">★</button>`
         : '';
     return `
-    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${mapAttr}${regionAttr}${catAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
+    <div class="trophy-card game-item-card${tierClass}${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${mapAttr}${regionAttr}${catAttr}${tierAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div class="${hasMore ? 'card-more-toggle' : ''}" style="display:flex; gap:10px; align-items:center; min-width:0; flex:1 1 auto; ${hasMore ? 'cursor:pointer;' : ''}"${hasMore ? ` onclick="this.closest('.game-item-card').classList.toggle('more-open')"` : ''}>
                 ${img ? `<img src="${img}" alt="" loading="lazy" style="${o.wideImg ? 'width:96px; height:40px; object-fit:contain; background:#0f172a;' : 'width:40px; height:40px; object-fit:cover;'} border-radius:6px; flex:0 0 auto;" onerror="this.style.display='none'">` : ''}
                 <div style="min-width:0;">
-                    <span class="trophy-rank ${o.badgeClass || 'rank-bronze'}">${escapeHtml(o.badge || '')}</span>${o.code ? ` <span class="item-code" title="Type this code in search to jump to it">${escapeHtml(o.code)}</span>` : ''}
+                    <span class="trophy-rank ${o.badgeClass || 'rank-bronze'}">${escapeHtml(o.badge || '')}</span>${contentTierPillHtml(tier)}${o.code ? ` <span class="item-code" title="Type this code in search to jump to it">${escapeHtml(o.code)}</span>` : ''}
                     <h3 style="color:#fff; font-size:0.95rem; margin-top:4px;">${escapeHtml(o.title || '')}${hasMore ? ' <span class="card-chevron">▾</span>' : ''}<span class="coord-near" hidden></span></h3>
                     ${o.sub ? `<div class="card-sub" style="font-size:0.75rem; color:#94a3b8;">${escapeHtml(o.sub)}</div>` : ''}
                 </div>
@@ -3106,8 +3190,10 @@ function trophyCardFor(tKey, ctx) {
     const raw = [...toArr(data.trophies), ...toArr(data.general_trophies), ...Object.values(data.missions || {}).flatMap(m => toArr(m && m.trophies))]
         .find(x => x && String(x.trophyId) === tid) || {};
     const bestM = raw.best_mission && data.missions && data.missions[raw.best_mission];
+    const api = contentTierApi();
+    const tier = api ? api.trophyTier(Object.assign({}, raw, { name: t.name, description: t.description || raw.description })) : 'main';
     return buildItemCard({
-        id: tKey, type: 'trophy', badge: tType, badgeClass,
+        id: tKey, type: 'trophy', badge: tType, badgeClass, tier,
         title: t.name, sub: bestM ? `Best done in Mission ${bestM.number}: ${bestM.title}` : '',
         body: [t.description, raw.tip ? `Tip: ${raw.tip}` : ''].filter(Boolean).join(' '), img: t.icon, ctx: `trophy ${ctx || ''}`,
         link: raw.video_url, linkLabel: raw.video_url ? 'Watch guide' : ''
@@ -3130,8 +3216,10 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
     const mLabel = `Mission ${m.number} ${m.title || ''}`;
     const ctx = `${mLabel} ${m.region || ''}`;
 
+    const api = contentTierApi();
+    const missionTier = api ? api.missionTier(mKey, Object.assign({ key: mKey, id: mKey }, m)) : 'main';
     let inner = `<div class="active-mission-bar"><button type="button" class="uni-search-btn active-mission-btn" data-mission="${escapeHtml(mKey)}" onclick="appState.setActiveMission('${escapeHtml(mKey)}')">📺 Show on stream overlay</button></div>` + gridOf([buildItemCard({
-        id: mKey, type: 'mission', badge: m.region || 'Campaign', badgeClass: 'rank-gold',
+        id: mKey, type: 'mission', badge: m.region || 'Campaign', badgeClass: 'rank-gold', tier: missionTier,
         title: m.title || mLabel, sub: [`Mission ${m.number}`, m.date].filter(Boolean).join(' · '),
         body: m.walkthrough || '', img: m.image_url, ctx,
         link: m.guide_video && m.guide_video.url, linkLabel: m.guide_video ? `Full guide video (${m.guide_video.creator || 'YouTube'})` : ''
@@ -3149,6 +3237,7 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
             colCards.push(buildItemCard({
                 id: it.id, type: 'collectible', group: `${mKey}__${cat}`,
                 badge: COLLECTIBLE_LABELS[cat] || humanize(cat), badgeClass: 'rank-bronze',
+                tier: api ? api.itemTier(it, `${mKey}__${cat}`, null, Object.assign({ key: mKey, id: mKey }, m)) : missionTier,
                 title: it.name, sub: [vidAt(it) ? `🎬 Guide video ${vidAt(it)}` : '', it.location].filter(Boolean).join(' · '),
                 body: [it.headline, it.author ? `— ${it.author}` : '', it.summary, it.unlocks ? `Unlocks: ${it.unlocks}` : ''].filter(Boolean).join(' '),
                 img: it.image_url, ctx, locImg: it.location_image_url, locImgs: it.location_images,
@@ -3208,6 +3297,7 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
         inner += buildFolder(`${emoji} ${escapeHtml(label)} — ${escapeHtml(g.medal_name || 'medal')}`, `<p style="font-size:0.8rem;color:#cbd5e1;margin-bottom:8px;">${escapeHtml(g.description || '')} Ticking all ${toArr(g.items).length} earns the medal. ${g.numbering_note ? escapeHtml(g.numbering_note) + ' ' : ''}${groupLink}</p>`
             + gridOf(toArr(g.items).map(it => buildItemCard({
                 id: it.id, type: 'mission', badge: `${emoji} ${label}`, badgeClass: 'rank-bronze',
+                tier: api ? api.itemTier(it, mKey, g, Object.assign({ key: mKey, id: mKey }, m)) : missionTier,
                 title: it.name, sub: it.location || '', body: it.description || '', ctx: `${ctx} ${gk}`,
                 link: it.video_url || it.map_url || g.map_url,
                 linkLabel: it.video_url ? 'Watch guide' : ((it.map_url || g.map_url) ? 'Open on map' : ''),
@@ -3225,21 +3315,21 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
     if (kc && typeof kc === 'object') {
         const body = [kc.location, kc.strategy, kc.reward ? `Reward: ${kc.reward}` : ''].filter(Boolean).join(' ');
         chCards.push(buildItemCard({
-            id: `kill_${mKey}`, type: 'mission', badge: 'Kill List', badgeClass: 'rank-silver',
+            id: `kill_${mKey}`, type: 'mission', badge: 'Kill List', badgeClass: 'rank-silver', tier: missionTier,
             title: kc.target_name, sub: kc.challenge, body: [kc.description, body].filter(Boolean).join(' '), locImg: kc.image_url, ctx
         }));
     }
     const pm = m.propaganda_mission;
     if (pm && pm.id) {
         chCards.push(buildItemCard({
-            id: pm.id, type: 'mission', badge: 'Propaganda', badgeClass: 'rank-gold',
+            id: pm.id, type: 'mission', badge: 'Propaganda', badgeClass: 'rank-gold', tier: missionTier,
             title: pm.title, sub: pm.target_score ? `Target: ${pm.target_score}` : '', body: pm.briefing || '', img: pm.image_url, ctx
         }));
     }
     if (chCards.length) inner += buildFolder('🎯 Challenges', gridOf(chCards));
     if (toArr(m.points_of_interest).length) inner += buildFolder('📍 Other Spots (snipers, keys, tools)', gridOf(toArr(m.points_of_interest).map(pt => buildItemCard({
-        id: pt.id, type: 'mission', badge: pt.type || 'Spot', badgeClass: 'rank-silver', title: pt.name, sub: pt.location || '', ctx: `${ctx} spot`, locImg: pt.location_image_url
-    }))));
+        id: pt.id, type: 'mission', badge: pt.type || 'Spot', badgeClass: 'rank-silver', tier: missionTier, title: pt.name, sub: pt.location || '', ctx: `${ctx} spot`, locImg: pt.location_image_url
+    }))), missionTier);
     if (m.medals && typeof m.medals === 'object') {
         const mh = renderTree(m.medals, medalCard, []);
         if (mh) inner += buildFolder('🏅 Medals', mh);
@@ -3257,7 +3347,7 @@ function renderMissionBlock(mKey, m, placedTrophyKeys) {
 
     const title = `🎖️ Mission ${escapeHtml(m.number)} — ${escapeHtml(m.title || '')}` +
         (m.region ? `<span class="mission-region">${escapeHtml(m.region)}</span>` : '');
-    return buildFolder(title, inner);
+    return buildFolder(title, inner, missionTier);
 }
 
 function renderMissionSchema(data) {
@@ -3269,7 +3359,7 @@ function renderMissionSchema(data) {
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             <div class="uni-search-count" id="universalSearchCount"></div>
-        </div>` + collectibleFilterBarHtml();
+        </div>` + collectibleFilterBarHtml() + contentTierLegendHtml(data);
 
     const chips = [];
     if (data.crossplay && data.crossplay.supported) chips.push(`<span class="game-chip on" title="${escapeHtml(data.crossplay.toggle || '')}">✔ Cross-play</span>`);
@@ -4357,15 +4447,20 @@ function guidesHtml(data) {
     const guides = toArr(data && data.guides).filter(g => g && g.title);
     if (!guides.length) return '';
     const sec = (s) => { const tag = s.ordered ? 'ol' : 'ul'; return `<div style="break-inside:avoid;margin-bottom:10px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><${tag} style="margin:0;padding-left:20px;color:#cbd5e1;font-size:0.88rem;line-height:1.5">${toArr(s.points).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</${tag}></div>`; };
-    return guides.map(g => `
-    <section class="category-section section-collapsed" id="guide-${escapeHtml(g.id || '')}">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}</h2><span>▾</span></div>
+    return guides.map(g => {
+    const api = contentTierApi();
+    const tier = api ? api.guideTier(g) : 'main';
+    const t = tier && tier !== 'main' ? tier : '';
+    return `
+    <section class="category-section section-collapsed${t ? ` tier-${t}` : ''}" id="guide-${escapeHtml(g.id || '')}">
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}${contentTierPillHtml(t)}</h2><span>▾</span></div>
         <div class="section-content">
             ${g.summary ? `<p style="color:#cbd5e1;font-size:0.9rem;margin:0 0 10px">${escapeHtml(g.summary)}</p>` : ''}
             <div style="columns:2 320px;column-gap:24px">${toArr(g.sections).map(sec).join('')}</div>
             ${sourcesLineHtml(g.sources)}
         </div>
-    </section>`).join('');
+    </section>`;
+    }).join('');
 }
 
 function weaponDatalistOptions(data, slot) {
@@ -4585,7 +4680,7 @@ function renderHuntingSchema(data) {
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             <div class="uni-search-count" id="universalSearchCount"></div>
-        </div>` + collectibleFilterBarHtml();
+        </div>` + collectibleFilterBarHtml() + contentTierLegendHtml(data);
     const chips = [];
     if (data.crossplay) chips.push(`<span class="game-chip${data.crossplay.supported ? ' on' : ''}" title="${escapeHtml(data.crossplay.note || '')}">${data.crossplay.supported ? '✔ Cross-play' : '✖ No cross-play'}</span>`);
     if (data.multiplayer) chips.push(`<span class="game-chip">${escapeHtml(data.multiplayer)}</span>`);
@@ -4760,10 +4855,11 @@ function renderUniversalCompanion(data) {
                     <h3>What to get first</h3>
                     <ul>${grp.priority_order.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
                 </div>` : '';
+            const pinnedTier = collectibleSectionTier(cKey, (data.collectibles && data.collectibles[cKey]) || grp);
             pinnedHtml += `
-            <section class="category-section section-collapsed" data-pinned="true">
+            <section class="category-section section-collapsed${pinnedTier ? ` tier-${pinnedTier}` : ''}" data-pinned="true">
                 <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>📌 ${escapeHtml(humanize(cKey))} (${items.length})</h2>
+                    <h2>📌 ${escapeHtml(humanize(cKey))} (${items.length})${contentTierPillHtml(pinnedTier)}</h2>
                     <span>▾</span>
                 </div>
                 <div class="section-content">
@@ -4788,6 +4884,7 @@ function renderUniversalCompanion(data) {
                             return buildItemCard({
                                 id, type: 'collectible', group: cKey,
                                 badge: costBadge, badgeClass: 'rank-silver',
+                                tier: collectibleCardTier(cKey, id, it),
                                 title: it.name || id,
                                 sub: [it.category, levelsText, it.unlock_requirement || ''].filter(Boolean).join(' · '),
                                 body: it.guide || '', img: it.image_url, locImg: it.location_image_url, locImgs: it.location_images,
@@ -4812,18 +4909,21 @@ function renderUniversalCompanion(data) {
             </div>
             <div class="section-content">
                 <div class="trophy-grid">
-                    ${rawMissions.map(m => `
-                        <div class="trophy-card game-item-card" data-id="${m.id}" data-type="mission">
+                    ${rawMissions.map(m => {
+                        const api = contentTierApi();
+                        const tier = api ? api.missionTier(m.id, m) : 'main';
+                        return `
+                        <div class="trophy-card game-item-card tier-${tier}" data-id="${m.id}" data-type="mission" data-tier="${tier}">
                             <div style="display:flex; justify-content:space-between; align-items:flex-start;">
                                 <div>
-                                    <span class="trophy-rank rank-gold">${escapeHtml(m.region || 'Campaign')}</span>
+                                    <span class="trophy-rank rank-gold">${escapeHtml(m.region || 'Campaign')}</span>${contentTierPillHtml(tier)}
                                     <h3 style="color:#fff; font-size:1rem; margin-top:4px;">${escapeHtml(m.mission_name || m.title)}</h3>
                                 </div>
                                 <button type="button" class="check-btn" onclick="appState.toggleItem('${m.id}', 'mission')" aria-label="Toggle Mission"></button>
                             </div>
                             <p style="color:var(--text-muted); font-size:0.8rem; line-height:1.4;">${escapeHtml(m.guide || '')}</p>
-                        </div>
-                    `).join('')}
+                        </div>`;
+                    }).join('')}
                 </div>
             </div>
         </section>`;
@@ -4853,10 +4953,12 @@ function renderUniversalCompanion(data) {
     if (collectibleGroups.length > 0) {
         collectibleGroups.forEach(([cKey, grp]) => {
             const items = Object.entries(grp.items || {});
+            const rawGroup = (data.collectibles && data.collectibles[cKey]) || {};
+            const sectionTier = collectibleSectionTier(cKey, rawGroup);
             html += `
-            <section class="category-section section-collapsed">
+            <section class="category-section section-collapsed${sectionTier ? ` tier-${sectionTier}` : ''}">
                 <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>🗂️ ${escapeHtml(humanize(cKey))} (${items.length})</h2>
+                    <h2>🗂️ ${escapeHtml(humanize(cKey))} (${items.length})${contentTierPillHtml(sectionTier)}</h2>
                     <span>▾</span>
                 </div>
                 <div class="section-content">
@@ -4864,6 +4966,7 @@ function renderUniversalCompanion(data) {
                         ${items.map(([id, it]) => buildItemCard({
                             id, type: 'collectible', group: cKey,
                             badge: it.region || humanize(cKey), badgeClass: 'rank-silver',
+                            tier: collectibleCardTier(cKey, id, it),
                             // Section name + item type are searchable too ("koani kingslayer", "barvechos weapon case").
                             ctx: [humanize(cKey), data.collectibles && data.collectibles[cKey] && data.collectibles[cKey].quest_name, it.category, it.tags].filter(Boolean).join(' '),
                             title: it.name || id, sub: it.location || '', code: it.code || '',
@@ -4895,7 +4998,7 @@ function renderUniversalCompanion(data) {
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
-    container.innerHTML = searchBar + worldMapHtml(data) + collectibleFilterBarHtml() + pinnedHtml + html;
+    container.innerHTML = searchBar + worldMapHtml(data) + collectibleFilterBarHtml() + contentTierLegendHtml(data) + pinnedHtml + html;
     setupWorldMap(data);
     appState.applyStateToUI();
     setupUniversalSearch();

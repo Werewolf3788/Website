@@ -1,0 +1,35 @@
+# Keep PlayStation, Xbox and Steam "now playing" fresh between the heavier syncs.
+# Steam library/achievement sync stays on steam.yml (every 2 hours). This loop
+# only refreshes who is online and which game they have open.
+name: Presence
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
+
+concurrency:
+  group: presence-runner
+  cancel-in-progress: false
+
+jobs:
+  presence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Dependencies
+        run: npm install firebase-admin
+      - name: Refresh Steam presence
+        env:
+          STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          GCP_SA_KEY_WEBSITE: ${{ secrets.GCP_SA_KEY_WEBSITE }}
+          FIREBASE_AUTH_SECRET: ${{ secrets.FIREBASE_AUTH_SECRET }}
+        run: |
+          for i in 1 2 3; do
+            node scripts/steam-presence.js
+            if [ "$i" -lt 3 ]; then sleep 180; fi
+          done
