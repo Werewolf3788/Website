@@ -6086,18 +6086,26 @@
         },
         {
           "region": "San Mateo",
-          "lat": -15.3185,
-          "long": -64.5531,
+          "lat": -15.2968,
+          "long": -64.5498,
           "id": "ksf_san_mateo_11",
           "name": "Pishtacos",
-          "location": "Legend #11 of 11 · At Abandoned House · 📍 -15.3185, -64.5531",
+          "location": "Legend #11 of 11 · Abandoned House in central San Mateo (southeast of the Train Station, east of San Vicente), inside the small weathered hillside house · 📍 -15.2968, -64.5498",
           "category": "Legend",
-          "guide": "According to folklore, the Pishtaco is a kind of vampire or bogeyman, typically from the Andes. Described as a human-like figure with white skin and a pale face, he kidnaps lone travelers at night, sometimes killing them, in order to steal their body fat. Indeed, the body fat is important in the Andes because it is considered a sign of wealth and good health. Note that the Pishtaco's description is a clear reference to Spanish and other European settlers. At Abandoned House (The inhabitants mysteriously disappeared). 📍 Lat -15.3185, Long -64.5531.",
+          "guide": "According to folklore, the Pishtaco is a kind of vampire or bogeyman, typically from the Andes. Described as a human-like figure with white skin and a pale face, he kidnaps lone travelers at night, sometimes killing them, in order to steal their body fat. Indeed, the body fat is important in the Andes because it is considered a sign of wealth and good health. Note that the Pishtaco's description is a clear reference to Spanish and other European settlers. At Abandoned House (The inhabitants mysteriously disappeared) in central San Mateo, southeast of the Train Station and east of San Vicente: go inside the small weathered hillside house with a checkered tile floor. The Kingslayer File is sitting on the floor directly beneath the small candle-lit wooden table/altar with flowers next to the boarded-up green door. 📍 Lat -15.2968, Long -64.5498.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_map.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_map_close.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_building_nv.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_building.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_spot.jpg",
+            "/Images/wildlands/spots/ksf_san_mateo_pishtacos_file.jpg"
+          ],
           "tags": "kingslayer file legend",
-          "map_x": 0.33569,
-          "map_y": 0.28718,
+          "map_x": 0.33616,
+          "map_y": 0.2848,
           "code": "KF-SMT-11"
         },
         {
