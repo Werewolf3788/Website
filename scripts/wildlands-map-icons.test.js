@@ -17,7 +17,7 @@ const icons = {
     weapons_by_province: 'weapon-case.png',
     skill_points: 'skill-point.png',
     kingslayer_files: 'kingslayer-file.png',
-    major_intel: 'intel.png',
+    major_intel: 'major-intel.png',
     intel: 'intel.png'
 };
 
@@ -34,6 +34,8 @@ for (const [group, file] of Object.entries(icons)) {
     assert.ok(uni.includes(`${group}: '${file}'`), `${group} maps to ${file}`);
 }
 assert.ok(uni.includes("gunsmith_scopes: 'accessory-case.png'"), 'gunsmith parts use the accessory case icon');
+assert.ok(uni.includes("if (/major[_\\s-]*intel/.test(s)) return 'major-intel.png';"), 'Major Intel fallback uses the yellow folder icon');
+assert.ok(uni.includes("if (/intel/.test(s)) return 'intel.png';"), 'regular Intel fallback keeps the white ! icon');
 assert.ok(uni.includes('wm-pin-fallback'), 'unknown categories keep an icon-only fallback pin');
 assert.ok(uni.includes('drop-shadow'), 'icon pins have a dark drop-shadow');
 assert.ok(!/wm-pin[^>]*>\$\{escapeHtml\(\(it\.name/.test(uni), 'pins do not render item names beside the icon');
@@ -46,7 +48,7 @@ for (const layer of layers) {
     assert.ok(icons[layer.group], `layer ${layer.group} has a mapped icon`);
 }
 
-assert.ok(allHtml.includes('Universal.js?v=20261227f'), 'cache-bust Universal.js after icon pins and accessory merge');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v12'"), 'bump service worker cache after icon pins and accessory merge');
+assert.ok(allHtml.includes('Universal.js?v=20261227g'), 'cache-bust Universal.js after Major Intel map icon');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v13'"), 'bump service worker cache after Major Intel map icon');
 
 console.log('wildlands map icons ok');
