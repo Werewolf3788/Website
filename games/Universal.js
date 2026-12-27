@@ -1638,23 +1638,74 @@ function clearFriendSnapshots() {
     friendSnapshotUnsubs = [];
 }
 window.addEventListener('beforeunload', clearFriendSnapshots);
-async function readFriendSave(keys, platforms, gameName) {
+function usableAvatarUrl(url) {
+    const s = toSecureUrl(String(url || '').trim());
+    if (!s) return '';
+    if (/^(https:\/\/|data:image\/|\/)/i.test(s)) return s;
+    return '';
+}
+function pickFriendAvatar() {
+    for (let i = 0; i < arguments.length; i++) {
+        const v = arguments[i];
+        if (Array.isArray(v)) {
+            const hit = pickFriendAvatar.apply(null, v);
+            if (hit) return hit;
+        } else {
+            const hit = usableAvatarUrl(v);
+            if (hit) return hit;
+        }
+    }
+    return '';
+}
+function friendAvatarHtml(f, cls) {
+    const src = pickFriendAvatar(f && f.avatar);
+    const ini = escapeHtml(friendInitials(f && f.name));
+    if (!src) return cls === 'squad-av' ? `<div class="squad-av squad-ini">${ini}</div>` : `<b>${ini}</b>`;
+    if (cls === 'squad-av') return `<img src="${escapeHtml(src)}" class="squad-av" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=\\'squad-av squad-ini\\'>${ini}</div>'">`;
+    return `<img src="${escapeHtml(src)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">`;
+}
+async function resolveSquadUserKey(code) {
+    const tries = [...new Set([String(code || '').trim(), String(code || '').trim().toUpperCase()].filter(Boolean))];
+    for (const c of tries) {
+        try {
+            const raw = (await rtdb.ref(`/accounts/friend_codes/${c}`).once('value')).val();
+            const k = await ownerKeyOfCode(raw, c, async (pth) => (await rtdb.ref('/' + pth).once('value')).val());
+            if (k) return k;
+        } catch (e) {}
+    }
+    // Same fallback the profile page uses: find the account that owns this friend code.
+    for (const c of tries) {
+        try {
+            const q = (await rtdb.ref('/users').orderByChild('friend_code').equalTo(c).limitToFirst(1).once('value')).val();
+            if (q) return Object.keys(q)[0];
+        } catch (e) {}
+    }
+    return null;
+}
+async function publicProfileAvatar(code) {
+    const tries = [...new Set([String(code || '').trim(), String(code || '').trim().toUpperCase()].filter(Boolean))];
+    for (const c of tries) {
+        try {
+            const snap = (await rtdb.ref('/accounts/public_profiles/' + c.replace(/[.$#\[\]\/]/g, '')).once('value')).val();
+            if (snap && snap.avatar) return snap.avatar;
+        } catch (e) {}
+    }
+    return '';
+}
+async function readFriendSave(keys, platform, gameName) {
     if (!firestore) return null;
-    // A friend's progress lives under their friend code (never an email key), possibly on more
-    // than one platform. Read them all and use the one they updated most recently.
+    // A friend's progress lives under their friend code, and ONLY on the platform asked for.
+    // Never fall back to another platform's doc or keep the newest save across platforms.
+    const platKey = normalizePlatformKey(platform);
+    if (!platKey) return null;
     const reads = [];
-    for (const key of keys) for (const plat of platforms) {
-        const platKey = normalizePlatformKey(plat);
-        if (!platKey) continue;
+    for (const key of keys) {
         reads.push(firestore.collection('user').doc(key).collection('platform').doc(platKey).collection('game').doc(gameName).get()
             .then(doc => doc.exists ? { data: doc.data(), key, platform: platKey } : null)
-            .catch(err => { console.warn('[Squad] could not read', key, plat, err && err.message); return null; }));
+            .catch(err => { console.warn('[Squad] could not read', key, platKey, err && err.message); return null; }));
     }
     const found = (await Promise.all(reads)).filter(Boolean);
-    const when = (r) => { const u = r.data && r.data.updatedAt; return u && typeof u.toMillis === 'function' ? u.toMillis() : (Number(u) || 0); };
-    found.sort((a, b) => when(b) - when(a));
     if (!found[0]) return null;
-    // The newest save wins for ticks, but kills logged on another platform's save still count.
     const killLogs = {};
     found.forEach(r => { if (r.data && r.data.harvestLog) killLogs[r.key + "/" + r.platform] = r.data.harvestLog; });
     return Object.assign({ killLogs }, found[0]);
@@ -1697,9 +1748,14 @@ window.appState.syncFriendsProgress = async function() {
             fObj = fObj || {};
             const code = fObj.friend_code || fKey;
             let userKey = null, profile = {};
-            try { const raw = (await rtdb.ref(`/accounts/friend_codes/${code}`).once('value')).val(); const k = await ownerKeyOfCode(raw, code, async (pth) => (await rtdb.ref('/' + pth).once('value')).val()); if (k) userKey = k; } catch (e) {}
+            try { userKey = await resolveSquadUserKey(code); } catch (e) {}
             if (userKey) { try { profile = (await rtdb.ref(`/users/${userKey}`).once('value')).val() || {}; } catch (e) {} }
             const name = profile.username || profile.display_name || fObj.username || code;   // their current username wins over the one saved when added
+            // Live profile picture first (same users/{key}/avatar_url the profile page uses).
+            // The copy saved on the friends list can be empty or stale, which is why a friend
+            // can show a real photo on their profile and initials everywhere else.
+            let avatar = pickFriendAvatar(profile.avatar_url, profile.photoURL, profile.photo_url, profile.avatar, fObj.avatar_url);
+            if (!avatar) avatar = pickFriendAvatar(await publicProfileAvatar(code));
             // Respect the friend's "Game & trophy tracking" setting (default: friends can see it).
             const scope = profile.tracking_scope || 'friends';
             let allowed = scope !== 'private';
@@ -1708,18 +1764,19 @@ window.appState.syncFriendsProgress = async function() {
                 const myCode = this.myFriendCode;
                 if (userKey && myCode) { try { allowed = (await rtdb.ref(`/users/${userKey}/friends/${myCode}/close_friend`).once('value')).val() === true; } catch (e) {} }
             }
-            if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0 };
-            const avatar = fObj.avatar_url || profile.avatar_url || '';
+            if (!allowed) return { code, userKey, name, avatar, hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0 };
             const viewPlat = this.platformDocKey();
-            const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), viewPlat, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
-            // Squad badges follow the platform currently on screen. Reading every platform
-            // and keeping the newest save would paint a friend's (or a stale) PlayStation
-            // ticks onto the Steam tracker.
-            const save = await readFriendSave([code], viewPlat ? [viewPlat] : [], gameName);   // friend saves live under the friend code only
+            const plats = viewPlat ? [viewPlat] : [];
+            // Squad badges follow the platform currently on screen. A Steam save must never
+            // light up PlayStation cards, and PlayStation trophies must never fill a Steam view.
+            const save = viewPlat ? await readFriendSave([code], viewPlat, gameName) : null;   // friend saves live under the friend code only
             const psnTag = profile.psn_username || fObj.psn_username || '';
             const psnEarned = [], trophyProg = {};
             let psnRank = null;
-            const friendPlat = save ? save.platform : (viewPlat || '');   // keep each friend's platforms apart too
+            // Live PSN trophies follow the PlayStation view (#234), never a Steam/Xbox/PC view.
+            // Tracker ticks still come only from this platform's save, so a Steam-only friend
+            // does not appear on PlayStation cards.
+            const friendPlat = viewPlat;
             if (psnTag && ACTIVE_COMM_ID && (viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps'))) {
                 try {
                     const live = await readPsnProgress(psnTag, ACTIVE_COMM_ID);
@@ -1737,6 +1794,7 @@ window.appState.syncFriendsProgress = async function() {
             // Live "playing now" on every platform (mobile games, PlayStation, Xbox, Steam): the shared reader in assets/now-playing.js
             const nowWho = { code, psn: psnTag, xbox: profile.xbox_gamertag || fObj.xbox_gamertag, steam: profile.steam_id, nowPlaying: profile.now_playing };
             const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
+            if (!avatar) avatar = pickFriendAvatar(nowPlays && nowPlays.avatars);
             var sid = String(profile.steam_id || '').trim();
             try {
                 if (sid && !/^7656119\d{10}$/.test(sid)) {
@@ -1762,7 +1820,7 @@ window.appState.syncFriendsProgress = async function() {
             const rank = psnRank || (save && save.data && save.data.campaignRank) || null;
             return {
                 code, userKey, name, avatar, color: /^#[0-9a-fA-F]{6}$/.test(profile.primary_color || '') ? profile.primary_color : '', nowPlays, nowWho, plats, steamId: (typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) ? sid : '',
-                platform: save ? save.platform : (plats[0] || ''), hasSave: !!save, psnTag, psnCount: psnEarned.length,
+                platform: viewPlat || '', hasSave: !!save, psnTag, psnCount: psnEarned.length,
                 done, ribbons, medalProg, rankProg, trophyProg, rank, save: save && save.data, killLogs: (save && save.killLogs) || {},
                 // kept so a live Firestore update can recompute done/ribbons without re-running
                 // the whole friend fetch (RTDB lookups + PSN) again
@@ -1817,14 +1875,14 @@ function friendInitials(n) { return String(n || '?').trim().split(/\s+/).map(w =
 function friendBadge(f, extra, notDone) {
     // Pill tinted with the friend's primary colour; avatar only, name stays in the hover tooltip.
     const c = f.color || '#64748b';
-    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" alt="" onerror="this.outerHTML='<b>${(friendInitials(f.name).replace(/[^\p{L}\p{N}]/gu, '') || '?')}</b>'">` : `<b>${escapeHtml(friendInitials(f.name))}</b>`}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
+    return `<span class="fm-chip${notDone ? ' fm-not' : ''}" style="border-color:${c};background:${c}33;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${friendAvatarHtml(f)}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
     const live = list.filter(f => f.nowPlays && f.nowPlays.length);
     if (!live.length) return '';
     return '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#22c55e;margin:2px 0 6px;letter-spacing:.06em;">● PLAYING NOW</div>' + live.map(f => {
         const lines = f.nowPlays.map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
-        return `<div class="squad-card" style="border-left:3px solid #22c55e;">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
+        return `<div class="squad-card" style="border-left:3px solid #22c55e;">${friendAvatarHtml(f, 'squad-av')}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
     }).join('');
 }
 function renderSquadRoster() {
@@ -1848,11 +1906,12 @@ function renderSquadRoster() {
         const stats = hunting
             ? `<span>Level <strong>${escapeHtml(String(sv.wallet?.level || '?'))}</strong></span><span>Kills <strong>${toArr(sv.harvestLog).length}</strong></span><span>🏆 <strong>${toArr(sv.harvestLog).filter(h => h.taxidermy).length}</strong></span>`
             : `${f.rank ? `<span>Rank <strong>${f.rank}</strong></span>` : ''}<span>Checklist <strong>${doneHere}/${total}</strong></span>${trophies.length ? `<span>Trophies <strong>${tDone}/${trophies.length}</strong></span>` : ''}${ribbonTotal ? `<span>Ribbons <strong>${fmtNum(ribbonTotal)}</strong></span>` : ''}`;
-        if (f.hidden) return `<div class="squad-card">${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+        if (f.hidden) return `<div class="squad-card">${friendAvatarHtml(f, 'squad-av')}
             <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div><div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
-        const note = !f.hasSave && !f.psnCount ? 'No save for this game yet' : [f.hasSave ? `Save on ${f.platform.toUpperCase()}` : 'No site save', f.psnTag ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
+        const platLabel = (f.platform || appState.platformDocKey() || '').toUpperCase();
+        const note = !f.hasSave ? `No save on ${platLabel || 'this platform'} yet` : [`Save on ${platLabel}`, f.psnTag && f.platform === 'ps' ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
         return `<div class="squad-card">
-            ${f.avatar ? `<img src="${toSecureUrl(f.avatar)}" class="squad-av" onerror="this.style.display='none'">` : `<div class="squad-av squad-ini">${escapeHtml(friendInitials(f.name))}</div>`}
+            ${friendAvatarHtml(f, 'squad-av')}
             <div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>
             <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
             <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>
@@ -1873,11 +1932,14 @@ window.appState.showFriendAllGames = async function(code, btn) {
     if (box.innerHTML) { box.innerHTML = ''; return; }
     box.innerHTML = '<div style="font-size:0.72rem;color:#94a3b8;">Loading every game…</div>';
     const cat = window.__gamesCatalog || {};
+    const viewPlat = this.platformDocKey();
     const rows = await Promise.all(Object.entries(cat).map(async ([gKey, g]) => {
-        const save = await readFriendSave([...new Set([f.code, f.userKey].filter(Boolean))], f.plats || [this.platform], canonicalFor(gKey, g));
+        // All-games stays on the platform currently on screen. Steam and PlayStation
+        // saves are listed apart; a newer save on another platform is never substituted.
+        const save = viewPlat ? await readFriendSave([f.code], viewPlat, canonicalFor(gKey, g)) : null;
         const d = save && save.data;
         const title = (g && (g.game || g.title)) || gKey;
-        if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save</span></div>`;
+        if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save on ${(viewPlat || '').toUpperCase() || 'this platform'}</span></div>`;
         let col = 0; Object.values(d.collectibles || {}).forEach(gr => Object.values((gr && gr.items) || {}).forEach(it => { if (it && it.collected) col++; }));
         const missions = Object.values(d.missions || {}).filter(m => m && m.completed).length;
         const ribbons = Object.values(d.ribbons || {}).reduce((a, r) => a + (Number(r && r.count) || 0), 0);
@@ -1895,7 +1957,7 @@ function addFriendTrophyCompletions(list) {
     if (!groups.length) return;
     const nameOf = {}; Object.entries(appState.trophies || {}).forEach(([id, t]) => { if (t && t.name) nameOf[id] = xnorm(t.name); });
     list.forEach(f => {
-        if (!f.done || f._trophyAutoSize === f.done.size) return;
+        if (!f.hasSave || !f.done || f._trophyAutoSize === f.done.size) return;
         const earned = new Set(); f.done.forEach(id => { if (nameOf[id]) earned.add(nameOf[id]); });
         groups.forEach(g => g.trophy_completes.forEach(rule => {
             if (!rule || !earned.has(xnorm(rule.trophy))) return;
@@ -1922,9 +1984,9 @@ function applyFriendMarks() {
         if (shot) {
             // Long shots: everyone's best distance, longest first, so the squad can compare.
             const goal = Number(card.getAttribute('data-goal')) || 0;
-            html = list.filter(f => f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
+            html = list.filter(f => f.hasSave && f.medalProg && f.medalProg[id]).sort((a, b) => b.medalProg[id] - a.medalProg[id])
                 .map(f => friendBadge(f, `${fmtNum(f.medalProg[id])} m`, goal && f.medalProg[id] < goal)).join('');
-        } else html = list.filter(f => !f.hidden && (f.hasSave || f.psnCount || f.done.has(id) || (f.trophyProg && f.trophyProg[id]))).map(f => {
+        } else html = list.filter(f => !f.hidden && f.hasSave).map(f => {
             // Every friend tracking this game gets a pill on every row: ✓ done, a count/rank when part-way, faded when not yet.
             const done = f.done.has(id) || (bonusFor && f.done.has('bonus:' + bonusFor));
             const extras = [];
@@ -2626,7 +2688,7 @@ function wmShowPop() {
     const { g, id } = wmState.sel;
     const it = appState.collectibles[g]?.items?.[id]; if (!it) { pop.hidden = true; return; }
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (pin) pin.classList.add('sel');
-    const friends = toArr(appState.friendsProgress).filter(f => f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
+    const friends = toArr(appState.friendsProgress).filter(f => f.hasSave && f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
     pop.innerHTML = `<button type="button" class="wm-pop-x" onclick="wmState.sel=null;wmShowPop()">✕</button>
         <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}</div>
         <b>${escapeHtml(it.name || id)}</b>
