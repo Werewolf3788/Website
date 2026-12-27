@@ -1173,6 +1173,11 @@ window.appState.applyStateToUI = function() {
         if (document.activeElement !== el) el.value = formatCompactHud(n);
         const name = el.getAttribute('aria-label') || el.dataset.res;
         el.title = name + ': ' + n.toLocaleString('en-US');
+        const slot = el.closest('.wl-hud-slot');
+        if (slot) {
+            const hint = slot.getAttribute('data-hint');
+            slot.title = name + (hint ? ' — ' + hint : '') + ': ' + n.toLocaleString('en-US');
+        }
     });
     // Ghost profile text boxes (My Wildlands profile): refill from the saved wallet once it loads.
     document.querySelectorAll('input[data-pf]').forEach(el => {
@@ -4916,7 +4921,7 @@ function resourcePanelHtml(data) {
         const label = meta.label || r.name;
         const tip = `${label}${r.hint ? ' — ' + r.hint : ''}: ${n.toLocaleString('en-US')}`;
         return `
-                <label class="wl-hud-slot" title="${escapeHtml(tip)}">
+                <label class="wl-hud-slot" data-hint="${escapeHtml(r.hint || '')}" title="${escapeHtml(tip)}">
                     ${meta.file ? `<img class="wl-hud-ico" src="${escapeHtml(wlHudIconUrl(meta.file))}" alt="${escapeHtml(label)}" width="36" height="36">` : ''}
                     <span class="wl-hud-label">${escapeHtml(label)}</span>
                     <input class="uni-search-input res-input" data-res="${escapeHtml(r.id)}" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="${escapeHtml(label)}" title="${escapeHtml(label + ': ' + n.toLocaleString('en-US'))}" value="${escapeHtml(formatCompactHud(n))}" onchange="appState.setWallet('res_${escapeHtml(r.id)}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">

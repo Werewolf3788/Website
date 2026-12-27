@@ -69,6 +69,7 @@ assert.ok(uni.includes("id: 'medication'") && uni.includes("file: 'medicine.png'
 assert.ok(uni.includes("id: 'comms'") && uni.includes("file: 'comms.png'"), 'Comms icon');
 assert.ok(uni.includes("id: 'food'") && uni.includes("file: 'food.png'"), 'Food icon');
 assert.ok(uni.includes('wl-hud-bar'), 'Wildlands HUD bar markup');
+assert.ok(uni.includes("slot.closest('.wl-hud-slot')") || uni.includes("el.closest('.wl-hud-slot')"), 'HUD slot tooltips refresh with the exact integer');
 assert.ok(uni.includes('@media (max-width: 900px)'), 'tablet HUD layout');
 assert.ok(uni.includes('@media (max-width: 560px)'), 'phone HUD layout');
 assert.ok(all.includes('Universal.js?v=20261227i'), 'tracker cache-busts Universal.js');
