@@ -1294,18 +1294,28 @@ window.appState.applyStateToUI = function() {
     });
 
     document.querySelectorAll('.category-section').forEach(sec => {
-        const badge = sec.querySelector(':scope > .category-header .sec-progress');
-        if (!badge) return;
+        const header = sec.querySelector(':scope > .category-header');
+        if (!header) return;
+        let badge = header.querySelector(':scope > .sec-progress');
+        if (!badge) {
+            badge = document.createElement('span');
+            badge.className = 'sec-progress';
+            const arrow = header.querySelector(':scope > span:last-child');
+            if (arrow && arrow !== header.querySelector('h2')) header.insertBefore(badge, arrow);
+            else header.appendChild(badge);
+        }
         const cards = cardsForSectionProgress(sec);
         const total = cards.length;
         const onlyRibbons = total && cards.every(c => c.getAttribute('data-type') === 'ribbon');
         if (onlyRibbons) {
             const earned = cards.reduce((n, c) => n + (this.ribbons[c.getAttribute('data-id')]?.count || 0), 0);
             badge.innerText = `${earned} earned`;
+            badge.classList.remove('is-complete');
             return;
         }
         const done = cards.filter(c => c.classList.contains('completed')).length;
         badge.innerText = total ? `${done}/${total}` : '';
+        badge.classList.toggle('is-complete', total > 0 && done === total);
     });
     document.querySelectorAll('.tagged-tally').forEach(wrap => {
         const mKey = wrap.getAttribute('data-mission');
@@ -2366,7 +2376,18 @@ function ensureUniversalStyles() {
         .category-section .category-section { margin-top: 10px; margin-left: 4px; }
         .category-section .category-section > .category-header { opacity: 0.95; }
         .category-section .category-section .category-header h2 { font-size: 0.95rem; }
-        .sec-progress { font-size: 0.75rem; font-weight: 800; color: #94a3b8; margin-left: auto; margin-right: 10px; }
+        .category-header { gap: 8px; flex-wrap: nowrap; }
+        .category-header h2 { min-width: 0; flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; }
+        .category-header > span:last-child { flex: 0 0 auto; }
+        .sec-progress { flex: 0 0 auto; margin-left: auto; padding: 2px 8px; border-radius: 999px;
+            background: rgba(15,23,42,0.78); border: 1px solid rgba(226,232,240,0.32); color: #f8fafc;
+            font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.02em;
+            white-space: nowrap; line-height: 1.4; }
+        .sec-progress:empty { display: none; }
+        .sec-progress.is-complete { background: rgba(34,197,94,0.22); border-color: rgba(34,197,94,0.55); color: #bbf7d0; }
+        @media (max-width: 768px) {
+            .sec-progress { font-size: 0.78rem; padding: 2px 7px; }
+        }
         .uni-search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
             position: sticky; top: var(--ww-bar-h, 60px); z-index: 500; background: var(--bg-surface, #131d31);
             padding: 10px; border-radius: 12px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6); }
@@ -2650,14 +2671,14 @@ function vidAt(it) {
     return `${Math.floor(n / 60)}:${String(n % 60).padStart(2, '0')}`;
 }
 
+function categoryHeaderHtml(titleHtml) {
+    return `<div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>${titleHtml}</h2><span class="sec-progress"></span><span>▾</span></div>`;
+}
+
 function buildFolder(titleHtml, innerHtml) {
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-            <h2>${titleHtml}</h2>
-            <span class="sec-progress"></span>
-            <span>▾</span>
-        </div>
+        ${categoryHeaderHtml(titleHtml)}
         <div class="section-content">${innerHtml}</div>
     </section>`;
 }
@@ -2737,7 +2758,7 @@ function worldMapHtml(data) {
         });
     });
     return `<div class="category-section" id="worldMapSection">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🗺️ Interactive Map</h2><span>▾</span></div>
+        ${categoryHeaderHtml('🗺️ Interactive Map')}
         <div class="section-content">
             <div class="wm-bar">
                 ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}">${wmLayerMarkHtml(l)}${escapeHtml(l.label)}</button>`).join('')}
@@ -3447,11 +3468,7 @@ function ensureNearbySection(container) {
     sec = document.createElement('section');
     sec.className = 'category-section';
     sec.id = 'coordNearbySection';
-    sec.innerHTML = `<div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-            <h2>📍 Nearby · closest first</h2>
-            <span class="sec-progress"></span>
-            <span>▾</span>
-        </div>
+    sec.innerHTML = `${categoryHeaderHtml('📍 Nearby · closest first')}
         <div class="section-content"><div class="trophy-grid"></div></div>`;
     const map = container.querySelector('#worldMapSection');
     if (map && map.nextSibling) container.insertBefore(sec, map.nextSibling);
@@ -3488,8 +3505,7 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
         const grid = nearby.querySelector('.trophy-grid');
         scored.forEach(row => grid.appendChild(row.c));
         nearby.classList.remove('search-hidden', 'section-collapsed');
-        const prog = nearby.querySelector('.sec-progress');
-        if (prog) prog.textContent = String(scored.length);
+        if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
     }
     sections.slice().reverse().forEach(s => {
         if (s.id === 'coordNearbySection') return;
@@ -3533,6 +3549,7 @@ function runUniversalSearch(raw) {
         });
         if (countEl) countEl.innerText = '';
         document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = true; }); updateWorldMap();
+        if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
         return;
     }
 
@@ -3541,6 +3558,7 @@ function runUniversalSearch(raw) {
         const coordQ = WWCoordSearch.parseSearchQuery(raw, WWCoordSearch.boundsOf(items));
         if (coordQ) {
             applyCoordSearch(container, cards, sections, countEl, coordQ);
+            if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
             return;
         }
     }
@@ -3559,6 +3577,7 @@ function runUniversalSearch(raw) {
             });
             if (countEl) countEl.innerText = `${exact.length} result${exact.length === 1 ? '' : 's'}`;
             document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = false; }); updateWorldMap();
+            if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
             exact[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
         }
@@ -3601,6 +3620,7 @@ function runUniversalSearch(raw) {
 
     if (countEl) countEl.innerText = matches ? `${closest ? 'No exact match - showing any word: ' : ''}${matches} result${matches === 1 ? '' : 's'}` : 'No results';
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !matches; }); updateWorldMap();
+    if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
 }
 // Bulk marking: with a search active, tick (or clear) every checkbox card still showing,
 // e.g. search "koani skill point" then "Mark all shown". Cards with rank boxes are skipped.
@@ -4373,7 +4393,7 @@ function playBetterHtml(data) {
     const pb = data && data.play_better; const tips = pb ? toArr(pb.tips) : [];
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🧭 ${escapeHtml((pb && pb.title) || 'What to unlock next')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🧭 ${escapeHtml((pb && pb.title) || 'What to unlock next')}`)}
         <div class="section-content">
             <div id="wlNext">${nextUnlocksHtml()}</div>
             ${tips.length ? `<div style="font-weight:700;color:#e2e8f0;margin:12px 0 4px">Tips</div><ul style="margin:0;padding-left:18px;color:#cbd5e1;font-size:0.82rem;line-height:1.5">${tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : ''}
@@ -4392,7 +4412,7 @@ function controlsHtml(data) {
     const sec = (s) => `<div style="break-inside:avoid;margin-bottom:12px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><table style="width:100%;border-collapse:collapse;font-size:0.88rem">${toArr(s.rows).map(r => `<tr style="border-top:1px solid #334155"><td style="padding:4px 8px 4px 0;color:#93c5fd;white-space:nowrap;vertical-align:top;font-weight:600">${escapeHtml(r.button || '')}</td><td style="padding:4px 0;color:#cbd5e1">${escapeHtml(r.action || '')}</td></tr>`).join('')}</table></div>`;
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎮 ${escapeHtml(c.title || 'Controls')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🎮 ${escapeHtml(c.title || 'Controls')}`)}
         <div class="section-content">
             ${c.note ? `<p style="color:#94a3b8;font-size:0.82rem;margin:0 0 10px">${escapeHtml(c.note)}</p>` : ''}
             ${layouts.length > 1 ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${layouts.map(tabBtn).join('')}</div>` : ''}
@@ -4414,7 +4434,7 @@ function guidesHtml(data) {
     const sec = (s) => { const tag = s.ordered ? 'ol' : 'ul'; return `<div style="break-inside:avoid;margin-bottom:10px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><${tag} style="margin:0;padding-left:20px;color:#cbd5e1;font-size:0.88rem;line-height:1.5">${toArr(s.points).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</${tag}></div>`; };
     return guides.map(g => `
     <section class="category-section section-collapsed" id="guide-${escapeHtml(g.id || '')}">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`📘 ${escapeHtml(g.title)}`)}
         <div class="section-content">
             ${g.summary ? `<p style="color:#cbd5e1;font-size:0.9rem;margin:0 0 10px">${escapeHtml(g.summary)}</p>` : ''}
             <div style="columns:2 320px;column-gap:24px">${toArr(g.sections).map(sec).join('')}</div>
@@ -4429,7 +4449,7 @@ function profilePanelHtml(data) {
     const groups = toArr(pp.groups).filter(g => g && toArr(g.fields).length);
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🪪 ${escapeHtml(pp.title || 'My profile')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🪪 ${escapeHtml(pp.title || 'My profile')}`)}
         <div class="section-content">
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(pp.note || '')}</p>
             <div class="res-grid" style="margin-bottom:8px">
@@ -4448,7 +4468,7 @@ function resourcePanelHtml(data) {
     if (!list.length) return '';
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎒 ${escapeHtml(data.resources_title || 'Resources I have')}</h2><span>▾</span></div>
+        ${categoryHeaderHtml(`🎒 ${escapeHtml(data.resources_title || 'Resources I have')}`)}
         <div class="section-content">
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(data.resources_note || 'Type in what your game shows. It saves automatically.')}</p>
             ${data.resources_cost_note ? `<p style="color:#94a3b8; font-size:0.72rem; margin:-4px 0 10px;">${escapeHtml(data.resources_cost_note)}</p>` : ''}
@@ -4475,7 +4495,7 @@ function walletPanelHtml(data) {
     const two = (formHtml, cardsHtml) => `<div class="hunt-2col"><div class="hunt-form-col">${formHtml}</div><div class="hunt-cards-col">${cardsHtml}</div></div>`;
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>💰 Hunter Wallet & Clock</h2><span class="sec-progress"></span><span>▾</span></div>
+        ${categoryHeaderHtml('💰 Hunter Wallet & Clock')}
         <div class="section-content">
             <div class="mission-detail">
                 <div><h4>Credits</h4><input id="walletCredits" type="number" min="0" ${inp} onchange="appState.setWallet('credits', this.value)"></div>
@@ -4785,10 +4805,7 @@ function renderUniversalCompanion(data) {
                 </div>` : '';
             pinnedHtml += `
             <section class="category-section section-collapsed" data-pinned="true">
-                <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>📌 ${escapeHtml(humanize(cKey))} (${items.length})</h2>
-                    <span>▾</span>
-                </div>
+                ${categoryHeaderHtml(`📌 ${escapeHtml(humanize(cKey))}`)}
                 <div class="section-content">
                     ${walletBox}${buildGuides}${priorityOrder}
                     <div class="trophy-grid">
@@ -4827,10 +4844,7 @@ function renderUniversalCompanion(data) {
     if (rawMissions.length > 0) {
         html += `
         <section class="category-section section-collapsed">
-            <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                <h2>📖 Story Operations & Quests (${rawMissions.length})</h2>
-                <span>▾</span>
-            </div>
+            ${categoryHeaderHtml('📖 Story Operations & Quests')}
             <div class="section-content">
                 <div class="trophy-grid">
                     ${rawMissions.map(m => `
@@ -4854,10 +4868,7 @@ function renderUniversalCompanion(data) {
     if (trophyEntries.length > 0) {
         html += `
         <section class="category-section section-collapsed">
-            <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                <h2>🏆 Trophies & Achievements (${trophyEntries.length})</h2>
-                <span>▾</span>
-            </div>
+            ${categoryHeaderHtml('🏆 Trophies & Achievements')}
             <div class="section-content">
                 <div class="trophy-grid">
                     ${trophyEntries.map(([tKey]) => trophyCardFor(tKey)).join('')}
@@ -4900,7 +4911,7 @@ function renderUniversalCompanion(data) {
             const folderOf = ([cKey, grp]) => {
                 const meta = data.collectibles[cKey] || {};
                 const label = meta.title || humanize(cKey.split('_').slice(n).join('_'));
-                return buildFolder(`${escapeHtml(label)} (${Object.keys(grp.items).length})`, gridOf(collectibleCards(cKey, grp)));
+                return buildFolder(`${escapeHtml(label)}`, gridOf(collectibleCards(cKey, grp)));
             };
             // Groups with the same "subfolder" (e.g. Missions: main + each side-mission giver) share one folder, after the rest.
             let inner = groups.filter(g => !(data.collectibles[g[0]] || {}).subfolder).map(folderOf).join('');
@@ -4908,21 +4919,16 @@ function renderUniversalCompanion(data) {
             groups.forEach(g => { const sf = (data.collectibles[g[0]] || {}).subfolder; if (sf) subs.set(sf, (subs.get(sf) || []).concat([g])); });
             subs.forEach((list, sf) => {
                 const credit = (data.collectibles[list[0][0]] || {}).credit;
-                const total = list.reduce((t, [, grp]) => t + Object.keys(grp.items).length, 0);
-                inner += buildFolder(`${escapeHtml(sf)} (${total})`,
+                inner += buildFolder(`${escapeHtml(sf)}`,
                     (credit ? `<p class="mission-region" style="margin:0 0 8px;">${escapeHtml(credit)}</p>` : '') + list.map(folderOf).join(''));
             });
             html += buildFolder(`🗺️ ${escapeHtml(region)}`, inner);
         });
     } else if (collectibleGroups.length > 0) {
         collectibleGroups.forEach(([cKey, grp]) => {
-            const items = Object.entries(grp.items || {});
             html += `
             <section class="category-section section-collapsed">
-                <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>🗂️ ${escapeHtml(humanize(cKey))} (${items.length})</h2>
-                    <span>▾</span>
-                </div>
+                ${categoryHeaderHtml(`🗂️ ${escapeHtml(humanize(cKey))}`)}
                 <div class="section-content">
                     <div class="trophy-grid">
                         ${collectibleCards(cKey, grp).join('')}
