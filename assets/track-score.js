@@ -40,17 +40,58 @@
     });
     return n;
   }
-  function saveCollectibles(d) {
-    var total = 0, done = 0;
-    var c = d && d.collectibles;
-    if (!c || typeof c !== 'object') return { total: 0, done: 0 };
+  function catalogCollectibleItems(cat) {
+    var out = [];
+    var c = cat && cat.collectibles;
+    if (!c || typeof c !== 'object') return out;
     Object.keys(c).forEach(function (k) {
       var items = c[k] && c[k].items != null ? c[k].items : c[k];
-      vals(items).forEach(function (it) {
-        if (!it || typeof it !== 'object') return;
-        total++;
-        if (it.collected) done++;
+      vals(items).forEach(function (it) { if (it && it.id) out.push(it); });
+    });
+    return out;
+  }
+  function saveCollectibles(d, catalog) {
+    var total = 0, done = 0;
+    var c = d && d.collectibles;
+    var skip = {}, aliases = [], seen = {};
+    catalogCollectibleItems(catalog).forEach(function (it) {
+      var lids = Array.isArray(it.legacy_ids) ? it.legacy_ids.filter(Boolean) : [];
+      if (!lids.length) return;
+      aliases.push(it);
+      lids.forEach(function (id) { skip[id] = true; });
+    });
+    function savedCollected(id) {
+      if (!c || typeof c !== 'object') return false;
+      var hit = false;
+      Object.keys(c).forEach(function (k) {
+        var items = c[k] && c[k].items != null ? c[k].items : c[k];
+        if (items && items[id] && items[id].collected) hit = true;
       });
+      return hit;
+    }
+    if (c && typeof c === 'object') {
+      Object.keys(c).forEach(function (k) {
+        var items = c[k] && c[k].items != null ? c[k].items : c[k];
+        if (items && typeof items === 'object' && !Array.isArray(items)) {
+          Object.keys(items).forEach(function (id) {
+            var it = items[id];
+            if (!it || typeof it !== 'object' || skip[id]) return;
+            total++;
+            if (it.collected) { done++; seen[id] = true; }
+          });
+        } else {
+          vals(items).forEach(function (it) {
+            if (!it || typeof it !== 'object') return;
+            if (it.id && skip[it.id]) return;
+            total++;
+            if (it.collected) { done++; if (it.id) seen[it.id] = true; }
+          });
+        }
+      });
+    }
+    aliases.forEach(function (it) {
+      if (seen[it.id] || savedCollected(it.id)) return;
+      if ((it.legacy_ids || []).some(savedCollected)) done++;
     });
     return { total: total, done: done };
   }
@@ -64,7 +105,7 @@
     var tDone = vals(trophies).filter(function (x) { return flag(x, ['earned', 'completed']); }).length;
     var mDone = vals(medals).filter(function (x) { return flag(x, ['earned', 'completed']); }).length;
     var sDone = vals(missions).filter(function (x) { return flag(x, ['completed', 'earned']); }).length;
-    var col = saveCollectibles(d);
+    var col = saveCollectibles(d, catalog);
 
     var tTotal = Math.max(keys(trophies), num(d.trophies_total), num(d.sync && d.sync.total), catalog && Array.isArray(catalog.trophies) ? catalog.trophies.length : 0);
     var mTotal = Math.max(keys(medals), catalog && Array.isArray(catalog.medals) ? catalog.medals.length : 0);

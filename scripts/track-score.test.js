@@ -65,4 +65,24 @@ assert.strictEqual(sparse.done, 4);
 assert.strictEqual(sparse.total, 77 + 554);
 assert.strictEqual(sparse.complete, false);
 
+// Removed Gunsmith ids must not double-count the matching Accessory Case.
+const scopeCat = {
+    trophies: [],
+    collectibles_total: 1,
+    collectibles: { accessory_cases: { items: [{ id: "ac_monte_puncu_02", legacy_ids: ["part_scope_digital_scope"] }] } }
+};
+const bothTicked = score({
+    collectibles: {
+        accessory_cases: { items: { ac_monte_puncu_02: { collected: true } } },
+        gunsmith_scopes: { items: { part_scope_digital_scope: { collected: true } } }
+    }
+}, scopeCat);
+assert.strictEqual(bothTicked.collectibles.done, 1);
+assert.strictEqual(bothTicked.done, 1);
+const legacyOnly = score({
+    collectibles: { gunsmith_scopes: { items: { part_scope_digital_scope: { collected: true } } } }
+}, scopeCat);
+assert.strictEqual(legacyOnly.collectibles.done, 1);
+assert.strictEqual(legacyOnly.done, 1);
+
 console.log("track-score ok");

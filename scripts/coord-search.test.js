@@ -170,13 +170,15 @@ assert.strictEqual(CS.coordCaretAfterFormat('-16.4989', '-16.4989', 4), 3);
 const pasted = CS.rankNearby(parse('164989 629937'), items);
 assert.ok(pasted.length >= 1, 'pasted digit coords run proximity search');
 const threeDec = CS.rankNearby(parse('-14.403, -61.6573'), items);
-assert.ok(threeDec.some((r) => r.item.id === 'part_scope_digital_scope'), '3-decimal coords find Digital Scope');
+assert.ok(threeDec.some((r) => r.item.id === 'ac_monte_puncu_02'), '3-decimal coords find Digital Scope');
+assert.ok(!items.some((it) => String(it.id).startsWith('part_scope_')), 'Gunsmith scope duplicates are gone');
+assert.ok(!wild.collectibles.gunsmith_scopes, 'Gunsmith Scopes category removed');
 
 const uni = fs.readFileSync(path.join(__dirname, '..', 'games', 'Universal.js'), 'utf8');
 const allHtml = fs.readFileSync(path.join(__dirname, '..', 'games', 'all.html'), 'utf8');
 assert.ok(uni.includes('formatWildlandsSearchInput'), 'Wildlands search formats digit coords');
 assert.ok(uni.includes('id="universalSearchInput"'), 'tracker still has the main search box');
-assert.ok(allHtml.includes('Universal.js?v=20261227d'), 'cache-bust Universal.js after coord format');
+assert.ok(allHtml.includes('Universal.js?v=20261227e'), 'cache-bust Universal.js after accessory merge');
 assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after coord format');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);

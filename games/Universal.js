@@ -406,6 +406,8 @@ window.appState = {
                             tags: cItem.tags || '',
                             // Short code (e.g. AC-ITA-05) shown on the card and searchable.
                             code: cItem.code || '',
+                            // Old checklist ids that still count as this item (e.g. a removed Gunsmith card).
+                            legacy_ids: Array.isArray(cItem.legacy_ids) ? cItem.legacy_ids.filter(Boolean) : null,
                             // A location card that is the same thing as a skill's ★ bonus medal: { group, id }.
                             bonus_for: cItem.bonus_for || null,
                             levels: cItem.levels != null ? cItem.levels : null,
@@ -588,7 +590,7 @@ window.appState = {
                 let groupCount = 0;
                 Object.values(group.items).forEach(item => {
                     totalPossibleCollectibles++;
-                    if (item && item.collected) {
+                    if (item && collectibleIsDone(this, item)) {
                         groupCount++;
                         totalCollectiblesCount++;
                     }
@@ -731,6 +733,7 @@ window.appState = {
             }
         }
 
+        reconcileLegacyProgress(this);
         this.applyStateToUI();
     }
 };
@@ -751,6 +754,77 @@ function slimCollectibles(cols, kept) {
         out[k] = { items: Object.assign((out[k] && out[k].items) || {}, items) };
     });
     return out;
+}
+function legacyIdList(it) {
+    return Array.isArray(it && it.legacy_ids) ? it.legacy_ids.filter(Boolean) : [];
+}
+function savedIdTruthy(st, id) {
+    if (!st || !id) return false;
+    if (st.missions && st.missions[id] && st.missions[id].completed) return true;
+    for (const g of Object.values(st.collectibles || {})) {
+        const it = g && g.items && g.items[id];
+        if (it && (it.collected || (Number(it.level) || 0) > 0 || it.bonusEarned)) return true;
+    }
+    for (const items of Object.values(st._keptSaved || {})) {
+        const it = items && items[id];
+        if (it && (it.collected || (Number(it.level) || 0) > 0 || it.bonusEarned)) return true;
+    }
+    return false;
+}
+function collectibleIsDone(st, it) {
+    return !!(it && (it.collected || legacyIdList(it).some(id => savedIdTruthy(st, id))));
+}
+function catalogItems(data) {
+    const out = [];
+    Object.values((data && data.collectibles) || {}).forEach(g => {
+        const items = g && g.items;
+        (Array.isArray(items) ? items : Object.values(items || {})).forEach(it => { if (it && it.id) out.push(it); });
+    });
+    return out;
+}
+function aliasLegacyDone(done, data) {
+    catalogItems(data).forEach(it => { if (legacyIdList(it).some(id => done.has(id))) done.add(it.id); });
+    return done;
+}
+function clearLegacyProgress(st, it) {
+    legacyIdList(it).forEach(id => {
+        if (st.missions && st.missions[id]) st.missions[id].completed = false;
+        Object.values(st.collectibles || {}).forEach(g => {
+            const row = g && g.items && g.items[id];
+            if (row) { row.collected = false; if (row.level) row.level = 0; }
+        });
+        Object.values(st._keptSaved || {}).forEach(items => {
+            if (items && items[id]) { items[id].collected = false; items[id].level = 0; }
+        });
+    });
+}
+function setCollectibleDone(st, it, value) {
+    if (!it) return;
+    it.collected = !!value;
+    if (!value) clearLegacyProgress(st, it);
+}
+function reconcileLegacyProgress(st) {
+    Object.values(st.collectibles || {}).forEach(g => Object.values((g && g.items) || {}).forEach(it => {
+        if (it && !it.collected && collectibleIsDone(st, it)) it.collected = true;
+    }));
+}
+function countSavedCollectibles(save, catalog) {
+    const skip = new Set(), aliases = [];
+    catalogItems(catalog).forEach(it => { const lids = legacyIdList(it); if (lids.length) { aliases.push(it); lids.forEach(id => skip.add(id)); } });
+    const seen = new Set();
+    let n = 0;
+    Object.values((save && save.collectibles) || {}).forEach(g => Object.entries((g && g.items) || {}).forEach(([id, it]) => {
+        if (skip.has(id) || !(it && it.collected) || seen.has(id)) return;
+        seen.add(id); n++;
+    }));
+    aliases.forEach(it => {
+        if (seen.has(it.id)) return;
+        if (legacyIdList(it).some(id => {
+            for (const g of Object.values((save && save.collectibles) || {})) if (g && g.items && g.items[id] && g.items[id].collected) return true;
+            return !!(save && save.missions && save.missions[id] && save.missions[id].completed);
+        })) { seen.add(it.id); n++; }
+    });
+    return n;
 }
 window.appState.saveKey = function() { return [this.getUserKey(), this.platformDocKey() || this.platform, this.getCanonicalGameName()].join('|'); };
 window.appState.saveProgress = function(onlyFields) {
@@ -1150,7 +1224,7 @@ window.appState.applyStateToUI = function() {
         if (type === 'collectible') {
             if (group && this.collectibles[group]?.items?.[id]) {
                 const it = this.collectibles[group].items[id];
-                isDone = !!it.collected;
+                isDone = collectibleIsDone(this, it);
                 // Tier boxes: fill box 1..level, leave the rest unfilled.
                 const tierWrap = card.querySelector('.tier-box-wrap');
                 if (tierWrap) {
@@ -1544,7 +1618,7 @@ let markAllUndo = null;
 window.appState.markAllCollectibles = function(missionKey, value) {
     const groups = Object.keys(this.collectibles).filter(g => g.startsWith(missionKey + '__'));
     const before = {};
-    groups.forEach(g => Object.entries(this.collectibles[g].items || {}).forEach(([id, it]) => { before[g + '|' + id] = !!it.collected; it.collected = value; }));
+    groups.forEach(g => Object.entries(this.collectibles[g].items || {}).forEach(([id, it]) => { before[g + '|' + id] = collectibleIsDone(this, it); setCollectibleDone(this, it, value); }));
     if (!groups.length) return;
     markAllUndo = { missionKey, before };
     document.querySelectorAll('.mark-all-bar .mark-undo').forEach(b => { b.hidden = b.closest('.mark-all-bar').dataset.mission !== missionKey; });
@@ -1553,7 +1627,7 @@ window.appState.markAllCollectibles = function(missionKey, value) {
 };
 window.appState.undoMarkAll = function() {
     if (!markAllUndo) return;
-    Object.entries(markAllUndo.before).forEach(([k, v]) => { const [g, id] = k.split('|'); const it = this.collectibles[g]?.items?.[id]; if (it) it.collected = v; });
+    Object.entries(markAllUndo.before).forEach(([k, v]) => { const [g, id] = k.split('|'); const it = this.collectibles[g]?.items?.[id]; if (it) setCollectibleDone(this, it, v); });
     markAllUndo = null;
     document.querySelectorAll('.mark-all-bar .mark-undo').forEach(b => { b.hidden = true; });
     this.applyStateToUI(); this.saveProgress();
@@ -1582,8 +1656,9 @@ function reconcileBonusLinks(st) {
 window.appState.toggleItem = function(itemId, type, group) {
     if (type === 'collectible') {
         if (group && this.collectibles[group]?.items?.[itemId]) {
-            this.collectibles[group].items[itemId].collected = !this.collectibles[group].items[itemId].collected;
-            mirrorStarFromMedal(this, this.collectibles[group].items[itemId]);
+            const it = this.collectibles[group].items[itemId];
+            setCollectibleDone(this, it, !collectibleIsDone(this, it));
+            mirrorStarFromMedal(this, it);
         }
     } else if (type === 'trophy') {
         if (!this.trophies[itemId]) this.trophies[itemId] = { earned: false };
@@ -1717,6 +1792,7 @@ function friendDoneSet(save, psnEarned) {
     Object.entries(d.medals || {}).forEach(([id, m]) => { const v = Number(m && m.progress) || 0; if (v) medalProg[id] = v; });
     Object.values(d.collectibles || {}).forEach(g => Object.entries((g && g.items) || {}).forEach(([id, it]) => { if (it && it.collected) done.add(id); }));
     Object.entries(d.missions || {}).forEach(([id, m]) => { if (m && m.completed) done.add(id); });
+    aliasLegacyDone(done, appState.gameData);
     Object.entries(d.trophies || {}).forEach(([id, t]) => { if (t && t.earned) done.add(id); });
     Object.entries(d.medals || {}).forEach(([id, m]) => { if (m && m.earned) done.add(id); });
     // Skill bonus medals (the ★ on skill cards): kept as "bonus:<skill id>".
@@ -1940,7 +2016,7 @@ window.appState.showFriendAllGames = async function(code, btn) {
         const d = save && save.data;
         const title = (g && (g.game || g.title)) || gKey;
         if (!d) return `<div class="sa-row"><span>${escapeHtml(title)}</span><span style="color:#64748b;">No save on ${(viewPlat || '').toUpperCase() || 'this platform'}</span></div>`;
-        let col = 0; Object.values(d.collectibles || {}).forEach(gr => Object.values((gr && gr.items) || {}).forEach(it => { if (it && it.collected) col++; }));
+        const col = countSavedCollectibles(d, cat);
         const missions = Object.values(d.missions || {}).filter(m => m && m.completed).length;
         const ribbons = Object.values(d.ribbons || {}).reduce((a, r) => a + (Number(r && r.count) || 0), 0);
         const parts = Array.isArray(d.harvestLog)
@@ -2695,7 +2771,7 @@ function wmShowPop() {
         <div style="margin:3px 0 6px;color:#cbd5e1;">${escapeHtml(it.location || '')}</div>
         ${it.guide ? `<div style="color:#94a3b8;max-height:5.5em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
         ${friends ? `<div style="margin-top:6px;">${friends}</div>` : ''}
-        <button type="button" class="uni-search-btn" style="margin-top:8px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${it.collected ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
+        <button type="button" class="uni-search-btn" style="margin-top:8px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${collectibleIsDone(appState, it) ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
     pop.hidden = false;
 }
 window.wmState = wmState; window.wmShowPop = wmShowPop;
@@ -2745,7 +2821,7 @@ function updateWorldMap() {
     let need = 0, got = 0; const per = {};
     inner.querySelectorAll('.wm-pin').forEach(p => {
         const g = p.dataset.g, id = p.dataset.id, it = appState.collectibles[g]?.items?.[id];
-        const has = !!(it && it.collected);
+        const has = collectibleIsDone(appState, it);
         p.classList.toggle('got', has);
         p.classList.toggle('off', wmState.layersOn && wmState.layersOn[g] === false);
         p.classList.toggle('miss', !!shown && !shown.has(g + '|' + id));
@@ -2895,7 +2971,7 @@ function collectibleCount(cat) {
     let got = 0, total = 0;
     Object.entries(appState.collectibles || {}).forEach(([g, grp]) => {
         if (g !== cat && !g.endsWith('__' + cat)) return;
-        Object.values((grp && grp.items) || {}).forEach(it => { total++; if (it && it.collected) got++; });
+        Object.values((grp && grp.items) || {}).forEach(it => { total++; if (collectibleIsDone(appState, it)) got++; });
     });
     return { got, total };
 }
@@ -3418,8 +3494,8 @@ window.appState.markShown = function(value) {
         if (card.querySelector('.tier-box-wrap')) return;
         const g = card.getAttribute('data-group'), id = card.getAttribute('data-id');
         const it = g && this.collectibles[g]?.items?.[id]; if (!it) return;
-        before[g + '|' + id] = !!it.collected;
-        if (!!it.collected !== value) { it.collected = value; n++; }
+        before[g + '|' + id] = collectibleIsDone(this, it);
+        if (collectibleIsDone(this, it) !== value) { setCollectibleDone(this, it, value); n++; }
         mirrorStarFromMedal(this, it);
     });
     markShownUndo = before;
@@ -3429,7 +3505,7 @@ window.appState.markShown = function(value) {
 };
 window.appState.undoMarkShown = function() {
     if (!markShownUndo) return;
-    Object.entries(markShownUndo).forEach(([k, v]) => { const i = k.indexOf('|'); const it = this.collectibles[k.slice(0, i)]?.items?.[k.slice(i + 1)]; if (it) { it.collected = v; mirrorStarFromMedal(this, it); } });
+    Object.entries(markShownUndo).forEach(([k, v]) => { const i = k.indexOf('|'); const it = this.collectibles[k.slice(0, i)]?.items?.[k.slice(i + 1)]; if (it) { setCollectibleDone(this, it, v); mirrorStarFromMedal(this, it); } });
     markShownUndo = null;
     document.querySelectorAll('.mark-shown-undo').forEach(b => { b.hidden = true; });
     this.applyStateToUI(); this.saveProgress(); this.updateStatus('Undone.');
