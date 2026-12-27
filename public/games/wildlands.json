@@ -2914,16 +2914,22 @@
           "id": "part_scope_pks_07",
           "name": "PKS-07",
           "region": "San Mateo",
-          "lat": -14.8745,
-          "long": -64.1105,
-          "location": "🔫 Sniper · At Checkpoint · 📍 -14.8745, -64.1105",
+          "lat": -14.8521,
+          "long": -64.1083,
+          "location": "🔫 Sniper · Roadside brick guardhouse/checkpoint at the highway T-intersection by the gas station, south of Archaeology / west of Cardoza · 📍 -14.8521, -64.1083",
           "category": "Scope",
           "tags": "scope accessory case",
-          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine). 📍 Lat -14.8745, Long -64.1105. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
+          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine): the roadside brick guardhouse/checkpoint at the highway T-intersection by the gas station, south of Archaeology / west of Cardoza, northwest of Alicia Town. Look for the small brick building with sandbags across the road from the PARE marking. Inside, the Accessory Case is on the lower-middle metal shelving rack right next to the doorway. 📍 Lat -14.8521, Long -64.1083. Tick it once you've unlocked it (Gunsmith → Parts → Scope).",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.38674,
-          "map_y": 0.23542
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_04_map.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04.jpg"
+          ],
+          "map_x": 0.38714,
+          "map_y": 0.23289
         },
         {
           "id": "part_scope_posp",
@@ -11893,17 +11899,23 @@
         },
         {
           "region": "San Mateo",
-          "lat": -14.8745,
-          "long": -64.1105,
+          "lat": -14.8521,
+          "long": -64.1083,
           "id": "ac_san_mateo_04",
           "name": "Scope: PKS-07",
-          "location": "🔫 Sniper · At Checkpoint · 📍 -14.8745, -64.1105",
+          "location": "🔫 Sniper · Roadside brick guardhouse/checkpoint at the highway T-intersection by the gas station, south of Archaeology / west of Cardoza · 📍 -14.8521, -64.1083",
           "category": "Scope",
-          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine). 📍 Lat -14.8745, Long -64.1105.",
+          "guide": "A well-made Russian sniper scope. Fits: Sniper Rifle. At Checkpoint (Controls National Road Nine): the roadside brick guardhouse/checkpoint at the highway T-intersection by the gas station, south of Archaeology / west of Cardoza, northwest of Alicia Town. Look for the small brick building with sandbags across the road from the PARE marking. Inside, the Accessory Case is on the lower-middle metal shelving rack right next to the doorway. 📍 Lat -14.8521, Long -64.1083.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.38674,
-          "map_y": 0.23542,
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_04_map.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_04.jpg"
+          ],
+          "map_x": 0.38714,
+          "map_y": 0.23289,
           "code": "AC-SMT-04"
         },
         {
