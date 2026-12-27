@@ -10961,17 +10961,24 @@
         },
         {
           "region": "San Mateo",
-          "lat": -16.1465,
-          "long": -63.6942,
+          "lat": -16.1282,
+          "long": -63.6911,
           "id": "ac_san_mateo_02",
           "name": "Barrel: Long Barrel",
-          "location": "🔫 Sniper · Just north of Outpost · 📍 -16.1465, -63.6942",
+          "location": "🔫 Sniper · Santa Blanca Outpost (inside the Armeria building on the blue metal shelf beside the doorway) · 📍 -16.1282, -63.6911",
           "category": "Barrel",
           "guide": "Increases muzzle velocity. Fits: Sniper Rifle. Just north of Outpost (Communications center controlling the southern border). 📍 Lat -16.1465, Long -63.6942.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/san_mateo.jpg",
-          "map_x": 0.43493,
-          "map_y": 0.38391,
+          "location_images": [
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_map_wide.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_outpost.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_map_close.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_building.jpg",
+            "/Images/wildlands/spots/ac_san_mateo_long_barrel_spot.jpg"
+          ],
+          "map_x": 0.43531,
+          "map_y": 0.38184,
           "code": "AC-SMT-02"
         },
         {
