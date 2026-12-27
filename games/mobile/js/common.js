@@ -335,7 +335,7 @@
         var uk = null, prof = {};
         try { uk = await ownerKeyOfCode((await db.ref('accounts/friend_codes/' + code).once('value')).val(), code); if (uk) prof = (await db.ref('users/' + uk).once('value')).val() || {}; } catch (e) { console.warn('friend profile', e); }
         if ((prof.tracking_scope || 'friends') === 'private') { out.push({ code: code, name: item.name, avatar: item.avatar, plays: [], note: 'private' }); return; }
-        if (uk) { item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || fo.avatar_url || ''; }
+        if (uk) { item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || prof.photoURL || fo.avatar_url || ''; }
         var plays = await window.WWNowPlaying.read(db, { code: code, psn: prof.psn_username || fo.psn_username, xbox: prof.xbox_gamertag || fo.xbox_gamertag, steam: prof.steam_id, nowPlaying: prof.now_playing });
         item.plays = plays.map(function (p) {
           if (p.src !== 'mobile') return { kind: 'console', platform: p.platform, title: p.title, status: p.status };
@@ -429,6 +429,7 @@
 
 // friend-message pop-ups while playing (who it's from + a short preview, with quick reply)
 (function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-msg-toast.js'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
+(function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-friend.js?v=20261227a'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
 
 // ---- play offline: the site's service worker keeps a copy of the game files (and Firebase's library), so a game you've
 // opened before still starts with no signal. Progress saved meanwhile syncs to your account when you're back online.

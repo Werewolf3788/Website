@@ -61,8 +61,8 @@
 
   function avatarOf(k) {
     if (avatars[k] !== undefined) return Promise.resolve(avatars[k]);
-    return window.WW.db.ref('users/' + k + '/avatar_url').once('value')
-      .then(function (s) { return (avatars[k] = s.val() || ''); }).catch(function () { return (avatars[k] = ''); });
+    var load = window.WW.loadFriendAvatar ? window.WW.loadFriendAvatar(k) : window.WW.db.ref('users/' + k + '/avatar_url').once('value').then(function (s) { return s.val() || ''; });
+    return Promise.resolve(load).then(function (url) { return (avatars[k] = url || ''); }).catch(function () { return (avatars[k] = ''); });
   }
 
   function show(k, t) {

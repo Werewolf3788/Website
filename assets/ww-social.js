@@ -87,6 +87,28 @@
   WW.ready.catch(function () {}); // avoid unhandled-rejection noise on pages that don't await it
 
   // friend_codes/{CODE} is the owner's key as plain text (newer records) or an object (older ones).
+  WW.pickAvatar = function () {
+    for (var i = 0; i < arguments.length; i++) {
+      var v = arguments[i];
+      if (Array.isArray(v)) { var nested = WW.pickAvatar.apply(WW, v); if (nested) return nested; continue; }
+      var s = String(v || '').trim();
+      if (!s) continue;
+      if (s.indexOf('//') === 0) s = 'https:' + s;
+      s = s.replace(/^http:\/\//i, 'https://');
+      if (/^(https:\/\/|data:image\/|\/)/i.test(s)) return s;
+    }
+    return '';
+  };
+  WW.loadFriendAvatar = async function (key, code) {
+    var u = {}, pub = {};
+    if (key) { try { u = (await WW.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {} }
+    var av = WW.pickAvatar(u.avatar_url, u.photoURL, u.photo_url, u.avatar);
+    if (!av && code) {
+      try { pub = (await WW.db.ref('accounts/public_profiles/' + String(code).toUpperCase().replace(/[.$#\[\]\/]/g, '')).once('value')).val() || {}; } catch (e) {}
+      av = WW.pickAvatar(pub.avatar);
+    }
+    return av;
+  };
   WW.ownerKeyOfCode = async function (code) {
     code = String(code || '').toUpperCase(); if (!code) return null;
     if (codeCache[code]) return codeCache[code];
@@ -136,7 +158,7 @@
           var u = (await WW.db.ref('users/' + key).once('value')).val() || {};
           me.friendCode = String(u.friend_code || '').toUpperCase();
           me.username = u.username || '';
-          me.avatar = u.avatar_url || '';
+          me.avatar = WW.pickAvatar(u.avatar_url, user.photoURL) || '';
         } catch (e) { /* rules may hide it; fine */ }
         me.name = me.username || user.displayName || user.email.split('@')[0];
         try { var av = me.avatar || user.photoURL || ''; if (av && localStorage.getItem('ww_user_avatar') !== av) { localStorage.setItem('ww_user_avatar', av); window.dispatchEvent(new Event('ww-avatar')); } } catch (e) {}
@@ -189,7 +211,8 @@
     '.sec{padding:10px 14px 4px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#9aa4b2}',
     '.row{display:flex;align-items:center;gap:12px;padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,.05)}',
     '.row:hover{background:rgba(255,255,255,.05)}',
-    '.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff5f1f,#9e3a12);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;position:relative}',
+    '.av{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#ff5f1f,#9e3a12);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none;position:relative;overflow:hidden}',
+    '.av img{width:100%;height:100%;object-fit:cover;display:block}',
     '.dot{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#10b981;border:2px solid #14141b}',
     '.meta{min-width:0;flex:1}',
     '.nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}',
@@ -415,7 +438,10 @@
         var f = v[k] && typeof v[k] === 'object' ? v[k] : {};
         var code = String(f.friend_code || k).toUpperCase();
         var key = await WW.ownerKeyOfCode(code);
-        if (key && key !== WW.me.key) out.push({ key: key, code: code, name: f.username || code });
+        if (key && key !== WW.me.key) {
+          var av = await WW.loadFriendAvatar(key, code);
+          out.push({ key: key, code: code, name: f.username || code, avatar: av || WW.pickAvatar(f.avatar_url) });
+        }
       }));
     } catch (e) { console.warn('[WW] friends', e); }
     friends = out.sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -532,7 +558,9 @@
     if (pr.length) {
       L.appendChild(el('div', 'sec', 'Friend requests'));
       pr.forEach(function (r) {
-        var row = el('div', 'rq'), av = el('div', 'av', initial(r.username || r.code)), nm = el('div', 'nm');
+        var row = el('div', 'rq'), av = el('div', 'av'), nm = el('div', 'nm');
+        paintAvatar(av, r.username || r.code, r.avatar);
+        if (!r.avatar) WW.loadFriendAvatar(r.key, r.code).then(function (url) { if (url) paintAvatar(av, r.username || r.code, url); }).catch(function () {});
         nm.append(el('div', 'nm', r.username || r.code), el('div', 'pv', r.code));
         var ok = el('button', 'acc', 'Accept'), no = el('button', null, 'Decline'); ok.type = no.type = 'button';
         ok.onclick = function () { ok.disabled = no.disabled = true; acceptRequest(r.code); };
@@ -543,12 +571,15 @@
     var keys = Object.keys(threads).sort(function (a, b) { return (threads[b].ts || 0) - (threads[a].ts || 0); });
     if (keys.length) {
       L.appendChild(el('div', 'sec', 'Conversations'));
-      keys.forEach(function (k) { L.appendChild(rowFor(k, threads[k].name || k, threads[k].last, threads[k].ts, threads[k].unread)); });
+      keys.forEach(function (k) {
+        var frMatch = fr.filter(function (f) { return f.key === k; })[0];
+        L.appendChild(rowFor(k, threads[k].name || k, threads[k].last, threads[k].ts, threads[k].unread, codeForKey(k), frMatch && frMatch.avatar));
+      });
     }
     var rest = fr.filter(function (f) { return !threads[f.key]; });
     if (rest.length) {
       L.appendChild(el('div', 'sec', 'Friends'));
-      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0)); });
+      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0, f.code, f.avatar)); });
     }
     if (!keys.length && !rest.length) L.appendChild(el('div', 'empty', 'No friends to message yet. Add one with their friend code above.'));
     // presence dots
@@ -560,14 +591,45 @@
     });
   }
 
-  function rowFor(key, name, preview, ts, unread) {
+  function codeForKey(key) {
+    var f = (friends || []).filter(function (x) { return x.key === key; })[0];
+    return f ? f.code : '';
+  }
+  function avatarForKey(key) {
+    var f = (friends || []).filter(function (x) { return x.key === key; })[0];
+    return f ? (f.avatar || '') : '';
+  }
+  function paintAvatar(av, name, url) {
+    var dot = av.querySelector('.dot');
+    av.textContent = '';
+    if (url) {
+      var img = document.createElement('img'); img.alt = ''; img.referrerPolicy = 'no-referrer'; img.src = url;
+      img.onerror = function () { av.textContent = initial(name); if (dot) av.appendChild(dot); };
+      av.appendChild(img);
+    } else av.textContent = initial(name);
+    if (dot) av.appendChild(dot);
+  }
+  function rowFor(key, name, preview, ts, unread, code, avatar) {
     var r = el('div', 'row');
-    var av = el('div', 'av', initial(name)); av.dataset.key = key;
+    var av = el('div', 'av'); av.dataset.key = key;
+    paintAvatar(av, name, avatar);
+    if (!avatar) WW.loadFriendAvatar(key, code).then(function (url) { if (url) paintAvatar(av, name, url); }).catch(function () {});
     var meta = el('div', 'meta'); meta.append(el('div', 'nm', name), el('div', 'pv', preview || ''));
     r.append(av, meta);
     if (unread) r.appendChild(el('span', 'un', String(unread)));
     else if (ts) r.appendChild(el('span', 'pv', ago(ts)));
     r.onclick = function () { openChat(key, name); };
+    if (code) {
+      var openCard = function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (window.WWFriend) WWFriend.open({ code: code, name: name, avatar: avatar || avatarForKey(key) });
+        else openChat(key, name);
+      };
+      av.style.cursor = 'pointer';
+      av.onclick = openCard;
+      meta.querySelector('.nm').style.cursor = 'pointer';
+      meta.querySelector('.nm').onclick = openCard;
+    }
     return r;
   }
 

@@ -358,18 +358,26 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     // Shared sign-in (Sign in button + saved session). Loaded once, after the first render.
     let authLoaded = false;
     function loadAuth() {
-        if (authLoaded || window.WWAuth) return;
-        authLoaded = true;
-        const s = document.createElement('script');
-        s.src = rootUrl('assets/ww-auth.js');
-        s.defer = true;
-        document.head.appendChild(s);
-        // Friend messenger (chat button, unread badge, pop-ups) on every page.
-        if (!window.WW) {
-            const m = document.createElement('script');
-            m.src = rootUrl('assets/ww-social.js');
-            m.defer = true;
-            document.head.appendChild(m);
+        if (!authLoaded && !window.WWAuth) {
+            authLoaded = true;
+            const s = document.createElement('script');
+            s.src = rootUrl('assets/ww-auth.js');
+            s.defer = true;
+            document.head.appendChild(s);
+            // Friend messenger (chat button, unread badge, pop-ups) on every page.
+            if (!window.WW) {
+                const m = document.createElement('script');
+                m.src = rootUrl('assets/ww-social.js');
+                m.defer = true;
+                document.head.appendChild(m);
+            }
+        }
+        // Friend name / avatar quick-action card on every page.
+        if (!window.WWFriend && !document.querySelector('script[src*="ww-friend.js"]')) {
+            const f = document.createElement('script');
+            f.src = rootUrl('assets/ww-friend.js');
+            f.defer = true;
+            document.head.appendChild(f);
         }
     }
 
