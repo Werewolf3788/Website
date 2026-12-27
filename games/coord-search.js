@@ -255,10 +255,38 @@
         return 6371 * 2 * Math.atan2(Math.sqrt(s), Math.sqrt(1 - s));
     }
 
+    // Initial bearing from a to b, 0° = north, clockwise. Works in every hemisphere:
+    // a less-negative latitude is north, a less-negative longitude is east.
+    function bearingDeg(a, b) {
+        if (!a || !b) return NaN;
+        const lat1 = Number(a.lat), lng1 = Number(a.long != null ? a.long : a.lng);
+        const lat2 = Number(b.lat), lng2 = Number(b.long != null ? b.long : b.lng);
+        if (!isGeo(lat1, lng1) || !isGeo(lat2, lng2)) return NaN;
+        const toRad = (d) => d * Math.PI / 180;
+        const φ1 = toRad(lat1), φ2 = toRad(lat2);
+        const Δλ = toRad(lng2 - lng1);
+        const y = Math.sin(Δλ) * Math.cos(φ2);
+        const x = Math.cos(φ1) * Math.sin(φ2) - Math.sin(φ1) * Math.cos(φ2) * Math.cos(Δλ);
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    const COMPASS8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+    function compass8(deg) {
+        if (!Number.isFinite(deg)) return '';
+        const norm = ((deg % 360) + 360) % 360;
+        return COMPASS8[Math.round(norm / 45) % 8];
+    }
+
     function formatKm(km) {
         if (!Number.isFinite(km)) return '';
         if (km < 1) return `${Math.round(km * 1000)} m`;
         return `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
+    }
+
+    function formatNearby(km, dir) {
+        const dist = formatKm(km);
+        if (!dist) return '';
+        return dir ? `${dist} ${dir}` : dist;
     }
 
     function rankNearby(query, items, opts) {
@@ -268,7 +296,10 @@
             const c = itemCoords(it);
             if (!c) return;
             const km = haversineKm(query, c);
-            if (km <= radiusKm) ranked.push({ item: it, km, lat: c.lat, long: c.long });
+            if (km <= radiusKm) {
+                const bearing = bearingDeg(query, c);
+                ranked.push({ item: it, km, lat: c.lat, long: c.long, bearing, dir: compass8(bearing) });
+            }
         });
         ranked.sort((a, b) => a.km - b.km || String(a.item.code || a.item.id || '').localeCompare(String(b.item.code || b.item.id || '')));
         return ranked;
@@ -286,7 +317,10 @@
         caretAfterCoordDigits,
         coordCaretAfterFormat,
         haversineKm,
+        bearingDeg,
+        compass8,
         formatKm,
+        formatNearby,
         rankNearby
     };
 });

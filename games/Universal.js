@@ -1296,15 +1296,15 @@ window.appState.applyStateToUI = function() {
     document.querySelectorAll('.category-section').forEach(sec => {
         const badge = sec.querySelector(':scope > .category-header .sec-progress');
         if (!badge) return;
-        const cards = sec.querySelectorAll('.game-item-card');
+        const cards = cardsForSectionProgress(sec);
         const total = cards.length;
-        const onlyRibbons = total && [...cards].every(c => c.getAttribute('data-type') === 'ribbon');
+        const onlyRibbons = total && cards.every(c => c.getAttribute('data-type') === 'ribbon');
         if (onlyRibbons) {
-            const earned = [...cards].reduce((n, c) => n + (this.ribbons[c.getAttribute('data-id')]?.count || 0), 0);
+            const earned = cards.reduce((n, c) => n + (this.ribbons[c.getAttribute('data-id')]?.count || 0), 0);
             badge.innerText = `${earned} earned`;
             return;
         }
-        const done = sec.querySelectorAll('.game-item-card.completed').length;
+        const done = cards.filter(c => c.classList.contains('completed')).length;
         badge.innerText = total ? `${done}/${total}` : '';
     });
     document.querySelectorAll('.tagged-tally').forEach(wrap => {
@@ -2379,6 +2379,10 @@ function ensureUniversalStyles() {
         .uni-search-count { flex-basis: 100%; font-size: 0.75rem; color: #94a3b8; min-height: 1em; }
         .coord-near { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
             background: rgba(56,189,248,0.16); color: #7dd3fc; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; }
+        .coord-cat { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
+            background: rgba(251,191,36,0.14); color: #fde68a; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; vertical-align: middle; }
+        .coord-cat img { width: 14px; height: 14px; object-fit: contain; }
+        #coordNearbySection .trophy-grid { grid-template-columns: 1fr; }
         .card-more { display: none; margin-top: 2px; }
         .game-item-card.more-open .card-more { display: block; }
         .card-more-toggle h3 { display: flex; align-items: center; gap: 6px; }
@@ -3374,17 +3378,82 @@ function cardCoordPair(card) {
     return WWCoordSearch.parsePairFromText(card.getAttribute('data-search') || '');
 }
 function rememberCardOrder(container) {
+    let n = 0;
     container.querySelectorAll('.trophy-grid').forEach(grid => {
-        [...grid.children].forEach((c, i) => { if (c.dataset.ord == null) c.dataset.ord = String(i); });
+        if (grid.closest('#coordNearbySection')) return;
+        if (!grid.dataset.gridId) grid.dataset.gridId = 'g' + (++n);
+        [...grid.children].forEach((c, i) => {
+            if (!c.classList || !c.classList.contains('game-item-card')) return;
+            if (c.dataset.homeGrid == null) c.dataset.homeGrid = grid.dataset.gridId;
+            if (c.dataset.ord == null) c.dataset.ord = String(i);
+        });
     });
 }
 function restoreCardOrder(container) {
-    container.querySelectorAll('.trophy-grid').forEach(grid => {
-        const cards = [...grid.children].filter(c => c.classList && c.classList.contains('game-item-card'));
-        if (!cards.some(c => c.dataset.ord != null)) return;
-        cards.sort((a, b) => Number(a.dataset.ord || 0) - Number(b.dataset.ord || 0));
-        cards.forEach(c => grid.appendChild(c));
+    rememberCardOrder(container);
+    const grids = {};
+    container.querySelectorAll('.trophy-grid[data-grid-id]').forEach(g => { grids[g.dataset.gridId] = g; });
+    const byGrid = {};
+    container.querySelectorAll('.game-item-card[data-home-grid]').forEach(c => {
+        const id = c.dataset.homeGrid;
+        if (!grids[id]) return;
+        (byGrid[id] = byGrid[id] || []).push(c);
     });
+    Object.keys(byGrid).forEach(id => {
+        byGrid[id].sort((a, b) => Number(a.dataset.ord || 0) - Number(b.dataset.ord || 0));
+        byGrid[id].forEach(c => grids[id].appendChild(c));
+    });
+    container.querySelectorAll('.coord-cat').forEach(el => el.remove());
+    const nearby = container.querySelector('#coordNearbySection');
+    if (nearby) nearby.remove();
+}
+function cardsForSectionProgress(sec) {
+    const cards = [...sec.querySelectorAll('.game-item-card')];
+    if (!sec || sec.id === 'coordNearbySection') return cards;
+    const homeIds = new Set([...sec.querySelectorAll('.trophy-grid[data-grid-id]')].map(g => g.dataset.gridId));
+    if (!homeIds.size) return cards;
+    document.querySelectorAll('#coordNearbySection .game-item-card[data-home-grid]').forEach(c => {
+        if (homeIds.has(c.dataset.homeGrid) && !cards.includes(c)) cards.push(c);
+    });
+    return cards;
+}
+function nearbyCategoryLabel(card) {
+    const g = String((card && card.getAttribute('data-group')) || '').split('__').pop();
+    const data = (window.appState && appState.gameData) || {};
+    let label = collectibleGroupLabel(g, data);
+    if (/files$/i.test(label)) label = label.replace(/files$/i, 'File');
+    else if (/cases$/i.test(label)) label = label.replace(/cases$/i, 'Case');
+    else if (/points$/i.test(label)) label = label.replace(/points$/i, 'Point');
+    else if (/locations$/i.test(label)) label = label.replace(/locations$/i, 'Location');
+    return { group: g, label };
+}
+function nearbyCategoryChipHtml(card) {
+    const { group, label } = nearbyCategoryLabel(card);
+    const file = typeof wmMapIconFile === 'function' ? wmMapIconFile(group, label) : '';
+    const icon = file ? `<img src="${WM_MAP_ICON_DIR}${file}" alt="">` : '';
+    return `<span class="coord-cat">${icon}${escapeHtml(label)}</span>`;
+}
+function nearbyDistanceLabel(CS, km, pair, query) {
+    const dir = CS.compass8 && CS.bearingDeg ? CS.compass8(CS.bearingDeg(query, pair)) : '';
+    return CS.formatNearby ? CS.formatNearby(km, dir) : `${CS.formatKm(km)}${dir ? ' ' + dir : ''}`;
+}
+function ensureNearbySection(container) {
+    let sec = container.querySelector('#coordNearbySection');
+    if (sec) return sec;
+    sec = document.createElement('section');
+    sec.className = 'category-section';
+    sec.id = 'coordNearbySection';
+    sec.innerHTML = `<div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
+            <h2>📍 Nearby · closest first</h2>
+            <span class="sec-progress"></span>
+            <span>▾</span>
+        </div>
+        <div class="section-content"><div class="trophy-grid"></div></div>`;
+    const map = container.querySelector('#worldMapSection');
+    if (map && map.nextSibling) container.insertBefore(sec, map.nextSibling);
+    else if (map) container.appendChild(sec);
+    else container.appendChild(sec);
+    return sec;
 }
 function clearCoordBadges(container) {
     container.querySelectorAll('.coord-near').forEach(el => { el.hidden = true; el.textContent = ''; });
@@ -3398,25 +3467,28 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
         const pair = cardCoordPair(c);
         if (!pair) { c.classList.add('search-hidden'); return; }
         const km = CS.haversineKm(query, pair);
-        if (km <= CS.RADIUS_KM) scored.push({ c, km });
+        if (km <= CS.RADIUS_KM) scored.push({ c, km, pair });
         else c.classList.add('search-hidden');
     });
     scored.sort((a, b) => a.km - b.km);
     scored.forEach((row, i) => {
         row.c.classList.remove('search-hidden');
         const badge = row.c.querySelector('.coord-near');
-        if (badge) { badge.hidden = false; badge.textContent = `#${i + 1} · ${CS.formatKm(row.km)}`; }
+        const dist = nearbyDistanceLabel(CS, row.km, row.pair, query);
+        if (badge) { badge.hidden = false; badge.textContent = `#${i + 1} · ${dist}`; }
+        const rank = row.c.querySelector('.trophy-rank');
+        if (rank && !row.c.querySelector('.coord-cat')) rank.insertAdjacentHTML('afterend', nearbyCategoryChipHtml(row.c));
     });
-    // Nearest-first inside each grid so the closest card in a folder is on top.
-    container.querySelectorAll('.trophy-grid').forEach(grid => {
-        const vis = [...grid.children].filter(c => c.classList && c.classList.contains('game-item-card') && !c.classList.contains('search-hidden'));
-        vis.sort((a, b) => {
-            const ia = scored.findIndex(r => r.c === a), ib = scored.findIndex(r => r.c === b);
-            return ia - ib;
-        });
-        vis.forEach(c => grid.appendChild(c));
-    });
+    if (scored.length) {
+        const nearby = ensureNearbySection(container);
+        const grid = nearby.querySelector('.trophy-grid');
+        scored.forEach(row => grid.appendChild(row.c));
+        nearby.classList.remove('search-hidden', 'section-collapsed');
+        const prog = nearby.querySelector('.sec-progress');
+        if (prog) prog.textContent = String(scored.length);
+    }
     sections.slice().reverse().forEach(s => {
+        if (s.id === 'coordNearbySection') return;
         if (s.dataset.prevCollapsed === undefined) s.dataset.prevCollapsed = s.classList.contains('section-collapsed') ? '1' : '0';
         const has = !!s.querySelector('.game-item-card:not(.search-hidden)');
         s.classList.toggle('search-hidden', !has);
@@ -3424,9 +3496,10 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
     });
     const closest = scored[0];
     const closestCode = closest && (closest.c.querySelector('.item-code') || {}).textContent;
+    const closestDist = closest ? nearbyDistanceLabel(CS, closest.km, closest.pair, query) : '';
     if (countEl) {
         countEl.innerText = scored.length
-            ? `${scored.length} nearby · closest ${closestCode || 'match'} (${CS.formatKm(closest.km)})`
+            ? `${scored.length} nearby · closest ${closestCode || 'match'} (${closestDist})`
             : 'No nearby items';
     }
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !scored.length; });
@@ -3440,11 +3513,10 @@ function runUniversalSearch(raw) {
     if (!container) return;
 
     const q = String(raw || '').trim().toLowerCase();
-    const cards = container.querySelectorAll('.game-item-card');
-    const sections = Array.from(container.querySelectorAll('.category-section')).filter(s => s.id !== 'worldMapSection');
-
     restoreCardOrder(container);
     clearCoordBadges(container);
+    const cards = container.querySelectorAll('.game-item-card');
+    const sections = Array.from(container.querySelectorAll('.category-section')).filter(s => s.id !== 'worldMapSection');
 
     if (!q) {
         cards.forEach(c => c.classList.remove('search-hidden'));

@@ -174,11 +174,42 @@ assert.ok(threeDec.some((r) => r.item.id === 'ac_monte_puncu_02'), '3-decimal co
 assert.ok(!items.some((it) => String(it.id).startsWith('part_scope_')), 'Gunsmith scope duplicates are gone');
 assert.ok(!wild.collectibles.gunsmith_scopes, 'Gunsmith Scopes category removed');
 
+// Compass: southern/western hemisphere bearings stay geographically correct.
+const bolivia = { lat: -15.7318, long: -64.6113 };
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6113 })), 'N');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7360, long: -64.6113 })), 'S');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7318, long: -64.6071 })), 'E');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7318, long: -64.6160 })), 'W');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6071 })), 'NE');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7360, long: -64.6071 })), 'SE');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7360, long: -64.6160 })), 'SW');
+assert.strictEqual(CS.compass8(CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6160 })), 'NW');
+assert.ok(CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6113 }) < 1 || CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6113 }) > 359);
+assert.ok(Math.abs(CS.bearingDeg(bolivia, { lat: -15.7318, long: -64.6071 }) - 90) < 1);
+
+const shot = CS.rankNearby(CS.parseSearchQuery('-15.7318, -64.6113', bounds), items);
+assert.strictEqual(shot.length, 4, 'screenshot query finds 4 nearby collectibles');
+assert.deepStrictEqual(shot.map((r) => r.item.code), ['KF-SMT-10', 'SP-SMT-02', 'KF-SMT-05', 'MI-SMT-03']);
+assert.ok(shot[0].km < shot[1].km && shot[1].km < shot[2].km && shot[2].km < shot[3].km, 'nearby list is closest-first');
+assert.strictEqual(CS.formatKm(shot[0].km), '687 m');
+assert.strictEqual(shot[0].dir, 'NW');
+assert.strictEqual(shot[1].dir, 'NW');
+assert.strictEqual(shot[2].dir, 'S');
+assert.strictEqual(shot[3].dir, 'N');
+assert.strictEqual(CS.formatNearby(shot[0].km, shot[0].dir), '687 m NW');
+assert.strictEqual(shot[0].item.id, 'ksf_san_mateo_10');
+assert.strictEqual(shot[1].item.id, 'sp_san_mateo_02');
+assert.strictEqual(shot[3].item.id, 'mi_san_mateo_03');
+
 const uni = fs.readFileSync(path.join(__dirname, '..', 'games', 'Universal.js'), 'utf8');
 const allHtml = fs.readFileSync(path.join(__dirname, '..', 'games', 'all.html'), 'utf8');
 assert.ok(uni.includes('formatWildlandsSearchInput'), 'Wildlands search formats digit coords');
 assert.ok(uni.includes('id="universalSearchInput"'), 'tracker still has the main search box');
-assert.ok(allHtml.includes('Universal.js?v=20261227g'), 'cache-bust Universal.js after Major Intel map icon');
-assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after coord format');
+assert.ok(uni.includes('coordNearbySection'), 'coord search lists nearby cards closest-first in one section');
+assert.ok(uni.includes('nearbyDistanceLabel'), 'nearby badges include compass direction');
+assert.ok(uni.includes('nearbyCategoryChipHtml'), 'nearby cards keep a category label');
+assert.ok(uni.includes('#${i + 1} · ${dist}'), 'nearby badges keep rank, distance, and direction');
+assert.ok(allHtml.includes('Universal.js?v=20261227h'), 'cache-bust Universal.js after nearby coord order');
+assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'cache-bust coord-search.js after compass direction');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);

@@ -48,7 +48,7 @@ for (const layer of layers) {
     assert.ok(icons[layer.group], `layer ${layer.group} has a mapped icon`);
 }
 
-assert.ok(allHtml.includes('Universal.js?v=20261227g'), 'cache-bust Universal.js after Major Intel map icon');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v13'"), 'bump service worker cache after Major Intel map icon');
+assert.ok(allHtml.includes('Universal.js?v=20261227h'), 'cache-bust Universal.js after nearby coord order');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v14'"), 'bump service worker cache after nearby coord order');
 
 console.log('wildlands map icons ok');
