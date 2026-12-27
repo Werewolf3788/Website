@@ -9,5 +9,8 @@ window.WWNowPlaying.read(db, { code: "abc", psn: "X", xbox: "Y", steam: "https:/
     assert.deepStrictEqual(r.map((p) => p.src + ":" + p.title), ["mobile:Frog", "psn:Hunt", "xbox:Halo", "steam:Portal"]);
     const spaced = await window.WWNowPlaying.read(db, { steam: "Phoenix Darkfire" });
     assert.deepStrictEqual(spaced.map((p) => p.src + ":" + p.title), ["steam:Portal"]);
+    const db2 = { ref: (p) => ({ once: async () => ({ val: () => p.includes("steam_users") ? { currentGame: "Wildlands", state: "offline" } : null }) }) };
+    const offline = await window.WWNowPlaying.read(db2, { steam: "76561198000000000" });
+    assert.deepStrictEqual(offline.map((p) => p.src + ":" + p.title), ["steam:Wildlands"]);
     console.log("now-playing ok");
 });

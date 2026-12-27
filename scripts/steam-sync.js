@@ -32,6 +32,7 @@
 
 const KEVIN_RTDB_URL = "https://entertainment-71888-default-rtdb.firebaseio.com";
 const friendGames = require("./friend-games.js");   // also saves every player's games to Firestore under their friend code
+const steamArtLib = require("./steam-art.js");
 const API = "https://api.steampowered.com";
 let SITE_KEY = (process.env.STEAM_API_KEY || "").trim().toUpperCase();
 const KEY_RX = /^[0-9A-F]{32}$/;
@@ -252,6 +253,8 @@ async function saveToFriendCodes(id, accounts, users, p, library, ach, achTotals
     const rows = Object.entries(library).map(([appid, v]) => ({ appid, ...v }))
         .sort((x, y) => (recentIds.has(y.appid) - recentIds.has(x.appid)) || ((y.l || 0) - (x.l || 0)) || ((y.t || 0) - (x.t || 0)));
     const games = [];
+    const artCache = {};
+    const recentUnlocks = [];
     for (const r of rows) {
         const a = ach[r.appid] || {};
         let list;   // left out when this game has no achievement data; then the saved list stays
@@ -262,20 +265,27 @@ async function saveToFriendCodes(id, accounts, users, p, library, ach, achTotals
             const ids = [...new Set([...Object.keys(names), ...got.keys()])];
             list = ids.map((api) => { const d = names[api] || {}, e = got.has(api);
                 return { id: api, n: d.n || api, d: d.d || "", i: icon(e ? d.i : (d.g || d.i)), e, t: e && got.get(api) ? got.get(api) * 1000 : null, h: !!d.h }; });
+            list.filter((t) => t.e && t.t).forEach((t) => recentUnlocks.push({ n: t.n, i: t.i, g: r.n, r: "", t: t.t, d: t.d || "", rare: null }));
         }
+        let art = (await dbGet(`platforms/steam_games/${r.appid}/art`).catch(() => null)) || "";
+        if (!art) { art = await steamArtLib.steamArt(r.appid, artCache); if (art) await dbSet(`platforms/steam_games/${r.appid}/art`, art).catch(() => {}); }
         games.push({
             title: r.n, hours: (r.t || 0) / 60, lastPlayed: r.l ? r.l * 1000 : null,
             earned: a.total ? a.got : null, total: a.total || null, progress: a.total ? (a.got / a.total) * 100 : null,
-            art: `https://cdn.cloudflare.steamstatic.com/steam/apps/${r.appid}/library_600x900.jpg`,
+            art,
             playing: !!p.gameid && String(p.gameid) === String(r.appid), list, extra: { appid: r.appid }
         });
     }
-    if (p.gameid && !library[p.gameid]) games.unshift({ title: p.gameextrainfo || `App ${p.gameid}`, playing: true, extra: { appid: String(p.gameid) },
-        art: `https://cdn.cloudflare.steamstatic.com/steam/apps/${p.gameid}/library_600x900.jpg` });
+    if (p.gameid && !library[p.gameid]) {
+        let art = (await dbGet(`platforms/steam_games/${p.gameid}/art`).catch(() => null)) || await steamArtLib.steamArt(p.gameid, artCache);
+        games.unshift({ title: p.gameextrainfo || `App ${p.gameid}`, playing: true, extra: { appid: String(p.gameid) }, art });
+    }
+    recentUnlocks.sort((a, b) => (b.t || 0) - (a.t || 0));
     const profile = {
         name: p.personaname || null, avatar: p.avatarfull || p.avatarmedium || null, id,
         online: !!p.personastate, state: STATES[p.personastate] || "offline", currentGame: p.gameextrainfo || null,
-        stats: { games: owned?.response?.game_count || rows.length, achievements: achTotals.got, perfect: achTotals.perfect }
+        stats: { games: owned?.response?.game_count || rows.length, achievements: achTotals.got, perfect: achTotals.perfect },
+        recent: recentUnlocks.slice(0, 12)
     };
     for (const code of codes) {
         const r = await friendGames.savePlatform(code, "steam", profile, games);
