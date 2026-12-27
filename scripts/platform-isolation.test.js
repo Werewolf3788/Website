@@ -37,10 +37,10 @@ assert.ok(src.includes('async function readFriendSave(keys, platform, gameName)'
     'friend saves must be read for one platform at a time');
 assert.ok(!/readFriendSave\([^)]*\[(?:'ps'|\"ps\")/.test(src),
     'squad reads must not pass every platform at once');
-assert.ok(src.includes("if (save && psnTag && ACTIVE_COMM_ID && friendPlat === 'ps')"),
-    'PlayStation trophies must not mark a friend who has no PlayStation save');
-assert.ok(src.includes("if (save && appid && friendPlat === 'steam'"),
-    'Steam achievements must not mark a friend who has no Steam save');
+assert.ok(src.includes("const steamView = viewPlat === 'steam' || viewPlat === 'pc'"),
+    'friend Steam achievements must follow the platform on screen, not the friend save platform');
+assert.ok(src.includes("viewPlat === 'ps' || (!viewPlat && friendPlat === 'ps')"),
+    'friend PSN trophies must follow the PlayStation view');
 assert.ok(src.includes('!f.hidden && f.hasSave'),
     'card badges must only show friends with a save on the platform on screen');
 assert.ok(src.includes('profile.avatar_url, profile.photoURL, profile.photo_url, profile.avatar, fObj.avatar_url'),
