@@ -335,7 +335,7 @@
         var uk = null, prof = {};
         try { uk = await ownerKeyOfCode((await db.ref('accounts/friend_codes/' + code).once('value')).val(), code); if (uk) prof = (await db.ref('users/' + uk).once('value')).val() || {}; } catch (e) { console.warn('friend profile', e); }
         if ((prof.tracking_scope || 'friends') === 'private') { out.push({ code: code, name: item.name, avatar: item.avatar, plays: [], note: 'private' }); return; }
-        if (uk) { item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || fo.avatar_url || ''; }
+        if (uk) { item.name = prof.username || prof.display_name || fo.username || code; item.avatar = prof.avatar_url || prof.photoURL || fo.avatar_url || ''; }
         var plays = await window.WWNowPlaying.read(db, { code: code, psn: prof.psn_username || fo.psn_username, xbox: prof.xbox_gamertag || fo.xbox_gamertag, steam: prof.steam_id, nowPlaying: prof.now_playing });
         item.plays = plays.map(function (p) {
           if (p.src !== 'mobile') return { kind: 'console', platform: p.platform, title: p.title, status: p.status };

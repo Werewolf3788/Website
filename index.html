@@ -2415,7 +2415,11 @@ function buildCinemaFromCsv(text) {
           plays = await window.WWNowPlaying.read(W.db, { code: c.code, psn: u.psn_username, xbox: u.xbox_gamertag, steam: u.steam_id, nowPlaying: u.now_playing });
           pav = plays.avatars;
         }
-        var name = u.username || u.display_name || c.name || c.code, av = secure(u.avatar_url || u.photoURL || u.photo_url || u.avatar || (u.profile && u.profile.avatar) || pav.filter(Boolean)[0]);
+        var pubAv = '';
+        if (!(u.avatar_url || u.photoURL || u.photo_url || u.avatar)) {
+          try { var pub = (await W.db.ref('accounts/public_profiles/' + c.code).once('value')).val() || {}; pubAv = pub.avatar || ''; } catch (e) {}
+        }
+        var name = u.username || u.display_name || c.name || c.code, av = secure((W.pickAvatar && W.pickAvatar(u.avatar_url, u.photoURL, u.photo_url, u.avatar, (u.profile && u.profile.avatar), pubAv, pav.filter(Boolean)[0])) || u.avatar_url || u.photoURL || u.photo_url || u.avatar || (u.profile && u.profile.avatar) || pubAv || pav.filter(Boolean)[0]);
         var playing = plays.map(function (p) { return p.icon + ' ' + esc(p.title) + ' <span style="opacity:.7">on ' + esc(p.platform) + (p.status ? ' \u00b7 ' + esc(p.status) : '') + '</span>'; }).join('<br>');
         var idle = hidden ? 'Keeps status private' : 'Not playing right now';
         return '<a href="profile.html#' + encodeURIComponent(c.code) + '" class="custom-card p-5" data-ww-friend-code="' + esc(c.code) + '" data-ww-friend-name="' + esc(name) + '" data-ww-friend-avatar="' + esc(av) + '" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;cursor:pointer">' +
