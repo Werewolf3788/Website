@@ -31,17 +31,17 @@ assert.ok(uni.includes('wmAssetUrl(') && uni.includes('wmSiteRoot()'), 'tile URL
 assert.ok(uni.includes('Math.ceil(Math.log2(px / WM_TILE_PX))'), 'zoom level follows rendered map size');
 assert.ok(uni.includes('const WM_MAX_ZOOM = 16'), 'map can zoom in far enough for 7680 detail');
 assert.ok(uni.includes('wmUpdateTiles()'), 'tiles refresh on zoom/pan/resize');
-assert.ok(all.includes('Universal.js?v=20261227h'), 'tracker cache-busts Universal.js');
-assert.ok(read('sw.js').includes("ww-shell-v16"), 'service worker cache version bumped');
+assert.ok(all.includes('Universal.js?v=20261227i'), 'tracker cache-busts Universal.js');
+assert.ok(read('sw.js').includes("ww-shell-v17"), 'service worker cache version bumped');
 
 function siteRoot(scriptSrc) { return new URL('../', scriptSrc).href; }
 function assetUrl(scriptSrc, p) { return new URL(String(p).replace(/^\/+/, ''), siteRoot(scriptSrc)).href; }
 assert.strictEqual(
-    assetUrl('https://werewolf3788.github.io/Website/games/Universal.js?v=20261227h', 'Images/wildlands/map-tiles/4/15/15.webp'),
+    assetUrl('https://werewolf3788.github.io/Website/games/Universal.js?v=20261227i', 'Images/wildlands/map-tiles/4/15/15.webp'),
     'https://werewolf3788.github.io/Website/Images/wildlands/map-tiles/4/15/15.webp'
 );
 assert.strictEqual(
-    assetUrl('https://entertainment-71888.web.app/games/Universal.js?v=20261227h', '/Images/wildlands/bolivia_world.jpg'),
+    assetUrl('https://entertainment-71888.web.app/games/Universal.js?v=20261227i', '/Images/wildlands/bolivia_world.jpg'),
     'https://entertainment-71888.web.app/Images/wildlands/bolivia_world.jpg'
 );
 

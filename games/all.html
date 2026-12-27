@@ -612,8 +612,10 @@
         .category-header { 
             padding: 1rem 1.25rem; 
             display: flex; 
-            justify-content: space-between; 
+            justify-content: flex-start; 
             align-items: center; 
+            gap: 8px;
+            flex-wrap: nowrap;
             cursor: pointer; 
             user-select: none; 
             background: rgba(255,255,255,0.02); 
@@ -621,7 +623,24 @@
         }
 
         .category-header:hover { background: rgba(255,255,255,0.04); }
-        .category-header h2 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #fff; }
+        .category-header h2 { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: #fff; flex: 1 1 auto; min-width: 0; margin-right: auto; }
+        .sec-progress {
+            flex: 0 0 auto;
+            font-size: 0.82rem;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em;
+            line-height: 1.35;
+            white-space: nowrap;
+            color: #f8fafc;
+            background: #0f172a;
+            border: 1px solid #64748b;
+            border-radius: 999px;
+            padding: 2px 8px;
+        }
+        .sec-progress:empty, .sec-progress[hidden] { display: none !important; }
+        .sec-progress.is-complete { color: #bbf7d0; background: rgba(22,163,74,0.28); border-color: rgba(74,222,128,0.7); }
+        .sec-caret { flex: 0 0 auto; color: #e2e8f0; font-size: 0.95rem; line-height: 1; }
         .section-collapsed .section-content { display: none; }
         .section-content { padding: 1.25rem; border-top: 1px solid var(--border-subtle); }
 
@@ -743,6 +762,9 @@
             .collectible-filter-bar { top: calc(var(--ww-bar-h, 64px) + 8px); }
             .trophy-grid { grid-template-columns: 1fr; }
             html, body { overflow-x: hidden; }
+            .category-header { padding: 0.85rem 0.9rem; gap: 6px; }
+            .category-header h2 { font-size: 0.98rem; }
+            .sec-progress { font-size: 0.78rem; padding: 2px 7px; }
             .mobile-toggle { display: block; }
             .dynamic-nav { 
                 display: none; 
@@ -943,7 +965,7 @@
     <script src="./coord-search.js?v=20261227a"></script>
     <script src="../assets/now-playing.js?v=20261224a"></script>
     <script src="./content-tier.js?v=20261227a"></script>
-    <script src="./Universal.js?v=20261227h"></script>
+    <script src="./Universal.js?v=20261227i"></script>
     <script src="./cotw-kills.js?v=20261227a"></script>
 </body>
 </html>

@@ -1338,21 +1338,7 @@ window.appState.applyStateToUI = function() {
         }
     });
 
-    document.querySelectorAll('.category-section').forEach(sec => {
-        if (sec.id === 'coordNearbySection' || sec.id === 'worldMapSection') return;
-        const badge = sec.querySelector(':scope > .category-header .sec-progress');
-        if (!badge) return;
-        const cards = sectionProgressCards(sec);
-        const total = cards.length;
-        const onlyRibbons = total && [...cards].every(c => c.getAttribute('data-type') === 'ribbon');
-        if (onlyRibbons) {
-            const earned = [...cards].reduce((n, c) => n + (this.ribbons[c.getAttribute('data-id')]?.count || 0), 0);
-            badge.innerText = `${earned} earned`;
-            return;
-        }
-        const done = cards.filter(c => c.classList.contains('completed')).length;
-        badge.innerText = total ? `${done}/${total}` : '';
-    });
+    refreshSectionProgress(this);
     document.querySelectorAll('.tagged-tally').forEach(wrap => {
         const mKey = wrap.getAttribute('data-mission');
         const n = (this.taggedTally && this.taggedTally[mKey]) || 0;
@@ -2470,7 +2456,14 @@ function ensureUniversalStyles() {
         .category-section .category-section { margin-top: 10px; margin-left: 4px; }
         .category-section .category-section > .category-header { opacity: 0.95; }
         .category-section .category-section .category-header h2 { font-size: 0.95rem; }
-        .sec-progress { font-size: 0.75rem; font-weight: 800; color: #94a3b8; margin-left: auto; margin-right: 10px; }
+        .category-header { display: flex; justify-content: flex-start; align-items: center; gap: 8px; flex-wrap: nowrap; }
+        .category-header h2 { flex: 1 1 auto; min-width: 0; margin-right: auto; }
+        .sec-progress { flex: 0 0 auto; font-size: 0.82rem; font-weight: 800; font-variant-numeric: tabular-nums;
+            letter-spacing: 0.02em; line-height: 1.35; white-space: nowrap; color: #f8fafc;
+            background: #0f172a; border: 1px solid #64748b; border-radius: 999px; padding: 2px 8px; }
+        .sec-progress:empty, .sec-progress[hidden] { display: none !important; }
+        .sec-progress.is-complete { color: #bbf7d0; background: rgba(22,163,74,0.28); border-color: rgba(74,222,128,0.7); }
+        .sec-caret { flex: 0 0 auto; color: #e2e8f0; font-size: 0.95rem; line-height: 1; }
         .uni-search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
             position: sticky; top: var(--ww-bar-h, 60px); z-index: 500; background: var(--bg-surface, #131d31);
             padding: 10px; border-radius: 12px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6); }
@@ -2839,14 +2832,17 @@ function collectibleSectionTier(groupKey, group) {
     return api ? api.collectibleSectionTier(groupKey, group) : '';
 }
 
+function sectionHeaderToolsHtml() {
+    return '<span class="sec-progress" aria-live="polite"></span><span class="sec-caret" aria-hidden="true">▾</span>';
+}
+
 function buildFolder(titleHtml, innerHtml, tier) {
     const t = tier && tier !== 'main' ? tier : '';
     return `
     <section class="category-section section-collapsed${t ? ` tier-${t}` : ''}">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
             <h2>${titleHtml}${contentTierPillHtml(t)}</h2>
-            <span class="sec-progress"></span>
-            <span>▾</span>
+            ${sectionHeaderToolsHtml()}
         </div>
         <div class="section-content">${innerHtml}</div>
     </section>`;
@@ -3010,7 +3006,7 @@ function worldMapHtml(data) {
         });
     });
     return `<div class="category-section" id="worldMapSection">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🗺️ Interactive Map</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🗺️ Interactive Map</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <div class="wm-bar">
                 ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}">${wmLayerMarkHtml(l)}${escapeHtml(l.label)}</button>`).join('')}
@@ -3680,6 +3676,52 @@ function sectionProgressCards(sec) {
     });
     return cards;
 }
+function ensureSectionProgressBadge(header) {
+    if (!header) return null;
+    let badge = header.querySelector(':scope > .sec-progress');
+    if (badge) return badge;
+    badge = document.createElement('span');
+    badge.className = 'sec-progress';
+    badge.setAttribute('aria-live', 'polite');
+    const caret = [...header.children].reverse().find(el => el.classList.contains('sec-caret') || (el.tagName === 'SPAN' && /[▾▸]/.test(el.textContent || '')));
+    if (caret) {
+        if (!caret.classList.contains('sec-caret')) caret.classList.add('sec-caret');
+        header.insertBefore(badge, caret);
+    } else header.appendChild(badge);
+    return badge;
+}
+function refreshSectionProgress(state) {
+    const st = state || window.appState;
+    document.querySelectorAll('.category-section').forEach(sec => {
+        if (sec.id === 'coordNearbySection' || sec.id === 'worldMapSection') return;
+        const header = sec.querySelector(':scope > .category-header');
+        const badge = ensureSectionProgressBadge(header);
+        if (!badge) return;
+        const cards = sectionProgressCards(sec);
+        const total = cards.length;
+        const onlyRibbons = total && [...cards].every(c => c.getAttribute('data-type') === 'ribbon');
+        if (onlyRibbons) {
+            const earned = [...cards].reduce((n, c) => n + ((st && st.ribbons[c.getAttribute('data-id')]?.count) || 0), 0);
+            badge.hidden = false;
+            badge.classList.remove('is-complete');
+            badge.innerText = `${earned} earned`;
+            badge.title = `${earned} ribbons earned`;
+            return;
+        }
+        const done = cards.filter(c => c.classList.contains('completed')).length;
+        if (!total) {
+            badge.hidden = true;
+            badge.classList.remove('is-complete');
+            badge.innerText = '';
+            badge.removeAttribute('title');
+            return;
+        }
+        badge.hidden = false;
+        badge.innerText = `${done}/${total}`;
+        badge.title = `${done} of ${total} found`;
+        badge.classList.toggle('is-complete', done === total);
+    });
+}
 function rememberCardOrder(container) {
     container.querySelectorAll('.trophy-grid').forEach(grid => {
         [...grid.children].forEach((c, i) => { if (c.dataset.ord == null) c.dataset.ord = String(i); });
@@ -3732,7 +3774,7 @@ function ensureCoordNearbySection(container) {
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
             <h2>📍 Nearby</h2>
             <span class="sec-progress" id="coordNearbyCount"></span>
-            <span>▾</span>
+            <span class="sec-caret" aria-hidden="true">▾</span>
         </div>
         <div class="section-content"><div class="trophy-grid" id="coordNearbyGrid"></div></div>`;
     const map = document.getElementById('worldMapSection');
@@ -4689,7 +4731,7 @@ function playBetterHtml(data) {
     const pb = data && data.play_better; const tips = pb ? toArr(pb.tips) : [];
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🧭 ${escapeHtml((pb && pb.title) || 'What to unlock next')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🧭 ${escapeHtml((pb && pb.title) || 'What to unlock next')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <div id="wlNext">${nextUnlocksHtml()}</div>
             ${tips.length ? `<div style="font-weight:700;color:#e2e8f0;margin:12px 0 4px">Tips</div><ul style="margin:0;padding-left:18px;color:#cbd5e1;font-size:0.82rem;line-height:1.5">${tips.map(t => `<li>${escapeHtml(t)}</li>`).join('')}</ul>` : ''}
@@ -4708,7 +4750,7 @@ function controlsHtml(data) {
     const sec = (s) => `<div style="break-inside:avoid;margin-bottom:12px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><table style="width:100%;border-collapse:collapse;font-size:0.88rem">${toArr(s.rows).map(r => `<tr style="border-top:1px solid #334155"><td style="padding:4px 8px 4px 0;color:#93c5fd;white-space:nowrap;vertical-align:top;font-weight:600">${escapeHtml(r.button || '')}</td><td style="padding:4px 0;color:#cbd5e1">${escapeHtml(r.action || '')}</td></tr>`).join('')}</table></div>`;
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎮 ${escapeHtml(c.title || 'Controls')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎮 ${escapeHtml(c.title || 'Controls')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             ${c.note ? `<p style="color:#94a3b8;font-size:0.82rem;margin:0 0 10px">${escapeHtml(c.note)}</p>` : ''}
             ${layouts.length > 1 ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">${layouts.map(tabBtn).join('')}</div>` : ''}
@@ -4734,7 +4776,7 @@ function guidesHtml(data) {
     const t = tier && tier !== 'main' ? tier : '';
     return `
     <section class="category-section section-collapsed${t ? ` tier-${t}` : ''}" id="guide-${escapeHtml(g.id || '')}">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}${contentTierPillHtml(t)}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>📘 ${escapeHtml(g.title)}${contentTierPillHtml(t)}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             ${g.summary ? `<p style="color:#cbd5e1;font-size:0.9rem;margin:0 0 10px">${escapeHtml(g.summary)}</p>` : ''}
             <div style="columns:2 320px;column-gap:24px">${toArr(g.sections).map(sec).join('')}</div>
@@ -4782,7 +4824,7 @@ function profilePanelHtml(data) {
     }
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🪪 ${escapeHtml(pp.title || 'My profile')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🪪 ${escapeHtml(pp.title || 'My profile')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(pp.note || '')}</p>
             <div class="res-grid" style="margin-bottom:8px">
@@ -4800,7 +4842,7 @@ function resourcePanelHtml(data) {
     if (!list.length) return '';
     return `
     <section class="category-section">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎒 ${escapeHtml(data.resources_title || 'Resources I have')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎒 ${escapeHtml(data.resources_title || 'Resources I have')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(data.resources_note || 'Type in what your game shows. It saves automatically.')}</p>
             ${data.resources_cost_note ? `<p style="color:#94a3b8; font-size:0.72rem; margin:-4px 0 10px;">${escapeHtml(data.resources_cost_note)}</p>` : ''}
@@ -4827,7 +4869,7 @@ function walletPanelHtml(data) {
     const two = (formHtml, cardsHtml) => `<div class="hunt-2col"><div class="hunt-form-col">${formHtml}</div><div class="hunt-cards-col">${cardsHtml}</div></div>`;
     return `
     <section class="category-section section-collapsed">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>💰 Hunter Wallet & Clock</h2><span class="sec-progress"></span><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>💰 Hunter Wallet & Clock</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <div class="mission-detail">
                 <div><h4>Credits</h4><input id="walletCredits" type="number" min="0" ${inp} onchange="appState.setWallet('credits', this.value)"></div>
@@ -5140,8 +5182,8 @@ function renderUniversalCompanion(data) {
             pinnedHtml += `
             <section class="category-section section-collapsed${pinnedTier ? ` tier-${pinnedTier}` : ''}" data-pinned="true">
                 <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>📌 ${escapeHtml(humanize(cKey))} (${items.length})${contentTierPillHtml(pinnedTier)}</h2>
-                    <span>▾</span>
+                    <h2>📌 ${escapeHtml(humanize(cKey))}${contentTierPillHtml(pinnedTier)}</h2>
+                    ${sectionHeaderToolsHtml()}
                 </div>
                 <div class="section-content">
                     ${walletBox}${buildGuides}${priorityOrder}
@@ -5185,8 +5227,8 @@ function renderUniversalCompanion(data) {
         html += `
         <section class="category-section section-collapsed">
             <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                <h2>📖 Story Operations & Quests (${rawMissions.length})</h2>
-                <span>▾</span>
+                <h2>📖 Story Operations & Quests</h2>
+                ${sectionHeaderToolsHtml()}
             </div>
             <div class="section-content">
                 <div class="trophy-grid">
@@ -5215,8 +5257,8 @@ function renderUniversalCompanion(data) {
         html += `
         <section class="category-section section-collapsed">
             <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                <h2>🏆 Trophies & Achievements (${trophyEntries.length})</h2>
-                <span>▾</span>
+                <h2>🏆 Trophies & Achievements</h2>
+                ${sectionHeaderToolsHtml()}
             </div>
             <div class="section-content">
                 <div class="trophy-grid">
@@ -5239,8 +5281,8 @@ function renderUniversalCompanion(data) {
             html += `
             <section class="category-section section-collapsed${sectionTier ? ` tier-${sectionTier}` : ''}">
                 <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
-                    <h2>🗂️ ${escapeHtml(humanize(cKey))} (${items.length})${contentTierPillHtml(sectionTier)}</h2>
-                    <span>▾</span>
+                    <h2>🗂️ ${escapeHtml(humanize(cKey))}${contentTierPillHtml(sectionTier)}</h2>
+                    ${sectionHeaderToolsHtml()}
                 </div>
                 <div class="section-content">
                     <div class="trophy-grid">
@@ -5484,6 +5526,7 @@ function applyCollectibleFilters() {
     const hideDone = !!(document.getElementById('hideCompletedBtn') && document.getElementById('hideCompletedBtn').classList.contains('is-on'));
     if (!region && !cat && !hideDone) {
         document.querySelectorAll('#section-container .game-item-card.filter-hidden').forEach(c => c.classList.remove('filter-hidden'));
+        refreshSectionProgress();
         return;
     }
     document.querySelectorAll('#section-container .game-item-card').forEach(card => {
@@ -5503,6 +5546,7 @@ function applyCollectibleFilters() {
         const visible = [...cards].some(c => !c.classList.contains('filter-hidden') && !c.classList.contains('search-hidden'));
         if (!visible && (region || cat || hideDone)) s.classList.add('section-collapsed');
     });
+    refreshSectionProgress();
 }
 
 function jumpToCollectibleCategory(cat) {
@@ -5790,7 +5834,7 @@ function gunUpgradeFinderHtml(data) {
     if (!finder || !data.collectibles || !data.collectibles.accessory_cases) return '';
     return `
     <section class="category-section section-collapsed" id="gunUpgradeFinderSection">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🔫 ${escapeHtml(finder.title || 'Gun Upgrade Finder')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🔫 ${escapeHtml(finder.title || 'Gun Upgrade Finder')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <p class="guide-tool-note">${escapeHtml(finder.note || 'Pick a gun to see compatible Accessory Cases.')}</p>
             <div class="my-loadout-tabs" id="gunFinderLoadoutTabs">
@@ -5946,7 +5990,7 @@ function recommendedLoadoutsHtml(data) {
     if (!builds.length) return '';
     return `
     <section class="category-section section-collapsed" id="recommendedLoadoutsSection">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎯 ${escapeHtml(lo.title || 'Recommended Loadouts')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎯 ${escapeHtml(lo.title || 'Recommended Loadouts')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <p class="guide-tool-note">${escapeHtml(lo.note || '')}</p>
             <div id="recommendedLoadoutsBody">${builds.map(loadoutBuildHtml).join('')}</div>
@@ -5998,7 +6042,7 @@ function pcSettingsHtml(data) {
     const list = (items) => `<ul class="pc-settings-list">${toArr(items).map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>`;
     return `
     <section class="category-section section-collapsed" id="pcSettingsSection">
-        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🖥️ ${escapeHtml(pc.title || 'PC Settings & Specs')}</h2><span>▾</span></div>
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🖥️ ${escapeHtml(pc.title || 'PC Settings & Specs')}</h2>${sectionHeaderToolsHtml()}</div>
         <div class="section-content">
             <p class="guide-tool-note">${escapeHtml(pc.note || '')}</p>
             <div class="gun-slot">Smooth FPS setup</div>

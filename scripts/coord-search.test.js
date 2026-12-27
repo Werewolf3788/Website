@@ -214,8 +214,8 @@ assert.ok(uni.includes('formatNearby'), 'distance badges include compass directi
 assert.ok(uni.includes('#coordNearbyGrid { grid-template-columns: 1fr; }'), 'nearby hits stack closest-first in one column');
 assert.ok(uni.includes('.coord-near[hidden]'), 'hidden distance badges stay off normal cards');
 assert.ok(uni.includes("legacy_ids"), 'legacy_ids stay hydrated');
-assert.ok(allHtml.includes('Universal.js?v=20261227h'), 'cache-bust Universal.js after map counter contrast fix');
+assert.ok(allHtml.includes('Universal.js?v=20261227i'), 'cache-bust Universal.js after section found/total counts');
 assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after nearby compass list');
-assert.ok(sw.includes("ww-shell-v16"), 'service worker cache bumped for tablet refresh');
+assert.ok(sw.includes("ww-shell-v17"), 'service worker cache bumped for tablet refresh');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)}); SMT ${smtRanked.map((r) => `${r.item.code} ${CS.formatNearby(r.km, r.dir)}`).join(', ')}`);
