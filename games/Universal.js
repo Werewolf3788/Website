@@ -3175,18 +3175,49 @@ function renderMissionSchema(data) {
     return html;
 }
 
+function isWildlandsTracker() {
+    const key = String((window.appState && (appState.gameId || (appState.gameData && appState.gameData.gameId))) || CURRENT_GAME_KEY || '').toLowerCase();
+    return key === 'wildlands';
+}
+function applyWildlandsCoordFormat(input, e, prevValue) {
+    if (!input || !isWildlandsTracker() || !window.WWCoordSearch || !WWCoordSearch.formatWildlandsSearchInput) return;
+    const raw = input.value;
+    const next = WWCoordSearch.formatWildlandsSearchInput(raw, {
+        inputType: e && e.inputType,
+        prevValue
+    });
+    if (next === raw) return;
+    const start = input.selectionStart;
+    input.value = next;
+    try {
+        const pos = WWCoordSearch.coordCaretAfterFormat
+            ? WWCoordSearch.coordCaretAfterFormat(raw, next, start)
+            : next.length;
+        input.setSelectionRange(pos, pos);
+    } catch (err) {}
+}
 function setupUniversalSearch() {
     const input = document.getElementById('universalSearchInput');
     const container = document.getElementById('section-container');
     if (!input || !container) return;
 
     let timer = null;
-    input.addEventListener('input', () => {
+    let lastSearchVal = input.value;
+    input.addEventListener('input', (e) => {
+        applyWildlandsCoordFormat(input, e, lastSearchVal);
+        lastSearchVal = input.value;
         clearTimeout(timer);
         timer = setTimeout(() => runUniversalSearch(input.value), 120);
     });
+    input.addEventListener('paste', () => {
+        setTimeout(() => {
+            applyWildlandsCoordFormat(input, { inputType: 'insertFromPaste' }, lastSearchVal);
+            lastSearchVal = input.value;
+            runUniversalSearch(input.value);
+        }, 0);
+    });
     input.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') { input.value = ''; runUniversalSearch(''); }
+        if (e.key === 'Escape') { input.value = ''; lastSearchVal = ''; runUniversalSearch(''); }
     });
 
     const expandBtn = document.getElementById('uniExpandAll');
