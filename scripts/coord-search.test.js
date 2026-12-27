@@ -163,11 +163,59 @@ assert.ok(pasted.length >= 1, 'pasted digit coords run proximity search');
 const threeDec = CS.rankNearby(parse('-14.403, -61.6573'), items);
 assert.ok(threeDec.some((r) => r.item.id === 'ac_monte_puncu_02'), '3-decimal coords find Digital Scope');
 
+// 8-point compass, including southern/western hemisphere signs used in Bolivia.
+const bolivia = { lat: -15.7318, long: -64.6113 };
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7274, long: -64.6113 }), 'N', '-15.7274 is north of -15.7318');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7400, long: -64.6113 }), 'S');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7318, long: -64.6071 }), 'E', '-64.6071 is east of -64.6113');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7318, long: -64.6200 }), 'W');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7274, long: -64.6071 }), 'NE');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7274, long: -64.6158 }), 'NW');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7400, long: -64.6071 }), 'SE');
+assert.strictEqual(CS.compassFromTo(bolivia, { lat: -15.7400, long: -64.6200 }), 'SW');
+assert.strictEqual(CS.compassFromTo(bolivia, bolivia), '', 'same point has no direction');
+assert.ok(CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6113 }) < 1 || CS.bearingDeg(bolivia, { lat: -15.7274, long: -64.6113 }) > 359);
+assert.strictEqual(CS.compass8(0), 'N');
+assert.strictEqual(CS.compass8(22), 'N');
+assert.strictEqual(CS.compass8(23), 'NE');
+assert.strictEqual(CS.compass8(90), 'E');
+assert.strictEqual(CS.compass8(180), 'S');
+assert.strictEqual(CS.compass8(270), 'W');
+assert.strictEqual(CS.compass8(315), 'NW');
+assert.strictEqual(CS.compass8(359), 'N');
+assert.strictEqual(CS.formatNearby(0.687, 'NW'), '687 m NW');
+assert.strictEqual(CS.formatNearby(1.4, 'E'), '1.4 km E');
+
+const smtQ = parse('-15.7318, -64.6113');
+const smtRanked = CS.rankNearby(smtQ, items);
+assert.strictEqual(smtRanked.length, 4, 'San Mateo screenshot query finds 4 nearby items');
+assert.deepStrictEqual(smtRanked.map((r) => r.item.code), ['KF-SMT-10', 'SP-SMT-02', 'KF-SMT-05', 'MI-SMT-03']);
+assert.strictEqual(smtRanked[0].item.id, 'ksf_san_mateo_10');
+assert.strictEqual(CS.formatKm(smtRanked[0].km), '687 m');
+assert.strictEqual(smtRanked[0].dir, 'NW');
+assert.strictEqual(smtRanked[1].dir, 'NW');
+assert.strictEqual(smtRanked[2].dir, 'S');
+assert.strictEqual(smtRanked[3].dir, 'N');
+assert.strictEqual(CS.formatNearby(smtRanked[0].km, smtRanked[0].dir), '687 m NW');
+for (let i = 1; i < smtRanked.length; i++) {
+    assert.ok(smtRanked[i - 1].km <= smtRanked[i].km, 'nearby hits stay closest-first');
+}
+
 const uni = fs.readFileSync(path.join(__dirname, '..', 'games', 'Universal.js'), 'utf8');
 const allHtml = fs.readFileSync(path.join(__dirname, '..', 'games', 'all.html'), 'utf8');
+const sw = fs.readFileSync(path.join(__dirname, '..', 'sw.js'), 'utf8');
 assert.ok(uni.includes('formatWildlandsSearchInput'), 'Wildlands search formats digit coords');
 assert.ok(uni.includes("id=\"universalSearchInput\""), 'tracker still has the main search box');
-assert.ok(allHtml.includes('Universal.js?v=20261227e'), 'cache-bust Universal.js after coord format');
-assert.ok(allHtml.includes('coord-search.js?v=20261226b'), 'cache-bust coord-search.js after coord format');
+assert.ok(uni.includes('coordNearbySection'), 'coord search builds one nearby results list');
+assert.ok(uni.includes('ensureCoordNearbySection'), 'nearby list is inserted for coordinate hits');
+assert.ok(uni.includes('restoreCoordNearby'), 'cards return to category folders after coord search');
+assert.ok(uni.includes('setCoordCategoryLabel'), 'nearby cards keep a category label');
+assert.ok(uni.includes('formatNearby'), 'distance badges include compass direction');
+assert.ok(uni.includes('#coordNearbyGrid { grid-template-columns: 1fr; }'), 'nearby hits stack closest-first in one column');
+assert.ok(uni.includes('.coord-near[hidden]'), 'hidden distance badges stay off normal cards');
+assert.ok(uni.includes("legacy_ids"), 'legacy_ids stay hydrated');
+assert.ok(allHtml.includes('Universal.js?v=20261227f'), 'cache-bust Universal.js after nearby compass list');
+assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after nearby compass list');
+assert.ok(sw.includes("ww-shell-v14"), 'service worker cache bumped for tablet refresh');
 
-console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);
+console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)}); SMT ${smtRanked.map((r) => `${r.item.code} ${CS.formatNearby(r.km, r.dir)}`).join(', ')}`);

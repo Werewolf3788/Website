@@ -238,6 +238,38 @@
         return `${km < 10 ? km.toFixed(1) : Math.round(km)} km`;
     }
 
+    // Initial bearing from a → b, degrees clockwise from true north.
+    // Uses signed lat/long, so southern/western hemispheres stay correct
+    // (e.g. -15.7274 is north of -15.7318, and -64.6071 is east of -64.6113).
+    function bearingDeg(a, b) {
+        if (!a || !b || !isGeo(a.lat, a.long) || !isGeo(b.lat, b.long)) return null;
+        const toRad = (d) => d * Math.PI / 180;
+        const lat1 = toRad(a.lat), lat2 = toRad(b.lat);
+        const dLng = toRad(b.long - a.long);
+        const y = Math.sin(dLng) * Math.cos(lat2);
+        const x = Math.cos(lat1) * Math.sin(lat2) - Math.sin(lat1) * Math.cos(lat2) * Math.cos(dLng);
+        if (x === 0 && y === 0) return null;
+        return (Math.atan2(y, x) * 180 / Math.PI + 360) % 360;
+    }
+
+    const COMPASS_8 = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
+
+    function compass8(deg) {
+        if (!Number.isFinite(deg)) return '';
+        const wrapped = ((deg % 360) + 360) % 360;
+        return COMPASS_8[Math.round(wrapped / 45) % 8];
+    }
+
+    function compassFromTo(a, b) {
+        return compass8(bearingDeg(a, b));
+    }
+
+    function formatNearby(km, dir) {
+        const dist = formatKm(km);
+        if (!dist) return '';
+        return dir ? `${dist} ${dir}` : dist;
+    }
+
     function rankNearby(query, items, opts) {
         const radiusKm = opts && opts.radiusKm != null ? opts.radiusKm : RADIUS_KM;
         const ranked = [];
@@ -245,7 +277,13 @@
             const c = itemCoords(it);
             if (!c) return;
             const km = haversineKm(query, c);
-            if (km <= radiusKm) ranked.push({ item: it, km, lat: c.lat, long: c.long });
+            if (km <= radiusKm) {
+                const bearing = bearingDeg(query, c);
+                ranked.push({
+                    item: it, km, lat: c.lat, long: c.long,
+                    bearing, dir: compass8(bearing)
+                });
+            }
         });
         ranked.sort((a, b) => a.km - b.km || String(a.item.code || a.item.id || '').localeCompare(String(b.item.code || b.item.id || '')));
         return ranked;
@@ -262,6 +300,10 @@
         isWildlandsCoordTyping,
         haversineKm,
         formatKm,
+        bearingDeg,
+        compass8,
+        compassFromTo,
+        formatNearby,
         rankNearby
     };
 });
