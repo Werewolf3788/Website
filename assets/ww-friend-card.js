@@ -75,7 +75,7 @@
 
   async function ensureTrack() {
     if (window.WWTrack) return window.WWTrack;
-    await loadScript(rootUrl('assets/track-progress.js?v=20261227a'));
+    await loadScript(rootUrl('assets/track-progress.js?v=20261227c'));
     return window.WWTrack;
   }
 

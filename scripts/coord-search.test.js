@@ -161,7 +161,7 @@ assert.strictEqual(parse('ACR'), null);
 const pasted = CS.rankNearby(parse('164989 629937'), items);
 assert.ok(pasted.length >= 1, 'pasted digit coords run proximity search');
 const threeDec = CS.rankNearby(parse('-14.403, -61.6573'), items);
-assert.ok(threeDec.some((r) => r.item.id === 'part_scope_digital_scope'), '3-decimal coords find Digital Scope');
+assert.ok(threeDec.some((r) => r.item.id === 'ac_monte_puncu_02'), '3-decimal coords find Digital Scope');
 
 const uni = fs.readFileSync(path.join(__dirname, '..', 'games', 'Universal.js'), 'utf8');
 const allHtml = fs.readFileSync(path.join(__dirname, '..', 'games', 'all.html'), 'utf8');
