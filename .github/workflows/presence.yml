@@ -43,6 +43,7 @@ jobs:
       - name: Poll every platform
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
+          XBOX_API_KEY: ${{ secrets.XBOX_API_KEY }}
           PSN_NPSSO_WEREWOLF: ${{ secrets.PSN_NPSSO_WEREWOLF }}
           PSN_NPSSO_RAY: ${{ secrets.PSN_NPSSO_RAY }}
           PSN_NPSSO_DARKWING: ${{ secrets.PSN_NPSSO_DARKWING }}
@@ -53,7 +54,7 @@ jobs:
           PSN_RUN_MODE: scheduled
         run: |
           end=$((SECONDS + LOOP_SECONDS)); steam=-99999; xbox=-99999; psn=-99999
-          run() { echo "== $(date -u +%H:%M:%S) $1"; timeout 600 node "$1" > out.log 2>&1 || echo "   $1 failed"; grep -E "Done|Synced|SKIP|ONLINE|failed|error" out.log | tail -n 8; }
+          run() { echo "== $(date -u +%H:%M:%S) $1"; timeout 600 node "$1" > out.log 2>&1 || echo "   $1 failed"; grep -E "Done|Synced|SKIP|ONLINE|failed|error|\[STEAM\]|\[KEY\]|\[XBOX\]|no Steam|not a Steam" out.log | tail -n 30; }
           while [ $SECONDS -lt $end ]; do
             if [ $((SECONDS - steam)) -ge $STEAM_EVERY ]; then steam=$SECONDS; run scripts/steam-sync.js; fi
             if [ $((SECONDS - xbox)) -ge $XBOX_EVERY ]; then xbox=$SECONDS; run Xbox/xbox.js; fi
