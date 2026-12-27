@@ -2870,7 +2870,7 @@ const WM_PIN_ICONS = {
     skill_points: 'skill-point.png',
     kingslayer_files: 'kingslayer-file.png',
     intel: 'intel.png',
-    major_intel: 'intel.png'
+    major_intel: 'major-intel.png'
 };
 // Site root from Universal.js so /Images/... works on Firebase (/games/all)
 // and GitHub Pages (/Website/games/all).
@@ -2895,6 +2895,7 @@ function wmPinIconFile(group) {
     if (/weapon/.test(g)) return 'weapon-case.png';
     if (/skill.?point/.test(g)) return 'skill-point.png';
     if (/kingslayer/.test(g)) return 'kingslayer-file.png';
+    if (/major.?intel/.test(g)) return 'major-intel.png';
     if (/intel/.test(g)) return 'intel.png';
     return '';
 }
