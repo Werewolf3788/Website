@@ -65,7 +65,8 @@
     if (!sid) return null;
     var sp = await dbGet(db, 'platforms/steam_users/' + sid + '/profile');
     if (sp) av.push(sp.avatar);
-    if (!sp || !sp.currentGame || sp.state === 'offline') return null;
+    if (!sp || !sp.currentGame) return null;
+    // Steam can keep currentGame set for a short time after the client reports offline; still show it.
     return { src: 'steam', platform: 'Steam', icon: '\uD83D\uDCBB', title: sp.currentGame, status: '' };
   }
 
