@@ -102,13 +102,14 @@
   "lastUpdated": "",
   "overallProgress": 0,
   "resources_title": "Skill points & resources I have",
-  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically.",
+  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically. Ticking a Skill Point pickup adds its points for you, and unticking takes them off.",
   "resources": [
     {
       "id": "skill_points",
       "name": "Skill Points",
       "emoji": "⬆️",
-      "hint": "From levelling up and Skill Point pickups."
+      "hint": "Pickups you tick are added for you. Type your total to include levelling up.",
+      "from_collectibles": "skill_points"
     },
     {
       "id": "gasoline",
