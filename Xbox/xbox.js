@@ -18,6 +18,10 @@
  *   every Xbox account here is a "guest": its gamertag + OpenXBL key both come
  *   from Kevin's DB (the user pasted the key into Settings), so adding a new
  *   person to track is just them filling in Settings - no workflow edit needed.
+ *   OpenXBL can look up another player's public gamertag/XUID with any valid
+ *   key, so a member who saved a gamertag but no key of their own is synced
+ *   with a shared key from the pool. Members with no gamertag and no XUID are
+ *   skipped; one bad key never stops the rest of the run.
  *
  *   OpenXBL (xbl.io) contract note: OpenXBL is a third-party, unofficial
  *   bridge to Xbox Live and does not publish a fully stable, versioned API
@@ -209,8 +213,8 @@ async function readKevinXboxAccounts() {
     const keyOwnerByEmailKey = new Map(); // emailKey -> apiKey, for the friend-sharing pass below
     const keylessWithXuid = []; // { emailKey, xuid }
 
-    // Key policy (splits the OpenXBL load): everyone who has their own key uses it first; the owner's key is the
-    // backup for the owner's CLOSE friends (and their main key if they have none). Everyone else uses only their own key.
+    // OpenXBL can read another player's public Xbox profile with any valid key.
+    // Own key first; otherwise borrow from the shared pool (owner + any saved member keys).
     const OWNER_KEY = (process.env.OWNER_EMAIL_KEY || "raykevin71888_at_gmail_com").trim();
     const readUser = (emailKey, u) => {
         const sec = (secrets && secrets[emailKey]) || {};
@@ -218,44 +222,44 @@ async function readKevinXboxAccounts() {
         return {
             gamertag: String(pick(u.xbox_gamertag, gaming.xbox_gamertag) || "").trim(),
             apiKey: String(pick(sec.xbox_api_key, u.xbox_api_key, gaming.xbox_api_key) || "").trim(),
-            xuid: String(pick(u.xbox_user_id, gaming.xbox_user_id) || "").trim(),
+            xuid: String(pick(u.xbox_user_id, sec.xbox_user_id, gaming.xbox_user_id) || "").trim(),
             updatedAt: sec.updated_at || u.updated_at || null
         };
     };
     const ownerInfo = users[OWNER_KEY] ? readUser(OWNER_KEY, users[OWNER_KEY]) : { apiKey: "" };
     const ownerApiKey = ownerInfo.apiKey;
-    const closeKeys = new Set([OWNER_KEY]);
-    for (const [code, f] of Object.entries((users[OWNER_KEY] || {}).friends || {})) {
-        if (!f || f.close_friend !== true) continue;
-        const fk = resolveOwnerKey(users, friendCodes, String(f.friend_code || code));
-        if (fk) closeKeys.add(fk);
-    }
-    // Spare keys: members who pasted a key but have no gamertag/XUID of their own to sync. They join the owner's key in a pool
-    // so the pulls for keyless close friends are split across every key instead of burning one.
     const pool = [ownerApiKey].filter(Boolean);
     for (const [ek, uu] of Object.entries(users).sort((x, y) => x[0].localeCompare(y[0]))) {
-        if (!uu || typeof uu !== "object" || ek === OWNER_KEY) continue;
-        const r = readUser(ek, uu); if (r.apiKey && !r.gamertag && !r.xuid && !pool.includes(r.apiKey)) pool.push(r.apiKey);
+        if (!uu || typeof uu !== "object") continue;
+        const r = readUser(ek, uu);
+        if (r.apiKey && !pool.includes(r.apiKey)) pool.push(r.apiKey);
     }
-    let shared = 0, skippedOverCap = 0, borrowed = 0;
+    let skippedOverCap = 0, borrowed = 0, skippedNoXbox = 0, skippedNoKey = 0;
     for (const [emailKey, u] of Object.entries(users).sort((x, y) => x[0].localeCompare(y[0]))) {
         if (!u || typeof u !== "object") continue;
         const me = readUser(emailKey, u);
-        const wantsOwner = !!ownerApiKey && closeKeys.has(emailKey) && emailKey !== OWNER_KEY && (me.gamertag || me.xuid);
-        const hasOwn = !!(me.apiKey && (me.gamertag || me.xuid));
         const sec = (secrets && secrets[emailKey]) || {};
-        console.log(`[KEY] ${emailKey}: gamertag=${me.gamertag ? "yes" : "no"} ownKey=${me.apiKey ? "yes" : "no"} (secrets=${sec.xbox_api_key ? "y" : "n"} users=${u.xbox_api_key ? "y" : "n"} gaming=${(u.gaming_platforms || {}).xbox_api_key ? "y" : "n"}) close=${closeKeys.has(emailKey)}`);
-        if (hasOwn) {
-            accounts.push({ emailKey, gamertag: me.gamertag || null, apiKey: me.apiKey, backupKey: wantsOwner ? ownerApiKey : null, xuid: me.xuid || null, updatedAt: me.updatedAt, viaFriendKey: !me.gamertag, keyOwnerEmailKey: emailKey });
-        } else if (wantsOwner) {
-            if (shared >= MAX_SHARED_FRIENDS_PER_KEY * 4) { skippedOverCap++; }
-            else { shared++; borrowed++; const i = borrowed - 1; accounts.push({ emailKey, gamertag: me.gamertag || null, apiKey: pool[i % pool.length], backupKey: pool.length > 1 ? pool[(i + 1) % pool.length] : null, xuid: me.xuid || null,
-                updatedAt: me.updatedAt, viaFriendKey: !me.gamertag, keyOwnerEmailKey: OWNER_KEY }); }
+        const hasXbox = !!(me.gamertag || me.xuid);
+        console.log(`[KEY] ${emailKey}: gamertag=${me.gamertag ? "yes" : "no"} xuid=${me.xuid ? "yes" : "no"} ownKey=${me.apiKey ? "yes" : "no"} (secrets=${sec.xbox_api_key ? "y" : "n"} users=${u.xbox_api_key ? "y" : "n"} gaming=${(u.gaming_platforms || {}).xbox_api_key ? "y" : "n"})`);
+        if (!hasXbox) { skippedNoXbox++; continue; }
+        if (me.apiKey) {
+            const backup = pool.find((k) => k && k !== me.apiKey) || null;
+            accounts.push({ emailKey, gamertag: me.gamertag || null, apiKey: me.apiKey, backupKey: backup, xuid: me.xuid || null, updatedAt: me.updatedAt, viaFriendKey: !me.gamertag, keyOwnerEmailKey: emailKey });
+        } else if (pool.length) {
+            if (borrowed >= MAX_SHARED_FRIENDS_PER_KEY * Math.max(pool.length, 1) * 4) { skippedOverCap++; }
+            else {
+                const i = borrowed++;
+                accounts.push({ emailKey, gamertag: me.gamertag || null, apiKey: pool[i % pool.length], backupKey: pool.length > 1 ? pool[(i + 1) % pool.length] : null, xuid: me.xuid || null,
+                    updatedAt: me.updatedAt, viaFriendKey: !me.gamertag, keyOwnerEmailKey: OWNER_KEY });
+            }
+        } else {
+            skippedNoKey++;
+            console.warn(`[XBOX] ${emailKey}: has a gamertag/XUID but no OpenXBL key is available to look them up.`);
         }
         if (me.gamertag && me.apiKey) keyOwnerByEmailKey.set(emailKey, me.apiKey);
     }
 
-    console.log(`[KEVIN DB] key pool size ${pool.length}. Xbox accounts with both a gamertag and a key: ${keyOwnerByEmailKey.size}; using the shared key pool (no key of their own): ${borrowed}${skippedOverCap ? ` (${skippedOverCap} skipped over cap)` : ""}.`);
+    console.log(`[KEVIN DB] key pool size ${pool.length}. Xbox accounts with a gamertag/XUID and their own key: ${keyOwnerByEmailKey.size}; using the shared key pool: ${borrowed}; skipped (no Xbox): ${skippedNoXbox}${skippedNoKey ? `; skipped (no key available): ${skippedNoKey}` : ""}${skippedOverCap ? `; skipped over cap: ${skippedOverCap}` : ""}.`);
     return { accounts, usersReadOk: ok };
 }
 

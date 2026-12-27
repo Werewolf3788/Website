@@ -1,6 +1,7 @@
 # File: .github/workflows/steam.yml
-# Steam sync -> Kevin's Firebase RTDB (entertainment-71888) /steam_users and /steam_vanity.
-# Needs the STEAM_API_KEY repository secret. The key never goes in the code.
+# Steam sync -> Kevin's Firebase RTDB (entertainment-71888) platforms/steam_users and platforms/steam_vanity.
+# STEAM_API_KEY is optional: if it is missing, the script uses any steam_api_key already saved in user_secrets.
+# The key never goes in the code.
 name: Steam Sync
 
 on:

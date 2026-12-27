@@ -17,11 +17,14 @@
  *           /steam_vanity/{customName} = steamId64
  *   Steam only returns friends / games when the player's Steam privacy
  *   settings make them public. Nothing secret is written.
- *   Keys   : each user's own key from /user_secrets/{emailKey}.steam_api_key
- *            (private, set on the Settings page) is used for that user first;
- *            the STEAM_API_KEY repo secret is the fallback. A key Steam rejects
- *            sets /users/{emailKey}.steam_api_key_valid = false.
- *   Secrets: STEAM_API_KEY (optional if users saved their own), plus
+ *   Keys   : Steam Web API only needs any valid key to read a public profile,
+ *            owned/recent games, achievements, and currently-playing status.
+ *            Each user's own key from /user_secrets/{emailKey}.steam_api_key is
+ *            tried first; then STEAM_API_KEY, the owner's saved key, and any
+ *            other steam_api_key already in /user_secrets. A member with a
+ *            Steam ID is never skipped just because they left their own key blank.
+ *            A key Steam rejects sets /users/{emailKey}.steam_api_key_valid = false.
+ *   Secrets: STEAM_API_KEY (optional if any user_secrets key exists), plus
  *            GCP_SA_KEY_WEBSITE (preferred) or FIREBASE_AUTH_SECRET to reach Kevin's DB.
  * ============================================================================ */
 "use strict";
@@ -29,8 +32,15 @@
 const KEVIN_RTDB_URL = "https://entertainment-71888-default-rtdb.firebaseio.com";
 const friendGames = require("./friend-games.js");   // also saves every player's games to Firestore under their friend code
 const API = "https://api.steampowered.com";
-let SITE_KEY = (process.env.STEAM_API_KEY || "").trim().toUpperCase();
 const KEY_RX = /^[0-9A-F]{32}$/;
+const steamKeyOf = (v) => { const k = String(v || "").trim().toUpperCase(); return KEY_RX.test(k) ? k : null; };
+let SITE_KEY = steamKeyOf(process.env.STEAM_API_KEY);
+const SHARED_KEYS = [];
+const BAD_SHARED = new Set();
+function rememberSharedKey(v) {
+    const k = steamKeyOf(v);
+    if (k && !SHARED_KEYS.includes(k)) SHARED_KEYS.push(k);
+}
 
 /* ---------- Database access (Admin SDK first, REST + legacy secret fallback) ---------- */
 let adminDb = null;
@@ -122,36 +132,108 @@ async function rememberSchema(acct, appid, gameName, playerList) {
 
 const ID64 = /^7656119\d{10}$/;
 const safeKey = (s) => String(s || "").toLowerCase().replace(/[.$#\[\]\/]/g, "_");
+const VANITY_RX = /^[A-Za-z0-9_-]{2,32}$/;
+const RECENT_WINDOW_SEC = 14 * 24 * 3600;
+
+/** Steam ID / vanity candidates from whatever the member typed in Settings. */
+function steamIdCandidates(raw) {
+    let v = String(raw || "").trim();
+    if (!v) return { id: null, vanities: [] };
+    const prof = v.match(/steamcommunity\.com\/profiles\/(\d{17})/i);
+    if (prof) return { id: prof[1], vanities: [] };
+    const digits = v.match(/\b(7656119\d{10})\b/);
+    if (digits) return { id: digits[1], vanities: [] };
+    const custom = v.match(/steamcommunity\.com\/id\/([^\/?#]+)/i);
+    if (custom) v = decodeURIComponent(custom[1]).trim();
+    const vanities = [];
+    const add = (s) => { const t = String(s || "").trim(); if (VANITY_RX.test(t) && !vanities.includes(t)) vanities.push(t); };
+    add(v);
+    add(v.replace(/\s+/g, ""));
+    add(v.replace(/[^A-Za-z0-9_-]/g, ""));
+    return { id: null, vanities };
+}
+
+function steamIdFromUser(u) {
+    const gaming = (u && u.gaming_platforms) || {};
+    return String((u && (u.steam_id || gaming.steam_id)) || "").trim();
+}
+
+function lastUnlockUnix(entry) {
+    let max = 0;
+    for (const row of (entry && entry.u) || []) {
+        const t = Array.isArray(row) ? Number(row[1]) || 0 : 0;
+        if (t > max) max = t;
+    }
+    return max;
+}
+
+/** When Steam hides playtime, last-played is 0. Use the latest achievement unlock so recent games still sort first. */
+function fillLastPlayedFromAchievements(library, ach) {
+    for (const [appid, game] of Object.entries(library || {})) {
+        if (!game || game.l) continue;
+        const unlocked = lastUnlockUnix(ach && ach[appid]);
+        if (unlocked) game.l = unlocked;
+    }
+}
+
+function recentFromLibrary(library, steamRecent) {
+    const fromSteam = (steamRecent?.response?.games || []).map((g) => ({
+        appid: g.appid, name: g.name || `App ${g.appid}`,
+        minutes2w: g.playtime_2weeks || 0, minutesTotal: g.playtime_forever || 0
+    }));
+    if (fromSteam.length) return fromSteam;
+    const cutoff = Math.floor(Date.now() / 1000) - RECENT_WINDOW_SEC;
+    return Object.entries(library || {})
+        .filter(([, g]) => g && (g.l || 0) >= cutoff)
+        .sort((a, b) => (b[1].l || 0) - (a[1].l || 0))
+        .slice(0, 10)
+        .map(([appid, g]) => ({ appid: Number(appid) || appid, name: g.n || `App ${appid}`, minutes2w: 0, minutesTotal: g.t || 0 }));
+}
+
+async function rememberVanity(vanityCache, names, id) {
+    for (const name of names) {
+        const k = safeKey(name);
+        if (!k) continue;
+        vanityCache[k] = id;
+        await dbSet(`platforms/steam_vanity/${k}`, id);
+    }
+}
 
 /** Turn whatever the user typed into a SteamID64, or null. */
 async function toSteamId64(raw, vanityCache, key) {
-    let v = String(raw || "").trim();
-    if (!v) return null;
-    const prof = v.match(/steamcommunity\.com\/profiles\/(\d{17})/i);
-    if (prof) return prof[1];
-    const digits = v.match(/\b(7656119\d{10})\b/);
-    if (digits) return digits[1];
-    const custom = v.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);
-    if (custom) v = custom[1];
-    if (!/^[A-Za-z0-9_-]{2,32}$/.test(v)) return null;
-    const k = safeKey(v);
-    if (vanityCache[k]) return vanityCache[k];
-    const j = await steam(key, "ISteamUser/ResolveVanityURL/v1", { vanityurl: v });
-    const id = j?.response?.success === 1 ? j.response.steamid : null;
-    if (id) { vanityCache[k] = id; await dbSet(`platforms/steam_vanity/${k}`, id); }
-    return id;
+    const parsed = steamIdCandidates(raw);
+    if (parsed.id) return parsed.id;
+    const tried = new Set();
+    for (const vanity of parsed.vanities) {
+        const k = safeKey(vanity);
+        if (vanityCache[k]) {
+            await rememberVanity(vanityCache, parsed.vanities.concat(safeKey(raw)), vanityCache[k]);
+            return vanityCache[k];
+        }
+        if (tried.has(k)) continue;
+        tried.add(k);
+        const j = await steam(key, "ISteamUser/ResolveVanityURL/v1", { vanityurl: vanity });
+        const id = j?.response?.success === 1 ? j.response.steamid : null;
+        if (id) {
+            await rememberVanity(vanityCache, parsed.vanities.concat(safeKey(raw), vanity), id);
+            return id;
+        }
+    }
+    return null;
 }
 
 const STATES = ["offline", "online", "busy", "away", "snooze", "looking to trade", "looking to play"];
 
-/* Key policy: the site owner's key (SITE_KEY) serves the owner's CLOSE friends first; a member's own key is the backup
- * if the owner's key is rejected. Everyone else uses only their own key. */
+/* Any valid Steam Web API key can read a public profile. Prefer the member's own key, then shared keys. */
 const OWNER_KEY = (process.env.OWNER_EMAIL_KEY || "raykevin71888_at_gmail_com").trim();
-let siteBad = false;
 async function withKey(acct, fn) {
-    const order = acct.close ? [["site", SITE_KEY], ["own", acct.key]] : [["own", acct.key]];
+    const order = [];
+    if (acct.key && !acct.badKey) order.push(["own", acct.key]);
+    for (const key of SHARED_KEYS) {
+        if (!key || BAD_SHARED.has(key) || key === acct.key) continue;
+        order.push(["shared", key]);
+    }
     for (const [kind, key] of order) {
-        if (!key || (kind === "own" && acct.badKey) || (kind === "site" && siteBad)) continue;
         try { return await fn(key); }
         catch (e) {
             if (!(e instanceof BadKeyError)) throw e;
@@ -159,17 +241,20 @@ async function withKey(acct, fn) {
                 acct.badKey = true;
                 console.warn(`[STEAM] ${acct.emailKey}: own API key rejected by Steam.`);
                 await dbSet(`users/${acct.emailKey}/steam_api_key_valid`, false).catch(() => {});
-            } else { siteBad = true; console.warn("[STEAM] The owner's API key was rejected; falling back to members' own keys."); }
+            } else {
+                BAD_SHARED.add(key);
+                console.warn("[STEAM] A shared Steam API key was rejected; trying the next available key.");
+            }
         }
     }
-    throw new Error("no working Steam API key (owner's key not available to this member, and own key missing or rejected).");
+    throw new Error("no working Steam API key (own key missing or rejected, and no shared key available).");
 }
 
 /** Same data, saved for every member who entered this Steam account: Firestore user/{friendCode}/platform/steam. */
 async function saveToFriendCodes(id, accounts, users, p, library, ach, achTotals, owned, recent) {
     const codes = [...new Set(accounts.filter((a) => a.id === id).map((a) => friendGames.friendCodeOf(users[a.emailKey])).filter(Boolean))];
     if (!codes.length) return;
-    const recentIds = new Set((recent?.response?.games || []).map((g) => String(g.appid)));
+    const recentIds = new Set((Array.isArray(recent) ? recent : recent?.response?.games || []).map((g) => String(g.appid)));
     const rows = Object.entries(library).map(([appid, v]) => ({ appid, ...v }))
         .sort((x, y) => (recentIds.has(y.appid) - recentIds.has(x.appid)) || ((y.l || 0) - (x.l || 0)) || ((y.t || 0) - (x.t || 0)));
     const games = [];
@@ -210,48 +295,40 @@ async function main() {
     let secrets = {};
     try { secrets = (await dbGet("user_secrets")) || {}; } catch (e) { console.warn(`[DB] user_secrets: ${e.message}`); }
     const vanityCache = (await dbGet("platforms/steam_vanity").catch(() => null)) || {};
-    // Owner's key: STEAM_API_KEY secret if set, else the owner's own saved key in /user_secrets (or /user_secrets/_site)
-    if (!SITE_KEY) {
-        for (const c of [(secrets[OWNER_KEY] || {}).steam_api_key, (secrets._site || {}).steam_api_key]) {
-            const k = String(c || "").trim().toUpperCase();
-            if (KEY_RX.test(k)) { SITE_KEY = k; break; }
-        }
-    }
-    // Close friends of the owner (owner's friends list, close_friend ticked) share the owner's key
-    const closeKeys = new Set([OWNER_KEY]);
-    for (const [code, f] of Object.entries((users[OWNER_KEY] || {}).friends || {})) {
-        if (!f || f.close_friend !== true) continue;
-        const c = String(f.friend_code || code).toUpperCase();
-        for (const [ek, u] of Object.entries(users)) if (u && String(u.friend_code || "").toUpperCase() === c) closeKeys.add(ek);
-    }
-    console.log(`[STEAM] Owner key ${SITE_KEY ? "available" : "NOT available"}; ${closeKeys.size - 1} close friend(s).`);
+    // Shared keys: GitHub STEAM_API_KEY, then the owner's saved key, then any other key already in user_secrets.
+    rememberSharedKey(SITE_KEY);
+    rememberSharedKey((secrets[OWNER_KEY] || {}).steam_api_key);
+    rememberSharedKey((secrets._site || {}).steam_api_key);
+    for (const row of Object.values(secrets)) rememberSharedKey(row && row.steam_api_key);
+    SITE_KEY = SHARED_KEYS[0] || null;
+    console.log(`[STEAM] Shared Steam API key ${SITE_KEY ? "available" : "NOT available"} (${SHARED_KEYS.length} usable key(s) in the pool).`);
 
-    // 1. Collect every Steam account entered in Settings, with that user's own key if saved
+    // 1. Collect every Steam account entered in Settings. A personal key is optional.
     const accounts = [];
     for (const [emailKey, u] of Object.entries(users)) {
-        if (!u || !u.steam_id) continue;
-        const own = String((secrets[emailKey] || {}).steam_api_key || "").trim().toUpperCase();
-        const acct = { emailKey, key: KEY_RX.test(own) ? own : null, badKey: false, close: closeKeys.has(emailKey) };
-        if (!acct.key && !(acct.close && SITE_KEY)) { console.warn(`[STEAM] ${emailKey}: no Steam API key to use (save your own in Settings; close friends use the owner's).`); continue; }
+        const steamRaw = steamIdFromUser(u);
+        if (!u || !steamRaw) continue;
+        const own = steamKeyOf((secrets[emailKey] || {}).steam_api_key);
+        const acct = { emailKey, key: own, badKey: false };
+        if (!acct.key && !SHARED_KEYS.length) { console.warn(`[STEAM] ${emailKey}: no Steam API key to use (save one in Settings, or set STEAM_API_KEY).`); continue; }
         try {
-            acct.id = await withKey(acct, (k) => toSteamId64(u.steam_id, vanityCache, k));
+            acct.id = await withKey(acct, (k) => toSteamId64(steamRaw, vanityCache, k));
             if (acct.id) accounts.push(acct);
-            else console.warn(`[STEAM] ${emailKey}: "${u.steam_id}" is not a Steam ID or custom name.`);
+            else console.warn(`[STEAM] ${emailKey}: "${steamRaw}" is not a Steam ID or custom name.`);
         } catch (e) { console.warn(`[STEAM] ${emailKey}: ${e.message}`); }
         if (acct.key && !acct.badKey && u.steam_api_key_valid === false) await dbSet(`users/${emailKey}/steam_api_key_valid`, true).catch(() => {});
     }
     const byId = new Map();
-    for (const a of accounts) if (!byId.has(a.id) || a.close || (a.key && !a.badKey)) byId.set(a.id, a);   // one sync per Steam account
+    for (const a of accounts) if (!byId.has(a.id) || (a.key && !a.badKey)) byId.set(a.id, a);   // one sync per Steam account
     console.log(`[STEAM] ${byId.size} Steam account(s) to sync (${accounts.filter((a) => a.key && !a.badKey).length} with their own key).`);
     if (!byId.size) return;
 
-    // 2. Profiles: batched with the site key when there is one, otherwise per user
+    // 2. Profiles: batched with a shared key when there is one, otherwise per user
     const profiles = {};
     const all = [...byId.keys()];
-    const batchIds = all.filter((id) => byId.get(id).close);
-    if (SITE_KEY && batchIds.length) {
-        for (let i = 0; i < batchIds.length; i += 100) {
-            const j = await steam(SITE_KEY, "ISteamUser/GetPlayerSummaries/v2", { steamids: batchIds.slice(i, i + 100).join(",") }).catch(() => null);
+    if (SITE_KEY && all.length) {
+        for (let i = 0; i < all.length; i += 100) {
+            const j = await steam(SITE_KEY, "ISteamUser/GetPlayerSummaries/v2", { steamids: all.slice(i, i + 100).join(",") }).catch(() => null);
             for (const p of j?.response?.players || []) profiles[p.steamid] = p;
         }
     }
@@ -277,14 +354,17 @@ async function main() {
             // Achievements for the games they actually play. Earlier results are kept when a lookup fails.
             const prevAch = (await dbGet(`platforms/steam_users/${id}/ach`).catch(() => null)) || {};
             const ach = { ...prevAch };
+            fillLastPlayedFromAchievements(library, prevAch);
             let achFetched = 0;
             if (gamesPublic) {
                 const recentIds = new Set((recent?.response?.games || []).map((g) => String(g.appid)));
+                const cutoff = Math.floor(Date.now() / 1000) - RECENT_WINDOW_SEC;
+                for (const [appid, game] of Object.entries(library)) if ((game.l || 0) >= cutoff) recentIds.add(String(appid));
                 // playtime can be hidden by the player's privacy settings (all zeros); then just go through the library
                 const ownedList = owned?.response?.games || [];
                 const anyPlaytime = ownedList.some((g) => (g.playtime_forever || 0) > 0);
-                const played = ownedList.filter((g) => !anyPlaytime || (g.playtime_forever || 0) > 0)
-                    .sort((x, y) => (recentIds.has(String(y.appid)) - recentIds.has(String(x.appid))) || (y.playtime_forever - x.playtime_forever))
+                const played = ownedList.filter((g) => !anyPlaytime || (g.playtime_forever || 0) > 0 || recentIds.has(String(g.appid)))
+                    .sort((x, y) => (recentIds.has(String(y.appid)) - recentIds.has(String(x.appid))) || ((library[y.appid]?.l || 0) - (library[x.appid]?.l || 0)) || (y.playtime_forever - x.playtime_forever))
                     .slice(0, ACH_MAX_GAMES);
                 for (const g of played) {
                     if (achFetched >= ACH_MAX_PER_RUN) break;
@@ -316,6 +396,8 @@ async function main() {
                 achTotals.games++; achTotals.got += a.got || 0; achTotals.total += a.total;
                 if (a.got === a.total) achTotals.perfect++;
             }
+            fillLastPlayedFromAchievements(library, ach);
+            const recentGames = recentFromLibrary(library, recent);
 
             await dbSet(`platforms/steam_users/${id}`, {
                 profile: {
@@ -332,10 +414,7 @@ async function main() {
                 games: {
                     public: gamesPublic,
                     count: owned?.response?.game_count || 0,
-                    recent: (recent?.response?.games || []).map((g) => ({
-                        appid: g.appid, name: g.name || `App ${g.appid}`,
-                        minutes2w: g.playtime_2weeks || 0, minutesTotal: g.playtime_forever || 0
-                    }))
+                    recent: recentGames
                 },
                 library,
                 ach,
@@ -343,7 +422,7 @@ async function main() {
                 updated_at: Date.now()
             });
             ok++;
-            await saveToFriendCodes(id, accounts, users, p, library, ach, achTotals, owned, recent).catch((e) => console.warn(`[STEAM] friend-code save for ${id}: ${e.message}`));
+            await saveToFriendCodes(id, accounts, users, p, library, ach, achTotals, owned, recentGames).catch((e) => console.warn(`[STEAM] friend-code save for ${id}: ${e.message}`));
             console.log(`[STEAM] ${p.personaname || id}: ${friendIds.length} friends, ${Object.keys(library).length} games, ${achTotals.got}/${achTotals.total} achievements in ${achTotals.games} games (${achFetched} fetched)${isPublic ? "" : " (profile not public)"}${acct.key && !acct.badKey ? " [own key]" : ""}.`);
             await sleep(300);
         } catch (e) {
@@ -355,4 +434,8 @@ async function main() {
     if (failed && !ok) process.exit(1);
 }
 
-main().then(() => process.exit(0)).catch((e) => { console.error(`[STEAM] ${e.stack || e.message}`); process.exit(1); });
+if (require.main === module) {
+    main().then(() => process.exit(0)).catch((e) => { console.error(`[STEAM] ${e.stack || e.message}`); process.exit(1); });
+}
+
+module.exports = { steamIdCandidates, steamIdFromUser, fillLastPlayedFromAchievements, recentFromLibrary, lastUnlockUnix, safeKey };

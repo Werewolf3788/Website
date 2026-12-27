@@ -1809,7 +1809,7 @@ window.appState.syncFriendsProgress = async function() {
             // Live "playing now" on every platform: the shared reader in assets/now-playing.js
             const nowPlays = window.WWNowPlaying ? await window.WWNowPlaying.read(rtdb, nowWho).catch(() => []) : [];
             var sid = String(profile.steam_id || '').trim();
-            try { if (sid && !/^7656119\d{10}$/.test(sid)) { const vn = (await rtdb.ref(`/platforms/steam_vanity/${sid.toLowerCase()}`).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; } } catch (e) {}
+            try { if (sid && !/^7656119\d{10}$/.test(sid)) { const keys = [...new Set([sid, sid.replace(/\s+/g, ''), sid.replace(/[^A-Za-z0-9_-]/g, '')].map(s => s.toLowerCase().replace(/[.$#\[\]\/]/g, '_')).filter(Boolean))]; let vn = ''; for (const k of keys) { vn = (await rtdb.ref(`/platforms/steam_vanity/${k}`).once('value')).val(); if (typeof vn === 'string' && vn) break; } sid = typeof vn === 'string' ? vn : ''; } } catch (e) {}
             // Steam friends: their unlocked achievements count as the matching trophy cards (matched by name).
             const appid = this.gameData && this.gameData.platforms && this.gameData.platforms.steam && this.gameData.platforms.steam.appId;
             if (appid && friendPlat === 'steam' && typeof sid === 'string' && /^7656119\d{10}$/.test(sid)) {

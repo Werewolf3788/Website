@@ -117,7 +117,12 @@
     var sid = String(who.steam || '').trim(); if (!sid) return null;
     var m = sid.match(/\b(7656119\d{10})\b/) || sid.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);
     if (m) sid = m[1];
-    if (!/^7656119\d{10}$/.test(sid)) { var vn = await dbGet(db, 'platforms/steam_vanity/' + safe(sid.toLowerCase())); sid = typeof vn === 'string' ? vn : ''; }
+    if (!/^7656119\d{10}$/.test(sid)) {
+      var keys = [safe(sid.toLowerCase()), safe(sid.toLowerCase().replace(/\s+/g, '')), safe(sid.toLowerCase().replace(/[^a-z0-9_-]/g, ''))];
+      var vn = null;
+      for (var vi = 0; vi < keys.length && !vn; vi++) { if (keys[vi]) vn = await dbGet(db, 'platforms/steam_vanity/' + keys[vi]); }
+      sid = typeof vn === 'string' ? vn : '';
+    }
     if (!sid) return null;
     var sp = await dbGet(db, 'platforms/steam_users/' + sid + '/profile');
     if (sp) av.push(sp.avatar);

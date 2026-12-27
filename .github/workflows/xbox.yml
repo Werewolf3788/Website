@@ -1,8 +1,8 @@
 # File: .github/workflows/xbox.yml
 # Xbox/Microsoft sync -> Ray's Firebase (RTDB), same project PSN sync writes to.
-# Every tracked account's gamertag + OpenXBL key come from Kevin's DB (the user
-# pastes their key into Settings -> Xbox / Microsoft sync), so no per-person
-# GitHub secret is needed here the way PSN_NPSSO_* secrets are for PSN.
+# Gamertags and OpenXBL keys come from Kevin's DB (Settings -> Xbox / Microsoft sync).
+# A member with a gamertag/XUID but no key of their own is looked up with a shared
+# OpenXBL key already saved by the owner or another member. No per-person GitHub secret.
 name: Xbox Sync
 
 on:

@@ -412,7 +412,8 @@ function cleanSteam(v){v=String(v||'').trim();
   const c=v.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);if(c)return c[1];
   return v.replace(/\/+$/,'')}
 async function steamId64(){const v=cleanSteam($('steam_id').value);if(!v)return'';if(/^7656119\d{10}$/.test(v))return v;
-  try{return (await db.ref('platforms/steam_vanity/'+v.toLowerCase().replace(/[.$#\[\]\/]/g,'_')).get()).val()||''}catch(e){return''}}
+  try{const keys=[...new Set([v,v.replace(/\s+/g,''),v.replace(/[^A-Za-z0-9_-]/g,'')].map(s=>s.toLowerCase().replace(/[.$#\[\]\/]/g,'_')).filter(Boolean))];
+    for(const k of keys){const id=(await db.ref('platforms/steam_vanity/'+k).get()).val();if(id)return id}return''}catch(e){return''}}
 async function showSteam(){const st=$('steamState');st.textContent='';const raw=$('steam_id').value.trim();if(!raw)return;
   const id=await steamId64();
   if(!id){st.textContent='Saved. Your custom name is matched to a Steam ID on the next sync (every 2 hours).';st.style.color='var(--text-muted)';return}

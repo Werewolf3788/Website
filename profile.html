@@ -210,7 +210,11 @@ function privateMsg() {
 async function steamId64(raw) {
   let id = String(raw || '').trim().replace(/\/+$/, '').split('/').pop();
   if (!id || /^7656119\d{10}$/.test(id)) return id;
-  try { const v = (await W.db.ref('platforms/steam_vanity/' + id.toLowerCase().replace(/[.$#\[\]\/]/g, '_')).once('value')).val(); return typeof v === 'string' ? v : ''; } catch (e) { return ''; }
+  try {
+    const keys = [...new Set([id, id.replace(/\s+/g, ''), id.replace(/[^A-Za-z0-9_-]/g, '')].map(s => s.toLowerCase().replace(/[.$#\[\]\/]/g, '_')).filter(Boolean))];
+    for (const k of keys) { const v = (await W.db.ref('platforms/steam_vanity/' + k).once('value')).val(); if (typeof v === 'string' && v) return v; }
+    return '';
+  } catch (e) { return ''; }
 }
 async function publishPublic() {
   try {
@@ -570,7 +574,7 @@ async function friendNowPlaying(key, code, prof, fo) {
     if (xt) { try { const r = await fetch(`${STATS_DB}/xbox/gamertags/${encodeURIComponent(xt)}.json?t=${now}`); const xd = r.ok ? await r.json() : null;
       if (xd && /online/i.test(xd.presenceState || '') && xd.presenceText && !/^(home|online)$/i.test(String(xd.presenceText).trim())) plays.push({ platform:'Xbox', title:String(xd.presenceText).trim(), status:'' }); } catch (e) {} }
     let sid = String(prof.steam_id || '').trim();
-    if (sid && !/^7656119\d{10}$/.test(sid)) { try { const v = (await W.db.ref('platforms/steam_vanity/' + sid.toLowerCase().replace(/[.$#\[\]\/]/g, '_')).once('value')).val(); sid = typeof v === 'string' ? v : ''; } catch (e) { sid = ''; } }
+    if (sid && !/^7656119\d{10}$/.test(sid)) { try { const keys = [...new Set([sid, sid.replace(/\s+/g, ''), sid.replace(/[^A-Za-z0-9_-]/g, '')].map(s => s.toLowerCase().replace(/[.$#\[\]\/]/g, '_')).filter(Boolean))]; let v = ''; for (const k of keys) { v = (await W.db.ref('platforms/steam_vanity/' + k).once('value')).val(); if (typeof v === 'string' && v) break; } sid = typeof v === 'string' ? v : ''; } catch (e) { sid = ''; } }
     if (sid) { try { const sp = (await W.db.ref('platforms/steam_users/' + sid + '/profile').once('value')).val(); if (sp && sp.currentGame) plays.push({ platform:'Steam', title:sp.currentGame, status:'' }); } catch (e) {} }
   } catch (e) { console.warn('[friend now playing]', code, e); }
   return plays;
