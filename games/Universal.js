@@ -2417,7 +2417,7 @@ function ensureUniversalStyles() {
         .item-code { display: inline-block; margin-left: 4px; padding: 1px 7px; border-radius: 6px; background: #0f172a; border: 1px solid #334155; color: #fbbf24; font: 800 .72rem/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .04em; vertical-align: middle; user-select: all; }
         .wm-view-btn { margin-top: 8px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #93c5fd; font-size: .78rem; font-weight: 800; cursor: pointer; }
         .wm-view-btn:hover { background: #1e293b; color: #fff; }
-        .wm-bar { position: relative; z-index: 6; min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; }
+        .wm-bar { position: relative; z-index: 6; min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; overflow: visible; }
         .wm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .75rem; font-weight: 800; cursor: pointer; }
         .wm-chip.off { opacity: .4; }
         .wm-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
@@ -2427,7 +2427,11 @@ function ensureUniversalStyles() {
         .wm-pop { position: absolute; left: 10px; bottom: 10px; right: 10px; max-width: 420px; background: rgba(15,23,42,.96); border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; color: #e2e8f0; font-size: .8rem; z-index: 4; }
         .wm-pop b { color: #fff; font-size: .9rem; }
         .wm-pop .wm-pop-x { position: absolute; right: 8px; top: 6px; background: none; border: 0; color: #94a3b8; font-size: 1rem; cursor: pointer; }
-        .wm-count { font-size: .75rem; color: #94a3b8; margin-left: auto; }
+        .wm-count { margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+            padding: 5px 14px; border-radius: 999px; border: 1px solid #475569; background: #0b1220; color: #f8fafc;
+            font-size: .75rem; font-weight: 800; letter-spacing: .01em; line-height: 1.35; white-space: nowrap;
+            box-shadow: 0 1px 0 rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+            text-shadow: 0 1px 1px rgba(0,0,0,.85); }
         .tier-row { margin-top: 10px; }
         .tier-box { width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.22);
             background: #0f172a; color: #94a3b8; font-size: 0.8rem; font-weight: 800; cursor: pointer;
@@ -2479,8 +2483,8 @@ function ensureUniversalStyles() {
         .wallet-meter { font-size: 0.78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
         .wm-num { font-weight: 800; color: #fbbf24; }
         .wm-num.ok { color: #86efac; }
-        .wm-bar { flex: 1 1 120px; height: 6px; border-radius: 999px; background: #0f172a; overflow: hidden; min-width: 80px; }
-        .wm-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e); }
+        .wm-meter { flex: 1 1 120px; height: 6px; border-radius: 999px; background: #0f172a; overflow: hidden; min-width: 80px; }
+        .wm-meter > span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e); }
         .harvest-form { display: flex; flex-wrap: wrap; gap: 8px; }
         .hunt-input { flex: 1 1 140px; padding: 8px 10px; min-width: 0; max-width: 100%; box-sizing: border-box; }
         select.hunt-input { text-overflow: ellipsis; }
@@ -3636,7 +3640,7 @@ function xpNeededFor(level) { const v = (levelsData().xp_to_next_level || {})[St
 function levelReward(level) { return (levelsData().rewards || {})[String(level)] || null; }
 function meterHtml(needed, total, unit) {
     const pct = total ? Math.min(100, Math.round(((total - needed) / total) * 100)) : 0;
-    return `<span class="wm-num${needed <= 0 ? ' ok' : ''}">${needed <= 0 ? '✔ ' : ''}${fmtNum(Math.max(0, needed))}/${fmtNum(total)}${unit ? ' ' + unit : ''}</span><span class="wm-bar"><span style="width:${pct}%"></span></span>`;
+    return `<span class="wm-num${needed <= 0 ? ' ok' : ''}">${needed <= 0 ? '✔ ' : ''}${fmtNum(Math.max(0, needed))}/${fmtNum(total)}${unit ? ' ' + unit : ''}</span><span class="wm-meter"><span style="width:${pct}%"></span></span>`;
 }
 const setVal = (id, v) => { const el = document.getElementById(id); if (el && document.activeElement !== el) el.value = v; };
 
@@ -4180,7 +4184,7 @@ function renderWalletUI() {
                 <span class="trophy-rank" style="background:${st.color};color:#020617">${st.urgency}</span>
                 <h3 style="color:#fff;font-size:0.95rem;margin-top:4px;">${escapeHtml(x.name || 'Tracked animal')} — ${escapeHtml(x.species)}${x.sex ? ` (${escapeHtml(x.sex)})` : ''}</h3>
                 <div style="font-size:0.78rem;color:#cbd5e1;">Age now ~${st.ageNow}/${escapeHtml(String(x.maxAge))} yrs${stage ? ` · ${stage}` : ''} · Fitness ${escapeHtml(String(x.fitness || '?'))}%${x.location ? ` · ${escapeHtml(x.location)}` : ''}</div>
-                <div class="wallet-meter"><span class="wm-num">${st.daysLeft > 0 ? `${fmtGameSpan(st.daysLeft)} left` : 'Time is up'}</span><span class="wm-bar"><span style="width:${pct}%;background:${st.color}"></span></span></div>
+                <div class="wallet-meter"><span class="wm-num">${st.daysLeft > 0 ? `${fmtGameSpan(st.daysLeft)} left` : 'Time is up'}</span><span class="wm-meter"><span style="width:${pct}%;background:${st.color}"></span></span></div>
                 <div style="font-size:0.72rem;color:#94a3b8;">Seen game day ${escapeHtml(String(x.sightedDay))} ${escapeHtml(x.sightedTime || '')} · Dies around game day ${Math.floor(st.dieDay)}${lc && lc.conflict ? ' · lifecycle notes disagree, using the shorter max age' : ''}</div>
                 <div style="font-size:0.78rem;color:#e2e8f0;margin-top:4px;">${st.msg}${x.notes ? ` · ${escapeHtml(x.notes)}` : ''}</div></div>
                 <div style="display:flex;flex-direction:column;gap:6px;">

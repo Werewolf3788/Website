@@ -209,7 +209,7 @@ assert.ok(uni.includes('coordNearbySection'), 'coord search lists nearby cards c
 assert.ok(uni.includes('nearbyDistanceLabel'), 'nearby badges include compass direction');
 assert.ok(uni.includes('nearbyCategoryChipHtml'), 'nearby cards keep a category label');
 assert.ok(uni.includes('#${i + 1} · ${dist}'), 'nearby badges keep rank, distance, and direction');
-assert.ok(allHtml.includes('Universal.js?v=20261227h'), 'cache-bust Universal.js after nearby coord order');
+assert.ok(allHtml.includes('Universal.js?v=20261227i'), 'cache-bust Universal.js after map counter contrast fix');
 assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'cache-bust coord-search.js after compass direction');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);
