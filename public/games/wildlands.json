@@ -1091,7 +1091,7 @@
   "lastUpdated": "",
   "overallProgress": 0,
   "resources_title": "Skill points & resources I have",
-  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically.",
+  "resources_note": "Match the 5-icon HUD at the top of your Skills menu. Type 9550, 10k, 15k, or 12.5k. It saves automatically.",
   "resources": [
     {
       "id": "skill_points",
@@ -1107,19 +1107,19 @@
     },
     {
       "id": "medication",
-      "name": "Medication",
+      "name": "Medicine",
       "emoji": "💊",
       "hint": "Tag medical supplies."
     },
     {
       "id": "comms",
-      "name": "Comms Tools",
+      "name": "Comms",
       "emoji": "📡",
       "hint": "Tag comms supplies."
     },
     {
       "id": "food",
-      "name": "Food Rations",
+      "name": "Food",
       "emoji": "🥫",
       "hint": "Tag food supplies."
     }

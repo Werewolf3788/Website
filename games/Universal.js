@@ -1167,10 +1167,17 @@ function loadSteamAchievementNames(st) {
 
 window.appState.applyStateToUI = function() {
     window.dispatchEvent(new Event('ww-state'));   // lets add-ons like cotw-kills.js re-read your save and your squad's
-    // Editable resource counters ("resources" in the game JSON): show the saved amounts.
+    // Editable resource counters ("resources" in the game JSON): show compact HUD amounts.
     document.querySelectorAll('.res-input[data-res]').forEach(el => {
-        if (document.activeElement === el) return;
-        el.value = (this.wallet && this.wallet['res_' + el.dataset.res]) || 0;
+        const n = walletResInt(this.wallet && this.wallet['res_' + el.dataset.res]);
+        if (document.activeElement !== el) el.value = formatCompactHud(n);
+        const name = el.getAttribute('aria-label') || el.dataset.res;
+        el.title = name + ': ' + n.toLocaleString('en-US');
+        const slot = el.closest('.wl-hud-slot');
+        if (slot) {
+            const hint = slot.getAttribute('data-hint');
+            slot.title = name + (hint ? ' — ' + hint : '') + ': ' + n.toLocaleString('en-US');
+        }
     });
     // Ghost profile text boxes (My Wildlands profile): refill from the saved wallet once it loads.
     document.querySelectorAll('input[data-pf]').forEach(el => {
@@ -1208,7 +1215,7 @@ window.appState.applyStateToUI = function() {
         }));
         const keys = Object.keys(RES_LABELS).filter(k => need[k]);
         remEl.innerHTML = keys.length
-            ? '<b>Still needed to max every skill:</b> ' + keys.map(k => `<span class="rc-part ${resHave(k) >= need[k] ? 'rc-ok' : 'rc-short'}">${RES_LABELS[k].emoji} ${fmtNum(need[k])} ${RES_LABELS[k].short}</span>`).join('')
+            ? '<b>Still needed to max every skill:</b> ' + keys.map(k => `<span class="rc-part ${resHave(k) >= need[k] ? 'rc-ok' : 'rc-short'}" title="${escapeHtml(RES_LABELS[k].short)}: ${fmtNum(need[k])}">${wlHudIconHtml(RES_LABELS[k].res, 16)} ${formatCompactHud(need[k])} ${RES_LABELS[k].short}</span>`).join('')
             : '<span class="rc-done">✓ Every skill is maxed</span>';
     }
     this.recalculateMetrics();
@@ -1540,11 +1547,57 @@ const RES_LABELS = {
     comms: { res: 'comms', emoji: '📡', short: 'Comms' },
     food: { res: 'food', emoji: '🥫', short: 'Food' }
 };
+// In-game Wildlands HUD order. Firestore keys stay res_skill_points / res_gasoline /
+// res_medication / res_comms / res_food; only the icons and labels change.
+const WL_HUD = [
+    { id: 'skill_points', file: 'skill_points.png', label: 'Skill Points' },
+    { id: 'gasoline', file: 'gasoline.png', label: 'Gasoline' },
+    { id: 'medication', file: 'medicine.png', label: 'Medicine' },
+    { id: 'comms', file: 'comms.png', label: 'Comms' },
+    { id: 'food', file: 'food.png', label: 'Food' }
+];
+// Compact HUD numbers: under 10,000 stay plain; 10,000+ become 10k / 12.5k.
+function formatCompactHud(value) {
+    const n = walletResInt(value);
+    if (n < 10000) return String(n);
+    const rounded = Math.round((n / 1000) * 100) / 100;
+    return rounded.toFixed(2).replace(/\.?0+$/, '') + 'k';
+}
+// Accept 15k, 15K, 12.5k, 10k, 9550, 15,000. Always returns a non-negative integer.
+function parseCompactNumber(raw) {
+    if (typeof raw === 'number' && Number.isFinite(raw)) return Math.max(0, Math.round(raw));
+    let s = String(raw == null ? '' : raw).trim().replace(/,/g, '').replace(/\s+/g, '');
+    if (!s) return 0;
+    const m = /^(-?\d+(?:\.\d+)?)([kK])?$/.exec(s);
+    if (!m) return 0;
+    let n = Number(m[1]);
+    if (!Number.isFinite(n)) return 0;
+    if (m[2]) n *= 1000;
+    if (n < 0) return 0;
+    return Math.round(n);
+}
+function walletResInt(value) {
+    if (typeof value === 'number' && Number.isFinite(value)) return Math.max(0, Math.round(value));
+    if (value == null || value === '') return 0;
+    return parseCompactNumber(value);
+}
+function wlHudMeta(resId) {
+    return WL_HUD.find(x => x.id === resId) || null;
+}
+function wlHudIconUrl(file) {
+    return (typeof wmAssetUrl === 'function') ? wmAssetUrl('Images/wildlands/hud-icons/' + file) : ('../Images/wildlands/hud-icons/' + file);
+}
+function wlHudIconHtml(resId, size) {
+    const meta = wlHudMeta(resId);
+    if (!meta) return '';
+    const px = Number(size) || 28;
+    return `<img class="wl-hud-ico" src="${escapeHtml(wlHudIconUrl(meta.file))}" alt="" width="${px}" height="${px}">`;
+}
 function rankCostParts(c) {
     return Object.keys(RES_LABELS).filter(k => Number(c && c[k]) > 0).map(k => [k, Number(c[k])]);
 }
 function resHave(k) {
-    return Number(appState.wallet && appState.wallet['res_' + RES_LABELS[k].res]) || 0;
+    return walletResInt(appState.wallet && appState.wallet['res_' + RES_LABELS[k].res]);
 }
 
 window.appState.setTechLevel = function(id, group, value) {
@@ -2612,6 +2665,26 @@ function ensureUniversalStyles() {
         .res-input { width: 100%; flex: 0 0 auto; height: auto; min-height: 0; padding: 8px 10px; font-size: 1.05rem; font-weight: 700; text-align: center; }   /* flex: 0 stops the search box's 260px flex size turning into a 260px-tall box inside these columns */
         .res-box-weapon .res-input { text-align: left; font-size: 0.95rem; min-height: 44px; }
         .res-hint { font-size: 0.68rem; color: #94a3b8; line-height: 1.3; }
+        .wl-hud-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+            padding: 10px; border-radius: 12px; background: linear-gradient(180deg, #0b1220, #111827);
+            border: 1px solid rgba(255,255,255,0.14); }
+        .wl-hud-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+            padding: 6px 4px; border-radius: 10px; }
+        .wl-hud-ico { width: 36px; height: 36px; object-fit: contain; display: block;
+            filter: drop-shadow(0 1px 2px rgba(0,0,0,0.75)); }
+        .wl-hud-label { font-size: 0.68rem; font-weight: 800; color: #e2e8f0; text-align: center; line-height: 1.2; }
+        .wl-hud-slot .res-input { width: 100%; max-width: 7.5rem; padding: 6px 6px; font-size: 1rem; }
+        .wl-hud-level { max-width: 180px; margin-bottom: 10px; }
+        @media (max-width: 900px) {
+            .wl-hud-bar { gap: 6px; padding: 8px; }
+            .wl-hud-ico { width: 32px; height: 32px; }
+            .wl-hud-slot .res-input { font-size: 0.95rem; padding: 6px 4px; }
+        }
+        @media (max-width: 560px) {
+            .wl-hud-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .wl-hud-ico { width: 28px; height: 28px; }
+            .wl-hud-label { font-size: 0.64rem; }
+        }
         .wallet-meter { font-size: 0.78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
         .wm-num { font-weight: 800; color: #fbbf24; }
         .wm-num.ok { color: #86efac; }
@@ -4586,7 +4659,7 @@ window.appState.setWalletHours = function(field, value) {
 window.appState.setWallet = function(field, value) {
     if (field === 'gameTime') this.wallet.gameTime = value || '00:00';
     else {
-        const n = Math.max(0, Math.floor(Number(value) || 0));
+        const n = /^res_/.test(field) ? parseCompactNumber(value) : Math.max(0, Math.floor(Number(value) || 0));
         if (field === 'level') { this.wallet.level = Math.max(1, n); this.wallet.xpNext = null; }
         else if (field === 'xpNext') this.wallet.xpNext = n || null;
         else if (field === 'gameDay') this.wallet.gameDay = Math.max(1, n);
@@ -4721,7 +4794,7 @@ function nextUnlocksList() {
 function nextUnlocksHtml() {
     const list = nextUnlocksList();
     if (!list.length) return '<div class="muted">Nothing left to unlock, or the skill list is still loading.</div>';
-    const fmt = (parts) => parts.map(([k, n]) => `${RES_LABELS[k].emoji} ${Number(n).toLocaleString()}`).join(' ');
+    const fmt = (parts) => parts.map(([k, n]) => `${wlHudIconHtml(RES_LABELS[k].res, 14)} ${formatCompactHud(n)}`).join(' ');
     const row = (r) => `<div style="padding:6px 0;border-top:1px solid #334155;font-size:0.82rem;color:#e2e8f0"><b>${escapeHtml(r.name)}</b> rank ${r.rank}${r.effect ? ' (' + escapeHtml(r.effect) + ')' : ''} <span style="color:#94a3b8">costs ${fmt(r.parts)}</span>${r.lock ? ` <span style="color:#fbbf24">needs level ${r.lock}</span>` : (r.missing.length ? ` <span style="color:#f87171">short ${fmt(r.missing)}</span>` : ' <span style="color:#22c55e;font-weight:700">you can buy this now</span>')}</div>`;
     const now = list.filter(r => !r.lock && !r.missing.length), soon = list.filter(r => !(!r.lock && !r.missing.length));
     return (now.length ? `<div style="font-weight:700;color:#22c55e;margin-bottom:2px">Affordable now (${now.length})</div>` + now.slice(0, 8).map(row).join('') : '<div class="muted">Nothing affordable with the numbers you entered.</div>')
@@ -4840,6 +4913,20 @@ function profilePanelHtml(data) {
 function resourcePanelHtml(data) {
     const list = toArr(data && data.resources).filter(r => r && r.id && r.name);
     if (!list.length) return '';
+    const hudReady = WL_HUD.every(h => list.some(r => r.id === h.id));
+    const hudList = hudReady ? WL_HUD.map(h => list.find(r => r.id === h.id)) : list;
+    const slot = (r) => {
+        const meta = wlHudMeta(r.id) || { label: r.name, file: '' };
+        const n = walletResInt(appState.wallet && appState.wallet['res_' + r.id]);
+        const label = meta.label || r.name;
+        const tip = `${label}${r.hint ? ' — ' + r.hint : ''}: ${n.toLocaleString('en-US')}`;
+        return `
+                <label class="wl-hud-slot" data-hint="${escapeHtml(r.hint || '')}" title="${escapeHtml(tip)}">
+                    ${meta.file ? `<img class="wl-hud-ico" src="${escapeHtml(wlHudIconUrl(meta.file))}" alt="${escapeHtml(label)}" width="36" height="36">` : ''}
+                    <span class="wl-hud-label">${escapeHtml(label)}</span>
+                    <input class="uni-search-input res-input" data-res="${escapeHtml(r.id)}" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="${escapeHtml(label)}" title="${escapeHtml(label + ': ' + n.toLocaleString('en-US'))}" value="${escapeHtml(formatCompactHud(n))}" onchange="appState.setWallet('res_${escapeHtml(r.id)}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
+                </label>`;
+    };
     return `
     <section class="category-section">
         <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🎒 ${escapeHtml(data.resources_title || 'Resources I have')}</h2>${sectionHeaderToolsHtml()}</div>
@@ -4847,18 +4934,19 @@ function resourcePanelHtml(data) {
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(data.resources_note || 'Type in what your game shows. It saves automatically.')}</p>
             ${data.resources_cost_note ? `<p style="color:#94a3b8; font-size:0.72rem; margin:-4px 0 10px;">${escapeHtml(data.resources_cost_note)}</p>` : ''}
             <div id="resRemaining" class="res-remaining"></div>
+            <label class="res-box wl-hud-level" title="Your in-game player level. Skills locked behind a level show it here once you're high enough.">
+                <span class="res-name">🎖️ Player Level</span>
+                <input class="uni-search-input res-input" id="wildlandsLevelInput" type="number" min="1" inputmode="numeric" value="${Number(appState.wallet && appState.wallet.level) || 1}" onchange="appState.setWallet('level', this.value)">
+            </label>
+            ${hudReady ? `<div class="wl-hud-bar" role="group" aria-label="Wildlands skill points and resources">${hudList.map(slot).join('')}</div>` : `
             <div class="res-grid">
-                <label class="res-box" title="Your in-game player level. Skills locked behind a level show it here once you're high enough.">
-                    <span class="res-name">🎖️ Player Level</span>
-                    <input class="uni-search-input res-input" id="wildlandsLevelInput" type="number" min="1" inputmode="numeric" value="${Number(appState.wallet && appState.wallet.level) || 1}" onchange="appState.setWallet('level', this.value)">
-                </label>
                 ${list.map(r => `
                 <label class="res-box" title="${escapeHtml(r.hint || '')}">
                     <span class="res-name">${escapeHtml(r.emoji || '')} ${escapeHtml(r.name)}</span>
-                    <input class="uni-search-input res-input" data-res="${escapeHtml(r.id)}" type="number" min="0" inputmode="numeric" value="${Number(appState.wallet && appState.wallet['res_' + r.id]) || 0}" onchange="appState.setWallet('res_${escapeHtml(r.id)}', this.value)">
+                    <input class="uni-search-input res-input" data-res="${escapeHtml(r.id)}" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="${escapeHtml(formatCompactHud(walletResInt(appState.wallet && appState.wallet['res_' + r.id])))}" onchange="appState.setWallet('res_${escapeHtml(r.id)}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
                     ${r.hint ? `<span class="res-hint">${escapeHtml(r.hint)}</span>` : ''}
                 </label>`).join('')}
-            </div>
+            </div>`}
         </div>
     </section>`;
 }

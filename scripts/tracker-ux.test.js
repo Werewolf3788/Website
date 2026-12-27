@@ -83,6 +83,6 @@ assert.ok(uni.includes('🗂️ ${escapeHtml(humanize(cKey))}${contentTierPillHt
 assert.ok(!uni.includes('🗂️ ${escapeHtml(humanize(cKey))} (${items.length})'), 'collectible titles no longer duplicate the total');
 assert.ok(uni.includes('badge.innerText = `${done}/${total}`'), 'headers show found/total');
 assert.ok(uni.includes("badge.classList.toggle('is-complete', done === total)"), 'completed folders highlight the count');
-assert.ok(all.includes('Universal.js?v=20261227i'), 'tracker cache-busts the section count update');
+assert.ok(all.includes('Universal.js?v=20261227j'), 'tracker cache-busts the section count update');
 assert.ok(all.includes('.sec-progress.is-complete'), 'completed count badge is styled');
 console.log('tracker-ux.test.js ok');
