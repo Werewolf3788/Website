@@ -24,7 +24,7 @@ assert.ok(!uni.includes('${escapeHtml(sf)} (${total})'), 'nested subfolders no l
 assert.ok(uni.includes('.sec-progress.is-complete'), 'complete progress badge has a high-contrast style');
 assert.ok(allHtml.includes('.sec-progress.is-complete'), 'all.html styles the complete progress badge');
 assert.ok(allHtml.includes('Universal.js?v=20261227k'), 'cache-bust Universal.js after Wildlands HUD wallet update');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v17'"), 'bump service worker cache after Wildlands HUD wallet update');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v18'"), 'bump service worker cache after mobile header and ads update');
 assert.ok(uni.includes('.wm-count { margin-left: auto; flex: 0 0 auto;'), 'map counter contrast fix from main is preserved');
 assert.ok(uni.includes('.wm-meter { flex: 1 1 120px;'), 'wallet meters keep the renamed progress class');
 
