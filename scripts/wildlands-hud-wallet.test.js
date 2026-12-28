@@ -43,7 +43,7 @@ assert.ok(uni.includes("res_medication") || uni.includes("medication: { file: 'm
 assert.ok(uni.includes("skill_points: { file: 'skill_points.png', label: 'Skill Points' }"), 'Skill Points uses the HUD icon');
 assert.ok(uni.includes("medication: { file: 'medicine.png', label: 'Medicine' }"), 'Medicine uses medicine.png while keeping medication id');
 assert.ok(allHtml.includes('Universal.js?v=20261227k'), 'cache-bust Universal.js after Wildlands HUD wallet update');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v17'"), 'bump service worker cache after Wildlands HUD wallet update');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v18'"), 'bump service worker cache after mobile header and ads update');
 
 const none = () => null;
 const app = { database: none };
