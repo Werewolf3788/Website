@@ -347,18 +347,36 @@
           var np = prof.now_playing;
           if (!item.plays.length && np && np.t && now - np.t < 150000) item.plays.push({ kind: 'mobile', game: np.game, title: np.title, status: np.status || '', room: np.room, open: np.open | 0 });
           var tag = prof.psn_username || fo.psn_username;
-          if (tag) {
-            // PlayStation presence lives in the playstation-stats database, not the site's own one.
-            var ps = null, psTags = [tag]; if (String(tag).toLowerCase() !== tag) psTags.push(String(tag).toLowerCase());
-            for (var pi = 0; pi < psTags.length && !ps; pi++) { try { var pr2 = await fetch('https://playstation-stats-default-rtdb.firebaseio.com/psn/gamertags/' + encodeURIComponent(psTags[pi]) + '.json?t=' + Date.now()); if (pr2.ok) ps = await pr2.json(); } catch (e) {} }
-            if (ps && (ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|standby)$/i.test(String(ps.currentGame))) { var gs = String(ps.gameStatus || ps.currentGameActivity || '').trim(); item.plays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: gs && gs.toLowerCase() !== String(ps.currentGame).toLowerCase() ? gs : '' }); }
-          }
           var xt = String(prof.xbox_gamertag || fo.xbox_gamertag || '').trim();
-          if (xt) { try { var xr = await fetch('https://playstation-stats-default-rtdb.firebaseio.com/xbox/gamertags/' + encodeURIComponent(xt) + '.json?t=' + Date.now()); var xd = xr.ok ? await xr.json() : null; if (xd && /online/i.test(xd.presenceState || '') && xd.presenceText && !/^(home|online)$/i.test(String(xd.presenceText).trim())) item.plays.push({ kind: 'console', platform: 'Xbox', title: String(xd.presenceText), status: '' }); } catch (e) {} }
-          var sid = String(prof.steam_id || '').trim();
-          if (sid) {
-            if (!/^7656119\d{10}$/.test(sid)) { var vn = (await db.ref('platforms/steam_vanity/' + sid.toLowerCase()).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; }
-            if (sid) { var sp = (await db.ref('platforms/steam_users/' + sid + '/profile').once('value')).val(); if (sp && sp.currentGame) item.plays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' }); }
+          if (window.WWNowPlaying && window.WWNowPlaying.read) {
+            var steam = prof.steam_id;
+            if (!steam && WWNowPlaying.steamFriends && WWNowPlaying.matchSteamFriend) {
+              try {
+                var meProf = (await db.ref('users/' + key).once('value')).val() || {};
+                if (meProf.steam_id) {
+                  var cards = await WWNowPlaying.steamFriends(db, meProf.steam_id);
+                  var hit = WWNowPlaying.matchSteamFriend(cards, { steam: prof.steam_id, displayName: prof.display_name, username: prof.username, name: item.name });
+                  if (hit) steam = hit.id;
+                }
+              } catch (e) {}
+            }
+            var rows = await window.WWNowPlaying.read(db, { code: code, psn: tag, xbox: xt, steam: steam, nowPlaying: np });
+            rows.forEach(function (p) {
+              if (p.src === 'mobile') return;
+              item.plays.push({ kind: p.kind === 'last' ? 'last' : 'console', platform: p.platform, title: p.title, status: p.kind === 'last' ? 'Last played' : (p.status || '') });
+            });
+          } else {
+            if (tag) {
+              var ps = null, psTags = [tag]; if (String(tag).toLowerCase() !== tag) psTags.push(String(tag).toLowerCase());
+              for (var pi = 0; pi < psTags.length && !ps; pi++) { try { var pr2 = await fetch('https://playstation-stats-default-rtdb.firebaseio.com/psn/gamertags/' + encodeURIComponent(psTags[pi]) + '.json?t=' + Date.now()); if (pr2.ok) ps = await pr2.json(); } catch (e) {} }
+              if (ps && (ps.online === true || ps.online === 'true') && ps.currentGame && !/^(idle|standby)$/i.test(String(ps.currentGame))) { var gs = String(ps.gameStatus || ps.currentGameActivity || '').trim(); item.plays.push({ kind: 'console', platform: ps.displayPlatform || ps.platform || 'PlayStation', title: ps.currentGame, status: gs && gs.toLowerCase() !== String(ps.currentGame).toLowerCase() ? gs : '' }); }
+            }
+            if (xt) { try { var xr = await fetch('https://playstation-stats-default-rtdb.firebaseio.com/xbox/gamertags/' + encodeURIComponent(xt) + '.json?t=' + Date.now()); var xd = xr.ok ? await xr.json() : null; if (xd && /online/i.test(xd.presenceState || '') && xd.presenceText && !/^(home|online)$/i.test(String(xd.presenceText).trim())) item.plays.push({ kind: 'console', platform: 'Xbox', title: String(xd.presenceText), status: '' }); } catch (e) {} }
+            var sid = String(prof.steam_id || '').trim();
+            if (sid) {
+              if (!/^7656119\d{10}$/.test(sid)) { var vn = (await db.ref('platforms/steam_vanity/' + sid.toLowerCase()).once('value')).val(); sid = typeof vn === 'string' ? vn : ''; }
+              if (sid) { var sp = (await db.ref('platforms/steam_users/' + sid + '/profile').once('value')).val(); if (sp && sp.currentGame) item.plays.push({ kind: 'console', platform: 'Steam', title: sp.currentGame, status: '' }); }
+            }
           }
         }
       } catch (e) { console.warn('friend extras', e); }

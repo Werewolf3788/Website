@@ -8,6 +8,24 @@ const db = { ref: (p) => ({ once: async () => ({ val: () => p.startsWith("mobile
 window.WWNowPlaying.read(db, { code: "abc", psn: "X", xbox: "Y", steam: "https://steamcommunity.com/profiles/76561198000000000" }).then(async (r) => {
     assert.deepStrictEqual(r.map((p) => p.src + ":" + p.title), ["mobile:Frog", "psn:Hunt", "xbox:Halo", "steam:Portal"]);
 
+    const lastDb = { ref: (p) => ({ once: async () => ({ val: () => {
+        if (p === "platforms/steam_users/76561198216291811") return { profile: { name: "Phoenix Darkfire", state: "offline", currentGame: null }, games: { lastPlayed: { appid: 1086940, name: "Baldur's Gate 3", icon: "bg3" }, recent: [{ appid: 1086940, name: "Baldur's Gate 3" }] } };
+        if (p.startsWith("mobilegames")) return null;
+        return null;
+    } }) }) };
+    global.fetch = async () => ({ ok: true, json: async () => null });
+    const last = await window.WWNowPlaying.read(lastDb, { steam: "76561198216291811" });
+    assert.strictEqual(last.length, 1);
+    assert.strictEqual(last[0].kind, "last");
+    assert.strictEqual(last[0].title, "Baldur's Gate 3");
+    assert.strictEqual(last[0].status, "Last played");
+    const squadLast = await window.WWNowPlaying.squadStatus(lastDb, { steam: "76561198216291811" });
+    assert.strictEqual(squadLast.online, false);
+
+    const cards = [{ id: "76561198216291811", name: "Phoenix Darkfire" }];
+    const hit = window.WWNowPlaying.matchSteamFriend(cards, { displayName: "PHOENIX DARKFIRE", username: "Phoenix Darkfire" });
+    assert.ok(hit && hit.id === "76561198216291811");
+
     const offlineDb = { ref: () => ({ once: async () => ({ val: () => null }) }) };
     global.fetch = async () => ({ ok: true, json: async () => null });
     const offline = await window.WWNowPlaying.squadStatus(offlineDb, { code: "ZZZ", psn: "", userKey: "nobody" });

@@ -17,6 +17,7 @@
  *   PlayStation playstation-stats /psn/gamertags/{tag}         Playstation/psn.js       (presence.yml, every few minutes)
  *   Xbox        playstation-stats /psn/xbox_cards/{tag}        Xbox/xbox.js             (presence.yml)
  *   Steam       platforms/steam_users/{id64}/profile           scripts/steam-sync.js    (presence.yml)
+ *               + games.lastPlayed / games.recent for Invisible / Offline friends
  *   tracker     users/{key}/trackerPresence                    games/Universal.js       (on mark/unmark, throttled)
  */
 (function () {
@@ -113,16 +114,93 @@
     if (!t || !/online/i.test(xc.presenceState || '') || /^(home|online)$/i.test(t)) return null;
     return { src: 'xbox', platform: 'Xbox', icon: '\uD83D\uDFE2', title: t, status: '' };
   }
-  async function steam(db, who, av) {
-    var sid = String(who.steam || '').trim(); if (!sid) return null;
+  function nameKey(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  function steamArt(appid, icon) {
+    var id = String(appid || '').replace(/\D/g, '');
+    if (icon && /^https?:/i.test(icon)) return String(icon).replace(/^http:\/\//i, 'https://');
+    if (icon && id) return 'https://media.steampowered.com/steamcommunity/public/images/apps/' + id + '/' + String(icon).replace(/\.jpg$/i, '') + '.jpg';
+    return id ? 'https://cdn.cloudflare.steamstatic.com/steam/apps/' + id + '/header.jpg' : '';
+  }
+  function lastGameOf(games) {
+    if (!games || typeof games !== 'object') return null;
+    if (games.lastPlayed && games.lastPlayed.name) return games.lastPlayed;
+    var recent = games.recent;
+    if (Array.isArray(recent) && recent[0] && recent[0].name) return recent[0];
+    if (recent && typeof recent === 'object') {
+      var rows = Object.values(recent).filter(Boolean);
+      if (rows[0] && rows[0].name) return rows[0];
+    }
+    return null;
+  }
+  async function resolveSteamId(db, raw) {
+    var sid = String(raw || '').trim(); if (!sid) return '';
     var m = sid.match(/\b(7656119\d{10})\b/) || sid.match(/steamcommunity\.com\/id\/([^\/?#\s]+)/i);
     if (m) sid = m[1];
     if (!/^7656119\d{10}$/.test(sid)) { var vn = await dbGet(db, 'platforms/steam_vanity/' + safe(sid.toLowerCase())); sid = typeof vn === 'string' ? vn : ''; }
-    if (!sid) return null;
-    var sp = await dbGet(db, 'platforms/steam_users/' + sid + '/profile');
+    return /^7656119\d{10}$/.test(sid) ? sid : '';
+  }
+  function cardFromRecord(id, rec) {
+    rec = rec || {};
+    var pr = rec.profile || rec;
+    var games = rec.games || {};
+    var last = lastGameOf(games);
+    var live = !!(pr.currentGame && pr.state && pr.state !== 'offline');
+    return {
+      id: String(id),
+      name: pr.name || '',
+      avatar: pr.avatar || '',
+      profileUrl: pr.profileUrl || ('https://steamcommunity.com/profiles/' + id),
+      state: pr.state || 'offline',
+      currentGame: pr.currentGame || '',
+      currentGameId: pr.currentGameId || '',
+      lastPlayed: last,
+      recent: Array.isArray(games.recent) ? games.recent : [],
+      live: live
+    };
+  }
+  async function steamRecord(db, sid) {
+    var rec = await dbGet(db, 'platforms/steam_users/' + sid);
+    if (rec && (rec.profile || rec.games)) return rec;
+    var profile = await dbGet(db, 'platforms/steam_users/' + sid + '/profile');
+    var games = await dbGet(db, 'platforms/steam_users/' + sid + '/games');
+    if (!profile && !games) return null;
+    return { profile: profile || {}, games: games || {} };
+  }
+  async function steamFriends(db, ownerSteam) {
+    var sid = await resolveSteamId(db, ownerSteam); if (!sid) return [];
+    var fr = await dbGet(db, 'platforms/steam_users/' + sid + '/friends');
+    var list = (fr && Array.isArray(fr.list)) ? fr.list : [];
+    var cards = await Promise.all(list.map(async function (id) {
+      var rec = await steamRecord(db, id);
+      return rec ? cardFromRecord(id, rec) : { id: String(id), name: '', avatar: '', state: 'offline', currentGame: '', lastPlayed: null, recent: [], live: false };
+    }));
+    cards.sort(function (a, b) {
+      return (b.live - a.live) || ((b.lastPlayed && b.lastPlayed.name ? 1 : 0) - (a.lastPlayed && a.lastPlayed.name ? 1 : 0)) || String(a.name).localeCompare(String(b.name));
+    });
+    return cards;
+  }
+  function matchSteamFriend(cards, who) {
+    who = who || {};
+    var sid = String(who.steam || '').match(/\b(7656119\d{10})\b/);
+    if (sid) {
+      var byId = (cards || []).filter(function (c) { return c && c.id === sid[1]; })[0];
+      if (byId) return byId;
+    }
+    var keys = [who.displayName, who.username, who.name, who.handle].map(nameKey).filter(Boolean);
+    if (!keys.length) return null;
+    return (cards || []).filter(function (c) { return c && keys.indexOf(nameKey(c.name)) >= 0; })[0] || null;
+  }
+  async function steam(db, who, av) {
+    var sid = await resolveSteamId(db, who.steam); if (!sid) return null;
+    var rec = await steamRecord(db, sid);
+    var sp = rec && rec.profile;
     if (sp) av.push(sp.avatar);
-    if (!sp || !sp.currentGame || sp.state === 'offline') return null;
-    return { src: 'steam', platform: 'Steam', icon: '\uD83D\uDCBB', title: sp.currentGame, status: '' };
+    if (sp && sp.currentGame && sp.state !== 'offline') {
+      return { src: 'steam', platform: 'Steam', icon: '\uD83D\uDCBB', title: sp.currentGame, status: '', kind: 'now', live: true, appid: sp.currentGameId || '', art: steamArt(sp.currentGameId) };
+    }
+    var last = lastGameOf(rec && rec.games);
+    if (!last || !last.name) return null;
+    return { src: 'steam', platform: 'Steam', icon: '\uD83D\uDCBB', title: last.name, status: 'Last played', kind: 'last', live: false, appid: last.appid || '', art: steamArt(last.appid, last.icon) };
   }
 
   async function squadStatus(db, who) {
@@ -131,6 +209,7 @@
     var profile = who.profile || {};
     var plays = [];
     try { plays = await window.WWNowPlaying.read(db, who); } catch (e) { plays = []; }
+    plays = plays.filter(function (p) { return p && p.kind !== 'last'; });
     var psnPlay = plays.filter(function (p) { return p.src === 'psn'; })[0];
     var mobilePlay = plays.filter(function (p) { return p.src === 'mobile'; })[0];
     var ps = null;
@@ -171,6 +250,14 @@
     TRACKER_FRESH_MS: TRACKER_FRESH_MS,
     psnIsOnline: psnIsOnline,
     trackerIsActive: trackerIsActive,
+    nameKey: nameKey,
+    resolveSteamId: resolveSteamId,
+    steamFriends: steamFriends,
+    matchSteamFriend: matchSteamFriend,
+    steamRecord: steamRecord,
+    cardFromRecord: cardFromRecord,
+    lastGameOf: lastGameOf,
+    steamArt: steamArt,
     read: async function (db, who) {
       who = who || {};
       var now = nowMs();

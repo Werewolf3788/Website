@@ -7,7 +7,9 @@
  *   OUTPUT: /steam_users/{steamId64}
  *             profile  { name, avatar, profileUrl, public, state, currentGame }
  *             friends  { public, count, list:[steamId64...] }
- *             games    { public, count, recent:[...] }
+ *             games    { public, count, recent:[...], lastPlayed }
+ *           Steam friends who are not website users are also written to
+ *           /steam_users/{friendId64} with profile + last-played games.
  *             library  { appid: { n, t, l, i } } n=name t=minutes played l=last played (unix) i=icon hash
  *             ach      { appid: { n, got, total, pct, checked, u:[[apiName, unlockUnix]...] } }  achievements for the
  *                      games they play (recent first, then most played); u = unlocked only
@@ -31,6 +33,7 @@
 const KEVIN_RTDB_URL = "https://entertainment-71888-default-rtdb.firebaseio.com";
 const friendGames = require("./friend-games.js");   // also saves every player's games to Firestore under their friend code
 const { steamArt } = require("./steam-art.js");
+const steamFriends = require("./steam-friends.js");
 const API = "https://api.steampowered.com";
 let SITE_KEY = (process.env.STEAM_API_KEY || "").trim().toUpperCase();
 const KEY_RX = /^[0-9A-F]{32}$/;
@@ -63,6 +66,11 @@ async function dbGet(path) {
 async function dbSet(path, value) {
     if (adminDb) return adminDb.ref(path).set(value);
     const r = await fetch(`${KEVIN_RTDB_URL}/${path}.json${authQ()}`, { method: "PUT", body: JSON.stringify(value) });
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`);
+}
+async function dbUpdate(path, value) {
+    if (adminDb) return adminDb.ref(path).update(value);
+    const r = await fetch(`${KEVIN_RTDB_URL}/${path}.json${authQ()}`, { method: "PATCH", body: JSON.stringify(value) });
     if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`);
 }
 
@@ -284,6 +292,19 @@ async function main() {
                 library[g.appid] = { n: g.name || `App ${g.appid}`, t: g.playtime_forever || 0, l: g.rtime_last_played || 0, i: g.img_icon_url || "" };
             }
             const gamesPublic = !owned?._private && Array.isArray(owned?.response?.games);
+            const recentMapped = (recent?.response?.games || []).map((g) => {
+                const lib = library[g.appid] || {};
+                return {
+                    appid: g.appid, name: g.name || lib.n || `App ${g.appid}`,
+                    minutes2w: g.playtime_2weeks || 0, minutesTotal: g.playtime_forever || lib.t || 0,
+                    lastPlayed: lib.l || 0, icon: g.img_icon_url || lib.i || ""
+                };
+            });
+            let lastPlayed = recentMapped[0] || null;
+            if (!lastPlayed && gamesPublic) {
+                const ownedSorted = (owned?.response?.games || []).slice().sort((a, b) => (b.rtime_last_played || 0) - (a.rtime_last_played || 0));
+                lastPlayed = steamFriends.lastPlayedFromOwned(ownedSorted);
+            }
 
             // Achievements for the games they actually play. Earlier results are kept when a lookup fails.
             const prevAch = (await dbGet(`platforms/steam_users/${id}/ach`).catch(() => null)) || {};
@@ -343,10 +364,9 @@ async function main() {
                 games: {
                     public: gamesPublic,
                     count: owned?.response?.game_count || 0,
-                    recent: (recent?.response?.games || []).map((g) => ({
-                        appid: g.appid, name: g.name || `App ${g.appid}`,
-                        minutes2w: g.playtime_2weeks || 0, minutesTotal: g.playtime_forever || 0
-                    }))
+                    recent: recentMapped,
+                    lastPlayed,
+                    recentChecked: Date.now()
                 },
                 library,
                 ach,
@@ -363,6 +383,18 @@ async function main() {
         }
     }
     console.log(`[STEAM] Done. Synced ${ok}, failed ${failed}.`);
+    const siteKey = SITE_KEY || [...byId.values()].map((a) => a.key).find(Boolean);
+    if (siteKey) {
+        await steamFriends.syncFriends({
+            key: siteKey,
+            dbGet, dbSet, dbUpdate,
+            ownerIds: [...byId.keys()],
+            fullUserIds: new Set(byId.keys()),
+            refreshRecent: true,
+            recentMax: 80,
+            log: (m) => console.log(m.replace("[steam-friends]", "[STEAM]"))
+        }).catch((e) => console.warn(`[STEAM] friends: ${e.message}`));
+    }
     if (failed && !ok) process.exit(1);
 }
 

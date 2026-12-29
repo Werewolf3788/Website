@@ -1,6 +1,7 @@
 # Keep PlayStation, Xbox and Steam "now playing" fresh between the heavier syncs.
 # Steam library/achievement sync stays on steam.yml (every 2 hours). This loop
-# only refreshes who is online and which game they have open.
+# refreshes who is online, which game they have open, and Steam friends'
+# last-played games (recent lookups cached ~20 minutes).
 name: Presence
 
 on:
