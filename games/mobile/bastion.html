@@ -179,6 +179,8 @@ body.in-place #bottom,body.in-place #hint,body.in-place #drops{display:none}
 body.in-place #hpWrap,body.in-place #spdWrap,body.in-place #pauseWrap{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<link rel="stylesheet" href="css/sitenav.css?v=20261229c">
+<script src="js/sitenav.js?v=20261229e"></script>
 </head>
 <body>
 <div id="view"></div>
@@ -510,7 +512,7 @@ let cam={theta:Math.PI/4,phi:0.95,dist:16,tx:0,tz:0};
 function placeCam(){const {theta,phi,dist,tx,tz}=cam;
   camera.position.set(tx+dist*Math.sin(phi)*Math.cos(theta),dist*Math.cos(phi),tz+dist*Math.sin(phi)*Math.sin(theta));
   camera.lookAt(tx,0,tz);}
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+function resize(){const sz=window.WW_MG_SIZE?WW_MG_SIZE(renderer.domElement):{w:innerWidth,h:innerHeight};const w=sz.w,h=sz.h;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
   cam.dist=boardN()*(w<h?2.4:1.35);placeCam();}
 addEventListener('resize',resize);
 

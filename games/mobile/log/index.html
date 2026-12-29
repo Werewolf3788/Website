@@ -37,6 +37,8 @@
   var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
   adConfig({ preloadAdBreaks: 'on', sound: 'off' });
 </script>
+<link rel="stylesheet" href="../css/sitenav.css?v=20261229c">
+<script src="../js/sitenav.js?v=20261229e"></script>
 </head>
 <body>
 <div id="hud"><span id="coins" class="chip">0</span><span id="carry" class="chip"></span></div>
@@ -375,7 +377,7 @@ function hud() {
 function pop(text, pos, color = '#ffd23f') {
   const v = pos.clone().setY(2.5).project(camera), el = document.createElement('div');
   el.className = 'pop'; el.textContent = text; el.style.color = color;
-  el.style.left = (v.x + 1) / 2 * innerWidth + 'px'; el.style.top = (1 - v.y) / 2 * innerHeight + 'px';
+  const vr = renderer.domElement.getBoundingClientRect(); el.style.left = vr.left + (v.x + 1) / 2 * vr.width + 'px'; el.style.top = vr.top + (1 - v.y) / 2 * vr.height + 'px';
   document.body.appendChild(el); setTimeout(() => el.remove(), 1200);
 }
 
@@ -576,7 +578,7 @@ if (window.WW) WW.onReady(async (user, code) => {
   cloudReady = true; save();
 });
 
-function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
+function resize() { const sz = window.WW_MG_SIZE ? WW_MG_SIZE(renderer.domElement) : { w: innerWidth, h: innerHeight }; renderer.setSize(sz.w, sz.h); camera.aspect = sz.w / sz.h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 for (const k in piles) syncPile(k);
 applyLevels(); syncUps(); hud();

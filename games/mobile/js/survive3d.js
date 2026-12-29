@@ -1596,7 +1596,7 @@ cv.addEventListener('wheel', e => { e.preventDefault(); overview = false; userZo
 }
 $('bMap').onclick = () => { overview = !overview; $('bMap').classList.toggle('on', overview); toast(overview ? '🗺️ Whole map · tap 🗺️ again (or zoom) to go back' : ''); };
 const clock = new THREE.Clock(); let accSec = 0, accSave = 0, accCloud = 0, accPub = 0, regenT = 0;
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const sz = window.WW_MG_SIZE ? WW_MG_SIZE(renderer.domElement) : { w: innerWidth, h: innerHeight }; renderer.setSize(sz.w, sz.h, false); camera.aspect = sz.w / sz.h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 const FWD = { x: -Math.SQRT1_2, z: -Math.SQRT1_2 }, RIGHT = { x: Math.SQRT1_2, z: -Math.SQRT1_2 };
 // one bad frame must never freeze the game: errors are caught, shown on screen (for a screenshot), and the game keeps going

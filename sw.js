@@ -4,12 +4,12 @@
 //   - Web Push notifications sent by .github/workflows/send-push.yml
 // Bump CACHE_NAME when the app shell files change.
 // ============================================================================
-const CACHE_NAME = 'ww-shell-v23';
+const CACHE_NAME = 'ww-shell-v24';
 const SHELL = [
     './',
     'index.html',
     'manifest.json',
-    'assets/ww-shell.js?v=20261229d',
+    'assets/ww-shell.js?v=20261229e',
     'assets/ww-shell.css?v=20261229d',
     'icons/icon-192.png',
     'icons/icon-512.png',
