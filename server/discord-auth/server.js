@@ -123,6 +123,7 @@ function createApp(deps) {
   const overlay = require('./overlay-pro').mountOverlayPro(app, { admin, fetchFn, cors });   // Overlay Studio watermark passes (/overlay/...)
   require('./bmc').mountBmc(app, { admin, overlay });   // Buy Me a Coffee payments: game shop + overlay passes (/pay/..., /bmc/...)
   require('./overlay-save').mountOverlaySave(app, { admin, fetchFn, cors });   // Overlay Studio saves -> GitHub (/overlay/save, /overlay/get)
+  require('./cotw-photo').mountCotwPhoto(app, { admin, fetchFn, cors });   // COTW Great One photos -> GitHub; Steam poster lookup
 
   app.get('/login', async (req, res) => {
     const next = safeNext(req.query.next);

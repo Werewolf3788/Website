@@ -49,7 +49,7 @@ for (const layer of layers) {
 }
 
 assert.ok(allHtml.includes('Universal.js?v=20261229c'), 'cache-bust Universal.js after mixed-save cleanup');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v21'"), 'bump service worker cache after mixed-save cleanup');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v22'"), 'bump service worker cache after profile overhaul rebase');
 assert.ok(uni.includes('.wm-count { margin-left: auto; flex: 0 0 auto;'), 'map counter is a padded high-contrast pill');
 assert.ok(uni.includes('color: #f8fafc;'), 'map counter text is near-white');
 assert.ok(uni.includes('.wm-meter { flex: 1 1 120px;'), 'wallet progress bars no longer share the map toolbar class');

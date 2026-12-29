@@ -43,7 +43,7 @@ assert.ok(uni.includes("res_medication") || uni.includes("medication: { file: 'm
 assert.ok(uni.includes("skill_points: { file: 'skill_points.png', label: 'Skill Points' }"), 'Skill Points uses the HUD icon');
 assert.ok(uni.includes("medication: { file: 'medicine.png', label: 'Medicine' }"), 'Medicine uses medicine.png while keeping medication id');
 assert.ok(allHtml.includes('Universal.js?v=20261229c'), 'cache-bust Universal.js after mixed-save cleanup');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v21'"), 'bump service worker cache after mixed-save cleanup');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v22'"), 'bump service worker cache after profile overhaul rebase');
 
 const none = () => null;
 const app = { database: none };

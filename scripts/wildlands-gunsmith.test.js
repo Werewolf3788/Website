@@ -73,7 +73,7 @@ assert.ok(profile.includes('wildlands-gunsmith.js?v=20261229a'), 'profile loads 
 assert.ok(profile.includes('wlGunsmithCard(t.gs)'), 'profile tracking rows show favorite weapons');
 assert.ok(profile.includes('gs:t.gs || null'), 'public profile copy can include favorite weapons');
 assert.ok(profile.includes('width:85vw'), 'profile desktop layout uses 85vw');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v21'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v22'"), 'service worker cache bumped');
 assert.ok(!wild.collectibles.gunsmith_scopes, 'removed Gunsmith Scopes category stays gone');
 assert.ok(wild.collectibles.accessory_cases.items.find(it => it.id === 'ac_monte_puncu_02'), 'Accessory Case ids are unchanged');
 
