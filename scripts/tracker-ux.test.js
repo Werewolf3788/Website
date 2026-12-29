@@ -65,6 +65,10 @@ assert.ok(uni.includes('wmFocus(group, id, { scroll: false })'), 'card jump keep
 assert.ok(Array.isArray(wildlands.recommended_loadouts && wildlands.recommended_loadouts.builds) && wildlands.recommended_loadouts.builds.length === 3, 'three recommended loadouts');
 assert.ok(wildlands.pc_settings && Array.isArray(wildlands.pc_settings.fps_setup), 'pc settings data');
 assert.ok(uni.includes('gunUpgradeFinderHtml'), 'gun upgrade finder panel');
+assert.ok(uni.includes('gunsmithLoadoutHtml'), 'gunsmith loadout panel');
+assert.ok(uni.includes('Owned / Found'), 'gunsmith owned/found filter');
+assert.ok(uni.includes('wildlandsGunsmith'), 'gunsmith save field');
+assert.ok(wildlands.gunsmith_loadout && wildlands.gunsmith_loadout.part_stats, 'gunsmith stat data');
 assert.ok(uni.includes('Find upgrades'), 'weapon case find upgrades button');
 assert.ok(uni.includes('recommendedLoadoutsHtml'), 'recommended loadouts panel');
 assert.ok(uni.includes('pcSettingsHtml'), 'pc settings panel');
@@ -83,6 +87,6 @@ assert.ok(uni.includes('🗂️ ${escapeHtml(humanize(cKey))}${contentTierPillHt
 assert.ok(!uni.includes('🗂️ ${escapeHtml(humanize(cKey))} (${items.length})'), 'collectible titles no longer duplicate the total');
 assert.ok(uni.includes('badge.innerText = `${done}/${total}`'), 'headers show found/total');
 assert.ok(uni.includes("badge.classList.toggle('is-complete', done === total)"), 'completed folders highlight the count');
-assert.ok(all.includes('Universal.js?v=20261227j'), 'tracker cache-busts the section count update');
+assert.ok(all.includes('Universal.js?v=20261229a'), 'tracker cache-busts the section count update');
 assert.ok(all.includes('.sec-progress.is-complete'), 'completed count badge is styled');
 console.log('tracker-ux.test.js ok');

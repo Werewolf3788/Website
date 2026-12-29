@@ -16,6 +16,9 @@ assert.ok(profile.includes('WWNowPlaying.read'), 'profile friends now-playing us
 assert.ok(index.includes('WWNowPlaying.read'), 'home My Friends uses WWNowPlaying.read');
 assert.ok(profile.includes('trophyStripHtml'), 'PSNProfiles-style latest unlocks');
 assert.ok(profile.includes('Animal Rank Tracker'), 'COTW animal rank tracker');
+assert.ok(profile.includes('Favorite Wildlands weapon'), 'profile favorite Wildlands weapon card');
+assert.ok(profile.includes('d.wildlandsGunsmith'), 'profile reads gunsmith save from the Wildlands game doc');
+assert.ok(profile.includes('gsHas(saved)'), 'empty favorite weapons stay hidden');
 assert.ok(profile.includes('greatone'), 'Great One rank');
 assert.ok(profile.includes('/cotw/great-one'), 'Great One photo posts to the server upload path');
 assert.ok(!profile.includes('firebase.storage'), 'photos are not sent to Firebase Storage');
