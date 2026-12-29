@@ -2030,7 +2030,7 @@
       ],
       "quest_name": "Store Highlights",
       "region": "In-game Store",
-      "description": "In-game Store Highlights packs. Each pack lists its Store path, credit price, and the items in that pack. Tick a pack when you own it, and tick each included item once it is unlocked. Weapons Collection 2, R6 Collection, and Virtuous Venom are listed as packs; open each pack in the Store to see its full item list.",
+      "description": "In-game Store Highlights packs. Each pack lists its Store path, credit price, and the items in that pack. Tick a pack when you own it, and tick each included item once it is unlocked. Weapons Collection 2, R6 Collection, and Virtuous Venom are listed as packs; open each pack in the Store to see its full item list. Prices shown are console Store credits (PC/Steam prices may differ).",
       "items": [
         {
           "id": "store_hl_weapons_collection_2",
@@ -2039,7 +2039,7 @@
           "location": "In-game Store → Highlights · 1600 credits",
           "category": "Store pack",
           "tags": "store highlights dlc collection weapons",
-          "guide": "How to get: In-game Store → Highlights → Weapons Collection 2. Price: 1600 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Weapons Collection 2. Price: 1600 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Enjoy a vast array of weapons with this special collection.\n\nIncluded items (6): REVSG-12, FRF-2, KSVK, Z93 AMR, AK-74, AC-AR.",
           "code": "ST-HL-01"
         },
         {
@@ -2049,7 +2049,7 @@
           "location": "In-game Store → Highlights · 1000 credits",
           "category": "Store pack",
           "tags": "store highlights dlc vehicle pack santa blanca helicopter fleet",
-          "guide": "How to get: In-game Store → Highlights → Santa Blanca Fleet. Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Santa Blanca Helicopter; Santa Blanca Trophy Buggy; Santa Blanca APC; Trophy Truck.\n\nThis is a vehicle pack. The Santa Blanca Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Santa Blanca Fleet. Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Santa Blanca Helicopter; Santa Blanca Trophy Buggy; Santa Blanca APC; Trophy Truck.\n\nThis is a vehicle pack. The Santa Blanca Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: The cartel's trophy collection just changed owners! Fly it, drive it, crash it, it's not like you paid for it!\n\nIncluded items (4): Santa Blanca Helicopter, Santa Blanca Trophy Buggy, Santa Blanca APC, Trophy Truck.",
           "code": "ST-HL-02"
         },
         {
@@ -2059,7 +2059,7 @@
           "location": "In-game Store → Highlights tile · pack page is Store → Collections → El Patrón · 1000 credits",
           "category": "Store pack",
           "tags": "store highlights collections dlc el patron vip gold",
-          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Gold cars, gold rifle, gold everything! The El Patrón Collection is for Ghosts who think stealth is overrated. The cartel will see you coming from three valleys away, but hey, at least you'll look rich!\n\nIncluded items (4): VIP Muscle Car, VIP Sports Car, VIP SUV, Gold.",
           "code": "ST-HL-03"
         },
         {
@@ -2069,7 +2069,7 @@
           "location": "In-game Store → Highlights · 800 credits",
           "category": "Store pack",
           "tags": "store highlights dlc vehicle pack unidad helicopter fleet",
-          "guide": "How to get: In-game Store → Highlights → Unidad Fleet. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Unidad Helicopter; Unidad Buggy; Unidad APC.\n\nThis is a vehicle pack. The Unidad Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Unidad Fleet. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Unidad Helicopter; Unidad Buggy; Unidad APC.\n\nThis is a vehicle pack. The Unidad Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: With this set of vehicles, the power of the Unidad is within easy reach.\n\nIncluded items (3): Unidad Helicopter, Unidad Buggy, Unidad APC.",
           "code": "ST-HL-04"
         },
         {
@@ -2079,7 +2079,7 @@
           "location": "In-game Store → Highlights · 4800 credits, sale price 3600 credits (−25%)",
           "category": "Store pack",
           "tags": "store highlights dlc collection r6 rainbow six",
-          "guide": "How to get: In-game Store → Highlights → R6 Collection. Price: 4800 credits, shown on sale for 3600 credits (−25%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → R6 Collection. Price: 4800 credits, shown on sale for 3600 credits (−25%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Unlock all the Rainbow Six® Siege operators Iconic Skins available in Tom Clancy's Ghost Recon® Wildlands with this dedicated collection. Also including the Caveira Equipment Set.\n\nIncluded items (42): Jackal, Thatcher, Dokkaebi, Montagne, Blitz, Alibi, Fuze, Ying, Ela, Valkyrie, Twitch, Glaz, Thermite, IQ, Kapkan, Maestro, Mira, Capitão, Zofia, Smoke, Doc, Jager, Lion, Hibana, Vigil, Mute, Blackbeard, Buck, Castle, Rook, Tachanka, Pulse, Bandit, Frost, Sledge, Caveira, Ash, Luison, 416, Caveira Gloves, Wrapped Shemagh, 1 Hole Skull Balaclava.",
           "code": "ST-HL-05"
         },
         {
@@ -2089,7 +2089,7 @@
           "location": "In-game Store → Highlights · 2700 credits, sale price 1500 credits (−44%)",
           "category": "Store pack",
           "tags": "store highlights dlc collection virtuous venom",
-          "guide": "How to get: In-game Store → Highlights → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: The Virtuous Venom Collection is tailored for the sneakiest of Ghosts! Screaming your name dramatically should you fail is not part of your assignment, Nomaaaad!\n\nIncluded items (26): Gorka Outfit, SR-1 Chameleon, Dragunov SVD Guerrilla, 1911 Marsoc, Vector .45 ACP Venom, REVSG-12, Crye Combat Shirt 2, Infiltrator Shirt, Insulated Sleeveless, Mossy Pants, Handprint, Soot Face B, Soot Face A, Scott Mitchell, Pixels Camo, Camo Tattoo, Japanese Devil, Ninja Balaclava, CBRN Half Mask, Tactical Scarf, Halo Mask, Skull Eye Patch, Conviction NVG, Skull Balaclava, Monocular NVG, Skull Mask.",
           "code": "ST-HL-06"
         },
         {
@@ -2161,13 +2161,73 @@
           "tags": "store vehicle unidad apc fleet",
           "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Highlights → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
           "code": "ST-HL-13"
+        },
+        {
+          "id": "store_hl_coalition_slayer",
+          "name": "Coalition Slayer",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 2700 credits, sale price 1500 credits (−44%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc collection coalition slayer weapons cosmetics",
+          "guide": "How to get: In-game Store → Highlights → Coalition Slayer. Price: 2700 credits, sale price 1500 credits (−44%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Who wants toast?! The CQC and fatality aficionados! When do they want it? Right now! Rip and tear with the Coalition Slayer collection, until it's done of course!\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (41): P90 Glory, SR-635 Jaw, SMG 11 Dragon, MK-48 Wasteland, PP19 Executioner, Stoner Veteran, AK-12 Victory, P90 Doorkicker, 9x19VSN Replicant, SPAS-12 Skulls and Blood, Cholo T-Shirt, Tactical Elbow Pads, Adaptation Jacket, Sneakers, Karambit, Dog Tags, Street Art, I Am The Weapon, Headset D, ACH Helmet, Face Protection, Doom Mask, Chopper Helmet, Iguana, Shark, Tactical Tailor MAV, Dragon, UCP-D, KT Neptune, Elite, Red, NWU III, PenCott SD, PenCott MP, KT Raid, Urban ERDL, Khaki Netting, KT Banshee, PenCott SS, US ABU 2, KT Pontus.",
+          "code": "ST-HL-14"
+        },
+        {
+          "id": "store_hl_splinter_cell_equipment",
+          "name": "Splinter Cell® Equipment",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 1117 credits, sale price 700 credits (−37%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc splinter cell equipment fourth echelon nvg",
+          "guide": "How to get: In-game Store → Highlights → Splinter Cell® Equipment. Price: 1117 credits, sale price 700 credits (−37%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Be ready for silent operations with this set of equipment specially recommended by Fourth Echelon's agents.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (7): Splinter Cell®, Five Seven Blacklist, SC 4000, Special NVG, Panoramic NVG, Echelon Gloves, Echelon.",
+          "code": "ST-HL-15"
+        },
+        {
+          "id": "store_hl_caveira_bundle",
+          "name": "Caveira Bundle",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 800 credits, sale price 400 credits (−50%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc caveira bundle rainbow six luison 416",
+          "guide": "How to get: In-game Store → Highlights → Caveira Bundle. Price: 800 credits, sale price 400 credits (−50%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Play as Caveira from Rainbow Six® Siege with this exclusive bundle; also including her famous 'Luison' handgun.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (5): Caveira, Luison, 416, Caveira Gloves, 1 Hole Skull Balaclava.",
+          "code": "ST-HL-16"
+        },
+        {
+          "id": "store_hl_veteran",
+          "name": "Veteran",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 700 credits, sale price 400 credits (−43%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc veteran ww2 luger bren",
+          "guide": "How to get: In-game Store → Highlights → Veteran. Price: 700 credits, sale price 400 credits (−43%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Fight 'Old School' with these legends from the battlefields of World War II.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (7): Luger, Veteran Bren, Tropic Lightning, Big Red One, WWI General's Steel Pot, WWII Tank, M90K.",
+          "code": "ST-HL-17"
+        },
+        {
+          "id": "store_hl_battle",
+          "name": "Battle",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 600 credits, sale price 400 credits (−33%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc weapon pack battle rifles ak12 bren mk17 6p41",
+          "guide": "How to get: In-game Store → Highlights → Battle. Price: 600 credits, sale price 400 credits (−33%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: In love with firepower? This set of rifles leans on the heavy side.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (13): AK-12, 805 Bren A2, MK 17, 6P41, Long Barrel - 805 Bren A2, Long Barrel - Mk 17, RUS Red Dot & G33, Shift Short Angled Grip, Large (50) - 7.62x39 Magazine, Foregrip V4, Compensated Buttstock - Mk 17, Short Stock - 805 Bren A2, Russian Red Dot.",
+          "code": "ST-HL-18"
+        },
+        {
+          "id": "store_hl_sniper",
+          "name": "Sniper",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 600 credits, sale price 400 credits (−33%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc weapon pack sniper rifles l115a3 g28 sr25 msr srsa1",
+          "guide": "How to get: In-game Store → Highlights → Sniper. Price: 600 credits, sale price 400 credits (−33%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: From bolt actions to semi-autos, you'll have all the rifles you need.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (12): L115A3, G28, SR25, MSR, SRSA1, Shift Short Angled Grip, Digital Scope, Foregrip V4, Compensated Buttstock - SR25, T5Xi Tactical, G28 (scope), POSP.",
+          "code": "ST-HL-19"
         }
       ]
     },
     "store_collections": {
       "quest_name": "Store Collections",
       "region": "In-game Store",
-      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone. The list follows the platform you picked: the Steam Store sells more packs here than PlayStation.",
+      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone. The list follows the platform you picked: the Steam Store sells more packs here than PlayStation. Prices shown are console Store credits (PC/Steam prices may differ).",
       "items": [
         {
           "id": "store_cl_ghost_raccoon",
@@ -2176,7 +2236,7 @@
           "location": "In-game Store → Collections · 1700 credits, sale price 800 credits (−53%)",
           "category": "Store pack",
           "tags": "store collections dlc weapons ghost raccoon",
-          "guide": "How to get: In-game Store → Collections → Ghost Raccoon. Price: 1700 credits, shown on sale for 800 credits (−53%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: 6P41 Reaper; SRSA1 Black Widow; Vector Spectra; Whisper; Sun's Out? Guns Out!.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Ghost Raccoon. Price: 1700 credits, shown on sale for 800 credits (−53%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: 6P41 Reaper; SRSA1 Black Widow; Vector Spectra; Whisper; Sun's Out? Guns Out!.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nAlso featured under Store → Highlights.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Over here, stranger! If you want a fighting chance out there, you best tune up with the Ghost Raccoon Collection.\n\nIncluded items (6): 6P41 Reaper, SRSA1 Black Widow, Vector Spectra, Whisper, Sun's Out? Guns Out!, Bomber Jacket.",
           "code": "ST-CL-01"
         },
         {
@@ -2186,7 +2246,7 @@
           "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits",
           "category": "Store pack",
           "tags": "store collections dlc el patron vip gold",
-          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Gold cars, gold rifle, gold everything! The El Patrón Collection is for Ghosts who think stealth is overrated. The cartel will see you coming from three valleys away, but hey, at least you'll look rich!\n\nIncluded items (4): VIP Muscle Car, VIP Sports Car, VIP SUV, Gold.",
           "code": "ST-CL-02"
         },
         {
@@ -2196,7 +2256,7 @@
           "location": "In-game Store → Collections · 1200 credits",
           "category": "Store pack",
           "tags": "store collections dlc vehicles motors rotors helicopter jet",
-          "guide": "How to get: In-game Store → Collections → Motors & Rotors. Price: 1200 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Private Jet; Rescue Helicopter; Zeus SUV; Armored Digger; Supercharged Sedan.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nVehicle pack for Store Collections. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Motors & Rotors. Price: 1200 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Private Jet; Rescue Helicopter; Zeus SUV; Armored Digger; Supercharged Sedan.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nVehicle pack for Store Collections. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: A Motors & Rotors Collection built for impossible escapes and hot pursuits, worthy of John Tanner himself!\n\nIncluded items (13): Private Jet, Rescue Helicopter, Zeus SUV, Armored Digger, Supercharged Sedan, Tractor, Vintage Car, Rescue Truck, Vintage Van, Family Sedan, Regular Sedan, Zeus Pickup, Tanker.",
           "code": "ST-CL-03"
         },
         {
@@ -2206,7 +2266,7 @@
           "location": "In-game Store → Collections · 1700 credits, sale price 1200 credits (−29%)",
           "category": "Store pack",
           "tags": "store collections dlc weapons equipment",
-          "guide": "How to get: In-game Store → Collections → Equipment Collection. Price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: M40A5 Golden Sun; MK 17 Tiger Fang; Tracker; Traditional; Tracker.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Equipment Collection. Price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: M40A5 Golden Sun; MK 17 Tiger Fang; Tracker; Traditional; Tracker.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nAlso featured under Store → Highlights.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Enjoy a vast array of equipment with this special collection.\n\nIncluded items (11): M40A5 Golden Sun, MK 17 Tiger Fang, Tracker, Traditional, Tracker (second listing), Turtle, Flecktarn Standard, Los Extranjeros, Tiger, Cheetah, Yellow.",
           "code": "ST-CL-04"
         },
         {
@@ -2216,7 +2276,7 @@
           "location": "In-game Store → Collections · FREE",
           "category": "Store pack",
           "tags": "store collections challenge rewards free honey badger",
-          "guide": "How to get: In-game Store → Collections → Challenge Rewards. Price: FREE.\n\nOpen the in-game Store from the main menu or pause menu. Claim this collection for free; it does not spend Ghost Recon credits.\n\nClaiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Honey Badger; Caiman T-Shirt; Rainbow Six T-Shirt; Evil Sun T-Shirt; El Tio Pants.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nStore text: rewards from long-lost challenges, free of charge. Title Update 1.32 made past Daily Challenge rewards free instead of a paid pack. Claim this collection even if you never finished those old challenges. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Challenge Rewards. Price: FREE.\n\nOpen the in-game Store from the main menu or pause menu. Claim this collection for free; it does not spend Ghost Recon credits.\n\nClaiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Honey Badger; Caiman T-Shirt; Rainbow Six T-Shirt; Evil Sun T-Shirt; El Tio Pants.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nStore text: rewards from long-lost challenges, free of charge. Title Update 1.32 made past Daily Challenge rewards free instead of a paid pack. Claim this collection even if you never finished those old challenges. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Go on, have these rewards from long-lost challenges. Free of charge!\n\nIncluded items (10): Honey Badger, Caiman T-Shirt, Rainbow Six® T-Shirt, Evil Sun T-Shirt, El Tio Pants, Stars, Modern Artillery Cannon, Flames, El Tio Ghillie, Inferno.",
           "code": "ST-CL-05"
         },
         {
@@ -2226,7 +2286,7 @@
           "location": "In-game Store → Collections · 700 credits",
           "category": "Store pack",
           "tags": "store collections dlc drilling thermite msr",
-          "guide": "How to get: In-game Store → Collections → Drilling. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: MSR Thermite; Thermite Tank Top; Thermite C; Thermite A; Thermite B.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Drilling. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: MSR Thermite; Thermite Tank Top; Thermite C; Thermite A; Thermite B.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: For your renovations, trust the industry leaders in drilling tools!\n\nIncluded items (5): MSR Thermite, Thermite Tank Top, Thermite C, Thermite A, Thermite B.",
           "code": "ST-CL-06"
         },
         {
@@ -2236,7 +2296,7 @@
           "location": "In-game Store → Collections · 400 credits",
           "category": "Store pack",
           "tags": "store collections dlc facial paints london",
-          "guide": "How to get: In-game Store → Collections → Facial Paints. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: L115A3 London Call; London Calling T-Shirt; Ankle Boots; United Kingdom; Russia.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Facial Paints. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: L115A3 London Call; London Calling T-Shirt; Ankle Boots; United Kingdom; Russia.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Are you proud of your country? We will help you show it.\n\nIncluded items (5): L115A3 London Call, London Calling T-Shirt, Ankle Boots, United Kingdom, Russia.",
           "code": "ST-CL-07"
         },
         {
@@ -2595,12 +2655,8 @@
           "region": "Store · Collections",
           "location": "In-game Store → Collections · 2197 credits",
           "category": "Store pack",
-          "platforms": [
-            "steam",
-            "pc"
-          ],
           "tags": "steam store collections predator",
-          "guide": "How to get: In-game Store → Collections → Predator. Price: 2197 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nThe Store says these items are also available in the Predator Premium Pack DLC. Open the pack in the Store to see every included item.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Predator. Price: 2197 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nThe Store says these items are also available in the Predator Premium Pack DLC. Open the pack in the Store to see every included item.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: If it bleeds, we can kill it. Even the odds against the Predator with these exclusive items. Also available in the Predator Premium Pack DLC.\n\nIncluded items (8): R93 LRS2, M16, Predator T-Shirt, Tank Top + Predator Wristblades, Dutch, Poncho, Muddy Dutch (variants), Predator Helmet.",
           "code": "ST-CL-43"
         },
         {
@@ -2642,7 +2698,7 @@
             "pc"
           ],
           "tags": "steam store collections splinter cell equipment",
-          "guide": "How to get: In-game Store → Collections → Splinter Cell Equipment. Price: 1117 credits, shown on sale for 700 credits (−37%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Splinter Cell Equipment. Price: 1117 credits, shown on sale for 700 credits (−37%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Be ready for silent operations with this set of equipment specially recommended by Fourth Echelon's agents.\n\nIncluded items (7): Splinter Cell®, Five Seven Blacklist, SC 4000, Special NVG, Panoramic NVG, Echelon Gloves, Echelon.",
           "code": "ST-CL-46"
         },
         {
@@ -2656,7 +2712,7 @@
             "pc"
           ],
           "tags": "steam store collections virtuous venom",
-          "guide": "How to get: In-game Store → Collections → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: The Virtuous Venom Collection is tailored for the sneakiest of Ghosts! Screaming your name dramatically should you fail is not part of your assignment, Nomaaaad!\n\nIncluded items (26): Gorka Outfit, SR-1 Chameleon, Dragunov SVD Guerrilla, 1911 Marsoc, Vector .45 ACP Venom, REVSG-12, Crye Combat Shirt 2, Infiltrator Shirt, Insulated Sleeveless, Mossy Pants, Handprint, Soot Face B, Soot Face A, Scott Mitchell, Pixels Camo, Camo Tattoo, Japanese Devil, Ninja Balaclava, CBRN Half Mask, Tactical Scarf, Halo Mask, Skull Eye Patch, Conviction NVG, Skull Balaclava, Monocular NVG, Skull Mask.",
           "code": "ST-CL-47"
         },
         {
@@ -2670,7 +2726,7 @@
             "pc"
           ],
           "tags": "steam store collections coalition slayer",
-          "guide": "How to get: In-game Store → Collections → Coalition Slayer. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Coalition Slayer. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Who wants toast?! The CQC and fatality aficionados! When do they want it? Right now! Rip and tear with the Coalition Slayer collection, until it's done of course!\n\nIncluded items (41): P90 Glory, SR-635 Jaw, SMG 11 Dragon, MK-48 Wasteland, PP19 Executioner, Stoner Veteran, AK-12 Victory, P90 Doorkicker, 9x19VSN Replicant, SPAS-12 Skulls and Blood, Cholo T-Shirt, Tactical Elbow Pads, Adaptation Jacket, Sneakers, Karambit, Dog Tags, Street Art, I Am The Weapon, Headset D, ACH Helmet, Face Protection, Doom Mask, Chopper Helmet, Iguana, Shark, Tactical Tailor MAV, Dragon, UCP-D, KT Neptune, Elite, Red, NWU III, PenCott SD, PenCott MP, KT Raid, Urban ERDL, Khaki Netting, KT Banshee, PenCott SS, US ABU 2, KT Pontus.",
           "code": "ST-CL-48"
         },
         {
@@ -2679,12 +2735,8 @@
           "region": "Store · Collections",
           "location": "In-game Store → Collections · 2300 credits",
           "category": "Store pack",
-          "platforms": [
-            "steam",
-            "pc"
-          ],
           "tags": "steam store collections spartan general",
-          "guide": "How to get: In-game Store → Collections → Spartan General. Price: 2300 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Spartan General. Price: 2300 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: From mythological labours and ancient battlefields to modern war zones, the spirit of a calm and reasonable person always endures with the Spartan General Collection!\n\nIncluded items (14): Navy Uniform, Air Force Uniform, Marine Uniform, P90 Mirmillo, MK14 Captain, Model 1887, SPAS-12 Secutor, US Desert, MK249 America, Sphinx, Centaur, Hydra, Warrior, Copper.",
           "code": "ST-CL-49"
         },
         {
@@ -2693,12 +2745,8 @@
           "region": "Store · Collections",
           "location": "In-game Store → Collections · 400 credits",
           "category": "Store pack",
-          "platforms": [
-            "steam",
-            "pc"
-          ],
           "tags": "steam store collections yeti hunter",
-          "guide": "How to get: In-game Store → Collections → Yeti Hunter. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Yeti Hunter. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Gear up to find the huge, hairy beast that's been sighted in the Andes for decades.\n\nIncluded items (3): Yeti Hunter, Ice Shard, Hivernal.",
           "code": "ST-CL-50"
         },
         {
@@ -2712,7 +2760,7 @@
             "pc"
           ],
           "tags": "steam store collections veteran",
-          "guide": "How to get: In-game Store → Collections → Veteran. Price: 700 credits, shown on sale for 400 credits (−43%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Veteran. Price: 700 credits, shown on sale for 400 credits (−43%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Fight 'Old School' with these legends from the battlefields of World War II.\n\nIncluded items (7): Luger, Veteran Bren, Tropic Lightning, Big Red One, WWI General's Steel Pot, WWII Tank, M90K.",
           "code": "ST-CL-51"
         },
         {
@@ -2721,12 +2769,8 @@
           "region": "Store · Collections",
           "location": "In-game Store → Collections · 700 credits",
           "category": "Store pack",
-          "platforms": [
-            "steam",
-            "pc"
-          ],
           "tags": "steam store collections civil war",
-          "guide": "How to get: In-game Store → Collections → Civil War. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Civil War. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: This ain't no reenactment. Use yesterday's weapons to rule the battlefield of today.\n\nIncluded items (5): Musket, Stampede, Peacemaker, .357 Joker, Cowboy Boots.",
           "code": "ST-CL-52"
         },
         {
@@ -2735,12 +2779,8 @@
           "region": "Store · Collections",
           "location": "In-game Store → Collections · 700 credits",
           "category": "Store pack",
-          "platforms": [
-            "steam",
-            "pc"
-          ],
           "tags": "steam store collections cyber",
-          "guide": "How to get: In-game Store → Collections → Cyber. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Cyber. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Cyborgs don't feel pain. The same can't be said about their enemies.\n\nIncluded items (5): TAR-21 Predator, Cyber, Classic Gargoyles, Plate Carrier, Steel.",
           "code": "ST-CL-53"
         },
         {
@@ -2749,12 +2789,8 @@
           "region": "Store · Collections",
           "location": "In-game Store → Collections · 700 credits",
           "category": "Store pack",
-          "platforms": [
-            "steam",
-            "pc"
-          ],
           "tags": "steam store collections day of the skull",
-          "guide": "How to get: In-game Store → Collections → Day of the Skull. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Day of the Skull. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Ghosts never fear Skulls... Celebrate Day of the Skulls with a full pack to scare the Santa Blanca cartel!\n\nIncluded items (5): Day of the Skull (costume), Bandages, Phantom Mask, Motorbike Helmet, Day of the Skull (camo/item).",
           "code": "ST-CL-54"
         },
         {
@@ -2857,10 +2893,77 @@
         }
       ]
     },
+    "store_weapon_packs": {
+      "quest_name": "Store Weapon Packs",
+      "region": "In-game Store",
+      "description": "In-game Store Weapon Packs (weapons, scopes, and magazines). Prices shown are console Store credits (PC/Steam prices may differ). Tick each pack once you own it.",
+      "items": [
+        {
+          "id": "store_wp_commando",
+          "name": "Commando",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc commando mk14 m1891 svd pp19",
+          "guide": "How to get: In-game Store → Weapon Packs → Commando. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Raid enemy camps with this mix of sniper rifles and submachine guns.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (14): MK14, M1891, Dragunov (SVD), PP19, T5Xi Tactical, Compensated Buttstock - SVD, Foregrip V4, Long Barrel - PP19, AFG, Panoramic Sight, Russian Red Dot, G28, Short Barrel - SVD, TA31H.",
+          "code": "ST-WP-01"
+        },
+        {
+          "id": "store_wp_strategist",
+          "name": "Strategist",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc strategist hti l85a2 mk249 mg121 d-50",
+          "guide": "How to get: In-game Store → Weapon Packs → Strategist. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Above the fray or wading through it, use this pack to take charge of the battle.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (15): HTI, L85A2, Mk249, MG121, D-50, Foregrip V4, AFG, Short Barrel - MG121, Digital Scope, Shift Short Angled Grip, Panoramic Sight, TA31H, Folded Buttstock - MG121, TARS101, Foregrip V2.",
+          "code": "ST-WP-02"
+        },
+        {
+          "id": "store_wp_cqc",
+          "name": "CQC",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc cqc 9x19vsn sr-635 mpx p90 spas-12",
+          "guide": "How to get: In-game Store → Weapon Packs → CQC. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Face your enemy up close and personal with this arsenal in your tool box.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (15): 9x19VSN, SR-635, MPX, P90, SPAS-12, Shift Short Angled Grip, Compensator - Small Caliber, Compensator - Medium Caliber, Compensator - Shotgun, Foregrip V4, EXPS3, Suppressor - Shotgun, Short Barrel - SR-635, Panoramic Sight, Micro T-1.",
+          "code": "ST-WP-03"
+        },
+        {
+          "id": "store_wp_assault",
+          "name": "Assault",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc assault g2 tar-21 stoner scorpion super shorty",
+          "guide": "How to get: In-game Store → Weapon Packs → Assault. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Improvise, adapt, and overcome with this versatile pack of weapons.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (11): G2, TAR-21, Stoner LMG A1, Scorpion EVO 3, Super Shorty, EXPS3, Foregrip V4, PK-AS, EXPS & G33, Long Barrel - TAR-21, RUS Red Dot & G33.",
+          "code": "ST-WP-04"
+        },
+        {
+          "id": "store_wp_scopes",
+          "name": "Scopes",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 250 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc scopes sights optics",
+          "guide": "How to get: In-game Store → Weapon Packs → Scopes. Price: 250 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Unlock all available scopes.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (16): TA31H, CompM4, G28, Panoramic Sight, POSP, Micro T-1 & G33, TARS101, Digital Scope, Russian Red Dot, EXPS3, PKS-07, Micro T-1, PK-AS, RUS Red Dot & G33, EXPS & G33, T5Xi Tactical.",
+          "code": "ST-WP-05"
+        },
+        {
+          "id": "store_wp_magazines",
+          "name": "Magazines",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 420 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc magazines extended mags",
+          "guide": "How to get: In-game Store → Weapon Packs → Magazines. Price: 420 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Unlock all available magazines.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (34): Large (50) - 5.56 PMAG, Large (50) - Drum Magazine, Large (50) - 5.56 STANAG, Large (30) - SASG-12, Extended (200) - MK-48, Extended (15) - M1911, Extended (20) - P45T, Extended (15) - P227, Extended (30) - 5.7 USG, Extended (30) - SR3M, Extended (30) - SR-635, Extended (30) - Mk 17, Extended (25) - Vector .45, Extended (20) - MK14, Extended (20) - G28, Extended (10) - MSR, Extended (10) - SR-1, Extended (10) - SRSA1, Extended (20) - SVD, Extended (20) - M1891, Extended (25) - M9, Extended (30) - MPX, Extended (30) - PSG, Extended (30) - Scorpion EVO 3, Extended (30) - 9x19VSN, Extended (30) - MP7, Extended (20) - P12, Extended (30) - AK-47, Extended (30) - 556xi, Extended (30) - 5.56 PMAG, Extended (30) - G36C, Extended (30) - 5.56 STANAG, Extended (8) - SPAS-12, Extended (10) - SASG-12.",
+          "code": "ST-WP-06"
+        }
+      ]
+    },
     "store_boosters": {
       "quest_name": "Store Boosters",
       "region": "In-game Store",
-      "description": "In-game Store Boosters. Each booster lists its Store path and credit price. Tick a booster when you have bought it. Supplies Pack gives 12,000 of each supply and is not compatible with Ghost Mode, Narco Road, and Fallen Ghosts. Skill Points Pack gives 16 Skill Points. Short, Medium, and Long XP Boosters last 2, 4, and 8 hours.",
+      "description": "In-game Store Boosters. Each booster lists its Store path and credit price. Tick a booster when you have bought it. Supplies Pack gives 12,000 of each supply and is not compatible with Ghost Mode, Narco Road, and Fallen Ghosts. Skill Points Pack gives 16 Skill Points. Short, Medium, and Long XP Boosters last 2, 4, and 8 hours. Prices shown are console Store credits (PC/Steam prices may differ).",
       "items": [
         {
           "id": "store_bo_supplies_pack",
@@ -5559,7 +5662,7 @@
         {
           "region": "P.N. de Agua Verde",
           "lat": -15.2788,
-          "long": -61.5810,
+          "long": -61.581,
           "id": "ksf_p_n_de_agua_verde_03",
           "name": "An Offer You Can't Refuse",
           "location": "Recording #3 of 11 · Just north of Arroyo Baya, upstairs on the counter next to the sink and coffee maker in the gray building with green ALLALOLA lettering · 📍 -15.2788, -61.5810",
@@ -6338,7 +6441,7 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.1720,
+          "lat": -15.172,
           "long": -59.5767,
           "id": "ksf_villa_verde_04",
           "name": "Union Negotiations",
@@ -6451,7 +6554,7 @@
         {
           "region": "Villa Verde",
           "lat": -14.9382,
-          "long": -59.2960,
+          "long": -59.296,
           "id": "ksf_villa_verde_11",
           "name": "The Woman that Turned into a Tree",
           "location": "Legend #11 of 11 · At Imaybe Glade · 📍 -14.9382, -59.2960",
@@ -7384,7 +7487,7 @@
           "location_image_url": "/Images/wildlands/spots/wc_villa_verde_02.jpg",
           "tags": "weapon case",
           "map_x": 0.82404,
-          "map_y": 0.32870,
+          "map_y": 0.3287,
           "code": "WC-VVE-02"
         },
         {
@@ -9648,7 +9751,7 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.5060,
+          "lat": -15.506,
           "long": -59.1684,
           "id": "sp_villa_verde_08",
           "name": "Skill Point #8 (+1)",
@@ -11203,7 +11306,7 @@
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
           "map_x": 0.95084,
-          "map_y": 0.25290,
+          "map_y": 0.2529,
           "code": "AC-VVE-03"
         },
         {
@@ -17914,5 +18017,5 @@
       "rank": "BRONZE"
     }
   ],
-  "collectibles_total": 1012
+  "collectibles_total": 1024
 }
