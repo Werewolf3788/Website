@@ -9,7 +9,9 @@ function fake(rel, exportsObj) {
     require.cache[p] = { id: p, filename: p, loaded: true, exports: exportsObj };
 }
 
-const calls = { patch: [], yt: [], announce: [], state: [], discord: 0 };
+const calls = { patch: [], yt: [], ytMeta: [], announce: [], state: [], discord: 0 };
+const usersDb = {};
+const loginIndex = {};
 const kickCalls = { update: [], chat: [] };
 let psnCalls = 0;
 let secretsVal = { youtube_hook_url: "https://hook", youtube_hook_secret: "s", discord_webhook: "https://discord" };
@@ -23,7 +25,9 @@ let presence = {
 fake("store.js", {
     secrets: async () => secretsVal,
     state: async () => ({}),
-    saveState: async (k, o) => { calls.state.push(o); }
+    saveState: async (k, o) => { calls.state.push(o); },
+    get: async (path) => usersDb[path] || null,
+    userByLogin: async (field, login) => loginIndex[String(login || "").toLowerCase()] || null
 });
 fake("twitch.js", {
     userId: async () => "896952944",
@@ -47,6 +51,7 @@ global.fetch = async (url, opt) => {
         const body = JSON.parse(opt.body);
         if (body.type === "youtube_chat") { calls.announce.push(body.text); return { text: async () => "ok updated" }; }
         calls.yt.push(body.title);
+        calls.ytMeta.push(body);
         return { text: async () => "ok updated" };
     }
     if (url === "https://discord") { calls.discord++; return { ok: true }; }
@@ -60,7 +65,10 @@ test("first pass fixes category, title, tags, YouTube and sends one Discord aler
     const out = await runUser({ key: "k", cfg });
     assert.strictEqual(calls.patch.length, 1);
     assert.deepStrictEqual(calls.patch[0], { game_id: "496000", title: "Chapter 1 the Past w/ @raymystyro", tags: ["English", "friends", "NoDiscNoBuy", "physicalmediaforever"] });
-    assert.deepStrictEqual(calls.yt, ["Chapter 1 the Past w/ @raymystyro"]);
+    assert.deepStrictEqual(calls.yt, ["Tom Clancy's Ghost Recon Wildlands | Chapter 1 the Past w/ @raymystyro"]);
+    assert.ok(calls.ytMeta[0].tags.includes("Tom Clancy's Ghost Recon Wildlands"));
+    assert.ok(calls.ytMeta[0].tags.includes("raymystyro"));
+    assert.deepStrictEqual(calls.ytMeta[0].playing_with, []);
     assert.strictEqual(calls.discord, 1);
     assert.deepStrictEqual(out.squad, ["raymystyro"]);
 });
@@ -82,7 +90,7 @@ test("status changes -> new title everywhere", async () => {
     presence = { ...presence, me: { ...presence.me, status: "Chapter 2" } };
     await runUser({ key: "k", cfg });
     assert.deepStrictEqual(calls.patch[2], { title: "Chapter 2 w/ @raymystyro" });
-    assert.strictEqual(calls.yt[1], "Chapter 2 w/ @raymystyro");
+    assert.strictEqual(calls.yt[1], "Tom Clancy's Ghost Recon Wildlands | Chapter 2 w/ @raymystyro");
 });
 
 test("not on PlayStation (PC / OBS): Twitch title is copied to YouTube, Twitch itself left alone", async () => {
@@ -112,7 +120,7 @@ test("the PlayStation title still reaches YouTube when Twitch can't be read", as
     assert.strictEqual(out.title, "Chapter 3");
     assert.match(out.twitch_read_error, /401/);
     assert.strictEqual(calls.yt.length, yt + 1);              // YouTube still updated
-    assert.strictEqual(calls.yt.at(-1), "Chapter 3");
+    assert.strictEqual(calls.yt.at(-1), "Tom Clancy's Ghost Recon Wildlands | Chapter 3");
 });
 
 test("the PlayStation title and category reach Kick", async () => {
@@ -131,7 +139,7 @@ test("source: twitch copies the Twitch name out and never asks PlayStation", asy
     assert.strictEqual(out.title, "Ghost Recon with the boys");
     assert.strictEqual(calls.patch.length, patches);
     assert.strictEqual(calls.yt.length, yt + 1);
-    assert.strictEqual(calls.yt.at(-1), "Ghost Recon with the boys");
+    assert.strictEqual(calls.yt.at(-1), "Tom Clancy's Ghost Recon Wildlands | Ghost Recon with the boys");
     assert.strictEqual(psnCalls, psn);
 });
 
@@ -158,4 +166,22 @@ test("announce_title: false stops chat announcements", async () => {
     assert.strictEqual(calls.announce.length, yt);
     assert.strictEqual(kickCalls.chat.length, kc);
     secretsVal = { youtube_hook_url: "https://hook", youtube_hook_secret: "s", discord_webhook: "https://discord" };
+});
+
+test("YouTube tags and Playing with use a squad member's linked @handle", async () => {
+    loginIndex.raymystyro = "ray_at_gmail_com";
+    usersDb["users/ray_at_gmail_com"] = { username: "Ray", youtube_handle: "@Monopoly_God", stream_sync: { twitch_login: "raymystyro" } };
+    presence = {
+        me: { online: true, title: "Tom Clancy's Ghost Recon Wildlands", titleId: "CUSA05410_00", status: "Chapter 11" },
+        friends: { OneLIVIDMAN: { online: true, title: "Tom Clancy's Ghost Recon Wildlands", titleId: "CUSA05410_00" } }
+    };
+    channel = { game_id: "496000", game_name: "Tom Clancy's Ghost Recon Wildlands", title: "old", tags: [] };
+    const out = await runUser({ key: "k7", cfg });
+    assert.deepStrictEqual(out.squad, ["raymystyro"]);
+    assert.ok(calls.ytMeta.at(-1).tags.includes("Ray"));
+    assert.ok(calls.ytMeta.at(-1).tags.includes("@Monopoly_God"));
+    assert.deepStrictEqual(calls.ytMeta.at(-1).playing_with, ["@Monopoly_God"]);
+    assert.strictEqual(calls.yt.at(-1), "Tom Clancy's Ghost Recon Wildlands | Chapter 11 w/ @raymystyro");
+    delete loginIndex.raymystyro;
+    delete usersDb["users/ray_at_gmail_com"];
 });

@@ -509,7 +509,7 @@
     <script src="assets/psn-source.js"></script>
     <script src="assets/menu-sheet.js"></script>
     <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
-    <script src="assets/now-playing.js?v=20261227a"></script>
+    <script src="assets/now-playing.js?v=20261229a"></script>
     <script defer src="assets/ww-shell.js?v=20261227a"></script>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -776,6 +776,13 @@
                 <span id="mf-note" class="text-[11px] text-slate-400 font-bold uppercase tracking-widest"></span>
             </div>
             <div id="mf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+            <div id="sf-wrap" style="display:none;margin-top:1.4rem">
+                <div class="flex items-end justify-between mb-3 px-1 gap-3 flex-wrap">
+                    <h2 style="font-size: clamp(18px, 3.4vw, 24px);">Steam friends</h2>
+                    <span id="sf-note" class="text-[11px] text-slate-400 font-bold uppercase tracking-widest"></span>
+                </div>
+                <div id="sf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+            </div>
         </div>
     </section>
 
@@ -875,6 +882,9 @@
             cotw: { t: 'theHunter: Call of the Wild', app: 518790 },
             woth2: { t: 'Way of the Hunter 2', app: 2543830 },
             farcry5: { t: 'Far Cry 5', app: 552520 },
+            farcry6: { t: 'Far Cry 6', app: 2369390 },
+            farcrynewdawn: { t: 'Far Cry New Dawn', app: 939960 },
+            powerwash2: { t: 'PowerWash Simulator 2', img: 'https://image.api.playstation.com/vulcan/ap/rnd/202505/0213/5a59aa423c390345f779729e904373b64cd0d67e5270d006.png' },
             fs25: { t: 'Farming Simulator 25', app: 2300320 },
             ghostoftsushima: { t: 'Ghost of Tsushima', app: 2215430 },
             sniperelite4: { t: 'Sniper Elite 4', app: 312660 },
@@ -894,7 +904,7 @@
         function trackerSlide(key, title, extra) {
             var k = TRACKERS[key] || {};
             var art = (extra && extra.art) || {};
-            var imgs = [art.poster].concat(steamArt(k.app), [extra && extra.image_url, art.wallpaper]).map(secure).filter(Boolean);
+            var imgs = [art.poster].concat(steamArt(k.app), [k.img, extra && extra.image_url, art.wallpaper]).map(secure).filter(Boolean);
             return { kind: 'tracker', t: k.t || title || key, e: '🎮', u: 'games/all.html?game=' + encodeURIComponent(key), g: ['#0f172a', '#1d4ed8'], s: 'Game tracker', imgs: imgs };
         }
         var trackers = Object.keys(TRACKERS).map(function (k) { return trackerSlide(k); });
@@ -2435,9 +2445,36 @@ function buildCinemaFromCsv(text) {
       var codeEl = document.getElementById('mf-code'); codeEl.textContent = me.friendCode ? '#' + me.friendCode : ''; if (me.friendCode) codeEl.href = 'profile.html#' + me.friendCode;
       var v = {}; try { v = (await W.db.ref('users/' + me.key + '/friends').once('value')).val() || {}; } catch (e) {}
       var codes = Object.keys(v).map(function (k) { var f = v[k] && typeof v[k] === 'object' ? v[k] : {}; return { code: String(f.friend_code || k).toUpperCase(), name: f.username || '', close: f.close_friend === true }; });
-      if (!codes.length) { grid.innerHTML = '<div class="custom-card p-5 text-slate-300 text-sm" style="grid-column:1/-1">No friends yet. Add a friend code in Settings and they will show up here.</div>'; return; }
-      document.getElementById('mf-note').textContent = codes.length + ' friend' + (codes.length === 1 ? '' : 's');
+      if (!codes.length) { grid.innerHTML = '<div class="custom-card p-5 text-slate-300 text-sm" style="grid-column:1/-1">No friends yet. Add a friend code in Settings and they will show up here.</div>'; }
+      else document.getElementById('mf-note').textContent = codes.length + ' friend' + (codes.length === 1 ? '' : 's');
+      var meUser = {}; try { meUser = (await W.db.ref('users/' + me.key).once('value')).val() || {}; } catch (e) {}
+      var paintSteamFriends = async function () {
+        var wrap = document.getElementById('sf-wrap'), sgrid = document.getElementById('sf-grid'), note = document.getElementById('sf-note');
+        if (!wrap || !window.WWNowPlaying || !WWNowPlaying.steamFriends || !meUser.steam_id) { if (wrap) wrap.style.display = 'none'; return []; }
+        var friends = [];
+        try { friends = await WWNowPlaying.steamFriends(W.db, meUser.steam_id); } catch (e) { friends = []; }
+        var shown = friends.filter(function (f) { return f && (f.name || f.currentGame || (f.lastPlayed && f.lastPlayed.name)); });
+        if (!shown.length) { wrap.style.display = 'none'; return friends; }
+        wrap.style.display = '';
+        note.textContent = shown.length + ' on Steam';
+        sgrid.innerHTML = shown.map(function (f) {
+          var live = f.live && f.currentGame;
+          var last = !live && f.lastPlayed && f.lastPlayed.name;
+          var art = live ? WWNowPlaying.steamArt(f.currentGameId) : (last ? WWNowPlaying.steamArt(f.lastPlayed.appid, f.lastPlayed.icon) : '');
+          var line = live ? ('Playing ' + esc(f.currentGame)) : (last ? ('Last played: ' + esc(last)) : '');
+          var av = secure(f.avatar);
+          return '<a href="' + esc(f.profileUrl || ('https://steamcommunity.com/profiles/' + f.id)) + '" target="_blank" rel="noopener" class="custom-card p-5" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">' +
+            (av ? '<img src="' + esc(av) + '" alt="" referrerpolicy="no-referrer" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none">' : '<span style="width:52px;height:52px;border-radius:50%;background:#334155;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none">' + esc((f.name || '?').charAt(0).toUpperCase()) + '</span>') +
+            '<div style="min-width:0;flex:1"><div style="font-weight:800" class="truncate">' + esc(f.name || f.id) + '</div>' +
+            '<div class="text-xs" style="color:' + (live ? '#4ade80' : '#94a3b8') + '">' + (line || 'No recent Steam activity') + '</div></div>' +
+            (art ? '<img src="' + esc(art) + '" alt="" style="width:72px;height:34px;border-radius:6px;object-fit:cover;flex:none" onerror="this.remove()">' : '') +
+            '</a>';
+        }).join('');
+        return friends;
+      };
       var paint = async function () {
+      var steamCards = await paintSteamFriends();
+      if (!codes.length) return;
       var cards = await Promise.all(codes.map(async function (c) {
         var key = await W.ownerKeyOfCode(c.code), u = {}, plays = [], pav = [], hidden = false, now = Date.now() + (W.offset || 0);
         if (key) { try { u = (await W.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {} }
@@ -2446,19 +2483,28 @@ function buildCinemaFromCsv(text) {
         else if (scope === 'close') hidden = !(u.friends && me.friendCode && u.friends[me.friendCode] && u.friends[me.friendCode].close_friend === true);
         if (!hidden) {
           if (window.WWNowPlaying && window.WWNowPlaying.read) {
-            var rows = await window.WWNowPlaying.read(W.db, { code: c.code, psn: u.psn_username, xbox: u.xbox_gamertag, steam: u.steam_id, nowPlaying: u.now_playing });
+            var steam = u.steam_id;
+            if (!steam && WWNowPlaying.matchSteamFriend) {
+              var hit = WWNowPlaying.matchSteamFriend(steamCards, { displayName: u.display_name, username: u.username || c.name, name: c.name });
+              if (hit) steam = hit.id;
+            }
+            var rows = await window.WWNowPlaying.read(W.db, { code: c.code, psn: u.psn_username, xbox: u.xbox_gamertag, steam: steam, nowPlaying: u.now_playing });
             (rows.avatars || []).forEach(function (a) { if (a) pav.push(a); });
-            rows.forEach(function (p) { plays.push({ icon: p.icon || '', where: p.platform, title: p.title, status: p.status || '' }); });
+            rows.forEach(function (p) { plays.push({ icon: p.icon || '', where: p.platform, title: p.title, status: p.status || '', kind: p.kind || 'now' }); });
           }
         }
         var name = u.username || u.display_name || c.name || c.code, av = secure(u.avatar_url || u.photoURL || u.photo_url || u.avatar || (u.profile && u.profile.avatar) || pav.filter(Boolean)[0]);
-        var playing = plays.map(function (p) { return p.icon + ' ' + esc(p.title) + ' <span style="opacity:.7">on ' + p.where + (p.status ? ' \u00b7 ' + esc(p.status) : '') + '</span>'; }).join('<br>');
+        var livePlays = plays.filter(function (p) { return p.kind !== 'last'; });
+        var lastPlays = plays.filter(function (p) { return p.kind === 'last'; });
+        var playing = livePlays.map(function (p) { return p.icon + ' ' + esc(p.title) + ' <span style="opacity:.7">on ' + p.where + (p.status ? ' \u00b7 ' + esc(p.status) : '') + '</span>'; }).join('<br>');
+        if (!playing && lastPlays.length) playing = lastPlays.map(function (p) { return 'Last played: ' + esc(p.title) + ' <span style="opacity:.7">on ' + p.where + '</span>'; }).join('<br>');
         var idle = hidden ? 'Keeps status private' : 'Not playing right now';
+        var live = livePlays.length > 0;
         return '<a href="profile.html#' + encodeURIComponent(c.code) + '" class="custom-card p-5" data-ww-friend-open data-code="' + esc(c.code) + '" data-key="' + esc(key || '') + '" data-name="' + esc(name) + '" data-avatar="' + esc(av) + '" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit">' +
           (av ? '<img src="' + esc(av) + '" alt="" referrerpolicy="no-referrer" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none" onerror="this.outerHTML=\'<span style=&quot;width:52px;height:52px;border-radius:50%;background:#334155;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none&quot;>' + esc(name.charAt(0).toUpperCase()) + '</span>\'">' : '<span style="width:52px;height:52px;border-radius:50%;background:#334155;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none">' + esc(name.charAt(0).toUpperCase()) + '</span>') +
           '<div style="min-width:0;flex:1"><div style="font-weight:800" class="truncate">' + esc(name) + (c.close ? ' <span title="Close friend" style="color:#facc15">\u2605</span>' : '') + '</div>' +
           '<div class="text-slate-400 font-mono" style="font-size:.7rem">#' + esc(c.code) + '</div>' +
-          '<div class="text-xs" style="color:' + (playing ? '#4ade80' : '#94a3b8') + '">' + (playing || idle) + '</div></div></a>';
+          '<div class="text-xs" style="color:' + (live ? '#4ade80' : '#94a3b8') + '">' + (playing || idle) + '</div></div></a>';
       }));
       grid.innerHTML = cards.join('');
       };

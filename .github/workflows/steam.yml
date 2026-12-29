@@ -11,6 +11,7 @@ on:
     branches: [main]
     paths:
       - 'scripts/steam-sync.js'
+      - 'scripts/steam-friends.js'
       - '.github/workflows/steam.yml'
 
 concurrency:

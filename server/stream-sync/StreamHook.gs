@@ -4,8 +4,10 @@
 // as a web app, so it is the easiest place for these jobs:
 //   1. wakeStreamSync()  every minute: if a channel below is live on Twitch, visit
 //      the ww-stream-sync Render service so it wakes up / stays awake.
-//   2. doPost()          ww-stream-sync sends the new title here; this changes the
-//      title of the live YouTube broadcast on this Google account. It also sends
+//   2. doPost()          ww-stream-sync sends the new title, tags and squad
+//      @handles here; this updates the live YouTube broadcast/video on this
+//      Google account (title, tags, and the "Playing with:" description line)
+//      without wiping category or the streamer's own description. It also sends
 //      the title as a chat announcement, which is posted in the live chat.
 //   3. runPsnSyncOnTime() starts the "PSN Sync and Deploy" GitHub workflow every 60
 //      minutes. GitHub's own cron for it only fires every few hours when GitHub is busy.
@@ -95,14 +97,14 @@ function wakeStreamSync() {
   }
 }
 
-// Called by ww-stream-sync: {"type":"youtube_title","secret":"...","title":"..."}
+// Called by ww-stream-sync: {"type":"youtube_title","secret":"...","title":"...","tags":[...],"playing_with":["@Handle"]}
 function doPost(e) {
   const out = function (s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); };
   let data;
   try { data = JSON.parse((e && e.postData && e.postData.contents) || "{}"); } catch (err) { return out("bad json"); }
   const secret = PropertiesService.getScriptProperties().getProperty("STREAM_HOOK_SECRET");
   if (!secret || data.secret !== secret) return out("denied");
-  if (data.type === "youtube_title") return out(setYouTubeTitle_(String(data.title || "")));
+  if (data.type === "youtube_title") return out(setYouTubeMeta_(data));
   if (data.type === "youtube_chat") return out(postYouTubeChat_(String(data.text || "")));
   return out("unknown type");
 }
@@ -111,24 +113,99 @@ function doGet() {
   return ContentService.createTextOutput("StreamHook running").setMimeType(ContentService.MimeType.TEXT);
 }
 
-function setYouTubeTitle_(title) {
-  title = title.trim().substring(0, 100);
-  if (!title) return "empty title";
+function ytHandle_(raw) {
+  var s = String(raw || "").trim();
+  if (!s) return "";
+  s = s.replace(/^https?:\/\/(www\.)?youtube\.com\//i, "").replace(/^(channel|c|user)\//i, "");
+  s = s.replace(/^@/, "").split(/[\/?#]/)[0];
+  return /^[\w.-]{3,30}$/.test(s) ? "@" + s : "";
+}
+
+function withPlayingWith_(description, handles) {
+  var list = [];
+  var seen = {};
+  (handles || []).forEach(function (h) {
+    var v = ytHandle_(h);
+    if (v && !seen[v.toLowerCase()]) { seen[v.toLowerCase()] = true; list.push(v); }
+  });
+  var line = list.length ? "Playing with: " + list.join(", ") : "";
+  var desc = String(description || "").replace(/\r\n/g, "\n");
+  var re = /^Playing with:.*$/m;
+  if (re.test(desc)) {
+    desc = line ? desc.replace(re, line) : desc.replace(re, "").replace(/\n{3,}/g, "\n\n");
+  } else if (line) {
+    desc = desc.replace(/\s+$/, "") ? desc.replace(/\s+$/, "") + "\n\n" + line : line;
+  }
+  if (desc.length > 5000) desc = desc.substring(0, 4999) + "\u2026";
+  return desc.replace(/^\s+|\s+$/g, "");
+}
+
+function sameTags_(a, b) {
+  var x = (a || []).map(function (t) { return String(t).toLowerCase(); }).sort().join("|");
+  var y = (b || []).map(function (t) { return String(t).toLowerCase(); }).sort().join("|");
+  return x === y;
+}
+
+function clipTags_(tags) {
+  var out = [], used = 0, seen = {};
+  (tags || []).forEach(function (t) {
+    var v = String(t || "").replace(/[<>]/g, "").trim().substring(0, 100);
+    if (!v) return;
+    var k = v.toLowerCase();
+    if (seen[k]) return;
+    var extra = (out.length ? 1 : 0) + v.length + (/\s/.test(v) ? 2 : 0);
+    if (used + extra > 500) return;
+    seen[k] = true;
+    out.push(v);
+    used += extra;
+  });
+  return out;
+}
+
+function setYouTubeMeta_(data) {
+  var title = String((data && data.title) || "").trim().substring(0, 100);
+  var tags = Array.isArray(data && data.tags) ? clipTags_(data.tags) : null;
+  var playing = Array.isArray(data && data.playing_with) ? data.playing_with : null;
+  if (!title && !tags && !playing) return "empty title";
   try {
     const list = YouTube.LiveBroadcasts.list("id,snippet", { broadcastStatus: "active", broadcastType: "all", maxResults: 5 });
     const items = (list && list.items) || [];
     if (!items.length) return "no active YouTube broadcast";
-    const vids = YouTube.Videos.list("id,snippet", { id: items[0].id });
+    const broadcast = items[0];
+    const vids = YouTube.Videos.list("id,snippet", { id: broadcast.id });
     if (!vids.items || !vids.items.length) return "broadcast video not found";
     const v = vids.items[0];
-    if (v.snippet.title === title) return "ok same";
-    v.snippet.title = title;
-    YouTube.Videos.update({ id: v.id, snippet: v.snippet }, "snippet");   // 50 quota units, only when the title changes
+    const sn = v.snippet || {};
+    var changed = false;
+    if (title && sn.title !== title) { sn.title = title; changed = true; }
+    if (tags && !sameTags_(sn.tags, tags)) { sn.tags = tags; changed = true; }
+    if (playing) {
+      var nextDesc = withPlayingWith_(sn.description || "", playing);
+      if (nextDesc !== String(sn.description || "")) { sn.description = nextDesc; changed = true; }
+    }
+    if (!sn.categoryId) sn.categoryId = "20";   // Gaming; keep whatever the video already has
+    if (!changed) return "ok same";
+    v.snippet = sn;
+    YouTube.Videos.update({ id: v.id, snippet: sn }, "snippet");   // 50 quota units, only when something changed
+    try {
+      if (title && broadcast.snippet && broadcast.snippet.scheduledStartTime) {
+        YouTube.LiveBroadcasts.update({
+          id: broadcast.id,
+          snippet: { title: title, scheduledStartTime: broadcast.snippet.scheduledStartTime, description: sn.description }
+        }, "snippet");
+      }
+    } catch (broadcastErr) {
+      Logger.log("YouTube broadcast title error: " + broadcastErr);
+    }
     return "ok updated";
   } catch (err) {
     Logger.log("YouTube title error: " + err);
     return "error: " + err;
   }
+}
+
+function setYouTubeTitle_(title) {
+  return setYouTubeMeta_({ title: title });
 }
 
 // Called by ww-stream-sync: {"type":"youtube_chat","secret":"...","text":"..."}
@@ -174,7 +251,7 @@ function setupStreamHook() {
 
 // Optional: run by hand while live to test the YouTube side.
 function testYouTubeTitle() {
-  Logger.log(setYouTubeTitle_("Test title from StreamHook"));
+  Logger.log(setYouTubeMeta_({ title: "Test title from StreamHook", tags: ["Test"], playing_with: [] }));
 }
 
 // Optional: run by hand while live to check the chat announcement.

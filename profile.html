@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/ww-shell.css">
 <script src="assets/ww-social.js"></script>
 <script src="assets/track-progress.js?v=20261227c"></script>
-<script src="assets/now-playing.js?v=20261227a"></script>
+<script src="assets/now-playing.js?v=20261229a"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="assets/ww-shell.js?v=20261227a"></script>
 <style>
@@ -45,7 +45,7 @@
   .bg-dim{position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,var(--dim));display:none}
   body.has-bg .bg-dim{display:block}
   .wrap{width:calc(100% - 1.5rem);margin:0 auto}
-  @media(min-width:1024px){.wrap{width:80%;max-width:1850px}}
+  @media(min-width:1024px){.wrap{width:85vw;max-width:1850px}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:1.25rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   h1,h2,h3{margin:0;font-weight:900}
   .h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:900;display:flex;align-items:center;gap:.5rem}
@@ -114,6 +114,16 @@
   .cotw-form select,.cotw-form input[type=file]{width:100%;min-height:44px;background:rgba(127,127,127,.14);border:1px solid var(--line);border-radius:.7rem;padding:.45rem .6rem}
   .cotw-go{display:flex;gap:.6rem;align-items:center;margin-top:.45rem;flex-wrap:wrap}
   .cotw-go img{width:72px;height:72px;object-fit:cover;border-radius:.6rem}
+  .sf-grid{display:grid;grid-template-columns:1fr;gap:.65rem}
+  @media(min-width:640px){.sf-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(min-width:1024px){.sf-grid{grid-template-columns:repeat(3,1fr)}}
+  .sf-card{display:flex;gap:.7rem;align-items:center;padding:.7rem;border:1px solid var(--line);border-radius:1rem;background:rgba(127,127,127,.08);min-width:0}
+  .sf-card img.av{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;background:#1a1a22}
+  .sf-card img.art{width:72px;height:34px;border-radius:.4rem;object-fit:cover;flex:none;background:#1a1a22}
+  .sf-card .nm{font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sf-card .stt{font-size:.75rem;font-weight:700}
+  .sf-card .stt.live{color:var(--ok)}
+  .sf-card .stt.last{color:var(--mute)}
   @media(max-width:640px){
     .troph-open{min-width:100%;flex-basis:100%}
     .cotw-ranks{grid-template-columns:repeat(3,1fr)}
@@ -160,7 +170,7 @@ const PLATS = { psn:{name:'PlayStation',icon:'fab fa-playstation'}, xbox:{name:'
 const TRACK_PLATS = { ps:'psn', xbox:'xbox', steam:'steam', pc:'steam' };
 
 const S = { ownerKey:null, isOwner:false, rel:0, viewAs:null, U:{}, profile:{}, media:{}, plat:{},
-            tab:'all', tracking:null, presence:null, myFriends:{}, edit:null };
+            tab:'all', tracking:null, presence:null, myFriends:{}, edit:null, steamFriends:null, steamMatch:null };
 
 /* ---------- helpers ---------- */
 const DB = () => W.config.firebase.databaseURL.replace(/\/$/, '');
@@ -189,7 +199,10 @@ const levelOf = (sec) => SCOPE_FIELD[sec]
   : ((S.profile.privacy || {})[sec] || (sec === 'trophies' ? (S.U.tracking_scope || 'friends') : 'friends'));   // trophies follow "Game & trophy tracking" in Settings unless set on the profile
 const canSee = (sec) => viewRank() >= (LV_RANK[levelOf(sec)] ?? 3);
 const platId = (p) => String(S.U[{ psn:'psn_username', xbox:'xbox_gamertag', steam:'steam_id' }[p]] || '').trim();
-const visiblePlats = () => orderPlats(Object.keys(PLATS).filter(p => platId(p) && canSee(p) && S.plat[p]));
+const visiblePlats = () => orderPlats(Object.keys(PLATS).filter(p => {
+  if (p === 'steam' && S.plat.steam && (S.plat.steam.fromViewerFriends || S.plat.steam.fromRtdb)) return S.isOwner || S.rel >= 1 || canSee('activity');
+  return platId(p) && canSee(p) && S.plat[p];
+}));
 const displayName = () => S.profile.displayName || S.U.username || S.U.display_name || 'Player';
 const avatarOf = () => S.U.avatar_url || '';
 const safeLinks = () => (Array.isArray(S.U.links) ? S.U.links : []).map(u => String(u).trim()).filter(u => /^https?:\/\//i.test(u)).slice(0, 5);   // http(s) only: no javascript: links
@@ -223,7 +236,7 @@ async function boot() {
  * with ONLY the parts set to "Everyone". No email, friends list or keys ever go in it.
  * It refreshes whenever the owner opens or saves their profile; if nothing is public it is removed. */
 const isPub = (sec) => levelOf(sec) === 'public';
-function anyVisible() { return visiblePlats().length > 0 || (canSee('tracking') && S.tracking && S.tracking.length) || canSee('activity') || canSee('trophies'); }
+function anyVisible() { return visiblePlats().length > 0 || (canSee('tracking') && S.tracking && S.tracking.length) || canSee('activity') || canSee('trophies') || !!(S.steamFriends && S.steamFriends.length); }
 function privateMsg() {
   return `<div class="h2" style="justify-content:center;margin-bottom:.5rem"><i class="fas fa-user-lock"></i> This profile isn\u2019t shared publicly</div>
     <div class="mute">Only its owner\u2019s friends can see it.</div>`;
@@ -412,18 +425,83 @@ const FS_PLAT = { psn:'ps', xbox:'xbox', steam:'steam' };
 const ownerCode = () => String(S.U.friend_code || '').toUpperCase();
 async function loadPlatforms() {
   S.plat = {};
-  const code = ownerCode(); if (!code) return;
-  let fs = null; try { fs = await W.loadFirestore(); } catch (e) {} if (!fs) return;
-  await Promise.all(Object.keys(PLATS).map(async (p) => {
-    if (!platId(p)) return;
-    if (!S.isOwner && !canSee(p)) return;                // never even fetch what the viewer may not see
-    let d = null;
-    try { const doc = await fs.collection('user').doc(code).collection('platform').doc(FS_PLAT[p]).get(); if (doc.exists) d = fromSummary(p, doc.data() || {}, code); }
-    catch (e) { console.warn('[profile]', p, e); }
-    if (d && Array.isArray(d.games)) d.games = dedupeGames(d.games, g => normTitle(g.title), furtherAlong);
-    // a platform with nothing synced yet stays hidden; it shows up as soon as it has data
-    if (d) S.plat[p] = d; else delete S.plat[p];
-  }));
+  const code = ownerCode();
+  let fs = null; try { fs = await W.loadFirestore(); } catch (e) {}
+  if (code && fs) {
+    await Promise.all(Object.keys(PLATS).map(async (p) => {
+      if (!platId(p)) return;
+      if (!S.isOwner && !canSee(p)) return;                // never even fetch what the viewer may not see
+      let d = null;
+      try { const doc = await fs.collection('user').doc(code).collection('platform').doc(FS_PLAT[p]).get(); if (doc.exists) d = fromSummary(p, doc.data() || {}, code); }
+      catch (e) { console.warn('[profile]', p, e); }
+      if (d && Array.isArray(d.games)) d.games = dedupeGames(d.games, g => normTitle(g.title), furtherAlong);
+      // a platform with nothing synced yet stays hidden; it shows up as soon as it has data
+      if (d) S.plat[p] = d; else delete S.plat[p];
+    }));
+  }
+  await loadSteamActivity();
+}
+function steamGameRow(g, code, playing) {
+  const appid = String((g && (g.appid || g.extra && g.extra.appid)) || '');
+  const art = (window.WWNowPlaying && WWNowPlaying.steamArt) ? WWNowPlaying.steamArt(appid, g && g.icon) : (appid ? `https://cdn.cloudflare.steamstatic.com/steam/apps/${appid}/header.jpg` : '');
+  return { platform:'steam', id: appid || normTitle(g && g.name), code, title:(g && (g.name || g.title)) || 'Steam game', poster:art,
+    progress:null, hours: g && (g.minutesTotal || g.minutes2w) ? (((g.minutesTotal || g.minutes2w) / 60).toFixed(1) + ' hrs') : '',
+    lastPlayed: g && g.lastPlayed ? (g.lastPlayed < 1e12 ? g.lastPlayed * 1000 : g.lastPlayed) : '', playing: !!playing, recent:true, achievements:[], appid };
+}
+function fromSteamRtdb(sid, rec, code, extra) {
+  rec = rec || {};
+  const card = (window.WWNowPlaying && WWNowPlaying.cardFromRecord) ? WWNowPlaying.cardFromRecord(sid, rec) : { name:(rec.profile || {}).name, avatar:(rec.profile || {}).avatar, currentGame:(rec.profile || {}).currentGame, lastPlayed:(rec.games || {}).lastPlayed, recent:(rec.games || {}).recent || [], live:false, state:(rec.profile || {}).state };
+  const recent = card.recent && card.recent.length ? card.recent : (card.lastPlayed ? [card.lastPlayed] : []);
+  const games = recent.map(g => steamGameRow(g, code, card.live && card.currentGame && normTitle(g.name) === normTitle(card.currentGame)));
+  if (card.live && card.currentGame && !games.some(g => g.playing)) games.unshift(steamGameRow({ appid: card.currentGameId, name: card.currentGame }, code, true));
+  return Object.assign({ platform:'steam', name: card.name || sid, avatar: secure(card.avatar || ''), online: !!card.live || (card.state && card.state !== 'offline'),
+    currentGame: card.currentGame || '', lastPlayed: card.lastPlayed || null, activity:'', games, recent:[],
+    stats:[['Recent games', games.length], ['Status', card.live ? 'Playing' : (card.lastPlayed && card.lastPlayed.name ? 'Last played' : (card.state || 'Offline'))], ['Steam', card.name || sid]],
+    fromRtdb:true }, extra || {});
+}
+async function viewerSteamFriends() {
+  if (!W.me || !window.WWNowPlaying || !WWNowPlaying.steamFriends) return [];
+  let me = S.isOwner ? S.U : null;
+  if (!me) { try { me = (await W.db.ref('users/' + W.me.key).once('value')).val() || {}; } catch (e) { me = {}; } }
+  if (!me.steam_id) return [];
+  try { return await WWNowPlaying.steamFriends(W.db, me.steam_id); } catch (e) { console.warn('[steam friends]', e); return []; }
+}
+async function loadSteamActivity() {
+  S.steamFriends = null; S.steamMatch = null;
+  const code = ownerCode();
+  const NP = window.WWNowPlaying;
+  if (!NP) return;
+  try {
+    if (S.isOwner) S.steamFriends = await viewerSteamFriends();
+    if (S.plat.steam && platId('steam')) {
+      const sid = await NP.resolveSteamId(W.db, platId('steam'));
+      if (sid) {
+        const rec = await NP.steamRecord(W.db, sid);
+        if (rec) {
+          const live = NP.cardFromRecord(sid, rec);
+          if (live.currentGame) { S.plat.steam.currentGame = live.currentGame; S.plat.steam.online = !!live.live; }
+          S.plat.steam.lastPlayed = live.lastPlayed || S.plat.steam.lastPlayed || null;
+        }
+      }
+      return;
+    }
+    if (!S.isOwner && S.rel < 1) return;
+    let sid = platId('steam') ? await NP.resolveSteamId(W.db, platId('steam')) : '';
+    let rec = sid ? await NP.steamRecord(W.db, sid) : null;
+    if (!rec || !(rec.profile || rec.games)) {
+      const cards = await viewerSteamFriends();
+      const hit = NP.matchSteamFriend(cards, { steam: platId('steam') || sid, displayName: displayName(), username: S.U.username, name: S.U.display_name, handle: S.U.username });
+      if (hit) {
+        S.steamMatch = hit;
+        sid = hit.id;
+        rec = await NP.steamRecord(W.db, sid);
+        if (!rec) rec = { profile: { name: hit.name, avatar: hit.avatar, profileUrl: hit.profileUrl, state: hit.state, currentGame: hit.currentGame, currentGameId: hit.currentGameId }, games: { lastPlayed: hit.lastPlayed, recent: hit.recent } };
+      }
+    }
+    if (sid && rec && (rec.profile || rec.games || (rec.games && rec.games.lastPlayed))) {
+      S.plat.steam = fromSteamRtdb(sid, rec, code, S.steamMatch ? { fromViewerFriends:true } : { fromRtdb:true });
+    }
+  } catch (e) { console.warn('[profile] steam activity', e); }
 }
 function fromSummary(p, v, code) {
   const pr = v.profile || {}, st = pr.stats || {};
@@ -482,7 +560,7 @@ const WL_SKILL_GROUPS = [['weapon_skills', 'Weapon'], ['drone_skills', 'Drone'],
 let wlDefs = null, wlDefsLoading = null;
 function loadWlDefs() {
   if (wlDefs || wlDefsLoading) return wlDefsLoading;
-  wlDefsLoading = fetch('public/games/wildlands.json?v=20261229a', { cache: 'no-cache' }).then(r => r.json()).then(j => {
+  wlDefsLoading = fetch('public/games/wildlands.json?v=20261229b', { cache: 'no-cache' }).then(r => r.json()).then(j => {
     const c = j.collectibles || {}, out = {};
     WL_SKILL_GROUPS.concat([['rebel_support_skills', 'Rebel']]).forEach(([g]) => { out[g] = (c[g] && c[g].items || []).map(it => ({ id: it.id, name: it.name, levels: Number(it.levels) || 1, bonus: !!it.bonus })); });
     const parts = {};
@@ -662,8 +740,14 @@ async function friendNowPlaying(key, code, prof, fo) {
     if (act === 'private') return plays;
     if (act === 'close' && !(prof.friends && prof.friends[S.U.friend_code] && prof.friends[S.U.friend_code].close_friend === true)) return plays;
     if (window.WWNowPlaying && window.WWNowPlaying.read) {
-      const rows = await window.WWNowPlaying.read(W.db, { code, psn: prof.psn_username || fo.psn_username, xbox: prof.xbox_gamertag || fo.xbox_gamertag, steam: prof.steam_id, nowPlaying: prof.now_playing });
-      rows.forEach(p => plays.push({ platform: p.platform, title: p.title, status: p.status || '' }));
+      let steam = prof.steam_id;
+      if (!steam && window.WWNowPlaying && WWNowPlaying.matchSteamFriend) {
+        const cards = S.steamFriends || await viewerSteamFriends();
+        const hit = WWNowPlaying.matchSteamFriend(cards, { steam: prof.steam_id, displayName: prof.display_name || name, username: prof.username, name: fo.username });
+        if (hit) steam = hit.id;
+      }
+      const rows = await window.WWNowPlaying.read(W.db, { code, psn: prof.psn_username || fo.psn_username, xbox: prof.xbox_gamertag || fo.xbox_gamertag, steam, nowPlaying: prof.now_playing });
+      rows.forEach(p => plays.push({ platform: p.platform, title: p.title, status: p.status || '', kind: p.kind || 'now', live: p.live !== false && p.kind !== 'last' }));
       return plays;
     }
     let mob = null; try { mob = (await W.db.ref('mobilegames/rooms/presence/' + code).once('value')).val(); } catch (e) {}
@@ -693,7 +777,7 @@ function friendsInner() {
   if (!S.friendsProg.length) return head + '<div class="mute" style="font-size:.85rem">No friends added yet.</div>';
   const shown = S.friendsProg.filter(f => f.hidden || (f.games && f.games.length));
   if (!shown.length) return head + '<div class="mute" style="font-size:.85rem">No friends with tracked games yet.</div>';
-  return head + shown.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><button type="button" data-ww-friend-open data-code="${esc(f.code)}" data-key="${esc(f.key || '')}" data-name="${esc(f.name)}" data-avatar="${esc(f.avatar || '')}" style="all:unset;cursor:pointer;font-weight:800" title="Open ${esc(f.name)}">${f.avatar ? `<img src="${esc(f.avatar)}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.35rem" onerror="this.remove()">` : ''}${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></button>${(f.plays || []).map(p => `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
+  return head + shown.map(f => `<div style="margin-bottom:.8rem"><div style="font-weight:800;margin-bottom:.3rem"><button type="button" data-ww-friend-open data-code="${esc(f.code)}" data-key="${esc(f.key || '')}" data-name="${esc(f.name)}" data-avatar="${esc(f.avatar || '')}" style="all:unset;cursor:pointer;font-weight:800" title="Open ${esc(f.name)}">${f.avatar ? `<img src="${esc(f.avatar)}" alt="" style="width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:.35rem" onerror="this.remove()">` : ''}${esc(f.name)} <i class="fas fa-chevron-right" style="font-size:.7em;opacity:.6"></i></button>${(f.plays || []).map(p => p.kind === 'last' ? `<div class="mute" style="font-weight:700;font-size:.8rem;margin-top:.15rem">Last played: ${esc(p.title)} <span style="font-weight:600">&bull; ${esc(p.platform)}</span></div>` : `<div style="font-weight:700;font-size:.8rem;color:#22c55e;margin-top:.15rem"><i class="fas fa-circle" style="font-size:.45rem;vertical-align:middle"></i> Playing ${esc(p.title)} <span class="mute" style="font-weight:600">&bull; ${esc(p.platform)}${p.status ? ' &bull; ' + esc(p.status) : ''}</span></div>`).join('')}</div>` +
     (f.hidden ? '<div class="mute" style="font-size:.8rem">Keeps their tracking private.</div>' : trackingRows(f.games)) + '</div>').join('');
 }
 
@@ -731,7 +815,7 @@ function status(g) {
   if (g.progress > 0) return { t:'Played', c:'' };
   return { t:'Started', c:'' };
 }
-function visibleGame(g) { return g && (g.playing || num(g.progress) >= 2); }
+function visibleGame(g) { return g && (g.playing || g.recent || num(g.progress) >= 2); }
 function platActivity(p) {
   const d = S.plat[p] || {}, games = d.games || [];
   const hours = games.reduce((n, g) => n + (parseFloat(g.hours) || 0), 0);
@@ -963,8 +1047,27 @@ function render() {
   renderTab(vp);
 }
 
+function steamFriendsHtml() {
+  if (!S.isOwner || !Array.isArray(S.steamFriends) || !S.steamFriends.length) return '';
+  const cards = S.steamFriends.filter(f => f && (f.name || f.currentGame || (f.lastPlayed && f.lastPlayed.name)));
+  if (!cards.length) return '';
+  return `<section class="card" style="padding:1rem"><div class="h2" style="margin-bottom:.7rem"><i class="fab fa-steam"></i> Steam friends</div>
+    <div class="sf-grid">${cards.map(f => {
+      const live = f.live && f.currentGame;
+      const last = !live && f.lastPlayed && f.lastPlayed.name;
+      const art = live ? ((window.WWNowPlaying && WWNowPlaying.steamArt(f.currentGameId)) || '') : (last && window.WWNowPlaying ? WWNowPlaying.steamArt(f.lastPlayed.appid, f.lastPlayed.icon) : '');
+      const line = live ? ('Playing ' + f.currentGame) : (last ? ('Last played: ' + last) : (f.state && f.state !== 'offline' ? f.state : ''));
+      return `<a class="sf-card" href="${esc(f.profileUrl || ('https://steamcommunity.com/profiles/' + f.id))}" target="_blank" rel="noopener">
+        ${f.avatar ? `<img class="av" src="${esc(secure(f.avatar))}" alt="" onerror="this.remove()">` : ''}
+        <div style="min-width:0;flex:1"><div class="nm">${esc(f.name || f.id)}</div>
+        ${line ? `<div class="stt ${live ? 'live' : 'last'}">${esc(line)}</div>` : '<div class="stt last">No recent Steam activity</div>'}</div>
+        ${art ? `<img class="art" src="${esc(art)}" alt="" onerror="this.remove()">` : ''}
+      </a>`;
+    }).join('')}</div></section>`;
+}
+
 function emptyHint(vp) {
-  if (vp.length || (canSee('tracking') && S.tracking)) return '';
+  if (vp.length || (canSee('tracking') && S.tracking) || (S.steamFriends && S.steamFriends.length) || (S.plat.steam && (S.plat.steam.lastPlayed || (S.plat.steam.games || []).length))) return '';
   return `<div class="card mute" style="padding:1.5rem;text-align:center">${S.isOwner ? 'Nothing is showing yet. Click <b>Edit</b> to add your PlayStation, Xbox or Steam IDs and choose who can see them.' : 'Nothing has been shared with you yet.'}</div>`;
 }
 
@@ -974,8 +1077,10 @@ function renderHeroStatus() {
   if (canSee('activity')) {
     const online = (S.presence && S.presence.online) || !!S.mobile || vp.some(x => S.plat[x].online);
     const now = vp.map(x => S.plat[x]).find(x => x.online && x.currentGame);
+    const last = !now && S.plat.steam && S.plat.steam.lastPlayed && S.plat.steam.lastPlayed.name;
     h += `<span class="chip ${online ? 'live' : ''}"><i class="fas fa-circle" style="font-size:.5rem"></i> ${online ? 'Online' : (S.presence && S.presence.ts ? 'Seen ' + ago(S.presence.ts) : 'Offline')}</span>`;
     if (now) h += `<span class="chip live"><i class="fas fa-gamepad"></i> ${esc(now.currentGame)}${now.activity ? ' &bull; ' + esc(now.activity) : ''}</span>`;
+    else if (last) h += `<span class="chip"><i class="fab fa-steam"></i> Last played: ${esc(last)}</span>`;
     if (S.mobile && S.mobile.title) h += `<span class="chip live"><i class="fas fa-dice"></i> ${esc(S.mobile.title)}${S.mobile.status ? ' &bull; ' + esc(S.mobile.status) : ''}</span>`;
   }
   if (S.isOwner) h += `<span class="chip">${S.viewAs === null ? 'This is you' : REL_LABEL[S.viewAs]}</span>`;
@@ -1007,8 +1112,8 @@ function gameCard(g, idx) {
     <span class="pf ${g.platform}"><i class="${PLATS[g.platform].icon}"></i></span>
     ${st.t === 'Played' || st.t === 'Started' ? '' : `<span class="st ${st.c}">${st.t}</span>`}
     <div class="ov"><div class="ttl">${esc(g.title)}</div>
-      <div class="bar"><i style="width:${Math.min(100, g.progress)}%"></i></div>
-      <div class="mono" style="font-size:.68rem;display:flex;justify-content:space-between"><span>${g.progress}%</span><span>${has ? esc(g.earned) + '/' + esc(g.total) : esc(g.hours)}</span></div>
+      ${g.progress == null ? '' : `<div class="bar"><i style="width:${Math.min(100, g.progress)}%"></i></div>`}
+      <div class="mono" style="font-size:.68rem;display:flex;justify-content:space-between"><span>${g.progress == null ? (g.playing ? 'Playing' : 'Recent') : g.progress + '%'}</span><span>${has ? esc(g.earned) + '/' + esc(g.total) : esc(g.hours)}</span></div>
     </div></div>`;
 }
 
@@ -1023,14 +1128,22 @@ function renderTab(vp) {
   const sections = plats.map(x => {
     const d = S.plat[x]; if (!d) return ''; if (d.empty) return `<section class="card mute" style="padding:1rem"><i class="${PLATS[x].icon}"></i> No synced ${esc(PLATS[x].name)} data found for <b>${esc(d.name)}</b> yet. Check the ID in Settings is exact.</section>`;
     const gs = (d.games || []).filter(visibleGame).slice(0, tab === 'all' ? 6 : 300);
-    if (!gs.length) return '';
+    if (!gs.length) {
+      if (x === 'steam' && d.lastPlayed && d.lastPlayed.name) {
+        return `<section class="card" style="padding:1rem"><div class="h2" style="margin-bottom:.6rem"><i class="fab fa-steam"></i> Steam</div><div class="mute">Last played: <b>${esc(d.lastPlayed.name)}</b></div></section>`;
+      }
+      return '';
+    }
     const start = shownGames.length; shownGames.push(...gs);
     const cur = gs.find(g => g.playing);
+    const last = !cur && d.lastPlayed && d.lastPlayed.name;
     return `<section class="card" style="padding:1rem">
-      <div class="h2" style="margin-bottom:.8rem"><i class="${PLATS[x].icon}"></i> ${tab === 'all' ? esc(PLATS[x].name) + ' &mdash; ' : ''}${cur ? 'Current &amp; recent games' : 'Recent games'}</div>
+      <div class="h2" style="margin-bottom:.8rem"><i class="${PLATS[x].icon}"></i> ${tab === 'all' ? esc(PLATS[x].name) + ' &mdash; ' : ''}${cur ? 'Current &amp; recent games' : (last ? 'Last played &amp; recent games' : 'Recent games')}</div>
+      ${last ? `<div class="mute" style="margin:-.35rem 0 .7rem;font-weight:700">Last played: ${esc(last)}</div>` : ''}
       <div class="games">${gs.map((g, i) => gameCard(g, start + i)).join('')}</div></section>`;
   }).join('');
   html += sections;
+  if (tab === 'all' || tab === 'steam') html += steamFriendsHtml();
   if (tab === 'all' && (viewRank() >= 1 || canSee('tracking'))) html += mobileHtml();
   if (canSee('tracking') && S.tracking && !S.tracking.error && S.tracking.length) {   // tracking is per platform but shown on every tab
     html += `<section class="card" style="padding:1rem"><div class="h2" style="margin-bottom:.6rem"><i class="fas fa-bullseye"></i> Game tracking</div>${trackingRows(S.tracking.slice(0, 5))}

@@ -3144,12 +3144,16 @@
           "id": "wpn_vector_45_acp",
           "name": "Vector .45 ACP",
           "region": "Submachine Gun",
-          "lat": -13.4959,
-          "long": -64.125,
-          "location": "Media Luna · Just east of F.O.B. Buitre · 📍 -13.4959, -64.125",
+          "lat": -13.4685,
+          "long": -64.1243,
+          "location": "Media Luna · Just east of F.O.B. Buitre · 📍 -13.4685, -64.1243",
           "guide": "Close-quarters favourite: very high fire rate. Stealth pick: subsonic rounds keep it discreet; pair it with an extended magazine.",
           "stealth": true,
-          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg"
+          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/wc_media_luna_02_map.jpg",
+            "/Images/wildlands/spots/wc_media_luna_02_building.jpg"
+          ]
         },
         {
           "id": "wpn_mk249",
@@ -6077,18 +6081,21 @@
         },
         {
           "region": "Media Luna",
-          "lat": -13.4974,
-          "long": -64.1855,
+          "lat": -13.4705,
+          "long": -64.1851,
           "id": "ksf_media_luna_05",
           "name": "Bolivia Buchon Blog",
-          "location": "Picture Evidence #5 of 9 · Just west of F.O.B. Buitre · 📍 -13.4974, -64.1855",
+          "location": "Picture Evidence #5 of 9 · Just west of F.O.B. Buitre · 📍 -13.4705, -64.1851",
           "category": "Document",
-          "guide": "In this blog post, Ramon Feliz comments on the creation of Unidad, questioning their integrity and effectiveness. Just west of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4974, Long -64.1855.",
+          "guide": "In this blog post, Ramon Feliz comments on the creation of Unidad, questioning their integrity and effectiveness. Just west of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4705, Long -64.1851.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_media_luna_05_map.jpg"
+          ],
           "tags": "kingslayer file document",
-          "map_x": 0.37795,
-          "map_y": 0.07471,
+          "map_x": 0.37827,
+          "map_y": 0.07163,
           "code": "KF-MED-05"
         },
         {
@@ -8160,18 +8167,22 @@
         },
         {
           "region": "Media Luna",
-          "lat": -13.4959,
-          "long": -64.125,
+          "lat": -13.4685,
+          "long": -64.1243,
           "id": "wc_media_luna_02",
           "name": "Vector .45 ACP",
-          "location": "Just east of F.O.B. Buitre · 📍 -13.4959, -64.125",
+          "location": "Just east of F.O.B. Buitre (ARMERIA building) · 📍 -13.4685, -64.1243",
           "category": "Submachine Gun",
-          "guide": "A high-tech, low recoil SMG. Just east of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4959, Long -64.125.",
+          "guide": "A high-tech, low recoil SMG. Inside the green ARMERIA building at F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4685, Long -64.1243.",
           "image_url": "/Images/wildlands/icons/weapon_case.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/wc_media_luna_02_map.jpg",
+            "/Images/wildlands/spots/wc_media_luna_02_building.jpg"
+          ],
           "tags": "weapon case",
-          "map_x": 0.38493,
-          "map_y": 0.07455,
+          "map_x": 0.38529,
+          "map_y": 0.0714,
           "code": "WC-MED-02"
         },
         {
@@ -8246,7 +8257,7 @@
           "name": "L115A3",
           "location": "Just east of El Yayo Cooperative · 📍 -13.6036, -61.7576",
           "category": "Sniper Rifle",
-          "guide": "This rifle fired the longest confirmed sniper kill. Just east of El Yayo Cooperative (A cocalero cooperative founded by El Yayo 30 years ago). 📍 Lat -13.6036, Long -61.7576.",
+          "guide": "This rifle fired the longest confirmed sniper kill. Just east of El Yayo Cooperative (A cocalero cooperative founded by El Yayo 30 years ago). 📍 Lat -13.6036, Long -61.7576. Gunsmith parts (verified in-game): Stock (Stock Buttstock); Scopes — TA31H, T5Xi Tactical (+Range/-Handling), Digital Scope (+Handling/-Accuracy,-Range), POSP (+Handling/-Range), PKS-07 (+Range/-Handling), G28 (+Range,+Handling), TARS101 (+Range,+Handling, Pucara); Trigger (Semi-Auto Only); Magazines — Standard (5) .338, Extended (10) (-Handling, Remanzo); Barrels — Standard Barrel, Long Barrel (+Damage,+Range,+Penetration/-Handling); Muzzles — Stock Muzzle, Suppressor (+Noise Reduction/-Handling), Skulls Suppressor (+Noise Reduction/-Handling).",
           "image_url": "/Images/wildlands/icons/weapon_case.png",
           "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
           "tags": "weapon case",
@@ -10373,16 +10384,22 @@
         },
         {
           "region": "Pucara",
-          "lat": -17.9517,
-          "long": -64.6264,
+          "lat": -17.9364,
+          "long": -64.6216,
           "id": "sp_pucara_01",
           "name": "Skill Point #1 (+3)",
-          "location": "North of Charamokho Village · 📍 -17.9517, -64.6264",
-          "guide": "North of Charamokho Village (A remote farming village). 📍 Lat -17.9517, Long -64.6264.",
+          "location": "Charamokho Village (rooftop room) · 📍 -17.9364, -64.6216",
+          "guide": "In Charamokho Village (A remote farming village), on a wooden cabinet next to the bed inside the rooftop room on top of the 3-story brick building. 📍 Lat -17.9364, Long -64.6216.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
-          "map_x": 0.32748,
-          "map_y": 0.59445,
+          "location_images": [
+            "/Images/wildlands/spots/sp_pucara_01_map_wide.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_map_close.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_building.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_spot.jpg"
+          ],
+          "map_x": 0.32787,
+          "map_y": 0.5929,
           "code": "SP-PUC-01"
         },
         {
@@ -15802,18 +15819,21 @@
         },
         {
           "region": "Media Luna",
-          "lat": -13.476,
-          "long": -64.2028,
+          "lat": -13.4235,
+          "long": -64.1558,
           "id": "in_media_luna_07",
           "name": "Intel Cache #7",
-          "location": "White ! · Intel Cache · Media Luna · 📍 -13.476, -64.2028",
+          "location": "White ! · Intel Cache · Media Luna (F.O.B. Buitre north side) · 📍 -13.4235, -64.1558",
           "category": "Intel Cache",
-          "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -13.476, -64.2028.",
+          "guide": "White ! intel cache on the north side of F.O.B. Buitre. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -13.4235, -64.1558.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_media_luna_07_map.jpg"
+          ],
           "tags": "intel cache white",
-          "map_x": 0.37624,
-          "map_y": 0.07227,
+          "map_x": 0.38166,
+          "map_y": 0.06614,
           "code": "IN-MED-07"
         },
         {
@@ -16378,34 +16398,45 @@
         },
         {
           "region": "Pucara",
-          "lat": -17.9092,
-          "long": -64.5902,
+          "lat": -17.9131,
+          "long": -64.592,
           "id": "in_pucara_06",
           "name": "Intel Cache #6",
-          "location": "White ! · Intel Cache · Pucara · 📍 -17.9092, -64.5902",
+          "location": "White ! · Intel Cache · Pucara (Charamokho Village) · 📍 -17.9131, -64.5920",
           "category": "Intel Cache",
-          "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.9092, -64.5902.",
+          "guide": "White ! intel cache on the corkboard on the back wall inside the red-brick building under the tall radio tower at Charamokho Village. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.9131, -64.5920.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_06_map.jpg",
+            "/Images/wildlands/spots/in_pucara_06_building.jpg",
+            "/Images/wildlands/spots/in_pucara_06_interior.jpg",
+            "/Images/wildlands/spots/in_pucara_06_spot.jpg"
+          ],
           "tags": "intel cache white",
-          "map_x": 0.3315,
-          "map_y": 0.58973,
+          "map_x": 0.33129,
+          "map_y": 0.59018,
           "code": "IN-PUC-06"
         },
         {
           "region": "Pucara",
-          "lat": -17.8924,
-          "long": -64.4447,
+          "lat": -17.8948,
+          "long": -64.4434,
           "id": "in_pucara_07",
           "name": "Intel Cache #7",
-          "location": "White ! · Intel Cache · Pucara · 📍 -17.8924, -64.4447",
+          "location": "White ! · Intel Cache · Pucara (East of Charamokho Village) · 📍 -17.8948, -64.4434",
           "category": "Intel Cache",
-          "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.8924, -64.4447.",
+          "guide": "White ! intel cache on the porch/side of the stone thatched hut east of Charamokho Village (next to the ammo box off the winding road). Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.8948, -64.4434.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_07_map_wide.jpg",
+            "/Images/wildlands/spots/in_pucara_07_map_close.jpg",
+            "/Images/wildlands/spots/in_pucara_07_building.jpg"
+          ],
           "tags": "intel cache white",
-          "map_x": 0.3483,
-          "map_y": 0.58777,
+          "map_x": 0.34845,
+          "map_y": 0.58805,
           "code": "IN-PUC-07"
         },
         {

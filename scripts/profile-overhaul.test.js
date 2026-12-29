@@ -33,6 +33,11 @@ assert.ok(profile.includes("pl.p:'steam'") || profile.includes("p:'steam'"), 'St
 assert.ok(steam.includes('steamArt'), 'Steam sync stores a working poster URL');
 assert.ok(steam.includes('SITE_KEY'), 'Steam sync can fall back to the owner key');
 assert.ok(np.includes("src: 'steam'"), 'shared reader still reports Steam');
+assert.ok(np.includes("kind: 'last'"), 'shared reader falls back to last played');
+assert.ok(profile.includes('Last played:'), 'profile shows Steam last played');
+assert.ok(profile.includes('fromViewerFriends'), 'friend profile can use viewer Steam friends');
+assert.ok(index.includes('Steam friends'), 'home lists Steam friends');
+assert.ok(profile.includes('85vw'), 'profile desktop width is 85vw');
 assert.ok(fs.existsSync(path.join(root, '.github/workflows/presence.yml')), 'presence workflow');
 assert.ok(fs.existsSync(path.join(root, 'server/discord-auth/cotw-photo.js')), 'GitHub photo upload endpoint');
 console.log('profile-overhaul ok');
