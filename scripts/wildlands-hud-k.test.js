@@ -73,7 +73,7 @@ assert.ok(uni.includes("slot.closest('.wl-hud-slot')") || uni.includes("el.close
 assert.ok(uni.includes('@media (max-width: 900px)'), 'tablet HUD layout');
 assert.ok(uni.includes('@media (max-width: 560px)'), 'phone HUD layout');
 assert.ok(all.includes('Universal.js?v=20261229b'), 'tracker cache-busts Universal.js');
-assert.ok(read('sw.js').includes("ww-shell-v21"), 'service worker cache version bumped');
+assert.ok(read('sw.js').includes("ww-shell-v22"), 'service worker cache version bumped');
 
 ['skill_points', 'gasoline', 'medicine', 'comms', 'food'].forEach((name) => {
     assert.ok(fs.existsSync(path.join(root, 'Images', 'wildlands', 'hud-icons', name + '.png')), 'missing HUD icon ' + name);
