@@ -53,14 +53,63 @@ async function discordLiveAlert(key, sec, cfg, s, gameName) {
     }).catch((e) => log(key, "Discord alert failed: " + e.message));
 }
 
-async function youtubeTitle(key, sec, title) {
+async function youtubeTitle(key, sec, meta) {
     if (!sec.youtube_hook_url || !sec.youtube_hook_secret) return "not set up";
+    const payload = typeof meta === "string" ? { title: meta } : (meta || {});
     const r = await fetch(sec.youtube_hook_url, {
         method: "POST", redirect: "follow",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ type: "youtube_title", secret: sec.youtube_hook_secret, title })
+        body: JSON.stringify({
+            type: "youtube_title",
+            secret: sec.youtube_hook_secret,
+            title: payload.title || "",
+            tags: payload.tags || [],
+            playing_with: payload.playing_with || []
+        })
     });
     return (await r.text()).slice(0, 120);
+}
+
+function youtubeMetaKey(meta) {
+    return JSON.stringify({ title: meta.title || "", tags: meta.tags || [], playing_with: meta.playing_with || [] });
+}
+
+function handleFromUser(u) {
+    if (!u) return "";
+    const ss = u.stream_sync || {};
+    return B.youtubeHandle(u.youtube_handle || ss.youtube_handle || (ss.chat && ss.chat.youtube_handle));
+}
+
+/** Squad members in the same game, with site names and YouTube @handles when linked. */
+async function squadMembers(cfg, playingWith) {
+    const squad = cfg.squad || {};
+    const want = new Set((playingWith || []).map((s) => String(s || "").replace(/^@/, "").toLowerCase()).filter(Boolean));
+    const out = [];
+    for (const [psn, twitchLogin] of Object.entries(squad)) {
+        const login = String(twitchLogin || "").replace(/^@/, "").trim();
+        if (!login || (want.size && !want.has(login.toLowerCase()))) continue;
+        if (!want.size) continue;
+        let name = login, handle = "";
+        try {
+            const mateKey = store.userByLogin ? await store.userByLogin("twitch_login", login) : null;
+            if (mateKey && store.get) {
+                const u = (await store.get("users/" + mateKey)) || {};
+                handle = handleFromUser(u);
+                name = String(u.username || login).trim() || login;
+            }
+        } catch (e) { /* lookup is best-effort; tags still get the Twitch login */ }
+        out.push({ psn, login, name, handle });
+    }
+    return out;
+}
+
+async function youtubePayload(cfg, { game, twitchTitle, members }) {
+    const ytMode = cfg.youtube_mode || "same";
+    const base = ytMode === "base_plus_status" ? (cfg.youtube_base || "") : "";
+    const title = B.buildYoutubeTitle({ game, twitchTitle, base, max: B.YOUTUBE_TITLE_MAX });
+    const gameTags = game ? ((cfg.game_tags || {})[game] || []) : [];
+    const tags = B.youtubeTags({ game, baseTags: cfg.base_tags, gameTags, members });
+    return { title, tags, playing_with: B.playingWithHandles(members) };
 }
 
 async function youtubeChat(sec, text) {
@@ -114,7 +163,7 @@ async function runUser({ key, cfg, user }) {
     const sec = await store.secrets(key);
     if (!m || m.streamId !== s.id) {
         const prev = await store.state(key);
-        m = { live: true, streamId: s.id, firstPsnCheckPending: true, title: null, tagsDone: false, yt: null, kickTitle: null, kickCat: null, announced: null };
+        m = { live: true, streamId: s.id, firstPsnCheckPending: true, title: null, tagsDone: false, yt: null, ytMeta: null, kickTitle: null, kickCat: null, announced: null };
         mem.set(key, m);
         if (prev.alerted_stream_id !== s.id) {
             await discordLiveAlert(key, sec, cfg, s);
@@ -194,14 +243,19 @@ async function runUser({ key, cfg, user }) {
     const ann = await announceTitle(key, cfg, sec, m, title);
     if (ann) out.announce = ann;
 
-    /* YouTube (title only) */
+    /* YouTube: game name + Twitch title, tags, and squad @handles in the description */
     const ytMode = cfg.youtube_mode || "same";
     if (ytMode !== "off") {
-        const ytTitle = B.buildTitle({ status: me.status, game: me.title, mentions, max: B.YOUTUBE_TITLE_MAX, base: ytMode === "base_plus_status" ? (cfg.youtube_base || "") : "", ...fmt });
-        if (ytTitle && ytTitle !== m.yt) {
-            try { out.youtube = await youtubeTitle(key, sec, ytTitle); if (/^ok/i.test(out.youtube)) m.yt = ytTitle; }
-            catch (e) { out.youtube = "error: " + e.message; }
+        const members = await squadMembers(cfg, playingWith);
+        const meta = await youtubePayload(cfg, { game: me.title, twitchTitle: title, members });
+        const stamp = youtubeMetaKey(meta);
+        if (meta.title && stamp !== m.ytMeta) {
+            try {
+                out.youtube = await youtubeTitle(key, sec, meta);
+                if (/^ok/i.test(out.youtube)) { m.yt = meta.title; m.ytMeta = stamp; }
+            } catch (e) { out.youtube = "error: " + e.message; }
         }
+        out.youtube_title = meta.title;
     }
 
     /* Kick (title + category) */
@@ -230,12 +284,16 @@ async function copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out) {
 
     const ytMode = cfg.youtube_mode || "same";
     if (ytMode !== "off" && ch.title) {
-        const base = ytMode === "base_plus_status" ? String(cfg.youtube_base || "").trim() : "";
-        const ytTitle = B.clip(base ? `${base} | ${ch.title}` : ch.title, B.YOUTUBE_TITLE_MAX);
-        if (ytTitle !== m.yt) {
-            try { out.youtube = await youtubeTitle(key, sec, ytTitle); if (/^ok/i.test(out.youtube)) m.yt = ytTitle; }
-            catch (e) { out.youtube = "error: " + e.message; }
+        const game = ch.game_name || out.twitch_category || "";
+        const meta = await youtubePayload(cfg, { game, twitchTitle: ch.title, members: [] });
+        const stamp = youtubeMetaKey(meta);
+        if (meta.title && stamp !== m.ytMeta) {
+            try {
+                out.youtube = await youtubeTitle(key, sec, meta);
+                if (/^ok/i.test(out.youtube)) { m.yt = meta.title; m.ytMeta = stamp; }
+            } catch (e) { out.youtube = "error: " + e.message; }
         }
+        out.youtube_title = meta.title;
     }
 
     if (sec.kick_refresh) {
