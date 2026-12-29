@@ -42,7 +42,7 @@ assert.ok(read('games/mobile/js/race3d.js').includes('wwViewSize'), 'racing canv
 assert.ok(read('games/mobile/bastion.html').includes('data-ww-own-pwa'), 'Bastion keeps its own app manifest');
 assert.ok(read('games/mobile/ironhold.html').includes('data-ww-own-pwa'), 'Ironhold keeps its own app manifest');
 
-assert.ok(read('sw.js').includes("ww-shell-v23"), 'service worker cache version bumped');
+assert.ok(read('sw.js').includes("ww-shell-v24"), 'service worker cache version bumped');
 assert.ok(read('index.html').includes('ww-shell.js?v=20261229d'), 'home page cache-busts the updated shell');
 
 console.log('mobile-games-nav.test.js ok:', pages.length, 'mobile game pages');

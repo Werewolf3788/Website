@@ -2509,7 +2509,27 @@ function buildCinemaFromCsv(text) {
           '<div class="text-xs" style="color:' + (live ? '#4ade80' : '#94a3b8') + '">' + (playing || idle) + '</div></div></a>';
       }));
       grid.innerHTML = cards.join('');
+      watchFriendCards();
       };
+      var friendOffs = [];
+      function watchFriendCards() {
+        friendOffs.forEach(function (off) { try { off(); } catch (e) {} });
+        friendOffs = [];
+        if (!window.WWProfile) return;
+        grid.querySelectorAll('[data-key]').forEach(function (card) {
+          var key = card.getAttribute('data-key'); if (!key) return;
+          friendOffs.push(WWProfile.watch(W.db, key, function (u) {
+            var av = secure(u.avatar_url || card.getAttribute('data-avatar') || '');
+            var nm = u.username || u.display_name || card.getAttribute('data-name') || '';
+            card.setAttribute('data-avatar', av);
+            card.setAttribute('data-name', nm);
+            var img = card.querySelector('img');
+            if (av && img && img.getAttribute('src') !== av) img.src = av;
+            var title = card.querySelector('.truncate');
+            if (title && nm && title.childNodes[0]) title.childNodes[0].nodeValue = nm;
+          }));
+        });
+      }
       await paint(); setInterval(paint, 60000);
     }).catch(function () {});
     return true;

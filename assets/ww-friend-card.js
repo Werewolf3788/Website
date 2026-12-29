@@ -117,6 +117,10 @@
     if (!key) return {};
     var db = await getDb();
     if (!db) return {};
+    if (window.WWProfile) {
+      var cached = WWProfile.get(key);
+      if (cached) return cached;
+    }
     try { return (await db.ref('users/' + key).once('value')).val() || {}; } catch (e) { return {}; }
   }
 
@@ -160,7 +164,9 @@
     document.head.appendChild(s);
   }
 
+  var liveOff = null;
   function close() {
+    if (liveOff) { try { liveOff(); } catch (e) {} liveOff = null; }
     if (!back) return;
     back.remove();
     back = null;
@@ -359,7 +365,26 @@
     lastFocus = document.activeElement;
     state = info;
     paintShell(info);
-    fillIdentity(info).catch(function () {});
+    fillIdentity(info).then(function () {
+      if (!info.key) return;
+      getDb().then(function (db) {
+        if (!db || !window.WWProfile || state !== info) return;
+        if (liveOff) { try { liveOff(); } catch (e) {} }
+        liveOff = WWProfile.watch(db, info.key, function (u) {
+          if (state !== info) return;
+          if (u.username || u.display_name) info.name = u.username || u.display_name;
+          var av = secure(u.avatar_url || info.avatar);
+          if (av) info.avatar = av;
+          info.prof = u;
+          if (!back) return;
+          var hd = back.querySelector('.hd');
+          if (!hd) return;
+          var old = hd.querySelector('.av');
+          if (old) old.outerHTML = avatarHtml(info.avatar, info.name);
+          var nm = hd.querySelector('.nm'); if (nm) nm.textContent = info.name || info.code || 'Friend';
+        });
+      }).catch(function () {});
+    }).catch(function () {});
   }
 
   function fromEl(el) {

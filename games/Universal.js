@@ -1087,6 +1087,51 @@ function applyUserProfileStyling(uData) {
     }
 }
 
+let ownProfileRef = null, ownProfileCb = null, friendProfileOffs = [];
+function stopOwnProfileWatch() {
+    if (ownProfileRef && ownProfileCb) { try { ownProfileRef.off('value', ownProfileCb); } catch (e) {} }
+    ownProfileRef = ownProfileCb = null;
+}
+function stopFriendProfileWatches() {
+    friendProfileOffs.forEach(off => { try { off(); } catch (e) {} });
+    friendProfileOffs = [];
+}
+function applyOwnIdentity(uData, user) {
+    uData = uData || {};
+    applyUserProfileStyling(uData);
+    if (uData.username && String(uData.username).trim()) {
+        appState.activeUser = String(uData.username).trim();
+        const n1 = document.getElementById('resistance-name');
+        if (n1) n1.innerText = `${appState.activeUser.toUpperCase()} [${appState.platform.toUpperCase()}]`;
+        const n2 = document.getElementById('userDisplayName');
+        if (n2) n2.innerText = appState.activeUser;
+    }
+    const av = uData.avatar_url || (user && user.photoURL) || '';
+    try {
+        if (av) localStorage.setItem('ww_user_avatar', av); else localStorage.removeItem('ww_user_avatar');
+        if (uData.username) localStorage.setItem('ww_user_name', String(uData.username).trim());
+        window.dispatchEvent(new Event('ww-avatar'));
+    } catch (e) {}
+}
+function watchFriendProfiles() {
+    stopFriendProfileWatches();
+    toArr(appState.friendsProgress).forEach(f => {
+        if (!f || !f.userKey) return;
+        const ref = rtdb.ref('/users/' + f.userKey);
+        const cb = snap => {
+            const u = snap.val() || {};
+            const nextAv = u.avatar_url || f.avatar || '';
+            const nextNm = u.username || u.display_name || f.name;
+            if (nextAv === f.avatar && nextNm === f.name) return;
+            f.avatar = nextAv;
+            f.name = nextNm;
+            renderSquadRoster();
+        };
+        ref.on('value', cb);
+        friendProfileOffs.push(() => { try { ref.off('value', cb); } catch (e) {} });
+    });
+}
+
 // Section 6: UI State Toggles & Renderers
 // ---------------------------------------------------------------------------
 // Trophy -> collectibles: a group can list trophies that mean "you have all of
@@ -1896,8 +1941,8 @@ window.appState.syncFriendsProgress = async function() {
             const squad = window.WWNowPlaying && window.WWNowPlaying.squadStatus
                 ? await window.WWNowPlaying.squadStatus(rtdb, nowWho).catch(() => ({ online: false, kind: '', label: '', game: '' }))
                 : { online: false, kind: '', label: '', game: '' };
-            if (!allowed) return { code, userKey, name, avatar: fObj.avatar_url || profile.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0, nowWho, squad, nowPlays: [], psnTag: psnTagEarly };
-            const avatar = fObj.avatar_url || profile.avatar_url || '';
+            if (!allowed) return { code, userKey, name, avatar: profile.avatar_url || fObj.avatar_url || '', hidden: scope, done: new Set(), ribbons: {}, hasSave: false, psnCount: 0, nowWho, squad, nowPlays: [], psnTag: psnTagEarly };
+            const avatar = profile.avatar_url || fObj.avatar_url || '';
             const viewPlat = normalizePlatformKey(this.platform);
             const plats = [...new Set([normPlatform(profile.primary_platform), normPlatform(fObj.primary_platform), viewPlat, 'ps', 'xbox', 'steam', 'pc'].filter(Boolean))];
             // Squad badges follow the platform on screen. A friend's PlayStation save
@@ -1950,6 +1995,7 @@ window.appState.syncFriendsProgress = async function() {
         this.applyStateToUI();
         renderSquadRoster();
         watchFriendPresence(results, token);
+        watchFriendProfiles();
         if (firestore) {
             results.forEach((entry) => {
                 if (!entry.hasSave || !entry.saveDocKey || !entry.platform) return;
@@ -7222,20 +7268,26 @@ async function initUniversalEngine() {
 
                 const emailKey = user.email.replace(/@/g, '_at_').replace(/\./g, '_');
                 try {
-                    const snap = await rtdb.ref(`/users/${emailKey}`).once('value');
-                    const uData = snap.val() || {};
+                    stopOwnProfileWatch();
+                    const uData = await new Promise((resolve) => {
+                        let settled = false;
+                        ownProfileRef = rtdb.ref(`/users/${emailKey}`);
+                        ownProfileCb = (snap) => {
+                            const live = snap.val() || {};
+                            applyOwnIdentity(live, user);
+                            if (!settled) { settled = true; resolve(live); }
+                            else {
+                                appState.myFriendCode = live.friend_code || appState.myFriendCode;
+                                appState.psnGamertag = live.psn_username || appState.psnGamertag;
+                                appState.steamId = live.steam_id || appState.steamId;
+                            }
+                        };
+                        ownProfileRef.on('value', ownProfileCb, () => { if (!settled) { settled = true; resolve({}); } });
+                    });
                     appState.myFriendCode = uData.friend_code || null;
                     appState.psnGamertag = uData.psn_username || null;
                     appState.steamId = uData.steam_id || null;
-
-                    // Show the username they chose in Settings, not their Google/email name.
-                    if (uData.username && String(uData.username).trim()) {
-                        appState.activeUser = String(uData.username).trim();
-                        const n1 = document.getElementById('resistance-name');
-                        if (n1) n1.innerText = `${appState.activeUser.toUpperCase()} [${appState.platform.toUpperCase()}]`;
-                        const n2 = document.getElementById('userDisplayName');
-                        if (n2) n2.innerText = appState.activeUser;
-                    }
+                    applyOwnIdentity(uData, user);
                     // Older accounts have a friend code but no /friend_codes lookup entry, so friends cannot add them. Repair it.
                     if (appState.myFriendCode) {
                         try {
@@ -7246,9 +7298,6 @@ async function initUniversalEngine() {
 
                     const codeDisplay = document.getElementById('myFriendCodeDisplay');
                     if (codeDisplay && appState.myFriendCode) codeDisplay.innerText = appState.myFriendCode;
-
-                    applyUserProfileStyling(uData);
-                    { const av = uData.avatar_url || user.photoURL || ''; try{if(av){localStorage.setItem('ww_user_avatar',av)}else{localStorage.removeItem('ww_user_avatar')}window.dispatchEvent(new Event('ww-avatar'))}catch(e){} }
 
                     if (uData.primary_platform) {
                         await appState.switchPlatform(uData.primary_platform, false);
@@ -7269,9 +7318,11 @@ async function initUniversalEngine() {
                     }
                 }
             } else {
+                stopOwnProfileWatch();
+                stopFriendProfileWatches();
                 appState.currentUser = null;
                 appState.myFriendCode = null;
-                try { localStorage.removeItem('ww_user_avatar'); window.dispatchEvent(new Event('ww-avatar')); } catch (e) {}
+                try { localStorage.removeItem('ww_user_avatar'); localStorage.removeItem('ww_user_name'); window.dispatchEvent(new Event('ww-avatar')); } catch (e) {}
                 appState.psnGamertag = null;
                 appState.steamId = null;
                 appState.psnAutoJumpOk = false;
