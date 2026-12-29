@@ -42,8 +42,8 @@ assert.ok(uni.includes("this.wallet[field] = n"), 'wallet still stores numeric r
 assert.ok(uni.includes("res_medication") || uni.includes("medication: { file: 'medicine.png'"), 'medication Firestore id is unchanged');
 assert.ok(uni.includes("skill_points: { file: 'skill_points.png', label: 'Skill Points' }"), 'Skill Points uses the HUD icon');
 assert.ok(uni.includes("medication: { file: 'medicine.png', label: 'Medicine' }"), 'Medicine uses medicine.png while keeping medication id');
-assert.ok(allHtml.includes('Universal.js?v=20261227k'), 'cache-bust Universal.js after Wildlands HUD wallet update');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v18'"), 'bump service worker cache after mobile header and ads update');
+assert.ok(allHtml.includes('Universal.js?v=20261229a'), 'cache-bust Universal.js after Wildlands Gunsmith loadout');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v19'"), 'bump service worker cache after Wildlands Gunsmith loadout');
 
 const none = () => null;
 const app = { database: none };
@@ -105,7 +105,7 @@ assert.ok(firebaseIcon.includes('/Images/wildlands/hud-icons/skill_points.png'),
 assert.ok(!firebaseIcon.includes('/Website/Images/'), 'Firebase HUD icon URL has no GitHub Pages prefix');
 
 ctx.location = { search: '?game=wildlands', pathname: '/Website/games/all.html', href: 'https://werewolf3788.github.io/Website/games/all.html', hostname: 'werewolf3788.github.io' };
-ctx.document.querySelector = () => ({ src: 'https://werewolf3788.github.io/Website/games/Universal.js?v=20261227k' });
+ctx.document.querySelector = () => ({ src: 'https://werewolf3788.github.io/Website/games/Universal.js?v=20261229a' });
 const pagesIcon = ctx.wmHudIconUrl('food.png');
 assert.ok(pagesIcon.includes('/Website/Images/wildlands/hud-icons/food.png'), 'GitHub Pages HUD icon URL uses /Website/Images/...');
 

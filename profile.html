@@ -24,6 +24,7 @@
 <script src="assets/ww-social.js"></script>
 <script src="assets/now-playing.js"></script>
 <script src="assets/track-score.js?v=20261227b"></script>
+<script src="assets/wildlands-gunsmith.js?v=20261229a"></script>
 <script src="assets/ww-friend.js?v=20261227a"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="assets/ww-shell.js?v=20261228a"></script>
@@ -45,7 +46,7 @@
   .bg-dim{position:fixed;inset:0;z-index:-1;background:rgba(0,0,0,var(--dim));display:none}
   body.has-bg .bg-dim{display:block}
   .wrap{width:calc(100% - 1.5rem);margin:0 auto}
-  @media(min-width:1024px){.wrap{width:80%;max-width:1850px}}
+  @media(min-width:1024px){.wrap{width:85vw;max-width:1850px}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:1.25rem;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   h1,h2,h3{margin:0;font-weight:900}
   .h2{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--accent);font-weight:900;display:flex;align-items:center;gap:.5rem}
@@ -240,7 +241,7 @@ async function publishPublic() {
     });
     if (Object.keys(pc).length) out.plat = JSON.parse(JSON.stringify(pc));
     if (isPub('tracking')) {
-      if (Array.isArray(S.tracking)) out.tracking = S.tracking.slice(0, 40).map(t => ({ title:t.title, platform:t.platform || '', status:t.status || '', progress:t.progress, note:t.note || '', updated:t.updated || 0, wl:t.wl || null }));
+      if (Array.isArray(S.tracking)) out.tracking = S.tracking.slice(0, 40).map(t => ({ title:t.title, platform:t.platform || '', status:t.status || '', progress:t.progress, note:t.note || '', updated:t.updated || 0, wl:t.wl || null, gs:t.gs || null }));
       if (S.mobileProg && Object.keys(S.mobileProg).length) out.mobile_progress = S.mobileProg;
     }
     const cur = (await ref.once('value').catch(() => null));
@@ -446,7 +447,7 @@ function loadWlDefs() {
   wlDefsLoading = fetch('public/games/wildlands.json', { cache: 'force-cache' }).then(r => r.json()).then(j => {
     const c = j.collectibles || {}, out = {};
     WL_SKILL_GROUPS.concat([['rebel_support_skills', 'Rebel']]).forEach(([g]) => { out[g] = (c[g] && c[g].items || []).map(it => ({ id: it.id, name: it.name, levels: Number(it.levels) || 1, bonus: !!it.bonus })); });
-    wlDefs = out; if (!$('#profile-root').hidden) render();
+    wlDefs = out; wlDefs._raw = j; if (!$('#profile-root').hidden) render();
   }).catch(e => { console.warn('[wildlands skills]', e); wlDefs = {}; });
   return wlDefsLoading;
 }
@@ -473,6 +474,13 @@ function wlSkillsCard(saved) {
       <div><div style="display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.4rem"><div style="font-weight:800"><i class="fas fa-users"></i> Rebel Support</div><div class="mono" style="font-weight:800;color:#67e8f9">${rDone}/${rTot} ranks</div></div>${rebel}</div>
     </div></div>`;
 }
+function wlGunsmithCard(gs) {
+  if (!gs || !window.WWWildlandsGunsmith || !WWWildlandsGunsmith.hasFavorites(gs)) return '';
+  if (!wlDefs) { loadWlDefs(); return ''; }
+  const raw = wlDefs._raw;
+  if (!raw) return '';
+  return WWWildlandsGunsmith.profileCardHtml(gs, raw);
+}
 const trackCatalogs = {};
 async function loadTrackCatalog(gameId) {
   const id = (window.WWTrackScore && WWTrackScore.catalogFileId(gameId)) || String(gameId || '').toLowerCase().replace(/[^a-z0-9]+/g, '');
@@ -495,7 +503,7 @@ async function readTracking(fs, ids) {
       const cat = await loadTrackCatalog(doc.id);
       const sc = window.WWTrackScore ? WWTrackScore.score(d, cat) : { done:0, total:0, progress:null, complete:false, status:'Started', note:'' };
       out.push({ title: /^wildlands$/i.test(doc.id) ? 'Ghost Recon Wildlands' : doc.id, platform:({ ps:'PlayStation', xbox:'Xbox', steam:'Steam', pc:'PC' })[p], status: sc.status,
-        progress: sc.progress, poster:'', note: sc.note, updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
+        progress: sc.progress, poster:'', note: sc.note, updated:d.updatedAt || 0, wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, gs: /wildlands/i.test(doc.id) && d.gunsmith && Array.isArray(d.gunsmith.favorites) && d.gunsmith.favorites.length ? d.gunsmith : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet) });
     }
   }
   out.sort((a, b) => num(b.updated) - num(a.updated));
@@ -801,7 +809,7 @@ function trackingRows(items) {
     <div style="min-width:0;flex:1"><div style="font-weight:800" class="nowrap-trunc">${esc(t.title)}</div>
       <div class="mute" style="font-size:.75rem">${[t.platform, t.status].filter(Boolean).map(esc).join(' &bull; ')}${t.note ? ' &mdash; ' + esc(t.note) : ''}</div>
       ${t.progress != null ? pctBar(t.progress) : ''}</div>
-    ${t.progress != null ? `<div class="mono" style="font-weight:800;color:${t.progress >= 100 ? '#67e8f9' : pctColor(t.progress)}">${t.progress}%</div>` : ''}</div>${t.wl ? wlCard(t.wl) : (t.empty && S.isOwner ? wlCard({}) + `<div class="mute" style="font-size:.75rem;margin:-.5rem 0 .8rem">Fill in My Wildlands profile in the Game Companion and this card updates.</div>` : '')}${t.sk ? wlSkillsCard(t.sk) : ''}`).join('');
+    ${t.progress != null ? `<div class="mono" style="font-weight:800;color:${t.progress >= 100 ? '#67e8f9' : pctColor(t.progress)}">${t.progress}%</div>` : ''}</div>${t.wl ? wlCard(t.wl) : (t.empty && S.isOwner ? wlCard({}) + `<div class="mute" style="font-size:.75rem;margin:-.5rem 0 .8rem">Fill in My Wildlands profile in the Game Companion and this card updates.</div>` : '')}${wlGunsmithCard(t.gs)}${t.sk ? wlSkillsCard(t.sk) : ''}`).join('');
 }
 function trackingHtml() {
   if (!S.tracking || S.tracking.error) return `<div class="card mute" style="padding:1.5rem;text-align:center">Game tracking isn't available right now.</div>`;
