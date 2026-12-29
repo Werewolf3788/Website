@@ -198,7 +198,7 @@
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="../../assets/now-playing.js?v=20261229a"></script>
-<script src="js/common.js?v=20261229a"></script>
+<script src="js/common.js?v=20261229d"></script>
 <script>
   var $ = function (id) { return document.getElementById(id); };
   WW.onError = function (m) { $('msg').textContent = m; };
@@ -315,7 +315,11 @@
     $('signedOut').style.display = user ? 'none' : '';
     $('signedIn').style.display = user ? '' : 'none';
     $('playNote').textContent = user ? 'Your table is saved online and friends can join with your code.' : 'Playing as a guest: games save on this device only.';
-    if (user) { $('who').innerHTML = WW.avatarHtml(WW.avatar, user.displayName || user.email, 20) + ' ' + WW.esc(user.displayName || user.email); $('myCode').textContent = code || '--------'; }
+    if (user) { $('who').innerHTML = WW.avatarHtml(WW.avatar, WW.nick || user.displayName || user.email, 20) + ' ' + WW.esc(WW.nick || user.displayName || user.email); $('myCode').textContent = code || '--------'; }
+  });
+  window.addEventListener('ww-profile', function () {
+    if (!WW.user) return;
+    $('who').innerHTML = WW.avatarHtml(WW.avatar, WW.nick || WW.user.displayName || WW.user.email, 20) + ' ' + WW.esc(WW.nick || WW.user.displayName || WW.user.email);
   });
 </script>
 <script>window.WW_BUSY=function(){return false;};</script>

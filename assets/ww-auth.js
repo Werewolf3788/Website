@@ -65,8 +65,24 @@
         return auth;
     }
 
+    function cachedAvatar() {
+        try { const a = localStorage.getItem('ww_user_avatar') || ''; return /^(https:\/\/|data:image\/)/.test(a) ? a : ''; } catch (e) { return ''; }
+    }
+    function cachedName() {
+        try { return String(localStorage.getItem('ww_user_name') || '').trim(); } catch (e) { return ''; }
+    }
     function toProfile(u) {
-        return u ? { uid: u.uid, name: u.displayName || (u.email ? u.email.split('@')[0] : 'Member'), email: u.email || '', photo: u.photoURL || '', at: Date.now() } : null;
+        if (!u) return null;
+        const fallback = u.displayName || (u.email ? u.email.split('@')[0] : 'Member');
+        return { uid: u.uid, name: cachedName() || fallback, email: u.email || '', photo: cachedAvatar() || u.photoURL || '', at: Date.now() };
+    }
+    function applyLiveProfile(detail) {
+        if (!user) return;
+        if (detail && Object.prototype.hasOwnProperty.call(detail, 'avatar')) user.photo = detail.avatar || cachedAvatar() || user.photo;
+        else user.photo = cachedAvatar() || user.photo;
+        if (detail && detail.name) user.name = detail.name;
+        else if (cachedName()) user.name = cachedName();
+        mount();
     }
 
     async function start() {
@@ -158,8 +174,10 @@
 
     function chipHtml(inRow) {
         if (user) {
-            const av = user.photo ? `<img src="${esc(user.photo)}" alt="" referrerpolicy="no-referrer">` : '';
-            return `<button type="button" class="ww-acct-btn ww-fr-btn is-in" data-ww-friend title="Your friend code: add a friend or see friend requests">👥 <span data-ww-fcode>Add friend</span></button><div class="ww-acct" data-ww-acct><button type="button" class="ww-acct-btn is-in" data-ww-acct-toggle aria-haspopup="true">${av}<span>${esc(user.name)}</span></button>
+            const pic = cachedAvatar() || user.photo;
+            const av = pic ? `<img src="${esc(pic)}" alt="" referrerpolicy="no-referrer">` : '';
+            const shown = cachedName() || user.name;
+            return `<button type="button" class="ww-acct-btn ww-fr-btn is-in" data-ww-friend title="Your friend code: add a friend or see friend requests">👥 <span data-ww-fcode>Add friend</span></button><div class="ww-acct" data-ww-acct><button type="button" class="ww-acct-btn is-in" data-ww-acct-toggle aria-haspopup="true">${av}<span>${esc(shown)}</span></button>
 <div class="ww-acct-pop"><small>${esc(user.email)}</small>${profileLink()}<button type="button" data-ww-acct-out>Sign out</button></div></div>`;
         }
         return `<div class="ww-acct" data-ww-acct><button type="button" class="ww-acct-btn" data-ww-acct-in>Sign in</button>${DISCORD_AUTH ? '<button type="button" class="ww-acct-btn" data-ww-acct-discord>Discord</button>' : ''}</div>`;
@@ -205,7 +223,12 @@
     });
 
     // Another tab signed in / out -> follow it
-    window.addEventListener('storage', (e) => { if (e.key === CACHE_KEY) { user = readCache(); mount(); } });
+    window.addEventListener('storage', (e) => {
+        if (e.key === CACHE_KEY) { user = readCache(); mount(); }
+        if (e.key === 'ww_user_avatar' || e.key === 'ww_user_name') applyLiveProfile();
+    });
+    window.addEventListener('ww-avatar', (e) => applyLiveProfile(e.detail));
+    window.addEventListener('ww-profile', (e) => applyLiveProfile(e.detail));
     // The shell rebuilds its menus (cache refresh, resize) -> mount again
     window.addEventListener('ww-shell-rendered', mount);
 

@@ -197,6 +197,7 @@
     window.addEventListener('storage', (e) => { if (e.key === AVATAR_KEY) personalizeApp(); });
     window.addEventListener('ww-avatar', personalizeApp);
     window.addEventListener('ww-avatar', () => { try { if (MENU.length) render(); } catch (e) {} });
+    window.addEventListener('ww-profile', () => { try { personalizeApp(); if (MENU.length) render(); } catch (e) {} });
 
     // ------------------------------------------------------------ menu data
     function parseMenu(data) {
@@ -387,13 +388,19 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         if (authLoaded || window.WWAuth) return;
         authLoaded = true;
         const s = document.createElement('script');
-        s.src = rootUrl('assets/ww-auth.js');
+        s.src = rootUrl('assets/ww-auth.js') + '?v=20261229d';
         s.defer = true;
         document.head.appendChild(s);
+        if (!window.WWProfile) {
+            const p = document.createElement('script');
+            p.src = rootUrl('assets/ww-profile.js') + '?v=20261229d';
+            p.defer = true;
+            document.head.appendChild(p);
+        }
         // Friend messenger (chat button, unread badge, pop-ups) on every page.
         if (!window.WW) {
             const m = document.createElement('script');
-            m.src = rootUrl('assets/ww-social.js');
+            m.src = rootUrl('assets/ww-social.js') + '?v=20261229d';
             m.defer = true;
             document.head.appendChild(m);
         }
@@ -405,7 +412,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         }
         if (!window.WWFriendCard) {
             const f = document.createElement('script');
-            f.src = rootUrl('assets/ww-friend-card.js?v=20261227a');
+            f.src = rootUrl('assets/ww-friend-card.js?v=20261229d');
             f.defer = true;
             document.head.appendChild(f);
         }
