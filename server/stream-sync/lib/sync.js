@@ -53,16 +53,51 @@ async function discordLiveAlert(key, sec, cfg, s, gameName) {
     }).catch((e) => log(key, "Discord alert failed: " + e.message));
 }
 
-async function youtubeTitle(key, sec, title) {
+async function youtubeTitle(key, sec, meta) {
     if (!sec.youtube_hook_url || !sec.youtube_hook_secret) return "not set up";
+    const payload = typeof meta === "string" ? { title: meta } : (meta || {});
     const r = await fetch(sec.youtube_hook_url, {
         method: "POST", redirect: "follow",
         headers: { "Content-Type": "application/json" },
-        /* video_id: the live video the chat reader found, so the hook renames that exact video
+        /* video_id: the live video the chat reader found, so the hook updates that exact video
          * instead of relying on its own broadcast search (which found nothing on some streams). */
-        body: JSON.stringify({ type: "youtube_title", secret: sec.youtube_hook_secret, title, video_id: (chat.youtubeVideoId && chat.youtubeVideoId(key)) || undefined })
+        body: JSON.stringify({
+            type: "youtube_title",
+            secret: sec.youtube_hook_secret,
+            title: payload.title,
+            tags: payload.tags,
+            playing_with: payload.playing_with,
+            video_id: (chat.youtubeVideoId && chat.youtubeVideoId(key)) || undefined
+        })
     });
     return (await r.text()).slice(0, 120);
+}
+
+function youtubeMetaKey(meta) {
+    return JSON.stringify({ title: meta.title || "", tags: meta.tags || [], playing_with: meta.playing_with || [] });
+}
+
+async function youtubePlayers(cfg, user, playingWith) {
+    const users = store.listUsers ? await store.listUsers().catch(() => ({})) : {};
+    return B.livePlayers({ cfg, user, playingWith, users });
+}
+
+async function pushYouTube(key, cfg, sec, m, out, { game, twitchTitle, playingWith, user }) {
+    const ytMode = cfg.youtube_mode || "same";
+    if (ytMode === "off" || !twitchTitle) return;
+    const base = ytMode === "base_plus_status" ? (cfg.youtube_base || "") : "";
+    const title = B.youtubeLiveTitle({ game, twitchTitle, max: B.YOUTUBE_TITLE_MAX, base });
+    if (!title) return;
+    const players = await youtubePlayers(cfg, user, playingWith);
+    const gameTags = ((cfg.game_tags || {})[game]) || [];
+    const tags = B.youtubeLiveTags({ game, baseTags: cfg.base_tags || [], gameTags, players });
+    const playing_with = B.playingWithHandles(players.slice(1));
+    const meta = { title, tags, playing_with };
+    if (youtubeMetaKey(meta) === m.yt) return;
+    try {
+        out.youtube = await youtubeTitle(key, sec, meta);
+        if (/^ok/i.test(out.youtube)) m.yt = youtubeMetaKey(meta);
+    } catch (e) { out.youtube = "error: " + e.message; }
 }
 
 async function youtubeChat(sec, text) {
@@ -117,6 +152,7 @@ async function runUser({ key, cfg, user }) {
     if (!m || m.streamId !== s.id) {
         const prev = await store.state(key);
         m = { live: true, streamId: s.id, firstPsnCheckPending: true, title: null, tagsDone: false, yt: null, kickTitle: null, kickCat: null, announced: null };
+        m.siteBotLogin = twitch.siteBotLogin ? await twitch.siteBotLogin().catch(() => "modem3788") : null;
         mem.set(key, m);
         if (prev.alerted_stream_id !== s.id) {
             await discordLiveAlert(key, sec, cfg, s);
@@ -128,7 +164,7 @@ async function runUser({ key, cfg, user }) {
         }
     }
 
-    chat.start(key, { cfg, broadcasterId, sec });
+    chat.start(key, { cfg, broadcasterId, sec, siteBotLogin: m.siteBotLogin || null });
 
     const out = { live: true, stream_id: s.id, twitch_category: s.game_name, checked_at: Date.now() };
     /* auto (default): the PlayStation game + status drive the Twitch title and
@@ -138,7 +174,7 @@ async function runUser({ key, cfg, user }) {
     const source = cfg.source || "auto";
     if (source === "twitch") {
         out.mode = "copy Twitch";
-        await copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out);
+        await copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out, user);
         out.chat = chat.status(key);
         await store.saveState(key, out);
         return out;
@@ -155,7 +191,7 @@ async function runUser({ key, cfg, user }) {
         if (source === "playstation") { await store.saveState(key, out); return out; }
         /* Not in a PlayStation game right now: whatever is set on Twitch goes to YouTube and Kick */
         out.mode = "copy Twitch";
-        await copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out);
+        await copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out, user);
         out.chat = chat.status(key);
         await store.saveState(key, out);
         return out;
@@ -196,15 +232,9 @@ async function runUser({ key, cfg, user }) {
     const ann = await announceTitle(key, cfg, sec, m, title);
     if (ann) out.announce = ann;
 
-    /* YouTube (title only) */
-    const ytMode = cfg.youtube_mode || "same";
-    if (ytMode !== "off") {
-        const ytTitle = B.buildTitle({ status: me.status, game: me.title, mentions, max: B.YOUTUBE_TITLE_MAX, base: ytMode === "base_plus_status" ? (cfg.youtube_base || "") : "", ...fmt });
-        if (ytTitle && ytTitle !== m.yt) {
-            try { out.youtube = await youtubeTitle(key, sec, ytTitle); if (/^ok/i.test(out.youtube)) m.yt = ytTitle; }
-            catch (e) { out.youtube = "error: " + e.message; }
-        }
-    }
+    /* YouTube: game name + Twitch title, tags, and Playing with: @handles */
+    const ytTwitchTitle = cfg.update_title === false ? ((ch && ch.title) || title) : (title || (ch && ch.title) || "");
+    await pushYouTube(key, cfg, sec, m, out, { game: me.title, twitchTitle: ytTwitchTitle, playingWith, user });
 
     /* Kick (title + category) */
     if (sec.kick_refresh) {
@@ -224,21 +254,13 @@ async function runUser({ key, cfg, user }) {
 }
 
 /** Twitch is the source: copy its title (and category for Kick) to YouTube and Kick. Twitch itself is left alone. */
-async function copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out) {
+async function copyTwitchToOthers(key, cfg, sec, broadcasterId, m, out, user) {
     const ch = await twitch.channel(broadcasterId).catch(() => null);
     if (!ch) { out.copy = "couldn't read the Twitch channel"; return; }
     out.title = ch.title || "";
     out.twitch_category = ch.game_name || out.twitch_category;
 
-    const ytMode = cfg.youtube_mode || "same";
-    if (ytMode !== "off" && ch.title) {
-        const base = ytMode === "base_plus_status" ? String(cfg.youtube_base || "").trim() : "";
-        const ytTitle = B.clip(base ? `${base} | ${ch.title}` : ch.title, B.YOUTUBE_TITLE_MAX);
-        if (ytTitle !== m.yt) {
-            try { out.youtube = await youtubeTitle(key, sec, ytTitle); if (/^ok/i.test(out.youtube)) m.yt = ytTitle; }
-            catch (e) { out.youtube = "error: " + e.message; }
-        }
-    }
+    await pushYouTube(key, cfg, sec, m, out, { game: ch.game_name || "", twitchTitle: ch.title || "", playingWith: [], user });
 
     if (sec.kick_refresh) {
         try {

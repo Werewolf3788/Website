@@ -14,7 +14,7 @@
 <head>
 <meta name="google-adsense-account" content="ca-pub-2509348249117288">
   <!-- Google AdSense -->
-  <script src="assets/ww-ads.js"></script>
+  <script src="assets/ww-ads.js?v=20261228a"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#0C0A14">
@@ -481,12 +481,12 @@
         }
         html.ww-bn-mode .kf-watermark { display: none; }
     </style>
-    <link rel="stylesheet" href="assets/ww-shell.css">
+    <link rel="stylesheet" href="assets/ww-shell.css?v=20261228a">
     <script src="assets/psn-source.js"></script>
     <script src="assets/menu-sheet.js"></script>
-    <script src="assets/now-playing.js"></script>
+    <script src="assets/now-playing.js?v=20261229b"></script>
     <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
-    <script defer src="assets/ww-shell.js"></script>
+    <script defer src="assets/ww-shell.js?v=20261228a"></script>
 </head>
 <body class="min-h-screen flex flex-col">
 
@@ -752,6 +752,13 @@
                 <span id="mf-note" class="text-[11px] text-slate-400 font-bold uppercase tracking-widest"></span>
             </div>
             <div id="mf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+            <div id="steam-friends-home" style="display:none;margin-top:1.25rem">
+                <div class="flex items-end justify-between mb-3 px-1 gap-3 flex-wrap">
+                    <h2 style="font-size: clamp(18px, 3.4vw, 24px);"><i class="fa-brands fa-steam"></i> Steam friends</h2>
+                    <span id="sf-note" class="text-[11px] text-slate-400 font-bold uppercase tracking-widest"></span>
+                </div>
+                <div id="sf-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3"></div>
+            </div>
         </div>
     </section>
 
@@ -2412,7 +2419,15 @@ function buildCinemaFromCsv(text) {
         if (scope === 'private') hidden = true;
         else if (scope === 'close') hidden = !(u.friends && me.friendCode && u.friends[me.friendCode] && u.friends[me.friendCode].close_friend === true);
         if (!hidden) {
-          plays = await window.WWNowPlaying.read(W.db, { code: c.code, psn: u.psn_username, xbox: u.xbox_gamertag, steam: u.steam_id, nowPlaying: u.now_playing });
+          var steamId = u.steam_id;
+          if (!steamId && window.WWNowPlaying && WWNowPlaying.findSteamProfile) {
+            try {
+              var meSteam = ((await W.db.ref('users/' + me.key + '/steam_id').once('value')).val()) || '';
+              var found = await WWNowPlaying.findSteamProfile(W.db, { steam: u.steam_id, name: u.username || c.name, username: u.username, displayName: u.display_name, ownerSteam: meSteam });
+              if (found) steamId = found.id;
+            } catch (e) {}
+          }
+          plays = await window.WWNowPlaying.read(W.db, { code: c.code, psn: u.psn_username, xbox: u.xbox_gamertag, steam: steamId, nowPlaying: u.now_playing });
           pav = plays.avatars;
         }
         var pubAv = '';
@@ -2420,15 +2435,39 @@ function buildCinemaFromCsv(text) {
           try { var pub = (await W.db.ref('accounts/public_profiles/' + c.code).once('value')).val() || {}; pubAv = pub.avatar || ''; } catch (e) {}
         }
         var name = u.username || u.display_name || c.name || c.code, av = secure((W.pickAvatar && W.pickAvatar(u.avatar_url, u.photoURL, u.photo_url, u.avatar, (u.profile && u.profile.avatar), pubAv, pav.filter(Boolean)[0])) || u.avatar_url || u.photoURL || u.photo_url || u.avatar || (u.profile && u.profile.avatar) || pubAv || pav.filter(Boolean)[0]);
-        var playing = plays.map(function (p) { return p.icon + ' ' + esc(p.title) + ' <span style="opacity:.7">on ' + esc(p.platform) + (p.status ? ' \u00b7 ' + esc(p.status) : '') + '</span>'; }).join('<br>');
-        var idle = hidden ? 'Keeps status private' : 'Not playing right now';
+        var livePlays = plays.filter(function (p) { return !p.last; });
+        var lastPlays = plays.filter(function (p) { return p.last; });
+        var playing = livePlays.map(function (p) { return p.icon + ' ' + esc(p.title) + ' <span style="opacity:.7">on ' + esc(p.platform) + (p.status ? ' \u00b7 ' + esc(p.status) : '') + '</span>'; }).join('<br>');
+        var lastLine = lastPlays.map(function (p) { return 'Last played: ' + esc(p.title); }).join('<br>');
+        var idle = hidden ? 'Keeps status private' : (lastLine || 'Not playing right now');
         return '<a href="profile.html#' + encodeURIComponent(c.code) + '" class="custom-card p-5" data-ww-friend-code="' + esc(c.code) + '" data-ww-friend-name="' + esc(name) + '" data-ww-friend-avatar="' + esc(av) + '" style="display:flex;gap:12px;align-items:center;text-decoration:none;color:inherit;cursor:pointer">' +
           (av ? '<img src="' + esc(av) + '" alt="" referrerpolicy="no-referrer" style="width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none" onerror="this.outerHTML=\'<span style=&quot;width:52px;height:52px;border-radius:50%;background:#334155;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none&quot;>' + esc(name.charAt(0).toUpperCase()) + '</span>\'">' : '<span style="width:52px;height:52px;border-radius:50%;background:#334155;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none">' + esc(name.charAt(0).toUpperCase()) + '</span>') +
           '<div style="min-width:0;flex:1"><div style="font-weight:800" class="truncate">' + esc(name) + (c.close ? ' <span title="Close friend" style="color:#facc15">\u2605</span>' : '') + '</div>' +
           '<div class="text-slate-400 font-mono" style="font-size:.7rem">#' + esc(c.code) + '</div>' +
-          '<div class="text-xs" style="color:' + (playing ? '#4ade80' : '#94a3b8') + '">' + (playing || idle) + '</div></div></a>';
+          '<div class="text-xs" style="color:' + (playing ? '#4ade80' : lastLine ? '#66c0f4' : '#94a3b8') + '">' + (playing || idle) + '</div></div></a>';
       }));
       grid.innerHTML = cards.join('');
+      try {
+        var steamBox = document.getElementById('steam-friends-home'), steamGrid = document.getElementById('sf-grid');
+        var meUser = (await W.db.ref('users/' + me.key).once('value')).val() || {};
+        if (steamBox && steamGrid && meUser.steam_id && window.WWNowPlaying && WWNowPlaying.loadSteamFriends) {
+          var pack = await WWNowPlaying.loadSteamFriends(W.db, meUser.steam_id);
+          var people = (pack && pack.people) || [];
+          if (people.length) {
+            steamBox.style.display = '';
+            document.getElementById('sf-note').textContent = people.length + ' on Steam';
+            steamGrid.innerHTML = people.map(function (f) {
+              var play = f.play, live = play && play.live, last = play && play.last;
+              var line = live ? ('Now playing: ' + play.title) : last ? ('Last played: ' + play.title) : 'No recent public games';
+              var color = live ? '#4ade80' : last ? '#66c0f4' : '#94a3b8';
+              var art = play && play.art ? '<img src="' + esc(play.art) + '" alt="" style="width:72px;height:34px;border-radius:6px;object-fit:cover;flex:none" onerror="this.style.display=\'none\'">' : '';
+              var avs = f.avatar ? '<img src="' + esc(secure(f.avatar)) + '" alt="" referrerpolicy="no-referrer" style="width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none">' : '<span style="width:48px;height:48px;border-radius:50%;background:#334155;display:inline-flex;align-items:center;justify-content:center;font-weight:800;flex:none">' + esc(String(f.name || '?').charAt(0).toUpperCase()) + '</span>';
+              return '<a href="' + esc(f.profileUrl || ('https://steamcommunity.com/profiles/' + f.id)) + '" target="_blank" rel="noopener" class="custom-card p-4" style="display:flex;gap:10px;align-items:center;text-decoration:none;color:inherit' + (play ? '' : ';opacity:.72') + '">' + avs +
+                '<div style="min-width:0;flex:1"><div style="font-weight:800" class="truncate">' + esc(f.name || f.id) + '</div><div class="text-xs" style="color:' + color + '">' + esc(line) + '</div></div>' + art + '</a>';
+            }).join('');
+          }
+        }
+      } catch (e) {}
       };
       await paint(); setInterval(paint, 60000);
     }).catch(function () {});

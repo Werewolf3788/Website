@@ -1,4 +1,6 @@
 /* Werewolf Project - shared ad loader. Every page with ads loads this instead of Google's ad tag.
+   Auto ads stay on for sidebar, top, and bottom placements. Full-screen interstitials are not requested.
+   Vignette ads, if enabled in the AdSense dashboard, still need to be turned off there.
    If this visitor bought "No ads" (see no-ads.html), Google's ad script is never loaded, so no ads anywhere.
    data-* attributes on this script tag are copied onto Google's tag (e.g. data-ad-frequency-hint for game ad breaks).
    Ad-free end time: localStorage "ww_noads_until" (ms). Signed-in buyers also have it at RTDB noads/{uid}/until,
@@ -16,14 +18,11 @@
     until: until,
     // only ever moves the end time forward
     extend: function (t) { if (t > until()) localStorage.setItem(KEY, String(t)); },
-    // H5 Games Ads: an interstitial at a natural pause (game over, level done). Google's frequency hint caps how often one shows.
-    // before/after: pause or mute the game while the ad shows. Checks the pass at call time, since a pass synced from the account can arrive after load.
+    // Full-screen H5 interstitials are off. Games still call this at a pause; resume immediately so play is never blocked.
+    // Sidebar, top, and bottom ads still come from Auto ads + the site banner below.
+    // Vignette (full-screen) Auto ads are controlled in AdSense: Ads > site > Overlay formats > Vignette ads.
     gameBreak: function (name, before, after) {
-      if (WWAds.adFree()) return;
-      var o = { type: 'next', name: name };
-      if (before) o.beforeAd = before;
-      if (after) o.afterAd = after;
-      window.adsbygoogle.push(o);
+      if (after) after();
     }
   };
 
@@ -43,11 +42,9 @@
     s.async = true; s.crossOrigin = 'anonymous';
     s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT;
     if (me) for (var k in me.dataset) s.dataset[k] = me.dataset[k];
-    // mobile games get H5 game ad breaks; a page that sets its own hint (the Log game) also runs its own adConfig
-    var h5 = /\/games\/mobile\//.test(location.pathname) && !s.dataset.adFrequencyHint;
-    if (h5) s.dataset.adFrequencyHint = '60s';
+    // Keep Auto ads on so sidebar, top, and bottom placements can still fill.
+    // Do not set data-ad-frequency-hint or preload interstitial breaks.
     document.head.appendChild(s);
-    if (h5) window.adsbygoogle.push({ preloadAdBreaks: 'on' });
 
     // "Site banner" display unit at the end of every page that loads this file
     var banner = function () {

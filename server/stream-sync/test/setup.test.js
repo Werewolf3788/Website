@@ -16,6 +16,7 @@ fake("lib/store.js", {
     saveSecret: async (k, f, v) => saved.secrets.push([k, f, v]),
     saveSettings: async (k, o) => saved.settings.push([k, o]),
     get: async () => null,
+    secrets: async () => ({ twitch_bot_refresh: "OWNER_BOT_REFRESH_SECRET" }),
     userByKickId: async (id) => (id === "777" ? "fan_at_gmail_com" : null),
     enabledUsers: async () => []
 });
@@ -23,7 +24,8 @@ fake("lib/twitch.js", {
     authorizeUrl: async (role, redirect, state) => "https://id.twitch.tv/oauth2/authorize?role=" + role + "&state=" + encodeURIComponent(state),
     exchangeCode: async () => ({ refresh: "R1", login: "fanstreamer" }),
     forgetUserToken: () => {},
-    sendChat: async (key, bid, bot, msg, postAs) => { saved.sent.push({ msg, postAs }); return true; }
+    sendChat: async (key, bid, bot, msg, postAs) => { saved.sent.push({ msg, postAs }); return true; },
+    siteBotPublic: async () => ({ available: true, login: "modem3788" })
 });
 
 /* Kick: real verifyWebhook with a test key pair in place of Kick's public key */
@@ -101,4 +103,12 @@ test("/health answers the setup page (CORS) once awake", async () => {
     const r = await realFetch(base + "/health");
     assert.strictEqual(r.headers.get("access-control-allow-origin"), "*");
     assert.deepStrictEqual(await r.json(), { ok: true });
+});
+
+test("/site-bot tells the setup page the shared bot login and never a token", async () => {
+    const r = await realFetch(base + "/site-bot");
+    assert.strictEqual(r.headers.get("access-control-allow-origin"), "*");
+    const j = await r.json();
+    assert.deepStrictEqual(j, { available: true, login: "modem3788" });
+    assert.doesNotMatch(JSON.stringify(j), /OWNER_BOT_REFRESH_SECRET|refresh|token|secret/i);
 });

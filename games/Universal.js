@@ -182,6 +182,7 @@ window.appState = {
     carrySlots: 6,
     weaponSetups: [],
     carry: { primary: null, secondary: null, pack: [] },
+    gunsmith: { favorites: [], equipped: {} },
     campaignRank: null,
     campaignRankSource: null,
     activeMission: null,
@@ -232,6 +233,7 @@ window.appState = {
         this.carrySlots = 6;
         this.weaponSetups = [];
         this.carry = { primary: null, secondary: null, pack: [] };
+        this.gunsmith = { favorites: [], equipped: {} };
         this.campaignRank = null;
         this.campaignRankSource = null;
         this.activeMission = null;
@@ -642,6 +644,7 @@ window.appState = {
             carrySlots: this.carrySlots,
             weaponSetups: this.weaponSetups,
             carry: this.carry,
+            gunsmith: (window.WWWildlandsGunsmith && WWWildlandsGunsmith.slimSave) ? WWWildlandsGunsmith.slimSave(this.gunsmith) : (this.gunsmith || { favorites: [], equipped: {} }),
             campaignRank: this.campaignRank,
             campaignRankSource: this.campaignRankSource,
             activeMission: this.activeMission || null,
@@ -662,6 +665,9 @@ window.appState = {
         if (payload.carrySlots) this.carrySlots = payload.carrySlots;
         if (Array.isArray(payload.weaponSetups)) this.weaponSetups = payload.weaponSetups;
         if (payload.carry && typeof payload.carry === 'object') this.carry = Object.assign({ primary: null, secondary: null, pack: [] }, payload.carry);
+        if (payload.gunsmith && typeof payload.gunsmith === 'object') {
+            this.gunsmith = (window.WWWildlandsGunsmith && WWWildlandsGunsmith.slimSave) ? WWWildlandsGunsmith.slimSave(payload.gunsmith) : payload.gunsmith;
+        }
         migrateLoadouts(this);
         if (payload.activeMission !== undefined) this.activeMission = payload.activeMission;
         if (payload.taggedTally && typeof payload.taggedTally === 'object') this.taggedTally = payload.taggedTally;
@@ -904,7 +910,7 @@ function stopLiveSync() {
 function cancelPendingProgressWork(st) {
     st = st || window.appState;
     ['_platformFixSave', '_trophyAutoSave', '_bonusSaveTimer', '_medalSaveTimer',
-     '_taggedSaveTimer', '_techLevelSaveTimer', '_ribbonSaveTimer', '_pfSaveTimer'].forEach(k => {
+     '_taggedSaveTimer', '_techLevelSaveTimer', '_ribbonSaveTimer', '_pfSaveTimer', '_gsSaveTimer'].forEach(k => {
         if (st && st[k]) { clearTimeout(st[k]); st[k] = null; }
     });
     clearTimeout(liveApplyTimer); liveApplyTimer = null;
@@ -1131,12 +1137,33 @@ function loadSteamAchievementNames(st) {
     }).catch(e => console.warn('[Steam achievements]', e && e.message));
 }
 
+// Resources with "from_collectibles" in the game JSON (Wildlands Skill Points) follow the ticks in that group: "(+5)" in the name = 5.
+// wallet.counted_* is how much of the number came from ticks, so only what changed since is added or taken off.
+function countResourcePickups(st, typedField) {
+    toArr(st.gameData && st.gameData.resources).forEach(r => {
+        const g = r && r.from_collectibles && st.collectibles[r.from_collectibles]; if (!g) return;
+        const have = 'res_' + r.id, counted = 'counted_' + r.id, w = st.wallet;
+        const ticked = Object.values(g.items).reduce((n, it) => n + (it.collected ? Number((/\(\+(\d+)\)/.exec(it.name) || [])[1]) || 0 : 0), 0);
+        const old = Number(w[have]) || 0;
+        // A typed number is the whole total, pickups ticked so far included. Same for one saved before this existed.
+        const before = typedField === have || (w[counted] == null && old) ? ticked : Number(w[counted]) || 0;
+        w[have] = Math.max(0, old + ticked - before);
+        w[counted] = before + w[have] - old;
+    });
+}
+
 window.appState.applyStateToUI = function() {
+    countResourcePickups(this);
     window.dispatchEvent(new Event('ww-state'));   // lets add-ons like cotw-kills.js re-read your save and your squad's
     // Editable resource counters ("resources" in the game JSON): show the saved amounts.
     document.querySelectorAll('.res-input[data-res]').forEach(el => {
         if (document.activeElement === el) return;
-        el.value = (this.wallet && this.wallet['res_' + el.dataset.res]) || 0;
+        const n = parseCompactNumber((this.wallet && this.wallet['res_' + el.dataset.res]) || 0);
+        el.value = formatCompactK(n);
+        const label = el.getAttribute('aria-label') || el.dataset.res;
+        el.title = label + ': ' + n;
+        const box = el.closest('.wl-hud-item');
+        if (box) box.title = label + ': ' + n;
     });
     // Ghost profile text boxes (My Wildlands profile): refill from the saved wallet once it loads.
     document.querySelectorAll('input[data-pf]').forEach(el => {
@@ -1329,6 +1356,7 @@ window.appState.applyStateToUI = function() {
     });
     applyFriendMarks();
     updateGameMetrics();
+    if (window.WWWildlandsGunsmith && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsGunsmith.refresh(this);
 };
 
 // Game poster art as the page wallpaper (cards stay 75% opaque on top).
@@ -1504,11 +1532,58 @@ const RES_LABELS = {
     comms: { res: 'comms', emoji: '📡', short: 'Comms' },
     food: { res: 'food', emoji: '🥫', short: 'Food' }
 };
+// In-game Skills HUD order and icon files. Firestore keys stay res_skill_points,
+// res_gasoline, res_medication, res_comms, res_food — never rename those.
+const WL_HUD_ORDER = ['skill_points', 'gasoline', 'medication', 'comms', 'food'];
+const WL_HUD_META = {
+    skill_points: { file: 'skill_points.png', label: 'Skill Points' },
+    gasoline: { file: 'gasoline.png', label: 'Gasoline' },
+    medication: { file: 'medicine.png', label: 'Medicine' },
+    comms: { file: 'comms.png', label: 'Comms' },
+    food: { file: 'food.png', label: 'Food' }
+};
+// Site root from Universal.js so /Images/... works on Firebase (/games/all)
+// and GitHub Pages (/Website/games/all).
+function wmSiteRoot() {
+    const tagged = typeof document !== 'undefined' && document.querySelector && document.querySelector('script[src*="Universal.js"]');
+    const src = (tagged && tagged.src) || '';
+    try { if (src) return new URL('../', src).href; } catch (e) {}
+    try { return new URL('../', (typeof location !== 'undefined' && location.href) || 'https://localhost/games/all.html').href; } catch (e) { return '../'; }
+}
+function wmHudIconUrl(file) {
+    const rel = 'Images/wildlands/hud-icons/' + String(file || '').replace(/^\/+/, '');
+    try { return new URL(rel, wmSiteRoot()).href; } catch (e) { return '../' + rel; }
+}
+// Compact HUD numbers: 9550 stays 9550; 10000 -> 10k; 12500 -> 12.5k.
+function formatCompactK(n) {
+    const v = Math.max(0, Math.floor(Number(n) || 0));
+    if (v < 10000) return String(v);
+    let s = (v / 1000).toFixed(2).replace(/0+$/, '').replace(/\.$/, '');
+    return s + 'k';
+}
+// Accept 15k / 15K / 12.5k / 10k / 9550 / 15,000 and return a non-negative integer.
+function parseCompactNumber(raw) {
+    if (typeof raw === 'number') {
+        if (!Number.isFinite(raw) || raw < 0) return 0;
+        return Math.min(Number.MAX_SAFE_INTEGER, Math.floor(raw));
+    }
+    let s = String(raw == null ? '' : raw).trim().replace(/,/g, '').replace(/\s+/g, '');
+    if (!s) return 0;
+    const m = s.match(/^(\d+(?:\.\d+)?)([kK])?$/);
+    if (!m) return 0;
+    let n = Number(m[1]);
+    if (!Number.isFinite(n) || n < 0) return 0;
+    if (m[2]) n *= 1000;
+    return Math.min(Number.MAX_SAFE_INTEGER, Math.floor(n));
+}
+function walletResInt(id) {
+    return parseCompactNumber(appState.wallet && appState.wallet['res_' + id]);
+}
 function rankCostParts(c) {
     return Object.keys(RES_LABELS).filter(k => Number(c && c[k]) > 0).map(k => [k, Number(c[k])]);
 }
 function resHave(k) {
-    return Number(appState.wallet && appState.wallet['res_' + RES_LABELS[k].res]) || 0;
+    return walletResInt(RES_LABELS[k].res);
 }
 
 window.appState.setTechLevel = function(id, group, value) {
@@ -1964,10 +2039,10 @@ function friendBadge(f, extra, notDone) {
     return `<span class="fm-chip${notDone ? ' fm-not' : ''}" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="border-color:${c};background:${c}33;cursor:pointer;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${friendAvatarHtml(f)}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
-    const live = list.filter(f => f.nowPlays && f.nowPlays.length);
+    const live = list.filter(f => f.nowPlays && f.nowPlays.some(p => !p.last));
     if (!live.length) return '';
     return '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#22c55e;margin:2px 0 6px;letter-spacing:.06em;">● PLAYING NOW</div>' + live.map(f => {
-        const lines = f.nowPlays.map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
+        const lines = f.nowPlays.filter(p => !p.last).map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
         return `<div class="squad-card" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="border-left:3px solid #22c55e;cursor:pointer;">${friendAvatarHtml(f, 'squad-av')}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
     }).join('');
 }
@@ -1980,7 +2055,7 @@ function renderSquadRoster() {
     const data = appState.gameData || {};
     const hunting = !isMissionSchema(data) && Array.isArray(data.species);
     // Anyone shown under PLAYING NOW isn't repeated in the main squad list.
-    const isLive = f => f.nowPlays && f.nowPlays.length;
+    const isLive = f => f.nowPlays && f.nowPlays.some(p => !p.last);
     const rest = list.filter(f => !isLive(f));
     const squadLabel = list.some(isLive) && rest.length ? '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#94a3b8;margin:8px 0 6px;letter-spacing:.06em;">SQUAD</div>' : '';
     el.innerHTML = liveBlock(list) + squadLabel + rest.map(f => {
@@ -1995,11 +2070,13 @@ function renderSquadRoster() {
         if (f.hidden) return `<div class="squad-card" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="cursor:pointer">${friendAvatarHtml(f, 'squad-av')}
             <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div><div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
         const platLabel = (f.platform || appState.platformDocKey() || '').toUpperCase();
+        const lastPlay = (f.nowPlays || []).find(p => p && p.last);
         const note = !f.hasSave ? `No save on ${platLabel || 'this platform'} yet` : [`Save on ${platLabel}`, f.psnTag && f.platform === 'ps' ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
+        const lastNote = lastPlay ? `Last played: ${lastPlay.title}` : '';
         return `<div class="squad-card">
             <span data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="display:contents;cursor:pointer">${friendAvatarHtml(f, 'squad-av')}</span>
             <div style="flex:1;min-width:0;"><div data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="font-weight:900;color:#fff;font-size:0.95rem;cursor:pointer">${escapeHtml(f.name)}</div>
-            <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
+            <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>${lastNote ? `<div style="font-size:0.72rem;color:#66c0f4;margin-top:2px;">${escapeHtml(lastNote)}</div>` : ''}
             <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>
             <div class="squad-all" data-for="${escapeHtml(f.code)}"></div></div></div>`;
     }).join('') || (list.length ? '' : '<div style="font-size:0.8rem; color:#94a3b8;">No squad members linked.</div>');
@@ -2503,6 +2580,23 @@ function ensureUniversalStyles() {
         .res-name { font-size: 0.78rem; font-weight: 700; color: #fff; }
         .res-input { width: 100%; flex: 0 0 auto; height: auto; min-height: 0; padding: 8px 10px; font-size: 1.05rem; font-weight: 700; text-align: center; }   /* flex: 0 stops the search box's 260px flex size turning into a 260px-tall box inside these columns */
         .res-hint { font-size: 0.68rem; color: #94a3b8; line-height: 1.3; }
+        .wl-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
+        .wl-hud-item { flex: 1 1 96px; min-width: 72px; max-width: 160px; display: flex; flex-direction: column; align-items: center; gap: 4px;
+            padding: 8px 6px 7px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(15,23,42,0.72); }
+        .wl-hud-item img { width: 32px; height: 32px; object-fit: contain; display: block; image-rendering: auto; }
+        .wl-hud-item .res-input { padding: 6px 4px; font-size: 1rem; background: #0b1220; min-height: 40px; }
+        .wl-hud-name { font-size: 0.68rem; font-weight: 700; color: #e2e8f0; text-align: center; line-height: 1.2; }
+        .wl-hud-level { margin-bottom: 10px; max-width: 180px; }
+        @media (max-width: 900px) {
+            .wl-hud-item { flex: 1 1 84px; min-width: 68px; max-width: none; }
+            .wl-hud-item img { width: 28px; height: 28px; }
+        }
+        @media (max-width: 520px) {
+            .wl-hud { gap: 6px; }
+            .wl-hud-item { flex: 1 1 calc(33.33% - 6px); min-width: 0; padding: 7px 4px 6px; }
+            .wl-hud-item .res-input { font-size: 0.92rem; padding: 5px 3px; }
+            .wl-hud-name { font-size: 0.62rem; }
+        }
         .wallet-meter { font-size: 0.78rem; color: #cbd5e1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 6px; }
         .wm-num { font-weight: 800; color: #fbbf24; }
         .wm-num.ok { color: #86efac; }
@@ -2713,7 +2807,7 @@ const WM_MAP_ICON_DIR = '/Images/wildlands/map-icons/';
 const WM_TILE_DIR = '/Images/wildlands/map-tiles/';
 const WM_TILE_SIZE = 480;
 const WM_TILE_MAX_Z = 4;
-const WM_MAP_CACHE = '20261227k';
+const WM_MAP_CACHE = '20261229c';
 function wmIsWildlandsMap(url) {
     return /bolivia_world\.jpg/i.test(String(url || ''));
 }
@@ -4310,11 +4404,11 @@ window.appState.setWalletHours = function(field, value) {
 window.appState.setWallet = function(field, value) {
     if (field === 'gameTime') this.wallet.gameTime = value || '00:00';
     else {
-        const n = Math.max(0, Math.floor(Number(value) || 0));
+        const n = String(field).startsWith('res_') ? parseCompactNumber(value) : Math.max(0, Math.floor(Number(value) || 0));
         if (field === 'level') { this.wallet.level = Math.max(1, n); this.wallet.xpNext = null; }
         else if (field === 'xpNext') this.wallet.xpNext = n || null;
         else if (field === 'gameDay') this.wallet.gameDay = Math.max(1, n);
-        else this.wallet[field] = n;
+        else { this.wallet[field] = n; countResourcePickups(this, field); }
         if (field === 'xp') this.applyLevelUps();
     }
     this.applyStateToUI(); this.saveProgress();
@@ -4526,8 +4620,26 @@ function profilePanelHtml(data) {
 }
 
 function resourcePanelHtml(data) {
-    const list = toArr(data && data.resources).filter(r => r && r.id && r.name);
-    if (!list.length) return '';
+    const raw = toArr(data && data.resources).filter(r => r && r.id && r.name);
+    if (!raw.length) return '';
+    const byId = {};
+    raw.forEach(r => { byId[r.id] = r; });
+    const list = WL_HUD_ORDER.map(id => byId[id]).filter(Boolean).concat(raw.filter(r => !WL_HUD_META[r.id]));
+    const hudItem = (r) => {
+        const meta = WL_HUD_META[r.id] || { file: '', label: r.name };
+        const label = meta.label || r.name;
+        const n = parseCompactNumber(appState.wallet && appState.wallet['res_' + r.id]);
+        const hint = r.hint || label;
+        const icon = meta.file
+            ? `<img src="${escapeHtml(wmHudIconUrl(meta.file))}" alt="${escapeHtml(label)}" width="32" height="32">`
+            : `<span class="res-name">${escapeHtml(r.emoji || '')}</span>`;
+        return `
+                <label class="wl-hud-item" title="${escapeHtml(label)}: ${n}. ${escapeHtml(hint)}">
+                    ${icon}
+                    <input class="uni-search-input res-input" data-res="${escapeHtml(r.id)}" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-label="${escapeHtml(label)}" title="${escapeHtml(label)}: ${n}" value="${escapeHtml(formatCompactK(n))}" onblur="appState.setWallet('res_${escapeHtml(r.id)}', this.value)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}">
+                    <span class="wl-hud-name">${escapeHtml(label)}</span>
+                </label>`;
+    };
     return `
     <section class="category-section">
         ${categoryHeaderHtml(`🎒 ${escapeHtml(data.resources_title || 'Resources I have')}`)}
@@ -4535,17 +4647,12 @@ function resourcePanelHtml(data) {
             <p style="color:var(--text-muted); font-size:0.8rem; margin-bottom:10px;">${escapeHtml(data.resources_note || 'Type in what your game shows. It saves automatically.')}</p>
             ${data.resources_cost_note ? `<p style="color:#94a3b8; font-size:0.72rem; margin:-4px 0 10px;">${escapeHtml(data.resources_cost_note)}</p>` : ''}
             <div id="resRemaining" class="res-remaining"></div>
-            <div class="res-grid">
-                <label class="res-box" title="Your in-game player level. Skills locked behind a level show it here once you're high enough.">
-                    <span class="res-name">🎖️ Player Level</span>
-                    <input class="uni-search-input res-input" id="wildlandsLevelInput" type="number" min="1" inputmode="numeric" value="${Number(appState.wallet && appState.wallet.level) || 1}" onchange="appState.setWallet('level', this.value)">
-                </label>
-                ${list.map(r => `
-                <label class="res-box" title="${escapeHtml(r.hint || '')}">
-                    <span class="res-name">${escapeHtml(r.emoji || '')} ${escapeHtml(r.name)}</span>
-                    <input class="uni-search-input res-input" data-res="${escapeHtml(r.id)}" type="number" min="0" inputmode="numeric" value="${Number(appState.wallet && appState.wallet['res_' + r.id]) || 0}" onchange="appState.setWallet('res_${escapeHtml(r.id)}', this.value)">
-                    ${r.hint ? `<span class="res-hint">${escapeHtml(r.hint)}</span>` : ''}
-                </label>`).join('')}
+            <label class="res-box wl-hud-level" title="Your in-game player level. Skills locked behind a level show it here once you're high enough.">
+                <span class="res-name">🎖️ Player Level</span>
+                <input class="uni-search-input res-input" id="wildlandsLevelInput" type="number" min="1" inputmode="numeric" value="${Number(appState.wallet && appState.wallet.level) || 1}" onchange="appState.setWallet('level', this.value)">
+            </label>
+            <div class="wl-hud" role="group" aria-label="Wildlands skill points and resources">
+                ${list.map(hudItem).join('')}
             </div>
         </div>
     </section>`;
@@ -4824,7 +4931,7 @@ function renderUniversalCompanion(data) {
 
     // Legacy fallback renderer
     let html = '';
-    let pinnedHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
+    let pinnedHtml = profilePanelHtml(appState.gameData) + ((window.WWWildlandsGunsmith && isWildlandsTracker()) ? WWWildlandsGunsmith.sectionHtml(appState) : '') + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
     // Pinned groups (e.g. tech_upgrades) render first, above missions, trophies,
     // and every other collectible category, so progress toward them — and what
     // each one costs — is always visible at the top of the page.
@@ -5017,6 +5124,7 @@ function renderUniversalCompanion(data) {
     container.innerHTML = searchBar + worldMapHtml(data) + pinnedHtml + html;
     setupWorldMap(data);
     appState.applyStateToUI();
+    if (window.WWWildlandsGunsmith && isWildlandsTracker()) WWWildlandsGunsmith.mount(appState);
     setupUniversalSearch();
 }
 

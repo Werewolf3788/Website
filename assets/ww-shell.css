@@ -28,6 +28,25 @@ html.ww-shell-on [data-ww-legacy-nav] { display: none !important; }
     background: rgba(15, 23, 42, .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--ww-border); font-family: var(--ww-font); box-sizing: border-box;
 }
+/* Tracker pages put the game title in .site-header. Let that bar grow on phones
+   and tablets so a long title stays inside the header and never covers the page. */
+@media (max-width: 1100px) {
+    .site-header {
+        height: auto !important;
+        min-height: 64px;
+        align-items: center;
+        box-sizing: border-box;
+    }
+    .site-header .header-brand,
+    .site-header #companionGameTitle {
+        min-width: 0;
+    }
+    .site-header #companionGameTitle {
+        line-height: 1.2;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
 #ww-topbar .ww-brand {
     display: inline-flex; align-items: center; gap: 8px; color: var(--ww-text); text-decoration: none;
     font-weight: 900; letter-spacing: -.3px; font-size: 1.05rem; white-space: nowrap; flex: 0 0 auto;
