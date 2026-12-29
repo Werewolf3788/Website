@@ -78,3 +78,37 @@ test("title formats", () => {
     assert.strictEqual(B.buildTitle({ ...a, format: "game" }), "Ghost Recon Wildlands w/ @ray");
     assert.strictEqual(B.buildTitle({ ...a, status: "", format: "game_status" }), "Ghost Recon Wildlands w/ @ray");
 });
+
+test("YouTube title combines game name and Twitch title without repeating the game", () => {
+    assert.strictEqual(B.buildYoutubeTitle({ game: "Ghost Recon Wildlands", twitchTitle: "Chapter 2" }), "Ghost Recon Wildlands | Chapter 2");
+    assert.strictEqual(B.buildYoutubeTitle({ game: "Elden Ring", twitchTitle: "PC grind night | Elden Ring" }), "PC grind night | Elden Ring");
+    const long = B.buildYoutubeTitle({ game: "Tom Clancy's Ghost Recon Wildlands", twitchTitle: "x".repeat(90) });
+    assert.ok(long.length <= 100);
+});
+
+test("YouTube handles, tags and Playing with line", () => {
+    assert.strictEqual(B.youtubeHandle("Monopoly_God"), "@Monopoly_God");
+    assert.strictEqual(B.youtubeHandle("@Monopoly_God"), "@Monopoly_God");
+    assert.strictEqual(B.youtubeHandle("https://www.youtube.com/@Monopoly_God"), "@Monopoly_God");
+    const tags = B.youtubeTags({
+        game: "Ghost Recon Wildlands",
+        baseTags: ["English", "friends"],
+        gameTags: ["Wildlands"],
+        members: [{ name: "Ray", login: "raymystyro", handle: "@Monopoly_God" }]
+    });
+    assert.ok(tags.includes("Ghost Recon Wildlands"));
+    assert.ok(tags.includes("Ray"));
+    assert.ok(tags.includes("@Monopoly_God"));
+    assert.ok(tags.join(",").length <= 500);
+    assert.strictEqual(B.withPlayingWith("Come hang out", ["@Monopoly_God", "TJLive"]), "Come hang out\n\nPlaying with: @Monopoly_God, @TJLive");
+    assert.strictEqual(B.withPlayingWith("Come hang out\n\nPlaying with: @Old", ["@Monopoly_God"]), "Come hang out\n\nPlaying with: @Monopoly_God");
+    assert.strictEqual(B.withPlayingWith("Come hang out\n\nPlaying with: @Old", []), "Come hang out");
+});
+
+test("chat account picker shares the site bot without exposing a token", () => {
+    assert.deepStrictEqual(B.pickChatAccount({ postAs: "site_bot", siteBotReady: true, siteBotLogin: "modem3788" }), { kind: "site_bot", login: "modem3788" });
+    assert.deepStrictEqual(B.pickChatAccount({ postAs: "bot", ownBotReady: false, siteBotReady: true }), { kind: "site_bot", login: "modem3788" });
+    assert.deepStrictEqual(B.pickChatAccount({ postAs: "bot", ownBotLogin: "mybot", ownBotReady: true, siteBotReady: true }), { kind: "own_bot", login: "mybot" });
+    assert.deepStrictEqual(B.pickChatAccount({ postAs: "streamer", ownBotReady: true, siteBotReady: true }), { kind: "broadcaster" });
+    assert.deepStrictEqual(B.pickChatAccount({ postAs: "site_bot", siteBotReady: false }), { kind: "broadcaster" });
+});

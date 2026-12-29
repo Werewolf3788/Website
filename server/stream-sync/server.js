@@ -5,8 +5,9 @@
  *   - reads their PlayStation game + game status live from PSN
  *   - fixes the Twitch category (no more "Games + Demos"), sets the title to the
  *     game status + @mentions of squad members in the same game, sets tags
- *   - sends the same title to YouTube (through the Apps Script hook) and Kick
- *   - relays YouTube, TikTok and Kick chat into Twitch chat (as the bot or the streamer)
+ *   - sends YouTube a title of game name + Twitch title, plus tags and squad @handles
+ *     (through the Apps Script hook) and the Twitch title to Kick
+ *   - relays YouTube, TikTok and Kick chat into Twitch chat (as the site bot modem3788, the streamer's own bot, or the streamer)
  *   - posts one Discord "live" alert per stream
  *   - runs the Werewolf Twitch extension: builds each paired channel's card and pushes it to viewers
  *
@@ -135,6 +136,16 @@ function backTo(res, back, params) { res.redirect(back + "?" + new URLSearchPara
 
 app.get("/setup", (req, res) => res.redirect(SETUP_PAGE_URL));
 
+/* Shared site bot (modem3788): login + whether the owner has connected it.
+ * Never returns a token or any other secret. */
+app.get("/bot/site", async (req, res) => {
+    res.set("Access-Control-Allow-Origin", "*");
+    try {
+        const info = await twitch.siteBotInfo();
+        res.json({ login: String((info && info.login) || "modem3788"), available: !!(info && info.available) });
+    } catch (e) { res.json({ login: "modem3788", available: false }); }
+});
+
 /* A Connect click that reaches us as a plain page load (e.g. Render reloading the page while
  * the service was waking up) carries no sign-in - send the person back to try again. */
 app.get("/connect/:provider", (req, res) => backTo(res, SETUP_PAGE_URL, { error: "The sync service was just waking up. Click Connect again." }));
@@ -146,7 +157,7 @@ async function ensureDefaults(key) {
     if (cur.enabled === undefined) add.enabled = true;
     if (cur.update_title === undefined) add.update_title = true;
     if (cur.youtube_mode === undefined) add.youtube_mode = "same";
-    if (!cur.chat || cur.chat.post_as === undefined) add["chat/post_as"] = "bot";
+    if (!cur.chat || cur.chat.post_as === undefined) add["chat/post_as"] = "site_bot";
     if (Object.keys(add).length) await store.saveSettings(key, add);
 }
 

@@ -1,6 +1,6 @@
 /* Chat relay: YouTube, TikTok and Kick live chat go out to the other places.
  * Runs only while the Twitch stream is live. Settings: stream_sync.chat
- *   { youtube_channel_id: "UC...", tiktok_username: "name", post_as: "bot" | "streamer" }
+ *   { youtube_channel_id: "UC...", tiktok_username: "name", post_as: "site_bot" | "bot" | "streamer" }
  * A message from one place is posted to the others, never back to where it came
  * from. Every line this service posts is remembered for a few minutes, so the
  * copy that YouTube or Kick hands back to us (they both echo what we post) is
@@ -82,7 +82,7 @@ function start(key, ctx) {
         relays.set(key, r);
     }
     r.ctx = ctx;
-    const ignore = new Set([ctx.cfg.bot_login, ctx.cfg.twitch_login, ctx.cfg.kick_login, chatCfg.youtube_channel_title]
+    const ignore = new Set([ctx.cfg.bot_login, ctx.cfg.twitch_login, ctx.cfg.kick_login, chatCfg.youtube_channel_title, B.SITE_BOT_LOGIN, ctx.siteBotLogin]
         .filter(Boolean).map((s) => String(s).toLowerCase()));
 
     const relay = (platform, user, text) => {
