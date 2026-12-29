@@ -249,3 +249,116 @@ html.ww-bn-mode #ww-album-ad { bottom: calc(var(--ww-bn-h) + 10px + env(safe-are
 html.ww-sheet-open #album-countdown-badge, html.ww-drawer-open #album-countdown-badge,
 html.ww-sheet-open #ww-social-host, html.ww-drawer-open #ww-social-host,
 html.ww-sheet-open .ww-float, html.ww-drawer-open .ww-float { display: none !important; }
+
+/* ---------- Mobile games (games/mobile): same site menu as the rest of the site ---------- */
+html.ww-mobile-page {
+    --ww-play-top: var(--ww-bar-h, 60px);
+    --ww-play-bottom: 0px;
+}
+html.ww-mobile-hub body {
+    padding-top: 8px;
+}
+html.ww-mobile-hub #ww-topbar {
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-right: calc(50% - 50vw);
+}
+html.ww-mobile-scroll #top,
+html.ww-mobile-scroll body > header:not(#ww-topbar) {
+    top: var(--ww-play-top, 60px);
+}
+
+/* Fullscreen games: keep the site bars, and fit the playfield between them. */
+html.ww-mobile-play.ww-bn-mode body {
+    padding-bottom: 0 !important;
+}
+html.ww-mobile-play :is(canvas#gl, canvas#hud, body > canvas#c, #view, #vignette, #grain, #flash, #hurt, #scope, #bino, #lookZone) {
+    top: var(--ww-play-top, 60px) !important;
+    bottom: auto !important;
+    height: calc(100dvh - var(--ww-play-top, 60px) - var(--ww-play-bottom, 0px)) !important;
+    max-height: none !important;
+}
+html.ww-mobile-play :is(#sheet, #ov, .ov, #gate, #camp, #start) {
+    top: var(--ww-play-top, 60px) !important;
+    bottom: var(--ww-play-bottom, 0px) !important;
+    height: auto !important;
+}
+html.ww-mobile-play #hud:not(canvas) {
+    top: var(--ww-play-top, 60px) !important;
+}
+html.ww-mobile-play #app {
+    height: calc(100dvh - var(--ww-play-top, 60px) - var(--ww-play-bottom, 0px)) !important;
+    max-height: calc(100dvh - var(--ww-play-top, 60px) - var(--ww-play-bottom, 0px)) !important;
+}
+html.ww-mobile-play #top,
+html.ww-mobile-play body > header:not(#ww-topbar) {
+    top: var(--ww-play-top, 60px) !important;
+}
+html.ww-mobile-play #ww-topbar {
+    top: 0;
+}
+html.ww-mobile-play #side { top: calc(56px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #allyHud { top: calc(58px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #toast { top: calc(52px + var(--ww-play-top, 60px)); }
+html.ww-mobile-play #nav { top: calc(44px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #stats,
+html.ww-mobile-play #spd { top: calc(40px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #board.hud { top: calc(110px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #res,
+html.ww-mobile-play #mini { top: calc(34px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #det { top: calc(70px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #syncT { top: calc(122px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #ttop { top: calc(96px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play #hint { top: calc(110px + var(--ww-play-top, 60px)); }
+html.ww-mobile-play #remoteBattle { top: calc(56px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play body.touch #map { top: calc(185px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play body.touch #instr,
+html.ww-mobile-play body.touch #map.hud { top: calc(48px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play body.touch #weaponPanel { top: calc(92px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play body.touch #spotCard { top: calc(122px + var(--ww-play-top, 60px)) !important; }
+html.ww-mobile-play body.touch #wep { top: calc(172px + var(--ww-play-top, 60px)) !important; }
+
+html.ww-mobile-play #bars,
+html.ww-mobile-play #bottom,
+html.ww-mobile-play #world,
+html.ww-mobile-play #room { bottom: var(--ww-play-bottom, 0px) !important; }
+html.ww-mobile-play #joy,
+html.ww-mobile-play #joyR { bottom: calc(var(--bh, 120px) + 10px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #useBtn { bottom: calc(var(--bh, 120px) + 14px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #prompt { bottom: calc(var(--bh, 120px) + 8px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #quest { bottom: calc(10px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #act { bottom: calc(14px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play .tb,
+html.ww-mobile-play .stk { bottom: calc(18px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #tbtns { bottom: calc(14px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play .stick { bottom: calc(20px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #tThr { bottom: calc(20px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #tCam { bottom: calc(166px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #tGear { bottom: calc(116px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #tFlap { bottom: calc(66px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #tBrk { bottom: calc(16px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #vitals { bottom: calc(12px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play body.touch #vitals { bottom: calc(150px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #wep { bottom: calc(14px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #hint.hud { bottom: calc(14px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #map.hud { bottom: calc(14px + var(--ww-play-bottom, 0px)); }
+html.ww-mobile-play #instr { bottom: calc(10px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #drops { bottom: calc(84px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #coach { bottom: calc(150px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play #padHint { bottom: calc(8px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play body.touch #padHint { bottom: calc(140px + var(--ww-play-bottom, 0px)) !important; }
+html.ww-mobile-play .mobile-nav { bottom: var(--ww-play-bottom, 0px) !important; }
+html.ww-mobile-play #world,
+html.ww-mobile-play #room { top: calc(var(--topH, 54px) + var(--ww-play-top, 60px)) !important; }
+
+@media (orientation: landscape) {
+    html.ww-mobile-play #joy,
+    html.ww-mobile-play #joyR { bottom: calc(var(--bh, 120px) + 4px + var(--ww-play-bottom, 0px)) !important; }
+    html.ww-mobile-play body.touch #vitals { bottom: calc(12px + var(--ww-play-bottom, 0px)) !important; }
+}
+@media (orientation: portrait) {
+    html.ww-mobile-play body.touch #vitals { bottom: calc(200px + var(--ww-play-bottom, 0px)) !important; }
+    html.ww-mobile-play body.touch #res,
+    html.ww-mobile-play body.touch #mini { top: calc(56px + var(--ww-play-top, 60px)) !important; }
+}

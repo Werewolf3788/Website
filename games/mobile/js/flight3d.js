@@ -71,7 +71,7 @@ renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(62, 1, 0.5, 30000);
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sizeHud(); }
+function resize() { const vs = window.wwViewSize ? wwViewSize(renderer.domElement) : { w: innerWidth, h: innerHeight }; const w = vs.w, h = vs.h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); sizeHud(); }
 
 const SKIES = {
   day: { top: 0x2f6fc4, hor: 0xbfd9ef, bot: 0x9fb8c9, sun: 0xfff3dc, sunI: 2.6, hemiS: 0xcfe6ff, hemiG: 0x4a5a3a, hemiI: 1.1, sunDir: [0.45, 0.62, -0.35], fog: 0xbcd3e6, exp: 1.05, cloud: 0xffffff },
@@ -619,7 +619,7 @@ $('muteBtn').onclick = toggleMute; $('pauseBtn').onclick = () => togglePause(); 
 // ------------------------------------------------------------------ HUD
 const hud = $('hud'), hx = hud.getContext('2d');
 let HW = 0, HH = 0, DPR = 1;
-function sizeHud() { DPR = Math.min(devicePixelRatio || 1, 2); HW = innerWidth; HH = innerHeight; hud.width = HW * DPR; hud.height = HH * DPR; }
+function sizeHud() { DPR = Math.min(devicePixelRatio || 1, 2); const vs = window.wwViewSize ? wwViewSize(hud) : { w: innerWidth, h: innerHeight }; HW = vs.w; HH = vs.h; hud.width = HW * DPR; hud.height = HH * DPR; hud.style.width = HW + 'px'; hud.style.height = HH + 'px'; }
 let toastT = 0;
 function say(t, ms) { $('toast').textContent = t; toastT = (ms || 1800) / 1000; }
 const proj = new THREE.Vector3();

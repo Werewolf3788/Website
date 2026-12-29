@@ -32,7 +32,7 @@ assert.ok(uni.includes('Math.ceil(Math.log2(px / WM_TILE_PX))'), 'zoom level fol
 assert.ok(uni.includes('const WM_MAX_ZOOM = 16'), 'map can zoom in far enough for 7680 detail');
 assert.ok(uni.includes('wmUpdateTiles()'), 'tiles refresh on zoom/pan/resize');
 assert.ok(all.includes('Universal.js?v=20261229b'), 'tracker cache-busts Universal.js');
-assert.ok(read('sw.js').includes("ww-shell-v22"), 'service worker cache version bumped');
+assert.ok(read('sw.js').includes("ww-shell-v23"), 'service worker cache version bumped');
 
 function siteRoot(scriptSrc) { return new URL('../', scriptSrc).href; }
 function assetUrl(scriptSrc, p) { return new URL(String(p).replace(/^\/+/, ''), siteRoot(scriptSrc)).href; }

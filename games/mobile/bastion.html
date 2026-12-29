@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-ww-own-pwa>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -176,6 +176,10 @@ body.in-place #bottom,body.in-place #hint,body.in-place #drops{display:none}
 body.in-place #hpWrap,body.in-place #spdWrap,body.in-place #pauseWrap{display:none}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<link rel="stylesheet" href="../../assets/ww-shell.css?v=20261229d">
+<script src="../../assets/menu-sheet.js"></script>
+<style id="ww-reserve">html:not(.ww-bar-ready) body::before{content:"";display:block;height:60px}</style>
+<script defer src="../../assets/ww-shell.js?v=20261229d"></script>
 </head>
 <body>
 <div id="view"></div>
@@ -507,7 +511,7 @@ let cam={theta:Math.PI/4,phi:0.95,dist:16,tx:0,tz:0};
 function placeCam(){const {theta,phi,dist,tx,tz}=cam;
   camera.position.set(tx+dist*Math.sin(phi)*Math.cos(theta),dist*Math.cos(phi),tz+dist*Math.sin(phi)*Math.sin(theta));
   camera.lookAt(tx,0,tz);}
-function resize(){const w=innerWidth,h=innerHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
+function resize(){const vs=window.wwViewSize?wwViewSize(renderer.domElement):{w:innerWidth,h:innerHeight};const w=vs.w,h=vs.h;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix();
   cam.dist=boardN()*(w<h?2.4:1.35);placeCam();}
 addEventListener('resize',resize);
 
@@ -1613,6 +1617,6 @@ window.__places={openWorld,enterPlace,leavePlace,get inPlace(){return inPlace}};
 /* installed as an app: cache the shell so the icon opens the game straight away */
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('bastion-sw.js').catch(()=>{});
 </script>
-<script>(function(){var m=location.pathname.match(/^(.*\/)games\/mobile/),s=document.createElement('script');s.src=(m?m[1]:'/')+'games/mobile/js/autoupdate.js';document.head.appendChild(s);})();</script>
+<script>(function(){var m=location.pathname.match(/^(.*\/)games\/mobile/),s=document.createElement('script');s.src=(m?m[1]:'/')+'games/mobile/js/autoupdate.js?v=20261229d';document.head.appendChild(s);})();</script>
 </body>
 </html>

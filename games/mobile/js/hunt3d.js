@@ -256,10 +256,10 @@ renderer.toneMappingExposure = 1.16;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const pixelCap = P.settings.quality === 'low' ? 1.15 : P.settings.quality === 'medium' ? 1.5 : 2;
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pixelCap));
-renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setSize((window.wwViewSize ? wwViewSize(renderer.domElement).w : window.innerWidth), (window.wwViewSize ? wwViewSize(renderer.domElement).h : window.innerHeight));
 
 const scene = new THREE.Scene();
-const camera = new THREE.PerspectiveCamera(62, window.innerWidth / window.innerHeight, 0.06, 2600);
+const camera = new THREE.PerspectiveCamera(62, (window.wwViewSize ? wwViewSize().w : window.innerWidth) / (window.wwViewSize ? wwViewSize().h : window.innerHeight), 0.06, 2600);
 camera.position.set(0, 8, 10);
 
 el.loadingTx.textContent = 'Raising the terrain';
@@ -1433,9 +1433,10 @@ function frame() {
 
 // ============================================================ boot
 function resize() {
-  camera.aspect = window.innerWidth / window.innerHeight;
+  const vs = window.wwViewSize ? wwViewSize(renderer.domElement) : { w: window.innerWidth, h: window.innerHeight };
+  camera.aspect = vs.w / vs.h;
   camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(vs.w, vs.h);
   const pix = P.settings.quality === 'low' ? 1.15 : P.settings.quality === 'medium' ? 1.5 : 2;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, pix));
   el.compass.width = Math.min(1240, Math.round(window.innerWidth * 1.5));

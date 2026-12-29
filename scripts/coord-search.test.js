@@ -216,6 +216,6 @@ assert.ok(uni.includes('.coord-near[hidden]'), 'hidden distance badges stay off 
 assert.ok(uni.includes("legacy_ids"), 'legacy_ids stay hydrated');
 assert.ok(allHtml.includes('Universal.js?v=20261229b'), 'cache-bust Universal.js after Wildlands HUD k-input');
 assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after nearby compass list');
-assert.ok(sw.includes("ww-shell-v22"), 'service worker cache bumped for tablet refresh');
+assert.ok(sw.includes("ww-shell-v23"), 'service worker cache bumped for tablet refresh');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)}); SMT ${smtRanked.map((r) => `${r.item.code} ${CS.formatNearby(r.km, r.dir)}`).join(', ')}`);

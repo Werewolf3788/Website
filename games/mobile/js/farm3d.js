@@ -41,7 +41,7 @@ const sun = new THREE.DirectionalLight(0xfff1d0, 1.5); sun.castShadow = true; su
 Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 220 }); sun.shadow.bias = -.0006; scene.add(sun, sun.target);
 const world = W.buildWorld(scene);
 const field = W.makeCropField(scene, NT);
-function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const vs = window.wwViewSize ? wwViewSize(renderer.domElement) : { w: window.innerWidth, h: window.innerHeight }; const w = vs.w, h = vs.h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); resize();
 
 let tractor = W.makeTractor(); scene.add(tractor);
@@ -959,7 +959,7 @@ function updateDomBadges() {
     if (_v.z > 1) { b.el.style.display = 'none'; continue; }
     const dd = camera.position.distanceTo(b.mesh.position), px = Math.max(30, Math.min(56, 520 / dd)), lv = Math.max(1, (b.mesh.userData.getLv && b.mesh.userData.getLv()) | 0);
     if (b.el.dataset.lv !== String(lv)) { b.el.dataset.lv = String(lv); b.el.innerHTML = '<small style="font-size:.5em;letter-spacing:.08em">LV</small><span style="font-size:1em">' + lv + '</span>'; }
-    b.el.style.width = b.el.style.height = px + 'px'; b.el.style.fontSize = (px * .4) + 'px'; b.el.style.left = ((_v.x + 1) / 2 * window.innerWidth) + 'px'; b.el.style.top = ((1 - _v.y) / 2 * window.innerHeight) + 'px'; b.el.style.display = 'flex';
+    b.el.style.width = b.el.style.height = px + 'px'; b.el.style.fontSize = (px * .4) + 'px'; const vs = window.wwViewSize ? wwViewSize(renderer.domElement) : { w: window.innerWidth, h: window.innerHeight, left: 0, top: 0 }; b.el.style.left = (vs.left + (_v.x + 1) / 2 * vs.w) + 'px'; b.el.style.top = (vs.top + (1 - _v.y) / 2 * vs.h) + 'px'; b.el.style.display = 'flex';
   }
 }
 function dropBadge(mesh) { const d = mesh.userData.domBadge; if (d) d.remove(); }
