@@ -8,17 +8,23 @@
 const DB_URL = "https://entertainment-71888-default-rtdb.firebaseio.com";
 const PSN_DB_URL = "https://playstation-stats-default-rtdb.firebaseio.com";
 
-let admin = null;
-function db() {
-    if (!admin) {
-        admin = require("firebase-admin");
-        const raw = String(process.env.FIREBASE_SERVICE_ACCOUNT || "").trim();
-        if (!raw) throw new Error("Missing env var FIREBASE_SERVICE_ACCOUNT");
-        admin.initializeApp({ credential: admin.credential.cert(JSON.parse(raw)), databaseURL: DB_URL });
-    }
-    return admin.database();
+let app = null;
+function init() {
+    if (app) return app;
+    const { initializeApp, cert, getApps } = require("firebase-admin/app");
+    const raw = String(process.env.FIREBASE_SERVICE_ACCOUNT || "").trim();
+    if (!raw) throw new Error("Missing env var FIREBASE_SERVICE_ACCOUNT");
+    app = getApps().find((a) => a && a.name === "[DEFAULT]") || initializeApp({ credential: cert(JSON.parse(raw)), databaseURL: DB_URL });
+    return app;
 }
-function fs() { db(); return admin.firestore(); }   // Firestore (extension channels, passes, trackers)
+function db() {
+    const { getDatabase } = require("firebase-admin/database");
+    return getDatabase(init());
+}
+function fs() {
+    const { getFirestore } = require("firebase-admin/firestore");
+    return getFirestore(init());
+}   // Firestore (extension channels, passes, trackers)
 
 async function get(path) { return (await db().ref(path).once("value")).val(); }
 async function update(path, obj) { await db().ref(path).update(obj); }
@@ -42,8 +48,8 @@ async function state(key) { return (await get("users/" + key + "/stream_sync_sta
 
 /** Firebase sign-in from the setup page -> site user key (same key style as the site). */
 async function userFromIdToken(idToken) {
-    db();
-    const t = await admin.auth().verifyIdToken(String(idToken || ""));
+    const { getAuth } = require("firebase-admin/auth");
+    const t = await getAuth(init()).verifyIdToken(String(idToken || ""));
     const key = t.email ? String(t.email).toLowerCase().replace(/\./g, "_").replace("@", "_at_") : t.uid;
     return { key, email: t.email || null, uid: t.uid };
 }

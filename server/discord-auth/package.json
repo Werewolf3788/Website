@@ -5,7 +5,7 @@
   "description": "Sign in with Discord for the Werewolf site: Discord OAuth -> Firebase custom token",
   "main": "server.js",
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "scripts": {
     "start": "node server.js",
