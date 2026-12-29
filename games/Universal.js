@@ -365,6 +365,7 @@ window.appState = {
         this.psnStatus = null;
         this.psnSkeleton = null;
         this.wildlandsLoadout = null;
+        this.wildlandsGunsmith = null;
         this._keptSaved = null;
         this._loadedKey = null;
         this._lastLocalSave = 0;
@@ -779,6 +780,11 @@ window.appState = {
                 pistol: payload.wildlandsLoadout.pistol || ''
             };
             try { localStorage.setItem(myLoadoutStorageKey(), JSON.stringify(this.wildlandsLoadout)); } catch (e) {}
+        }
+
+        if (payload.wildlandsGunsmith && typeof payload.wildlandsGunsmith === 'object') {
+            this.wildlandsGunsmith = normalizeGunsmithSave(payload.wildlandsGunsmith);
+            try { localStorage.setItem(gunsmithStorageKey(), JSON.stringify(this.wildlandsGunsmith)); } catch (e) {}
         }
 
         applyLegacyCollectibleProgress(this, payload);
@@ -1262,6 +1268,7 @@ window.appState.applyStateToUI = function() {
 
     updateWorldMap();
     refreshGunUpgradeFinder();
+    refreshGunsmithLoadout();
     refreshRecommendedLoadouts();
     addWeaponUpgradeButtons();
     if (reconcileBonusLinks(this)) { clearTimeout(this._bonusSaveTimer); this._bonusSaveTimer = setTimeout(() => this.saveProgress(), 800); }
@@ -2600,6 +2607,37 @@ function ensureUniversalStyles() {
         .my-loadout-tabs button { min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 0.75rem; font-weight: 800; cursor: pointer; }
         .my-loadout-tabs button.is-on { background: #2563eb; color: #fff; border-color: #2563eb; }
         .fixed-attach-note { color: #fbbf24; font-size: 0.78rem; margin: 6px 0; }
+        .gs-fav-card { border: 1px solid rgba(251,191,36,0.45); background: linear-gradient(180deg, #1c1910, #0f172a); border-radius: 14px; padding: 12px; margin: 0 0 12px; }
+        .gs-fav-card h3 { margin: 0 0 8px; color: #fde68a; font-size: 1rem; }
+        .gs-fav-weapon { border: 1px solid #334155; border-radius: 12px; padding: 10px; margin: 0 0 8px; background: #0b1220; }
+        .gs-fav-weapon:last-child { margin-bottom: 0; }
+        .gs-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+        .gs-toolbar input, .gs-toolbar select { flex: 1 1 180px; min-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 10px 12px; font-size: 0.9rem; }
+        .gs-layout { display: grid; grid-template-columns: minmax(220px, 280px) 1fr; gap: 12px; }
+        .gs-weapon-list { max-height: 520px; overflow: auto; border: 1px solid #334155; border-radius: 12px; background: #0b1220; }
+        .gs-weapon-btn { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; min-height: 44px; padding: 8px 10px; border: 0; border-bottom: 1px solid #1e293b; background: transparent; color: #e2e8f0; cursor: pointer; }
+        .gs-weapon-btn.is-on { background: #1e293b; box-shadow: inset 3px 0 0 #f59e0b; }
+        .gs-weapon-btn.is-owned .gs-owned { color: #86efac; }
+        .gs-owned { font-size: 0.68rem; font-weight: 800; color: #94a3b8; margin-left: auto; }
+        .gs-detail { border: 1px solid #334155; border-radius: 12px; padding: 12px; background: #0f172a; }
+        .gs-detail-head { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px; }
+        .gs-detail-head h3 { margin: 0; color: #fff; font-size: 1.05rem; }
+        .gs-star { min-height: 44px; min-width: 44px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #fde68a; font-size: 1.1rem; cursor: pointer; }
+        .gs-star.is-on { background: #854d0e; border-color: #f59e0b; }
+        .gs-stat { display: grid; grid-template-columns: 118px 1fr 52px; gap: 8px; align-items: center; margin: 0 0 6px; font-size: 0.75rem; color: #cbd5e1; }
+        .gs-stat-bar { height: 10px; border-radius: 999px; background: #1e293b; overflow: hidden; }
+        .gs-stat-bar > span { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e); }
+        .gs-delta-pos { color: #86efac; font-weight: 800; }
+        .gs-delta-neg { color: #fca5a5; font-weight: 800; }
+        .gs-slot { margin: 10px 0 6px; }
+        .gs-part { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-start; width: 100%; text-align: left; min-height: 44px; padding: 8px 10px; margin: 0 0 6px; border-radius: 10px; border: 1px solid #334155; background: #0b1220; color: #e2e8f0; cursor: pointer; }
+        .gs-part.is-on { border-color: #f59e0b; box-shadow: 0 0 0 1px rgba(245,158,11,0.35); }
+        .gs-part.is-got { border-color: rgba(34,197,94,0.45); }
+        .gs-part-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto; }
+        .gs-part-actions button { min-height: 36px; padding: 6px 10px; border-radius: 999px; border: 1px solid #334155; background: #1e293b; color: #cbd5e1; font-size: 0.72rem; font-weight: 800; cursor: pointer; }
+        .gs-need { color: #fdba74; font-size: 0.72rem; }
+        .gs-found { color: #86efac; font-size: 0.72rem; font-weight: 800; }
+        @media (max-width: 800px) { .gs-layout { grid-template-columns: 1fr; } .gs-weapon-list { max-height: 240px; } .gs-stat { grid-template-columns: 96px 1fr 48px; } }
         .wm-pop img.loc-photo { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin: 6px 0; display: block; }
         .collectible-filter-bar { position: sticky; top: calc(var(--ww-bar-h, 64px) + 62px); z-index: 490; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg-surface, #131d31); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
         .collectible-filter-bar select, .collectible-filter-bar .hide-done-btn { min-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
@@ -5225,7 +5263,7 @@ function renderUniversalCompanion(data) {
 
     // Legacy fallback renderer
     let html = '';
-    let pinnedHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + gunUpgradeFinderHtml(appState.gameData) + recommendedLoadoutsHtml(appState.gameData) + pcSettingsHtml(appState.gameData) + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
+    let pinnedHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + gunsmithLoadoutHtml(appState.gameData) + gunUpgradeFinderHtml(appState.gameData) + recommendedLoadoutsHtml(appState.gameData) + pcSettingsHtml(appState.gameData) + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
     // Pinned groups (e.g. tech_upgrades) render first, above missions, trophies,
     // and every other collectible category, so progress toward them — and what
     // each one costs — is always visible at the top of the page.
@@ -5415,6 +5453,7 @@ function renderUniversalCompanion(data) {
     setupUniversalSearch();
     setupCollectibleFilters();
     setupGunUpgradeFinder();
+    setupGunsmithLoadout();
     addWeaponUpgradeButtons();
     surfacePcSettingsPanel();
 }
@@ -5695,8 +5734,9 @@ async function ensureGamePlaytime(data) {
     if (!data || typeof data !== 'object') return data;
     const needPlaytime = !isPlaytimeBreakdown(data.playtime);
     const needGuides = !(data.gun_upgrade_finder || data.recommended_loadouts || data.pc_settings);
+    const needGunsmith = !data.gunsmith_loadout;
     const needProfileLoadout = !!(data.player_profile && !toArr(data.player_profile.groups).some(g => g && g.name === 'Loadout'));
-    if (!needPlaytime && !needGuides && !needProfileLoadout) return data;
+    if (!needPlaytime && !needGuides && !needGunsmith && !needProfileLoadout) return data;
     const key = String((data.gameId || CURRENT_GAME_KEY || '')).toLowerCase();
     if (!key) return data;
     try {
@@ -5706,6 +5746,7 @@ async function ensureGamePlaytime(data) {
         if (needPlaytime && isPlaytimeBreakdown(file && file.playtime)) data.playtime = file.playtime;
         if (file && typeof file === 'object') {
             if (!data.gun_upgrade_finder && file.gun_upgrade_finder) data.gun_upgrade_finder = file.gun_upgrade_finder;
+            if (file.gunsmith_loadout) data.gunsmith_loadout = file.gunsmith_loadout;
             if (!data.recommended_loadouts && file.recommended_loadouts) data.recommended_loadouts = file.recommended_loadouts;
             if (!data.pc_settings && file.pc_settings) data.pc_settings = file.pc_settings;
             if (file.player_profile && data.player_profile) {
@@ -6057,6 +6098,471 @@ function openGunUpgradeFinder(gunId) {
 }
 window.openGunUpgradeFinder = openGunUpgradeFinder;
 
+const GUNSMITH_CLASS_FILTERS = ['Assault Rifle', 'Sniper Rifle', 'Submachine Gun', 'Light Machine Gun', 'Shotgun', 'Handgun'];
+const GUNSMITH_CLASS_SHORT = { 'Assault Rifle': 'Assault Rifles', 'Sniper Rifle': 'Sniper Rifles', 'Submachine Gun': 'SMGs', 'Light Machine Gun': 'LMGs', 'Shotgun': 'Shotguns', 'Handgun': 'Handguns' };
+let gunsmithOwnedOnly = false;
+let gunsmithClassFilter = '';
+let gunsmithSearch = '';
+let gunsmithSelectedId = '';
+
+function gunsmithStorageKey() {
+    const game = (window.appState && (appState.gameId || appState.gameData && appState.gameData.gameId)) || 'wildlands';
+    const plat = normalizePlatformKey(window.appState && appState.platform) || (window.appState && appState.platform) || '';
+    return `wildlands_gunsmith_${game}_${plat}`;
+}
+
+function weaponFamilyKey(name) {
+    let s = String(name || '').toLowerCase();
+    s = s.replace(/\(.*?\)/g, ' ');
+    s = s.replace(/\b(pistol|variant|pack weapon|exclusive weapons)\b/g, ' ');
+    const key = s.replace(/[^a-z0-9]+/g, '');
+    const aliases = {
+        mk17: 'mk17', mk249: 'mk249', psg9mm: 'psg', whisper: 'whisper',
+        '57usgladykiller': 'ladykiller', ladykiller: 'ladykiller', '57usg': '57usg'
+    };
+    return aliases[key] || key;
+}
+
+function isGenericWeaponName(name) {
+    return /pack weapon|exclusive weapons/i.test(String(name || ''));
+}
+
+function normalizeGunsmithSave(raw) {
+    const src = raw && typeof raw === 'object' ? raw : {};
+    const favorites = Array.isArray(src.favorites) ? src.favorites.filter(id => typeof id === 'string' && id).slice(0, 8) : [];
+    const weapons = {};
+    const bag = src.weapons && typeof src.weapons === 'object' ? src.weapons : {};
+    Object.keys(bag).forEach(id => {
+        const row = bag[id];
+        if (!row || typeof row !== 'object') return;
+        const parts = {};
+        const srcParts = row.parts && typeof row.parts === 'object' ? row.parts : {};
+        Object.keys(srcParts).forEach(slot => {
+            const partId = srcParts[slot];
+            if (typeof partId === 'string' && partId) parts[slot] = partId;
+        });
+        if (!favorites.includes(id) && !Object.keys(parts).length) return;
+        weapons[id] = {
+            name: String(row.name || '').slice(0, 60),
+            class: String(row.class || '').slice(0, 40),
+            parts
+        };
+    });
+    favorites.forEach(id => {
+        if (!weapons[id]) weapons[id] = { name: '', class: '', parts: {} };
+    });
+    return { favorites, selected: typeof src.selected === 'string' ? src.selected : '', weapons };
+}
+
+function gunsmithSaveIsEmpty(save) {
+    const s = normalizeGunsmithSave(save);
+    return !s.favorites.length && !Object.keys(s.weapons).some(id => Object.keys(s.weapons[id].parts || {}).length);
+}
+
+function readGunsmith() {
+    if (window.appState && appState.wildlandsGunsmith && typeof appState.wildlandsGunsmith === 'object') {
+        return normalizeGunsmithSave(appState.wildlandsGunsmith);
+    }
+    try { return normalizeGunsmithSave(JSON.parse(localStorage.getItem(gunsmithStorageKey()) || '{}')); }
+    catch (e) { return normalizeGunsmithSave({}); }
+}
+
+function persistGunsmith(next) {
+    const save = normalizeGunsmithSave(next);
+    if (window.appState) appState.wildlandsGunsmith = save;
+    try { localStorage.setItem(gunsmithStorageKey(), JSON.stringify(save)); } catch (e) {}
+    const st = window.appState;
+    if (!st || !st.currentUser || !firestore) return;
+    const userKey = st.getUserKey && st.getUserKey();
+    if (!userKey) return;
+    const platform = normalizePlatformKey(st.platform);
+    if (!platform) return;
+    if (st._loadedKey !== st.saveKey()) return;
+    const gameName = st.getCanonicalGameName ? st.getCanonicalGameName() : st.gameId;
+    firestore.collection('user').doc(userKey).collection('platform').doc(platform).collection('game').doc(gameName)
+        .set({ wildlandsGunsmith: save, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true })
+        .catch(err => console.warn('[Gunsmith save]', err));
+}
+
+function gunsmithCollectibleOwned(group, id) {
+    return !!(id && appState.collectibles && appState.collectibles[group] && appState.collectibles[group].items && appState.collectibles[group].items[id] && appState.collectibles[group].items[id].collected);
+}
+
+function listGunsmithWeapons(data) {
+    const finder = (data && data.gun_upgrade_finder) || {};
+    const aliases = finder.class_aliases || {};
+    const byFamily = new Map();
+    const add = (gun) => {
+        if (!gun || !gun.name || isGenericWeaponName(gun.name)) return;
+        const family = weaponFamilyKey(gun.name);
+        if (!family) return;
+        const cur = byFamily.get(family);
+        if (!cur) {
+            byFamily.set(family, gun);
+            return;
+        }
+        const sources = [...(cur.sources || []), ...(gun.sources || [])];
+        const seen = new Set();
+        cur.sources = sources.filter(s => {
+            const k = s.group + '|' + s.id;
+            if (seen.has(k)) return false;
+            seen.add(k);
+            return true;
+        });
+        if (!cur.case_id && gun.case_id) cur.case_id = gun.case_id;
+        if (!cur.unlock && gun.unlock) cur.unlock = gun.unlock;
+        if (cur.customizable !== false && gun.customizable === false) cur.customizable = false;
+        if ((!cur.class || cur.class === 'Other') && gun.class) cur.class = gun.class;
+        if (gun.case_id && !/^roster_/.test(cur.id)) cur.id = gun.id || cur.id;
+        if (gun.name && gun.case_id) cur.name = gun.name;
+    };
+
+    listFinderGuns(data).forEach(g => add({
+        id: g.case_id || g.id,
+        name: g.name,
+        class: g.class,
+        case_id: g.case_id || '',
+        unlock: g.unlock || '',
+        customizable: g.customizable !== false,
+        sources: g.case_id ? [{ group: 'weapons_by_province', id: g.case_id }] : []
+    }));
+
+    const pushCollectible = (group, classFrom) => {
+        wildlandsCollectibleItems(group).forEach(it => {
+            add({
+                id: it.id,
+                name: it.name,
+                class: normalizeWeaponClass(classFrom(it), aliases) || 'Other',
+                case_id: group === 'weapons_by_province' && /weapon case/i.test(it.tags || '') ? it.id : '',
+                unlock: it.location || it.region || '',
+                customizable: !/boss weapon/i.test(it.tags || ''),
+                sources: [{ group, id: it.id }]
+            });
+        });
+    };
+    pushCollectible('weapons_by_province', it => it.category);
+    pushCollectible('recommended_weapons', it => it.region);
+    pushCollectible('dlc_weapons', it => it.region);
+
+    return [...byFamily.values()].sort((a, b) => a.class.localeCompare(b.class) || a.name.localeCompare(b.name));
+}
+
+function gunsmithWeaponById(data, id) {
+    if (!id) return null;
+    return listGunsmithWeapons(data).find(g => g.id === id || g.case_id === id || (g.sources || []).some(s => s.id === id)) || null;
+}
+
+function gunsmithWeaponOwned(gun) {
+    if (!gun) return false;
+    if (/^starter$/i.test(gun.unlock || '')) return true;
+    return (gun.sources || []).some(s => gunsmithCollectibleOwned(s.group, s.id));
+}
+
+function gunsmithPartName(part) {
+    return String(part && part.name || '').replace(/^(Scope|Barrel|Stock|Trigger|Magazine|Underbarrel|Rail|Muzzle):\s*/i, '');
+}
+
+function gunsmithPartCases(data, gun, slot) {
+    if (!gun || gun.customizable === false) return [];
+    return compatibleAccessories(data, gun).filter(p => (p.category || '') === slot);
+}
+
+function gunsmithGroupedParts(data, gun, slot) {
+    const groups = [];
+    const byName = new Map();
+    gunsmithPartCases(data, gun, slot).forEach(part => {
+        const key = part.name || part.id;
+        if (!byName.has(key)) {
+            const row = { name: key, slot, cases: [], collected: false };
+            byName.set(key, row);
+            groups.push(row);
+        }
+        const row = byName.get(key);
+        row.cases.push(part);
+        if (part.collected) row.collected = true;
+    });
+    return groups;
+}
+
+function gunsmithPartCollected(data, partId) {
+    if (!partId) return false;
+    const items = wildlandsCollectibleItems('accessory_cases');
+    const hit = items.find(p => p.id === partId);
+    if (!hit) return gunsmithCollectibleOwned('accessory_cases', partId);
+    return items.some(p => p.name === hit.name && p.collected);
+}
+
+function gunsmithBaseStats(data, gun) {
+    const gs = (data && data.gunsmith_loadout) || {};
+    const named = (gs.weapon_stats && gun && (gs.weapon_stats[gun.name] || gs.weapon_stats[String(gun.name || '').replace(/\s+/g, ' ')])) || null;
+    const cls = (gs.class_base && gun && gs.class_base[gun.class]) || {};
+    const stats = {};
+    toArr(gs.stats).forEach(s => { stats[s.id] = Number((named && named[s.id] != null) ? named[s.id] : (cls[s.id] || 0)); });
+    return stats;
+}
+
+function gunsmithPartDelta(data, partName) {
+    const table = data && data.gunsmith_loadout && data.gunsmith_loadout.part_stats;
+    return (table && partName && table[partName]) || {};
+}
+
+function gunsmithEquippedStats(data, gun, parts) {
+    const stats = gunsmithBaseStats(data, gun);
+    const items = wildlandsCollectibleItems('accessory_cases');
+    Object.values(parts || {}).forEach(partId => {
+        const hit = items.find(p => p.id === partId);
+        const delta = gunsmithPartDelta(data, hit && hit.name);
+        Object.keys(delta).forEach(k => { stats[k] = (stats[k] || 0) + Number(delta[k] || 0); });
+    });
+    const max = Number(data && data.gunsmith_loadout && data.gunsmith_loadout.stat_max) || 30;
+    Object.keys(stats).forEach(k => { stats[k] = Math.max(0, Math.min(max + 6, Math.round(stats[k]))); });
+    return stats;
+}
+
+function gunsmithStatBarsHtml(data, stats, base) {
+    const gs = (data && data.gunsmith_loadout) || {};
+    const max = Number(gs.stat_max) || 30;
+    return toArr(gs.stats).map(s => {
+        const val = Number(stats[s.id] || 0);
+        const prev = base ? Number(base[s.id] || 0) : val;
+        const delta = val - prev;
+        const pct = Math.max(0, Math.min(100, Math.round(val / max * 100)));
+        const dHtml = !base || !delta ? '' : `<span class="${delta > 0 ? 'gs-delta-pos' : 'gs-delta-neg'}">${delta > 0 ? '+' : ''}${delta}</span>`;
+        return `<div class="gs-stat"><span>${escapeHtml(s.label)}</span><div class="gs-stat-bar"><span style="width:${pct}%"></span></div><span>${val}${dHtml ? ' ' + dHtml : ''}</span></div>`;
+    }).join('');
+}
+
+function gunsmithHint(part) {
+    const loc = String(part.location || '').replace(/📍.*$/, '').replace(/🔫[^·]*·\s*/, '').trim();
+    return [part.region, loc, part.code].filter(Boolean).join(' · ');
+}
+
+function gunsmithLoadoutHtml(data) {
+    const gs = data && data.gunsmith_loadout;
+    if (!gs || !data.collectibles || !data.collectibles.accessory_cases) return '';
+    return `
+    <section class="category-section" id="gunsmithLoadoutSection">
+        <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🛠️ ${escapeHtml(gs.title || 'My Weapons / Gunsmith Loadout')}</h2>${sectionHeaderToolsHtml()}</div>
+        <div class="section-content">
+            <p class="guide-tool-note">${escapeHtml(gs.note || '')}</p>
+            <div id="gunsmithFavoriteCard"></div>
+            <div class="my-loadout-tabs" id="gunsmithOwnedTabs">
+                <button type="button" data-gs-owned="0" class="is-on">All Weapons</button>
+                <button type="button" data-gs-owned="1">Owned / Found</button>
+            </div>
+            <div class="my-loadout-tabs" id="gunsmithClassTabs">
+                <button type="button" data-gs-class="" class="is-on">All classes</button>
+                ${GUNSMITH_CLASS_FILTERS.map(cls => `<button type="button" data-gs-class="${escapeHtml(cls)}">${escapeHtml(GUNSMITH_CLASS_SHORT[cls] || cls)}</button>`).join('')}
+            </div>
+            <div class="gs-toolbar">
+                <input type="search" id="gunsmithSearch" placeholder="Search weapons" autocomplete="off">
+            </div>
+            <div class="gs-layout">
+                <div class="gs-weapon-list" id="gunsmithWeaponList"></div>
+                <div class="gs-detail" id="gunsmithDetail"><p class="guide-tool-note">Choose a weapon to open Gunsmith.</p></div>
+            </div>
+        </div>
+    </section>`;
+}
+
+function gunsmithFavoriteCardHtml(data, save) {
+    const favs = (save.favorites || []).map(id => gunsmithWeaponById(data, id)).filter(Boolean);
+    if (!favs.length) return '';
+    const gs = data.gunsmith_loadout || {};
+    const labels = gs.slot_labels || {};
+    const order = toArr(gs.slot_order);
+    return `<div class="gs-fav-card" id="gunsmithFavoriteInner">
+        <h3>★ Favorite Weapon${favs.length > 1 ? 's' : ''}</h3>
+        ${favs.map(gun => {
+            const row = (save.weapons && save.weapons[gun.id]) || { parts: {} };
+            const parts = row.parts || {};
+            const stats = gunsmithEquippedStats(data, gun, parts);
+            const base = gunsmithBaseStats(data, gun);
+            const slotHtml = order.map(slot => {
+                const partId = parts[slot];
+                if (!partId) return `<div class="gun-upgrade-meta">${escapeHtml(labels[slot] || slot)}: Stock / none</div>`;
+                const item = wildlandsCollectibleItems('accessory_cases').find(p => p.id === partId);
+                const found = gunsmithPartCollected(data, partId);
+                return `<div class="${found ? 'gs-found' : 'gs-need'}">${escapeHtml(labels[slot] || slot)}: ${escapeHtml(item ? gunsmithPartName(item) : partId)}${found ? ' · Found' : ' · Still need this part'}</div>`;
+            }).join('');
+            return `<div class="gs-fav-weapon">
+                <div class="gs-detail-head"><b>${escapeHtml(gun.name)}</b><span class="gun-upgrade-meta">${escapeHtml(gun.class)}</span>
+                <button type="button" class="gs-star is-on" data-gs-fav="${escapeHtml(gun.id)}" aria-label="Unfavorite ${escapeHtml(gun.name)}">★</button></div>
+                ${slotHtml}
+                ${gunsmithStatBarsHtml(data, stats, base)}
+            </div>`;
+        }).join('')}
+    </div>`;
+}
+
+function gunsmithDetailHtml(data, gun, save) {
+    if (!gun) return '<p class="guide-tool-note">Choose a weapon to open Gunsmith.</p>';
+    const gs = data.gunsmith_loadout || {};
+    const labels = gs.slot_labels || {};
+    const order = toArr(gs.slot_order);
+    const row = (save.weapons && save.weapons[gun.id]) || { parts: {} };
+    const parts = row.parts || {};
+    const fav = (save.favorites || []).includes(gun.id);
+    const owned = gunsmithWeaponOwned(gun);
+    const stats = gunsmithEquippedStats(data, gun, parts);
+    const base = gunsmithBaseStats(data, gun);
+    const caseId = gun.case_id || '';
+    const slots = gun.customizable === false
+        ? `<p class="fixed-attach-note">${escapeHtml(gun.name)} uses fixed attachments, so Gunsmith parts do not change this variant.</p>`
+        : order.map(slot => {
+            const groups = gunsmithGroupedParts(data, gun, slot);
+            if (!groups.length) {
+                return `<div class="gs-slot"><div class="gun-slot">${escapeHtml(labels[slot] || slot)}</div><p class="guide-tool-note">${slot === 'Trigger' ? 'Wildlands Trigger parts are not tracked as Accessory Cases.' : 'No Accessory Cases for this slot on this weapon class.'}</p></div>`;
+            }
+            const equipped = parts[slot] || '';
+            const noneOn = !equipped;
+            return `<div class="gs-slot"><div class="gun-slot">${escapeHtml(labels[slot] || slot)}</div>
+                <button type="button" class="gs-part${noneOn ? ' is-on' : ''}" data-gs-equip="${escapeHtml(gun.id)}" data-gs-slot="${escapeHtml(slot)}" data-gs-part="">
+                    <span>None / stock</span>
+                </button>
+                ${groups.map(g => {
+                    const pick = g.cases.find(c => c.collected) || g.cases[0];
+                    const on = equipped && g.cases.some(c => c.id === equipped);
+                    const delta = gunsmithPartDelta(data, g.name);
+                    const deltaTxt = Object.keys(delta).filter(k => delta[k]).map(k => {
+                        const label = (toArr(gs.stats).find(s => s.id === k) || {}).label || k;
+                        return `${delta[k] > 0 ? '+' : ''}${delta[k]} ${label}`;
+                    }).join(' · ');
+                    const needHint = g.collected ? '' : g.cases.map(gunsmithHint).filter(Boolean).slice(0, 2).join(' | ');
+                    return `<div class="gs-part${on ? ' is-on' : ''}${g.collected ? ' is-got' : ''}">
+                        <button type="button" class="gs-part" style="border:0;background:transparent;padding:0;flex:1;min-height:44px" data-gs-equip="${escapeHtml(gun.id)}" data-gs-slot="${escapeHtml(slot)}" data-gs-part="${escapeHtml(pick.id)}">
+                            <span class="gun-upgrade-check">${g.collected ? '✓' : '☐'}</span>
+                            <span><b>${escapeHtml(gunsmithPartName({ name: g.name }))}</b>
+                            <div class="${g.collected ? 'gs-found' : 'gs-need'}">${g.collected ? 'Found' : 'Still need'} · ${g.cases.length} case${g.cases.length === 1 ? '' : 's'}</div>
+                            ${deltaTxt ? `<div class="gun-upgrade-meta">${escapeHtml(deltaTxt)}</div>` : ''}
+                            ${needHint ? `<div class="gs-need">${escapeHtml(needHint)}</div>` : ''}</span>
+                        </button>
+                        <span class="gs-part-actions">${g.cases.slice(0, 3).map(c => `<button type="button" data-gs-jump="${escapeHtml(c.id)}">${escapeHtml(c.code || c.region || 'Case')}</button>`).join('')}</span>
+                    </div>`;
+                }).join('')}
+            </div>`;
+        }).join('');
+    return `<div class="gs-detail-head">
+            <h3>${owned ? '✓ ' : ''}${escapeHtml(gun.name)}</h3>
+            <span class="gun-upgrade-meta">${escapeHtml(gun.class)}${owned ? ' · Owned / Found' : ' · Not marked found yet'}</span>
+            <button type="button" class="gs-star${fav ? ' is-on' : ''}" data-gs-fav="${escapeHtml(gun.id)}" aria-label="${fav ? 'Unfavorite' : 'Favorite'} ${escapeHtml(gun.name)}">${fav ? '★' : '☆'}</button>
+        </div>
+        ${caseId ? `<button type="button" class="uni-search-btn" onclick="jumpToCollectibleCard('weapons_by_province','${escapeHtml(caseId)}')">Jump to Weapon Case</button>` : ''}
+        <div class="gun-slot">Loadout stats</div>
+        ${gunsmithStatBarsHtml(data, stats, base)}
+        ${slots}`;
+}
+
+function filteredGunsmithWeapons(data) {
+    const q = gunsmithSearch.trim().toLowerCase();
+    return listGunsmithWeapons(data).filter(g => {
+        if (gunsmithOwnedOnly && !gunsmithWeaponOwned(g)) return false;
+        if (gunsmithClassFilter && g.class !== gunsmithClassFilter) return false;
+        if (q && !`${g.name} ${g.class} ${g.unlock || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+    });
+}
+
+function renderGunsmithLoadout() {
+    const section = document.getElementById('gunsmithLoadoutSection');
+    if (!section) return;
+    const data = appState.gameData || {};
+    const save = readGunsmith();
+    if (!gunsmithSelectedId) gunsmithSelectedId = save.selected || (save.favorites && save.favorites[0]) || '';
+    const favHost = document.getElementById('gunsmithFavoriteCard');
+    if (favHost) favHost.innerHTML = gunsmithFavoriteCardHtml(data, save);
+    document.querySelectorAll('#gunsmithOwnedTabs [data-gs-owned]').forEach(btn => {
+        btn.classList.toggle('is-on', (btn.getAttribute('data-gs-owned') === '1') === gunsmithOwnedOnly);
+    });
+    document.querySelectorAll('#gunsmithClassTabs [data-gs-class]').forEach(btn => {
+        btn.classList.toggle('is-on', (btn.getAttribute('data-gs-class') || '') === gunsmithClassFilter);
+    });
+    const list = document.getElementById('gunsmithWeaponList');
+    const guns = filteredGunsmithWeapons(data);
+    if (list) {
+        list.innerHTML = guns.length ? guns.map(g => {
+            const owned = gunsmithWeaponOwned(g);
+            const fav = (save.favorites || []).includes(g.id);
+            return `<button type="button" class="gs-weapon-btn${g.id === gunsmithSelectedId ? ' is-on' : ''}${owned ? ' is-owned' : ''}" data-gs-pick="${escapeHtml(g.id)}">
+                <span>${fav ? '★ ' : ''}${escapeHtml(g.name)}</span>
+                <span class="gun-upgrade-meta">${escapeHtml(GUNSMITH_CLASS_SHORT[g.class] || g.class)}</span>
+                <span class="gs-owned">${owned ? 'Owned' : ''}</span>
+            </button>`;
+        }).join('') : '<p class="guide-tool-note" style="padding:10px">No weapons match that filter.</p>';
+    }
+    const detail = document.getElementById('gunsmithDetail');
+    if (detail) detail.innerHTML = gunsmithDetailHtml(data, gunsmithWeaponById(data, gunsmithSelectedId), save);
+}
+
+function rememberGunsmithWeapon(save, gun) {
+    if (!gun) return save;
+    save.weapons[gun.id] = save.weapons[gun.id] || { name: gun.name, class: gun.class, parts: {} };
+    save.weapons[gun.id].name = gun.name;
+    save.weapons[gun.id].class = gun.class;
+    save.weapons[gun.id].parts = save.weapons[gun.id].parts || {};
+    return save;
+}
+
+function setupGunsmithLoadout() {
+    const section = document.getElementById('gunsmithLoadoutSection');
+    if (!section) return;
+    const save = readGunsmith();
+    gunsmithSelectedId = save.selected || gunsmithSelectedId || '';
+    const search = document.getElementById('gunsmithSearch');
+    if (search) search.oninput = () => { gunsmithSearch = search.value || ''; renderGunsmithLoadout(); };
+    section.onclick = (e) => {
+        const ownedBtn = e.target.closest('[data-gs-owned]');
+        if (ownedBtn) { gunsmithOwnedOnly = ownedBtn.getAttribute('data-gs-owned') === '1'; renderGunsmithLoadout(); return; }
+        const classBtn = e.target.closest('[data-gs-class]');
+        if (classBtn) { gunsmithClassFilter = classBtn.getAttribute('data-gs-class') || ''; renderGunsmithLoadout(); return; }
+        const pick = e.target.closest('[data-gs-pick]');
+        if (pick) {
+            gunsmithSelectedId = pick.getAttribute('data-gs-pick') || '';
+            const next = readGunsmith();
+            next.selected = gunsmithSelectedId;
+            if (window.appState) appState.wildlandsGunsmith = next;
+            try { localStorage.setItem(gunsmithStorageKey(), JSON.stringify(next)); } catch (err) {}
+            renderGunsmithLoadout();
+            return;
+        }
+        const favBtn = e.target.closest('[data-gs-fav]');
+        if (favBtn) {
+            const id = favBtn.getAttribute('data-gs-fav');
+            const gun = gunsmithWeaponById(appState.gameData, id);
+            const next = readGunsmith();
+            rememberGunsmithWeapon(next, gun);
+            if (next.favorites.includes(id)) next.favorites = next.favorites.filter(x => x !== id);
+            else next.favorites = next.favorites.concat([id]).slice(0, 8);
+            if (!next.favorites.includes(id) && next.weapons[id] && !Object.keys(next.weapons[id].parts || {}).length) delete next.weapons[id];
+            persistGunsmith(next);
+            renderGunsmithLoadout();
+            return;
+        }
+        const jump = e.target.closest('[data-gs-jump]');
+        if (jump) { jumpToCollectibleCard('accessory_cases', jump.getAttribute('data-gs-jump')); return; }
+        const equip = e.target.closest('[data-gs-equip]');
+        if (equip) {
+            const id = equip.getAttribute('data-gs-equip');
+            const slot = equip.getAttribute('data-gs-slot');
+            const partId = equip.getAttribute('data-gs-part') || '';
+            const gun = gunsmithWeaponById(appState.gameData, id);
+            const next = readGunsmith();
+            rememberGunsmithWeapon(next, gun);
+            if (partId) next.weapons[id].parts[slot] = partId;
+            else delete next.weapons[id].parts[slot];
+            if (!next.favorites.includes(id) && !Object.keys(next.weapons[id].parts).length) delete next.weapons[id];
+            persistGunsmith(next);
+            renderGunsmithLoadout();
+        }
+    };
+    renderGunsmithLoadout();
+}
+
+function refreshGunsmithLoadout() {
+    if (!document.getElementById('gunsmithLoadoutSection')) return;
+    renderGunsmithLoadout();
+}
+
 function addWeaponUpgradeButtons() {
     document.querySelectorAll('#section-container .game-item-card[data-group="weapons_by_province"]').forEach(card => {
         if (card.querySelector('.gun-upgrade-btn')) return;
@@ -6247,6 +6753,14 @@ function mergeGuestProgressIntoState(st, cloudWasEmpty) {
             });
         });
         if (applyLegacyCollectibleProgress(st, guest)) changed = true;
+        try {
+            const guestGs = normalizeGunsmithSave(JSON.parse(localStorage.getItem(gunsmithStorageKey()) || '{}'));
+            if (!gunsmithSaveIsEmpty(guestGs) && gunsmithSaveIsEmpty(st.wildlandsGunsmith)) {
+                st.wildlandsGunsmith = guestGs;
+                persistGunsmith(guestGs);
+                changed = true;
+            }
+        } catch (e) {}
         Object.entries(guest.missions || {}).forEach(([id, m]) => {
             if (m && m.completed && st.missions[id] && !st.missions[id].completed) { st.missions[id].completed = true; changed = true; }
         });

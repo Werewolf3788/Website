@@ -274,7 +274,7 @@ async function publishPublic() {
     });
     if (Object.keys(pc).length) out.plat = JSON.parse(JSON.stringify(pc));
     if (isPub('tracking')) {
-      if (Array.isArray(S.tracking)) out.tracking = S.tracking.slice(0, 40).map(t => ({ title:t.title, platform:t.platform || '', status:t.status || '', progress:t.progress, note:t.note || '', updated:t.updated || 0, wl:t.wl || null }));
+      if (Array.isArray(S.tracking)) out.tracking = S.tracking.slice(0, 40).map(t => ({ title:t.title, platform:t.platform || '', status:t.status || '', progress:t.progress, note:t.note || '', updated:t.updated || 0, wl:t.wl || null, gs:t.gs || null }));
       if (S.mobileProg && Object.keys(S.mobileProg).length) out.mobile_progress = S.mobileProg;
     }
     const cur = (await ref.once('value').catch(() => null));
@@ -560,9 +560,13 @@ const WL_SKILL_GROUPS = [['weapon_skills', 'Weapon'], ['drone_skills', 'Drone'],
 let wlDefs = null, wlDefsLoading = null;
 function loadWlDefs() {
   if (wlDefs || wlDefsLoading) return wlDefsLoading;
-  wlDefsLoading = fetch('public/games/wildlands.json', { cache: 'force-cache' }).then(r => r.json()).then(j => {
+  wlDefsLoading = fetch('public/games/wildlands.json?v=20261229b', { cache: 'no-cache' }).then(r => r.json()).then(j => {
     const c = j.collectibles || {}, out = {};
     WL_SKILL_GROUPS.concat([['rebel_support_skills', 'Rebel']]).forEach(([g]) => { out[g] = (c[g] && c[g].items || []).map(it => ({ id: it.id, name: it.name, levels: Number(it.levels) || 1, bonus: !!it.bonus })); });
+    const parts = {};
+    ((c.accessory_cases && c.accessory_cases.items) || []).forEach(it => { if (it && it.id) parts[it.id] = { name: it.name || it.id, category: it.category || '', region: it.region || '' }; });
+    out._gunsmith = j.gunsmith_loadout || {};
+    out._parts = parts;
     wlDefs = out; if (!$('#profile-root').hidden) render();
   }).catch(e => { console.warn('[wildlands skills]', e); wlDefs = {}; });
   return wlDefsLoading;
@@ -590,6 +594,54 @@ function wlSkillsCard(saved) {
       <div><div style="display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.4rem"><div style="font-weight:800"><i class="fas fa-users"></i> Rebel Support</div><div class="mono" style="font-weight:800;color:#67e8f9">${rDone}/${rTot} ranks</div></div>${rebel}</div>
     </div></div>`;
 }
+function gsHas(gs) { return !!(gs && Array.isArray(gs.favorites) && gs.favorites.length); }
+function gsPartLabel(id) {
+  const p = wlDefs && wlDefs._parts && wlDefs._parts[id];
+  const raw = (p && p.name) || id || '';
+  return String(raw).replace(/^(Scope|Barrel|Stock|Trigger|Magazine|Underbarrel|Rail|Muzzle):\s*/i, '');
+}
+function gsStatsFor(row) {
+  const gs = (wlDefs && wlDefs._gunsmith) || {};
+  const stats = {};
+  const named = (gs.weapon_stats && row && gs.weapon_stats[row.name]) || null;
+  const cls = (gs.class_base && row && gs.class_base[row.class]) || {};
+  (gs.stats || []).forEach(s => { stats[s.id] = Number((named && named[s.id] != null) ? named[s.id] : (cls[s.id] || 0)); });
+  Object.values((row && row.parts) || {}).forEach(partId => {
+    const part = wlDefs && wlDefs._parts && wlDefs._parts[partId];
+    const delta = (gs.part_stats && part && gs.part_stats[part.name]) || {};
+    Object.keys(delta).forEach(k => { stats[k] = (stats[k] || 0) + Number(delta[k] || 0); });
+  });
+  return stats;
+}
+function gsCard(saved) {
+  if (!gsHas(saved)) return '';
+  if (!wlDefs) { loadWlDefs(); return ''; }
+  const gs = wlDefs._gunsmith || {};
+  const labels = gs.slot_labels || {};
+  const order = gs.slot_order || ['Scope', 'Barrel', 'Stock', 'Trigger', 'Magazine', 'Underbarrel', 'Rail', 'Muzzle'];
+  const max = Number(gs.stat_max) || 30;
+  const weapons = saved.weapons || {};
+  const blocks = saved.favorites.map(id => {
+    const row = weapons[id] || {};
+    const name = row.name || id;
+    const stats = gsStatsFor(row);
+    const slots = order.map(slot => {
+      const partId = row.parts && row.parts[slot];
+      return `<div style="display:flex;justify-content:space-between;gap:.6rem;font-size:.8rem;padding:.1rem 0"><span class="mute">${esc(labels[slot] || slot)}</span><b>${partId ? esc(gsPartLabel(partId)) : '<span class="mute">Stock</span>'}</b></div>`;
+    }).join('');
+    const bars = (gs.stats || []).map(s => {
+      const val = Math.max(0, Math.round(stats[s.id] || 0));
+      const pct = Math.max(0, Math.min(100, Math.round(val / max * 100)));
+      return `<div style="display:grid;grid-template-columns:110px 1fr 28px;gap:.4rem;align-items:center;font-size:.72rem;margin:.12rem 0"><span class="mute">${esc(s.label)}</span><div style="height:8px;border-radius:99px;background:rgba(127,127,127,.25);overflow:hidden"><span style="display:block;height:100%;width:${pct}%;background:linear-gradient(90deg,#f59e0b,#22c55e)"></span></div><b>${val}</b></div>`;
+    }).join('');
+    return `<div style="border:1px solid rgba(255,255,255,.08);border-radius:.7rem;padding:.65rem;margin:.45rem 0 0">
+      <div style="font-weight:800;margin-bottom:.25rem">★ ${esc(name)}${row.class ? ` <span class="mute" style="font-weight:600;font-size:.75rem">${esc(row.class)}</span>` : ''}</div>
+      ${slots}${bars}</div>`;
+  }).join('');
+  return `<div style="margin:.2rem 0 .9rem;padding:.8rem;border-radius:.8rem;background:rgba(127,127,127,.1)">
+    <div style="font-weight:800;margin-bottom:.2rem"><i class="fas fa-crosshairs"></i> Favorite Wildlands weapon${saved.favorites.length > 1 ? 's' : ''}</div>
+    ${blocks}</div>`;
+}
 async function readTracking(fs, ids) {
   const out = [], seen = new Set();
   for (const id of ids) for (const p of Object.keys(TRACK_PLATS)) {
@@ -612,7 +664,7 @@ async function readTracking(fs, ids) {
         poster: (platGame && platGame.poster) || '',
         note: totT != null && earned != null ? `${earned}/${totT} trophies` : (trophyPct != null ? `${Math.round(trophyPct)}% trophies` : (c.note || '')),
         updated: d.updatedAt || 0, lastPlayed: (platGame && platGame.lastPlayed) || 0,
-        wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet),
+        wl: /wildlands/i.test(doc.id) && wlHas(d.wallet) ? d.wallet : null, sk: /wildlands/i.test(doc.id) ? (d.collectibles || null) : null, gs: /wildlands/i.test(doc.id) && gsHas(d.wildlandsGunsmith) ? d.wildlandsGunsmith : null, empty: /wildlands/i.test(doc.id) && !wlHas(d.wallet),
         cotw: isCotw ? (Array.isArray(d.harvestLog) ? d.harvestLog : Object.values(d.harvestLog || {})) : null });
     });
   }
@@ -1149,7 +1201,7 @@ function trackingRows(items) {
     <div style="min-width:0;flex:1"><div style="font-weight:800" class="nowrap-trunc">${esc(t.title)}</div>
       <div class="mute" style="font-size:.75rem">${[t.platform, t.status].filter(Boolean).map(esc).join(' &bull; ')}${t.note ? ' &mdash; ' + esc(t.note) : ''}</div>
       ${t.progress != null ? pctBar(t.progress) : ''}</div>
-    ${t.progress != null ? `<div class="mono" style="font-weight:800;color:${t.progress >= 100 ? '#67e8f9' : pctColor(t.progress)}">${t.progress}%</div>` : ''}</div>${t.wl ? wlCard(t.wl) : (t.empty && S.isOwner ? wlCard({}) + `<div class="mute" style="font-size:.75rem;margin:-.5rem 0 .8rem">Fill in My Wildlands profile in the Game Companion and this card updates.</div>` : '')}${t.sk ? wlSkillsCard(t.sk) : ''}${t.cotw ? cotwCard(t) : ''}`).join('');
+    ${t.progress != null ? `<div class="mono" style="font-weight:800;color:${t.progress >= 100 ? '#67e8f9' : pctColor(t.progress)}">${t.progress}%</div>` : ''}</div>${t.wl ? wlCard(t.wl) : (t.empty && S.isOwner ? wlCard({}) + `<div class="mute" style="font-size:.75rem;margin:-.5rem 0 .8rem">Fill in My Wildlands profile in the Game Companion and this card updates.</div>` : '')}${t.gs ? gsCard(t.gs) : ''}${t.sk ? wlSkillsCard(t.sk) : ''}${t.cotw ? cotwCard(t) : ''}`).join('');
 }
 function trackingHtml() {
   if (!S.tracking || S.tracking.error) return `<div class="card mute" style="padding:1.5rem;text-align:center">Game tracking isn't available right now.</div>`;
