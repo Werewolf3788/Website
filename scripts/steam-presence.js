@@ -8,6 +8,7 @@
 "use strict";
 
 const friendGames = require("./friend-games.js");
+const steamFriends = require("./steam-friends.js");
 const KEVIN_RTDB_URL = "https://entertainment-71888-default-rtdb.firebaseio.com";
 const API = "https://api.steampowered.com";
 let SITE_KEY = (process.env.STEAM_API_KEY || "").trim().toUpperCase();
@@ -43,6 +44,11 @@ async function dbGet(path) {
 async function dbUpdate(path, value) {
     if (adminDb) return adminDb.ref(path).update(value);
     const r = await fetch(`${KEVIN_RTDB_URL}/${path}.json${authQ()}`, { method: "PATCH", body: JSON.stringify(value) });
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
+}
+async function dbSet(path, value) {
+    if (adminDb) return adminDb.ref(path).set(value);
+    const r = await fetch(`${KEVIN_RTDB_URL}/${path}.json${authQ()}`, { method: "PUT", body: JSON.stringify(value) });
     if (!r.ok) throw new Error(`${path}: HTTP ${r.status}`);
 }
 
@@ -127,6 +133,15 @@ async function main() {
         console.log(`[presence] ${p.personaname || id}: ${p.gameextrainfo || STATES[p.personastate] || "offline"}`);
     }
     console.log(`[presence] updated ${n} Steam profile(s)`);
+    await steamFriends.syncFriends({
+        key: SITE_KEY,
+        dbGet, dbSet, dbUpdate,
+        ownerIds: ids,
+        fullUserIds: new Set(ids),
+        refreshRecent: true,
+        recentMax: steamFriends.RECENT_MAX_PER_RUN,
+        log: (m) => console.log(m.replace("[steam-friends]", "[presence]"))
+    }).catch((e) => console.warn("[presence] friends", e.message));
 }
 
 main().then(() => process.exit(0)).catch((e) => { console.error("[presence]", e.stack || e.message); process.exit(1); });
