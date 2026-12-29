@@ -875,6 +875,9 @@
             cotw: { t: 'theHunter: Call of the Wild', app: 518790 },
             woth2: { t: 'Way of the Hunter 2', app: 2543830 },
             farcry5: { t: 'Far Cry 5', app: 552520 },
+            farcry6: { t: 'Far Cry 6', app: 2369390 },
+            farcrynewdawn: { t: 'Far Cry New Dawn', app: 939960 },
+            powerwash2: { t: 'PowerWash Simulator 2', img: 'https://image.api.playstation.com/vulcan/ap/rnd/202505/0213/5a59aa423c390345f779729e904373b64cd0d67e5270d006.png' },
             fs25: { t: 'Farming Simulator 25', app: 2300320 },
             ghostoftsushima: { t: 'Ghost of Tsushima', app: 2215430 },
             sniperelite4: { t: 'Sniper Elite 4', app: 312660 },
@@ -894,7 +897,7 @@
         function trackerSlide(key, title, extra) {
             var k = TRACKERS[key] || {};
             var art = (extra && extra.art) || {};
-            var imgs = [art.poster].concat(steamArt(k.app), [extra && extra.image_url, art.wallpaper]).map(secure).filter(Boolean);
+            var imgs = [art.poster].concat(steamArt(k.app), [k.img, extra && extra.image_url, art.wallpaper]).map(secure).filter(Boolean);
             return { kind: 'tracker', t: k.t || title || key, e: '🎮', u: 'games/all.html?game=' + encodeURIComponent(key), g: ['#0f172a', '#1d4ed8'], s: 'Game tracker', imgs: imgs };
         }
         var trackers = Object.keys(TRACKERS).map(function (k) { return trackerSlide(k); });
