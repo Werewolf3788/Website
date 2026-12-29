@@ -48,8 +48,8 @@ for (const layer of layers) {
     assert.ok(icons[layer.group], `layer ${layer.group} has a mapped icon`);
 }
 
-assert.ok(allHtml.includes('Universal.js?v=20261229a'), 'cache-bust Universal.js after Wildlands Gunsmith loadout');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v20'"), 'bump service worker cache after profile overhaul rebase');
+assert.ok(allHtml.includes('Universal.js?v=20261229b'), 'cache-bust Universal.js after Wildlands Gunsmith loadout');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v21'"), 'bump service worker cache after profile overhaul rebase');
 assert.ok(uni.includes('.wm-count { margin-left: auto; flex: 0 0 auto;'), 'map counter is a padded high-contrast pill');
 assert.ok(uni.includes('color: #f8fafc;'), 'map counter text is near-white');
 assert.ok(uni.includes('.wm-meter { flex: 1 1 120px;'), 'wallet progress bars no longer share the map toolbar class');

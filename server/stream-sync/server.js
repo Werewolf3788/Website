@@ -108,6 +108,17 @@ const ext = createExtension({ fs: () => store.fs(), store, twitch, extapi: requi
 ext.mount(app);
 app.get("/", (req, res) => res.type("text").send("ww-stream-sync running. Last pass: " + (last.at || "not yet")));
 app.get("/health", (req, res) => { res.set("Access-Control-Allow-Origin", "*"); res.json({ ok: true }); });
+
+/* Public site-bot status for the setup page. Login name only — never a token. */
+app.get("/site-bot", async (req, res) => {
+    res.set("Access-Control-Allow-Origin", "*");
+    try {
+        const info = await twitch.siteBotPublic();
+        res.json({ available: !!info.available, login: info.login || "modem3788" });
+    } catch (e) {
+        res.json({ available: false, login: "modem3788" });
+    }
+});
 app.get("/wake", (req, res) => { res.type("text").send("awake"); if (!running) tick(); });
 
 /* The last pass, for one user only. The results are keyed by the email-derived user key

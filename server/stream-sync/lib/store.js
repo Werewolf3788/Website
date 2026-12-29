@@ -33,6 +33,9 @@ async function enabledUsers() {
 }
 
 async function secrets(key) { return (await get("user_secrets/" + key)) || {}; }
+
+/** Site users (profiles + stream_sync). Never reads user_secrets. */
+async function listUsers() { return (await get("users")) || {}; }
 async function saveSecret(key, field, value) { await update("user_secrets/" + key, { [field]: value }); }
 async function saveState(key, obj) { await update("users/" + key + "/stream_sync_state", obj); }
 async function state(key) { return (await get("users/" + key + "/stream_sync_state")) || {}; }
@@ -101,4 +104,4 @@ async function psnCard(onlineId, opts) {
     return null;
 }
 
-module.exports = { psnCard, fs, db, get, update, set, enabledUsers, secrets, saveSecret, saveState, state, saveSettings, userFromIdToken, userByKickId, userByLogin, psnAccountId };
+module.exports = { psnCard, fs, db, get, update, set, enabledUsers, secrets, saveSecret, saveState, state, saveSettings, userFromIdToken, userByKickId, userByLogin, psnAccountId, listUsers };

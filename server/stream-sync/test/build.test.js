@@ -78,3 +78,50 @@ test("title formats", () => {
     assert.strictEqual(B.buildTitle({ ...a, format: "game" }), "Ghost Recon Wildlands w/ @ray");
     assert.strictEqual(B.buildTitle({ ...a, status: "", format: "game_status" }), "Ghost Recon Wildlands w/ @ray");
 });
+
+test("YouTube live title is game name + Twitch title, without repeating the game", () => {
+    assert.strictEqual(B.youtubeLiveTitle({ game: "Ghost Recon Wildlands", twitchTitle: "Chapter 2" }), "Ghost Recon Wildlands - Chapter 2");
+    assert.strictEqual(B.youtubeLiveTitle({ game: "Elden Ring", twitchTitle: "PC grind night | Elden Ring" }), "PC grind night | Elden Ring");
+    assert.strictEqual(B.youtubeLiveTitle({ game: "Wildlands", twitchTitle: "" }), "Wildlands");
+    const long = B.youtubeLiveTitle({ game: "Tom Clancy's Ghost Recon Wildlands", twitchTitle: "x".repeat(90) });
+    assert.ok(long.length <= 100);
+    assert.ok(!/[<>]/.test(B.youtubeLiveTitle({ game: "A<B>", twitchTitle: "C>D" })));
+});
+
+test("YouTube handles, tags, and Playing with line", () => {
+    assert.strictEqual(B.youtubeHandle("Monopoly_God"), "@Monopoly_God");
+    assert.strictEqual(B.youtubeHandle("@Monopoly_God"), "@Monopoly_God");
+    assert.strictEqual(B.youtubeHandle("https://www.youtube.com/@Monopoly_God"), "@Monopoly_God");
+    assert.strictEqual(B.youtubeHandle(""), "");
+    const tags = B.youtubeLiveTags({
+        game: "Ghost Recon Wildlands",
+        baseTags: ["English", "friends"],
+        gameTags: ["Wildlands"],
+        players: [{ name: "Ray", login: "raymystyro", handle: "@Monopoly_God" }, { name: "Werewolf", login: "werewolf3788", handle: "Werewolf3788" }]
+    });
+    assert.ok(tags.includes("Ghost Recon Wildlands"));
+    assert.ok(tags.includes("English"));
+    assert.ok(tags.includes("@Monopoly_God"));
+    assert.ok(tags.includes("Ray"));
+    const packed = B.youtubeTags(["a".repeat(80), "b".repeat(80), "c".repeat(80), "d".repeat(80), "e".repeat(80), "f".repeat(80), "g".repeat(80)]);
+    const cost = packed.reduce((n, t, i) => n + B.youtubeTagCost(t, i === 0), 0);
+    assert.ok(cost <= 500);
+    const desc = B.withPlayingWith("Come hang out.\nPlaying with: @OldHandle\n", ["@Monopoly_God", "Werewolf3788"]);
+    assert.strictEqual(desc, "Come hang out.\n\nPlaying with: @Monopoly_God, @Werewolf3788");
+    assert.strictEqual(B.withPlayingWith(desc, ["@Monopoly_God", "@Werewolf3788"]), desc);
+    assert.strictEqual(B.withPlayingWith(desc, []), "Come hang out.");
+});
+
+test("live players pick up YouTube handles from site profiles", () => {
+    const users = {
+        ray: { username: "Ray", twitch_username: "raymystyro", youtube_handle: "@Monopoly_God", stream_sync: { twitch_login: "raymystyro" } }
+    };
+    const players = B.livePlayers({
+        cfg: { twitch_login: "werewolf3788", squad: { OneLIVIDMAN: "raymystyro" }, chat: { youtube_handle: "@Werewolf3788" } },
+        user: { username: "Werewolf" },
+        playingWith: ["raymystyro"],
+        users
+    });
+    assert.deepStrictEqual(B.playingWithHandles(players), ["@Werewolf3788", "@Monopoly_God"]);
+    assert.strictEqual(players[1].name, "Ray");
+});
