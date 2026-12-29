@@ -1093,6 +1093,50 @@ function applyUserProfileStyling(uData) {
     }
 }
 
+let ownProfileLive = { ref: null, cb: null };
+function stopOwnProfileLive() {
+    if (ownProfileLive.ref && ownProfileLive.cb) {
+        try { ownProfileLive.ref.off('value', ownProfileLive.cb); } catch (e) {}
+    }
+    ownProfileLive = { ref: null, cb: null };
+}
+function watchOwnProfileLive(emailKey, user) {
+    stopOwnProfileLive();
+    if (!rtdb || !emailKey) return;
+    ownProfileLive.ref = rtdb.ref(`/users/${emailKey}`);
+    ownProfileLive.cb = (snap) => {
+        const uData = snap.val() || {};
+        applyUserProfileStyling(uData);
+        if (uData.username && String(uData.username).trim()) {
+            appState.activeUser = String(uData.username).trim();
+            const n2 = document.getElementById('userDisplayName');
+            if (n2) n2.innerText = appState.activeUser;
+        }
+        const av = uData.avatar_url || (user && user.photoURL) || '';
+        try {
+            const prev = localStorage.getItem('ww_user_avatar') || '';
+            if (av !== prev) {
+                if (av) localStorage.setItem('ww_user_avatar', av); else localStorage.removeItem('ww_user_avatar');
+                window.dispatchEvent(new Event('ww-avatar'));
+            }
+        } catch (e) {}
+    };
+    ownProfileLive.ref.on('value', ownProfileLive.cb, err => console.warn('[Live profile]', err && err.message));
+    if (!watchOwnProfileLive._friends) {
+        watchOwnProfileLive._friends = true;
+        window.addEventListener('ww-friend-profile', () => {
+            if (!Array.isArray(appState.friendsProgress)) return;
+            appState.friendsProgress.forEach(f => {
+                const live = window.WW && WW.liveProfiles && f.userKey && WW.liveProfiles[f.userKey];
+                if (!live) return;
+                if (live.avatar) f.avatar = live.avatar;
+                if (live.username || live.name) f.name = live.username || live.name;
+            });
+            if (typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
+        });
+    }
+}
+
 // Section 6: UI State Toggles & Renderers
 // ---------------------------------------------------------------------------
 // Trophy -> collectibles: a group can list trophies that mean "you have all of
@@ -5629,6 +5673,7 @@ async function initUniversalEngine() {
 
                     applyUserProfileStyling(uData);
                     { const av = uData.avatar_url || user.photoURL || ''; try{if(av){localStorage.setItem('ww_user_avatar',av)}else{localStorage.removeItem('ww_user_avatar')}window.dispatchEvent(new Event('ww-avatar'))}catch(e){} }
+                    watchOwnProfileLive(emailKey, user);
 
                     if (uData.primary_platform) {
                         await appState.switchPlatform(uData.primary_platform, false);
@@ -5655,6 +5700,7 @@ async function initUniversalEngine() {
                 appState.steamId = null;
                 stopLiveGameFollow();
                 stopSteamFollow();
+                stopOwnProfileLive();
 
                 const nameEl = document.getElementById('resistance-name');
                 if (nameEl) nameEl.innerText = `GUEST [${appState.platform.toUpperCase()}]`;

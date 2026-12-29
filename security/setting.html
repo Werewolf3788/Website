@@ -63,10 +63,10 @@ button.danger{background:rgba(231,76,60,.12);border-color:var(--danger);color:va
 #msg{position:sticky;top:8px;z-index:5;padding:10px 14px;border-radius:6px;margin-bottom:12px;background:var(--bg-surface);border:1px solid var(--border-color)}
 #google_translate_element,.goog-te-banner-frame,.skiptranslate,.goog-logo-link{display:none!important}
 </style>
-    <link rel="stylesheet" href="../assets/ww-shell.css?v=20261228a">
+    <link rel="stylesheet" href="../assets/ww-shell.css?v=20261229d">
     <script src="../assets/menu-sheet.js"></script>
     <style id="ww-reserve">html:not(.ww-bar-ready) body::before{content:"";display:block;height:60px}</style>
-    <script defer src="../assets/ww-shell.js?v=20261228a"></script>
+    <script defer src="../assets/ww-shell.js?v=20261229d"></script>
 </head>
 <body>
 <div class="container">
@@ -525,6 +525,27 @@ async function load(){
   refreshMethods();
   loading=false;dirty=false;
   setState(D.updated_at?'Last saved: '+new Date(D.updated_at).toLocaleString():'Not saved yet');
+  watchOwnProfile();
+}
+let ownProfileWatch=null;
+function watchOwnProfile(){
+  if(ownProfileWatch||!K)return;
+  ownProfileWatch=db.ref('users/'+K);
+  ownProfileWatch.on('value',async snap=>{
+    if(loading||dirty)return;
+    const next=snap.val()||{};
+    const avChanged=(next.avatar_url||'')!==(D.avatar_url||''), nameChanged=(next.username||'')!==(D.username||'');
+    D=next;
+    if(avChanged||nameChanged){
+      $('who').textContent=D.username||U.displayName||U.email||U.phoneNumber;
+      $('username').value=D.username||U.displayName||'';
+      $('avatar_source').value=D.avatar_source||'google';
+      $('avatar_custom').value=D.avatar_source==='custom'?D.avatar_url||'':'';
+      await resolveAvatar();
+      const av=D.avatar_url||U.photoURL||'';
+      try{if(av)localStorage.setItem('ww_user_avatar',av);else localStorage.removeItem('ww_user_avatar');window.dispatchEvent(new Event('ww-avatar'))}catch(e){}
+    }
+  });
 }
 function keepCloseTicks(){document.querySelectorAll('#closeFriends .cf').forEach(cb=>{if(D.friends&&D.friends[cb.dataset.code])D.friends[cb.dataset.code].close_friend=cb.checked})}
 function renderCloseFriends(){
@@ -674,7 +695,8 @@ $('save').onclick=async()=>{
     if(back.primary_color!==pub.primary_color||back.secondary_color!==pub.secondary_color||(back.avatar_url||'')!==(pub.avatar_url||'')||back.username!==pub.username)
       throw new Error('Saved, but the values read back differ. Try again.');
     D=back;dirty=false;
-    {const av=D.avatar_url||'';try{if(av){localStorage.setItem('ww_user_avatar',av)}else{localStorage.removeItem('ww_user_avatar')}window.dispatchEvent(new Event('ww-avatar'))}catch(e){}}
+    {const av=D.avatar_url||'';try{if(av){localStorage.setItem('ww_user_avatar',av)}else{localStorage.removeItem('ww_user_avatar')}window.dispatchEvent(new Event('ww-avatar'));window.dispatchEvent(new CustomEvent('ww-profile',{detail:{profile:D,own:true}}))}catch(e){}}
+    try{if(D.friend_code){const pref=db.ref('accounts/public_profiles/'+D.friend_code);const pubSnap=(await pref.get()).val();if(pubSnap)await pref.update({avatar:D.avatar_url||'',username:D.username||pubSnap.username||''})}}catch(e){console.warn('[settings] public profile',e&&e.message)}
     let ok=true;
     const secretsUpdate={psn_npsso:npsso,steam_api_key:skey,xbox_api_key:xkey,bungie_api_key:bkey,updated_at:now};
     if(!$('discordBox').classList.contains('hidden'))secretsUpdate.discord_signin_key=dKey;

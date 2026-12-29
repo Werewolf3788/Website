@@ -9,7 +9,12 @@
  *      browser notifications whenever a friend messages you - on any page.
  *
  * Exposes  window.WW  =  { ready, me, db, auth, firebase, config, emailKey, esc,
- *                          loadFirestore(), openChat(key, name) }
+ *                          loadFirestore(), openChat(key, name), liveProfiles }
+ *
+ * Profile pictures and names are live: after sign-in this file keeps an RTDB
+ * on('value') listener on users/{me} and on each friend's avatar_url / username.
+ * Updates rewrite WW.me, localStorage ww_user_avatar, and fire ww-avatar /
+ * ww-profile / ww-friend-profile so every page can refresh without a reload.
  *
  * Uses the same Firebase project/app as ww-auth.js, so the sign-in is shared.
  * Friends come from the existing system: users/{key}/friends/{code} and friend_codes/{CODE}.
@@ -99,7 +104,9 @@
     }
     return '';
   };
+  WW.liveProfiles = {};
   WW.loadFriendAvatar = async function (key, code) {
+    if (key && WW.liveProfiles[key] && WW.liveProfiles[key].avatar) return WW.liveProfiles[key].avatar;
     var u = {}, pub = {};
     if (key) { try { u = (await WW.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {} }
     var av = WW.pickAvatar(u.avatar_url, u.photoURL, u.photo_url, u.avatar);
@@ -109,6 +116,150 @@
     }
     return av;
   };
+
+  /* ---------- live RTDB profile / avatar ---------- */
+  var liveOwn = { ref: null, cb: null };
+  var liveFriends = { listRef: null, listCb: null, watches: {} };
+  var ownUser = null;
+
+  function syncAvatarCache(av) {
+    try {
+      if (av) {
+        if (localStorage.getItem('ww_user_avatar') !== av) localStorage.setItem('ww_user_avatar', av);
+      } else localStorage.removeItem('ww_user_avatar');
+    } catch (e) {}
+    window.dispatchEvent(new Event('ww-avatar'));
+  }
+
+  function paintOwnAvatar(av) {
+    if (!av) return;
+    var header = document.getElementById('headerUserAvatar');
+    if (header && header.getAttribute('src') !== av) header.src = av;
+  }
+
+  function applyOwnProfile(u, user) {
+    if (!WW.me) return;
+    u = u || {};
+    var prevAv = WW.me.avatar || '', prevName = WW.me.name || '', prevUser = WW.me.username || '', prevCode = WW.me.friendCode || '';
+    WW.me.friendCode = String(u.friend_code || WW.me.friendCode || '').toUpperCase();
+    WW.me.username = u.username || '';
+    WW.me.avatar = WW.pickAvatar(u.avatar_url, u.photoURL, u.photo_url, u.avatar, user && user.photoURL, WW.me.photoURL) || '';
+    WW.me.name = WW.me.username || (user && user.displayName) || (WW.me.email ? WW.me.email.split('@')[0] : WW.me.name);
+    WW.me.primary_color = u.primary_color || '';
+    WW.me.secondary_color = u.secondary_color || '';
+    WW.me.profile = u;
+    WW.liveProfiles[WW.me.key] = { key: WW.me.key, code: WW.me.friendCode, username: WW.me.username, name: WW.me.name, avatar: WW.me.avatar };
+    var changed = prevAv !== (WW.me.avatar || '') || prevName !== (WW.me.name || '') || prevUser !== (WW.me.username || '') || prevCode !== (WW.me.friendCode || '');
+    if (prevAv !== (WW.me.avatar || '')) syncAvatarCache(WW.me.avatar || '');
+    paintOwnAvatar(WW.me.avatar);
+    if (changed) window.dispatchEvent(new CustomEvent('ww-profile', { detail: { me: WW.me, profile: u, own: true } }));
+  }
+
+  function stopOwnLive() {
+    if (liveOwn.ref && liveOwn.cb) { try { liveOwn.ref.off('value', liveOwn.cb); } catch (e) {} }
+    liveOwn.ref = liveOwn.cb = null;
+  }
+
+  function startOwnLive(user) {
+    stopOwnLive();
+    if (!WW.me || !WW.db) return;
+    ownUser = user || ownUser;
+    liveOwn.ref = WW.db.ref('users/' + WW.me.key);
+    liveOwn.cb = function (snap) { applyOwnProfile(snap.val() || {}, ownUser); };
+    liveOwn.ref.on('value', liveOwn.cb, function (e) { console.warn('[WW] live profile', e && e.message); });
+  }
+
+  function paintFriendDom(code, state) {
+    if (!code || !state) return;
+    var safe = String(code).replace(/\\/g, '').replace(/"/g, '');
+    document.querySelectorAll('[data-ww-friend-code="' + safe + '"]').forEach(function (el) {
+      if (state.avatar) el.setAttribute('data-ww-friend-avatar', state.avatar);
+      if (state.name || state.username) el.setAttribute('data-ww-friend-name', state.name || state.username);
+      var img = el.tagName === 'IMG' ? el : el.querySelector('img');
+      if (img && state.avatar && img.getAttribute('src') !== state.avatar) img.src = state.avatar;
+    });
+  }
+
+  function stopFriendWatch(key) {
+    var w = liveFriends.watches[key];
+    if (!w) return;
+    w.refs.forEach(function (r, i) { try { r.off('value', w.cbs[i]); } catch (e) {} });
+    delete liveFriends.watches[key];
+  }
+
+  function watchFriend(key, code) {
+    if (!key || !WW.db || liveFriends.watches[key]) return;
+    var state = WW.liveProfiles[key] || { key: key, code: String(code || '').toUpperCase(), username: '', name: '', avatar: '' };
+    state.code = String(code || state.code || '').toUpperCase();
+    WW.liveProfiles[key] = state;
+    var refs = [], cbs = [];
+    function bump() {
+      state.name = state.username || state.name || state.code;
+      paintFriendDom(state.code, state);
+      friends = null;
+      window.dispatchEvent(new CustomEvent('ww-friend-profile', { detail: state }));
+      if (UI && !UI.panel.hidden && !openOther && tab === 'site') renderList();
+    }
+    var avRef = WW.db.ref('users/' + key + '/avatar_url');
+    var avCb = function (s) {
+      var next = WW.pickAvatar(s.val());
+      if (next === state.avatar && state._avReady) return;
+      state.avatar = next || state.avatar;
+      state._avReady = true;
+      bump();
+    };
+    var nmRef = WW.db.ref('users/' + key + '/username');
+    var nmCb = function (s) {
+      var n = s.val();
+      var next = n ? String(n) : '';
+      if (next === state.username && state._nmReady) return;
+      if (next) state.username = next;
+      state._nmReady = true;
+      bump();
+    };
+    avRef.on('value', avCb, function () {});
+    nmRef.on('value', nmCb, function () {});
+    refs.push(avRef, nmRef); cbs.push(avCb, nmCb);
+    liveFriends.watches[key] = { refs: refs, cbs: cbs, state: state };
+  }
+
+  function stopFriendsLive() {
+    if (liveFriends.listRef && liveFriends.listCb) { try { liveFriends.listRef.off('value', liveFriends.listCb); } catch (e) {} }
+    Object.keys(liveFriends.watches).forEach(stopFriendWatch);
+    liveFriends.listRef = liveFriends.listCb = null;
+  }
+
+  function startFriendsLive() {
+    stopFriendsLive();
+    if (!WW.me || !WW.db) return;
+    liveFriends.listRef = WW.db.ref('users/' + WW.me.key + '/friends');
+    liveFriends.listCb = function (snap) {
+      var v = snap.val() || {};
+      var jobs = Object.keys(v).map(function (k) {
+        var f = v[k] && typeof v[k] === 'object' ? v[k] : {};
+        var code = String(f.friend_code || k).toUpperCase();
+        return WW.ownerKeyOfCode(code).then(function (key) {
+          if (!key || !WW.me || key === WW.me.key) return null;
+          watchFriend(key, code);
+          return key;
+        }).catch(function () { return null; });
+      });
+      Promise.all(jobs).then(function (keys) {
+        var keep = {};
+        keys.forEach(function (key) { if (key) keep[key] = true; });
+        Object.keys(liveFriends.watches).forEach(function (key) { if (!keep[key]) stopFriendWatch(key); });
+        friends = null;
+      });
+    };
+    liveFriends.listRef.on('value', liveFriends.listCb, function (e) { console.warn('[WW] live friends', e && e.message); });
+  }
+
+  function stopLiveProfiles() {
+    stopOwnLive();
+    stopFriendsLive();
+    WW.liveProfiles = {};
+    ownUser = null;
+  }
   WW.ownerKeyOfCode = async function (code) {
     code = String(code || '').toUpperCase(); if (!code) return null;
     if (codeCache[code]) return codeCache[code];
@@ -151,7 +302,7 @@
 
     WW.auth.onAuthStateChanged(async function (user) {
       try {
-        if (!user || !user.email) { WW.me = null; teardownMessenger(); readyResolve(WW); return; }
+        if (!user || !user.email) { stopLiveProfiles(); WW.me = null; try { localStorage.removeItem('ww_user_avatar'); window.dispatchEvent(new Event('ww-avatar')); } catch (e) {} teardownMessenger(); readyResolve(WW); return; }
         var key = emailKey(user.email);
         var me = { uid: user.uid, email: user.email, key: key, photoURL: user.photoURL || '', friendCode: '', username: '', name: '', avatar: '' };
         try {
@@ -159,10 +310,14 @@
           me.friendCode = String(u.friend_code || '').toUpperCase();
           me.username = u.username || '';
           me.avatar = WW.pickAvatar(u.avatar_url, user.photoURL) || '';
+          me.primary_color = u.primary_color || '';
+          me.profile = u;
         } catch (e) { /* rules may hide it; fine */ }
         me.name = me.username || user.displayName || user.email.split('@')[0];
         try { var av = me.avatar || user.photoURL || ''; if (av && localStorage.getItem('ww_user_avatar') !== av) { localStorage.setItem('ww_user_avatar', av); window.dispatchEvent(new Event('ww-avatar')); } } catch (e) {}
         WW.me = me;
+        startOwnLive(user);
+        startFriendsLive();
         startPresence(me);
         readyResolve(WW);
         startMessenger();
@@ -439,8 +594,9 @@
         var code = String(f.friend_code || k).toUpperCase();
         var key = await WW.ownerKeyOfCode(code);
         if (key && key !== WW.me.key) {
-          var av = await WW.loadFriendAvatar(key, code);
-          out.push({ key: key, code: code, name: f.username || code, avatar: av || WW.pickAvatar(f.avatar_url) });
+          var live = WW.liveProfiles[key] || {};
+          var av = live.avatar || await WW.loadFriendAvatar(key, code);
+          out.push({ key: key, code: code, name: live.username || live.name || f.username || code, avatar: av || WW.pickAvatar(f.avatar_url) });
         }
       }));
     } catch (e) { console.warn('[WW] friends', e); }
@@ -596,6 +752,7 @@
     return f ? f.code : '';
   }
   function avatarForKey(key) {
+    if (WW.liveProfiles[key] && WW.liveProfiles[key].avatar) return WW.liveProfiles[key].avatar;
     var f = (friends || []).filter(function (x) { return x.key === key; })[0];
     return f ? (f.avatar || '') : '';
   }
