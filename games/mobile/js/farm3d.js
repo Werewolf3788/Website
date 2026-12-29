@@ -1267,7 +1267,27 @@ async function begin(user, myCode) {
     if ((save.epoch | 0) < roomEpoch) { resetSaveObject(roomEpoch); await persistNow(); }      // the host reset this farm while you were away: you start again at level 1
   } catch (e) { console.warn(e); gate('Your saved progress could not be loaded (' + (e.code || e.message) + '). Nothing was changed.', { back: true }); return; }
   if (user) {
-    try { myAvatar = (await WW.db.ref('users/' + WW.emailKey(user.email) + '/avatar_url').once('value')).val() || user.photoURL || ''; } catch (e) { myAvatar = user.photoURL || ''; }
+    myAvatar = WW.avatar || user.photoURL || '';
+    try {
+      if (!WW.avatar) myAvatar = (await WW.db.ref('users/' + WW.emailKey(user.email) + '/avatar_url').once('value')).val() || user.photoURL || '';
+    } catch (e) { myAvatar = WW.avatar || user.photoURL || ''; }
+    if (WW.db && window.WWProfile) {
+      WWProfile.watch(WW.db, WW.emailKey(user.email), function (u) {
+        var next = (u && u.avatar_url) || WW.avatar || user.photoURL || '';
+        if (next === myAvatar) return;
+        myAvatar = next;
+        try { if (farmer) W.setAvatar(farmer, myAvatar); } catch (e) {}
+        try { pushFarmer({ avatar: myAvatar || null }); } catch (e) {}
+      });
+    } else if (WW.db) {
+      WW.db.ref('users/' + WW.emailKey(user.email) + '/avatar_url').on('value', function (s) {
+        var next = s.val() || user.photoURL || '';
+        if (next === myAvatar) return;
+        myAvatar = next;
+        try { if (farmer) W.setAvatar(farmer, myAvatar); } catch (e) {}
+        try { pushFarmer({ avatar: myAvatar || null }); } catch (e) {}
+      });
+    }
     try { const pc = (await WW.db.ref('users/' + WW.emailKey(user.email) + '/primary_color').once('value')).val(); if (hexOk(pc)) myColor = pc.trim(); } catch (e) {}
   }
   myColor = WW.myColor(myColor || '') || myColor;   // the colour picked under 🎨 My color wins

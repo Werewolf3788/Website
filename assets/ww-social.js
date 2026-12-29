@@ -129,21 +129,53 @@
 
     WW.auth.onAuthStateChanged(async function (user) {
       try {
-        if (!user || !user.email) { WW.me = null; teardownMessenger(); readyResolve(WW); return; }
+        if (WW._profileUnwatch) { try { WW._profileUnwatch(); } catch (e) {} WW._profileUnwatch = null; }
+        if (!user || !user.email) { if (window.WWProfile) WWProfile.stopOwn(); WW.me = null; teardownMessenger(); readyResolve(WW); return; }
         var key = emailKey(user.email);
         var me = { uid: user.uid, email: user.email, key: key, photoURL: user.photoURL || '', friendCode: '', username: '', name: '', avatar: '' };
-        try {
-          var u = (await WW.db.ref('users/' + key).once('value')).val() || {};
-          me.friendCode = String(u.friend_code || '').toUpperCase();
+        var applyUser = function (u) {
+          u = u || {};
+          me.friendCode = String(u.friend_code || me.friendCode || '').toUpperCase();
           me.username = u.username || '';
           me.avatar = u.avatar_url || '';
-        } catch (e) { /* rules may hide it; fine */ }
-        me.name = me.username || user.displayName || user.email.split('@')[0];
-        try { var av = me.avatar || user.photoURL || ''; if (av && localStorage.getItem('ww_user_avatar') !== av) { localStorage.setItem('ww_user_avatar', av); window.dispatchEvent(new Event('ww-avatar')); } } catch (e) {}
-        WW.me = me;
-        startPresence(me);
-        readyResolve(WW);
-        startMessenger();
+          me.name = me.username || user.displayName || user.email.split('@')[0];
+          WW.me = me;
+        };
+        try {
+          if (!window.WWProfile) {
+            await loadScript(new URL('ww-profile.js?v=20261229d', SCRIPT_SRC).href);
+          }
+          if (window.WWProfile) {
+            WWProfile.startOwn(WW.db, user);
+            var first = true;
+            WW._profileUnwatch = WWProfile.watch(WW.db, key, function (u) {
+              applyUser(u);
+              if (first) {
+                first = false;
+                startPresence(me);
+                readyResolve(WW);
+                startMessenger();
+              } else if (UI && !UI.panel.hidden && !openOther) {
+                renderList();
+              }
+            });
+            return;
+          }
+        } catch (e) { /* helper missing: fall back to a live RTDB listener below */ }
+        var firstSnap = true;
+        var uref = WW.db.ref('users/' + key);
+        var onUser = function (snap) {
+          applyUser(snap.val() || {});
+          try { var av = me.avatar || user.photoURL || ''; if (av) localStorage.setItem('ww_user_avatar', av); window.dispatchEvent(new Event('ww-avatar')); } catch (e) {}
+          if (firstSnap) {
+            firstSnap = false;
+            startPresence(me);
+            readyResolve(WW);
+            startMessenger();
+          }
+        };
+        uref.on('value', onUser, function () { applyUser({}); if (firstSnap) { firstSnap = false; startPresence(me); readyResolve(WW); startMessenger(); } });
+        WW._profileUnwatch = function () { try { uref.off('value', onUser); } catch (e) {} };
       } catch (e) { console.warn('[WW] auth handler', e); readyResolve(WW); }
     });
   }
@@ -415,7 +447,11 @@
         var f = v[k] && typeof v[k] === 'object' ? v[k] : {};
         var code = String(f.friend_code || k).toUpperCase();
         var key = await WW.ownerKeyOfCode(code);
-        if (key && key !== WW.me.key) out.push({ key: key, code: code, name: f.username || code });
+        if (key && key !== WW.me.key) {
+          var live = {};
+          try { live = (window.WWProfile && WWProfile.get(key)) || (await WW.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {}
+          out.push({ key: key, code: code, name: live.username || live.display_name || f.username || code, avatar: live.avatar_url || f.avatar_url || '' });
+        }
       }));
     } catch (e) { console.warn('[WW] friends', e); }
     friends = out.sort(function (a, b) { return a.name.localeCompare(b.name); });
@@ -522,10 +558,13 @@
     if (WW.me && UI) WW.openAddFriend(); else if (window.WWAuth) window.WWAuth.signIn();
   });
 
+  var listWatches = [];
   async function renderList() {
     if (!UI) return;
     var fr = await loadFriends();
     if (!UI || tab !== 'site') return;
+    listWatches.forEach(function (off) { try { off(); } catch (e) {} });
+    listWatches = [];
     var L = UI.list; L.textContent = '';
     L.appendChild(friendBox());
     var pr = pendingReqs();
@@ -548,7 +587,7 @@
     var rest = fr.filter(function (f) { return !threads[f.key]; });
     if (rest.length) {
       L.appendChild(el('div', 'sec', 'Friends'));
-      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0)); });
+      rest.forEach(function (f) { L.appendChild(rowFor(f.key, f.name, 'Say hi', 0, 0, f.avatar)); });
     }
     if (!keys.length && !rest.length) L.appendChild(el('div', 'empty', 'No friends to message yet. Add one with their friend code above.'));
     // presence dots
@@ -560,9 +599,27 @@
     });
   }
 
-  function rowFor(key, name, preview, ts, unread) {
+  function rowFor(key, name, preview, ts, unread, avatar) {
     var r = el('div', 'row');
     var av = el('div', 'av', initial(name)); av.dataset.key = key;
+    if (avatar) {
+      var img = document.createElement('img'); img.src = avatar; img.alt = ''; img.referrerPolicy = 'no-referrer';
+      img.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover';
+      img.onerror = function () { img.remove(); av.textContent = initial(name); };
+      av.textContent = ''; av.appendChild(img);
+    }
+    if (window.WWProfile && WW.db) {
+      listWatches.push(WWProfile.watch(WW.db, key, function (u) {
+        var liveAv = (u && u.avatar_url) || '';
+        var liveNm = (u && (u.username || u.display_name)) || name;
+        var nm = r.querySelector('.nm'); if (nm && liveNm) nm.textContent = liveNm;
+        if (liveAv) {
+          var pic = av.querySelector('img');
+          if (!pic) { pic = document.createElement('img'); pic.alt = ''; pic.referrerPolicy = 'no-referrer'; pic.style.cssText = 'width:100%;height:100%;border-radius:50%;object-fit:cover'; av.textContent = ''; av.appendChild(pic); }
+          if (pic.getAttribute('src') !== liveAv) pic.src = liveAv;
+        }
+      }));
+    }
     var meta = el('div', 'meta'); meta.append(el('div', 'nm', name), el('div', 'pv', preview || ''));
     r.append(av, meta);
     if (unread) r.appendChild(el('span', 'un', String(unread)));

@@ -24,11 +24,12 @@
 <script src="//cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <link rel="stylesheet" href="assets/ww-shell.css?v=20261229c">
-<script src="assets/ww-social.js"></script>
+<script src="assets/ww-profile.js?v=20261229d"></script>
+<script src="assets/ww-social.js?v=20261229d"></script>
 <script src="assets/track-progress.js?v=20261227c"></script>
 <script src="assets/now-playing.js?v=20261229a"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
-    <script defer src="assets/ww-shell.js?v=20261229c"></script>
+    <script defer src="assets/ww-shell.js?v=20261229d"></script>
 <style>
   @import url('//fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
   :root{
@@ -230,6 +231,7 @@ async function boot() {
   if (S.profile.defaultTab) S.tab = S.profile.defaultTab;
   render();
   watchPresence();
+  watchLiveProfile();
   if (S.isOwner) (S.trackP || Promise.resolve()).finally(publishPublic);
 }
 
@@ -319,6 +321,60 @@ async function bootPublic(q) {
   $('#state-msg').hidden = true; $('#profile-root').hidden = false;
   if (S.profile.defaultTab) S.tab = S.profile.defaultTab;
   render();
+  watchPublicProfile(snap.code || q);
+}
+
+let liveProfileOffs = [];
+function stopLiveProfile() { liveProfileOffs.forEach(off => { try { off(); } catch (e) {} }); liveProfileOffs = []; }
+function watchLiveProfile() {
+  stopLiveProfile();
+  if (!W.db || !S.ownerKey) return;
+  const applyUser = (u) => {
+    if (!u) return;
+    const prev = [S.U.avatar_url || '', S.U.username || '', S.U.primary_color || '', S.U.secondary_color || '', S.U.display_name || ''].join('|');
+    const keepFriends = S.U && S.U.friends;
+    S.U = Object.assign({}, S.U, u);
+    if (keepFriends && !u.friends) S.U.friends = keepFriends;
+    if (S.isOwner && W.me) { W.me.avatar = S.U.avatar_url || ''; W.me.username = S.U.username || W.me.username; W.me.name = displayName(); }
+    const next = [S.U.avatar_url || '', S.U.username || '', S.U.primary_color || '', S.U.secondary_color || '', S.U.display_name || ''].join('|');
+    if (prev === next) return;
+    if (!$('#profile-root').hidden) {
+      applyTheme();
+      setTabIcon(avatarOf() || (S.isOwner && W.me && W.me.photoURL) || Object.values(S.plat).map(x => x && x.avatar).find(Boolean) || '');
+      render();
+    }
+  };
+  if (window.WWProfile) liveProfileOffs.push(WWProfile.watch(W.db, S.ownerKey, applyUser));
+  else {
+    const uref = W.db.ref('users/' + S.ownerKey);
+    const ucb = snap => applyUser(snap.val() || {});
+    uref.on('value', ucb);
+    liveProfileOffs.push(() => uref.off('value', ucb));
+  }
+  const pref = W.db.ref('accounts/profiles/' + S.ownerKey);
+  const pcb = snap => { S.profile = snap.val() || {}; if (!$('#profile-root').hidden) { applyTheme(); render(); } };
+  pref.on('value', pcb);
+  liveProfileOffs.push(() => pref.off('value', pcb));
+  const mref = W.db.ref('accounts/profileMedia/' + S.ownerKey);
+  const mcb = snap => { S.media = snap.val() || {}; if (!$('#profile-root').hidden) { applyTheme(); render(); } };
+  mref.on('value', mcb);
+  liveProfileOffs.push(() => mref.off('value', mcb));
+}
+function watchPublicProfile(code) {
+  stopLiveProfile();
+  code = String(code || '').replace(/[.$#\[\]\/]/g, '');
+  if (!W.db || !code) return;
+  const ref = W.db.ref('accounts/public_profiles/' + code);
+  const cb = snap => {
+    const pub = snap.val(); if (!pub) return;
+    S.U.username = pub.username || S.U.username;
+    S.U.avatar_url = pub.avatar || '';
+    S.profile.displayName = pub.displayName || S.profile.displayName;
+    S.profile.bio = pub.bio || S.profile.bio;
+    if (!$('#profile-root').hidden) { setTabIcon(avatarOf() || ''); render(); }
+  };
+  ref.on('value', cb);
+  liveProfileOffs.push(() => ref.off('value', cb));
 }
 
 /* browser-tab icon = this profile's avatar (round); falls back to the plain image if the host blocks canvas use */
@@ -714,9 +770,20 @@ async function loadFriendProgress() {
     S.friendsProg = await Promise.all(Object.entries(friends).map(async ([fk, fo]) => {
       fo = fo || {}; const code = String(fo.friend_code || fk).toUpperCase();
       const key = await W.ownerKeyOfCode(code);
-      let prof = {}; if (key) { try { prof = (await W.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {} }
+      let prof = {}; if (key) { try { prof = (window.WWProfile && WWProfile.get(key)) || (await W.db.ref('users/' + key).once('value')).val() || {}; } catch (e) {} }
       const name = prof.username || prof.display_name || fo.username || code, scope = prof.tracking_scope || 'friends';
       const avatar = prof.avatar_url || fo.avatar_url || '';
+      if (key && window.WWProfile) {
+        WWProfile.watch(W.db, key, live => {
+          const row = (S.friendsProg || []).find(x => x.code === code);
+          if (!row) return;
+          const nextAv = live.avatar_url || row.avatar || '';
+          const nextNm = live.username || live.display_name || row.name;
+          if (nextAv === row.avatar && nextNm === row.name) return;
+          row.avatar = nextAv; row.name = nextNm;
+          if (!$('#profile-root').hidden) render();
+        });
+      }
       let ok = scope !== 'private';
       if (scope === 'close') ok = !!(prof.friends && prof.friends[S.U.friend_code] && prof.friends[S.U.friend_code].close_friend === true);
       const plays = await friendNowPlaying(key, code, prof, fo);

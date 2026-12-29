@@ -60,7 +60,16 @@
   }
 
   function avatarOf(k) {
-    if (avatars[k] !== undefined) return Promise.resolve(avatars[k]);
+    if (window.WWProfile && window.WW && WW.db) {
+      return new Promise(function (resolve) {
+        var done = false;
+        var off = WWProfile.watch(WW.db, k, function (u) {
+          avatars[k] = (u && u.avatar_url) || '';
+          if (!done) { done = true; resolve(avatars[k]); }
+        });
+        setTimeout(function () { if (!done) { done = true; resolve(avatars[k] || ''); } try { off(); } catch (e) {} }, 4000);
+      });
+    }
     return window.WW.db.ref('users/' + k + '/avatar_url').once('value')
       .then(function (s) { return (avatars[k] = s.val() || ''); }).catch(function () { return (avatars[k] = ''); });
   }
