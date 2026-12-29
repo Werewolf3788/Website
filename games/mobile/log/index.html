@@ -30,8 +30,8 @@
   gtag('js', new Date());
   gtag('config', 'G-JDNSLD3GFE');
 </script>
-<!-- Google AdSense for games (H5 Games Ads). Add data-adbreak-test="on" to see test ads while checking it. -->
-<script async data-ad-client="ca-pub-2509348249117288" data-ad-frequency-hint="45s" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2509348249117288" crossorigin="anonymous"></script>
+<!-- Google AdSense for games. Rewarded ads stay; full-screen interstitials are off. -->
+<script async data-ad-client="ca-pub-2509348249117288" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2509348249117288" crossorigin="anonymous"></script>
 <script>
   window.adsbygoogle = window.adsbygoogle || [];
   var adBreak = adConfig = function (o) { adsbygoogle.push(o); };
@@ -535,7 +535,6 @@ function update(dt) {
     }
     if (truck.load >= truckCap() || (truck.load > 0 && truck.wait > 4 / speedUp)) {
       const pay = truck.load * price() * (s.boost > 0 ? 2 : 1); s.coins += pay; s.earned += pay;
-      if (++trips % 3 === 0 && !adsOff()) adBreak({ type: 'next', name: 'truck_trip', beforeAd: () => paused = true, afterAd: () => paused = false });
       pop('+' + pay, truck.g.position.clone()); truck.state = 'leaving'; hud(); syncUps(); save();
     }
   } else if (truck.state === 'leaving') {
@@ -608,7 +607,7 @@ $('noads').onclick = () => {
 $('shopclose').onclick = () => $('shop').style.display = 'none';
 camera.position.set(s.px, 12, s.pz + 9);
 let last = performance.now();
-let paused = false, rewardAsked = false, trips = 0;
+let paused = false, rewardAsked = false;
 let frameErrors = 0;
 renderer.setAnimationLoop(now => {
   if (paused) { last = now; return; }
