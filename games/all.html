@@ -11,7 +11,7 @@
 </script>
 <meta name="google-adsense-account" content="ca-pub-2509348249117288">
   <!-- Google AdSense -->
-  <script src="../assets/ww-ads.js"></script>
+  <script src="../assets/ww-ads.js?v=20261228a"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title id="pageHeaderTitle">Universal Companion & Field Ledger</title>
@@ -83,17 +83,22 @@
             position: sticky; 
             top: 0; 
             z-index: 1000; 
-            padding: 0 1.5rem; 
-            height: 64px; 
+            padding: 8px 1.5rem; 
+            min-height: 64px; 
+            height: auto; 
             display: flex; 
             align-items: center; 
             justify-content: space-between; 
+            gap: 10px;
+            box-sizing: border-box;
         }
 
         .header-brand { 
             display: flex; 
             align-items: center; 
             gap: 12px; 
+            min-width: 0;
+            flex: 1 1 auto;
             font-family: var(--font-display); 
             font-size: 1.15rem; 
             font-weight: 900; 
@@ -104,9 +109,17 @@
         .header-brand img { 
             width: 38px; 
             height: 38px; 
+            flex: 0 0 auto;
             border-radius: 8px; 
             object-fit: cover; 
             border: 1px solid var(--border-highlight); 
+        }
+
+        #companionGameTitle {
+            min-width: 0;
+            line-height: 1.2;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         .dynamic-nav { display: flex; align-items: center; gap: 6px; }
@@ -153,7 +166,7 @@
         .nav-folder:hover .folder-menu, 
         .nav-folder.active .folder-menu { display: flex; }
 
-        .header-tools { display: flex; align-items: center; gap: 12px; }
+        .header-tools { display: flex; align-items: center; gap: 12px; flex: 0 0 auto; }
 
         .btn-accent { 
             background: var(--user-theme-accent); 
@@ -165,6 +178,8 @@
             font-size: 0.8rem; 
             cursor: pointer; 
             transition: opacity 0.2s ease; 
+            white-space: nowrap;
+            min-height: 44px;
         }
 
         .btn-accent:hover { opacity: 0.9; }
@@ -177,9 +192,17 @@
             border: 1px solid var(--border-subtle); 
             padding: 4px 10px; 
             border-radius: 20px; 
+            flex: 0 0 auto;
+            min-height: 44px;
         }
 
         .user-badge img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+        #userDisplayName {
+            max-width: 9rem;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
         .mobile-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.25rem; cursor: pointer; }
 
         .main-container { 
@@ -190,6 +213,9 @@
             display: flex; 
             flex-direction: column; 
             gap: 1.5rem; 
+        }
+        @media (min-width: 1100px) {
+            .main-container { width: 85vw; max-width: 1380px; }
         }
 
         .hud-panel { 
@@ -537,10 +563,14 @@
                 margin: 1rem auto !important; 
             }
             .mobile-toggle { display: block; }
+            .site-header { padding: 8px 12px; }
+            .header-brand { font-size: 1rem; gap: 8px; }
+            .header-brand img { width: 34px; height: 34px; }
+            .header-tools { gap: 8px; }
             .dynamic-nav { 
                 display: none; 
                 position: absolute; 
-                top: 64px; 
+                top: 100%; 
                 left: 0; 
                 right: 0; 
                 background: var(--bg-surface); 
@@ -566,6 +596,17 @@
                 transform: scale(0.98);
             }
         }
+
+        /* Phones and tablets: keep the wrapped game title inside the header */
+        @media (max-width: 1100px) {
+            .site-header { padding: 8px 12px; min-height: 64px; height: auto; }
+            .header-brand { font-size: 1rem; gap: 8px; min-width: 0; }
+            .header-brand img { width: 34px; height: 34px; }
+            #companionGameTitle { line-height: 1.2; }
+            #userDisplayName { display: none; }
+            .user-badge { padding: 4px; }
+            .btn-accent { min-height: 44px; padding: 8px 12px; }
+        }
     
         /* Game poster wallpaper */
         #gameBgLayer { position: fixed; inset: 0; z-index: -1; background-size: cover; background-position: center top; background-repeat: no-repeat; opacity: 0; transition: opacity 0.6s ease; pointer-events: none; }
@@ -579,10 +620,10 @@
     <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-    <link rel="stylesheet" href="../assets/ww-shell.css">
+    <link rel="stylesheet" href="../assets/ww-shell.css?v=20261228a">
     <script src="../assets/menu-sheet.js"></script>
     <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
-    <script defer src="../assets/ww-shell.js"></script>
+    <script defer src="../assets/ww-shell.js?v=20261228a"></script>
 </head>
 <body>
 
@@ -710,9 +751,10 @@
     </footer>
 
     <!-- Direct neighbor script binding (Same /games/ directory) -->
-    <script src="../assets/now-playing.js?v=20261227p"></script>
+    <script src="../assets/now-playing.js"></script>
     <script src="./coord-search.js?v=20261227b"></script>
-    <script src="./Universal.js?v=20261227j"></script>
+    <script src="../assets/wildlands-gunsmith.js?v=20261229a"></script>
+    <script src="./Universal.js?v=20261229a"></script>
     <script src="./cotw-kills.js?v=20261227a"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-2509348249117288">
 <!-- Google AdSense -->
-<script src="assets/ww-ads.js"></script>
+<script src="assets/ww-ads.js?v=20261228a"></script>
 <title>Store Supplies Inventory</title>
 <!--
   File: inventory.html
@@ -132,5 +132,5 @@ $('list').addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!typing())
 ref.on('value',s=>{const v=s.val();usingSeed=!v;items=v||JSON.parse(JSON.stringify(SEED));status();typing()?pending=true:render()},
  e=>{usingSeed=true;items=JSON.parse(JSON.stringify(SEED));$('status').textContent='Could not reach the database ('+e.code+'). Showing the first count from photos.';render()});
 </script>
-<script defer src="assets/ww-shell.js"></script>
+<script defer src="assets/ww-shell.js?v=20261228a"></script>
 </body></html>

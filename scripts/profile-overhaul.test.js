@@ -38,4 +38,6 @@ assert.ok(score.includes('catalogItemCount'), 'catalog totals stay in the shared
 assert.ok(fs.existsSync(path.join(root, '.github/workflows/presence.yml')), 'presence workflow');
 assert.ok(fs.existsSync(path.join(root, 'server/discord-auth/cotw-photo.js')), 'GitHub photo upload endpoint');
 assert.ok(profile.includes('assets/now-playing.js?v='), 'profile cache-busts now-playing.js');
+assert.ok(profile.includes('wlGunsmithCard(t.gs)'), 'Wildlands favorite weapon card from main stays on tracking rows');
+assert.ok(profile.includes('wildlands-gunsmith.js'), 'profile still loads the Gunsmith renderer');
 console.log('profile-overhaul ok');

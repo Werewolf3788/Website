@@ -102,13 +102,14 @@
   "lastUpdated": "",
   "overallProgress": 0,
   "resources_title": "Skill points & resources I have",
-  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically.",
+  "resources_note": "Type in the numbers from the top of your Skills menu. It saves automatically. Ticking a Skill Point pickup adds its points for you, and unticking takes them off.",
   "resources": [
     {
       "id": "skill_points",
       "name": "Skill Points",
       "emoji": "⬆️",
-      "hint": "From levelling up and Skill Point pickups."
+      "hint": "Pickups you tick are added for you. Type your total to include levelling up.",
+      "from_collectibles": "skill_points"
     },
     {
       "id": "gasoline",
@@ -146,12 +147,12 @@
           "name": "Stable Aim",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Reduces sway when aiming heavy sniper rifles.",
+          "guide": "Adds stability while using a sniper scope.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/stable_aim.png",
           "bonus": {
             "name": "Stable Aim",
-            "desc": "Reduces aim sway by 15%."
+            "desc": "15% movement reduction."
           },
           "rank_costs": [
             {
@@ -181,12 +182,12 @@
           "name": "Hip Fire Spread",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Tightens bullet spread when firing from the hip.",
+          "guide": "Reduces bullet spray when firing weapons without aiming.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/hip_fire_spread.png",
           "bonus": {
             "name": "Hip Fire Spread",
-            "desc": "Reduces hip-fire spread by 10%."
+            "desc": "10% spray reduction."
           },
           "rank_costs": [
             {
@@ -216,12 +217,12 @@
           "name": "Grenade Launcher",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Unlocks an under-barrel launcher that fires frag grenades quickly. To use it: buy this skill, pick up a launcher attachment case in the world (the M203 is reported to be in the village of Poco in Remanzo), then open Gunsmith on a compatible assault rifle and fit it in the Underbarrel slot.",
+          "guide": "The grenade launcher is an optional underbarrel attachment for specific weapons. Equip it in Gunsmith. To use it: buy this skill, pick up a launcher attachment case in the world (the M203 is reported to be in the village of Poco in Remanzo), then open Gunsmith on a compatible assault rifle and fit it in the Underbarrel slot.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/grenade_launcher.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Standard Grenade Launcher",
               "sp": 2,
               "comms": 450
             },
@@ -248,12 +249,12 @@
           "name": "Ammo Capacity",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Lets you carry more reserve ammo (not more per magazine).",
+          "guide": "Increases the maximum ammunition capacity for all weapons (reserve ammo, not magazine size).",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/ammo_capacity.png",
           "bonus": {
             "name": "Ammo Capacity",
-            "desc": "Raises maximum reserve ammo by 25%."
+            "desc": "Increases max ammo by 25%."
           },
           "rank_costs": [
             {
@@ -284,12 +285,12 @@
           "name": "VHC Destruction",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Increases the damage your weapons deal to vehicles.",
+          "guide": "Increases damage done to enemy vehicles.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/vhc_destruction.png",
           "bonus": {
             "name": "VHC Destruction",
-            "desc": "Increases vehicle damage by 20%."
+            "desc": "Increases the damage done to vehicles by 20%."
           },
           "rank_costs": [
             {
@@ -320,13 +321,13 @@
           "name": "ADV Suppressor",
           "region": "Weapon",
           "location": "Weapon Skill Tree · unlocks at Level 14",
-          "guide": "Keeps full weapon damage while a suppressor is attached.",
+          "guide": "Removes the damage reduction of suppressors.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/adv_suppressor.png",
           "unlock_level": 14,
           "rank_costs": [
             {
-              "effect": "No Damage Loss",
+              "effect": "Removes damage reduction",
               "sp": 3,
               "food": 6000
             }
@@ -337,12 +338,12 @@
           "name": "Time to Aim",
           "region": "Weapon",
           "location": "Weapon Skill Tree · unlocks at Level 14",
-          "guide": "Shortens the time it takes to aim scoped weapons.",
+          "guide": "Reduces the time to aim weapons equipped with large scopes.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/time_to_aim.png",
           "bonus": {
             "name": "Time to Aim",
-            "desc": "Cuts aim-in time by 10%."
+            "desc": "Reduces aim time by 10%."
           },
           "unlock_level": 14,
           "rank_costs": [
@@ -373,13 +374,13 @@
           "name": "Ammo Retention",
           "region": "Weapon",
           "location": "Weapon Skill Tree · unlocks at Level 14",
-          "guide": "Refills all carried ammo whenever you respawn.",
+          "guide": "Respawning refills all your ammunition.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/ammo_retention.png",
           "unlock_level": 14,
           "rank_costs": [
             {
-              "effect": "Full Ammo on Respawn",
+              "effect": "Full ammo upon respawn",
               "sp": 3,
               "medication": 5000
             }
@@ -390,12 +391,12 @@
           "name": "Ranged Elite",
           "region": "Weapon",
           "location": "Weapon Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Increases weapon accuracy at long range. Unlocks once every other skill in the Weapon tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Increases weapon accuracy at long range (30% accuracy increase). Unlocks once every other skill in the Weapon tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "+30% Accuracy",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -413,10 +414,10 @@
       "items": [
         {
           "id": "skill_battery_increase",
-          "name": "Battery",
+          "name": "Battery Increase",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Extends how long the drone can stay airborne. The final rank gives unlimited battery.",
+          "guide": "Increases the autonomy of the drone. Final rank unlocks infinite flight time.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/battery_increase.png",
           "rank_costs": [
@@ -447,12 +448,12 @@
           "name": "Night Vision",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Improves the drone's camera for use in low light.",
+          "guide": "Allows the drone to see in low light conditions.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/night_vision.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Drone Night Vision",
               "sp": 1,
               "comms": 75
             }
@@ -463,12 +464,12 @@
           "name": "Range",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Extends how far the drone can fly from the operator before losing signal.",
+          "guide": "Increases the Drone's horizontal signal range.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/range.png",
           "bonus": {
             "name": "Range",
-            "desc": "Increases drone range by 25%."
+            "desc": "Horizontal range increases by 25%."
           },
           "rank_costs": [
             {
@@ -498,12 +499,12 @@
           "name": "Speed",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Makes the drone fly faster and turn more nimbly.",
+          "guide": "Increases the speed and maneuverability of your drone.",
           "levels": 2,
           "image_url": "/Images/wildlands/skills/speed.png",
           "bonus": {
             "name": "Speed",
-            "desc": "Adds a 20% speed bonus."
+            "desc": "Adds an extra 20% speed bonus."
           },
           "rank_costs": [
             {
@@ -524,12 +525,12 @@
           "name": "Mark Area",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Lets the drone spot and mark targets across a wider area.",
+          "guide": "Increases your drone's ability to spot targets.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/mark_area.png",
           "bonus": {
             "name": "Mark Area",
-            "desc": "Doubles mark-area efficiency."
+            "desc": "100% efficiency increase."
           },
           "rank_costs": [
             {
@@ -560,7 +561,7 @@
           "name": "Stealth",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Reduces the noise the drone makes in flight.",
+          "guide": "Reduces the noise generated by the drone, making it harder for enemies to detect.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/stealth.png",
           "rank_costs": [
@@ -577,12 +578,12 @@
           "name": "Cooldown",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Shortens the wait before the drone's payload can be used again.",
+          "guide": "Reduces the time before the drone can be deployed after using a payload option.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/cooldown.png",
           "bonus": {
             "name": "Cooldown",
-            "desc": "Shortens cooldown by 8 seconds."
+            "desc": "Reduces the cooldown by 8 seconds."
           },
           "rank_costs": [
             {
@@ -613,7 +614,7 @@
           "name": "Noisemaker",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Lets the drone emit noise to distract and lure enemies.",
+          "guide": "Drone payload option that emits noise to attract enemies who are close by. Equip it in Loadout.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/noisemaker.png",
           "rank_costs": [
@@ -645,7 +646,7 @@
           "name": "Zoom",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Increases the drone camera's maximum zoom.",
+          "guide": "Increases the maximum zoom of your drone.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/zoom.png",
           "unlock_level": 15,
@@ -662,7 +663,7 @@
           "name": "Explosive",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Equips the drone with a remotely detonated explosive charge.",
+          "guide": "Drone payload option of a large, remote-detonated explosive. Equip it in Loadout.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/explosive.png",
           "unlock_level": 15,
@@ -694,7 +695,7 @@
           "name": "EMP",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Equips the drone with an EMP charge that disables nearby vehicles and electronics.",
+          "guide": "Drone payload option that detonates an EMP, disabling all nearby electronics and vehicles. Equip it in Loadout.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/emp.png",
           "unlock_level": 15,
@@ -726,12 +727,12 @@
           "name": "Armor",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Lets the drone absorb more damage before being destroyed.",
+          "guide": "Increases the amount of damage the drone can take before it is destroyed.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/armor.png",
           "bonus": {
             "name": "Armor",
-            "desc": "Doubles the drone's damage resistance."
+            "desc": "Increases resistance by 100%."
           },
           "unlock_level": 15,
           "rank_costs": [
@@ -762,13 +763,13 @@
           "name": "Thermal Vision",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Gives the drone a thermal camera mode.",
+          "guide": "Enables Drone Thermal Vision.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/thermal_vision.png",
           "unlock_level": 15,
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Thermal Vision",
               "sp": 3,
               "comms": 4500
             }
@@ -779,12 +780,12 @@
           "name": "Medic",
           "region": "Drone",
           "location": "Drone Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: A drone payload that detonates to revive nearby allies. Unlocks once every other skill in the Drone tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Drone payload that allows to revive a teammate (must be equipped in the loadout). Effective range: 40m. Unlocks once every other skill in the Drone tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "40m Revive Range",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -805,12 +806,12 @@
           "name": "Parachute",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Lets you deploy a parachute to land safely after jumping or falling from aircraft.",
+          "guide": "Parachutes enable you to jump from aircraft and land safely.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/parachute.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Parachute",
               "sp": 1,
               "comms": 550
             }
@@ -821,12 +822,12 @@
           "name": "Binocular Zoom",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Increases the binoculars' maximum zoom level.",
+          "guide": "Increases the maximum zoom of your binoculars.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/binocular_zoom.png",
           "bonus": {
             "name": "Binocular Zoom",
-            "desc": "Raises maximum binocular zoom by 25%."
+            "desc": "Increases max zoom by 25%. Found in Flor de Oro."
           },
           "rank_costs": [
             {
@@ -841,12 +842,12 @@
           "name": "Mine",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks a proximity mine that damages infantry and vehicles; higher ranks carry more.",
+          "guide": "Mines are ground-placed explosive charges designed to destroy or damage vehicles and personnel.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/mine.png",
           "bonus": {
             "name": "Mine",
-            "desc": "Grants one extra mine."
+            "desc": "Adds 1 extra Mine."
           },
           "rank_costs": [
             {
@@ -876,12 +877,12 @@
           "name": "Diversion Lure",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Throws a lure that draws nearby enemies to a chosen spot.",
+          "guide": "The Diversion Lure is a stealth option used to attract enemies to a position.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/diversion_lure.png",
           "bonus": {
             "name": "Diversion Lure",
-            "desc": "Grants one extra lure."
+            "desc": "Adds 1 extra Diversion Lure (in-game text: 'Adds 1 extra Grenade'). Found in Libertad."
           },
           "rank_costs": [
             {
@@ -911,12 +912,12 @@
           "name": "Frag Grenade",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks frag grenades; higher ranks let you carry more.",
+          "guide": "Frag Grenades are throwable explosives used to injure targets in a small radius.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/frag_grenade.png",
           "bonus": {
             "name": "Frag Grenade",
-            "desc": "Grants two extra frag grenades."
+            "desc": "Adds 2 extra Grenades."
           },
           "rank_costs": [
             {
@@ -947,12 +948,12 @@
           "name": "C4",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks remote-detonated C4 charges; higher ranks let you carry more.",
+          "guide": "C4 is a remote-detonated explosive.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/c4.png",
           "bonus": {
             "name": "C4",
-            "desc": "Grants one extra C4 pack."
+            "desc": "Adds 1 extra C4 pack."
           },
           "rank_costs": [
             {
@@ -983,12 +984,12 @@
           "name": "Binocular Recon",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Improves how quickly and accurately the binoculars identify and tag targets.",
+          "guide": "Increases your ability to identify targets when using binoculars.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/binocular_recon.png",
           "bonus": {
             "name": "Binocular Recon",
-            "desc": "Boosts recon efficiency by 15%."
+            "desc": "15% efficiency increase."
           },
           "rank_costs": [
             {
@@ -1019,12 +1020,12 @@
           "name": "Thermal Vision",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Gives you a handheld thermal-vision mode.",
+          "guide": "Thermal vision allows the user to see the world via heat signatures, useful for tracking targets in low light conditions.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/thermal_vision.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks player Thermal Vision",
               "sp": 2,
               "comms": 1750
             }
@@ -1036,12 +1037,12 @@
           "name": "Flashbang",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks flashbangs that disorient groups of enemies.",
+          "guide": "The Flashbang is a non-lethal explosive used to temporarily disorient enemies.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/flashbang_grenade.png",
           "bonus": {
             "name": "Flashbang Grenade",
-            "desc": "Grants two extra flashbangs."
+            "desc": "Adds 1 extra Flashbang."
           },
           "rank_costs": [
             {
@@ -1072,12 +1073,12 @@
           "name": "Flare Gun",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Fires a flare that draws enemy attention to where it lands.",
+          "guide": "The Flare Gun is used to attract or divert enemy forces to a specific location.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/flare_gun.png",
           "bonus": {
             "name": "Flare Gun",
-            "desc": "Grants two extra flares."
+            "desc": "Adds 1 extra Flare."
           },
           "rank_costs": [
             {
@@ -1108,12 +1109,12 @@
           "name": "Explosion Radius",
           "region": "Item",
           "location": "Item Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Increases the blast radius of your explosives. Unlocks once every other skill in the Item tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Increases the explosion radius. Unlocks once every other skill in the Item tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "Increases explosion radius",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -1134,7 +1135,7 @@
           "name": "Stamina",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Extends how long you can sprint before running out of breath.",
+          "guide": "Stamina is the length of time you can run without having to rest. Final rank unlocks infinite stamina.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/stamina.png",
           "rank_costs": [
@@ -1165,12 +1166,12 @@
           "name": "No Pain",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Lengthens the damage-resistant window after being revived.",
+          "guide": "Increases the duration of damage resistance after being revived.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/no_pain.png",
           "bonus": {
             "name": "No Pain",
-            "desc": "Extends the resistant window by 50%."
+            "desc": "Duration increases by 50%."
           },
           "rank_costs": [
             {
@@ -1200,12 +1201,12 @@
           "name": "Car Shield",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Reduces weapon damage taken while driving a ground vehicle.",
+          "guide": "Ground vehicles you drive take less weapon damage.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/car_shield.png",
           "bonus": {
             "name": "Car Shield",
-            "desc": "Reduces incoming damage by 10% while driving."
+            "desc": "10% damage reduction."
           },
           "rank_costs": [
             {
@@ -1236,12 +1237,12 @@
           "name": "Quiet Running",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Makes running quieter, so you're harder to hear while moving fast.",
+          "guide": "Reduces the sound of your running, making you harder for enemies to detect.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/quiet_running.png",
           "bonus": {
             "name": "Quiet Running",
-            "desc": "Reduces running noise by 10%."
+            "desc": "Reduces noise by 10%."
           },
           "rank_costs": [
             {
@@ -1272,7 +1273,7 @@
           "name": "Bullet Resistance",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Reduces the damage you take from bullets.",
+          "guide": "Reduces the amount of damage you take from bullets.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/bullet_resistance.png",
           "bonus": {
@@ -1309,12 +1310,12 @@
           "name": "Detection",
           "region": "Physical",
           "location": "Physical Skill Tree · unlocks at Level 17",
-          "guide": "Makes you harder for enemies to spot while crouched or prone.",
+          "guide": "Makes it harder for enemies to detect you when you are crouched or in a prone position.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/detection.png",
           "bonus": {
             "name": "Detection",
-            "desc": "Slows the enemy detection rate by 5%."
+            "desc": "Reduces the rate at which you are detected by enemies by 5%. Found in La Cruz."
           },
           "unlock_level": 17,
           "rank_costs": [
@@ -1345,12 +1346,12 @@
           "name": "Explosion Resistance",
           "region": "Physical",
           "location": "Physical Skill Tree · unlocks at Level 17",
-          "guide": "Reduces the damage you take from explosions.",
+          "guide": "Reduces the amount of damage you take from explosions.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/explosion_resistance.png",
           "bonus": {
             "name": "Explosion Resistance",
-            "desc": "Reduces explosion damage by 15%."
+            "desc": "15% damage reduction. Found in Malca."
           },
           "unlock_level": 17,
           "rank_costs": [
@@ -1381,12 +1382,12 @@
           "name": "Aircraft Shield",
           "region": "Physical",
           "location": "Physical Skill Tree · unlocks at Level 17",
-          "guide": "Reduces weapon damage taken while piloting an aircraft.",
+          "guide": "Aircraft you pilot take less weapon damage.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/aircraft_shield.png",
           "bonus": {
             "name": "Aircraft Shield",
-            "desc": "Reduces incoming damage by 10% while piloting."
+            "desc": "10% damage reduction."
           },
           "unlock_level": 17,
           "rank_costs": [
@@ -1417,12 +1418,12 @@
           "name": "Faster Regen",
           "region": "Physical",
           "location": "Physical Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Recover from injuries faster. Unlocks once every other skill in the Physical tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Recover from injuries faster (reduces time for life recovery by 20%). Unlocks once every other skill in the Physical tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "-20% Recovery Time",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -1443,12 +1444,12 @@
           "name": "Revive Speed",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Speeds up how quickly you revive a downed teammate.",
+          "guide": "Increases the speed of teammate revival.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/revive_speed.png",
           "bonus": {
             "name": "Revive Speed",
-            "desc": "Speeds up revives by 30%."
+            "desc": "30% speed increase. Found in Pucara."
           },
           "rank_costs": [
             {
@@ -1478,7 +1479,7 @@
           "name": "Extra Sync Shot",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Adds extra targets to your Sync Shot marks.",
+          "guide": "Increases the number of sync shot targets.",
           "levels": 2,
           "image_url": "/Images/wildlands/skills/extra_sync_shot.png",
           "rank_costs": [
@@ -1499,12 +1500,12 @@
           "name": "Trained Rebels",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Makes allied rebel fighters hit harder.",
+          "guide": "Freed rebels become more effective fighters.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/trained_rebels.png",
           "bonus": {
             "name": "Trained Rebels",
-            "desc": "Increases rebel damage by 5%."
+            "desc": "Damage increases by 5%."
           },
           "rank_costs": [
             {
@@ -1535,12 +1536,12 @@
           "name": "Squad Resilience",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Makes your AI teammates more resistant to bullet damage.",
+          "guide": "AI teammates are more resistant to bullet damage.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/squad_resilience.png",
           "bonus": {
             "name": "Squad Resilience",
-            "desc": "Increases teammate resistance by 5%."
+            "desc": "Resistance increases by 5%."
           },
           "rank_costs": [
             {
@@ -1571,12 +1572,12 @@
           "name": "Bleed Out Time",
           "region": "Squad",
           "location": "Squad Skill Tree · unlocks at Level 16",
-          "guide": "Extends how long you survive while waiting to be revived.",
+          "guide": "Increases the time you have before dying while waiting to be revived.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/bleed_out_time.png",
           "bonus": {
             "name": "Bleed Out Time",
-            "desc": "Lengthens bleed-out time by 20%."
+            "desc": "20% time increase. Found in Inca Camina."
           },
           "unlock_level": 16,
           "rank_costs": [
@@ -1607,12 +1608,12 @@
           "name": "Born Leader",
           "region": "Squad",
           "location": "Squad Skill Tree · unlocks at Level 16",
-          "guide": "Makes your AI teammates more effective overall.",
+          "guide": "AI teammates become more efficient killers.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/born_leader.png",
           "bonus": {
             "name": "Born Leader",
-            "desc": "Increases teammate efficiency by 8%."
+            "desc": "Efficiency increases by 8%."
           },
           "unlock_level": 16,
           "rank_costs": [
@@ -1643,12 +1644,12 @@
           "name": "Last Chance",
           "region": "Squad",
           "location": "Squad Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Increases how many times your AI teammates can revive you. Unlocks once every other skill in the Squad tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Increases the number of times your AI teammates can revive you before you die (1 more revival). Unlocks once every other skill in the Squad tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "+1 Revival",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -1669,7 +1670,7 @@
           "name": "Vehicle Drop-Off",
           "region": "Rebel Support",
           "location": "Tier 1: Request an SUV.",
-          "guide": "Calls in Rebel forces to drop off a vehicle nearby. Power 1: an SUV; Power 2: an armored vehicle; Power 3: a helicopter. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle/Prestige Crates were removed from sale in the August 2026 Last Rites update. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC. See the \"How to get the Gatling chopper\" guide.",
+          "guide": "Call for rebel mechanics to deliver a vehicle to your position. Upgrade to get a better vehicle: Pickup/SUV (Power 1), Armored vehicle (Power 2), Helicopter (Power 3). Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle/Prestige Crates were removed from sale in the August 2026 Last Rites update. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC. See the \"How to get the Gatling chopper\" guide.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/vehicle_drop_off.png",
           "tier_groups": [
@@ -1679,7 +1680,7 @@
             },
             {
               "levels": 3,
-              "text": "Request an armored vehicle."
+              "text": "Request an Armored vehicle."
             },
             {
               "levels": 3,
@@ -1691,22 +1692,22 @@
           "id": "skill_guns_for_hire",
           "name": "Guns for Hire",
           "region": "Rebel Support",
-          "location": "Tier 1: A small group of rebels fights alongside you.",
-          "guide": "Summons temporary Rebel fighters to fight alongside you; higher ranks bring more. Power 1: a small group of rebels; Power 2: a medium group of rebels; Power 3: a very large group of rebels.",
+          "location": "Tier 1: Request a small group of rebels to fight alongside you.",
+          "guide": "Call for rebel fighters to temporarily join you and add more firepower to your squad. Upgrade to add more fighters. Power 1: request a small group of rebels to fight alongside you; Power 2: request a large group of rebels to fight alongside you; Power 3: request the largest group of rebels to fight alongside you.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/guns_for_hire.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "A small group of rebels fights alongside you."
+              "text": "Request a small group of rebels to fight alongside you."
             },
             {
               "levels": 3,
-              "text": "A medium group of rebels fights alongside you."
+              "text": "Request a large group of rebels to fight alongside you."
             },
             {
               "levels": 3,
-              "text": "A very large group of rebels fights alongside you."
+              "text": "Request the largest group of rebels to fight alongside you."
             }
           ]
         },
@@ -1714,22 +1715,22 @@
           "id": "skill_mortar",
           "name": "Mortar",
           "region": "Rebel Support",
-          "location": "Tier 1: A single-target mortar strike.",
-          "guide": "Calls in a Rebel mortar strike on a marked area. Power 1: a single-target mortar strike; Power 2: multiple mortar strikes on the target; Power 3: multiple mortar strikes over a wide area.",
+          "location": "Tier 1: Request a mortar strike.",
+          "guide": "Designate the area where you want the rebels to deliver a destructive mortar strike. Upgrade to increase the area of effect. Power 1: request a mortar strike; Power 2: request multiple strikes; Power 3: request multiple strikes across a large area.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/mortar.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "A single-target mortar strike."
+              "text": "Request a mortar strike."
             },
             {
               "levels": 3,
-              "text": "Multiple mortar strikes on the target."
+              "text": "Request multiple strikes."
             },
             {
               "levels": 3,
-              "text": "Multiple mortar strikes over a wide area."
+              "text": "Request multiple strikes across a large area."
             }
           ]
         },
@@ -1737,22 +1738,22 @@
           "id": "skill_diversion",
           "name": "Diversion",
           "region": "Rebel Support",
-          "location": "Tier 1: A small group of rebels draws enemies away.",
-          "guide": "Has Rebels stage an attack from another direction to draw enemies away. Power 1: a small group of rebels; Power 2: a large group of rebels; Power 3: the largest group of rebels.",
+          "location": "Tier 1: Request a small rebel flanking element.",
+          "guide": "Indicate a position to send a tactical rebel squad who will create a diversion. Upgrade to send a larger tactical rebel squad. Power 1: request a small rebel flanking element; Power 2: request a large rebel flanking element; Power 3: request the largest rebel flanking element.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/diversion.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "A small group of rebels draws enemies away."
+              "text": "Request a small rebel flanking element."
             },
             {
               "levels": 3,
-              "text": "A large group of rebels draws enemies away."
+              "text": "Request a large rebel flanking element."
             },
             {
               "levels": 3,
-              "text": "The largest group of rebels draws enemies away."
+              "text": "Request the largest rebel flanking element."
             }
           ]
         },
@@ -1760,22 +1761,22 @@
           "id": "skill_spotting",
           "name": "Spotting",
           "region": "Rebel Support",
-          "location": "Tier 1: Rebels mark enemies in a small area.",
-          "guide": "Has Rebels mark nearby enemies; higher ranks widen the detection area. Power 1: marks enemies in a small area; Power 2: marks enemies in a large area; Power 3: marks enemies in the largest area. Only marks enemies, not intel or objectives.",
+          "location": "Tier 1: Request recon of a small area.",
+          "guide": "Designate the area you want rebel spotters to mark all enemies. Upgrade to enlarge the scouting area. Power 1: request recon of a small area; Power 2: request recon of a large area; Power 3: request recon of the largest area. Only marks enemies, not intel or objectives.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/spotting.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "Rebels mark enemies in a small area."
+              "text": "Request recon of a small area."
             },
             {
               "levels": 3,
-              "text": "Rebels mark enemies in a large area."
+              "text": "Request recon of a large area."
             },
             {
               "levels": 3,
-              "text": "Rebels mark enemies in the largest area."
+              "text": "Request recon of the largest area."
             }
           ]
         }
@@ -1873,12 +1874,16 @@
           "id": "wpn_vector_45_acp",
           "name": "Vector .45 ACP",
           "region": "Submachine Gun",
-          "lat": -13.4959,
-          "long": -64.125,
-          "location": "Media Luna · Just east of F.O.B. Buitre · 📍 -13.4959, -64.125",
+          "lat": -13.4685,
+          "long": -64.1243,
+          "location": "Media Luna · Just east of F.O.B. Buitre · 📍 -13.4685, -64.1243",
           "guide": "Close-quarters favourite: very high fire rate. Stealth pick: subsonic rounds keep it discreet; pair it with an extended magazine.",
           "stealth": true,
-          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg"
+          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/wc_media_luna_02_map.jpg",
+            "/Images/wildlands/spots/wc_media_luna_02_building.jpg"
+          ]
         },
         {
           "id": "wpn_mk249",
@@ -2029,7 +2034,7 @@
       ],
       "quest_name": "Store Highlights",
       "region": "In-game Store",
-      "description": "In-game Store Highlights packs. Each pack lists its Store path, credit price, and the items in that pack. Tick a pack when you own it, and tick each included item once it is unlocked. Weapons Collection 2, R6 Collection, and Virtuous Venom are listed as packs; open each pack in the Store to see its full item list.",
+      "description": "In-game Store Highlights packs. Each pack lists its Store path, credit price, and the items in that pack. Tick a pack when you own it, and tick each included item once it is unlocked. Weapons Collection 2, R6 Collection, and Virtuous Venom are listed as packs; open each pack in the Store to see its full item list. Prices shown are console Store credits (PC/Steam prices may differ).",
       "items": [
         {
           "id": "store_hl_weapons_collection_2",
@@ -2038,7 +2043,7 @@
           "location": "In-game Store → Highlights · 1600 credits",
           "category": "Store pack",
           "tags": "store highlights dlc collection weapons",
-          "guide": "How to get: In-game Store → Highlights → Weapons Collection 2. Price: 1600 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Weapons Collection 2. Price: 1600 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Enjoy a vast array of weapons with this special collection.\n\nIncluded items (6): REVSG-12, FRF-2, KSVK, Z93 AMR, AK-74, AC-AR.",
           "code": "ST-HL-01"
         },
         {
@@ -2048,7 +2053,7 @@
           "location": "In-game Store → Highlights · 1000 credits",
           "category": "Store pack",
           "tags": "store highlights dlc vehicle pack santa blanca helicopter fleet",
-          "guide": "How to get: In-game Store → Highlights → Santa Blanca Fleet. Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Santa Blanca Helicopter; Santa Blanca Trophy Buggy; Santa Blanca APC; Trophy Truck.\n\nThis is a vehicle pack. The Santa Blanca Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Santa Blanca Fleet. Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Santa Blanca Helicopter; Santa Blanca Trophy Buggy; Santa Blanca APC; Trophy Truck.\n\nThis is a vehicle pack. The Santa Blanca Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: The cartel's trophy collection just changed owners! Fly it, drive it, crash it, it's not like you paid for it!\n\nIncluded items (4): Santa Blanca Helicopter, Santa Blanca Trophy Buggy, Santa Blanca APC, Trophy Truck.",
           "code": "ST-HL-02"
         },
         {
@@ -2058,7 +2063,7 @@
           "location": "In-game Store → Highlights tile · pack page is Store → Collections → El Patrón · 1000 credits",
           "category": "Store pack",
           "tags": "store highlights collections dlc el patron vip gold",
-          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Gold cars, gold rifle, gold everything! The El Patrón Collection is for Ghosts who think stealth is overrated. The cartel will see you coming from three valleys away, but hey, at least you'll look rich!\n\nIncluded items (4): VIP Muscle Car, VIP Sports Car, VIP SUV, Gold.",
           "code": "ST-HL-03"
         },
         {
@@ -2068,7 +2073,7 @@
           "location": "In-game Store → Highlights · 800 credits",
           "category": "Store pack",
           "tags": "store highlights dlc vehicle pack unidad helicopter fleet",
-          "guide": "How to get: In-game Store → Highlights → Unidad Fleet. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Unidad Helicopter; Unidad Buggy; Unidad APC.\n\nThis is a vehicle pack. The Unidad Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Unidad Fleet. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Unidad Helicopter; Unidad Buggy; Unidad APC.\n\nThis is a vehicle pack. The Unidad Helicopter is an armed drop-off chopper. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: With this set of vehicles, the power of the Unidad is within easy reach.\n\nIncluded items (3): Unidad Helicopter, Unidad Buggy, Unidad APC.",
           "code": "ST-HL-04"
         },
         {
@@ -2078,7 +2083,7 @@
           "location": "In-game Store → Highlights · 4800 credits, sale price 3600 credits (−25%)",
           "category": "Store pack",
           "tags": "store highlights dlc collection r6 rainbow six",
-          "guide": "How to get: In-game Store → Highlights → R6 Collection. Price: 4800 credits, shown on sale for 3600 credits (−25%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → R6 Collection. Price: 4800 credits, shown on sale for 3600 credits (−25%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Unlock all the Rainbow Six® Siege operators Iconic Skins available in Tom Clancy's Ghost Recon® Wildlands with this dedicated collection. Also including the Caveira Equipment Set.\n\nIncluded items (42): Jackal, Thatcher, Dokkaebi, Montagne, Blitz, Alibi, Fuze, Ying, Ela, Valkyrie, Twitch, Glaz, Thermite, IQ, Kapkan, Maestro, Mira, Capitão, Zofia, Smoke, Doc, Jager, Lion, Hibana, Vigil, Mute, Blackbeard, Buck, Castle, Rook, Tachanka, Pulse, Bandit, Frost, Sledge, Caveira, Ash, Luison, 416, Caveira Gloves, Wrapped Shemagh, 1 Hole Skull Balaclava.",
           "code": "ST-HL-05"
         },
         {
@@ -2088,7 +2093,7 @@
           "location": "In-game Store → Highlights · 2700 credits, sale price 1500 credits (−44%)",
           "category": "Store pack",
           "tags": "store highlights dlc collection virtuous venom",
-          "guide": "How to get: In-game Store → Highlights → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Highlights → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: The Virtuous Venom Collection is tailored for the sneakiest of Ghosts! Screaming your name dramatically should you fail is not part of your assignment, Nomaaaad!\n\nIncluded items (26): Gorka Outfit, SR-1 Chameleon, Dragunov SVD Guerrilla, 1911 Marsoc, Vector .45 ACP Venom, REVSG-12, Crye Combat Shirt 2, Infiltrator Shirt, Insulated Sleeveless, Mossy Pants, Handprint, Soot Face B, Soot Face A, Scott Mitchell, Pixels Camo, Camo Tattoo, Japanese Devil, Ninja Balaclava, CBRN Half Mask, Tactical Scarf, Halo Mask, Skull Eye Patch, Conviction NVG, Skull Balaclava, Monocular NVG, Skull Mask.",
           "code": "ST-HL-06"
         },
         {
@@ -2160,13 +2165,73 @@
           "tags": "store vehicle unidad apc fleet",
           "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Highlights → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
           "code": "ST-HL-13"
+        },
+        {
+          "id": "store_hl_coalition_slayer",
+          "name": "Coalition Slayer",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 2700 credits, sale price 1500 credits (−44%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc collection coalition slayer weapons cosmetics",
+          "guide": "How to get: In-game Store → Highlights → Coalition Slayer. Price: 2700 credits, sale price 1500 credits (−44%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Who wants toast?! The CQC and fatality aficionados! When do they want it? Right now! Rip and tear with the Coalition Slayer collection, until it's done of course!\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (41): P90 Glory, SR-635 Jaw, SMG 11 Dragon, MK-48 Wasteland, PP19 Executioner, Stoner Veteran, AK-12 Victory, P90 Doorkicker, 9x19VSN Replicant, SPAS-12 Skulls and Blood, Cholo T-Shirt, Tactical Elbow Pads, Adaptation Jacket, Sneakers, Karambit, Dog Tags, Street Art, I Am The Weapon, Headset D, ACH Helmet, Face Protection, Doom Mask, Chopper Helmet, Iguana, Shark, Tactical Tailor MAV, Dragon, UCP-D, KT Neptune, Elite, Red, NWU III, PenCott SD, PenCott MP, KT Raid, Urban ERDL, Khaki Netting, KT Banshee, PenCott SS, US ABU 2, KT Pontus.",
+          "code": "ST-HL-14"
+        },
+        {
+          "id": "store_hl_splinter_cell_equipment",
+          "name": "Splinter Cell® Equipment",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 1117 credits, sale price 700 credits (−37%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc splinter cell equipment fourth echelon nvg",
+          "guide": "How to get: In-game Store → Highlights → Splinter Cell® Equipment. Price: 1117 credits, sale price 700 credits (−37%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Be ready for silent operations with this set of equipment specially recommended by Fourth Echelon's agents.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (7): Splinter Cell®, Five Seven Blacklist, SC 4000, Special NVG, Panoramic NVG, Echelon Gloves, Echelon.",
+          "code": "ST-HL-15"
+        },
+        {
+          "id": "store_hl_caveira_bundle",
+          "name": "Caveira Bundle",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 800 credits, sale price 400 credits (−50%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc caveira bundle rainbow six luison 416",
+          "guide": "How to get: In-game Store → Highlights → Caveira Bundle. Price: 800 credits, sale price 400 credits (−50%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Play as Caveira from Rainbow Six® Siege with this exclusive bundle; also including her famous 'Luison' handgun.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (5): Caveira, Luison, 416, Caveira Gloves, 1 Hole Skull Balaclava.",
+          "code": "ST-HL-16"
+        },
+        {
+          "id": "store_hl_veteran",
+          "name": "Veteran",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 700 credits, sale price 400 credits (−43%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc veteran ww2 luger bren",
+          "guide": "How to get: In-game Store → Highlights → Veteran. Price: 700 credits, sale price 400 credits (−43%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Fight 'Old School' with these legends from the battlefields of World War II.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (7): Luger, Veteran Bren, Tropic Lightning, Big Red One, WWI General's Steel Pot, WWII Tank, M90K.",
+          "code": "ST-HL-17"
+        },
+        {
+          "id": "store_hl_battle",
+          "name": "Battle",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 600 credits, sale price 400 credits (−33%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc weapon pack battle rifles ak12 bren mk17 6p41",
+          "guide": "How to get: In-game Store → Highlights → Battle. Price: 600 credits, sale price 400 credits (−33%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: In love with firepower? This set of rifles leans on the heavy side.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (13): AK-12, 805 Bren A2, MK 17, 6P41, Long Barrel - 805 Bren A2, Long Barrel - Mk 17, RUS Red Dot & G33, Shift Short Angled Grip, Large (50) - 7.62x39 Magazine, Foregrip V4, Compensated Buttstock - Mk 17, Short Stock - 805 Bren A2, Russian Red Dot.",
+          "code": "ST-HL-18"
+        },
+        {
+          "id": "store_hl_sniper",
+          "name": "Sniper",
+          "region": "Store · Highlights",
+          "location": "In-game Store → Highlights · 600 credits, sale price 400 credits (−33%, console)",
+          "category": "Store pack",
+          "tags": "store highlights dlc weapon pack sniper rifles l115a3 g28 sr25 msr srsa1",
+          "guide": "How to get: In-game Store → Highlights → Sniper. Price: 600 credits, sale price 400 credits (−33%). (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: From bolt actions to semi-autos, you'll have all the rifles you need.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (12): L115A3, G28, SR25, MSR, SRSA1, Shift Short Angled Grip, Digital Scope, Foregrip V4, Compensated Buttstock - SR25, T5Xi Tactical, G28 (scope), POSP.",
+          "code": "ST-HL-19"
         }
       ]
     },
     "store_collections": {
       "quest_name": "Store Collections",
       "region": "In-game Store",
-      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone. The list follows the platform you picked: the Steam Store sells more packs here than PlayStation.",
+      "description": "In-game Store Collections packs added after Battle Crates and Prestige Crates were removed from sale in Title Update 1.32 (Last Rites, August 2026). Challenge Rewards is FREE. Other packs use Ghost Recon credits. If a pack list scrolls, open the pack in the Store to see every remaining item. Armed Vehicle Drop-Off choppers come from these Store vehicle packs and free Challenge Rewards, not from Rebel Ops alone. The list follows the platform you picked: the Steam Store sells more packs here than PlayStation. Prices shown are console Store credits (PC/Steam prices may differ).",
       "items": [
         {
           "id": "store_cl_ghost_raccoon",
@@ -2175,7 +2240,7 @@
           "location": "In-game Store → Collections · 1700 credits, sale price 800 credits (−53%)",
           "category": "Store pack",
           "tags": "store collections dlc weapons ghost raccoon",
-          "guide": "How to get: In-game Store → Collections → Ghost Raccoon. Price: 1700 credits, shown on sale for 800 credits (−53%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: 6P41 Reaper; SRSA1 Black Widow; Vector Spectra; Whisper; Sun's Out? Guns Out!.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Ghost Raccoon. Price: 1700 credits, shown on sale for 800 credits (−53%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: 6P41 Reaper; SRSA1 Black Widow; Vector Spectra; Whisper; Sun's Out? Guns Out!.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nAlso featured under Store → Highlights.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Over here, stranger! If you want a fighting chance out there, you best tune up with the Ghost Raccoon Collection.\n\nIncluded items (6): 6P41 Reaper, SRSA1 Black Widow, Vector Spectra, Whisper, Sun's Out? Guns Out!, Bomber Jacket.",
           "code": "ST-CL-01"
         },
         {
@@ -2185,7 +2250,7 @@
           "location": "In-game Store → Collections → El Patrón (also listed on Highlights) · 1000 credits",
           "category": "Store pack",
           "tags": "store collections dlc el patron vip gold",
-          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → El Patrón (also listed on Highlights). Price: 1000 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: VIP Muscle Car; VIP Sports Car; VIP SUV; Gold.\n\nThe pack page says the VIP Muscle Car is delivered in Barvechos, Charlie, Ocoro Delta and Tabacal Bravo, and that you can also spawn the pack vehicles anywhere with Rebel Vehicle Drop-Off.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Gold cars, gold rifle, gold everything! The El Patrón Collection is for Ghosts who think stealth is overrated. The cartel will see you coming from three valleys away, but hey, at least you'll look rich!\n\nIncluded items (4): VIP Muscle Car, VIP Sports Car, VIP SUV, Gold.",
           "code": "ST-CL-02"
         },
         {
@@ -2195,7 +2260,7 @@
           "location": "In-game Store → Collections · 1200 credits",
           "category": "Store pack",
           "tags": "store collections dlc vehicles motors rotors helicopter jet",
-          "guide": "How to get: In-game Store → Collections → Motors & Rotors. Price: 1200 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Private Jet; Rescue Helicopter; Zeus SUV; Armored Digger; Supercharged Sedan.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nVehicle pack for Store Collections. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Motors & Rotors. Price: 1200 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Private Jet; Rescue Helicopter; Zeus SUV; Armored Digger; Supercharged Sedan.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nVehicle pack for Store Collections. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: A Motors & Rotors Collection built for impossible escapes and hot pursuits, worthy of John Tanner himself!\n\nIncluded items (13): Private Jet, Rescue Helicopter, Zeus SUV, Armored Digger, Supercharged Sedan, Tractor, Vintage Car, Rescue Truck, Vintage Van, Family Sedan, Regular Sedan, Zeus Pickup, Tanker.",
           "code": "ST-CL-03"
         },
         {
@@ -2205,7 +2270,7 @@
           "location": "In-game Store → Collections · 1700 credits, sale price 1200 credits (−29%)",
           "category": "Store pack",
           "tags": "store collections dlc weapons equipment",
-          "guide": "How to get: In-game Store → Collections → Equipment Collection. Price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: M40A5 Golden Sun; MK 17 Tiger Fang; Tracker; Traditional; Tracker.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Equipment Collection. Price: 1700 credits, shown on sale for 1200 credits (−29%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: M40A5 Golden Sun; MK 17 Tiger Fang; Tracker; Traditional; Tracker.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nAlso featured under Store → Highlights.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Enjoy a vast array of equipment with this special collection.\n\nIncluded items (11): M40A5 Golden Sun, MK 17 Tiger Fang, Tracker, Traditional, Tracker (second listing), Turtle, Flecktarn Standard, Los Extranjeros, Tiger, Cheetah, Yellow.",
           "code": "ST-CL-04"
         },
         {
@@ -2215,7 +2280,7 @@
           "location": "In-game Store → Collections · FREE",
           "category": "Store pack",
           "tags": "store collections challenge rewards free honey badger",
-          "guide": "How to get: In-game Store → Collections → Challenge Rewards. Price: FREE.\n\nOpen the in-game Store from the main menu or pause menu. Claim this collection for free; it does not spend Ghost Recon credits.\n\nClaiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Honey Badger; Caiman T-Shirt; Rainbow Six T-Shirt; Evil Sun T-Shirt; El Tio Pants.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nStore text: rewards from long-lost challenges, free of charge. Title Update 1.32 made past Daily Challenge rewards free instead of a paid pack. Claim this collection even if you never finished those old challenges. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Challenge Rewards. Price: FREE.\n\nOpen the in-game Store from the main menu or pause menu. Claim this collection for free; it does not spend Ghost Recon credits.\n\nClaiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: Honey Badger; Caiman T-Shirt; Rainbow Six T-Shirt; Evil Sun T-Shirt; El Tio Pants.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nStore text: rewards from long-lost challenges, free of charge. Title Update 1.32 made past Daily Challenge rewards free instead of a paid pack. Claim this collection even if you never finished those old challenges. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle Crates and Prestige Crates were removed from sale in the August 2026 Last Rites update. After you own a vehicle, call Vehicle Drop-Off (Rebel Support Power 3) and cycle unlocked vehicles in the drop-off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Go on, have these rewards from long-lost challenges. Free of charge!\n\nIncluded items (10): Honey Badger, Caiman T-Shirt, Rainbow Six® T-Shirt, Evil Sun T-Shirt, El Tio Pants, Stars, Modern Artillery Cannon, Flames, El Tio Ghillie, Inferno.",
           "code": "ST-CL-05"
         },
         {
@@ -2225,7 +2290,7 @@
           "location": "In-game Store → Collections · 700 credits",
           "category": "Store pack",
           "tags": "store collections dlc drilling thermite msr",
-          "guide": "How to get: In-game Store → Collections → Drilling. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: MSR Thermite; Thermite Tank Top; Thermite C; Thermite A; Thermite B.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Drilling. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: MSR Thermite; Thermite Tank Top; Thermite C; Thermite A; Thermite B.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: For your renovations, trust the industry leaders in drilling tools!\n\nIncluded items (5): MSR Thermite, Thermite Tank Top, Thermite C, Thermite A, Thermite B.",
           "code": "ST-CL-06"
         },
         {
@@ -2235,7 +2300,7 @@
           "location": "In-game Store → Collections · 400 credits",
           "category": "Store pack",
           "tags": "store collections dlc facial paints london",
-          "guide": "How to get: In-game Store → Collections → Facial Paints. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: L115A3 London Call; London Calling T-Shirt; Ankle Boots; United Kingdom; Russia.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Facial Paints. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBuying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nItems shown in the pack: L115A3 London Call; London Calling T-Shirt; Ankle Boots; United Kingdom; Russia.\n\nThe pack list continues past the items named here. Open the pack in the Store to see any remaining rows.\n\nThe store page marks this pack unavailable in Ghost War.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Are you proud of your country? We will help you show it.\n\nIncluded items (5): L115A3 London Call, London Calling T-Shirt, Ankle Boots, United Kingdom, Russia.",
           "code": "ST-CL-07"
         },
         {
@@ -2599,7 +2664,7 @@
             "pc"
           ],
           "tags": "steam store collections predator",
-          "guide": "How to get: In-game Store → Collections → Predator. Price: 2197 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nThe Store says these items are also available in the Predator Premium Pack DLC. Open the pack in the Store to see every included item.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Predator. Price: 2197 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nThe Store says these items are also available in the Predator Premium Pack DLC. Open the pack in the Store to see every included item.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: If it bleeds, we can kill it. Even the odds against the Predator with these exclusive items. Also available in the Predator Premium Pack DLC.\n\nIncluded items (8): R93 LRS2, M16, Predator T-Shirt, Tank Top + Predator Wristblades, Dutch, Poncho, Muddy Dutch (variants), Predator Helmet.",
           "code": "ST-CL-43"
         },
         {
@@ -2641,7 +2706,7 @@
             "pc"
           ],
           "tags": "steam store collections splinter cell equipment",
-          "guide": "How to get: In-game Store → Collections → Splinter Cell Equipment. Price: 1117 credits, shown on sale for 700 credits (−37%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Splinter Cell Equipment. Price: 1117 credits, shown on sale for 700 credits (−37%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Be ready for silent operations with this set of equipment specially recommended by Fourth Echelon's agents.\n\nIncluded items (7): Splinter Cell®, Five Seven Blacklist, SC 4000, Special NVG, Panoramic NVG, Echelon Gloves, Echelon.",
           "code": "ST-CL-46"
         },
         {
@@ -2655,7 +2720,7 @@
             "pc"
           ],
           "tags": "steam store collections virtuous venom",
-          "guide": "How to get: In-game Store → Collections → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Virtuous Venom. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: The Virtuous Venom Collection is tailored for the sneakiest of Ghosts! Screaming your name dramatically should you fail is not part of your assignment, Nomaaaad!\n\nIncluded items (26): Gorka Outfit, SR-1 Chameleon, Dragunov SVD Guerrilla, 1911 Marsoc, Vector .45 ACP Venom, REVSG-12, Crye Combat Shirt 2, Infiltrator Shirt, Insulated Sleeveless, Mossy Pants, Handprint, Soot Face B, Soot Face A, Scott Mitchell, Pixels Camo, Camo Tattoo, Japanese Devil, Ninja Balaclava, CBRN Half Mask, Tactical Scarf, Halo Mask, Skull Eye Patch, Conviction NVG, Skull Balaclava, Monocular NVG, Skull Mask.",
           "code": "ST-CL-47"
         },
         {
@@ -2669,7 +2734,7 @@
             "pc"
           ],
           "tags": "steam store collections coalition slayer",
-          "guide": "How to get: In-game Store → Collections → Coalition Slayer. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Coalition Slayer. Price: 2700 credits, shown on sale for 1500 credits (−44%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Who wants toast?! The CQC and fatality aficionados! When do they want it? Right now! Rip and tear with the Coalition Slayer collection, until it's done of course!\n\nIncluded items (41): P90 Glory, SR-635 Jaw, SMG 11 Dragon, MK-48 Wasteland, PP19 Executioner, Stoner Veteran, AK-12 Victory, P90 Doorkicker, 9x19VSN Replicant, SPAS-12 Skulls and Blood, Cholo T-Shirt, Tactical Elbow Pads, Adaptation Jacket, Sneakers, Karambit, Dog Tags, Street Art, I Am The Weapon, Headset D, ACH Helmet, Face Protection, Doom Mask, Chopper Helmet, Iguana, Shark, Tactical Tailor MAV, Dragon, UCP-D, KT Neptune, Elite, Red, NWU III, PenCott SD, PenCott MP, KT Raid, Urban ERDL, Khaki Netting, KT Banshee, PenCott SS, US ABU 2, KT Pontus.",
           "code": "ST-CL-48"
         },
         {
@@ -2683,7 +2748,7 @@
             "pc"
           ],
           "tags": "steam store collections spartan general",
-          "guide": "How to get: In-game Store → Collections → Spartan General. Price: 2300 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Spartan General. Price: 2300 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: From mythological labours and ancient battlefields to modern war zones, the spirit of a calm and reasonable person always endures with the Spartan General Collection!\n\nIncluded items (14): Navy Uniform, Air Force Uniform, Marine Uniform, P90 Mirmillo, MK14 Captain, Model 1887, SPAS-12 Secutor, US Desert, MK249 America, Sphinx, Centaur, Hydra, Warrior, Copper.",
           "code": "ST-CL-49"
         },
         {
@@ -2697,7 +2762,7 @@
             "pc"
           ],
           "tags": "steam store collections yeti hunter",
-          "guide": "How to get: In-game Store → Collections → Yeti Hunter. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Yeti Hunter. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Gear up to find the huge, hairy beast that's been sighted in the Andes for decades.\n\nIncluded items (3): Yeti Hunter, Ice Shard, Hivernal.",
           "code": "ST-CL-50"
         },
         {
@@ -2711,7 +2776,7 @@
             "pc"
           ],
           "tags": "steam store collections veteran",
-          "guide": "How to get: In-game Store → Collections → Veteran. Price: 700 credits, shown on sale for 400 credits (−43%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Veteran. Price: 700 credits, shown on sale for 400 credits (−43%).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nSale prices can change. Use the price the Store shows when you buy.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Fight 'Old School' with these legends from the battlefields of World War II.\n\nIncluded items (7): Luger, Veteran Bren, Tropic Lightning, Big Red One, WWI General's Steel Pot, WWII Tank, M90K.",
           "code": "ST-CL-51"
         },
         {
@@ -2725,7 +2790,7 @@
             "pc"
           ],
           "tags": "steam store collections civil war",
-          "guide": "How to get: In-game Store → Collections → Civil War. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Civil War. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: This ain't no reenactment. Use yesterday's weapons to rule the battlefield of today.\n\nIncluded items (5): Musket, Stampede, Peacemaker, .357 Joker, Cowboy Boots.",
           "code": "ST-CL-52"
         },
         {
@@ -2739,7 +2804,7 @@
             "pc"
           ],
           "tags": "steam store collections cyber",
-          "guide": "How to get: In-game Store → Collections → Cyber. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Cyber. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Cyborgs don't feel pain. The same can't be said about their enemies.\n\nIncluded items (5): TAR-21 Predator, Cyber, Classic Gargoyles, Plate Carrier, Steel.",
           "code": "ST-CL-53"
         },
         {
@@ -2753,7 +2818,7 @@
             "pc"
           ],
           "tags": "steam store collections day of the skull",
-          "guide": "How to get: In-game Store → Collections → Day of the Skull. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.",
+          "guide": "How to get: In-game Store → Collections → Day of the Skull. Price: 700 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store).\n\nTick this card when you own the pack.\n\nOpen the pack in the Store to see every included item. This card tracks the pack itself.\n\nAfter Title Update 1.32 (Last Rites, August 2026), Battle Crates and Prestige Crates are no longer sold. Store packs and Collections are bought or claimed directly.\n\nPrices shown are console Store credits (PC/Steam prices may differ).\n\nIn-game description: Ghosts never fear Skulls... Celebrate Day of the Skulls with a full pack to scare the Santa Blanca cartel!\n\nIncluded items (5): Day of the Skull (costume), Bandages, Phantom Mask, Motorbike Helmet, Day of the Skull (camo/item).",
           "code": "ST-CL-54"
         },
         {
@@ -2853,6 +2918,140 @@
           "tags": "steam store vehicle unidad apc fleet",
           "guide": "How to get: included in the Unidad Fleet pack. In-game Store → Collections → Unidad Fleet. Pack price: 800 credits.\n\nTick this card once the vehicle is unlocked on your account.\n\nOnce unlocked, call it with Rebel Vehicle Drop-Off if it is a drop-off vehicle, or spawn it from a rally / vehicle list if the pack says so. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC.\n\nThe store page marks this pack unavailable in Ghost War.",
           "code": "ST-CL-61"
+        }
+      ]
+    },
+    "store_weapon_packs": {
+      "quest_name": "Store Weapon Packs",
+      "region": "In-game Store",
+      "description": "In-game Store Weapon Packs (weapons, scopes, and magazines). Prices shown are console Store credits (PC/Steam prices may differ). Tick each pack once you own it.",
+      "items": [
+        {
+          "id": "store_wp_commando",
+          "name": "Commando",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc commando mk14 m1891 svd pp19",
+          "guide": "How to get: In-game Store → Weapon Packs → Commando. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Raid enemy camps with this mix of sniper rifles and submachine guns.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (14): MK14, M1891, Dragunov (SVD), PP19, T5Xi Tactical, Compensated Buttstock - SVD, Foregrip V4, Long Barrel - PP19, AFG, Panoramic Sight, Russian Red Dot, G28, Short Barrel - SVD, TA31H.",
+          "code": "ST-WP-01"
+        },
+        {
+          "id": "store_wp_strategist",
+          "name": "Strategist",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc strategist hti l85a2 mk249 mg121 d-50",
+          "guide": "How to get: In-game Store → Weapon Packs → Strategist. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Above the fray or wading through it, use this pack to take charge of the battle.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (15): HTI, L85A2, Mk249, MG121, D-50, Foregrip V4, AFG, Short Barrel - MG121, Digital Scope, Shift Short Angled Grip, Panoramic Sight, TA31H, Folded Buttstock - MG121, TARS101, Foregrip V2.",
+          "code": "ST-WP-02"
+        },
+        {
+          "id": "store_wp_cqc",
+          "name": "CQC",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc cqc 9x19vsn sr-635 mpx p90 spas-12",
+          "guide": "How to get: In-game Store → Weapon Packs → CQC. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Face your enemy up close and personal with this arsenal in your tool box.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (15): 9x19VSN, SR-635, MPX, P90, SPAS-12, Shift Short Angled Grip, Compensator - Small Caliber, Compensator - Medium Caliber, Compensator - Shotgun, Foregrip V4, EXPS3, Suppressor - Shotgun, Short Barrel - SR-635, Panoramic Sight, Micro T-1.",
+          "code": "ST-WP-03"
+        },
+        {
+          "id": "store_wp_assault",
+          "name": "Assault",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 600 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc assault g2 tar-21 stoner scorpion super shorty",
+          "guide": "How to get: In-game Store → Weapon Packs → Assault. Price: 600 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Improvise, adapt, and overcome with this versatile pack of weapons.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (11): G2, TAR-21, Stoner LMG A1, Scorpion EVO 3, Super Shorty, EXPS3, Foregrip V4, PK-AS, EXPS & G33, Long Barrel - TAR-21, RUS Red Dot & G33.",
+          "code": "ST-WP-04"
+        },
+        {
+          "id": "store_wp_scopes",
+          "name": "Scopes",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 250 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc scopes sights optics",
+          "guide": "How to get: In-game Store → Weapon Packs → Scopes. Price: 250 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Unlock all available scopes.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (16): TA31H, CompM4, G28, Panoramic Sight, POSP, Micro T-1 & G33, TARS101, Digital Scope, Russian Red Dot, EXPS3, PKS-07, Micro T-1, PK-AS, RUS Red Dot & G33, EXPS & G33, T5Xi Tactical.",
+          "code": "ST-WP-05"
+        },
+        {
+          "id": "store_wp_magazines",
+          "name": "Magazines",
+          "region": "Store · Weapon Packs",
+          "location": "In-game Store → Weapon Packs · 420 credits (console)",
+          "category": "Store pack",
+          "tags": "store weapon packs dlc magazines extended mags",
+          "guide": "How to get: In-game Store → Weapon Packs → Magazines. Price: 420 credits. (Prices shown are console Store credits (PC/Steam prices may differ).)\n\nIn-game description: Unlock all available magazines.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Buying or claiming the pack unlocks every item in it. Tick this card when you own the pack.\n\nIncluded items (34): Large (50) - 5.56 PMAG, Large (50) - Drum Magazine, Large (50) - 5.56 STANAG, Large (30) - SASG-12, Extended (200) - MK-48, Extended (15) - M1911, Extended (20) - P45T, Extended (15) - P227, Extended (30) - 5.7 USG, Extended (30) - SR3M, Extended (30) - SR-635, Extended (30) - Mk 17, Extended (25) - Vector .45, Extended (20) - MK14, Extended (20) - G28, Extended (10) - MSR, Extended (10) - SR-1, Extended (10) - SRSA1, Extended (20) - SVD, Extended (20) - M1891, Extended (25) - M9, Extended (30) - MPX, Extended (30) - PSG, Extended (30) - Scorpion EVO 3, Extended (30) - 9x19VSN, Extended (30) - MP7, Extended (20) - P12, Extended (30) - AK-47, Extended (30) - 556xi, Extended (30) - 5.56 PMAG, Extended (30) - G36C, Extended (30) - 5.56 STANAG, Extended (8) - SPAS-12, Extended (10) - SASG-12.",
+          "code": "ST-WP-06"
+        }
+      ]
+    },
+    "store_boosters": {
+      "quest_name": "Store Boosters",
+      "region": "In-game Store",
+      "description": "In-game Store Boosters. Each booster lists its Store path and credit price. Tick a booster when you have bought it. Supplies Pack gives 12,000 of each supply and is not compatible with Ghost Mode, Narco Road, and Fallen Ghosts. Skill Points Pack gives 16 Skill Points. Short, Medium, and Long XP Boosters last 2, 4, and 8 hours. Prices shown are console Store credits (PC/Steam prices may differ).",
+      "items": [
+        {
+          "id": "store_bo_supplies_pack",
+          "name": "Supplies Pack",
+          "region": "Store · Boosters",
+          "location": "In-game Store → Boosters · 800 credits",
+          "category": "Store pack",
+          "tags": "store boosters supplies pack gasoline comms medicine food",
+          "guide": "How to get: In-game Store → Boosters → Supplies Pack. Price: 800 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nGives 12,000 of each supply (Gasoline, Comms, Medicine, Food). The supplies are activated right after purchase and added to your current Campaign save. Not compatible with Ghost Mode, Narco Road and Fallen Ghosts.\n\nTick this card when you have bought the pack.",
+          "code": "ST-BO-01"
+        },
+        {
+          "id": "store_bo_skill_points_pack",
+          "name": "Skill Points Pack",
+          "region": "Store · Boosters",
+          "location": "In-game Store → Boosters · 800 credits",
+          "category": "Store pack",
+          "tags": "store boosters skill points pack",
+          "guide": "How to get: In-game Store → Boosters → Skill Points Pack. Price: 800 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nGives 16 Skill Points. Activated right after purchase and added to your current Campaign save. Not compatible with Ghost Mode, Narco Road and Fallen Ghosts.\n\nTick this card when you have bought the pack.",
+          "code": "ST-BO-02"
+        },
+        {
+          "id": "store_bo_tier_one_booster",
+          "name": "Tier One Booster",
+          "region": "Store · Boosters",
+          "location": "In-game Store → Boosters · 400 credits",
+          "category": "Store pack",
+          "tags": "store boosters tier one booster xp",
+          "guide": "How to get: In-game Store → Boosters → Tier One Booster. Price: 400 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nReach Tier One faster: +50% XP for you and +25% XP for your teammates. Duration: 2 hours real time. Note: Tier One boosters only apply to Tier Points.\n\nTick this card when you have bought the booster.",
+          "code": "ST-BO-03"
+        },
+        {
+          "id": "store_bo_short_xp_booster",
+          "name": "Short XP Booster",
+          "region": "Store · Boosters",
+          "location": "In-game Store → Boosters · 480 credits",
+          "category": "Store pack",
+          "tags": "store boosters short xp booster",
+          "guide": "How to get: In-game Store → Boosters → Short XP Booster. Price: 480 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBooster efficiency: +50% XP for yourself and +25% XP for teammates. Duration: 2 hours real time after activation. Does not apply to Tier points.\n\nTick this card when you have bought the booster.",
+          "code": "ST-BO-04"
+        },
+        {
+          "id": "store_bo_medium_xp_booster",
+          "name": "Medium XP Booster",
+          "region": "Store · Boosters",
+          "location": "In-game Store → Boosters · 800 credits",
+          "category": "Store pack",
+          "tags": "store boosters medium xp booster",
+          "guide": "How to get: In-game Store → Boosters → Medium XP Booster. Price: 800 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBooster efficiency: +50% XP for yourself and +25% XP for teammates. Duration: 4 hours real time after activation. Does not apply to Tier points.\n\nTick this card when you have bought the booster.",
+          "code": "ST-BO-05"
+        },
+        {
+          "id": "store_bo_long_xp_booster",
+          "name": "Long XP Booster",
+          "region": "Store · Boosters",
+          "location": "In-game Store → Boosters · 1300 credits",
+          "category": "Store pack",
+          "tags": "store boosters long xp booster",
+          "guide": "How to get: In-game Store → Boosters → Long XP Booster. Price: 1300 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBooster efficiency: +50% XP for yourself and +25% XP for teammates. Duration: 8 hours real time after activation. Does not apply to Tier points.\n\nTick this card when you have bought the booster.",
+          "code": "ST-BO-06"
         }
       ]
     },
@@ -4822,18 +5021,21 @@
         },
         {
           "region": "Media Luna",
-          "lat": -13.4974,
-          "long": -64.1855,
+          "lat": -13.4705,
+          "long": -64.1851,
           "id": "ksf_media_luna_05",
           "name": "Bolivia Buchon Blog",
-          "location": "Picture Evidence #5 of 9 · Just west of F.O.B. Buitre · 📍 -13.4974, -64.1855",
+          "location": "Picture Evidence #5 of 9 · Just west of F.O.B. Buitre · 📍 -13.4705, -64.1851",
           "category": "Document",
-          "guide": "In this blog post, Ramon Feliz comments on the creation of Unidad, questioning their integrity and effectiveness. Just west of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4974, Long -64.1855.",
+          "guide": "In this blog post, Ramon Feliz comments on the creation of Unidad, questioning their integrity and effectiveness. Just west of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4705, Long -64.1851.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_media_luna_05_map.jpg"
+          ],
           "tags": "kingslayer file document",
-          "map_x": 0.37795,
-          "map_y": 0.07471,
+          "map_x": 0.37827,
+          "map_y": 0.07163,
           "code": "KF-MED-05"
         },
         {
@@ -5491,7 +5693,7 @@
         {
           "region": "P.N. de Agua Verde",
           "lat": -15.2788,
-          "long": -61.5810,
+          "long": -61.581,
           "id": "ksf_p_n_de_agua_verde_03",
           "name": "An Offer You Can't Refuse",
           "location": "Recording #3 of 11 · Just north of Arroyo Baya, upstairs on the counter next to the sink and coffee maker in the gray building with green ALLALOLA lettering · 📍 -15.2788, -61.5810",
@@ -6270,7 +6472,7 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.1720,
+          "lat": -15.172,
           "long": -59.5767,
           "id": "ksf_villa_verde_04",
           "name": "Union Negotiations",
@@ -6383,7 +6585,7 @@
         {
           "region": "Villa Verde",
           "lat": -14.9382,
-          "long": -59.2960,
+          "long": -59.296,
           "id": "ksf_villa_verde_11",
           "name": "The Woman that Turned into a Tree",
           "location": "Legend #11 of 11 · At Imaybe Glade · 📍 -14.9382, -59.2960",
@@ -6905,18 +7107,22 @@
         },
         {
           "region": "Media Luna",
-          "lat": -13.4959,
-          "long": -64.125,
+          "lat": -13.4685,
+          "long": -64.1243,
           "id": "wc_media_luna_02",
           "name": "Vector .45 ACP",
-          "location": "Just east of F.O.B. Buitre · 📍 -13.4959, -64.125",
+          "location": "Just east of F.O.B. Buitre (ARMERIA building) · 📍 -13.4685, -64.1243",
           "category": "Submachine Gun",
-          "guide": "A high-tech, low recoil SMG. Just east of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4959, Long -64.125.",
+          "guide": "A high-tech, low recoil SMG. Inside the green ARMERIA building at F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4685, Long -64.1243.",
           "image_url": "/Images/wildlands/icons/weapon_case.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/wc_media_luna_02_map.jpg",
+            "/Images/wildlands/spots/wc_media_luna_02_building.jpg"
+          ],
           "tags": "weapon case",
-          "map_x": 0.38493,
-          "map_y": 0.07455,
+          "map_x": 0.38529,
+          "map_y": 0.0714,
           "code": "WC-MED-02"
         },
         {
@@ -6991,7 +7197,7 @@
           "name": "L115A3",
           "location": "Just east of El Yayo Cooperative · 📍 -13.6036, -61.7576",
           "category": "Sniper Rifle",
-          "guide": "This rifle fired the longest confirmed sniper kill. Just east of El Yayo Cooperative (A cocalero cooperative founded by El Yayo 30 years ago). 📍 Lat -13.6036, Long -61.7576.",
+          "guide": "This rifle fired the longest confirmed sniper kill. Just east of El Yayo Cooperative (A cocalero cooperative founded by El Yayo 30 years ago). 📍 Lat -13.6036, Long -61.7576. Gunsmith parts (verified in-game): Stock (Stock Buttstock); Scopes — TA31H, T5Xi Tactical (+Range/-Handling), Digital Scope (+Handling/-Accuracy,-Range), POSP (+Handling/-Range), PKS-07 (+Range/-Handling), G28 (+Range,+Handling), TARS101 (+Range,+Handling, Pucara); Trigger (Semi-Auto Only); Magazines — Standard (5) .338, Extended (10) (-Handling, Remanzo); Barrels — Standard Barrel, Long Barrel (+Damage,+Range,+Penetration/-Handling); Muzzles — Stock Muzzle, Suppressor (+Noise Reduction/-Handling), Skulls Suppressor (+Noise Reduction/-Handling).",
           "image_url": "/Images/wildlands/icons/weapon_case.png",
           "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
           "tags": "weapon case",
@@ -7316,7 +7522,7 @@
           "location_image_url": "/Images/wildlands/spots/wc_villa_verde_02.jpg",
           "tags": "weapon case",
           "map_x": 0.82404,
-          "map_y": 0.32870,
+          "map_y": 0.3287,
           "code": "WC-VVE-02"
         },
         {
@@ -9118,16 +9324,22 @@
         },
         {
           "region": "Pucara",
-          "lat": -17.9517,
-          "long": -64.6264,
+          "lat": -17.9364,
+          "long": -64.6216,
           "id": "sp_pucara_01",
           "name": "Skill Point #1 (+3)",
-          "location": "North of Charamokho Village · 📍 -17.9517, -64.6264",
-          "guide": "North of Charamokho Village (A remote farming village). 📍 Lat -17.9517, Long -64.6264.",
+          "location": "Charamokho Village (rooftop room) · 📍 -17.9364, -64.6216",
+          "guide": "In Charamokho Village (A remote farming village), on a wooden cabinet next to the bed inside the rooftop room on top of the 3-story brick building. 📍 Lat -17.9364, Long -64.6216.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
-          "map_x": 0.32748,
-          "map_y": 0.59445,
+          "location_images": [
+            "/Images/wildlands/spots/sp_pucara_01_map_wide.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_map_close.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_building.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_spot.jpg"
+          ],
+          "map_x": 0.32787,
+          "map_y": 0.5929,
           "code": "SP-PUC-01"
         },
         {
@@ -9580,7 +9792,7 @@
         },
         {
           "region": "Villa Verde",
-          "lat": -15.5060,
+          "lat": -15.506,
           "long": -59.1684,
           "id": "sp_villa_verde_08",
           "name": "Skill Point #8 (+1)",
@@ -11135,7 +11347,7 @@
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/villa_verde.jpg",
           "map_x": 0.95084,
-          "map_y": 0.25290,
+          "map_y": 0.2529,
           "code": "AC-VVE-03"
         },
         {
@@ -14547,18 +14759,21 @@
         },
         {
           "region": "Media Luna",
-          "lat": -13.476,
-          "long": -64.2028,
+          "lat": -13.4235,
+          "long": -64.1558,
           "id": "in_media_luna_07",
           "name": "Intel Cache #7",
-          "location": "White ! · Intel Cache · Media Luna · 📍 -13.476, -64.2028",
+          "location": "White ! · Intel Cache · Media Luna (F.O.B. Buitre north side) · 📍 -13.4235, -64.1558",
           "category": "Intel Cache",
-          "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -13.476, -64.2028.",
+          "guide": "White ! intel cache on the north side of F.O.B. Buitre. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -13.4235, -64.1558.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_media_luna_07_map.jpg"
+          ],
           "tags": "intel cache white",
-          "map_x": 0.37624,
-          "map_y": 0.07227,
+          "map_x": 0.38166,
+          "map_y": 0.06614,
           "code": "IN-MED-07"
         },
         {
@@ -15123,34 +15338,45 @@
         },
         {
           "region": "Pucara",
-          "lat": -17.9092,
-          "long": -64.5902,
+          "lat": -17.9131,
+          "long": -64.592,
           "id": "in_pucara_06",
           "name": "Intel Cache #6",
-          "location": "White ! · Intel Cache · Pucara · 📍 -17.9092, -64.5902",
+          "location": "White ! · Intel Cache · Pucara (Charamokho Village) · 📍 -17.9131, -64.5920",
           "category": "Intel Cache",
-          "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.9092, -64.5902.",
+          "guide": "White ! intel cache on the corkboard on the back wall inside the red-brick building under the tall radio tower at Charamokho Village. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.9131, -64.5920.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_06_map.jpg",
+            "/Images/wildlands/spots/in_pucara_06_building.jpg",
+            "/Images/wildlands/spots/in_pucara_06_interior.jpg",
+            "/Images/wildlands/spots/in_pucara_06_spot.jpg"
+          ],
           "tags": "intel cache white",
-          "map_x": 0.3315,
-          "map_y": 0.58973,
+          "map_x": 0.33129,
+          "map_y": 0.59018,
           "code": "IN-PUC-06"
         },
         {
           "region": "Pucara",
-          "lat": -17.8924,
-          "long": -64.4447,
+          "lat": -17.8948,
+          "long": -64.4434,
           "id": "in_pucara_07",
           "name": "Intel Cache #7",
-          "location": "White ! · Intel Cache · Pucara · 📍 -17.8924, -64.4447",
+          "location": "White ! · Intel Cache · Pucara (East of Charamokho Village) · 📍 -17.8948, -64.4434",
           "category": "Intel Cache",
-          "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.8924, -64.4447.",
+          "guide": "White ! intel cache on the porch/side of the stone thatched hut east of Charamokho Village (next to the ammo box off the winding road). Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.8948, -64.4434.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_07_map_wide.jpg",
+            "/Images/wildlands/spots/in_pucara_07_map_close.jpg",
+            "/Images/wildlands/spots/in_pucara_07_building.jpg"
+          ],
           "tags": "intel cache white",
-          "map_x": 0.3483,
-          "map_y": 0.58777,
+          "map_x": 0.34845,
+          "map_y": 0.58805,
           "code": "IN-PUC-07"
         },
         {
@@ -17846,5 +18072,5 @@
       "rank": "BRONZE"
     }
   ],
-  "collectibles_total": 1006
+  "collectibles_total": 1024
 }

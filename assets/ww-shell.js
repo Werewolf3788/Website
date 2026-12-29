@@ -108,7 +108,7 @@
         if (!head.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
-        if (!head.querySelector('link[href$="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css') });
+        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css?v=20261228a') });
     }
 
     // --------------------------------------------- personalized app icon
