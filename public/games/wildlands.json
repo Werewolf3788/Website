@@ -3035,7 +3035,11 @@
           "location": "Media Luna · Just east of F.O.B. Buitre · 📍 -13.4685, -64.1243",
           "guide": "Close-quarters favourite: very high fire rate. Stealth pick: subsonic rounds keep it discreet; pair it with an extended magazine.",
           "stealth": true,
-          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg"
+          "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/wc_media_luna_02_map.jpg",
+            "/Images/wildlands/spots/wc_media_luna_02_building.jpg"
+          ]
         },
         {
           "id": "wpn_mk249",
@@ -5972,6 +5976,9 @@
           "guide": "In this blog post, Ramon Feliz comments on the creation of Unidad, questioning their integrity and effectiveness. Just west of F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4705, Long -64.1851.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_media_luna_05_map.jpg"
+          ],
           "tags": "kingslayer file document",
           "map_x": 0.37827,
           "map_y": 0.07163,
@@ -8055,6 +8062,10 @@
           "guide": "A high-tech, low recoil SMG. Inside the green ARMERIA building at F.O.B. Buitre (A base for Unidad helicopter patrols). 📍 Lat -13.4685, Long -64.1243.",
           "image_url": "/Images/wildlands/icons/weapon_case.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/wc_media_luna_02_map.jpg",
+            "/Images/wildlands/spots/wc_media_luna_02_building.jpg"
+          ],
           "tags": "weapon case",
           "map_x": 0.38529,
           "map_y": 0.0714,
@@ -10267,6 +10278,12 @@
           "guide": "In Charamokho Village (A remote farming village), on a wooden cabinet next to the bed inside the rooftop room on top of the 3-story brick building. 📍 Lat -17.9364, Long -64.6216.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/sp_pucara_01_map_wide.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_map_close.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_building.jpg",
+            "/Images/wildlands/spots/sp_pucara_01_spot.jpg"
+          ],
           "map_x": 0.32787,
           "map_y": 0.5929,
           "code": "SP-PUC-01"
@@ -15697,6 +15714,9 @@
           "guide": "White ! intel cache on the north side of F.O.B. Buitre. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -13.4235, -64.1558.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/media_luna.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_media_luna_07_map.jpg"
+          ],
           "tags": "intel cache white",
           "map_x": 0.38166,
           "map_y": 0.06614,
@@ -16273,6 +16293,12 @@
           "guide": "White ! intel cache on the corkboard on the back wall inside the red-brick building under the tall radio tower at Charamokho Village. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.9131, -64.5920.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_06_map.jpg",
+            "/Images/wildlands/spots/in_pucara_06_building.jpg",
+            "/Images/wildlands/spots/in_pucara_06_interior.jpg",
+            "/Images/wildlands/spots/in_pucara_06_spot.jpg"
+          ],
           "tags": "intel cache white",
           "map_x": 0.33129,
           "map_y": 0.59018,
@@ -16289,6 +16315,11 @@
           "guide": "White ! intel cache on the porch/side of the stone thatched hut east of Charamokho Village (next to the ammo box off the winding road). Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -17.8948, -64.4434.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_07_map_wide.jpg",
+            "/Images/wildlands/spots/in_pucara_07_map_close.jpg",
+            "/Images/wildlands/spots/in_pucara_07_building.jpg"
+          ],
           "tags": "intel cache white",
           "map_x": 0.34845,
           "map_y": 0.58805,
