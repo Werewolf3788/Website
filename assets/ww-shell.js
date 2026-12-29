@@ -109,7 +109,31 @@
         if (!head.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
-        if (!head.querySelector('link[href$="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css') });
+        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css') + '?v=20261229c' });
+        if (!window.__wwNoVignette && document.querySelector('script[src*="adsbygoogle.js"], meta[name="google-adsense-account"]')) {
+            add('script', { src: rootUrl('assets/ads-no-vignette.js') + '?v=20261229c', defer: 'defer' });
+        }
+    }
+
+    function syncBarHeight() {
+        const bar = document.querySelector('.site-header') || document.getElementById('ww-topbar');
+        if (!bar) return;
+        const h = Math.ceil(bar.getBoundingClientRect().height);
+        if (h > 0) document.documentElement.style.setProperty('--ww-bar-h', h + 'px');
+    }
+
+    function watchBarHeight() {
+        syncBarHeight();
+        const bar = document.querySelector('.site-header') || document.getElementById('ww-topbar');
+        if (!bar || bar._wwBarWatch) return;
+        bar._wwBarWatch = true;
+        if (typeof ResizeObserver === 'function') new ResizeObserver(syncBarHeight).observe(bar);
+        window.addEventListener('resize', syncBarHeight);
+        const title = document.getElementById('companionGameTitle');
+        if (title && typeof MutationObserver === 'function') {
+            new MutationObserver(syncBarHeight).observe(title, { childList: true, characterData: true, subtree: true });
+        }
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(syncBarHeight).catch(() => {});
     }
 
     // --------------------------------------------- personalized app icon
@@ -299,6 +323,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         }
         // The page reserves this space up front (see #ww-reserve in each page) so nothing jumps; release it now.
         document.documentElement.classList.add('ww-bar-ready');
+        watchBarHeight();
         if (!document.getElementById('ww-drawer')) {
             const bd = document.createElement('div'); bd.id = 'ww-drawer-backdrop'; document.body.appendChild(bd);
             const dr = document.createElement('aside'); dr.id = 'ww-drawer'; dr.setAttribute('aria-label', 'Site menu'); dr.setAttribute('aria-hidden', 'true'); document.body.appendChild(dr);

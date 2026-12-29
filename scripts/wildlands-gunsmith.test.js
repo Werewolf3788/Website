@@ -36,7 +36,7 @@ assert.ok(!uni.includes('wildlandsGunsmith: this.wildlandsGunsmith'), 'full cata
 assert.ok(uni.includes('Still need'), 'missing parts show a find hint');
 assert.ok(uni.includes('gs-stat-bar'), 'stat bars');
 assert.ok(all.includes('Universal.js?v=20261229b'), 'tracker cache-busts Universal.js');
-assert.ok(sw.includes('ww-shell-v20'), 'service worker cache bumped');
+assert.ok(sw.includes('ww-shell-v21'), 'service worker cache bumped');
 
 assert.ok(profile.includes('Favorite Wildlands weapon'), 'profile favorite card');
 assert.ok(profile.includes('user/{key}/platform/{p}/game/{name}') || profile.includes("collection('game')"), 'profile still reads Game Companion saves');
