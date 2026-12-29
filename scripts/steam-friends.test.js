@@ -53,7 +53,7 @@ assert.ok(read('index.html').includes('Steam friends'), 'home lists Steam friend
 assert.ok(read('index.html').includes('Last played:'), 'home shows last played');
 assert.ok(read('games/mobile/js/common.js').includes('WWNowPlaying.read'), 'mobile friends use the shared reader');
 assert.ok(read('database.rules.json').includes('"steam_users"'), 'steam_users path stays in the rules');
-assert.ok(read('sw.js').includes('ww-shell-v21'), 'service worker cache bumped');
+assert.ok(read('sw.js').includes('ww-shell-v22'), 'service worker cache bumped');
 assert.ok(read('profile.html').includes('now-playing.js?v=20261229a'), 'profile cache-busts now-playing');
 assert.ok(read('index.html').includes('now-playing.js?v=20261229a'), 'home cache-busts now-playing');
 

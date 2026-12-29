@@ -45,6 +45,21 @@ label.opt input{margin-top:3px}
 pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:.82rem;margin:0;max-height:260px}
 #signin{max-width:460px}
 .hidden{display:none!important}
+a{color:#c4b5fd;text-decoration:underline;text-underline-offset:2px}
+a:hover,a:focus{color:#ede9fe}
+.links{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.9rem;line-height:1.45}
+.help{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.help summary{cursor:pointer;color:#c4b5fd;font-weight:700;font-size:.9rem;line-height:1.4}
+.help[open] summary{margin-bottom:8px}
+.help ol{margin:0;padding-left:1.25rem;font-size:.88rem;line-height:1.45;color:var(--txt)}
+.help li{margin:0 0 6px}
+.help li:last-child{margin-bottom:0}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;word-break:break-all;color:#e9d5ff;background:#1a1628;padding:1px 5px;border-radius:4px}
+@media (max-width:900px){
+  .help,.links,p.hint{font-size:.92rem}
+  .help summary{min-height:44px;display:flex;align-items:center}
+  .links a{padding:4px 0}
+}
 </style>
 </head>
 <body>
@@ -94,8 +109,20 @@ pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:1
       <div class="row"><button class="yt" id="ytBtn">Sign in with YouTube</button>
         <button class="ghost" id="ytRemove">Remove</button></div>
       <div class="row"><input type="text" id="ytId" placeholder="or paste your channel ID (UC...)"><button id="ytSave">Save</button></div>
-      <div class="row"><input type="text" id="ytHandle" placeholder="YouTube @handle (e.g. @Monopoly_God)"><button id="ytHandleSave">Save handle</button></div>
-      <p class="hint">The @handle is saved on your profile so friends' YouTube streams can tag you when you play together. Type it yourself if YouTube didn't return one.</p>
+      <div class="row"><input type="text" id="ytHandle" placeholder="YouTube @handle or youtube.com/@handle link"><button id="ytHandleSave">Save handle</button></div>
+      <p class="hint">The @handle is saved on your profile so friends' YouTube streams can tag you when you play together. Type it yourself if YouTube didn't return one. A full youtube.com/@handle link is saved as @handle.</p>
+      <p class="links">
+        <a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio</a>
+        <a href="https://www.youtube.com/account_advanced" target="_blank" rel="noopener">Channel ID (account advanced)</a>
+      </p>
+      <details class="help">
+        <summary>How to get your Channel ID and @handle</summary>
+        <ol>
+          <li>Open <a href="https://www.youtube.com/account_advanced" target="_blank" rel="noopener">youtube.com/account_advanced</a>. Copy the Channel ID (starts with <code>UC</code>, 24 characters) into the Channel ID box.</li>
+          <li>Or open <a href="https://studio.youtube.com" target="_blank" rel="noopener">YouTube Studio</a>, then Settings → Channel → Advanced settings, and copy the Channel ID.</li>
+          <li>Your @handle is on the channel URL, like <code>youtube.com/@Monopoly_God</code>. Paste the handle or the full link into the @handle box.</li>
+        </ol>
+      </details>
     </section>
 
     <section class="card">
@@ -141,17 +168,54 @@ pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:1
 
     <section class="card" id="ownerCard">
       <h2>App keys (site owner)</h2>
-      <p class="hint">From dev.twitch.tv and kick.com/settings/developer. Saved to your private secrets; never shown again.</p>
+      <p class="hint">Saved to your private secrets; never shown again. Open each site, copy the keys, then paste them here.</p>
       <div class="state" id="ownState">...</div>
+
+      <p class="links"><a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">Twitch Developer Console</a></p>
+      <details class="help">
+        <summary>How to get Twitch keys</summary>
+        <ol>
+          <li>Open the <a href="https://dev.twitch.tv/console/apps" target="_blank" rel="noopener">Twitch Developer Console</a> and sign in.</li>
+          <li>Click <b>Register Your Application</b>, or open the existing Stream Sync app.</li>
+          <li>Set the OAuth Redirect URL to <code>https://ww-stream-sync.onrender.com/auth/twitch/callback</code></li>
+          <li>Create or save the app and copy the <b>Client ID</b>.</li>
+          <li>Click <b>New Secret</b> and copy the <b>Client Secret</b>.</li>
+        </ol>
+      </details>
       <input type="text" id="twCid" placeholder="Twitch Client ID">
       <input type="password" id="twSec" placeholder="Twitch Client Secret">
+
+      <p class="links"><a href="https://kick.com/settings/developer" target="_blank" rel="noopener">Kick developer settings</a></p>
+      <details class="help">
+        <summary>How to get Kick keys</summary>
+        <ol>
+          <li>Open <a href="https://kick.com/settings/developer" target="_blank" rel="noopener">kick.com/settings/developer</a> and sign in.</li>
+          <li>Create an app, or open the existing one.</li>
+          <li>Set the Redirect URL to <code>https://ww-stream-sync.onrender.com/auth/kick/callback</code></li>
+          <li>Set the Webhook URL to <code>https://ww-stream-sync.onrender.com/webhooks/kick</code> and turn webhooks on.</li>
+          <li>Copy the <b>Client ID</b> and <b>Client Secret</b>.</li>
+        </ol>
+      </details>
       <input type="text" id="kCid" placeholder="Kick Client ID (optional)">
       <input type="password" id="kSec" placeholder="Kick Client Secret (optional)">
+
       <p class="hint">YouTube titles are changed by the Apps Script hook. Paste the two lines <code>setupStreamHook()</code> printed: <code>youtube_hook_url</code> and <code>youtube_hook_secret</code>. Without them YouTube titles are left alone.</p>
+      <p class="links">
+        <a href="https://script.google.com" target="_blank" rel="noopener">Google Apps Script</a>
+        <a href="https://github.com/Werewolf3788/Website/blob/Claude-Test/server/stream-sync/StreamHook.gs" target="_blank" rel="noopener">StreamHook.gs</a>
+      </p>
+      <details class="help">
+        <summary>How to get the YouTube hook</summary>
+        <ol>
+          <li>Open <a href="https://github.com/Werewolf3788/Website/blob/Claude-Test/server/stream-sync/StreamHook.gs" target="_blank" rel="noopener">StreamHook.gs</a>, copy the file, paste it over <code>Code.gs</code> in <a href="https://script.google.com" target="_blank" rel="noopener">Google Apps Script</a>, and save.</li>
+          <li>Run <code>setupStreamHook()</code> and approve the permissions it asks for.</li>
+          <li>Deploy → Manage deployments → pencil on the web app → Version: New version → Deploy.</li>
+          <li>Open View → Logs (Executions) for <code>setupStreamHook</code> and copy <code>youtube_hook_url</code> and <code>youtube_hook_secret</code> into the boxes below.</li>
+        </ol>
+      </details>
       <input type="text" id="ytHookUrl" placeholder="YouTube hook URL (https://script.google.com/macros/s/.../exec)">
       <input type="password" id="ytHookSecret" placeholder="YouTube hook secret (never shown again)">
       <button id="ownSave">Save app keys</button>
-      <p class="hint">Redirect URLs: <code>...onrender.com/auth/twitch/callback</code>, <code>.../auth/kick/callback</code>. Kick webhook URL: <code>.../webhooks/kick</code></p>
     </section>
 
     <section class="card wide">
@@ -339,8 +403,10 @@ $("ytBtn").onclick = async () => {
 function ytHandleOf(raw) {
   let s = String(raw || "").trim();
   if (!s) return "";
-  s = s.replace(/^https?:\/\/(www\.)?youtube\.com\//i, "").replace(/^(channel|c|user)\//i, "");
+  s = s.replace(/^https?:\/\//i, "").replace(/^(www\.|m\.)/i, "");
+  s = s.replace(/^youtube\.com\//i, "").replace(/^(channel|c|user)\//i, "");
   s = s.replace(/^@/, "").split(/[/?#]/)[0].trim();
+  if (/^UC[\w-]{22}$/.test(s)) return "";
   return /^[\w.-]{3,30}$/.test(s) ? "@" + s : "";
 }
 $("ytSave").onclick = () => {
@@ -348,8 +414,10 @@ $("ytSave").onclick = () => {
   if (v && !/^UC[\w-]{22}$/.test(v)) return banner("A channel ID starts with UC and is 24 characters (YouTube Studio > Settings > Channel > Advanced).", true);
   save({ "chat/youtube_channel_id": v || null, "chat/youtube_channel_title": v ? (S.chat && S.chat.youtube_channel_title) || null : null }, v ? "YouTube channel saved." : "YouTube removed.");
 };
+$("ytHandle").onblur = () => { const h = ytHandleOf($("ytHandle").value); if (h) $("ytHandle").value = h; };
 $("ytHandleSave").onclick = async () => {
   const handle = ytHandleOf($("ytHandle").value);
+  if (handle) $("ytHandle").value = handle;
   if ($("ytHandle").value.trim() && !handle) return banner("A YouTube handle looks like @Monopoly_God.", true);
   try {
     await db.ref(`users/${K}/stream_sync`).update({ youtube_handle: handle || null, "chat/youtube_handle": handle || null });
