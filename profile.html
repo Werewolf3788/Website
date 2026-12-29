@@ -20,14 +20,14 @@
 <title>Profile | Pack Hub</title>
 <script src="//cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<link rel="stylesheet" href="assets/ww-shell.css?v=20261228a">
-<script src="assets/ww-social.js?v=20261229b"></script>
+<link rel="stylesheet" href="assets/ww-shell.css?v=20261229d">
+<script src="assets/ww-social.js?v=20261229d"></script>
 <script src="assets/now-playing.js?v=20261229b"></script>
 <script src="assets/track-score.js?v=20261227b"></script>
 <script src="assets/wildlands-gunsmith.js?v=20261229a"></script>
-<script src="assets/ww-friend.js?v=20261227a"></script>
+<script src="assets/ww-friend.js?v=20261229d"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
-    <script defer src="assets/ww-shell.js?v=20261229c"></script>
+    <script defer src="assets/ww-shell.js?v=20261229e"></script>
 <style>
   @import url('//fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap');
   :root{
@@ -236,6 +236,7 @@ async function boot() {
   if (S.profile.defaultTab) S.tab = S.profile.defaultTab;
   render();
   watchPresence();
+  watchOwnerProfile();
   if (S.isOwner) (S.trackP || Promise.resolve()).finally(publishPublic);
 }
 
@@ -324,6 +325,66 @@ async function bootPublic(q) {
   $('#state-msg').hidden = true; $('#profile-root').hidden = false;
   if (S.profile.defaultTab) S.tab = S.profile.defaultTab;
   render();
+  watchPublicProfile(snap.code);
+}
+
+function editingOpen() {
+  const d = $('#drawer');
+  return !!(d && d.classList.contains('open'));
+}
+function refreshProfileChrome() {
+  document.title = displayName() + ' | Pack Hub';
+  setTabIcon(avatarOf() || (S.isOwner && W.me && W.me.photoURL) || Object.values(S.plat).map(x => x && x.avatar).find(Boolean) || '');
+  applyTheme();
+  if (!editingOpen() && !$('#profile-root').hidden) render();
+}
+function watchOwnerProfile() {
+  if (!S.ownerKey || !W.db || S._liveProfile) return;
+  S._liveProfile = true;
+  let firstUser = true, firstProf = true, firstMedia = true;
+  W.db.ref('users/' + S.ownerKey).on('value', snap => {
+    const next = snap.val() || {};
+    const changed = (S.U.avatar_url || '') !== (next.avatar_url || '') || (S.U.username || '') !== (next.username || '') || (S.U.primary_color || '') !== (next.primary_color || '') || (S.U.secondary_color || '') !== (next.secondary_color || '');
+    S.U = next;
+    if (S.isOwner) S.myFriends = next.friends || S.myFriends;
+    if (firstUser) { firstUser = false; return; }
+    if (changed) refreshProfileChrome();
+  });
+  W.db.ref('accounts/profiles/' + S.ownerKey).on('value', snap => {
+    S.profile = snap.val() || {};
+    if (firstProf) { firstProf = false; return; }
+    refreshProfileChrome();
+  });
+  W.db.ref('accounts/profileMedia/' + S.ownerKey).on('value', snap => {
+    S.media = snap.val() || {};
+    if (firstMedia) { firstMedia = false; return; }
+    refreshProfileChrome();
+  });
+  window.addEventListener('ww-friend-profile', (e) => {
+    const live = e.detail || {};
+    if (!S.friendsProg || !live.code) return;
+    let hit = false;
+    S.friendsProg.forEach(f => {
+      if (String(f.code).toUpperCase() !== String(live.code).toUpperCase()) return;
+      if (live.name || live.username) { f.name = live.username || live.name; hit = true; }
+    });
+    if (hit && !editingOpen() && !$('#profile-root').hidden) render();
+  });
+}
+function watchPublicProfile(code) {
+  if (!code || !W.db || S._livePublic) return;
+  S._livePublic = true;
+  let first = true;
+  W.db.ref('accounts/public_profiles/' + String(code).replace(/[.$#\[\]\/]/g, '')).on('value', snap => {
+    const v = snap.val(); if (!v) return;
+    if (first) { first = false; return; }
+    S.U.username = v.username || S.U.username || '';
+    S.U.avatar_url = v.avatar || '';
+    S.profile.displayName = v.displayName || S.profile.displayName || '';
+    S.profile.bio = v.bio || '';
+    S.profile.accent = v.accent || S.profile.accent || '';
+    refreshProfileChrome();
+  });
 }
 
 /* browser-tab icon = this profile's avatar (round); falls back to the plain image if the host blocks canvas use */

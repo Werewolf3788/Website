@@ -12,7 +12,7 @@
   var path = location.pathname.replace(/\/index\.html$/, '/');
   var m = path.match(/^(.*\/)games\/mobile(?:\/|$)/);
   var root = m ? m[1] : '/';
-  var V = '20261229c';
+  var V = '20261229e';
   var html = document.documentElement;
   var page = (path.split('/').pop() || '').replace(/\.html$/, '');
   if (!page || page === 'mobile') page = 'index';
@@ -47,8 +47,8 @@
     });
   }
 
-  addCss(root + 'games/mobile/css/sitenav.css?v=' + V);
-  addCss(root + 'assets/ww-shell.css?v=20261228a');
+  addCss(root + 'games/mobile/css/sitenav.css?v=20261229c');
+  addCss(root + 'assets/ww-shell.css?v=20261229d');
 
   window.WW_MG_SIZE = function (el) {
     var top = 0, bot = 0;

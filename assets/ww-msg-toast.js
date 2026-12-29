@@ -60,10 +60,15 @@
   }
 
   function avatarOf(k) {
+    if (window.WW && WW.liveProfiles && WW.liveProfiles[k] && WW.liveProfiles[k].avatar) return Promise.resolve(WW.liveProfiles[k].avatar);
     if (avatars[k] !== undefined) return Promise.resolve(avatars[k]);
     var load = window.WW.loadFriendAvatar ? window.WW.loadFriendAvatar(k) : window.WW.db.ref('users/' + k + '/avatar_url').once('value').then(function (s) { return s.val() || ''; });
     return Promise.resolve(load).then(function (url) { return (avatars[k] = url || ''); }).catch(function () { return (avatars[k] = ''); });
   }
+  window.addEventListener('ww-friend-profile', function (e) {
+    var live = e.detail || {};
+    if (live.key) avatars[live.key] = live.avatar || '';
+  });
 
   function show(k, t) {
     var name = t.name || 'A friend', card = document.createElement('div'), timer = null;

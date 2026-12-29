@@ -65,8 +65,32 @@
         return auth;
     }
 
+    function liveAvatar() {
+        try {
+            if (window.WW && WW.me && WW.me.avatar) return WW.me.avatar;
+            var cached = localStorage.getItem('ww_user_avatar') || '';
+            if (/^(https:\/\/|data:image\/)/.test(cached)) return cached;
+        } catch (e) {}
+        return '';
+    }
+    function liveName(fallback) {
+        try { if (window.WW && WW.me && (WW.me.username || WW.me.name)) return WW.me.username || WW.me.name; } catch (e) {}
+        return fallback;
+    }
     function toProfile(u) {
-        return u ? { uid: u.uid, name: u.displayName || (u.email ? u.email.split('@')[0] : 'Member'), email: u.email || '', photo: u.photoURL || '', at: Date.now() } : null;
+        if (!u) return null;
+        var photo = liveAvatar() || u.photoURL || '';
+        var name = liveName(u.displayName || (u.email ? u.email.split('@')[0] : 'Member'));
+        return { uid: u.uid, name: name, email: u.email || '', photo: photo, at: Date.now() };
+    }
+    function applyLiveProfile() {
+        if (!user) return;
+        var photo = liveAvatar() || user.photo || '';
+        var name = liveName(user.name);
+        if (photo === user.photo && name === user.name) { mount(); return; }
+        user = Object.assign({}, user, { photo: photo, name: name, at: Date.now() });
+        writeCache(user);
+        mount();
     }
 
     async function start() {
@@ -205,7 +229,12 @@
     });
 
     // Another tab signed in / out -> follow it
-    window.addEventListener('storage', (e) => { if (e.key === CACHE_KEY) { user = readCache(); mount(); } });
+    window.addEventListener('storage', (e) => {
+        if (e.key === CACHE_KEY) { user = readCache(); applyLiveProfile(); return; }
+        if (e.key === 'ww_user_avatar') applyLiveProfile();
+    });
+    window.addEventListener('ww-avatar', applyLiveProfile);
+    window.addEventListener('ww-profile', applyLiveProfile);
     // The shell rebuilds its menus (cache refresh, resize) -> mount again
     window.addEventListener('ww-shell-rendered', mount);
 

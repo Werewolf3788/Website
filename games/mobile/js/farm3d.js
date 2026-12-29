@@ -1269,6 +1269,15 @@ async function begin(user, myCode) {
   if (user) {
     try { myAvatar = (await WW.db.ref('users/' + WW.emailKey(user.email) + '/avatar_url').once('value')).val() || user.photoURL || ''; } catch (e) { myAvatar = user.photoURL || ''; }
     try { const pc = (await WW.db.ref('users/' + WW.emailKey(user.email) + '/primary_color').once('value')).val(); if (hexOk(pc)) myColor = pc.trim(); } catch (e) {}
+    try {
+      WW.db.ref('users/' + WW.emailKey(user.email) + '/avatar_url').on('value', function (s) {
+        const next = (s.val() || user.photoURL || '');
+        if (next === myAvatar) return;
+        myAvatar = next;
+        if (myAvatar && farmer) W.setAvatar(farmer, myAvatar);
+        try { pushFarmer({ avatar: myAvatar || null, color: myColor || null, tractor: tractorState }); } catch (e) {}
+      });
+    } catch (e) {}
   }
   myColor = WW.myColor(myColor || '') || myColor;   // the colour picked under 🎨 My color wins
   giveLevel(farmer, level, myName); if (myAvatar) W.setAvatar(farmer, myAvatar);

@@ -109,7 +109,7 @@
         if (!head.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
-        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css?v=20261228a') });
+        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css?v=20261229d') });
         if (MOBILE_GAME && !head.querySelector('link[href*="games/mobile/css/sitenav.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('games/mobile/css/sitenav.css?v=20261229c') });
     }
 
@@ -363,13 +363,13 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         if (!authLoaded && !window.WWAuth) {
             authLoaded = true;
             const s = document.createElement('script');
-            s.src = rootUrl('assets/ww-auth.js');
+            s.src = rootUrl('assets/ww-auth.js?v=20261229d');
             s.defer = true;
             document.head.appendChild(s);
             // Friend messenger (chat button, unread badge, pop-ups) on every page.
             if (!window.WW) {
                 const m = document.createElement('script');
-                m.src = rootUrl('assets/ww-social.js');
+                m.src = rootUrl('assets/ww-social.js?v=20261229d');
                 m.defer = true;
                 document.head.appendChild(m);
             }
@@ -377,7 +377,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         // Friend name / avatar quick-action card on every page.
         if (!window.WWFriend && !document.querySelector('script[src*="ww-friend.js"]')) {
             const f = document.createElement('script');
-            f.src = rootUrl('assets/ww-friend.js');
+            f.src = rootUrl('assets/ww-friend.js?v=20261229d');
             f.defer = true;
             document.head.appendChild(f);
         }

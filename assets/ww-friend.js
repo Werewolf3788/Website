@@ -282,6 +282,25 @@
       var old = hd.querySelector('.av, .ini');
       if (old) { old.outerHTML = avatarHtml(live.avatar, name); wireAvatarFallback(bg, name); }
     }
+    if (live.key && ww() && ww().db) {
+      var avRef = ww().db.ref('users/' + live.key + '/avatar_url');
+      var nmRef = ww().db.ref('users/' + live.key + '/username');
+      var onAv = function (s) {
+        if (root.getElementById('bg').hidden) { try { avRef.off('value', onAv); nmRef.off('value', onNm); } catch (e) {} return; }
+        var url = secure(s.val() || '');
+        if (!url) return;
+        var hd2 = bg.querySelector('.hd');
+        var old2 = hd2 && hd2.querySelector('.av, .ini');
+        if (old2) { old2.outerHTML = avatarHtml(url, name); wireAvatarFallback(bg, name); }
+      };
+      var onNm = function (s) {
+        if (root.getElementById('bg').hidden) { try { avRef.off('value', onAv); nmRef.off('value', onNm); } catch (e) {} return; }
+        var n = s.val();
+        if (n) { name = String(n); var el = root.getElementById('wwf-name'); if (el) el.textContent = name; }
+      };
+      avRef.on('value', onAv);
+      nmRef.on('value', onNm);
+    }
     bg.querySelectorAll('[data-act]').forEach(function (btn) {
       btn.onclick = function () { act(btn.getAttribute('data-act'), code, name); };
     });
