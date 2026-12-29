@@ -1,0 +1,187 @@
+/* Site menu chrome on mobile-game pages. Games keep their own HUD and touch controls
+   in the space between the site top bar and (on phones) the bottom navigation. */
+:root {
+  --ww-mg-top: 0px;
+  --ww-mg-bottom: 0px;
+}
+html.ww-shell-on {
+  --ww-mg-top: var(--ww-bar-h, 60px);
+}
+html.ww-bn-mode {
+  --ww-mg-bottom: calc(var(--ww-bn-h, 66px) + env(safe-area-inset-bottom, 0px));
+}
+
+html.ww-mg #ww-album-ad { display: none !important; }
+
+/* Hub: body is a narrow column; let the site top bar span the full window. */
+html.ww-mg-hub body {
+  max-width: none !important;
+  width: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html.ww-mg-hub body > h1,
+html.ww-mg-hub body > p,
+html.ww-mg-hub body > .top,
+html.ww-mg-hub body > .games,
+html.ww-mg-hub body > .bottom,
+html.ww-mg-hub body > .card {
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+html.ww-mg-hub body > h1 { padding-top: 8px; }
+@media (min-width: 900px) {
+  html.ww-mg-hub body > h1,
+  html.ww-mg-hub body > p,
+  html.ww-mg-hub body > .top,
+  html.ww-mg-hub body > .games,
+  html.ww-mg-hub body > .bottom,
+  html.ww-mg-hub body > .card {
+    max-width: none;
+    width: 90vw;
+  }
+}
+
+/* Full-height column games: top bar takes a row, #app fills the rest. */
+html.ww-mg-fit,
+html.ww-mg-fit body {
+  height: 100%;
+  height: 100dvh;
+}
+html.ww-mg-fit body {
+  display: flex;
+  flex-direction: column;
+}
+html.ww-mg-fit #app {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto !important;
+  max-height: 100%;
+}
+
+/* Sticky in-game headers sit below the site top bar. */
+html.ww-shell-on.ww-mg-scroll #top,
+html.ww-shell-on.ww-mg-scroll header,
+html.ww-shell-on.ww-mg-iron .topbar {
+  top: var(--ww-mg-top);
+}
+
+/* Fullscreen canvas games: keep the play area between the site bars. */
+html.ww-mg-canvas canvas#c,
+html.ww-mg-canvas canvas#gl,
+html.ww-mg-canvas canvas#hud,
+html.ww-mg-canvas #view {
+  top: var(--ww-mg-top) !important;
+  bottom: var(--ww-mg-bottom) !important;
+  height: auto !important;
+  width: 100% !important;
+}
+html.ww-mg-log canvas {
+  display: block;
+  width: 100% !important;
+  height: calc(100dvh - var(--ww-mg-top) - var(--ww-mg-bottom)) !important;
+}
+
+/* Neighborly Acre */
+html.ww-mg-farm #top { top: var(--ww-mg-top) !important; }
+html.ww-mg-farm #toast { top: calc(78px + var(--ww-mg-top)) !important; }
+html.ww-mg-farm #bars { bottom: var(--ww-mg-bottom) !important; }
+html.ww-mg-farm #joy,
+html.ww-mg-farm #joyR { bottom: calc(var(--bh, 120px) + 10px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-farm #useBtn { bottom: calc(var(--bh, 120px) + 14px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-farm #prompt { bottom: calc(var(--bh, 120px) + 8px + var(--ww-mg-bottom)) !important; }
+@media (orientation: landscape) {
+  html.ww-mg-farm #mini { bottom: calc(var(--bh, 120px) + 116px + var(--ww-mg-bottom)) !important; }
+}
+
+/* Tile Survival */
+html.ww-mg-survive #hud { top: var(--ww-mg-top) !important; }
+html.ww-mg-survive #side { top: calc(56px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-survive #toast { top: calc(52px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-survive #allyHud { top: calc(58px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-survive #quest { bottom: calc(10px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-survive #act { bottom: calc(14px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+
+/* Racing */
+html.ww-mg-race #top { top: var(--ww-mg-top) !important; }
+html.ww-mg-race #stats,
+html.ww-mg-race #spd { top: calc(40px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-race #board { top: calc(110px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-race #toast { top: calc(150px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-race body.touch #map { top: calc(185px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-race #map { bottom: calc(14px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-race .tb,
+html.ww-mg-race .stk { bottom: calc(18px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-race #padHint { bottom: calc(8px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-race body.touch #padHint { bottom: calc(140px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+
+/* Flight */
+html.ww-mg-flight #top { top: var(--ww-mg-top) !important; }
+html.ww-mg-flight #toast { top: calc(150px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-flight #map { bottom: calc(14px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-flight #instr { bottom: calc(10px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-flight body.touch #instr,
+html.ww-mg-flight body.touch #map { top: calc(48px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-flight #tThr { bottom: calc(20px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-flight #tCam { bottom: calc(166px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-flight #tGear { bottom: calc(116px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-flight #tFlap { bottom: calc(66px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-flight #tBrk { bottom: calc(16px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+
+/* Recon */
+html.ww-mg-recon #top { top: var(--ww-mg-top) !important; }
+html.ww-mg-recon #res,
+html.ww-mg-recon #mini { top: calc(34px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-recon #det { top: calc(70px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-recon #toast { top: calc(96px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-recon #syncT { top: calc(122px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-recon #ttop { top: calc(120px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+html.ww-mg-recon #wep { bottom: calc(14px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-recon #vitals { bottom: calc(12px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-recon #hint { bottom: calc(14px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-recon .stk { bottom: calc(22px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-recon #tbtns { bottom: calc(14px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+html.ww-mg-recon body.touch #vitals { bottom: calc(150px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+@media (orientation: portrait) {
+  html.ww-mg-recon body.touch #res { top: calc(56px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+  html.ww-mg-recon body.touch #mini { top: calc(56px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+  html.ww-mg-recon body.touch #wep { top: calc(172px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+  html.ww-mg-recon body.touch #ttop { top: calc(100px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+  html.ww-mg-recon body.touch #vitals { bottom: calc(200px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+}
+@media (orientation: landscape) {
+  html.ww-mg-recon body.touch #wep { top: calc(150px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+  html.ww-mg-recon body.touch #vitals { bottom: calc(10px + env(safe-area-inset-bottom) + var(--ww-mg-bottom)) !important; }
+  html.ww-mg-recon #ttop { top: calc(60px + env(safe-area-inset-top) + var(--ww-mg-top)) !important; }
+}
+
+/* Bastion */
+html.ww-mg-bastion #top { top: calc(env(safe-area-inset-top, 0px) + var(--ww-mg-top)) !important; }
+html.ww-mg-bastion #bottom { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-bastion #drops { bottom: calc(env(safe-area-inset-bottom, 0px) + 84px + var(--ww-mg-bottom)) !important; }
+html.ww-mg-bastion #world,
+html.ww-mg-bastion #room { bottom: var(--ww-mg-bottom) !important; }
+
+/* Sawdust Valley */
+html.ww-mg-log #hud,
+html.ww-mg-log #noads { top: calc(10px + var(--ww-mg-top)) !important; }
+html.ww-mg-log #boost { top: calc(58px + var(--ww-mg-top)) !important; }
+html.ww-mg-log #hint { bottom: calc(22px + var(--ww-mg-bottom)) !important; }
+
+/* Ironhold's own phone tabs sit above the site bottom bar. */
+html.ww-bn-mode.ww-mg-iron .mobile-nav {
+  bottom: var(--ww-mg-bottom);
+  padding-bottom: 6px;
+}
+html.ww-bn-mode.ww-mg-iron .app {
+  padding-bottom: calc(86px + var(--ww-mg-bottom));
+}
+
+/* Calm Space toast stays above the site bottom bar. */
+html.ww-bn-mode.ww-mg-calm #toast {
+  bottom: calc(18px + var(--ww-mg-bottom));
+}

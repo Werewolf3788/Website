@@ -66,6 +66,8 @@
   #gate{position:fixed;inset:0;z-index:30;background:#0f172a;display:none;align-items:center;justify-content:center;flex-direction:column;gap:12px;text-align:center;padding:24px}
   #gate button{background:#22c55e;color:#04210f;font-weight:700;border:0;border-radius:10px;padding:12px 18px;font:inherit;cursor:pointer}
 </style>
+<link rel="stylesheet" href="css/sitenav.css?v=20261229a">
+<script src="js/sitenav.js?v=20261229a"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -94,7 +96,7 @@ if(!nd.game_rooms.farm&&od.game_rooms&&od.game_rooms.farm)nd.game_rooms.farm=od.
 <script>document.write('<script src="js/gamenav.js"><\/script>');</script>
 <script>document.write('<script src="js/gamepad.js"><\/script>');</script>
 <script>/* show load errors on screen (before the game module takes over) */addEventListener('error',function(ev){if(window.__farm||!ev||!(ev.error||(ev.target&&ev.target.tagName==='SCRIPT')))return;var m=(ev.error&&ev.error.message)||ev.message||('Could not load '+((ev.target&&(ev.target.src||ev.target.href))||'a file'));var b=document.getElementById('farmErr');if(!b){b=document.createElement('div');b.id='farmErr';b.style.cssText='position:fixed;left:8px;bottom:8px;z-index:99999;max-width:94vw;background:#7f1d1d;color:#fff;font:12px system-ui,sans-serif;padding:8px 10px;border-radius:10px;white-space:pre-wrap';b.onclick=function(){b.remove()};document.body.appendChild(b);}b.textContent='⚠️ Farm error (send a screenshot · tap to hide):\n'+m;},true);</script>
-<script>document.write('<script type="module" src="js/farm3d.js"><\/script>');</script>
+<script>document.write('<script type="module" src="js/farm3d.js?v=20261229a"><\/script>');</script>
 <script>(function(){var m=location.pathname.match(/^(.*\/)games\/mobile/),s=document.createElement('script');s.src=(m?m[1]:'/')+'games/mobile/js/autoupdate.js';document.head.appendChild(s);})();</script>
 </body>
 </html>

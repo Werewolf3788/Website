@@ -58,6 +58,8 @@
   /* desktop: wider, bigger text on large / ultrawide screens */
   @media (min-width:1600px){ #top{font-size:1rem} #ovBox{width:min(80vw,820px);font-size:1.1rem} #map{width:220px;height:220px} }
 </style>
+<link rel="stylesheet" href="css/sitenav.css?v=20261229a">
+<script src="js/sitenav.js?v=20261229a"></script>
 </head>
 <body>
 <canvas id="gl"></canvas>
@@ -79,7 +81,7 @@
 <script>document.write('<script src="js/common.js"><\/script>');</script>
 <script>document.write('<script src="js/gamenav.js"><\/script>');</script>
 <script>document.write('<script src="js/gamepad.js"><\/script>');</script>
-<script>document.write('<script type="module" src="js/flight3d.js"><\/script>');</script>
+<script>document.write('<script type="module" src="js/flight3d.js?v=20261229a"><\/script>');</script>
 <script>setInterval(function(){var f=document.querySelector('#tThr i');if(f&&window.__flight)f.style.height=Math.round(window.__flight.S.thr*100)+'%';},100);</script>
 <script>(function(){var m=location.pathname.match(/^(.*\/)games\/mobile/),s=document.createElement('script');s.src=(m?m[1]:'/')+'games/mobile/js/autoupdate.js';document.head.appendChild(s);})();</script>
 </body>

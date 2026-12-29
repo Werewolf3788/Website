@@ -41,7 +41,7 @@ const sun = new THREE.DirectionalLight(0xfff1d0, 1.5); sun.castShadow = true; su
 Object.assign(sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 220 }); sun.shadow.bias = -.0006; scene.add(sun, sun.target);
 const world = W.buildWorld(scene);
 const field = W.makeCropField(scene, NT);
-function resize() { const w = window.innerWidth, h = window.innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const sz = window.WW_MG_SIZE ? WW_MG_SIZE(renderer.domElement) : { w: window.innerWidth, h: window.innerHeight }; renderer.setSize(sz.w, sz.h, false); camera.aspect = sz.w / sz.h; camera.updateProjectionMatrix(); }
 window.addEventListener('resize', resize); resize();
 
 let tractor = W.makeTractor(); scene.add(tractor);
@@ -959,7 +959,7 @@ function updateDomBadges() {
     if (_v.z > 1) { b.el.style.display = 'none'; continue; }
     const dd = camera.position.distanceTo(b.mesh.position), px = Math.max(30, Math.min(56, 520 / dd)), lv = Math.max(1, (b.mesh.userData.getLv && b.mesh.userData.getLv()) | 0);
     if (b.el.dataset.lv !== String(lv)) { b.el.dataset.lv = String(lv); b.el.innerHTML = '<small style="font-size:.5em;letter-spacing:.08em">LV</small><span style="font-size:1em">' + lv + '</span>'; }
-    b.el.style.width = b.el.style.height = px + 'px'; b.el.style.fontSize = (px * .4) + 'px'; b.el.style.left = ((_v.x + 1) / 2 * window.innerWidth) + 'px'; b.el.style.top = ((1 - _v.y) / 2 * window.innerHeight) + 'px'; b.el.style.display = 'flex';
+    b.el.style.width = b.el.style.height = px + 'px'; b.el.style.fontSize = (px * .4) + 'px'; const vr = renderer.domElement.getBoundingClientRect(); b.el.style.left = (vr.left + (_v.x + 1) / 2 * vr.width) + 'px'; b.el.style.top = (vr.top + (1 - _v.y) / 2 * vr.height) + 'px'; b.el.style.display = 'flex';
   }
 }
 function dropBadge(mesh) { const d = mesh.userData.domBadge; if (d) d.remove(); }
