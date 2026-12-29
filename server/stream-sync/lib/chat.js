@@ -1,6 +1,6 @@
 /* Chat relay: YouTube, TikTok and Kick live chat go out to the other places.
  * Runs only while the Twitch stream is live. Settings: stream_sync.chat
- *   { youtube_channel_id: "UC...", tiktok_username: "name", post_as: "bot" | "streamer" }
+ *   { youtube_channel_id: "UC...", tiktok_username: "name", post_as: "bot" | "site_bot" | "streamer" }
  * A message from one place is posted to the others, never back to where it came
  * from. Every line this service posts is remembered for a few minutes, so the
  * copy that YouTube or Kick hands back to us (they both echo what we post) is
@@ -44,7 +44,7 @@ async function postYouTube(sec, text) {
 
 async function deliver(r, target, line) {
     const cfg = r.ctx.cfg || {}, sec = r.ctx.sec || {};
-    if (target === "Twitch") return twitch.sendChat(r.key, r.ctx.broadcasterId, cfg.bot_login, line, (cfg.chat || {}).post_as);
+    if (target === "Twitch") return twitch.sendChat(r.key, r.ctx.broadcasterId, cfg.bot_login, line, (cfg.chat || {}).post_as || "bot");
     if (target === "YouTube") return postYouTube(sec, line);
     if (target === "Kick") return kick.sendChat(r.key, cfg.kick_user_id, line);
     throw new Error("unknown target " + target);
@@ -82,7 +82,7 @@ function start(key, ctx) {
         relays.set(key, r);
     }
     r.ctx = ctx;
-    const ignore = new Set([ctx.cfg.bot_login, ctx.cfg.twitch_login, ctx.cfg.kick_login, chatCfg.youtube_channel_title]
+    const ignore = new Set([ctx.cfg.bot_login, ctx.siteBotLogin, ctx.cfg.twitch_login, ctx.cfg.kick_login, chatCfg.youtube_channel_title]
         .filter(Boolean).map((s) => String(s).toLowerCase()));
 
     const relay = (platform, user, text) => {
