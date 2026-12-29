@@ -182,6 +182,7 @@ window.appState = {
     carrySlots: 6,
     weaponSetups: [],
     carry: { primary: null, secondary: null, pack: [] },
+    gunsmith: { favorites: [], equipped: {} },
     campaignRank: null,
     campaignRankSource: null,
     activeMission: null,
@@ -232,6 +233,7 @@ window.appState = {
         this.carrySlots = 6;
         this.weaponSetups = [];
         this.carry = { primary: null, secondary: null, pack: [] };
+        this.gunsmith = { favorites: [], equipped: {} };
         this.campaignRank = null;
         this.campaignRankSource = null;
         this.activeMission = null;
@@ -642,6 +644,7 @@ window.appState = {
             carrySlots: this.carrySlots,
             weaponSetups: this.weaponSetups,
             carry: this.carry,
+            gunsmith: (window.WWWildlandsGunsmith && WWWildlandsGunsmith.slimSave) ? WWWildlandsGunsmith.slimSave(this.gunsmith) : (this.gunsmith || { favorites: [], equipped: {} }),
             campaignRank: this.campaignRank,
             campaignRankSource: this.campaignRankSource,
             activeMission: this.activeMission || null,
@@ -662,6 +665,9 @@ window.appState = {
         if (payload.carrySlots) this.carrySlots = payload.carrySlots;
         if (Array.isArray(payload.weaponSetups)) this.weaponSetups = payload.weaponSetups;
         if (payload.carry && typeof payload.carry === 'object') this.carry = Object.assign({ primary: null, secondary: null, pack: [] }, payload.carry);
+        if (payload.gunsmith && typeof payload.gunsmith === 'object') {
+            this.gunsmith = (window.WWWildlandsGunsmith && WWWildlandsGunsmith.slimSave) ? WWWildlandsGunsmith.slimSave(payload.gunsmith) : payload.gunsmith;
+        }
         migrateLoadouts(this);
         if (payload.activeMission !== undefined) this.activeMission = payload.activeMission;
         if (payload.taggedTally && typeof payload.taggedTally === 'object') this.taggedTally = payload.taggedTally;
@@ -904,7 +910,7 @@ function stopLiveSync() {
 function cancelPendingProgressWork(st) {
     st = st || window.appState;
     ['_platformFixSave', '_trophyAutoSave', '_bonusSaveTimer', '_medalSaveTimer',
-     '_taggedSaveTimer', '_techLevelSaveTimer', '_ribbonSaveTimer', '_pfSaveTimer'].forEach(k => {
+     '_taggedSaveTimer', '_techLevelSaveTimer', '_ribbonSaveTimer', '_pfSaveTimer', '_gsSaveTimer'].forEach(k => {
         if (st && st[k]) { clearTimeout(st[k]); st[k] = null; }
     });
     clearTimeout(liveApplyTimer); liveApplyTimer = null;
@@ -1350,6 +1356,7 @@ window.appState.applyStateToUI = function() {
     });
     applyFriendMarks();
     updateGameMetrics();
+    if (window.WWWildlandsGunsmith && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsGunsmith.refresh(this);
 };
 
 // Game poster art as the page wallpaper (cards stay 75% opaque on top).
@@ -4860,7 +4867,7 @@ function renderUniversalCompanion(data) {
 
     // Legacy fallback renderer
     let html = '';
-    let pinnedHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
+    let pinnedHtml = profilePanelHtml(appState.gameData) + ((window.WWWildlandsGunsmith && isWildlandsTracker()) ? WWWildlandsGunsmith.sectionHtml(appState) : '') + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
     // Pinned groups (e.g. tech_upgrades) render first, above missions, trophies,
     // and every other collectible category, so progress toward them — and what
     // each one costs — is always visible at the top of the page.
@@ -5053,6 +5060,7 @@ function renderUniversalCompanion(data) {
     container.innerHTML = searchBar + worldMapHtml(data) + pinnedHtml + html;
     setupWorldMap(data);
     appState.applyStateToUI();
+    if (window.WWWildlandsGunsmith && isWildlandsTracker()) WWWildlandsGunsmith.mount(appState);
     setupUniversalSearch();
 }
 
