@@ -1481,6 +1481,7 @@ async function initFirebase(){
     const emailKey=(user.email||user.uid).toLowerCase().replace('@','_at_').replace(/\./g,'_');
     let fc=null,name=user.displayName||user.email;
     try{const snap=await firebase.database(app).ref('users/'+emailKey).get();const u=snap.val()||{};fc=u.friend_code;name=u.username||name;}catch(e){}
+    try{firebase.database(app).ref('users/'+emailKey+'/username').on('value',s=>{const n=s.val();if(n){$('acct').textContent='👤 '+n+(fc?' · '+fc:'');}});}catch(e){}
     // a player whose first sign-in on the site happens here has no friend code yet: give them one the same way
     // every other page does (js/common.js), so their save, profile stats and friends work like everyone else's
     if(!fc){try{const db=firebase.database(app),AL='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';

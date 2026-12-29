@@ -132,5 +132,5 @@ $('list').addEventListener('focusout',()=>setTimeout(()=>{if(pending&&!typing())
 ref.on('value',s=>{const v=s.val();usingSeed=!v;items=v||JSON.parse(JSON.stringify(SEED));status();typing()?pending=true:render()},
  e=>{usingSeed=true;items=JSON.parse(JSON.stringify(SEED));$('status').textContent='Could not reach the database ('+e.code+'). Showing the first count from photos.';render()});
 </script>
-<script defer src="assets/ww-shell.js?v=20261228a"></script>
+<script defer src="assets/ww-shell.js?v=20261229d"></script>
 </body></html>
