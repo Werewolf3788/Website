@@ -1,0 +1,44 @@
+// node scripts/profile-overhaul.test.js
+'use strict';
+const assert = require('assert');
+const fs = require('fs');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
+
+const profile = read('profile.html');
+const index = read('index.html');
+const steam = read('scripts/steam-sync.js');
+const np = read('assets/now-playing.js');
+const score = read('assets/track-score.js');
+
+assert.ok(profile.includes('assets/now-playing.js'), 'profile loads the shared now-playing reader');
+assert.ok(profile.includes('WWNowPlaying.read'), 'profile friends now-playing uses WWNowPlaying.read');
+assert.ok(index.includes('WWNowPlaying.read'), 'home My Friends uses WWNowPlaying.read');
+assert.ok(profile.includes('trophyStripHtml'), 'PSNProfiles-style latest unlocks');
+assert.ok(profile.includes('Animal Rank Tracker'), 'COTW animal rank tracker');
+assert.ok(profile.includes('greatone'), 'Great One rank');
+assert.ok(profile.includes('/cotw/greatone-photo') || profile.includes('/api/cotw-greatone'), 'Great One photo posts to the server upload path');
+assert.ok(!profile.includes('firebase.storage'), 'photos are not sent to Firebase Storage');
+assert.ok(profile.includes('No friends with tracked games yet') || profile.includes('f.games && f.games.length'), 'friends with no tracked games are hidden');
+assert.ok(profile.includes('showOnGrid'), 'low-progress games can be filtered');
+assert.ok(profile.includes('gamePct(g) >= 2') || profile.includes('progress >= 2'), 'hide games under 2%');
+assert.ok(profile.includes('WEEK_MS'), 'in-progress badge uses a 7-day window');
+assert.ok(profile.includes('orderedPlats'), 'platforms ordered by activity');
+assert.ok(profile.includes('wwSteamPosterErr'), 'Steam poster fallbacks');
+assert.ok(profile.includes('friendTrophyMaps(g)'), 'lightbox loads friends on every platform');
+assert.ok(profile.includes("'steam'"), 'Steam friends included in trophy lightbox');
+assert.ok(profile.includes('WWTrackScore.score'), 'checklist fallback still uses catalog totals');
+assert.ok(profile.includes('data-ww-friend-code'), 'friend quick-action lightbox stays wired');
+assert.ok(profile.includes('attachPlatTrophies'), 'tracking rows prefer trophy sync when present');
+assert.ok(steam.includes('steamArt'), 'Steam sync stores a working poster URL');
+assert.ok(steam.includes('SITE_KEY') || steam.includes('KEY_POOL'), 'Steam sync can fall back to a shared key');
+assert.ok(np.includes("src: 'steam'"), 'shared reader still reports Steam');
+assert.ok(score.includes('catalogItemCount'), 'catalog totals stay in the shared scorer');
+assert.ok(fs.existsSync(path.join(root, '.github/workflows/presence.yml')), 'presence workflow');
+assert.ok(fs.existsSync(path.join(root, 'server/discord-auth/cotw-photo.js')), 'GitHub photo upload endpoint');
+assert.ok(profile.includes('assets/now-playing.js?v='), 'profile cache-busts now-playing.js');
+assert.ok(profile.includes("normTitle(t.title) + '|' + t.platform"), 'same game on two platforms keeps a row per platform');
+assert.ok(profile.includes('wlGunsmithCard(t.gs)'), 'Wildlands favorite weapon card from main stays on tracking rows');
+assert.ok(profile.includes('wildlands-gunsmith.js'), 'profile still loads the Gunsmith renderer');
+console.log('profile-overhaul ok');

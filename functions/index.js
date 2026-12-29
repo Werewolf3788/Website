@@ -79,3 +79,76 @@ exports.claimNoAds = onRequest({ cors: true }, async (req, res) => {
     res.status(500).json({ error: 'could not check payment' });
   }
 });
+
+// COTW Great One photos: signed-in hunter uploads a JPEG; this function commits it to GitHub.
+// GitHub key: /user_secrets/{OWNER}/github_token or GITHUB_TOKEN. Never sent to the browser.
+const GH_REPO = process.env.OVERLAY_REPO || 'Werewolf3788/website';
+const GH_BRANCH = process.env.OVERLAY_BRANCH || 'main';
+async function githubToken() {
+  if (process.env.GITHUB_TOKEN) return process.env.GITHUB_TOKEN.trim();
+  const owner = process.env.DISCORD_APP_OWNER_KEY || 'raykevin71888_at_gmail_com';
+  return String((await db.ref('user_secrets/' + owner + '/github_token').get()).val() || '').trim();
+}
+async function ghContents(method, path, body) {
+  const t = await githubToken();
+  if (!t) throw Object.assign(new Error('no github_token'), { code: 'NOKEY' });
+  const r = await fetch('https://api.github.com/repos/' + GH_REPO + '/contents/' + path + (method === 'GET' ? '?ref=' + GH_BRANCH : ''), {
+    method, headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'ww-cotw-photo', 'Content-Type': 'application/json' },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  return { status: r.status, json: await r.json().catch(() => null) };
+}
+
+exports.uploadCotwGreatOne = onRequest({ cors: true }, async (req, res) => {
+  if (req.method === 'OPTIONS') return res.status(204).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
+  try {
+    const tok = String((req.body && req.body.idToken) || (req.get('Authorization') || '').replace(/^Bearer /i, '')).trim();
+    if (!tok) return res.status(401).json({ error: 'Sign in to upload a Great One photo.' });
+    const decoded = await admin.auth().verifyIdToken(tok).catch(() => null);
+    if (!decoded || !decoded.email) return res.status(401).json({ error: 'Sign in to upload a Great One photo.' });
+    const emailKey = String(decoded.email).toLowerCase().replace(/@/g, '_at_').replace(/\./g, '_');
+    const code = String((await db.ref('users/' + emailKey + '/friend_code').get()).val() || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+    if (!code) return res.status(400).json({ error: 'Friend code missing on this account.' });
+    const killId = String((req.body && (req.body.killId || req.body.harvestId)) || '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+    if (!killId) return res.status(400).json({ error: 'Missing kill id.' });
+    let raw = String((req.body && req.body.image) || '');
+    const m = raw.match(/^data:image\/(jpeg|jpg|png|webp);base64,(.+)$/i);
+    if (m) raw = m[2];
+    raw = raw.replace(/\s+/g, '');
+    if (!raw || raw.length > 700000) return res.status(400).json({ error: 'Photo is missing or too large.' });
+    const buf = Buffer.from(raw, 'base64');
+    if (buf.length < 32 || buf.length > 500000) return res.status(400).json({ error: 'Photo is missing or too large.' });
+    const path = 'Images/cotw-greatones/' + code + '/' + killId + '.jpg';
+    let sha = '';
+    const existing = await ghContents('GET', path);
+    if (existing.status === 200 && existing.json && existing.json.sha) sha = existing.json.sha;
+    const body = { message: 'COTW Great One photo ' + code + '/' + killId + ' [skip ci]', content: buf.toString('base64'), branch: GH_BRANCH,
+      committer: { name: 'Pack Hub', email: 'cotw-photos@users.noreply.github.com' } };
+    if (sha) body.sha = sha;
+    let r = await ghContents('PUT', path, body);
+    if (r.status === 409 || r.status === 422) {
+      const again = await ghContents('GET', path); if (again.json && again.json.sha) body.sha = again.json.sha;
+      r = await ghContents('PUT', path, body);
+    }
+    if (r.status !== 200 && r.status !== 201) return res.status(502).json({ error: 'GitHub didn’t accept the photo (' + r.status + ').' });
+    res.json({ url: 'https://raw.githubusercontent.com/' + GH_REPO + '/' + GH_BRANCH + '/' + path, path });
+  } catch (e) {
+    console.error(e);
+    res.status(e && e.code === 'NOKEY' ? 503 : 500).json({ error: e && e.code === 'NOKEY' ? 'Photo saving isn’t set up yet (no GitHub key).' : 'Could not save the photo right now.' });
+  }
+});
+
+exports.steamArt = onRequest({ cors: true }, async (req, res) => {
+  const appid = String(req.query.appid || req.path.split('/').pop() || '');
+  if (!/^\d{1,10}$/.test(appid)) return res.status(400).json({ error: 'bad appid' });
+  try {
+    const art = require('./steam-art.js');
+    res.set('Cache-Control', 'public, max-age=86400');
+    const poster = await art.steamArt(appid);
+    res.json({ art: poster, poster });
+  } catch (e) {
+    console.error(e);
+    res.status(502).json({ error: 'try again' });
+  }
+});
