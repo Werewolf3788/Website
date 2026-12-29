@@ -25,13 +25,13 @@ assert.ok(all.includes('overflow-x: clip'), 'mobile overflow clip keeps the stic
 assert.ok(css.includes('html.ww-shell-on .site-header'), 'shared shell lets the tracker header grow');
 assert.ok(shell.includes('syncBarHeight'), 'sticky offsets follow the real header height');
 assert.ok(shell.includes('--ww-bar-h'), 'header height is published as --ww-bar-h');
-assert.ok(all.includes('ww-shell.js?v=20261228a'), 'tracker cache-busts the shell script');
-assert.ok(all.includes('ww-shell.css?v=20261228a'), 'tracker cache-busts the shell stylesheet');
-assert.ok(sw.includes("ww-shell-v19"), 'service worker cache version bumped');
+assert.ok(all.includes('ww-shell.js?v=20261229b'), 'tracker cache-busts the shell script');
+assert.ok(all.includes('ww-shell.css?v=20261229b'), 'tracker cache-busts the shell stylesheet');
+assert.ok(sw.includes("ww-shell-v20"), 'service worker cache version bumped');
 assert.ok(sw.includes('assets/ads-no-vignette.js'), 'service worker caches the vignette helper');
 
 assert.ok(noVignette.includes('data-google-vignette'), 'vignette helper uses the documented AdSense attribute');
-assert.ok(all.includes('ads-no-vignette.js?v=20261228a'), 'tracker loads the vignette helper');
+assert.ok(all.includes('ads-no-vignette.js?v=20261229b'), 'tracker loads the vignette helper');
 assert.ok(all.includes('adsbygoogle.js?client=ca-pub-2509348249117288'), 'tracker still loads AdSense Auto ads');
 assert.ok(!all.includes('data-overlays="bottom"'), 'top anchor ads stay available');
 

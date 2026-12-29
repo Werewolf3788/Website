@@ -177,8 +177,97 @@ function emailKey(email) {
     return String(email || "").toLowerCase().replace(/\./g, "_").replace(/@/g, "_at_");
 }
 
+const YOUTUBE_TAGS_MAX = 500;
+const YOUTUBE_DESC_MAX = 5000;
+const PLAYING_WITH_RE = /^Playing with:.*$/m;
+const SITE_BOT_LOGIN = "modem3788";
+
+/** YouTube customUrl / typed handle -> "@Name", or "" if it isn't a handle. */
+function youtubeHandle(raw) {
+    let s = String(raw || "").trim();
+    if (!s) return "";
+    s = s.replace(/^https?:\/\/(www\.)?youtube\.com\//i, "");
+    s = s.replace(/^(channel|c|user)\//i, "");
+    s = s.replace(/^@/, "").split(/[/?#]/)[0].trim();
+    if (!/^[\w.-]{3,30}$/.test(s)) return "";
+    return "@" + s;
+}
+
+/** YouTube live title: game name + Twitch title, without repeating the game. */
+function buildYoutubeTitle({ game, twitchTitle, base = "", max = YOUTUBE_TITLE_MAX }) {
+    const gm = cleanName(game), tt = cleanName(twitchTitle);
+    let main = "";
+    if (gm && tt) main = normName(tt).includes(normName(gm)) ? tt : `${gm} | ${tt}`;
+    else main = tt || gm;
+    if (base) main = main ? `${cleanName(base)} | ${main}` : cleanName(base);
+    return main ? clip(main, max) : "";
+}
+
+/** YouTube tags: game, streamer tags, squad names and @handles, within 500 chars. */
+function youtubeTags({ game, baseTags, gameTags, members } = {}) {
+    const raw = [];
+    if (game) raw.push(cleanName(game));
+    for (const t of baseTags || []) raw.push(String(t || "").trim());
+    for (const t of gameTags || []) raw.push(String(t || "").trim());
+    for (const m of members || []) {
+        if (m && m.name) raw.push(String(m.name).trim());
+        if (m && m.login && m.login !== m.name) raw.push(String(m.login).trim());
+        if (m && m.handle) raw.push(youtubeHandle(m.handle) || String(m.handle).trim());
+    }
+    const seen = new Set(), out = [];
+    let used = 0;
+    for (const t of raw) {
+        const v = String(t || "").replace(/[<>]/g, "").trim().slice(0, 100);
+        if (!v) continue;
+        const k = v.toLowerCase();
+        if (seen.has(k)) continue;
+        const extra = (out.length ? 1 : 0) + v.length + (/\s/.test(v) ? 2 : 0);
+        if (used + extra > YOUTUBE_TAGS_MAX) break;
+        seen.add(k);
+        out.push(v);
+        used += extra;
+    }
+    return out;
+}
+
+/** Keep the streamer's description and rewrite only the "Playing with:" line. */
+function withPlayingWith(description, handles) {
+    const list = [...new Set((handles || []).map(youtubeHandle).filter(Boolean))];
+    const line = list.length ? "Playing with: " + list.join(", ") : "";
+    let desc = String(description || "").replace(/\r\n/g, "\n");
+    if (PLAYING_WITH_RE.test(desc)) {
+        desc = line ? desc.replace(PLAYING_WITH_RE, line) : desc.replace(PLAYING_WITH_RE, "").replace(/\n{3,}/g, "\n\n");
+    } else if (line) {
+        desc = desc.trim() ? desc.replace(/\s+$/, "") + "\n\n" + line : line;
+    }
+    return clip(desc.trim(), YOUTUBE_DESC_MAX);
+}
+
+function playingWithHandles(members) {
+    return (members || []).map((m) => youtubeHandle(m && m.handle)).filter(Boolean);
+}
+
+/**
+ * Who posts relayed chat.
+ * postAs: "site_bot" | "bot" | "streamer"
+ * "bot" with no personal bot falls back to the site bot, then the streamer.
+ */
+function pickChatAccount({ postAs, ownBotLogin, ownBotReady, siteBotLogin, siteBotReady } = {}) {
+    const post = postAs || "bot";
+    const siteLogin = String(siteBotLogin || SITE_BOT_LOGIN).replace(/^@/, "").trim() || SITE_BOT_LOGIN;
+    if (post === "streamer") return { kind: "broadcaster" };
+    if (post === "site_bot") {
+        return siteBotReady ? { kind: "site_bot", login: siteLogin } : { kind: "broadcaster" };
+    }
+    if (ownBotReady && ownBotLogin) return { kind: "own_bot", login: String(ownBotLogin).replace(/^@/, "").trim() };
+    if (siteBotReady) return { kind: "site_bot", login: siteLogin };
+    return { kind: "broadcaster" };
+}
+
 module.exports = {
     TWITCH_TITLE_MAX, YOUTUBE_TITLE_MAX, KICK_TITLE_MAX, ANNOUNCE_MAX,
+    YOUTUBE_TAGS_MAX, YOUTUBE_DESC_MAX, SITE_BOT_LOGIN,
     cleanName, normName, similarity, pickCategory, searchTermFor, overrideFor,
-    readPresence, sameGame, squadInGame, buildTitle, announceText, echoKey, cleanTags, sameTags, clip, emailKey
+    readPresence, sameGame, squadInGame, buildTitle, announceText, echoKey, cleanTags, sameTags, clip, emailKey,
+    youtubeHandle, buildYoutubeTitle, youtubeTags, withPlayingWith, playingWithHandles, pickChatAccount
 };
