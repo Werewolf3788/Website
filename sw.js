@@ -9,7 +9,7 @@ const SHELL = [
     './',
     'index.html',
     'manifest.json',
-    'assets/ww-shell.js?v=20261229a',
+    'assets/ww-shell.js?v=20261229c',
     'assets/ww-shell.css?v=20261228a',
     'icons/icon-192.png',
     'icons/icon-512.png',

@@ -70,15 +70,24 @@ html.ww-shell-on.ww-mg-iron .topbar {
   top: var(--ww-mg-top);
 }
 
-/* Fullscreen canvas games: keep the play area between the site bars. */
+/* Fullscreen canvas games: keep the play area between the site bars.
+   A canvas is a replaced element, so top+bottom with height:auto does not stretch it. */
 html.ww-mg-canvas canvas#c,
 html.ww-mg-canvas canvas#gl,
 html.ww-mg-canvas canvas#hud,
 html.ww-mg-canvas #view {
+  position: fixed !important;
   top: var(--ww-mg-top) !important;
+  left: 0 !important;
+  right: 0 !important;
   bottom: var(--ww-mg-bottom) !important;
-  height: auto !important;
   width: 100% !important;
+  height: calc(100dvh - var(--ww-mg-top) - var(--ww-mg-bottom)) !important;
+}
+html.ww-mg-bastion #view canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 html.ww-mg-log canvas {
   display: block;
@@ -88,6 +97,7 @@ html.ww-mg-log canvas {
 
 /* Neighborly Acre */
 html.ww-mg-farm #top { top: var(--ww-mg-top) !important; }
+html.ww-mg-farm #mini { top: calc(96px + var(--ww-mg-top)) !important; }
 html.ww-mg-farm #toast { top: calc(78px + var(--ww-mg-top)) !important; }
 html.ww-mg-farm #bars { bottom: var(--ww-mg-bottom) !important; }
 html.ww-mg-farm #joy,
@@ -161,6 +171,7 @@ html.ww-mg-recon body.touch #vitals { bottom: calc(150px + env(safe-area-inset-b
 
 /* Bastion */
 html.ww-mg-bastion #top { top: calc(env(safe-area-inset-top, 0px) + var(--ww-mg-top)) !important; }
+html.ww-mg-bastion #hint { top: calc(110px + var(--ww-mg-top)) !important; }
 html.ww-mg-bastion #bottom { bottom: calc(env(safe-area-inset-bottom, 0px) + 8px + var(--ww-mg-bottom)) !important; }
 html.ww-mg-bastion #drops { bottom: calc(env(safe-area-inset-bottom, 0px) + 84px + var(--ww-mg-bottom)) !important; }
 html.ww-mg-bastion #world,
@@ -184,4 +195,25 @@ html.ww-bn-mode.ww-mg-iron .app {
 /* Calm Space toast stays above the site bottom bar. */
 html.ww-bn-mode.ww-mg-calm #toast {
   bottom: calc(18px + var(--ww-mg-bottom));
+}
+
+/* Start / pause overlays sit between the site bars so the last buttons stay tappable. */
+html.ww-shell-on.ww-mg #ov,
+html.ww-shell-on.ww-mg #gate,
+html.ww-shell-on.ww-mg .ov,
+html.ww-shell-on.ww-mg #shop {
+  top: var(--ww-mg-top) !important;
+  bottom: var(--ww-mg-bottom) !important;
+  height: auto !important;
+}
+html.ww-shell-on.ww-mg #ovBox,
+html.ww-shell-on.ww-mg .ov .box,
+html.ww-shell-on.ww-mg #shop .box {
+  max-height: calc(100dvh - var(--ww-mg-top) - var(--ww-mg-bottom) - 24px) !important;
+}
+html.ww-mg-log,
+html.ww-mg-log body {
+  overflow: hidden;
+  height: 100%;
+  height: 100dvh;
 }

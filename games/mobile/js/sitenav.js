@@ -12,7 +12,7 @@
   var path = location.pathname.replace(/\/index\.html$/, '/');
   var m = path.match(/^(.*\/)games\/mobile(?:\/|$)/);
   var root = m ? m[1] : '/';
-  var V = '20261229a';
+  var V = '20261229c';
   var html = document.documentElement;
   var page = (path.split('/').pop() || '').replace(/\.html$/, '');
   if (!page || page === 'mobile') page = 'index';
@@ -51,7 +51,6 @@
   addCss(root + 'assets/ww-shell.css?v=20261228a');
 
   window.WW_MG_SIZE = function (el) {
-    var node = el || document.querySelector('canvas#gl, canvas#c, #view canvas, canvas');
     var top = 0, bot = 0;
     if (html.classList.contains('ww-shell-on')) {
       var bar = document.getElementById('ww-topbar');
@@ -61,22 +60,10 @@
         bot = bn ? Math.round(bn.getBoundingClientRect().height) || 66 : 66;
       }
     }
-    if (node && node.clientWidth > 1 && node.clientHeight > 1) {
-      var r = node.getBoundingClientRect();
-      if (r.height < window.innerHeight - 1 || r.top > 1) {
-        return { w: node.clientWidth, h: node.clientHeight, el: node, rect: r };
-      }
-    }
-    var parent = node && node.parentElement;
-    if (parent && parent.id === 'view' && parent.clientWidth > 1 && parent.clientHeight > 1) {
-      return { w: parent.clientWidth, h: parent.clientHeight, el: node, rect: parent.getBoundingClientRect() };
-    }
-    return {
-      w: window.innerWidth,
-      h: Math.max(1, window.innerHeight - top - bot),
-      el: node,
-      rect: { left: 0, top: top, width: window.innerWidth, height: Math.max(1, window.innerHeight - top - bot) }
-    };
+    var w = window.innerWidth;
+    var h = Math.max(1, window.innerHeight - top - bot);
+    var rect = el && el.getBoundingClientRect ? el.getBoundingClientRect() : { left: 0, top: top, width: w, height: h };
+    return { w: w, h: h, el: el, rect: rect };
   };
 
   function kickResize() {
