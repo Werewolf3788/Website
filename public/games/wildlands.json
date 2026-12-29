@@ -147,12 +147,12 @@
           "name": "Stable Aim",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Reduces sway when aiming heavy sniper rifles.",
+          "guide": "Adds stability while using a sniper scope.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/stable_aim.png",
           "bonus": {
             "name": "Stable Aim",
-            "desc": "Reduces aim sway by 15%."
+            "desc": "15% movement reduction."
           },
           "rank_costs": [
             {
@@ -182,12 +182,12 @@
           "name": "Hip Fire Spread",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Tightens bullet spread when firing from the hip.",
+          "guide": "Reduces bullet spray when firing weapons without aiming.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/hip_fire_spread.png",
           "bonus": {
             "name": "Hip Fire Spread",
-            "desc": "Reduces hip-fire spread by 10%."
+            "desc": "10% spray reduction."
           },
           "rank_costs": [
             {
@@ -217,12 +217,12 @@
           "name": "Grenade Launcher",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Unlocks an under-barrel launcher that fires frag grenades quickly. To use it: buy this skill, pick up a launcher attachment case in the world (the M203 is reported to be in the village of Poco in Remanzo), then open Gunsmith on a compatible assault rifle and fit it in the Underbarrel slot.",
+          "guide": "The grenade launcher is an optional underbarrel attachment for specific weapons. Equip it in Gunsmith. To use it: buy this skill, pick up a launcher attachment case in the world (the M203 is reported to be in the village of Poco in Remanzo), then open Gunsmith on a compatible assault rifle and fit it in the Underbarrel slot.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/grenade_launcher.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Standard Grenade Launcher",
               "sp": 2,
               "comms": 450
             },
@@ -249,12 +249,12 @@
           "name": "Ammo Capacity",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Lets you carry more reserve ammo (not more per magazine).",
+          "guide": "Increases the maximum ammunition capacity for all weapons (reserve ammo, not magazine size).",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/ammo_capacity.png",
           "bonus": {
             "name": "Ammo Capacity",
-            "desc": "Raises maximum reserve ammo by 25%."
+            "desc": "Increases max ammo by 25%."
           },
           "rank_costs": [
             {
@@ -285,12 +285,12 @@
           "name": "VHC Destruction",
           "region": "Weapon",
           "location": "Weapon Skill Tree",
-          "guide": "Increases the damage your weapons deal to vehicles.",
+          "guide": "Increases damage done to enemy vehicles.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/vhc_destruction.png",
           "bonus": {
             "name": "VHC Destruction",
-            "desc": "Increases vehicle damage by 20%."
+            "desc": "Increases the damage done to vehicles by 20%."
           },
           "rank_costs": [
             {
@@ -321,13 +321,13 @@
           "name": "ADV Suppressor",
           "region": "Weapon",
           "location": "Weapon Skill Tree · unlocks at Level 14",
-          "guide": "Keeps full weapon damage while a suppressor is attached.",
+          "guide": "Removes the damage reduction of suppressors.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/adv_suppressor.png",
           "unlock_level": 14,
           "rank_costs": [
             {
-              "effect": "No Damage Loss",
+              "effect": "Removes damage reduction",
               "sp": 3,
               "food": 6000
             }
@@ -338,12 +338,12 @@
           "name": "Time to Aim",
           "region": "Weapon",
           "location": "Weapon Skill Tree · unlocks at Level 14",
-          "guide": "Shortens the time it takes to aim scoped weapons.",
+          "guide": "Reduces the time to aim weapons equipped with large scopes.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/time_to_aim.png",
           "bonus": {
             "name": "Time to Aim",
-            "desc": "Cuts aim-in time by 10%."
+            "desc": "Reduces aim time by 10%."
           },
           "unlock_level": 14,
           "rank_costs": [
@@ -374,13 +374,13 @@
           "name": "Ammo Retention",
           "region": "Weapon",
           "location": "Weapon Skill Tree · unlocks at Level 14",
-          "guide": "Refills all carried ammo whenever you respawn.",
+          "guide": "Respawning refills all your ammunition.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/ammo_retention.png",
           "unlock_level": 14,
           "rank_costs": [
             {
-              "effect": "Full Ammo on Respawn",
+              "effect": "Full ammo upon respawn",
               "sp": 3,
               "medication": 5000
             }
@@ -391,12 +391,12 @@
           "name": "Ranged Elite",
           "region": "Weapon",
           "location": "Weapon Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Increases weapon accuracy at long range. Unlocks once every other skill in the Weapon tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Increases weapon accuracy at long range (30% accuracy increase). Unlocks once every other skill in the Weapon tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "+30% Accuracy",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -414,10 +414,10 @@
       "items": [
         {
           "id": "skill_battery_increase",
-          "name": "Battery",
+          "name": "Battery Increase",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Extends how long the drone can stay airborne. The final rank gives unlimited battery.",
+          "guide": "Increases the autonomy of the drone. Final rank unlocks infinite flight time.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/battery_increase.png",
           "rank_costs": [
@@ -448,12 +448,12 @@
           "name": "Night Vision",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Improves the drone's camera for use in low light.",
+          "guide": "Allows the drone to see in low light conditions.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/night_vision.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Drone Night Vision",
               "sp": 1,
               "comms": 75
             }
@@ -464,12 +464,12 @@
           "name": "Range",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Extends how far the drone can fly from the operator before losing signal.",
+          "guide": "Increases the Drone's horizontal signal range.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/range.png",
           "bonus": {
             "name": "Range",
-            "desc": "Increases drone range by 25%."
+            "desc": "Horizontal range increases by 25%."
           },
           "rank_costs": [
             {
@@ -499,12 +499,12 @@
           "name": "Speed",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Makes the drone fly faster and turn more nimbly.",
+          "guide": "Increases the speed and maneuverability of your drone.",
           "levels": 2,
           "image_url": "/Images/wildlands/skills/speed.png",
           "bonus": {
             "name": "Speed",
-            "desc": "Adds a 20% speed bonus."
+            "desc": "Adds an extra 20% speed bonus."
           },
           "rank_costs": [
             {
@@ -525,12 +525,12 @@
           "name": "Mark Area",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Lets the drone spot and mark targets across a wider area.",
+          "guide": "Increases your drone's ability to spot targets.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/mark_area.png",
           "bonus": {
             "name": "Mark Area",
-            "desc": "Doubles mark-area efficiency."
+            "desc": "100% efficiency increase."
           },
           "rank_costs": [
             {
@@ -561,7 +561,7 @@
           "name": "Stealth",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Reduces the noise the drone makes in flight.",
+          "guide": "Reduces the noise generated by the drone, making it harder for enemies to detect.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/stealth.png",
           "rank_costs": [
@@ -578,12 +578,12 @@
           "name": "Cooldown",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Shortens the wait before the drone's payload can be used again.",
+          "guide": "Reduces the time before the drone can be deployed after using a payload option.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/cooldown.png",
           "bonus": {
             "name": "Cooldown",
-            "desc": "Shortens cooldown by 8 seconds."
+            "desc": "Reduces the cooldown by 8 seconds."
           },
           "rank_costs": [
             {
@@ -614,7 +614,7 @@
           "name": "Noisemaker",
           "region": "Drone",
           "location": "Drone Skill Tree",
-          "guide": "Lets the drone emit noise to distract and lure enemies.",
+          "guide": "Drone payload option that emits noise to attract enemies who are close by. Equip it in Loadout.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/noisemaker.png",
           "rank_costs": [
@@ -646,7 +646,7 @@
           "name": "Zoom",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Increases the drone camera's maximum zoom.",
+          "guide": "Increases the maximum zoom of your drone.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/zoom.png",
           "unlock_level": 15,
@@ -663,7 +663,7 @@
           "name": "Explosive",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Equips the drone with a remotely detonated explosive charge.",
+          "guide": "Drone payload option of a large, remote-detonated explosive. Equip it in Loadout.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/explosive.png",
           "unlock_level": 15,
@@ -695,7 +695,7 @@
           "name": "EMP",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Equips the drone with an EMP charge that disables nearby vehicles and electronics.",
+          "guide": "Drone payload option that detonates an EMP, disabling all nearby electronics and vehicles. Equip it in Loadout.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/emp.png",
           "unlock_level": 15,
@@ -727,12 +727,12 @@
           "name": "Armor",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Lets the drone absorb more damage before being destroyed.",
+          "guide": "Increases the amount of damage the drone can take before it is destroyed.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/armor.png",
           "bonus": {
             "name": "Armor",
-            "desc": "Doubles the drone's damage resistance."
+            "desc": "Increases resistance by 100%."
           },
           "unlock_level": 15,
           "rank_costs": [
@@ -763,13 +763,13 @@
           "name": "Thermal Vision",
           "region": "Drone",
           "location": "Drone Skill Tree · unlocks at Level 15",
-          "guide": "Gives the drone a thermal camera mode.",
+          "guide": "Enables Drone Thermal Vision.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/thermal_vision.png",
           "unlock_level": 15,
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Thermal Vision",
               "sp": 3,
               "comms": 4500
             }
@@ -780,12 +780,12 @@
           "name": "Medic",
           "region": "Drone",
           "location": "Drone Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: A drone payload that detonates to revive nearby allies. Unlocks once every other skill in the Drone tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Drone payload that allows to revive a teammate (must be equipped in the loadout). Effective range: 40m. Unlocks once every other skill in the Drone tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "40m Revive Range",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -806,12 +806,12 @@
           "name": "Parachute",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Lets you deploy a parachute to land safely after jumping or falling from aircraft.",
+          "guide": "Parachutes enable you to jump from aircraft and land safely.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/parachute.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks Parachute",
               "sp": 1,
               "comms": 550
             }
@@ -822,12 +822,12 @@
           "name": "Binocular Zoom",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Increases the binoculars' maximum zoom level.",
+          "guide": "Increases the maximum zoom of your binoculars.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/binocular_zoom.png",
           "bonus": {
             "name": "Binocular Zoom",
-            "desc": "Raises maximum binocular zoom by 25%."
+            "desc": "Increases max zoom by 25%. Found in Flor de Oro."
           },
           "rank_costs": [
             {
@@ -842,12 +842,12 @@
           "name": "Mine",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks a proximity mine that damages infantry and vehicles; higher ranks carry more.",
+          "guide": "Mines are ground-placed explosive charges designed to destroy or damage vehicles and personnel.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/mine.png",
           "bonus": {
             "name": "Mine",
-            "desc": "Grants one extra mine."
+            "desc": "Adds 1 extra Mine."
           },
           "rank_costs": [
             {
@@ -877,12 +877,12 @@
           "name": "Diversion Lure",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Throws a lure that draws nearby enemies to a chosen spot.",
+          "guide": "The Diversion Lure is a stealth option used to attract enemies to a position.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/diversion_lure.png",
           "bonus": {
             "name": "Diversion Lure",
-            "desc": "Grants one extra lure."
+            "desc": "Adds 1 extra Diversion Lure (in-game text: 'Adds 1 extra Grenade'). Found in Libertad."
           },
           "rank_costs": [
             {
@@ -912,12 +912,12 @@
           "name": "Frag Grenade",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks frag grenades; higher ranks let you carry more.",
+          "guide": "Frag Grenades are throwable explosives used to injure targets in a small radius.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/frag_grenade.png",
           "bonus": {
             "name": "Frag Grenade",
-            "desc": "Grants two extra frag grenades."
+            "desc": "Adds 2 extra Grenades."
           },
           "rank_costs": [
             {
@@ -948,12 +948,12 @@
           "name": "C4",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks remote-detonated C4 charges; higher ranks let you carry more.",
+          "guide": "C4 is a remote-detonated explosive.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/c4.png",
           "bonus": {
             "name": "C4",
-            "desc": "Grants one extra C4 pack."
+            "desc": "Adds 1 extra C4 pack."
           },
           "rank_costs": [
             {
@@ -984,12 +984,12 @@
           "name": "Binocular Recon",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Improves how quickly and accurately the binoculars identify and tag targets.",
+          "guide": "Increases your ability to identify targets when using binoculars.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/binocular_recon.png",
           "bonus": {
             "name": "Binocular Recon",
-            "desc": "Boosts recon efficiency by 15%."
+            "desc": "15% efficiency increase."
           },
           "rank_costs": [
             {
@@ -1020,12 +1020,12 @@
           "name": "Thermal Vision",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Gives you a handheld thermal-vision mode.",
+          "guide": "Thermal vision allows the user to see the world via heat signatures, useful for tracking targets in low light conditions.",
           "levels": 1,
           "image_url": "/Images/wildlands/skills/thermal_vision.png",
           "rank_costs": [
             {
-              "effect": "Unlock",
+              "effect": "Unlocks player Thermal Vision",
               "sp": 2,
               "comms": 1750
             }
@@ -1037,12 +1037,12 @@
           "name": "Flashbang",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Unlocks flashbangs that disorient groups of enemies.",
+          "guide": "The Flashbang is a non-lethal explosive used to temporarily disorient enemies.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/flashbang_grenade.png",
           "bonus": {
             "name": "Flashbang Grenade",
-            "desc": "Grants two extra flashbangs."
+            "desc": "Adds 1 extra Flashbang."
           },
           "rank_costs": [
             {
@@ -1073,12 +1073,12 @@
           "name": "Flare Gun",
           "region": "Item",
           "location": "Item Skill Tree",
-          "guide": "Fires a flare that draws enemy attention to where it lands.",
+          "guide": "The Flare Gun is used to attract or divert enemy forces to a specific location.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/flare_gun.png",
           "bonus": {
             "name": "Flare Gun",
-            "desc": "Grants two extra flares."
+            "desc": "Adds 1 extra Flare."
           },
           "rank_costs": [
             {
@@ -1109,12 +1109,12 @@
           "name": "Explosion Radius",
           "region": "Item",
           "location": "Item Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Increases the blast radius of your explosives. Unlocks once every other skill in the Item tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Increases the explosion radius. Unlocks once every other skill in the Item tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "Increases explosion radius",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -1135,7 +1135,7 @@
           "name": "Stamina",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Extends how long you can sprint before running out of breath.",
+          "guide": "Stamina is the length of time you can run without having to rest. Final rank unlocks infinite stamina.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/stamina.png",
           "rank_costs": [
@@ -1166,12 +1166,12 @@
           "name": "No Pain",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Lengthens the damage-resistant window after being revived.",
+          "guide": "Increases the duration of damage resistance after being revived.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/no_pain.png",
           "bonus": {
             "name": "No Pain",
-            "desc": "Extends the resistant window by 50%."
+            "desc": "Duration increases by 50%."
           },
           "rank_costs": [
             {
@@ -1201,12 +1201,12 @@
           "name": "Car Shield",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Reduces weapon damage taken while driving a ground vehicle.",
+          "guide": "Ground vehicles you drive take less weapon damage.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/car_shield.png",
           "bonus": {
             "name": "Car Shield",
-            "desc": "Reduces incoming damage by 10% while driving."
+            "desc": "10% damage reduction."
           },
           "rank_costs": [
             {
@@ -1237,12 +1237,12 @@
           "name": "Quiet Running",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Makes running quieter, so you're harder to hear while moving fast.",
+          "guide": "Reduces the sound of your running, making you harder for enemies to detect.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/quiet_running.png",
           "bonus": {
             "name": "Quiet Running",
-            "desc": "Reduces running noise by 10%."
+            "desc": "Reduces noise by 10%."
           },
           "rank_costs": [
             {
@@ -1273,7 +1273,7 @@
           "name": "Bullet Resistance",
           "region": "Physical",
           "location": "Physical Skill Tree",
-          "guide": "Reduces the damage you take from bullets.",
+          "guide": "Reduces the amount of damage you take from bullets.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/bullet_resistance.png",
           "bonus": {
@@ -1310,12 +1310,12 @@
           "name": "Detection",
           "region": "Physical",
           "location": "Physical Skill Tree · unlocks at Level 17",
-          "guide": "Makes you harder for enemies to spot while crouched or prone.",
+          "guide": "Makes it harder for enemies to detect you when you are crouched or in a prone position.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/detection.png",
           "bonus": {
             "name": "Detection",
-            "desc": "Slows the enemy detection rate by 5%."
+            "desc": "Reduces the rate at which you are detected by enemies by 5%. Found in La Cruz."
           },
           "unlock_level": 17,
           "rank_costs": [
@@ -1346,12 +1346,12 @@
           "name": "Explosion Resistance",
           "region": "Physical",
           "location": "Physical Skill Tree · unlocks at Level 17",
-          "guide": "Reduces the damage you take from explosions.",
+          "guide": "Reduces the amount of damage you take from explosions.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/explosion_resistance.png",
           "bonus": {
             "name": "Explosion Resistance",
-            "desc": "Reduces explosion damage by 15%."
+            "desc": "15% damage reduction. Found in Malca."
           },
           "unlock_level": 17,
           "rank_costs": [
@@ -1382,12 +1382,12 @@
           "name": "Aircraft Shield",
           "region": "Physical",
           "location": "Physical Skill Tree · unlocks at Level 17",
-          "guide": "Reduces weapon damage taken while piloting an aircraft.",
+          "guide": "Aircraft you pilot take less weapon damage.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/aircraft_shield.png",
           "bonus": {
             "name": "Aircraft Shield",
-            "desc": "Reduces incoming damage by 10% while piloting."
+            "desc": "10% damage reduction."
           },
           "unlock_level": 17,
           "rank_costs": [
@@ -1418,12 +1418,12 @@
           "name": "Faster Regen",
           "region": "Physical",
           "location": "Physical Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Recover from injuries faster. Unlocks once every other skill in the Physical tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Recover from injuries faster (reduces time for life recovery by 20%). Unlocks once every other skill in the Physical tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "-20% Recovery Time",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -1444,12 +1444,12 @@
           "name": "Revive Speed",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Speeds up how quickly you revive a downed teammate.",
+          "guide": "Increases the speed of teammate revival.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/revive_speed.png",
           "bonus": {
             "name": "Revive Speed",
-            "desc": "Speeds up revives by 30%."
+            "desc": "30% speed increase. Found in Pucara."
           },
           "rank_costs": [
             {
@@ -1479,7 +1479,7 @@
           "name": "Extra Sync Shot",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Adds extra targets to your Sync Shot marks.",
+          "guide": "Increases the number of sync shot targets.",
           "levels": 2,
           "image_url": "/Images/wildlands/skills/extra_sync_shot.png",
           "rank_costs": [
@@ -1500,12 +1500,12 @@
           "name": "Trained Rebels",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Makes allied rebel fighters hit harder.",
+          "guide": "Freed rebels become more effective fighters.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/trained_rebels.png",
           "bonus": {
             "name": "Trained Rebels",
-            "desc": "Increases rebel damage by 5%."
+            "desc": "Damage increases by 5%."
           },
           "rank_costs": [
             {
@@ -1536,12 +1536,12 @@
           "name": "Squad Resilience",
           "region": "Squad",
           "location": "Squad Skill Tree",
-          "guide": "Makes your AI teammates more resistant to bullet damage.",
+          "guide": "AI teammates are more resistant to bullet damage.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/squad_resilience.png",
           "bonus": {
             "name": "Squad Resilience",
-            "desc": "Increases teammate resistance by 5%."
+            "desc": "Resistance increases by 5%."
           },
           "rank_costs": [
             {
@@ -1572,12 +1572,12 @@
           "name": "Bleed Out Time",
           "region": "Squad",
           "location": "Squad Skill Tree · unlocks at Level 16",
-          "guide": "Extends how long you survive while waiting to be revived.",
+          "guide": "Increases the time you have before dying while waiting to be revived.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/bleed_out_time.png",
           "bonus": {
             "name": "Bleed Out Time",
-            "desc": "Lengthens bleed-out time by 20%."
+            "desc": "20% time increase. Found in Inca Camina."
           },
           "unlock_level": 16,
           "rank_costs": [
@@ -1608,12 +1608,12 @@
           "name": "Born Leader",
           "region": "Squad",
           "location": "Squad Skill Tree · unlocks at Level 16",
-          "guide": "Makes your AI teammates more effective overall.",
+          "guide": "AI teammates become more efficient killers.",
           "levels": 4,
           "image_url": "/Images/wildlands/skills/born_leader.png",
           "bonus": {
             "name": "Born Leader",
-            "desc": "Increases teammate efficiency by 8%."
+            "desc": "Efficiency increases by 8%."
           },
           "unlock_level": 16,
           "rank_costs": [
@@ -1644,12 +1644,12 @@
           "name": "Last Chance",
           "region": "Squad",
           "location": "Squad Skill Tree · Epic Skill",
-          "guide": "EPIC SKILL: Increases how many times your AI teammates can revive you. Unlocks once every other skill in the Squad tree has at least 1 rank.",
+          "guide": "EPIC SKILL: Increases the number of times your AI teammates can revive you before you die (1 more revival). Unlocks once every other skill in the Squad tree has at least 1 rank.",
           "levels": 1,
           "epic": true,
           "rank_costs": [
             {
-              "effect": "Epic skill",
+              "effect": "+1 Revival",
               "sp": 5,
               "gasoline": 5000,
               "medication": 5000,
@@ -1670,7 +1670,7 @@
           "name": "Vehicle Drop-Off",
           "region": "Rebel Support",
           "location": "Tier 1: Request an SUV.",
-          "guide": "Calls in Rebel forces to drop off a vehicle nearby. Power 1: an SUV; Power 2: an armored vehicle; Power 3: a helicopter. Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle/Prestige Crates were removed from sale in the August 2026 Last Rites update. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC. See the \"How to get the Gatling chopper\" guide.",
+          "guide": "Call for rebel mechanics to deliver a vehicle to your position. Upgrade to get a better vehicle: Pickup/SUV (Power 1), Armored vehicle (Power 2), Helicopter (Power 3). Rebel Vehicle Drop-Off side missions only unlock up to the basic unarmed helicopter. Armed choppers (Santa Blanca Helicopter, Unidad Helicopter, Gatling Chopper) come from Store Collections / Vehicle Packs and free Challenge Rewards, because Battle/Prestige Crates were removed from sale in the August 2026 Last Rites update. Cycle unlocked vehicles in the Vehicle Drop-Off wheel with Left/Right D-pad on console or Q/E on PC. See the \"How to get the Gatling chopper\" guide.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/vehicle_drop_off.png",
           "tier_groups": [
@@ -1680,7 +1680,7 @@
             },
             {
               "levels": 3,
-              "text": "Request an armored vehicle."
+              "text": "Request an Armored vehicle."
             },
             {
               "levels": 3,
@@ -1692,22 +1692,22 @@
           "id": "skill_guns_for_hire",
           "name": "Guns for Hire",
           "region": "Rebel Support",
-          "location": "Tier 1: A small group of rebels fights alongside you.",
-          "guide": "Summons temporary Rebel fighters to fight alongside you; higher ranks bring more. Power 1: a small group of rebels; Power 2: a medium group of rebels; Power 3: a very large group of rebels.",
+          "location": "Tier 1: Request a small group of rebels to fight alongside you.",
+          "guide": "Call for rebel fighters to temporarily join you and add more firepower to your squad. Upgrade to add more fighters. Power 1: request a small group of rebels to fight alongside you; Power 2: request a large group of rebels to fight alongside you; Power 3: request the largest group of rebels to fight alongside you.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/guns_for_hire.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "A small group of rebels fights alongside you."
+              "text": "Request a small group of rebels to fight alongside you."
             },
             {
               "levels": 3,
-              "text": "A medium group of rebels fights alongside you."
+              "text": "Request a large group of rebels to fight alongside you."
             },
             {
               "levels": 3,
-              "text": "A very large group of rebels fights alongside you."
+              "text": "Request the largest group of rebels to fight alongside you."
             }
           ]
         },
@@ -1715,22 +1715,22 @@
           "id": "skill_mortar",
           "name": "Mortar",
           "region": "Rebel Support",
-          "location": "Tier 1: A single-target mortar strike.",
-          "guide": "Calls in a Rebel mortar strike on a marked area. Power 1: a single-target mortar strike; Power 2: multiple mortar strikes on the target; Power 3: multiple mortar strikes over a wide area.",
+          "location": "Tier 1: Request a mortar strike.",
+          "guide": "Designate the area where you want the rebels to deliver a destructive mortar strike. Upgrade to increase the area of effect. Power 1: request a mortar strike; Power 2: request multiple strikes; Power 3: request multiple strikes across a large area.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/mortar.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "A single-target mortar strike."
+              "text": "Request a mortar strike."
             },
             {
               "levels": 3,
-              "text": "Multiple mortar strikes on the target."
+              "text": "Request multiple strikes."
             },
             {
               "levels": 3,
-              "text": "Multiple mortar strikes over a wide area."
+              "text": "Request multiple strikes across a large area."
             }
           ]
         },
@@ -1738,22 +1738,22 @@
           "id": "skill_diversion",
           "name": "Diversion",
           "region": "Rebel Support",
-          "location": "Tier 1: A small group of rebels draws enemies away.",
-          "guide": "Has Rebels stage an attack from another direction to draw enemies away. Power 1: a small group of rebels; Power 2: a large group of rebels; Power 3: the largest group of rebels.",
+          "location": "Tier 1: Request a small rebel flanking element.",
+          "guide": "Indicate a position to send a tactical rebel squad who will create a diversion. Upgrade to send a larger tactical rebel squad. Power 1: request a small rebel flanking element; Power 2: request a large rebel flanking element; Power 3: request the largest rebel flanking element.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/diversion.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "A small group of rebels draws enemies away."
+              "text": "Request a small rebel flanking element."
             },
             {
               "levels": 3,
-              "text": "A large group of rebels draws enemies away."
+              "text": "Request a large rebel flanking element."
             },
             {
               "levels": 3,
-              "text": "The largest group of rebels draws enemies away."
+              "text": "Request the largest rebel flanking element."
             }
           ]
         },
@@ -1761,22 +1761,22 @@
           "id": "skill_spotting",
           "name": "Spotting",
           "region": "Rebel Support",
-          "location": "Tier 1: Rebels mark enemies in a small area.",
-          "guide": "Has Rebels mark nearby enemies; higher ranks widen the detection area. Power 1: marks enemies in a small area; Power 2: marks enemies in a large area; Power 3: marks enemies in the largest area. Only marks enemies, not intel or objectives.",
+          "location": "Tier 1: Request recon of a small area.",
+          "guide": "Designate the area you want rebel spotters to mark all enemies. Upgrade to enlarge the scouting area. Power 1: request recon of a small area; Power 2: request recon of a large area; Power 3: request recon of the largest area. Only marks enemies, not intel or objectives.",
           "levels": 9,
           "image_url": "/Images/wildlands/skills/spotting.png",
           "tier_groups": [
             {
               "levels": 3,
-              "text": "Rebels mark enemies in a small area."
+              "text": "Request recon of a small area."
             },
             {
               "levels": 3,
-              "text": "Rebels mark enemies in a large area."
+              "text": "Request recon of a large area."
             },
             {
               "levels": 3,
-              "text": "Rebels mark enemies in the largest area."
+              "text": "Request recon of the largest area."
             }
           ]
         }
@@ -2972,7 +2972,7 @@
           "location": "In-game Store → Boosters · 800 credits",
           "category": "Store pack",
           "tags": "store boosters supplies pack gasoline comms medicine food",
-          "guide": "How to get: In-game Store → Boosters → Supplies Pack. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nGives 12,000 of each supply: 12k Gasoline, 12k Comms, 12k Medicine, and 12k Food.\n\nStore text: The supplies will be activated right after purchase and added to your current Campaign save. This offer is not compatible with Ghost Mode, Narco Road, and Fallen Ghosts.\n\nTick this card when you have bought the pack.",
+          "guide": "How to get: In-game Store → Boosters → Supplies Pack. Price: 800 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nGives 12,000 of each supply (Gasoline, Comms, Medicine, Food). The supplies are activated right after purchase and added to your current Campaign save. Not compatible with Ghost Mode, Narco Road and Fallen Ghosts.\n\nTick this card when you have bought the pack.",
           "code": "ST-BO-01"
         },
         {
@@ -2982,7 +2982,7 @@
           "location": "In-game Store → Boosters · 800 credits",
           "category": "Store pack",
           "tags": "store boosters skill points pack",
-          "guide": "How to get: In-game Store → Boosters → Skill Points Pack. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nGives 16 Skill Points.\n\nTick this card when you have bought the pack.",
+          "guide": "How to get: In-game Store → Boosters → Skill Points Pack. Price: 800 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nGives 16 Skill Points. Activated right after purchase and added to your current Campaign save. Not compatible with Ghost Mode, Narco Road and Fallen Ghosts.\n\nTick this card when you have bought the pack.",
           "code": "ST-BO-02"
         },
         {
@@ -2992,7 +2992,7 @@
           "location": "In-game Store → Boosters · 400 credits",
           "category": "Store pack",
           "tags": "store boosters tier one booster xp",
-          "guide": "How to get: In-game Store → Boosters → Tier One Booster. Price: 400 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nTick this card when you have bought the booster.",
+          "guide": "How to get: In-game Store → Boosters → Tier One Booster. Price: 400 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nReach Tier One faster: +50% XP for you and +25% XP for your teammates. Duration: 2 hours real time. Note: Tier One boosters only apply to Tier Points.\n\nTick this card when you have bought the booster.",
           "code": "ST-BO-03"
         },
         {
@@ -3002,7 +3002,7 @@
           "location": "In-game Store → Boosters · 480 credits",
           "category": "Store pack",
           "tags": "store boosters short xp booster",
-          "guide": "How to get: In-game Store → Boosters → Short XP Booster. Price: 480 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nA 2 hour XP booster (x2).\n\nTick this card when you have bought the booster.",
+          "guide": "How to get: In-game Store → Boosters → Short XP Booster. Price: 480 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBooster efficiency: +50% XP for yourself and +25% XP for teammates. Duration: 2 hours real time after activation. Does not apply to Tier points.\n\nTick this card when you have bought the booster.",
           "code": "ST-BO-04"
         },
         {
@@ -3012,7 +3012,7 @@
           "location": "In-game Store → Boosters · 800 credits",
           "category": "Store pack",
           "tags": "store boosters medium xp booster",
-          "guide": "How to get: In-game Store → Boosters → Medium XP Booster. Price: 800 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nA 4 hour XP booster (x2).\n\nTick this card when you have bought the booster.",
+          "guide": "How to get: In-game Store → Boosters → Medium XP Booster. Price: 800 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBooster efficiency: +50% XP for yourself and +25% XP for teammates. Duration: 4 hours real time after activation. Does not apply to Tier points.\n\nTick this card when you have bought the booster.",
           "code": "ST-BO-05"
         },
         {
@@ -3022,7 +3022,7 @@
           "location": "In-game Store → Boosters · 1300 credits",
           "category": "Store pack",
           "tags": "store boosters long xp booster",
-          "guide": "How to get: In-game Store → Boosters → Long XP Booster. Price: 1300 credits.\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nAn 8 hour XP booster (x2).\n\nTick this card when you have bought the booster.",
+          "guide": "How to get: In-game Store → Boosters → Long XP Booster. Price: 1300 credits (console Store price; PC/Steam prices may differ).\n\nOpen the in-game Store from the main menu or pause menu. Buy with Ghost Recon credits (the blue credit balance at the top of the Store). Credits come from playing, or from Buy Credits.\n\nBooster efficiency: +50% XP for yourself and +25% XP for teammates. Duration: 8 hours real time after activation. Does not apply to Tier points.\n\nTick this card when you have bought the booster.",
           "code": "ST-BO-06"
         }
       ]
