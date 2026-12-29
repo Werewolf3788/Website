@@ -5,9 +5,15 @@
  *   INPUT : /users/{emailKey}.steam_id  (17-digit SteamID64, a profile link,
  *           or a custom /id/ name; custom names are resolved here)
  *   OUTPUT: /steam_users/{steamId64}
- *             profile  { name, avatar, profileUrl, public, state, currentGame }
- *             friends  { public, count, list:[steamId64...] }
+ *             profile  { name, avatar, profileUrl, public, state, currentGame, lastPlayed }
+ *             friends  { public, count, list:[steamId64...], people:{ steamId64: summary } }
  *             games    { public, count, recent:[...] }
+ *           Steam friends who are not site members are also stored at
+ *           /steam_users/{friendSteamId64} as a light presence record
+ *           (profile + last played + recent games) so the website can show
+ *           Now Playing / Last Played even when they have no site account.
+ *           Recently played lookups are cached ~20 minutes so the 3-minute
+ *           Presence Loop can still refresh live GetPlayerSummaries every run.
  *             library  { appid: { n, t, l, i } } n=name t=minutes played l=last played (unix) i=icon hash
  *             ach      { appid: { n, got, total, pct, checked, u:[[apiName, unlockUnix]...] } }  achievements for the
  *                      games they play (recent first, then most played); u = unlocked only
@@ -66,6 +72,11 @@ async function dbSet(path, value) {
     const r = await fetch(`${KEVIN_RTDB_URL}/${path}.json${authQ()}`, { method: "PUT", body: JSON.stringify(value) });
     if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`);
 }
+async function dbPatch(path, value) {
+    if (adminDb) return adminDb.ref(path).update(value);
+    const r = await fetch(`${KEVIN_RTDB_URL}/${path}.json${authQ()}`, { method: "PATCH", body: JSON.stringify(value) });
+    if (!r.ok) throw new Error(`${path}: HTTP ${r.status} ${await r.text()}`);
+}
 
 /* ---------- Steam API ---------- */
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -102,6 +113,8 @@ const ACH_MAX_PER_RUN = 25;                   // fresh lookups per player per ru
 const ACH_REUSE_MS = 24 * 3600 * 1000;        // a game not played lately is re-checked once a day
 const ACH_NONE_REUSE_MS = 7 * 24 * 3600 * 1000; // "this game has no achievements" is re-checked weekly
 const SCHEMA_REUSE_MS = 7 * 24 * 3600 * 1000;
+const FRIEND_RECENT_REUSE_MS = 20 * 60 * 1000; // last-played cache; live summaries still refresh every run
+const FRIEND_RECENT_PER_RUN = 30;             // cap recently-played lookups so the 3-minute loop stays short
 const fbKey = (x) => String(x).replace(/[.$#\[\]\/]/g, "_");   // Firebase-safe key, case kept
 
 /** Names, descriptions and icons for a game's achievements, shared by every player (/steam_games/{appid}). */
@@ -165,7 +178,86 @@ function recentFromLibrary(library, days = 14) {
         .filter(([, g]) => (g && (g.l || 0) >= cut))
         .sort((a, b) => ((b[1].l || 0) - (a[1].l || 0)) || ((b[1].t || 0) - (a[1].t || 0)))
         .slice(0, 10)
-        .map(([appid, g]) => ({ appid: Number(appid), name: g.n || `App ${appid}`, minutes2w: 0, minutesTotal: g.t || 0 }));
+        .map(([appid, g]) => recentGameRow(appid, g.n, 0, g.t, g.l, g.i));
+}
+
+function steamIconUrl(appid, hash) {
+    const id = String(appid || "").trim();
+    const h = String(hash || "").trim();
+    if (id && h) return `https://media.steampowered.com/steamcommunity/public/images/apps/${id}/${h}.jpg`;
+    if (id) return `https://cdn.cloudflare.steamstatic.com/steam/apps/${id}/header.jpg`;
+    return "";
+}
+
+function recentGameRow(appid, name, minutes2w, minutesTotal, lastPlayed, icon) {
+    const id = Number(appid) || 0;
+    return {
+        appid: id,
+        name: String(name || (id ? `App ${id}` : "Unknown")),
+        minutes2w: Number(minutes2w) || 0,
+        minutesTotal: Number(minutesTotal) || 0,
+        lastPlayed: Number(lastPlayed) || 0,
+        icon: steamIconUrl(id, icon)
+    };
+}
+
+function mapRecentGames(list) {
+    return (list || []).map((g) => recentGameRow(g.appid, g.name, g.playtime_2weeks, g.playtime_forever, g.rtime_last_played, g.img_icon_url));
+}
+
+function lastPlayedFromRecent(recent) {
+    const g = (recent || [])[0];
+    if (!g || !(g.name || g.appid)) return null;
+    const row = recentGameRow(g.appid, g.name, g.minutes2w, g.minutesTotal, g.lastPlayed, "");
+    if (g.icon) row.icon = g.icon;
+    return row;
+}
+
+function lastPlayedFromOwned(games) {
+    const rows = (games || []).filter((g) => g && (g.rtime_last_played || g.playtime_forever))
+        .sort((a, b) => ((b.rtime_last_played || 0) - (a.rtime_last_played || 0)) || ((b.playtime_forever || 0) - (a.playtime_forever || 0)));
+    const g = rows[0];
+    return g ? recentGameRow(g.appid, g.name, g.playtime_2weeks, g.playtime_forever, g.rtime_last_played, g.img_icon_url) : null;
+}
+
+function vanityFromProfileUrl(url) {
+    const m = String(url || "").match(/steamcommunity\.com\/id\/([^\/?#]+)/i);
+    return m ? decodeURIComponent(m[1]) : "";
+}
+
+function summaryFromPlayer(p, extra) {
+    p = p || {}; extra = extra || {};
+    const id = String(p.steamid || extra.id || "");
+    return {
+        id,
+        name: p.personaname || extra.name || null,
+        avatar: p.avatarfull || p.avatarmedium || p.avatar || extra.avatar || null,
+        profileUrl: p.profileurl || extra.profileUrl || (id ? `https://steamcommunity.com/profiles/${id}` : null),
+        vanity: vanityFromProfileUrl(p.profileurl || extra.profileUrl) || extra.vanity || "",
+        public: p.communityvisibilitystate === 3 || extra.public === true,
+        state: STATES[p.personastate] || extra.state || "offline",
+        currentGame: p.gameextrainfo || null,
+        currentGameId: p.gameid || null,
+        lastLogoff: p.lastlogoff || extra.lastLogoff || null
+    };
+}
+
+function needsRecentRefresh(prev, now = Date.now()) {
+    const at = Number(prev && (prev.recentAt || prev.checked)) || 0;
+    return !at || (now - at) >= FRIEND_RECENT_REUSE_MS;
+}
+
+function pickFriendsToRefresh(ids, cache, limit = FRIEND_RECENT_PER_RUN, now = Date.now()) {
+    return [...new Set(ids || [])]
+        .map((id) => ({ id, at: Number((cache && cache[id] && (cache[id].recentAt || cache[id].checked)) || 0) }))
+        .filter((row) => needsRecentRefresh({ recentAt: row.at }, now))
+        .sort((a, b) => a.at - b.at)
+        .slice(0, limit)
+        .map((row) => row.id);
+}
+
+function isFullSteamRecord(rec) {
+    return !!(rec && (rec.library || rec.ach || (rec.friends && rec.friends.list)));
 }
 
 function playedRecently(appid, game, recentIds, ach) {
@@ -385,25 +477,25 @@ async function main() {
             }
             applyHiddenPlaytime(library, ach);
             const recentGames = (recent?.response?.games || []).length
-                ? (recent.response.games || []).map((g) => ({
-                    appid: g.appid, name: g.name || `App ${g.appid}`,
-                    minutes2w: g.playtime_2weeks || 0, minutesTotal: g.playtime_forever || 0
-                }))
+                ? mapRecentGames(recent.response.games)
                 : recentFromLibrary(library);
             if (!(recent?.response?.games || []).length && recentGames.length) {
                 console.log(`[STEAM] ${p.personaname || id}: Steam hid recent playtime; using achievement unlock times for ${recentGames.length} recent game(s).`);
             }
 
+            const lastPlayed = lastPlayedFromRecent(recentGames) || lastPlayedFromOwned(owned?.response?.games);
             await dbSet(`platforms/steam_users/${id}`, {
                 profile: {
                     name: p.personaname || null,
                     avatar: p.avatarfull || p.avatarmedium || p.avatar || null,
                     profileUrl: p.profileurl || `https://steamcommunity.com/profiles/${id}`,
+                    vanity: vanityFromProfileUrl(p.profileurl) || "",
                     public: isPublic,
                     state: STATES[p.personastate] || "offline",
                     currentGame: p.gameextrainfo || null,
                     currentGameId: p.gameid || null,
-                    lastLogoff: p.lastlogoff || null
+                    lastLogoff: p.lastlogoff || null,
+                    lastPlayed
                 },
                 friends: { public: !fr?._private && !!fr?.friendslist, count: friendIds.length, list: friendIds },
                 games: {
@@ -425,12 +517,175 @@ async function main() {
             console.warn(`[STEAM] ${id}: ${e.message}`);
         }
     }
+    await syncSteamFriends(byId).catch((e) => console.warn(`[STEAM] friend presence: ${e.message}`));
     console.log(`[STEAM] Done. Synced ${ok}, failed ${failed}.`);
     if (failed && !ok) process.exit(1);
+}
+
+async function fetchPlayerSummaries(ids, acct) {
+    const out = {};
+    const list = [...new Set((ids || []).filter((id) => ID64.test(id)))];
+    for (let i = 0; i < list.length; i += 100) {
+        const chunk = list.slice(i, i + 100);
+        const j = await withKey(acct || { key: null, badKey: false }, (k) => steam(k, "ISteamUser/GetPlayerSummaries/v2", { steamids: chunk.join(",") })).catch(() => null);
+        for (const p of j?.response?.players || []) out[p.steamid] = p;
+        await sleep(150);
+    }
+    return out;
+}
+
+async function fetchFriendRecent(id, acct, prev) {
+    const recent = await withKey(acct, (k) => steam(k, "IPlayerService/GetRecentlyPlayedGames/v1", { steamid: id, count: 8 }));
+    let games = mapRecentGames(recent?.response?.games);
+    let lastPlayed = lastPlayedFromRecent(games);
+    let publicGames = !recent?._private && Array.isArray(recent?.response?.games);
+    if (!games.length) {
+        const owned = await withKey(acct, (k) => steam(k, "IPlayerService/GetOwnedGames/v1", { steamid: id, include_appinfo: 1, include_played_free_games: 1 }));
+        if (!owned?._private && Array.isArray(owned?.response?.games)) {
+            publicGames = true;
+            lastPlayed = lastPlayedFromOwned(owned.response.games);
+            games = (owned.response.games || [])
+                .filter((g) => g && (g.rtime_last_played || 0) > 0)
+                .sort((a, b) => (b.rtime_last_played || 0) - (a.rtime_last_played || 0))
+                .slice(0, 8)
+                .map((g) => recentGameRow(g.appid, g.name, g.playtime_2weeks, g.playtime_forever, g.rtime_last_played, g.img_icon_url));
+            if (!lastPlayed) lastPlayed = lastPlayedFromRecent(games);
+        }
+    }
+    if (!games.length && prev && Array.isArray(prev.recent) && prev.recent.length) {
+        games = prev.recent;
+        lastPlayed = prev.lastPlayed || lastPlayedFromRecent(games);
+        publicGames = prev.public !== false;
+    }
+    return { public: publicGames, recent: games, lastPlayed, recentAt: Date.now() };
+}
+
+async function saveFriendPresence(id, summary, recentPack, fullIds) {
+    const prev = (await dbGet(`platforms/steam_users/${id}`).catch(() => null)) || {};
+    const profile = {
+        ...(prev.profile || {}),
+        name: summary.name,
+        avatar: summary.avatar,
+        profileUrl: summary.profileUrl,
+        vanity: summary.vanity || "",
+        public: summary.public,
+        state: summary.state,
+        currentGame: summary.currentGame,
+        currentGameId: summary.currentGameId,
+        lastLogoff: summary.lastLogoff,
+        lastPlayed: recentPack.lastPlayed || (prev.profile && prev.profile.lastPlayed) || prev.lastPlayed || null
+    };
+    const games = {
+        ...(prev.games || {}),
+        public: recentPack.public,
+        recent: recentPack.recent || (prev.games && prev.games.recent) || [],
+        recentAt: recentPack.recentAt || (prev.games && prev.games.recentAt) || 0
+    };
+    if (fullIds.has(id) || isFullSteamRecord(prev)) {
+        await dbPatch(`platforms/steam_users/${id}`, { profile, games, lastPlayed: profile.lastPlayed, updated_at: Date.now() });
+        return;
+    }
+    await dbSet(`platforms/steam_users/${id}`, {
+        profile,
+        games,
+        lastPlayed: profile.lastPlayed,
+        friendOnly: true,
+        updated_at: Date.now()
+    });
+}
+
+async function syncSteamFriends(byId) {
+    const owners = [...byId.entries()];
+    if (!owners.length) return;
+    const fullIds = new Set(byId.keys());
+    const ownerFriends = new Map();
+    const allFriends = [];
+    for (const [id] of owners) {
+        const fr = (await dbGet(`platforms/steam_users/${id}/friends`).catch(() => null)) || {};
+        const list = Array.isArray(fr.list) ? fr.list.filter((x) => ID64.test(x)) : [];
+        ownerFriends.set(id, { public: !!fr.public, count: list.length, list });
+        allFriends.push(...list);
+    }
+    const unique = [...new Set(allFriends)];
+    if (!unique.length) {
+        console.log("[STEAM] No public Steam friends to refresh.");
+        return;
+    }
+    const keyAcct = owners[0][1];
+    const summaries = await fetchPlayerSummaries(unique, keyAcct);
+    const cache = {};
+    for (const fid of unique) {
+        const rec = (await dbGet(`platforms/steam_users/${fid}`).catch(() => null)) || {};
+        cache[fid] = {
+            recentAt: (rec.games && rec.games.recentAt) || rec.recentAt || 0,
+            recent: (rec.games && rec.games.recent) || [],
+            lastPlayed: (rec.profile && rec.profile.lastPlayed) || rec.lastPlayed || null,
+            public: rec.games ? rec.games.public : undefined
+        };
+        if (fullIds.has(fid) && rec.games && Array.isArray(rec.games.recent) && rec.games.recent.length) {
+            cache[fid].recentAt = rec.updated_at || Date.now();
+        }
+    }
+    const refresh = pickFriendsToRefresh(unique, cache);
+    console.log(`[STEAM] Friend presence: ${unique.length} unique friend(s), ${refresh.length} recently-played lookup(s) this run.`);
+    const recentById = {};
+    for (const fid of unique) {
+        recentById[fid] = {
+            public: cache[fid].public !== false,
+            recent: cache[fid].recent || [],
+            lastPlayed: cache[fid].lastPlayed || lastPlayedFromRecent(cache[fid].recent),
+            recentAt: cache[fid].recentAt || 0
+        };
+    }
+    for (const fid of refresh) {
+        try {
+            recentById[fid] = await fetchFriendRecent(fid, keyAcct, cache[fid]);
+        } catch (e) {
+            console.warn(`[STEAM] recent games ${fid}: ${e.message}`);
+        }
+        await sleep(200);
+    }
+    for (const fid of unique) {
+        if (fullIds.has(fid)) continue;   // site members already have a full steam_users record from their own sync
+        const p = summaries[fid] || { steamid: fid };
+        const summary = summaryFromPlayer(p, { id: fid });
+        try { await saveFriendPresence(fid, summary, recentById[fid] || {}, fullIds); }
+        catch (e) { console.warn(`[STEAM] save friend ${fid}: ${e.message}`); }
+    }
+    for (const [id, fr] of ownerFriends) {
+        const people = {};
+        for (const fid of fr.list) {
+            const rec = (await dbGet(`platforms/steam_users/${fid}`).catch(() => null)) || {};
+            const profile = rec.profile || {};
+            const recent = (rec.games && rec.games.recent) || [];
+            people[fid] = {
+                id: fid,
+                name: profile.name || null,
+                avatar: profile.avatar || null,
+                profileUrl: profile.profileUrl || `https://steamcommunity.com/profiles/${fid}`,
+                vanity: profile.vanity || vanityFromProfileUrl(profile.profileUrl) || "",
+                public: profile.public === true,
+                state: profile.state || "offline",
+                currentGame: profile.currentGame || null,
+                currentGameId: profile.currentGameId || null,
+                lastPlayed: profile.lastPlayed || rec.lastPlayed || lastPlayedFromRecent(recent),
+                recent: recent.slice(0, 6),
+                recentAt: (rec.games && rec.games.recentAt) || 0
+            };
+        }
+        await dbPatch(`platforms/steam_users/${id}/friends`, { people });
+        const playing = Object.values(people).filter((f) => f.currentGame).length;
+        const last = Object.values(people).filter((f) => !f.currentGame && f.lastPlayed && f.lastPlayed.name).length;
+        console.log(`[STEAM] ${id}: ${fr.list.length} Steam friends, ${playing} playing now, ${last} with last played.`);
+    }
 }
 
 if (require.main === module) {
     main().then(() => process.exit(0)).catch((e) => { console.error(`[STEAM] ${e.stack || e.message}`); process.exit(1); });
 }
 
-module.exports = { vanityCandidates, lastUnlockUnix, applyHiddenPlaytime, recentFromLibrary, playedRecently, safeKey };
+module.exports = {
+    vanityCandidates, lastUnlockUnix, applyHiddenPlaytime, recentFromLibrary, playedRecently, safeKey,
+    steamIconUrl, recentGameRow, mapRecentGames, lastPlayedFromRecent, lastPlayedFromOwned,
+    vanityFromProfileUrl, summaryFromPlayer, needsRecentRefresh, pickFriendsToRefresh, isFullSteamRecord
+};

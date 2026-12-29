@@ -2039,10 +2039,10 @@ function friendBadge(f, extra, notDone) {
     return `<span class="fm-chip${notDone ? ' fm-not' : ''}" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="border-color:${c};background:${c}33;cursor:pointer;" title="${escapeHtml(f.name)}${extra ? ' — ' + escapeHtml(extra) : (notDone ? ' — not yet' : ' has this')}">${friendAvatarHtml(f)}${notDone ? '' : '✓'}${extra ? ` <i>${escapeHtml(extra)}</i>` : ''}</span>`;
 }
 function liveBlock(list) {
-    const live = list.filter(f => f.nowPlays && f.nowPlays.length);
+    const live = list.filter(f => f.nowPlays && f.nowPlays.some(p => !p.last));
     if (!live.length) return '';
     return '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#22c55e;margin:2px 0 6px;letter-spacing:.06em;">● PLAYING NOW</div>' + live.map(f => {
-        const lines = f.nowPlays.map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
+        const lines = f.nowPlays.filter(p => !p.last).map(p => `<div style="margin-top:4px;font-size:0.8rem;color:#e2e8f0;">🎮 <b>${escapeHtml(p.title)}</b> <span style="color:#94a3b8;">on ${escapeHtml(p.platform)}${p.status ? ' · ' + escapeHtml(p.status) : ''}</span></div>`).join('');
         return `<div class="squad-card" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="border-left:3px solid #22c55e;cursor:pointer;">${friendAvatarHtml(f, 'squad-av')}<div style="flex:1;min-width:0;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div>${lines}</div></div>`;
     }).join('');
 }
@@ -2055,7 +2055,7 @@ function renderSquadRoster() {
     const data = appState.gameData || {};
     const hunting = !isMissionSchema(data) && Array.isArray(data.species);
     // Anyone shown under PLAYING NOW isn't repeated in the main squad list.
-    const isLive = f => f.nowPlays && f.nowPlays.length;
+    const isLive = f => f.nowPlays && f.nowPlays.some(p => !p.last);
     const rest = list.filter(f => !isLive(f));
     const squadLabel = list.some(isLive) && rest.length ? '<div style="grid-column:1/-1;font-size:0.72rem;font-weight:900;color:#94a3b8;margin:8px 0 6px;letter-spacing:.06em;">SQUAD</div>' : '';
     el.innerHTML = liveBlock(list) + squadLabel + rest.map(f => {
@@ -2070,11 +2070,13 @@ function renderSquadRoster() {
         if (f.hidden) return `<div class="squad-card" data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="cursor:pointer">${friendAvatarHtml(f, 'squad-av')}
             <div style="flex:1;"><div style="font-weight:900;color:#fff;font-size:0.95rem;">${escapeHtml(f.name)}</div><div style="font-size:0.72rem;color:#94a3b8;">🔒 ${f.hidden === 'close' ? 'Shares tracking with close friends only' : 'Keeps game tracking private'}</div></div></div>`;
         const platLabel = (f.platform || appState.platformDocKey() || '').toUpperCase();
+        const lastPlay = (f.nowPlays || []).find(p => p && p.last);
         const note = !f.hasSave ? `No save on ${platLabel || 'this platform'} yet` : [`Save on ${platLabel}`, f.psnTag && f.platform === 'ps' ? (f.psnCount ? `PSN ${f.psnTag}: ${f.psnCount} trophies` : `PSN ${f.psnTag}`) : ''].filter(Boolean).join(' · ');
+        const lastNote = lastPlay ? `Last played: ${lastPlay.title}` : '';
         return `<div class="squad-card">
             <span data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="display:contents;cursor:pointer">${friendAvatarHtml(f, 'squad-av')}</span>
             <div style="flex:1;min-width:0;"><div data-ww-friend-code="${escapeHtml(f.code || '')}" data-ww-friend-name="${escapeHtml(f.name || '')}" data-ww-friend-avatar="${escapeHtml(f.avatar || '')}" style="font-weight:900;color:#fff;font-size:0.95rem;cursor:pointer">${escapeHtml(f.name)}</div>
-            <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>
+            <div class="squad-stats">${stats}</div><div style="font-size:0.68rem;color:#64748b;">${escapeHtml(note)}</div>${lastNote ? `<div style="font-size:0.72rem;color:#66c0f4;margin-top:2px;">${escapeHtml(lastNote)}</div>` : ''}
             <button type="button" class="pack-btn" style="margin-top:6px;" onclick="appState.showFriendAllGames('${escapeHtml(f.code)}', this)">📚 All games</button>
             <div class="squad-all" data-for="${escapeHtml(f.code)}"></div></div></div>`;
     }).join('') || (list.length ? '' : '<div style="font-size:0.8rem; color:#94a3b8;">No squad members linked.</div>');
