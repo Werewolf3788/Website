@@ -59,6 +59,37 @@ async function userToken(key, role) {
 
 function forgetUserToken(key, role) { userTok.delete(key + ":" + role); }
 
+function ownerKey() { return String(process.env.STREAM_SYNC_APP_OWNER_KEY || "").trim(); }
+
+const SITE_BOT_DEFAULT = "modem3788";
+
+/** Public site-bot info only: login name and whether the owner has connected it. Never returns tokens. */
+async function siteBotPublic() {
+    const owner = ownerKey();
+    if (!owner) return { available: false, login: SITE_BOT_DEFAULT };
+    const [sec, cfg] = await Promise.all([
+        store.secrets(owner),
+        store.get("users/" + owner + "/stream_sync")
+    ]);
+    const login = String((cfg && cfg.bot_login) || SITE_BOT_DEFAULT).replace(/^@/, "").trim() || SITE_BOT_DEFAULT;
+    return { available: !!(sec && sec.twitch_bot_refresh), login };
+}
+
+async function siteBotLogin() {
+    return (await siteBotPublic()).login;
+}
+
+/** Owner's shared bot token + sender id. Refresh tokens stay on the owner's secrets. */
+async function siteBotAuth() {
+    const info = await siteBotPublic();
+    if (!info.available) return null;
+    const tok = await userToken(ownerKey(), "bot");
+    if (!tok) return null;
+    const sender = await userId(info.login);
+    if (!sender) return null;
+    return { token: tok, senderId: sender, login: info.login };
+}
+
 async function helix(method, path, token, body) {
     const { clientId } = await appCreds();
     const r = await fetch(HELIX + path, {
@@ -115,11 +146,20 @@ async function updateChannel(key, broadcasterId, patch, login) {
     await helix("PATCH", "/channels?broadcaster_id=" + broadcasterId, tok, patch);
 }
 
-/** Sends as the bot account if connected (and the user picked "bot"), else as the broadcaster.
- *  postAs: "bot" (default) | "streamer" */
+/** Sends as the streamer's own bot, the site bot (modem3788), or the broadcaster.
+ *  postAs: "bot" (default: own bot, then site bot) | "site_bot" | "streamer"
+ *  The site bot token is loaded from STREAM_SYNC_APP_OWNER_KEY and never copied onto other users. */
 async function sendChat(key, broadcasterId, botLogin, message, postAs) {
-    let tok = botLogin && postAs !== "streamer" ? await userToken(key, "bot") : null;
-    let sender = tok ? await userId(botLogin) : null;
+    const as = postAs === "streamer" ? "streamer" : postAs === "site_bot" ? "site_bot" : "bot";
+    let tok = null, sender = null;
+    if (as === "bot" && botLogin) {
+        tok = await userToken(key, "bot");
+        if (tok) sender = await userId(botLogin);
+    }
+    if (!tok && as !== "streamer") {
+        const shared = await siteBotAuth();
+        if (shared) { tok = shared.token; sender = shared.senderId; }
+    }
     if (!tok) { tok = await userToken(key, "broadcaster"); sender = broadcasterId; }
     if (!tok) return false;
     await helix("POST", "/chat/messages", tok, { broadcaster_id: broadcasterId, sender_id: sender, message: String(message).slice(0, 500) });
@@ -142,4 +182,4 @@ async function exchangeCode(code, redirectUri) {
     return { refresh: j.refresh_token, login: me.data && me.data[0] ? me.data[0].login : null };
 }
 
-module.exports = { helix, appToken, appCreds, userToken, forgetUserToken, userId, stream, channel, searchCategories, categoryByName, updateChannel, sendChat, authorizeUrl, exchangeCode };
+module.exports = { helix, appToken, appCreds, userToken, forgetUserToken, userId, stream, channel, searchCategories, categoryByName, updateChannel, sendChat, authorizeUrl, exchangeCode, siteBotPublic, siteBotLogin, siteBotAuth, SITE_BOT_DEFAULT };

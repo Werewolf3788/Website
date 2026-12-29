@@ -4,9 +4,9 @@
 // as a web app, so it is the easiest place for these jobs:
 //   1. wakeStreamSync()  every minute: if a channel below is live on Twitch, visit
 //      the ww-stream-sync Render service so it wakes up / stays awake.
-//   2. doPost()          ww-stream-sync sends the new title here; this changes the
-//      title of the live YouTube broadcast on this Google account. It also sends
-//      the title as a chat announcement, which is posted in the live chat.
+//   2. doPost()          ww-stream-sync sends the new title here (and tags plus
+//      the Playing with: @handles line); this updates the live YouTube broadcast
+//      on this Google account. It also sends the title as a chat announcement.
 //   3. runPsnSyncOnTime() starts the "PSN Sync and Deploy" GitHub workflow on a timer:
 //      every 21 minutes while any tracked player is online on PlayStation, every 60
 //      minutes while nobody is online. GitHub's own cron for it only fires every few
@@ -246,14 +246,14 @@ function wakeStreamSync() {
   }
 }
 
-// Called by ww-stream-sync: {"type":"youtube_title","secret":"...","title":"...","video_id":"..."}
+// Called by ww-stream-sync: {"type":"youtube_title","secret":"...","title":"...","video_id":"...","tags":[...],"playing_with":["@Handle"]}
 function doPost(e) {
   const out = function (s) { return ContentService.createTextOutput(s).setMimeType(ContentService.MimeType.TEXT); };
   let data;
   try { data = JSON.parse((e && e.postData && e.postData.contents) || "{}"); } catch (err) { return out("bad json"); }
   const secret = PropertiesService.getScriptProperties().getProperty("STREAM_HOOK_SECRET");
   if (!secret || data.secret !== secret) return out("denied");
-  if (data.type === "youtube_title") return out(setYouTubeTitle_(String(data.title || ""), String(data.video_id || "")));
+  if (data.type === "youtube_title") return out(setYouTubeLive_(data));
   if (data.type === "youtube_chat") return out(postYouTubeChat_(String(data.text || "")));
   return out("unknown type");
 }
@@ -272,10 +272,71 @@ function liveBroadcast_() {
   return live[0] || null;
 }
 
+function playingWithLine_(handles) {
+  const seen = {}, out = [];
+  (handles || []).forEach(function (h) {
+    let s = String(h || "").trim();
+    if (!s) return;
+    if (s.charAt(0) !== "@") s = "@" + s.replace(/^@/, "");
+    const key = s.toLowerCase();
+    if (seen[key]) return;
+    seen[key] = true;
+    out.push(s);
+  });
+  return out.length ? "Playing with: " + out.join(", ") : "";
+}
+
+// Keep the streamer's own description; add, replace, or remove only the Playing with: line.
+function withPlayingWith_(description, handles) {
+  const kept = String(description || "").replace(/[<>]/g, "").split(/\r?\n/).filter(function (line) {
+    return !/^Playing with:/i.test(String(line || "").trim());
+  });
+  while (kept.length && !String(kept[kept.length - 1]).trim()) kept.pop();
+  const line = playingWithLine_(handles);
+  if (line) {
+    if (kept.length) kept.push("");
+    kept.push(line);
+  }
+  return kept.join("\n").substring(0, 5000);
+}
+
+function youtubeTagCost_(tag, first) {
+  const t = String(tag || "");
+  return (/\s/.test(t) ? t.length + 2 : t.length) + (first ? 0 : 1);
+}
+
+function cleanYouTubeTags_(list) {
+  const seen = {}, out = [];
+  let used = 0;
+  const src = list || [];
+  for (let i = 0; i < src.length; i++) {
+    const v = String(src[i] || "").replace(/[<>]/g, "").replace(/\s+/g, " ").trim().substring(0, 100);
+    if (!v) continue;
+    if (v.length === 1 && v.charCodeAt(0) <= 255) continue;
+    const key = v.toLowerCase();
+    if (seen[key]) continue;
+    const cost = youtubeTagCost_(v, out.length === 0);
+    if (used + cost > 500) break;
+    seen[key] = true;
+    out.push(v);
+    used += cost;
+  }
+  return out;
+}
+
+function sameTagList_(a, b) {
+  const x = (a || []).map(function (t) { return String(t).toLowerCase(); }).join("|");
+  const y = (b || []).map(function (t) { return String(t).toLowerCase(); }).join("|");
+  return x === y;
+}
+
 // videoId comes from ww-stream-sync (the live video its chat reader found); without it the broadcast is looked up here.
-function setYouTubeTitle_(title, videoId) {
-  title = title.replace(/[<>]/g, "").trim().substring(0, 100);   // YouTube refuses < and > in titles
+// Applies title, and when sent, tags plus the Playing with: description line. categoryId and other snippet fields stay.
+function setYouTubeLive_(data) {
+  data = data || {};
+  const title = String(data.title || "").replace(/[<>]/g, "").trim().substring(0, 100);   // YouTube refuses < and > in titles
   if (!title) return "empty title";
+  let videoId = String(data.video_id || "");
   try {
     if (!videoId) {
       const b = liveBroadcast_();
@@ -285,14 +346,27 @@ function setYouTubeTitle_(title, videoId) {
     const vids = YouTube.Videos.list("id,snippet", { id: videoId });
     if (!vids.items || !vids.items.length) return "video " + videoId + " not found";
     const v = vids.items[0];
-    if (v.snippet.title === title) return "ok same";
-    v.snippet.title = title;
-    YouTube.Videos.update({ id: v.id, snippet: v.snippet }, "snippet");   // 50 quota units, only when the title changes
+    const snippet = v.snippet || {};
+    if (!snippet.categoryId) return "error: video snippet is missing categoryId";
+    const nextTags = data.tags != null ? cleanYouTubeTags_(data.tags) : snippet.tags;
+    const nextDesc = data.playing_with != null ? withPlayingWith_(snippet.description, data.playing_with) : snippet.description;
+    const sameTitle = snippet.title === title;
+    const sameTags = data.tags == null || sameTagList_(snippet.tags, nextTags);
+    const sameDesc = data.playing_with == null || String(snippet.description || "") === String(nextDesc || "");
+    if (sameTitle && sameTags && sameDesc) return "ok same";
+    snippet.title = title;
+    if (data.tags != null) snippet.tags = nextTags;
+    if (data.playing_with != null) snippet.description = nextDesc;
+    YouTube.Videos.update({ id: v.id, snippet: snippet }, "snippet");   // 50 quota units, only when something changed
     return "ok updated";
   } catch (err) {
     Logger.log("YouTube title error: " + err);
     return "error: " + err + (/forbidden|permission|403/i.test(String(err)) ? " - this script's Google account (" + channelName_() + ") can't edit that video; deploy it from the account that owns the channel" : "");
   }
+}
+
+function setYouTubeTitle_(title, videoId) {
+  return setYouTubeLive_({ title: title, video_id: videoId });
 }
 
 function channelName_() {
@@ -343,7 +417,7 @@ function setupStreamHook() {
 // Optional: run by hand while live to test the YouTube side.
 function testYouTubeTitle() {
   Logger.log("Script channel: " + channelName_());
-  Logger.log(setYouTubeTitle_("Test title from StreamHook", ""));
+  Logger.log(setYouTubeLive_({ title: "Test title from StreamHook", video_id: "", tags: ["StreamHook", "test"], playing_with: [] }));
 }
 
 // Optional: run by hand while live to check the chat announcement.

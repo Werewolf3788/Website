@@ -8,7 +8,7 @@
   Stream Sync setup (any site user). Signs in with the site's Firebase login, then:
    - Twitch (streamer + bot) and Kick sign-ins go through the ww-stream-sync Render service
      (they need the app secret), which saves the logins to user_secrets/<you>.
-   - YouTube sign-in finds your channel in the browser and saves it to your settings.
+   - YouTube sign-in finds your channel and @handle in the browser and saves them to your settings.
    - TikTok name, "post chat as", PSN name and options are saved straight to Firebase.
    - The site owner also gets a box for the Twitch/Kick app keys and the YouTube title hook
      (saved to their user_secrets).
@@ -22,9 +22,10 @@ main{width:80vw;margin:0 auto;padding:24px 0 60px}
 @media (max-width:900px){main{width:auto;padding:16px}}
 h1{margin:0 0 4px;font-size:1.7rem}
 .sub{color:var(--mut);margin:0 0 18px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-@media (max-width:1200px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.grid>*{min-width:0}
+@media (max-width:1200px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .card h2{margin:0;font-size:1.05rem;display:flex;align-items:center;gap:8px}
 .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
@@ -37,7 +38,8 @@ button:disabled{opacity:.5;cursor:default}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--mut);padding:6px 10px;font-weight:600}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 input[type=text],input[type=password],select{font:inherit;background:#0f0d18;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0;flex:1}
-label.opt{display:flex;gap:8px;align-items:center;cursor:pointer}
+label.opt{display:flex;gap:8px;align-items:flex-start;cursor:pointer;flex-wrap:wrap}
+label.opt .hint{flex:1 1 12rem}
 #banner{display:none;padding:12px 14px;border-radius:10px;margin:0 0 16px;font-weight:600}
 #banner.good{display:block;background:#0f2e22;color:var(--ok)}#banner.err{display:block;background:#3a1418;color:var(--bad)}
 pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:12px;overflow:auto;font-size:.82rem;margin:0;max-height:260px}
@@ -77,8 +79,11 @@ pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:1
     <section class="card">
       <h2>Post outside chat as</h2>
       <p class="hint">Who the YouTube / TikTok / Kick messages show up as in your Twitch chat.</p>
-      <label class="opt"><input type="radio" name="postAs" value="bot"> My chat bot <span class="hint">(uses your account if no bot is connected)</span></label>
+      <label class="opt"><input type="radio" name="postAs" value="site_bot"> <span>Site bot (<span class="siteBotName">modem3788</span>)</span></label>
+      <label class="opt"><input type="radio" name="postAs" value="bot"> My own bot</label>
+      <p class="hint">If you pick My own bot and haven't connected one, chat uses the site bot.</p>
       <label class="opt"><input type="radio" name="postAs" value="streamer"> My own Twitch account</label>
+      <p class="hint" id="siteBotHint">If chat posts as <b class="siteBotName">modem3788</b>, run <code>/mod modem3788</code> in your Twitch chat so Twitch doesn't block the relayed messages. The site bot token stays on the server and is never copied to your account.</p>
     </section>
 
     <section class="card">
@@ -88,6 +93,8 @@ pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:1
       <div class="row"><button class="yt" id="ytBtn">Sign in with YouTube</button>
         <button class="ghost" id="ytRemove">Remove</button></div>
       <div class="row"><input type="text" id="ytId" placeholder="or paste your channel ID (UC...)"><button id="ytSave">Save</button></div>
+      <div class="row"><input type="text" id="ytHandle" placeholder="YouTube @handle (e.g. @Monopoly_God)"><button id="ytHandleSave">Save handle</button></div>
+      <p class="hint">Your @handle is saved on your profile so squad streams can tag you on YouTube. Sign-in fills it in when YouTube returns one; you can also type it.</p>
     </section>
 
     <section class="card">
@@ -127,7 +134,8 @@ pre{background:#0f0d18;border:1px solid var(--line);border-radius:10px;padding:1
       <label class="opt"><input type="checkbox" id="optDiscord"> Discord "now live" alert</label>
       <label class="opt"><input type="checkbox" id="optAnnounce"> Post my title as a chat message on YouTube and Kick</label>
       <div class="row"><span class="hint">YouTube title</span>
-        <select id="optYt"><option value="same">same as Twitch</option><option value="base_plus_status">my YouTube title + status</option><option value="off">leave alone</option></select></div>
+        <select id="optYt"><option value="same">game name + Twitch title</option><option value="base_plus_status">YouTube base + game + Twitch title</option><option value="off">leave alone</option></select></div>
+      <p class="hint">YouTube also gets tags (game, your tags, who's playing) and a <code>Playing with: @handles</code> line in the description.</p>
     </section>
 
     <section class="card" id="ownerCard">
@@ -168,7 +176,16 @@ firebase.initializeApp(CFG);
 const auth = firebase.auth(), db = firebase.database();
 const $ = (id) => document.getElementById(id);
 const keyOf = (u) => u.email ? u.email.toLowerCase().replace(/\./g, "_").replace("@", "_at_") : u.uid;
-let K = null, S = {}, SEC = {};
+let K = null, S = {}, SEC = {}, SITE_BOT = { available: false, login: "modem3788" };
+
+function ytHandleOf(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  const fromUrl = s.match(/(?:youtube\.com\/(?:@|c\/|user\/)?)@?([A-Za-z0-9._-]{3,30})/i);
+  if (fromUrl) return "@" + fromUrl[1];
+  s = s.replace(/^@/, "");
+  return /^[A-Za-z0-9._-]{3,30}$/.test(s) ? "@" + s : "";
+}
 
 function banner(msg, bad) { const b = $("banner"); b.textContent = msg; b.className = bad ? "err" : "good"; }
 const on = (ok, yes, no) => ok ? `<span class="ok">\u2714 ${yes}</span>` : `<span class="bad">\u2716 ${no}</span>`;
@@ -214,23 +231,38 @@ auth.onAuthStateChanged(async (u) => {
   });
 });
 
+async function loadSiteBot() {
+  try {
+    const r = await fetch(SYNC + "/site-bot", { cache: "no-store" });
+    const j = await r.json();
+    SITE_BOT = { available: !!j.available, login: String(j.login || "modem3788").replace(/^@/, "") || "modem3788" };
+  } catch (e) { SITE_BOT = { available: false, login: "modem3788" }; }
+  document.querySelectorAll(".siteBotName").forEach((el) => { el.textContent = SITE_BOT.login; });
+  const hint = $("siteBotHint");
+  if (hint) hint.innerHTML = `If chat posts as <b class="siteBotName">${SITE_BOT.login}</b>, run <code>/mod ${SITE_BOT.login}</code> in your Twitch chat so Twitch doesn't block the relayed messages. The site bot token stays on the server and is never copied to your account.`;
+}
+
 async function load() {
-  const [ss, sec, psn] = await Promise.all([
+  const [ss, sec, psn, profile] = await Promise.all([
     db.ref(`users/${K}/stream_sync`).once("value"),
     db.ref(`user_secrets/${K}`).once("value"),
-    db.ref(`users/${K}/psn_username`).once("value")
+    db.ref(`users/${K}/psn_username`).once("value"),
+    db.ref(`users/${K}/youtube_handle`).once("value")
   ]);
   S = ss.val() || {}; SEC = sec.val() || {};
+  await loadSiteBot();
   const chat = S.chat || {};
+  const handle = ytHandleOf(chat.youtube_handle || profile.val() || "");
   $("twState").innerHTML = on(SEC.twitch_broadcaster_refresh, "Connected" + (S.twitch_login ? " as " + S.twitch_login : ""), "Not connected");
-  $("botState").innerHTML = on(SEC.twitch_bot_refresh, "Connected" + (S.bot_login ? " as " + S.bot_login : ""), "Not connected (chat will post as you)");
-  $("ytState").innerHTML = on(chat.youtube_channel_id, "Channel: " + (chat.youtube_channel_title || chat.youtube_channel_id), "Not set");
+  $("botState").innerHTML = on(SEC.twitch_bot_refresh, "Connected" + (S.bot_login ? " as " + S.bot_login : ""), SITE_BOT.available ? "Not connected (My own bot will use the site bot " + SITE_BOT.login + ")" : "Not connected (chat will post as you)");
+  $("ytState").innerHTML = on(chat.youtube_channel_id, "Channel: " + (chat.youtube_channel_title || chat.youtube_channel_id) + (handle ? " · " + handle : ""), "Not set");
   $("ttState").innerHTML = on(chat.tiktok_username, "@" + chat.tiktok_username, "Not set");
   $("kickState").innerHTML = on(SEC.kick_refresh, "Connected" + (S.kick_login ? " as " + S.kick_login : ""), "Not connected");
   $("ownState").innerHTML = on(SEC.twitch_client_id && SEC.twitch_client_secret, "Twitch app keys saved", "Twitch app keys missing") + "<br>" + on(SEC.kick_client_id && SEC.kick_client_secret, "Kick app keys saved", "Kick app keys not added") + "<br>" + on(SEC.youtube_hook_url && SEC.youtube_hook_secret, "YouTube title hook saved", "YouTube title hook missing");
   $("ytHookUrl").value = SEC.youtube_hook_url || "";   // the URL isn't secret, the secret is never shown
   document.querySelectorAll('input[name=postAs]').forEach((r) => r.checked = r.value === (chat.post_as || "bot"));
   $("ytId").value = chat.youtube_channel_id || "";
+  $("ytHandle").value = handle || "";
   $("ttName").value = chat.tiktok_username || "";
   $("psnId").value = S.psn_online_id || psn.val() || "";
   $("psnPoll").value = String(S.psn_poll_minutes === undefined ? (SEC.psn_npsso ? 5 : 0) : S.psn_poll_minutes);
@@ -289,7 +321,13 @@ document.querySelectorAll("[data-remove]").forEach((b) => b.onclick = async () =
   } catch (e) { banner(e.message, true); }
 });
 
-document.querySelectorAll('input[name=postAs]').forEach((r) => r.onchange = () => save({ "chat/post_as": r.value }, r.value === "bot" ? "Chat will post as your bot." : "Chat will post as your Twitch account."));
+document.querySelectorAll('input[name=postAs]').forEach((r) => r.onchange = () => {
+  const v = r.value;
+  const msg = v === "streamer" ? "Chat will post as your Twitch account."
+    : v === "site_bot" ? "Chat will post as the site bot " + SITE_BOT.login + ". Run /mod " + SITE_BOT.login + " in your Twitch chat."
+    : "Chat will post as your bot, or the site bot " + SITE_BOT.login + " if you haven't connected one.";
+  save({ "chat/post_as": v }, msg);
+});
 
 /* YouTube: a separate sign-in just to read which channel is yours (doesn't change your site login) */
 $("ytBtn").onclick = async () => {
@@ -304,13 +342,30 @@ $("ytBtn").onclick = async () => {
     await ytApp.auth().signOut();
     const ch = j.items && j.items[0];
     if (!ch) return banner("That Google account has no YouTube channel. Try again and pick the account (or brand account) your channel is on.", true);
-    await save({ "chat/youtube_channel_id": ch.id, "chat/youtube_channel_title": ch.snippet.title }, "YouTube channel saved: " + ch.snippet.title);
+    const handle = ytHandleOf(ch.snippet && ch.snippet.customUrl);
+    const patch = { "chat/youtube_channel_id": ch.id, "chat/youtube_channel_title": ch.snippet.title };
+    if (handle) {
+      patch["chat/youtube_handle"] = handle;
+      await db.ref(`users/${K}/youtube_handle`).set(handle);
+    }
+    await save(patch, "YouTube channel saved: " + ch.snippet.title + (handle ? " (" + handle + ")" : ""));
   } catch (e) { banner("YouTube sign-in: " + e.message, true); }
 };
 $("ytSave").onclick = () => {
   const v = $("ytId").value.trim();
   if (v && !/^UC[\w-]{22}$/.test(v)) return banner("A channel ID starts with UC and is 24 characters (YouTube Studio > Settings > Channel > Advanced).", true);
   save({ "chat/youtube_channel_id": v || null, "chat/youtube_channel_title": null }, v ? "YouTube channel saved." : "YouTube removed.");
+};
+$("ytHandleSave").onclick = async () => {
+  const raw = $("ytHandle").value.trim();
+  const handle = ytHandleOf(raw);
+  if (raw && !handle) return banner("A YouTube handle looks like @Monopoly_God (letters, numbers, dots, underscores).", true);
+  try {
+    await db.ref(`users/${K}/stream_sync`).update({ "chat/youtube_handle": handle || null });
+    await db.ref(`users/${K}/youtube_handle`).set(handle || null);
+    banner(handle ? "YouTube handle saved: " + handle : "YouTube handle removed.");
+    await load();
+  } catch (e) { banner(e.message, true); }
 };
 $("ytRemove").onclick = () => save({ "chat/youtube_channel_id": null, "chat/youtube_channel_title": null }, "YouTube removed.");
 
