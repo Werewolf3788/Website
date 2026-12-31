@@ -214,8 +214,14 @@ assert.ok(uni.includes('formatNearby'), 'distance badges include compass directi
 assert.ok(uni.includes('#coordNearbyGrid { grid-template-columns: 1fr; }'), 'nearby hits stack closest-first in one column');
 assert.ok(uni.includes('.coord-near[hidden]'), 'hidden distance badges stay off normal cards');
 assert.ok(uni.includes("legacy_ids"), 'legacy_ids stay hydrated');
-assert.ok(allHtml.includes('Universal.js?v=20261229d'), 'cache-bust Universal.js after Wildlands HUD k-input');
+assert.ok(allHtml.includes('Universal.js?v=20261231a'), 'cache-bust Universal.js after Wildlands HUD k-input');
 assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after nearby compass list');
-assert.ok(sw.includes("ww-shell-v23"), 'service worker cache bumped for tablet refresh');
+assert.ok(sw.includes("ww-shell-v24"), 'service worker cache bumped for tablet refresh');
+assert.ok(uni.includes('wmScrollMapIntoView'), 'coord search and View on map scroll the map below the sticky search');
+assert.ok(uni.includes('wmFocus(g, id)'), 'coord search focuses the closest pin on the map');
+const applyCoord = uni.slice(uni.indexOf('function applyCoordSearch'), uni.indexOf('function runUniversalSearch'));
+assert.ok(applyCoord.includes('wmFocus(g, id)'), 'applyCoordSearch focuses the matched map pin');
+assert.ok(applyCoord.includes('wmScrollMapIntoView'), 'applyCoordSearch keeps the world map in view');
+assert.ok(applyCoord.indexOf('wmFocus(g, id)') < applyCoord.indexOf('nearby.scrollIntoView'), 'applyCoordSearch prefers the map over scrolling to the nearby list');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)}); SMT ${smtRanked.map((r) => `${r.item.code} ${CS.formatNearby(r.km, r.dir)}`).join(', ')}`);

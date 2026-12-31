@@ -2571,7 +2571,7 @@ function ensureUniversalStyles() {
         .sec-progress.is-complete { color: #bbf7d0; background: rgba(22,163,74,0.28); border-color: rgba(74,222,128,0.7); }
         .sec-caret { flex: 0 0 auto; color: #e2e8f0; font-size: 0.95rem; line-height: 1; }
         .uni-search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
-            position: sticky; top: var(--ww-bar-h, 60px); z-index: 500; background: var(--bg-surface, #131d31);
+            position: sticky; top: var(--ww-bar-h, 60px); z-index: 500; background: #131d31;
             padding: 10px; border-radius: 12px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6); }
         .uni-search-input { flex: 1 1 260px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15);
             border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; outline: none; }
@@ -2605,7 +2605,9 @@ function ensureUniversalStyles() {
         .wm-legend i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); display: inline-block; }
         .wm-legend img.wm-layer-ico, .wm-chip img.wm-layer-ico { width: 16px; height: 16px; object-fit: contain; display: inline-block; filter: drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
         .wm-legend small { color: #94a3b8; font-weight: 700; margin-left: auto; padding-left: 8px; }
-        .wm-wrap { position: relative; isolation: isolate; margin-top: 4px; width: 100%; aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab; }
+        .wm-wrap { position: relative; isolation: isolate; margin-top: 4px; width: 100%; aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab;
+            scroll-margin-top: calc(var(--ww-bar-h, 60px) + 96px); }
+        #worldMapSection { scroll-margin-top: calc(var(--ww-bar-h, 60px) + 96px); }
         .wm-wrap.dragging { cursor: grabbing; }
         .wm-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
         .wm-inner > img { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-drag: none; pointer-events: none; position: relative; z-index: 0; }
@@ -2685,6 +2687,10 @@ function ensureUniversalStyles() {
         .gs-found { color: #86efac; font-size: 0.72rem; font-weight: 800; }
         @media (max-width: 800px) { .gs-layout { grid-template-columns: 1fr; } .gs-weapon-list { max-height: 240px; } .gs-stat { grid-template-columns: 96px 1fr 48px; } }
         .wm-pop img.loc-photo { width: 100%; max-height: 160px; object-fit: cover; border-radius: 8px; margin: 6px 0; display: block; }
+        @media (max-width: 700px) {
+            .wm-pop { max-height: 46%; overflow: auto; }
+            .wm-pop img.loc-photo { max-height: 88px; }
+        }
         .collectible-filter-bar { position: sticky; top: calc(var(--ww-bar-h, 64px) + 62px); z-index: 490; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--bg-surface, #131d31); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; margin-bottom: 14px; }
         .collectible-filter-bar select, .collectible-filter-bar .hide-done-btn { min-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 8px; padding: 8px 12px; font-weight: 700; }
         .hide-done-btn.is-on { border-color: #22c55e; color: #86efac; }
@@ -3256,9 +3262,73 @@ function wmShowPop() {
 }
 window.wmState = wmState; window.wmShowPop = wmShowPop;
 // Centre the map on pins (inner coords at scale 1) at zoom s.
-function wmCenterOn(px, py, s) {
+function wmCenterOn(px, py, s, vis) {
     const wrap = document.getElementById('wmWrap'); if (!wrap) return;
-    wmState.s = s; wmState.x = wrap.clientWidth / 2 - px * s; wmState.y = wrap.clientHeight / 2 - py * s; wmApply();
+    const pt = vis ? wmVisiblePoint() : { cx: wrap.clientWidth / 2, cy: wrap.clientHeight / 2 };
+    wmState.s = s; wmState.x = pt.cx - px * s; wmState.y = pt.cy - py * s; wmApply();
+}
+// Sticky header + search height. Use sizes, not current viewport bottoms: before the
+// page scrolls, the search bar still sits far below the fold.
+function wmStickyBottom() {
+    const root = getComputedStyle(document.documentElement);
+    const barH = parseFloat(root.getPropertyValue('--ww-bar-h')) || 60;
+    const header = document.querySelector('.site-header') || document.getElementById('ww-topbar');
+    const headerH = header ? Math.max(header.getBoundingClientRect().height, barH) : barH;
+    const search = document.querySelector('.uni-search-wrap');
+    const searchH = search ? search.offsetHeight : 0;
+    return headerH + searchH;
+}
+function wmViewportFloor() {
+    let floor = window.innerHeight;
+    if (document.documentElement.classList.contains('ww-bn-mode')) {
+        const nav = document.getElementById('ww-bottom-nav');
+        if (nav) {
+            const top = nav.getBoundingClientRect().top;
+            if (top > 0 && top < floor) floor = top;
+        } else {
+            floor -= parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ww-bn-h')) || 66;
+        }
+    }
+    return floor;
+}
+// Point inside the map wrap that is actually on screen under the sticky search.
+// On phones the details popup is full-width, so keep the pin in the open map above it.
+function wmVisiblePoint() {
+    const wrap = document.getElementById('wmWrap');
+    if (!wrap) return { cx: 0, cy: 0 };
+    const r = wrap.getBoundingClientRect();
+    let visTop = Math.max(r.top, wmStickyBottom());
+    let visBot = Math.min(r.bottom, wmViewportFloor());
+    let visLeft = r.left, visRight = r.right;
+    const pop = document.getElementById('wmPop');
+    if (pop && !pop.hidden) {
+        const p = pop.getBoundingClientRect();
+        if (p.width >= r.width * 0.72) visBot = Math.min(visBot, p.top - 8);
+        else if (p.left < r.left + r.width * 0.55) visLeft = Math.max(visLeft, p.right + 8);
+    }
+    let cx = r.width / 2, cy = r.height / 2;
+    if (visRight - visLeft > 40) cx = ((visLeft + visRight) / 2) - r.left;
+    if (visBot - visTop > 40) cy = ((visTop + visBot) / 2) - r.top;
+    cx = Math.min(r.width - 12, Math.max(12, cx));
+    cy = Math.min(r.height - 12, Math.max(12, cy));
+    return { cx, cy };
+}
+// Keep the world map (and a northern pin near the top edge) on screen under the sticky search.
+function wmScrollMapIntoView() {
+    const wrap = document.getElementById('wmWrap');
+    const sec = document.getElementById('worldMapSection');
+    const target = wrap || sec;
+    if (!target) return;
+    if (sec) sec.classList.remove('section-collapsed');
+    const top = target.getBoundingClientRect().top + window.scrollY - wmStickyBottom() - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+}
+window.wmScrollMapIntoView = wmScrollMapIntoView;
+function wmPlaceFocusedPin(g, id, opts) {
+    const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`);
+    if (!pin) return;
+    if (!opts || opts.pop !== false) { wmState.sel = { g, id }; wmShowPop(); }
+    wmCenterOn(pin.offsetLeft, pin.offsetTop, Math.max(wmState.s, 6), true);
 }
 // "📍 View on map" on an item: open the map, zoom in on that pin, select it and make it pulse.
 function wmFocus(g, id, opts) {
@@ -3267,11 +3337,13 @@ function wmFocus(g, id, opts) {
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (!pin) return;
     document.querySelectorAll('.wm-pin.focus').forEach(p => p.classList.remove('focus'));
     pin.classList.remove('miss'); void pin.offsetWidth; pin.classList.add('focus');
-    if (!opts || opts.scroll !== false) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    requestAnimationFrame(() => {
-        wmCenterOn(pin.offsetLeft, pin.offsetTop, Math.max(wmState.s, 6));
-        wmState.sel = { g, id }; wmShowPop();
-    });
+    const scroll = !opts || opts.scroll !== false;
+    if (scroll) wmScrollMapIntoView();
+    requestAnimationFrame(() => wmPlaceFocusedPin(g, id));
+    if (scroll) {
+        setTimeout(() => wmPlaceFocusedPin(g, id, { pop: false }), 480);
+        setTimeout(() => wmPlaceFocusedPin(g, id, { pop: false }), 1000);
+    }
 }
 window.wmFocus = wmFocus;
 // Add a "View on map" button to every item card that has a pin.
@@ -4002,7 +4074,18 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
     }
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !scored.length; });
     updateWorldMap();
-    if (nearby) nearby.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // Keep the world map and matched pin on screen. Scrolling the nearby card to
+    // the centre of the viewport pushes northern pins off the top of the map.
+    const mapSec = document.getElementById('worldMapSection');
+    if (mapSec) mapSec.classList.remove('section-collapsed');
+    if (closest) {
+        const g = closest.c.getAttribute('data-group');
+        const id = closest.c.getAttribute('data-id');
+        const pin = (g && id) ? document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`) : null;
+        if (pin) { wmFocus(g, id); return; }
+    }
+    if (mapSec) wmScrollMapIntoView();
+    else if (nearby) nearby.scrollIntoView({ behavior: 'smooth', block: 'start' });
     else if (closest) closest.c.scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 

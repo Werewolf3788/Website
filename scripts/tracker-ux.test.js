@@ -62,6 +62,7 @@ assert.ok(uni.includes('profileFieldHtml'), 'profile weapon pickers');
 assert.ok(uni.includes('wlGunsLong'), 'searchable loadout datalist');
 assert.ok(uni.includes('gun.case_id || (gun.collectible ? gun.id : \'\')') || uni.includes('caseGun.case_id || caseGun.id'), 'loadout jumps use Weapon Case ids');
 assert.ok(uni.includes('wmFocus(group, id, { scroll: false })'), 'card jump keeps the card in view when the map is open');
+assert.ok(uni.includes('wmScrollMapIntoView'), 'View on map scrolls the map below the sticky search bar');
 assert.ok(Array.isArray(wildlands.recommended_loadouts && wildlands.recommended_loadouts.builds) && wildlands.recommended_loadouts.builds.length === 3, 'three recommended loadouts');
 assert.ok(wildlands.pc_settings && Array.isArray(wildlands.pc_settings.fps_setup), 'pc settings data');
 assert.ok(uni.includes('gunUpgradeFinderHtml'), 'gun upgrade finder panel');
@@ -87,6 +88,6 @@ assert.ok(uni.includes('🗂️ ${escapeHtml(humanize(cKey))}${contentTierPillHt
 assert.ok(!uni.includes('🗂️ ${escapeHtml(humanize(cKey))} (${items.length})'), 'collectible titles no longer duplicate the total');
 assert.ok(uni.includes('badge.innerText = `${done}/${total}`'), 'headers show found/total');
 assert.ok(uni.includes("badge.classList.toggle('is-complete', done === total)"), 'completed folders highlight the count');
-assert.ok(all.includes('Universal.js?v=20261229d'), 'tracker cache-busts the section count update');
+assert.ok(all.includes('Universal.js?v=20261231a'), 'tracker cache-busts the section count update');
 assert.ok(all.includes('.sec-progress.is-complete'), 'completed count badge is styled');
 console.log('tracker-ux.test.js ok');
