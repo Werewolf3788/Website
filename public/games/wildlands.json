@@ -6354,9 +6354,12 @@
           "name": "Klaus Barbie",
           "location": "Picture Evidence #2 of 4 · At Klaus Barbie House · 📍 -13.2327, -62.4497",
           "category": "Document",
-          "guide": "Klaus Barbie is an infamous Nazi officer known for hunting members of the French Resistance and sending Jewish children to death camps during World War II. When the war was over, he started to work as a secret agent for the US and later had to escape to Bolivia. Once there, he started dealing guns and drugs, playing a key role in various military regimes. During the 1980's, he was finally extradited to France and sentenced to life for his crimes. He died in prison in 1991. At Klaus Barbie House (The home where the war criminal lived in hiding). 📍 Lat -13.2327, Long -62.4497.",
+          "guide": "Klaus Barbie is an infamous Nazi officer known for hunting members of the French Resistance and sending Jewish children to death camps during World War II. When the war was over, he started to work as a secret agent for the US and later had to escape to Bolivia. Once there, he started dealing guns and drugs, playing a key role in various military regimes. During the 1980's, he was finally extradited to France and sentenced to life for his crimes. He died in prison in 1991. At Klaus Barbie House (The home where the war criminal lived in hiding). 📍 Lat -13.2327, Long -62.4497. Stair/start location shown on the Tacmap: Lat -13.2140, Long -62.4636 (also noted around -13.2063, -62.4506).",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/monte_puncu.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_monte_puncu_02_stair_map.jpg"
+          ],
           "tags": "kingslayer file document",
           "map_x": 0.57832,
           "map_y": 0.04405,
@@ -10692,6 +10695,9 @@
           "guide": "At Buchone House (The house of Madre Coca). 📍 Lat -13.4961, Long -62.5657.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
           "location_image_url": "/Images/wildlands/provinces/tabacal.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/sp_tabacal_03_map.jpg"
+          ],
           "map_x": 0.56495,
           "map_y": 0.07477,
           "code": "SP-TAB-03"
@@ -12075,6 +12081,10 @@
           "guide": "Increases muzzle velocity. Fits: Submachine Gun. At Makeshift Runway (A runway improvised by the cartel). 📍 Lat -18.3926, Long -64.7671.",
           "image_url": "/Images/wildlands/icons/accessory_case.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ac_pucara_01_map.jpg",
+            "/Images/wildlands/spots/ac_pucara_01_spot.jpg"
+          ],
           "map_x": 0.31128,
           "map_y": 0.64588,
           "code": "AC-PUC-01"
@@ -16391,6 +16401,9 @@
           "guide": "White ! intel cache. Grab it, then pick what to reveal on the Tacmap: Skill Points, Equipment Cases, Bonus Medals, Supply Raids or Rebel Ops. 📍 Lat/Long -18.3812, -64.7683.",
           "image_url": "/Images/wildlands/icons/intel_minor.png",
           "location_image_url": "/Images/wildlands/provinces/pucara.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/in_pucara_05_map.jpg"
+          ],
           "tags": "intel cache white",
           "map_x": 0.31094,
           "map_y": 0.64482,
