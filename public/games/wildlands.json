@@ -9644,16 +9644,19 @@
         },
         {
           "region": "Tabacal",
-          "lat": -13.646,
-          "long": -62.8684,
+          "lat": -13.6252,
+          "long": -62.8725,
           "id": "sp_tabacal_04",
           "name": "Skill Point #4 (+1)",
-          "location": "At El Sicario Invencible · 📍 -13.646, -62.8684",
-          "guide": "At El Sicario Invencible (Praying here protects you from bullets). 📍 Lat -13.646, Long -62.8684.",
+          "location": "At El Sicario Invencible · 📍 -13.6252, -62.8725",
+          "guide": "At El Sicario Invencible (Praying here protects you from bullets). 📍 Lat -13.6252, Long -62.8725.",
           "image_url": "/Images/wildlands/icons/skill_point.png",
           "location_image_url": "/Images/wildlands/provinces/tabacal.jpg",
-          "map_x": 0.53002,
-          "map_y": 0.09222,
+          "location_images": [
+            "/Images/wildlands/spots/sp_tabacal_04_map.jpg"
+          ],
+          "map_x": 0.52984,
+          "map_y": 0.08969,
           "code": "SP-TAB-04"
         },
         {
