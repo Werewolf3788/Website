@@ -2615,6 +2615,7 @@ function ensureUniversalStyles() {
         .wm-legend i { width: 11px; height: 11px; border-radius: 50%; border: 2px solid #0f172a; box-shadow: 0 0 0 1px rgba(255,255,255,.35); display: inline-block; }
         .wm-legend img, .wm-chip img { width: 16px; height: 16px; display: inline-block; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
         .wm-legend small { color: #94a3b8; font-weight: 700; margin-left: auto; padding-left: 8px; }
+        #worldMapSection, #wmWrap { scroll-margin-top: calc(var(--ww-bar-h, 60px) + 7.5rem); scroll-margin-bottom: calc(var(--ww-bn-h, 0px) + 12px); }
         .wm-wrap { position: relative; isolation: isolate; margin-top: 4px; width: 100%; aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab; }
         .wm-wrap.dragging { cursor: grabbing; }
         .wm-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
@@ -2645,6 +2646,10 @@ function ensureUniversalStyles() {
         .wm-pop { position: absolute; left: 10px; bottom: 10px; right: 10px; max-width: 420px; background: rgba(15,23,42,.96); border: 1px solid #334155; border-radius: 10px; padding: 10px 12px; color: #e2e8f0; font-size: .8rem; z-index: 4; }
         .wm-pop b { color: #fff; font-size: .9rem; }
         .wm-pop .wm-pop-x { position: absolute; right: 8px; top: 6px; background: none; border: 0; color: #94a3b8; font-size: 1rem; cursor: pointer; }
+        @media (max-width: 700px) {
+            .wm-legend { max-height: 38%; overflow: auto; }
+            .wm-pop { max-height: 42%; overflow: auto; font-size: .74rem; padding: 8px 10px; }
+        }
         .wm-count { margin-left: auto; flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
             padding: 5px 14px; border-radius: 999px; border: 1px solid #475569; background: #0b1220; color: #f8fafc;
             font-size: .75rem; font-weight: 800; letter-spacing: .01em; line-height: 1.35; white-space: nowrap;
@@ -3054,7 +3059,7 @@ function wmShowPop() {
         <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}</div>
         <b>${escapeHtml(it.name || id)}</b>
         <div style="margin:3px 0 6px;color:#cbd5e1;">${escapeHtml(it.location || '')}</div>
-        ${it.guide ? `<div style="color:#94a3b8;max-height:5.5em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
+        ${it.guide ? `<div class="wm-pop-guide" style="color:#94a3b8;max-height:5.5em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
         ${friends ? `<div style="margin-top:6px;">${friends}</div>` : ''}
         <button type="button" class="uni-search-btn" style="margin-top:8px;" onclick="appState.toggleItem('${escapeHtml(id)}','collectible','${escapeHtml(g)}'); wmShowPop();">${collectibleIsDone(appState, it) ? '✓ Collected — untick' : '☐ Mark collected'}</button>`;
     pop.hidden = false;
@@ -3065,6 +3070,58 @@ function wmCenterOn(px, py, s) {
     const wrap = document.getElementById('wmWrap'); if (!wrap) return;
     wmState.s = s; wmState.x = wrap.clientWidth / 2 - px * s; wmState.y = wrap.clientHeight / 2 - py * s; wmApply();
 }
+// Height of the sticky site header + search bar, so the map can sit fully below them.
+function wmStickyClearance() {
+    let bottom = 0;
+    [document.querySelector('.site-header'), document.getElementById('ww-topbar'), document.querySelector('.uni-search-wrap')].forEach(el => {
+        if (!el) return;
+        const cs = window.getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden') return;
+        if (cs.position !== 'sticky' && cs.position !== 'fixed') return;
+        const top = parseFloat(cs.top);
+        bottom = Math.max(bottom, (Number.isFinite(top) ? top : 0) + el.offsetHeight);
+    });
+    if (!bottom) bottom = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ww-bar-h')) || 60) + 72;
+    return Math.ceil(bottom + 8);
+}
+// Keep the world map canvas on screen under the sticky search bar (not the nearby card below it).
+function wmScrollMapIntoView() {
+    const sec = document.getElementById('worldMapSection'), wrap = document.getElementById('wmWrap');
+    if (sec) sec.classList.remove('section-collapsed');
+    const target = wrap || sec; if (!target) return;
+    const clearance = wmStickyClearance();
+    target.style.scrollMarginTop = clearance + 'px';
+    if (sec) sec.style.scrollMarginTop = clearance + 'px';
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+window.wmScrollMapIntoView = wmScrollMapIntoView;
+// Pan so the focused pin sits in the open map area, clear of the legend and info popup.
+function wmKeepPinClear(pin) {
+    const wrap = document.getElementById('wmWrap'); if (!wrap || !pin) return;
+    const wr = wrap.getBoundingClientRect();
+    const pr = pin.getBoundingClientRect();
+    if (!pr.width || !pr.height) return;
+    let topLimit = wr.top + 14, botLimit = wr.bottom - 14, leftLimit = wr.left + 14, rightLimit = wr.right - 14;
+    const legend = document.getElementById('wmLegend');
+    if (legend) {
+        const lr = legend.getBoundingClientRect();
+        if (pr.left < lr.right + 8 && pr.right > lr.left - 8) topLimit = Math.max(topLimit, lr.bottom + 12);
+        if (pr.top < lr.bottom + 8 && pr.bottom > lr.top - 8) leftLimit = Math.max(leftLimit, lr.right + 12);
+    }
+    const pop = document.getElementById('wmPop');
+    if (pop && !pop.hidden) {
+        const por = pop.getBoundingClientRect();
+        if (pr.left < por.right + 8 && pr.right > por.left - 8) botLimit = Math.min(botLimit, por.top - 12);
+        // A full-width phone popup can only be cleared by panning the pin above it.
+        if (por.width < wr.width * 0.7 && pr.top < por.bottom + 8 && pr.bottom > por.top - 8) rightLimit = Math.min(rightLimit, por.left - 12);
+    }
+    let dx = 0, dy = 0;
+    if (pr.bottom > botLimit) dy = botLimit - pr.bottom;
+    else if (pr.top < topLimit) dy = topLimit - pr.top;
+    if (pr.left < leftLimit) dx = leftLimit - pr.left;
+    else if (pr.right > rightLimit) dx = rightLimit - pr.right;
+    if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) { wmState.x += dx; wmState.y += dy; wmApply(); }
+}
 // "📍 View on map" on an item: open the map, zoom in on that pin, select it and make it pulse.
 function wmFocus(g, id) {
     const sec = document.getElementById('worldMapSection'), wrap = document.getElementById('wmWrap'); if (!sec || !wrap) return;
@@ -3072,10 +3129,11 @@ function wmFocus(g, id) {
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (!pin) return;
     document.querySelectorAll('.wm-pin.focus').forEach(p => p.classList.remove('focus'));
     pin.classList.remove('miss'); void pin.offsetWidth; pin.classList.add('focus');
-    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    wmScrollMapIntoView();
     requestAnimationFrame(() => {
         wmCenterOn(pin.offsetLeft, pin.offsetTop, Math.max(wmState.s, 6));
         wmState.sel = { g, id }; wmShowPop();
+        requestAnimationFrame(() => wmKeepPinClear(pin));
     });
 }
 window.wmFocus = wmFocus;
@@ -3738,7 +3796,12 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
     }
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !scored.length; });
     updateWorldMap();
-    if (closest) closest.c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (closest) {
+        const g = closest.c.getAttribute('data-group'), id = closest.c.getAttribute('data-id');
+        if (g && id && document.getElementById('wmWrap')) wmFocus(g, id);
+        else if (document.getElementById('wmWrap')) wmScrollMapIntoView();
+        else closest.c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
 }
 
 function runUniversalSearch(raw) {
