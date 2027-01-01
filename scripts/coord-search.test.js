@@ -209,7 +209,7 @@ assert.ok(uni.includes('coordNearbySection'), 'coord search lists nearby cards c
 assert.ok(uni.includes('nearbyDistanceLabel'), 'nearby badges include compass direction');
 assert.ok(uni.includes('nearbyCategoryChipHtml'), 'nearby cards keep a category label');
 assert.ok(uni.includes('#${i + 1} · ${dist}'), 'nearby badges keep rank, distance, and direction');
-assert.ok(allHtml.includes('Universal.js?v=20270101e'), 'cache-bust Universal.js after coord-search map visibility');
+assert.ok(allHtml.includes('Universal.js?v=20270101f'), 'cache-bust Universal.js after coord-search map visibility');
 assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'cache-bust coord-search.js after compass direction');
 assert.ok(!uni.includes('if (closest) closest.c.scrollIntoView({ behavior: \'smooth\', block: \'center\' })'), 'coord search does not scroll the nearby card over the map');
 assert.ok(uni.includes('function wmScrollMapIntoView()'), 'coord search and View on map share a map-into-view helper');

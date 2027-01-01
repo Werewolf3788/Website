@@ -306,6 +306,40 @@
         ".read": "auth != null && auth.uid === $uid",
         ".write": false
       }
+    },
+    "wildlands_coop": {
+      "rooms": {
+        "$platform": {
+          ".read": "auth != null && $platform.matches(/^(ps|xbox|steam|pc)$/)",
+          "$code": {
+            "meta": {
+              ".write": "auth != null && $platform.matches(/^(ps|xbox|steam|pc)$/) && $code.matches(/^[A-HJ-NP-Z2-9]{5,6}$/) && ((!data.exists() && newData.child('hostUid').val() === auth.uid) || (data.exists() && data.child('hostUid').val() === auth.uid))",
+              ".validate": "newData.hasChildren(['hostUid', 'platform', 'game', 'createdAt']) && newData.child('hostUid').val() === auth.uid && newData.child('platform').val() === $platform && newData.child('game').val() === 'wildlands' && newData.child('createdAt').isNumber()"
+            },
+            "members": {
+              "$uid": {
+                ".write": "auth != null && $uid === auth.uid && $platform.matches(/^(ps|xbox|steam|pc)$/) && $code.matches(/^[A-HJ-NP-Z2-9]{5,6}$/)",
+                ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'name', 'paused', 'lastSeen']) && newData.child('uid').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 40 && newData.child('paused').isBoolean() && newData.child('lastSeen').isNumber())"
+              }
+            },
+            "events": {
+              "$eid": {
+                ".write": "auth != null && !data.exists() && $platform.matches(/^(ps|xbox|steam|pc)$/) && $code.matches(/^[A-HJ-NP-Z2-9]{5,6}$/) && root.child('wildlands_coop').child('rooms').child($platform).child($code).child('members').child(auth.uid).exists() && root.child('wildlands_coop').child('rooms').child($platform).child($code).child('members').child(auth.uid).child('paused').val() !== true",
+                ".validate": "newData.hasChildren(['uid', 'name', 'platform', 'kind', 'type', 'itemId', 'at']) && newData.child('uid').val() === auth.uid && newData.child('platform').val() === $platform && newData.child('kind').val() === 'mark' && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('itemId').isString() && newData.child('itemId').val().length > 0 && newData.child('itemId').val().length <= 80 && newData.child('at').isNumber() && (newData.child('type').val() === 'collectible' || newData.child('type').val() === 'mission')"
+              }
+            }
+          }
+        }
+      },
+      "active": {
+        "$platform": {
+          ".read": "auth != null && $platform.matches(/^(ps|xbox|steam|pc)$/)",
+          "$friendCode": {
+            ".write": "auth != null && $platform.matches(/^(ps|xbox|steam|pc)$/) && $friendCode.matches(/^[A-Z0-9]{3,16}$/) && ((!newData.exists() && data.child('uid').val() === auth.uid) || (newData.exists() && newData.child('uid').val() === auth.uid && (root.child('users').child(auth.uid).child('friend_code').val() === $friendCode || (auth.token.email != null && root.child('users').child(auth.token.email.toLowerCase().replace('.','_').replace('@','_at_')).child('friend_code').val() === $friendCode))))",
+            ".validate": "!newData.exists() || (newData.hasChildren(['uid', 'code', 'name', 'paused', 'at']) && newData.child('uid').val() === auth.uid && newData.child('code').isString() && newData.child('code').val().matches(/^[A-HJ-NP-Z2-9]{5,6}$/) && newData.child('name').isString() && newData.child('name').val().length <= 40 && newData.child('paused').isBoolean() && newData.child('at').isNumber())"
+          }
+        }
+      }
     }
   }
 }
