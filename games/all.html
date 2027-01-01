@@ -705,6 +705,15 @@
                 <h3 style="font-family:var(--font-display); font-size:1.1rem; color:#fff;">
                     <i class="fas fa-users" style="color:var(--user-theme-accent); margin-right:6px;"></i> Squad Co-Op Ledger
                 </h3>
+                <a id="wildlandsPlayersLink" href="wildlands-players.html" hidden style="font-size:0.78rem;font-weight:800;color:#fdba74;">Players / Squad Loadouts</a>
+                <script>
+                (function () {
+                    var q = new URLSearchParams(location.search);
+                    var game = String(q.get('game') || q.get('id') || '').toLowerCase();
+                    var link = document.getElementById('wildlandsPlayersLink');
+                    if (link && game === 'wildlands') link.hidden = false;
+                }());
+                </script>
                 <div style="font-size:0.75rem; color:var(--text-muted);">
                     Your Friend Code: <strong id="myFriendCodeDisplay" style="color:#fff; letter-spacing:1px;">--</strong>
                 </div>
@@ -754,8 +763,9 @@
     <!-- Direct neighbor script binding (Same /games/ directory) -->
     <script src="../assets/now-playing.js?v=20261229b"></script>
     <script src="./coord-search.js?v=20261227b"></script>
-    <script src="../assets/wildlands-gunsmith.js?v=20261229a"></script>
-    <script src="./Universal.js?v=20261231a"></script>
+    <script src="../assets/wildlands-gunsmith.js?v=20270101a"></script>
+    <script src="../assets/wildlands-tier.js?v=20270101b"></script>
+    <script src="./Universal.js?v=20270101c"></script>
     <script src="./cotw-kills.js?v=20261227a"></script>
 </body>
 </html>
