@@ -119,7 +119,7 @@ assert.ok(playersJs.includes('playersOnPlatform'), 'renderer filters the roster 
 assert.ok(allHtml.includes('wildlands-players.html'), 'tracker links to the players page');
 assert.ok(uni.includes('wildlandsPlayersLink'), 'tracker shows the players link on Wildlands');
 assert.ok(firebase.includes('/wildlands/players'), 'Firebase Hosting rewrite serves the players page');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v28'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v29'"), 'service worker cache bumped');
 assert.ok(page.includes('width: 85vw') || page.includes('85vw'), 'desktop players layout uses 85vw');
 
 console.log('wildlands players ok');

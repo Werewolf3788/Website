@@ -85,8 +85,8 @@ assert.ok(uni.includes('wm-tile'), 'tiles are drawn as background layers behind 
 assert.ok(uni.includes('const bleed = 1 / s'), 'tile bleed stays one screen pixel after zoom scaling');
 assert.ok(!uni.includes('tileW + 1'), 'tiles are not oversized by a full CSS pixel inside the scaled map');
 assert.ok(uni.includes('wmMapImageSrc(wm.image_url)'), 'overview image is cache-busted');
-assert.ok(allHtml.includes('Universal.js?v=20270101d'), 'cache-bust Universal.js after high-res map tiles');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v28'"), 'bump service worker cache after high-res map tiles');
+assert.ok(allHtml.includes('Universal.js?v=20270101e'), 'cache-bust Universal.js after high-res map tiles');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v29'"), 'bump service worker cache after high-res map tiles');
 
 const headers = (firebase.hosting && firebase.hosting.headers) || [];
 assert.ok(headers.some((h) => h.source === '/Images/wildlands/map-tiles/**'), 'Firebase Hosting caches the Wildlands tile pyramid');

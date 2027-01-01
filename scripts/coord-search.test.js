@@ -209,7 +209,13 @@ assert.ok(uni.includes('coordNearbySection'), 'coord search lists nearby cards c
 assert.ok(uni.includes('nearbyDistanceLabel'), 'nearby badges include compass direction');
 assert.ok(uni.includes('nearbyCategoryChipHtml'), 'nearby cards keep a category label');
 assert.ok(uni.includes('#${i + 1} · ${dist}'), 'nearby badges keep rank, distance, and direction');
-assert.ok(allHtml.includes('Universal.js?v=20270101d'), 'cache-bust Universal.js after Wildlands high-res map tiles');
+assert.ok(allHtml.includes('Universal.js?v=20270101e'), 'cache-bust Universal.js after coord-search map visibility');
 assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'cache-bust coord-search.js after compass direction');
+assert.ok(!uni.includes('if (closest) closest.c.scrollIntoView({ behavior: \'smooth\', block: \'center\' })'), 'coord search does not scroll the nearby card over the map');
+assert.ok(uni.includes('function wmScrollMapIntoView()'), 'coord search and View on map share a map-into-view helper');
+assert.ok(uni.includes('wmFocus(g, id)'), 'coord search focuses the closest matched pin on the world map');
+assert.ok(uni.includes('wmScrollMapIntoView()'), 'View on map scrolls the map container below the sticky search bar');
+assert.ok(uni.includes('function wmStickyClearance()'), 'map scroll accounts for the sticky header and search bar');
+assert.ok(uni.includes('function wmKeepPinClear(pin)'), 'focused pin is panned clear of the legend and popup');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);
