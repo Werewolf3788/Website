@@ -72,7 +72,7 @@ assert.ok(uni.includes('wl-hud-bar'), 'Wildlands HUD bar markup');
 assert.ok(uni.includes("slot.closest('.wl-hud-slot')") || uni.includes("el.closest('.wl-hud-slot')"), 'HUD slot tooltips refresh with the exact integer');
 assert.ok(uni.includes('@media (max-width: 900px)'), 'tablet HUD layout');
 assert.ok(uni.includes('@media (max-width: 560px)'), 'phone HUD layout');
-assert.ok(all.includes('Universal.js?v=20261229d'), 'tracker cache-busts Universal.js');
+assert.ok(all.includes('Universal.js?v=20261231a'), 'tracker cache-busts Universal.js');
 assert.ok(read('sw.js').includes("ww-shell-v24"), 'service worker cache version bumped');
 
 ['skill_points', 'gasoline', 'medicine', 'comms', 'food'].forEach((name) => {
@@ -83,11 +83,11 @@ function assetUrl(scriptSrc, p) {
     return new URL(String(p).replace(/^\/+/, ''), new URL('../', scriptSrc).href).href;
 }
 assert.strictEqual(
-    assetUrl('https://werewolf3788.github.io/Website/games/Universal.js?v=20261229d', 'Images/wildlands/hud-icons/skill_points.png'),
+    assetUrl('https://werewolf3788.github.io/Website/games/Universal.js?v=20261231a', 'Images/wildlands/hud-icons/skill_points.png'),
     'https://werewolf3788.github.io/Website/Images/wildlands/hud-icons/skill_points.png'
 );
 assert.strictEqual(
-    assetUrl('https://entertainment-71888.web.app/games/Universal.js?v=20261229d', 'Images/wildlands/hud-icons/food.png'),
+    assetUrl('https://entertainment-71888.web.app/games/Universal.js?v=20261231a', 'Images/wildlands/hud-icons/food.png'),
     'https://entertainment-71888.web.app/Images/wildlands/hud-icons/food.png'
 );
 

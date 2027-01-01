@@ -57,7 +57,7 @@ assert.ok(media.includes('onValue'), 'media subscriptions page listens live for 
 
 assert.ok(sw.includes('ww-shell-v24'), 'service worker cache version bumped');
 assert.ok(sw.includes('assets/ww-profile.js'), 'service worker caches the live profile helper');
-assert.ok(read('games/all.html').includes('Universal.js?v=20261229d'), 'tracker cache-busts Universal.js');
+assert.ok(read('games/all.html').includes('Universal.js?v=20261231a'), 'tracker cache-busts Universal.js');
 assert.ok(read('index.html').includes('ww-shell.js?v=20261229d'), 'home cache-busts the shell');
 assert.ok(read('games/mobile/index.html').includes('common.js?v=20261229d'), 'mobile hub cache-busts common.js');
 

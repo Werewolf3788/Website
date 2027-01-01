@@ -35,7 +35,7 @@ assert.ok(uni.includes(".set({ wildlandsGunsmith: save"), 'Firestore merge write
 assert.ok(!uni.includes('wildlandsGunsmith: this.wildlandsGunsmith'), 'full catalog save does not dump gunsmith on every tick');
 assert.ok(uni.includes('Still need'), 'missing parts show a find hint');
 assert.ok(uni.includes('gs-stat-bar'), 'stat bars');
-assert.ok(all.includes('Universal.js?v=20261229d'), 'tracker cache-busts Universal.js');
+assert.ok(all.includes('Universal.js?v=20261231a'), 'tracker cache-busts Universal.js');
 assert.ok(sw.includes('ww-shell-v24'), 'service worker cache bumped');
 
 assert.ok(profile.includes('Favorite Wildlands weapon'), 'profile favorite card');
