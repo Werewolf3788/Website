@@ -546,7 +546,7 @@
         const style = document.createElement('style');
         style.id = 'wl-gs-styles';
         style.textContent = `
-            #wlGunsmithSection { scroll-margin-top: 7.5rem; }
+            #wlGunsmithSection { scroll-margin-top: calc(var(--ww-tracker-sticky-top, var(--ww-bar-h, 60px)) + 4.5rem); }
             #wlGunsmithSection .section-content { overflow: hidden; }
             .wl-gs-fav { margin: 0 0 14px; padding: 12px; border-radius: 12px; background: rgba(255,85,0,.08); border: 1px solid rgba(255,85,0,.35); }
             .wl-gs-fav-h { font-weight: 900; letter-spacing: .04em; text-transform: uppercase; font-size: .82rem; color: #fdba74; margin-bottom: 8px; display: flex; gap: 8px; align-items: center; }
@@ -555,6 +555,11 @@
             .wl-gs-fav-card { background: rgba(15,23,42,.55); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 10px; }
             .wl-gs-slots { list-style: none; margin: 8px 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 4px; }
             @media (min-width: 640px) { .wl-gs-slots { grid-template-columns: 1fr 1fr; gap: 4px 14px; } }
+            @media (max-width: 640px) {
+                #wlGunsmithSection .section-content { padding: 0.75rem; }
+                .wl-gs-fav { padding: 8px; }
+                .wl-gs-slots li { grid-template-columns: 6.2rem 1fr; }
+            }
             .wl-gs-slots li { display: grid; grid-template-columns: 7.2rem 1fr; gap: 8px; font-size: .78rem; align-items: baseline; }
             .wl-gs-slots span { color: #94a3b8; }
             .wl-gs-slots b { text-align: right; }

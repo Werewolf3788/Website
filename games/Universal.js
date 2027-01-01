@@ -2673,7 +2673,7 @@ function ensureUniversalStyles() {
             .sec-progress { font-size: 0.78rem; padding: 2px 7px; }
         }
         .uni-search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
-            position: sticky; top: var(--ww-bar-h, 60px); z-index: 500; background: var(--bg-surface, #131d31);
+            position: sticky; top: var(--ww-tracker-sticky-top, var(--ww-bar-h, 60px)); z-index: 500; background: var(--bg-surface, #131d31);
             padding: 10px; border-radius: 12px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6); }
         .uni-search-input { flex: 1 1 260px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15);
             border-radius: 10px; padding: 10px 14px; font-size: 0.95rem; outline: none; }
@@ -2682,6 +2682,35 @@ function ensureUniversalStyles() {
             border-radius: 10px; padding: 10px 14px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
         .uni-search-btn:hover { border-color: var(--user-theme-accent, #ff5500); color: #fff; }
         .uni-search-count { flex-basis: 100%; font-size: 0.75rem; color: #94a3b8; min-height: 1em; }
+        .uni-search-tools-toggle { display: none; }
+        .uni-search-tools { display: contents; }
+        .mark-shown-bar { display: contents; }
+        .mark-shown-bar[hidden] { display: none !important; }
+        @media (max-width: 640px) {
+            .uni-search-wrap { gap: 6px; padding: 6px; margin-bottom: 8px; border-radius: 10px; }
+            .uni-search-input { flex: 1 1 auto; min-width: 0; width: auto; padding: 8px 10px; font-size: 16px; min-height: 40px; }
+            .uni-search-tools-toggle {
+                display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+                min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.16);
+                background: #1e293b; color: #f8fafc; font-size: 0.75rem; font-weight: 800; cursor: pointer;
+            }
+            .uni-search-wrap.is-tools-open .uni-search-tools-toggle { border-color: var(--user-theme-accent, #ff5500); color: #fff; }
+            .uni-search-tools {
+                display: none; flex: 1 1 100%; align-items: center; gap: 6px; overflow-x: auto; overflow-y: hidden;
+                -webkit-overflow-scrolling: touch; scrollbar-width: thin; padding-bottom: 2px;
+            }
+            .uni-search-wrap.is-tools-open .uni-search-tools { display: flex; flex-wrap: nowrap; }
+            .uni-search-tools .uni-search-btn, .uni-search-tools .wl-sm-jump a {
+                flex: 0 0 auto; min-height: 36px; padding: 6px 10px; white-space: nowrap; font-size: 0.74rem;
+            }
+            .uni-search-tools .wl-sm-jump { display: contents; }
+            .uni-search-count { min-height: 0; font-size: 0.7rem; }
+            .uni-search-count:empty { display: none; }
+            body.ww-search-focus .uni-search-wrap { padding: 5px; }
+            body.ww-search-focus .uni-search-tools { display: none !important; }
+            .trophy-grid { grid-template-columns: 1fr; gap: 8px; }
+            .trophy-card, .game-item-card { padding: 10px; }
+        }
         .coord-near { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
             background: rgba(56,189,248,0.16); color: #7dd3fc; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.02em; }
         .coord-cat { display: inline-flex; align-items: center; gap: 4px; margin-left: 6px; padding: 1px 7px; border-radius: 999px;
@@ -3747,8 +3776,11 @@ function renderMissionSchema(data) {
         <div class="uni-search-wrap">
             <input type="search" id="universalSearchInput" class="uni-search-input" autocomplete="off"
                    placeholder="Search missions, medals, ribbons, collectibles, trophies...">
+            <button type="button" class="uni-search-tools-toggle" id="uniSearchToolsToggle" aria-expanded="false" aria-controls="uniSearchTools">Tools</button>
+            <div class="uni-search-tools" id="uniSearchTools">
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
+            </div>
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
 
@@ -3802,16 +3834,65 @@ function applyWildlandsCoordFormat(input, e, prevValue) {
         input.setSelectionRange(pos, pos);
     } catch (err) {}
 }
+function syncTrackerStickyTop() {
+    const header = document.querySelector('.site-header');
+    const height = header ? Math.ceil(header.getBoundingClientRect().height) : 60;
+    document.documentElement.style.setProperty('--ww-tracker-sticky-top', height + 'px');
+    document.documentElement.style.setProperty('--ww-bar-h', height + 'px');
+}
+function isPhoneTracker() {
+    return window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+}
+function setSearchToolsOpen(open) {
+    const wrap = document.querySelector('.uni-search-wrap');
+    const toggle = document.getElementById('uniSearchToolsToggle');
+    if (!wrap) return;
+    wrap.classList.toggle('is-tools-open', !!open);
+    if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
 function setupUniversalSearch() {
     const input = document.getElementById('universalSearchInput');
     const container = document.getElementById('section-container');
     if (!input || !container) return;
+
+    syncTrackerStickyTop();
+    const header = document.querySelector('.site-header');
+    if (header && window.ResizeObserver && !header._wwStickyObserved) {
+        header._wwStickyObserved = true;
+        new ResizeObserver(syncTrackerStickyTop).observe(header);
+    }
+    window.addEventListener('resize', syncTrackerStickyTop);
+
+    const toolsToggle = document.getElementById('uniSearchToolsToggle');
+    if (toolsToggle && !toolsToggle._wwBound) {
+        toolsToggle._wwBound = true;
+        toolsToggle.addEventListener('click', () => {
+            const wrap = document.querySelector('.uni-search-wrap');
+            setSearchToolsOpen(!(wrap && wrap.classList.contains('is-tools-open')));
+            syncTrackerStickyTop();
+        });
+    }
+    if (isPhoneTracker() && !input.dataset.phonePlaceholder) {
+        input.dataset.phonePlaceholder = '1';
+        input.placeholder = 'Search coords, name, or code';
+    }
+    input.addEventListener('focus', () => {
+        if (!isPhoneTracker()) return;
+        document.body.classList.add('ww-search-focus');
+        setSearchToolsOpen(false);
+        syncTrackerStickyTop();
+    });
+    input.addEventListener('blur', () => {
+        document.body.classList.remove('ww-search-focus');
+        syncTrackerStickyTop();
+    });
 
     let timer = null;
     let lastSearchVal = input.value;
     input.addEventListener('input', (e) => {
         applyWildlandsCoordFormat(input, e, lastSearchVal);
         lastSearchVal = input.value;
+        if (isPhoneTracker() && input.value.trim()) setSearchToolsOpen(false);
         clearTimeout(timer);
         timer = setTimeout(() => runUniversalSearch(input.value), 120);
     });
@@ -5148,8 +5229,11 @@ function renderHuntingSchema(data) {
     let html = `
         <div class="uni-search-wrap">
             <input type="search" id="universalSearchInput" class="uni-search-input" autocomplete="off" placeholder="Search animals, quests, challenges...">
+            <button type="button" class="uni-search-tools-toggle" id="uniSearchToolsToggle" aria-expanded="false" aria-controls="uniSearchTools">Tools</button>
+            <div class="uni-search-tools" id="uniSearchTools">
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
+            </div>
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
     const chips = [];
@@ -5465,6 +5549,8 @@ function renderUniversalCompanion(data) {
     const searchBar = `<div class="uni-search-wrap">
             <input type="search" id="universalSearchInput" class="uni-search-input" autocomplete="off"
                    placeholder="Search: name, code (AC-ITA-05), coords (-14.4811 -61.9255), province or place">
+            <button type="button" class="uni-search-tools-toggle" id="uniSearchToolsToggle" aria-expanded="false" aria-controls="uniSearchTools">Tools</button>
+            <div class="uni-search-tools" id="uniSearchTools">
             <span class="mark-shown-bar" hidden>
                 <button type="button" class="uni-search-btn" onclick="appState.markShown(true)">✓ Mark all shown</button>
                 <button type="button" class="uni-search-btn" onclick="appState.markShown(false)">Clear shown</button>
@@ -5473,6 +5559,7 @@ function renderUniversalCompanion(data) {
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
             ${(window.WWWildlandsStoryMissions && isWildlandsTracker()) ? WWWildlandsStoryMissions.jumpHtml() : ''}
+            </div>
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
     const storySection = (window.WWWildlandsStoryMissions && isWildlandsTracker()) ? WWWildlandsStoryMissions.sectionHtml(appState) : '';

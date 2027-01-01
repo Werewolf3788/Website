@@ -240,7 +240,8 @@
             '.wl-coop-friend{font-size:.78rem;font-weight:700;background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 10px;color:#e2e8f0;cursor:pointer;}',
             '.wl-coop-friend.is-on{border-color:#22c55e;background:rgba(34,197,94,.18);color:#bbf7d0;}',
             '.wl-coop-friend.is-live{border-color:#22c55e;}',
-            '@media (max-width:768px){#wildlandsCoopSync{padding:1rem;} .wl-coop-btn{min-height:44px;}}'
+            '@media (max-width:768px){#wildlandsCoopSync{padding:1rem;} .wl-coop-btn{min-height:44px;}}',
+            '@media (max-width:640px){#wildlandsCoopSync{padding:0.7rem 0.75rem;} .wl-coop-head h3{font-size:1rem;} .wl-coop-note{font-size:.76rem;}}'
         ].join('');
         document.head.appendChild(s);
     }

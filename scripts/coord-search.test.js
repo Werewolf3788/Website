@@ -209,7 +209,7 @@ assert.ok(uni.includes('coordNearbySection'), 'coord search lists nearby cards c
 assert.ok(uni.includes('nearbyDistanceLabel'), 'nearby badges include compass direction');
 assert.ok(uni.includes('nearbyCategoryChipHtml'), 'nearby cards keep a category label');
 assert.ok(uni.includes('#${i + 1} · ${dist}'), 'nearby badges keep rank, distance, and direction');
-assert.ok(allHtml.includes('Universal.js?v=20270101g'), 'cache-bust Universal.js after coord-search map visibility');
+assert.ok(allHtml.includes('Universal.js?v=20270101h'), 'cache-bust Universal.js after coord-search map visibility');
 assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'cache-bust coord-search.js after compass direction');
 assert.ok(!uni.includes('if (closest) closest.c.scrollIntoView({ behavior: \'smooth\', block: \'center\' })'), 'coord search does not scroll the nearby card over the map');
 assert.ok(uni.includes('function wmScrollMapIntoView()'), 'coord search and View on map share a map-into-view helper');
@@ -217,5 +217,8 @@ assert.ok(uni.includes('wmFocus(g, id)'), 'coord search focuses the closest matc
 assert.ok(uni.includes('wmScrollMapIntoView()'), 'View on map scrolls the map container below the sticky search bar');
 assert.ok(uni.includes('function wmStickyClearance()'), 'map scroll accounts for the sticky header and search bar');
 assert.ok(uni.includes('function wmKeepPinClear(pin)'), 'focused pin is panned clear of the legend and popup');
+assert.ok(uni.includes('uni-search-tools-toggle'), 'phone search bar has a compact Tools toggle');
+assert.ok(uni.includes('body.ww-search-focus .uni-search-tools'), 'focused phone search hides the bulky tools row');
+assert.ok(uni.includes('function syncTrackerStickyTop()'), 'sticky search follows the real tracker header height');
 
 console.log(`coord-search ok: ${ranked.length} nearby, closest ${ranked[0].item.code} (${CS.formatKm(ranked[0].km)})`);
