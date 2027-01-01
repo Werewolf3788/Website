@@ -55,7 +55,7 @@ async function getSmlc(admin) {
   if (!json && key) json = (await admin.database().ref('user_secrets/' + key + '/firebase_smlc_service_account').once('value')).val() || '';
   if (!json) return null;
   const cred = typeof json === 'string' ? JSON.parse(json) : json;
-  smlcApp = admin.apps.find(a => a && a.name === 'smlc') || admin.initializeApp({ credential: admin.credential.cert(cred) }, 'smlc');
+  smlcApp = require('./firebase').initNamed('smlc', cred);
   return smlcApp;
 }
 
@@ -255,7 +255,6 @@ if (require.main === module) {
   for (const k of ['DISCORD_CLIENT_SECRET', 'FIREBASE_SERVICE_ACCOUNT', 'STATE_SECRET', 'PUBLIC_URL']) {
     if (!process.env[k]) { console.error('Missing env var ' + k); process.exit(1); }
   }
-  const admin = require('firebase-admin');
-  admin.initializeApp({ credential: admin.credential.cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT)), databaseURL: 'https://entertainment-71888-default-rtdb.firebaseio.com' });
+  const admin = require('./firebase').initDefault(process.env.FIREBASE_SERVICE_ACCOUNT, 'https://entertainment-71888-default-rtdb.firebaseio.com');
   createApp({ admin, fetchFn: fetch }).listen(process.env.PORT || 3000, () => console.log('ww-discord-auth listening'));
 }
