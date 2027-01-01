@@ -209,7 +209,7 @@ assert.ok(uni.includes('coordNearbySection'), 'coord search lists nearby cards c
 assert.ok(uni.includes('nearbyDistanceLabel'), 'nearby badges include compass direction');
 assert.ok(uni.includes('nearbyCategoryChipHtml'), 'nearby cards keep a category label');
 assert.ok(uni.includes('#${i + 1} · ${dist}'), 'nearby badges keep rank, distance, and direction');
-assert.ok(allHtml.includes('Universal.js?v=20270101i'), 'cache-bust Universal.js after moving the Wildlands map to the bottom');
+assert.ok(allHtml.includes('Universal.js?v=20270101j'), 'cache-bust Universal.js after the category cube grid');
 assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'cache-bust coord-search.js after compass direction');
 assert.ok(!uni.includes('if (closest) closest.c.scrollIntoView({ behavior: \'smooth\', block: \'center\' })'), 'coord search does not scroll the nearby card over the map');
 assert.ok(uni.includes('function wmScrollMapIntoView()'), 'coord search and View on map share a map-into-view helper');
@@ -220,7 +220,7 @@ assert.ok(uni.includes('function wmKeepPinClear(pin)'), 'focused pin is panned c
 assert.ok(uni.includes('function wmEnsureMapScrollRoom()'), 'bottom map can scroll fully under the sticky search bar');
 assert.ok(uni.includes('function wmRevealFocusedPin(pin)'), 'coord search rechecks pin visibility after the page scrolls to the bottom map');
 assert.ok(uni.includes('wmStickyClearance() + 8'), 'focused pin stays below the sticky search bar');
-assert.ok(uni.includes('container.innerHTML = searchBar + storySection + pinnedHtml + html + worldMapHtml(data);'), 'Wildlands map renders after the checklist sections');
+assert.ok(uni.includes('container.innerHTML = searchBar + storySection + cubeLeadHtml + pinnedHtml + html + openPanelsHtml + worldMapHtml(data);'), 'Wildlands map renders after the checklist sections');
 assert.ok(uni.includes('uni-search-tools-toggle'), 'phone search bar has a compact Tools toggle');
 assert.ok(uni.includes('body.ww-search-focus .uni-search-tools'), 'focused phone search hides the bulky tools row');
 assert.ok(uni.includes('function syncTrackerStickyTop()'), 'sticky search follows the real tracker header height');

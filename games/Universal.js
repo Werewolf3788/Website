@@ -2672,6 +2672,114 @@ function ensureUniversalStyles() {
         @media (max-width: 768px) {
             .sec-progress { font-size: 0.78rem; padding: 2px 7px; }
         }
+        .category-header .cat-icon {
+            flex: 0 0 auto; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
+            font-size: 1.15rem; line-height: 1;
+        }
+        .category-header .cat-icon img { width: 28px; height: 28px; object-fit: contain; display: block; }
+        .cat-cube-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            align-items: stretch;
+        }
+        .cat-cube-grid > :not(.category-section) { grid-column: 1 / -1; }
+        .cat-cube-grid > .category-section { margin-bottom: 0; }
+        .cat-cube-grid > .category-section:not(.section-collapsed) { grid-column: 1 / -1; }
+        .cat-cube-grid > .category-section.section-collapsed {
+            aspect-ratio: 1 / 1;
+            min-height: 0;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header {
+            flex: 1 1 auto;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 68px minmax(2.5em, auto) 1.5em;
+            justify-content: center;
+            justify-items: center;
+            align-content: center;
+            align-items: center;
+            text-align: center;
+            gap: 6px;
+            padding: 12px 10px 14px;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header .cat-icon {
+            width: 64px; height: 64px; font-size: 2.4rem;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header .cat-icon img {
+            width: 64px; height: 64px;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header h2 {
+            flex: 0 1 auto;
+            width: 100%;
+            min-height: 2.5em;
+            font-size: 0.86rem;
+            line-height: 1.25;
+            white-space: normal;
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            text-overflow: ellipsis;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header .sec-progress {
+            margin-left: 0;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header .sec-progress:empty {
+            display: inline-flex; visibility: hidden; min-width: 2.4em; min-height: 1.4em;
+        }
+        .cat-cube-grid > .category-section.section-collapsed > .category-header > span:last-child {
+            display: none !important;
+        }
+        .cat-cube-grid .category-section .category-section {
+            aspect-ratio: auto;
+            display: block;
+            margin-bottom: 0;
+        }
+        .cat-cube-grid .category-section .category-section > .category-header {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: center;
+            text-align: left;
+            height: auto;
+            padding: 1rem 1.25rem;
+        }
+        .cat-cube-grid .category-section .category-section > .category-header .cat-icon,
+        .cat-cube-grid .category-section .category-section > .category-header .cat-icon img {
+            width: 22px; height: 22px; font-size: 1rem;
+        }
+        .cat-cube-grid .category-section .category-section > .category-header h2 {
+            display: block;
+            -webkit-line-clamp: unset;
+            white-space: nowrap;
+            font-size: 0.95rem;
+        }
+        .cat-cube-grid .category-section .category-section > .category-header .sec-progress { margin-left: auto; }
+        .cat-cube-grid .category-section .category-section > .category-header > span:last-child { display: inline; }
+        @media (min-width: 700px) {
+            .cat-cube-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+        }
+        @media (min-width: 980px) {
+            .cat-cube-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        }
+        @media (min-width: 1280px) {
+            .cat-cube-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+        }
+        @media (max-width: 640px) {
+            .cat-cube-grid { gap: 8px; }
+            .cat-cube-grid > .category-section.section-collapsed > .category-header { padding: 10px 8px 12px; gap: 6px; }
+            .cat-cube-grid > .category-section.section-collapsed > .category-header .cat-icon,
+            .cat-cube-grid > .category-section.section-collapsed > .category-header .cat-icon img {
+                width: 52px; height: 52px; font-size: 2rem;
+            }
+            .cat-cube-grid > .category-section.section-collapsed > .category-header h2 { font-size: 0.78rem; }
+            .cat-cube-grid .category-section .category-section > .category-header { padding: 0.7rem 0.75rem; }
+        }
         .uni-search-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px;
             position: sticky; top: var(--ww-tracker-sticky-top, var(--ww-bar-h, 60px)); z-index: 500; background: var(--bg-surface, #131d31);
             padding: 10px; border-radius: 12px; box-shadow: 0 6px 14px -8px rgba(0,0,0,0.6); }
@@ -3032,6 +3140,173 @@ function buildFolder(titleHtml, innerHtml) {
         ${categoryHeaderHtml(titleHtml)}
         <div class="section-content">${innerHtml}</div>
     </section>`;
+}
+
+const WL_CATEGORY_ICONS = {
+    kingslayer_files: 'Images/wildlands/icons/kingslayer_file.png',
+    weapons_by_province: 'Images/wildlands/icons/weapon_case.png',
+    recommended_weapons: 'Images/wildlands/icons/weapon_case.png',
+    dlc_weapons: 'Images/wildlands/icons/weapon_case.png',
+    accessory_cases: 'Images/wildlands/icons/accessory_case.png',
+    bonus_medal_locations: 'Images/wildlands/icons/bonus_medal.png',
+    skill_points: 'Images/wildlands/icons/skill_point.png',
+    intel: 'Images/wildlands/icons/intel_minor.png',
+    major_intel: 'Images/wildlands/icons/intel_major.png',
+    collectible_types: 'Images/wildlands/icons/kingslayer_file.png',
+    weapon_skills: 'Images/wildlands/icons/skill_weapon.svg',
+    drone_skills: 'Images/wildlands/icons/skill_drone.svg',
+    item_skills: 'Images/wildlands/icons/skill_item.svg',
+    physical_skills: 'Images/wildlands/icons/skill_physical.svg',
+    squad_skills: 'Images/wildlands/icons/skill_squad.svg',
+    rebel_support_skills: 'Images/wildlands/icons/skill_rebel.svg',
+    last_rites: 'Images/wildlands/icons/rally_point.png',
+    the_jungle_moved: 'Images/wildlands/icons/rally_point.png',
+    store_highlights: 'Images/wildlands/icons/resources.png',
+    store_collections: 'Images/wildlands/icons/resources.png',
+    store_weapon_packs: 'Images/wildlands/icons/weapon_case.png',
+    store_boosters: 'Images/wildlands/icons/resources.png',
+    gunsmith: 'Images/wildlands/icons/weapon_case.png',
+    story_missions: 'Images/wildlands/icons/rally_point.png',
+    world_map: 'Images/wildlands/icons/map.svg',
+    resources: 'Images/wildlands/icons/resources.png',
+    trophies: 'Images/wildlands/icons/trophy.svg',
+    controls: 'Images/wildlands/icons/controls.svg',
+    guides: 'Images/wildlands/icons/guide.svg',
+    profile: 'Images/wildlands/icons/profile.svg',
+    play_better: 'Images/wildlands/icons/skill_weapon.svg'
+};
+const CATEGORY_FALLBACK_EMOJI = {
+    kingslayer_files: '📄', weapons_by_province: '🔫', recommended_weapons: '🔫', dlc_weapons: '🔫',
+    accessory_cases: '🧰', bonus_medal_locations: '🏅', skill_points: '⬆️', intel: 'ℹ️', major_intel: '📁',
+    collectible_types: '📦', weapon_skills: '🎯', drone_skills: '🛸', item_skills: '🎒', physical_skills: '💪',
+    squad_skills: '🤝', rebel_support_skills: '📻', last_rites: '🕯️', the_jungle_moved: '🐆',
+    store_highlights: '🛒', store_collections: '🛒', store_weapon_packs: '🛒', store_boosters: '🛒', region: '🗺️',
+    trophies: '🏆', controls: '🎮', story_missions: '📖', gunsmith: '🔫', world_map: '🗺️',
+    nearby: '📍', resources: '🎒', profile: '🪪', guides: '📘', missions: '📖'
+};
+function categoryAssetUrl(path) {
+    const raw = String(path || '').trim();
+    if (!raw) return '';
+    if (/^https?:\/\//i.test(raw) || raw.startsWith('data:')) return raw;
+    const rel = raw.replace(/^\/+/, '');
+    try { return new URL(rel, typeof wmSiteRoot === 'function' ? wmSiteRoot() : '../').href; } catch (e) { return raw.startsWith('/') ? raw : '../' + rel; }
+}
+function looksLikeCategoryIconUrl(url) {
+    const u = String(url || '');
+    if (!u) return false;
+    if (/\/icons\//i.test(u) || /\/hud-icons\//i.test(u) || /\/map-icons\//i.test(u) || /\/skills\//i.test(u)) return true;
+    return /\.(png|webp|svg)(\?|$)/i.test(u) && !/\/provinces\//i.test(u) && !/\/spots\//i.test(u);
+}
+function firstGroupIconUrl(grp) {
+    const items = grp && grp.items ? (Array.isArray(grp.items) ? grp.items : Object.values(grp.items)) : [];
+    for (const it of items) {
+        if (it && looksLikeCategoryIconUrl(it.image_url)) return it.image_url;
+    }
+    return '';
+}
+function inferCategoryKey(sec) {
+    if (!sec) return '';
+    if (sec.dataset && sec.dataset.catKey) return sec.dataset.catKey;
+    if (sec.id === 'wlStoryMissions') return 'story_missions';
+    if (sec.id === 'wlGunsmithSection') return 'gunsmith';
+    if (sec.id === 'worldMapSection') return 'world_map';
+    if (sec.id === 'coordNearbySection') return 'nearby';
+    const title = String((sec.querySelector(':scope > .category-header h2') || {}).textContent || '').toLowerCase();
+    if (/troph/.test(title)) return 'trophies';
+    if (/control/.test(title)) return 'controls';
+    if (/story mission|story operation/.test(title)) return 'story_missions';
+    if (/gunsmith|my weapons/.test(title)) return 'gunsmith';
+    if (/interactive map/.test(title)) return 'world_map';
+    if (/resource/.test(title)) return 'resources';
+    if (/profile/.test(title)) return 'profile';
+    if (/unlock next|play better/.test(title)) return 'play_better';
+    if (/guide|how to get|in-game store/.test(title)) return 'guides';
+    if (/kingslayer/.test(title)) return 'kingslayer_files';
+    if (/accessor/.test(title)) return 'accessory_cases';
+    if (/bonus medal/.test(title)) return 'bonus_medal_locations';
+    if (/skill point/.test(title) && !/skill$/.test(title)) return 'skill_points';
+    if (/drone skill/.test(title)) return 'drone_skills';
+    if (/item skill/.test(title)) return 'item_skills';
+    if (/physical skill/.test(title)) return 'physical_skills';
+    if (/squad skill/.test(title)) return 'squad_skills';
+    if (/rebel support/.test(title)) return 'rebel_support_skills';
+    if (/weapon skill/.test(title)) return 'weapon_skills';
+    if (/dlc weapon/.test(title)) return 'dlc_weapons';
+    if (/weapon/.test(title) && !/skill/.test(title)) return 'weapons_by_province';
+    if (/major intel/.test(title)) return 'major_intel';
+    if (/\bintel\b/.test(title)) return 'intel';
+    if (/collectible type/.test(title)) return 'collectible_types';
+    if (/last rites/.test(title)) return 'last_rites';
+    if (/jungle moved/.test(title)) return 'the_jungle_moved';
+    return '';
+}
+function categoryIconSrc(key, data) {
+    const k = String(key || '');
+    const wildlands = typeof isWildlandsTracker === 'function' ? isWildlandsTracker() : /wildlands/i.test(String((data && data.gameId) || ''));
+    if (wildlands && WL_CATEGORY_ICONS[k]) return categoryAssetUrl(WL_CATEGORY_ICONS[k]);
+    const grp = data && data.collectibles && data.collectibles[k];
+    if (grp) {
+        if (looksLikeCategoryIconUrl(grp.icon || grp.image_url)) return categoryAssetUrl(grp.icon || grp.image_url);
+        const fromItem = firstGroupIconUrl(grp);
+        if (fromItem) return categoryAssetUrl(fromItem);
+    }
+    if (k === 'trophies') {
+        const trophies = data && data.trophies;
+        const list = Array.isArray(trophies) ? trophies : (trophies && typeof trophies === 'object' ? Object.values(trophies) : []);
+        const hit = list.find(t => t && looksLikeCategoryIconUrl(t.icon || t.iconUrl));
+        if (hit) return categoryAssetUrl(hit.icon || hit.iconUrl);
+    }
+    return '';
+}
+function categoryFallbackEmoji(key, title) {
+    if (CATEGORY_FALLBACK_EMOJI[key]) return CATEGORY_FALLBACK_EMOJI[key];
+    const t = String(title || '').toLowerCase();
+    if (/troph/.test(t)) return '🏆';
+    if (/control/.test(t)) return '🎮';
+    if (/skill/.test(t)) return '⭐';
+    if (/weapon/.test(t)) return '🔫';
+    if (/intel/.test(t)) return 'ℹ️';
+    if (/medal/.test(t)) return '🏅';
+    if (/map/.test(t)) return '🗺️';
+    return '📦';
+}
+function categoryIconMarkup(icon) {
+    if (icon && icon.src) return `<span class="cat-icon" aria-hidden="true"><img src="${escapeHtml(icon.src)}" alt=""></span>`;
+    return `<span class="cat-icon" aria-hidden="true">${escapeHtml((icon && icon.emoji) || '📦')}</span>`;
+}
+function decorateCategoryIcons(root) {
+    const scope = root || document;
+    scope.querySelectorAll('.category-section').forEach(sec => {
+        if (sec.classList.contains('wl-sm-group')) return;
+        const header = sec.querySelector(':scope > .category-header');
+        if (!header || header.querySelector(':scope > img')) return;
+        const h2 = header.querySelector('h2');
+        const rawTitle = String((h2 && (h2.innerText || h2.textContent)) || '');
+        const cleaned = typeof stripCollectibleEmoji === 'function' ? (stripCollectibleEmoji(rawTitle) || rawTitle) : rawTitle;
+        if (h2 && cleaned && cleaned !== rawTitle) h2.textContent = cleaned;
+        if (cleaned) sec.dataset.catTitle = cleaned;
+        const key = inferCategoryKey(sec);
+        if (key) sec.dataset.catKey = key;
+        if (header.querySelector(':scope > .cat-icon')) return;
+        const data = (typeof appState !== 'undefined' && appState && appState.gameData) || {};
+        const src = categoryIconSrc(key, data);
+        header.insertAdjacentHTML('afterbegin', categoryIconMarkup(src ? { src } : { emoji: categoryFallbackEmoji(key, cleaned) }));
+    });
+}
+function wrapCategoryCubeGrid(container) {
+    if (!container) return;
+    [...container.querySelectorAll(':scope > .cat-cube-grid')].forEach(grid => {
+        while (grid.firstChild) container.insertBefore(grid.firstChild, grid);
+        grid.remove();
+    });
+    const grid = document.createElement('div');
+    grid.className = 'cat-cube-grid';
+    [...container.children].forEach(ch => {
+        if (ch.classList && ch.classList.contains('uni-search-wrap')) return;
+        grid.appendChild(ch);
+    });
+    container.appendChild(grid);
+    decorateCategoryIcons(grid);
 }
 
 function gridOf(cards) {
@@ -4066,11 +4341,12 @@ function ensureNearbySection(container) {
     sec.innerHTML = `${categoryHeaderHtml('📍 Nearby · closest first')}
         <div class="section-content"><div class="trophy-grid"></div></div>`;
     const map = container.querySelector('#worldMapSection');
+    const parent = (map && map.parentElement) || container.querySelector('.cat-cube-grid') || container;
     const pad = container.querySelector('#wmScrollPad');
-    if (pad) container.insertBefore(sec, pad);
-    else if (map && map.nextSibling) container.insertBefore(sec, map.nextSibling);
-    else if (map) container.appendChild(sec);
-    else container.appendChild(sec);
+    if (pad && pad.parentElement === parent) parent.insertBefore(sec, pad);
+    else if (map && map.nextSibling) parent.insertBefore(sec, map.nextSibling);
+    else parent.appendChild(sec);
+    decorateCategoryIcons(sec);
     return sec;
 }
 function clearCoordBadges(container) {
@@ -4111,6 +4387,12 @@ function applyCoordSearch(container, cards, sections, countEl, query) {
         s.classList.toggle('search-hidden', !has);
         if (has) s.classList.remove('section-collapsed');
     });
+    const mapSec = container.querySelector('#worldMapSection');
+    if (mapSec) {
+        if (mapSec.dataset.prevCollapsed === undefined) mapSec.dataset.prevCollapsed = mapSec.classList.contains('section-collapsed') ? '1' : '0';
+        mapSec.classList.toggle('search-hidden', !scored.length);
+        if (scored.length) mapSec.classList.remove('section-collapsed');
+    }
     const closest = scored[0];
     const closestCode = closest && (closest.c.querySelector('.item-code') || {}).textContent;
     const closestDist = closest ? nearbyDistanceLabel(CS, closest.km, closest.pair, query) : '';
@@ -4139,6 +4421,7 @@ function runUniversalSearch(raw) {
     clearCoordBadges(container);
     const cards = container.querySelectorAll('.game-item-card');
     const sections = Array.from(container.querySelectorAll('.category-section')).filter(s => s.id !== 'worldMapSection');
+    const mapSec = container.querySelector('#worldMapSection');
 
     if (!q) {
         cards.forEach(c => c.classList.remove('search-hidden'));
@@ -4149,6 +4432,13 @@ function runUniversalSearch(raw) {
                 delete s.dataset.prevCollapsed;
             }
         });
+        if (mapSec) {
+            mapSec.classList.remove('search-hidden');
+            if (mapSec.dataset.prevCollapsed !== undefined) {
+                mapSec.classList.toggle('section-collapsed', mapSec.dataset.prevCollapsed === '1');
+                delete mapSec.dataset.prevCollapsed;
+            }
+        }
         if (countEl) countEl.innerText = '';
         document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = true; }); updateWorldMap();
         if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
@@ -4177,6 +4467,10 @@ function runUniversalSearch(raw) {
                 const has = !!s.querySelector('.game-item-card:not(.search-hidden)');
                 s.classList.toggle('search-hidden', !has); if (has) s.classList.remove('section-collapsed');
             });
+            if (mapSec) {
+                if (mapSec.dataset.prevCollapsed === undefined) mapSec.dataset.prevCollapsed = mapSec.classList.contains('section-collapsed') ? '1' : '0';
+                mapSec.classList.remove('search-hidden', 'section-collapsed');
+            }
             if (countEl) countEl.innerText = `${exact.length} result${exact.length === 1 ? '' : 's'}`;
             document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = false; }); updateWorldMap();
             if (window.appState && typeof appState.applyStateToUI === 'function') appState.applyStateToUI();
@@ -4219,6 +4513,13 @@ function runUniversalSearch(raw) {
         s.classList.toggle('search-hidden', !hasMatch);
         if (hasMatch) s.classList.remove('section-collapsed');
     });
+    if (mapSec) {
+        if (mapSec.dataset.prevCollapsed === undefined) {
+            mapSec.dataset.prevCollapsed = mapSec.classList.contains('section-collapsed') ? '1' : '0';
+        }
+        mapSec.classList.toggle('search-hidden', !matches);
+        if (matches) mapSec.classList.remove('section-collapsed');
+    }
 
     if (countEl) countEl.innerText = matches ? `${closest ? 'No exact match - showing any word: ' : ''}${matches} result${matches === 1 ? '' : 's'}` : 'No results';
     document.querySelectorAll('.mark-shown-bar').forEach(b => { b.hidden = !matches; }); updateWorldMap();
@@ -5017,7 +5318,7 @@ function controlsHtml(data) {
     const tabBtn = (l, i) => `<button type="button" data-ctl-tab="${i}" onclick="(function(b){var s=b.closest('section');s.querySelectorAll('[data-ctl-tab]').forEach(function(x){var on=x===b;x.style.background=on?'#2563eb':'#1e293b';x.style.color=on?'#fff':'#cbd5e1';});s.querySelectorAll('[data-ctl-pane]').forEach(function(p){p.style.display=p.getAttribute('data-ctl-pane')===b.getAttribute('data-ctl-tab')?'':'none';});})(this)" style="border:1px solid #334155;border-radius:999px;padding:4px 12px;font-size:0.85rem;cursor:pointer;background:${i ? '#1e293b' : '#2563eb'};color:${i ? '#cbd5e1' : '#fff'}">${escapeHtml(l.name || l.platform || ('Layout ' + (i + 1)))}</button>`;
     const sec = (s) => `<div style="break-inside:avoid;margin-bottom:12px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><table style="width:100%;border-collapse:collapse;font-size:0.88rem">${toArr(s.rows).map(r => `<tr style="border-top:1px solid #334155"><td style="padding:4px 8px 4px 0;color:#93c5fd;white-space:nowrap;vertical-align:top;font-weight:600">${escapeHtml(r.button || '')}</td><td style="padding:4px 0;color:#cbd5e1">${escapeHtml(r.action || '')}</td></tr>`).join('')}</table></div>`;
     return `
-    <section class="category-section section-collapsed">
+    <section class="category-section section-collapsed" data-cat-key="controls">
         ${categoryHeaderHtml(`🎮 ${escapeHtml(c.title || 'Controls')}`)}
         <div class="section-content">
             ${c.note ? `<p style="color:#94a3b8;font-size:0.82rem;margin:0 0 10px">${escapeHtml(c.note)}</p>` : ''}
@@ -5039,7 +5340,7 @@ function guidesHtml(data) {
     if (!guides.length) return '';
     const sec = (s) => { const tag = s.ordered ? 'ol' : 'ul'; return `<div style="break-inside:avoid;margin-bottom:10px"><div style="font-weight:700;color:#e2e8f0;margin-bottom:4px">${escapeHtml(s.title || '')}</div><${tag} style="margin:0;padding-left:20px;color:#cbd5e1;font-size:0.88rem;line-height:1.5">${toArr(s.points).map(p => `<li>${escapeHtml(p)}</li>`).join('')}</${tag}></div>`; };
     return guides.map(g => `
-    <section class="category-section section-collapsed" id="guide-${escapeHtml(g.id || '')}">
+    <section class="category-section section-collapsed" id="guide-${escapeHtml(g.id || '')}" data-cat-key="guides">
         ${categoryHeaderHtml(`📘 ${escapeHtml(g.title)}`)}
         <div class="section-content">
             ${g.summary ? `<p style="color:#cbd5e1;font-size:0.9rem;margin:0 0 10px">${escapeHtml(g.summary)}</p>` : ''}
@@ -5409,8 +5710,10 @@ function renderUniversalCompanion(data) {
 
     if (!isMissionSchema(data) && Array.isArray(data.species)) {
         container.innerHTML = renderHuntingSchema(data);
+        wrapCategoryCubeGrid(container);
         const wf = document.getElementById('watchForm'); if (wf) fillWatchDefaults(wf);
         renderPsnTrophyList(data);
+        decorateCategoryIcons(container);
         appState.applyStateToUI();
         setupUniversalSearch();
         return;
@@ -5418,6 +5721,7 @@ function renderUniversalCompanion(data) {
 
     if (isMissionSchema(data)) {
         container.innerHTML = renderMissionSchema(data);
+        wrapCategoryCubeGrid(container);
         appState.applyStateToUI();
         setupUniversalSearch();
         return;
@@ -5425,7 +5729,9 @@ function renderUniversalCompanion(data) {
 
     // Legacy fallback renderer
     let html = '';
-    let pinnedHtml = profilePanelHtml(appState.gameData) + ((window.WWWildlandsGunsmith && isWildlandsTracker()) ? WWWildlandsGunsmith.sectionHtml(appState) : '') + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
+    let pinnedHtml = '';
+    const openPanelsHtml = profilePanelHtml(appState.gameData) + resourcePanelHtml(appState.gameData) + (appState.gameData && appState.gameData.play_better ? playBetterHtml(appState.gameData) : '');
+    const cubeLeadHtml = ((window.WWWildlandsGunsmith && isWildlandsTracker()) ? WWWildlandsGunsmith.sectionHtml(appState) : '') + guidesHtml(appState.gameData) + controlsHtml(appState.gameData);
     // Pinned groups (e.g. tech_upgrades) render first, above missions, trophies,
     // and every other collectible category, so progress toward them — and what
     // each one costs — is always visible at the top of the page.
@@ -5467,8 +5773,8 @@ function renderUniversalCompanion(data) {
                     <ul>${grp.priority_order.map(p => `<li>${escapeHtml(p)}</li>`).join('')}</ul>
                 </div>` : '';
             pinnedHtml += `
-            <section class="category-section section-collapsed" data-pinned="true">
-                ${categoryHeaderHtml(`📌 ${escapeHtml(humanize(cKey))}`)}
+            <section class="category-section section-collapsed" data-pinned="true" data-cat-key="${escapeHtml(cKey)}">
+                ${categoryHeaderHtml(escapeHtml(collectibleGroupLabel(cKey, data)))}
                 <div class="section-content">
                     ${walletBox}${buildGuides}${priorityOrder}
                     <div class="trophy-grid">
@@ -5530,7 +5836,7 @@ function renderUniversalCompanion(data) {
     const trophyEntries = Object.entries(appState.trophies);
     if (trophyEntries.length > 0) {
         html += `
-        <section class="category-section section-collapsed">
+        <section class="category-section section-collapsed" data-cat-key="trophies">
             ${categoryHeaderHtml('🏆 Trophies & Achievements')}
             <div class="section-content">
                 <div class="trophy-grid">
@@ -5585,13 +5891,13 @@ function renderUniversalCompanion(data) {
                 inner += buildFolder(`${escapeHtml(sf)}`,
                     (credit ? `<p class="mission-region" style="margin:0 0 8px;">${escapeHtml(credit)}</p>` : '') + list.map(folderOf).join(''));
             });
-            html += buildFolder(`🗺️ ${escapeHtml(region)}`, inner);
+            html += `<section class="category-section section-collapsed" data-cat-key="region">${categoryHeaderHtml(`🗺️ ${escapeHtml(region)}`)}<div class="section-content">${inner}</div></section>`;
         });
     } else if (collectibleGroups.length > 0) {
         collectibleGroups.forEach(([cKey, grp]) => {
             html += `
-            <section class="category-section section-collapsed">
-                ${categoryHeaderHtml(`🗂️ ${escapeHtml(humanize(cKey))}`)}
+            <section class="category-section section-collapsed" data-cat-key="${escapeHtml(cKey)}">
+                ${categoryHeaderHtml(escapeHtml(collectibleGroupLabel(cKey, data)))}
                 <div class="section-content">
                     <div class="trophy-grid">
                         ${collectibleCards(cKey, grp).join('')}
@@ -5620,12 +5926,14 @@ function renderUniversalCompanion(data) {
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
     const storySection = (window.WWWildlandsStoryMissions && isWildlandsTracker()) ? WWWildlandsStoryMissions.sectionHtml(appState) : '';
-    container.innerHTML = searchBar + storySection + pinnedHtml + html + worldMapHtml(data);
+    container.innerHTML = searchBar + storySection + cubeLeadHtml + pinnedHtml + html + openPanelsHtml + worldMapHtml(data);
+    wrapCategoryCubeGrid(container);
     setupWorldMap(data);
     if (document.getElementById('wmWrap')) wmEnsureMapScrollRoom();
     appState.applyStateToUI();
     if (window.WWWildlandsGunsmith && isWildlandsTracker()) WWWildlandsGunsmith.mount(appState);
     if (window.WWWildlandsStoryMissions && isWildlandsTracker()) WWWildlandsStoryMissions.mount(appState);
+    decorateCategoryIcons(container);
     setupUniversalSearch();
 }
 

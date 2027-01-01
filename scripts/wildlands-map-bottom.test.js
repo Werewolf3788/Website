@@ -19,7 +19,7 @@ assert.ok(wild.world_map && wild.world_map.image_url, 'Wildlands still has an in
 assert.ok(uni.includes('id="worldMapSection"'), 'tracker still renders the Interactive Map section');
 assert.ok(uni.includes("categoryHeaderHtml('🗺️ Interactive Map')"), 'map section keeps the Interactive Map heading');
 
-const render = 'container.innerHTML = searchBar + storySection + pinnedHtml + html + worldMapHtml(data);';
+const render = 'container.innerHTML = searchBar + storySection + cubeLeadHtml + pinnedHtml + html + openPanelsHtml + worldMapHtml(data);';
 assert.ok(uni.includes(render), 'Wildlands tracker renders the map after Story Missions, Gunsmith, and checklist sections');
 assert.ok(!uni.includes('searchBar + storySection + worldMapHtml(data) + pinnedHtml + html'), 'map is no longer injected above the checklist');
 
@@ -43,7 +43,7 @@ assert.ok(uni.includes('📍 View on map'), 'item cards still jump to the map');
 assert.ok(uni.includes('wm-pin.unidad'), 'Unidad pins keep their purple ring');
 assert.ok(uni.includes('class="loc-photo"'), 'spot photos still render on item cards');
 assert.ok(uni.includes('setupWorldMap(data)'), 'zoom, pan, and pin clicks still bind after render');
-assert.ok(allHtml.includes('Universal.js?v=20270101i'), 'cache-bust Universal.js after moving the Wildlands map to the bottom');
+assert.ok(allHtml.includes('Universal.js?v=20270101j'), 'cache-bust Universal.js after moving the Wildlands map to the bottom');
 assert.ok(allHtml.includes('coord-search.js?v=20261227b'), 'coord search helper stays loaded');
 
 console.log('wildlands map bottom ok');
