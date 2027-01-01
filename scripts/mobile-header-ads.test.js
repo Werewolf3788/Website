@@ -21,13 +21,14 @@ assert.ok(allHtml.includes('width: calc(100% - 16px) !important'), 'mobile track
 assert.ok(allHtml.includes('@media (max-width: 640px)'), 'phone tracker layout rules exist');
 assert.ok(allHtml.includes('data-overlays="bottom"'), 'tracker keeps bottom anchor ads and leaves the sticky header clear');
 assert.ok(allHtml.includes('ww-shell.css?v=20270101a'), 'cache-bust tracker shell CSS');
-assert.ok(allHtml.includes('ww-ads.js?v=20270101a'), 'cache-bust tracker ads script');
+assert.ok(allHtml.includes('ww-ads.js?v=20270101b'), 'cache-bust tracker ads script');
 assert.ok(shellCss.includes('.site-header'), 'shared shell CSS covers tracker headers');
 assert.ok(ads.includes('gameBreak: function (name, before, after)'), 'games can still call gameBreak');
 assert.ok(!ads.includes("type: 'next'"), 'shared ads loader no longer requests interstitial breaks');
 assert.ok(!ads.includes('preloadAdBreaks'), 'shared ads loader no longer preloads interstitial breaks');
 assert.ok(ads.includes('data-ad-slot", "7536100738"') || ads.includes("data-ad-slot', '7536100738'") || ads.includes('7536100738'), 'bottom site banner slot is unchanged');
-assert.ok(ads.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), 'Auto ads script still loads for sidebar/top/bottom');
+assert.ok(ads.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js'), 'Auto ads script still loads for in-page placements');
+assert.ok(ads.includes("s.dataset.overlays = 'bottom'"), 'shared ads loader keeps overlay anchors off the sticky header');
 assert.ok(!logGame.includes("type: 'next'"), 'Log game no longer shows interstitial ads');
 assert.ok(logGame.includes("type: 'reward'"), 'Log game still offers rewarded ads');
 assert.ok(!logGame.includes('data-ad-frequency-hint'), 'Log game no longer hints interstitial frequency');

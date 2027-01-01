@@ -2840,6 +2840,7 @@ function ensureUniversalStyles() {
         .wm-legend img, .wm-chip img { width: 16px; height: 16px; display: inline-block; object-fit: contain; filter: drop-shadow(0 1px 1px rgba(0,0,0,.85)); }
         .wm-legend small { color: #94a3b8; font-weight: 700; margin-left: auto; padding-left: 8px; }
         #worldMapSection, #wmWrap { scroll-margin-top: calc(var(--ww-bar-h, 60px) + 7.5rem); scroll-margin-bottom: calc(var(--ww-bn-h, 0px) + 12px); }
+        #wmScrollPad { height: 0; pointer-events: none; }
         .wm-wrap { position: relative; isolation: isolate; margin: 4px auto 0; width: min(100%, 80vh); aspect-ratio: 1 / 1; max-height: 80vh; overflow: hidden; border-radius: 12px; background: #0b1220; touch-action: none; cursor: grab; }
         .wm-wrap.dragging { cursor: grabbing; }
         .wm-inner { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; }
@@ -3574,24 +3575,77 @@ function wmStickyClearance() {
     if (!bottom) bottom = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ww-bar-h')) || 60) + 72;
     return Math.ceil(bottom + 8);
 }
+function wmBottomClearance() {
+    let extra = 12;
+    const bn = document.getElementById('ww-bottom-nav');
+    if (bn) {
+        const cs = window.getComputedStyle(bn);
+        if (cs.display !== 'none' && cs.visibility !== 'hidden' && (cs.position === 'fixed' || cs.position === 'sticky')) {
+            extra = Math.max(extra, bn.offsetHeight + 8);
+        }
+    }
+    return extra;
+}
+// Extra room under a bottom-of-page map so it can sit fully below the sticky search bar.
+function wmEnsureMapScrollRoom() {
+    const container = document.getElementById('section-container');
+    const wrap = document.getElementById('wmWrap');
+    if (!container || !wrap) return;
+    let pad = document.getElementById('wmScrollPad');
+    if (!pad) {
+        pad = document.createElement('div');
+        pad.id = 'wmScrollPad';
+        pad.setAttribute('aria-hidden', 'true');
+    }
+    if (pad.parentNode !== container || pad !== container.lastElementChild) container.appendChild(pad);
+    const need = Math.max(0, Math.ceil(window.innerHeight - wmStickyClearance() - wrap.offsetHeight - wmBottomClearance()));
+    pad.style.height = need + 'px';
+}
+function wmWhenScrollSettled(cb) {
+    const start = window.scrollY;
+    let last = start, stable = 0, n = 0, moved = false;
+    const tick = () => {
+        n++;
+        const y = window.scrollY;
+        if (Math.abs(y - start) > 2) moved = true;
+        if (Math.abs(y - last) < 1) stable++;
+        else { stable = 0; last = y; }
+        if ((moved && stable >= 3) || (!moved && n > 12 && stable >= 3) || n > 60) cb();
+        else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
+function wmRevealFocusedPin(pin) {
+    const wrap = document.getElementById('wmWrap'); if (!wrap) return;
+    const clearance = wmStickyClearance();
+    const wr = wrap.getBoundingClientRect();
+    if (wr.top < clearance - 1) window.scrollBy(0, wr.top - clearance);
+    if (pin) wmKeepPinClear(pin);
+}
 // Keep the world map canvas on screen under the sticky search bar (not the nearby card below it).
 function wmScrollMapIntoView() {
     const sec = document.getElementById('worldMapSection'), wrap = document.getElementById('wmWrap');
     if (sec) sec.classList.remove('section-collapsed');
     const target = wrap || sec; if (!target) return;
+    wmEnsureMapScrollRoom();
     const clearance = wmStickyClearance();
     target.style.scrollMarginTop = clearance + 'px';
     if (sec) sec.style.scrollMarginTop = clearance + 'px';
     target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 window.wmScrollMapIntoView = wmScrollMapIntoView;
-// Pan so the focused pin sits in the open map area, clear of the legend and info popup.
+// Pan so the focused pin sits in the open map area, clear of the legend, info popup, and sticky search bar.
 function wmKeepPinClear(pin) {
     const wrap = document.getElementById('wmWrap'); if (!wrap || !pin) return;
     const wr = wrap.getBoundingClientRect();
     const pr = pin.getBoundingClientRect();
     if (!pr.width || !pr.height) return;
-    let topLimit = wr.top + 14, botLimit = wr.bottom - 14, leftLimit = wr.left + 14, rightLimit = wr.right - 14;
+    let topLimit = Math.max(wr.top + 14, wmStickyClearance() + 8), botLimit = wr.bottom - 14, leftLimit = wr.left + 14, rightLimit = wr.right - 14;
+    const bn = document.getElementById('ww-bottom-nav');
+    if (bn) {
+        const br = bn.getBoundingClientRect();
+        if (br.height && br.top < window.innerHeight) botLimit = Math.min(botLimit, br.top - 12);
+    }
     const legend = document.getElementById('wmLegend');
     if (legend) {
         const lr = legend.getBoundingClientRect();
@@ -3624,6 +3678,7 @@ function wmFocus(g, id) {
         wmCenterOn(pin.offsetLeft, pin.offsetTop, Math.max(wmState.s, 6));
         wmState.sel = { g, id }; wmShowPop();
         requestAnimationFrame(() => wmKeepPinClear(pin));
+        wmWhenScrollSettled(() => wmRevealFocusedPin(pin));
     });
 }
 window.wmFocus = wmFocus;
@@ -4287,7 +4342,9 @@ function ensureNearbySection(container) {
         <div class="section-content"><div class="trophy-grid"></div></div>`;
     const map = container.querySelector('#worldMapSection');
     const parent = (map && map.parentElement) || container.querySelector('.cat-cube-grid') || container;
-    if (map && map.nextSibling) parent.insertBefore(sec, map.nextSibling);
+    const pad = container.querySelector('#wmScrollPad');
+    if (pad && pad.parentElement === parent) parent.insertBefore(sec, pad);
+    else if (map && map.nextSibling) parent.insertBefore(sec, map.nextSibling);
     else parent.appendChild(sec);
     decorateCategoryIcons(sec);
     return sec;
@@ -5869,9 +5926,10 @@ function renderUniversalCompanion(data) {
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
     const storySection = (window.WWWildlandsStoryMissions && isWildlandsTracker()) ? WWWildlandsStoryMissions.sectionHtml(appState) : '';
-    container.innerHTML = searchBar + storySection + cubeLeadHtml + pinnedHtml + html + worldMapHtml(data) + openPanelsHtml;
+    container.innerHTML = searchBar + storySection + cubeLeadHtml + pinnedHtml + html + openPanelsHtml + worldMapHtml(data);
     wrapCategoryCubeGrid(container);
     setupWorldMap(data);
+    if (document.getElementById('wmWrap')) wmEnsureMapScrollRoom();
     appState.applyStateToUI();
     if (window.WWWildlandsGunsmith && isWildlandsTracker()) WWWildlandsGunsmith.mount(appState);
     if (window.WWWildlandsStoryMissions && isWildlandsTracker()) WWWildlandsStoryMissions.mount(appState);

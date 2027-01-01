@@ -34,14 +34,14 @@ assert.ok(uni.includes('skill_point.png'), 'Skill Point cubes use the skill poin
 assert.ok(uni.includes('intel_minor.png') && uni.includes('intel_major.png'), 'Intel cubes use the intel file icons');
 assert.ok(uni.includes('skill_weapon.svg') && uni.includes('skill_drone.svg') && uni.includes('skill_item.svg'), 'skill tree cubes use distinct skill icons');
 assert.ok(uni.includes('icons/trophy.svg') && uni.includes('icons/controls.svg') && uni.includes('icons/map.svg'), 'Trophies, Controls, and Map cubes use matching icons');
-assert.ok(uni.includes('storySection + cubeLeadHtml + pinnedHtml + html + worldMapHtml(data) + openPanelsHtml'), 'collapsed cube categories stay together above the open utility panels');
+assert.ok(uni.includes('storySection + cubeLeadHtml + pinnedHtml + html + openPanelsHtml + worldMapHtml(data)'), 'collapsed cube categories stay together and the map stays at the bottom');
 assert.ok(uni.includes('mapSec.classList.remove(\'section-collapsed\')'), 'search expands the Interactive Map when there are matches');
 assert.ok(uni.includes('data-cat-key="${escapeHtml(cKey)}"'), 'collectible sections remember their category key');
 assert.ok(!uni.includes('🗂️ ${escapeHtml(humanize(cKey))}'), 'collectible headers no longer use the generic folder emoji');
 assert.ok(uni.includes("querySelectorAll('.category-section').forEach(s => s.classList.remove('section-collapsed'))"), 'Expand all still opens every category');
 assert.ok(uni.includes("querySelectorAll('.category-section').forEach(s => s.classList.add('section-collapsed'))"), 'Collapse all still closes every category');
 assert.ok(uni.includes('if (hasMatch) s.classList.remove(\'section-collapsed\')'), 'search still expands matching categories');
-assert.ok(allHtml.includes('Universal.js?v=20270101i'), 'cache-bust Universal.js after the category cube grid');
+assert.ok(allHtml.includes('Universal.js?v=20270101j'), 'cache-bust Universal.js after the category cube grid');
 assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v33'"), 'service worker cache bumped after the category cube grid');
 assert.ok(fs.existsSync(path.join(root, 'Images', 'wildlands', 'icons', 'kingslayer_file.png')), 'Kingslayer Files icon asset exists');
 assert.ok(fs.existsSync(path.join(root, 'Images', 'wildlands', 'icons', 'weapon_case.png')), 'Weapons icon asset exists');
