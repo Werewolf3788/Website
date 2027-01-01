@@ -110,18 +110,28 @@ assert.ok(html.includes(SM.campaignProgress(st, cat).label));
 
 const section = SM.sectionHtml(st);
 assert.ok(section.includes('id="wlStoryMissions"'));
+assert.ok(section.includes('section-collapsed'), 'Story Missions starts closed on page load');
+assert.ok(section.includes('category-header'), 'Story Missions uses the tracker collapsible header');
+assert.ok(html.includes('wl-sm-group section-collapsed') || html.includes('section-collapsed" data-sm-group'), 'province groups start collapsed');
+assert.ok(html.includes('data-search='), 'story cards are searchable from the tracker search bar');
+SM.UI.q = 'truck depot';
+const filtered = SM.innerHtml(st, cat);
+assert.ok(!filtered.includes('data-sm-group="Koani"') || !/data-sm-group="Koani"[^>]*section-collapsed/.test(filtered), 'filters expand matching province groups');
+SM.UI.q = '';
 assert.ok(SM.jumpHtml().includes('href="#wlStoryMissions"'));
+assert.ok(typeof SM.openSection === 'function', 'Story Missions jump can expand the closed section');
+assert.ok(smJs.includes('section-collapsed > .section-content'), 'collapsed Story Missions hide their cards');
 
 assert.ok(uni.includes('WWWildlandsStoryMissions.sectionHtml'), 'tracker renders the Story Missions section');
 assert.ok(uni.includes('WWWildlandsStoryMissions.attach'), 'tracker loads the story mission catalog');
 assert.ok(uni.includes("if (!this.missions[mId]) this.missions[mId] = { completed: false };"), 'saved mission ticks restore even if the catalog hydrates late');
 assert.ok(uni.includes('WWWildlandsStoryMissions.jumpHtml'), 'tracker header can jump to Story Missions');
 assert.ok(uni.includes("metric-label\">Story Missions"), 'Wildlands HUD Missions box opens the Story Missions guide');
-assert.ok(allHtml.includes('wildlands-story-missions.js?v=20270101c'), 'cache-bust Story Missions script');
-assert.ok(allHtml.includes('Universal.js?v=20270101f'), 'cache-bust Universal.js after Story Missions');
+assert.ok(allHtml.includes('wildlands-story-missions.js?v=20270101d'), 'cache-bust Story Missions script');
+assert.ok(allHtml.includes('Universal.js?v=20270101g'), 'cache-bust Universal.js after Story Missions');
 assert.ok(allHtml.includes('wildlands-tier.js?v=20270101b'), 'Tier One helper from main stays loaded');
 assert.ok(allHtml.includes('wildlandsPlayersLink'), 'Players / Squad Loadouts link from main stays on the tracker');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v30'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v31'"), 'service worker cache bumped');
 assert.ok(smJs.includes('platform/${plat}/game/wildlands'), 'completion keys stay on the per-platform Wildlands save');
 
 console.log('wildlands story missions ok:', missions.length, 'missions,', provinceNames.length, 'provinces');

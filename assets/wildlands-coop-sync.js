@@ -1,7 +1,9 @@
 /* Wildlands Co-op Sync.
- * Squadmates on the SAME platform share newly marked intel/caches/missions.
- * Each client writes only its own per-platform save. Unchecks never propagate.
- * Rooms live in RTDB wildlands_coop/rooms/{ps|xbox|steam|pc}/{code}. */
+ * Progress lives in Firestore: user/{FRIENDCODE}/platform/{ps|xbox|steam|pc}/game/wildlands
+ * Squadmates are picked from the existing Squad / Friends list on the SAME platform.
+ * Marks are written to the friend's Firestore save when rules allow, and always queued
+ * on the marker's own Firestore coop doc so the friend's client can apply them.
+ * Unchecks stay personal. Nothing here talks to Realtime Database. */
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.WWWildlandsCoopSync = factory();
@@ -19,9 +21,9 @@
         bonus_medal_locations: 'Bonus Medal',
         kingslayer_files: 'Kingslayer File'
     };
-    const CODE_ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-    const CODE_LEN = 6;
-    const STORE_KEY = 'ww_wildlands_coop';
+    const PARTNER_STORE = 'ww_wildlands_coop_partners';
+    const COOP_DOC = 'wildlands_coop';
+    const SAVE_DOC = 'wildlands';
 
     function normalizePlatform(p) {
         const v = String(p || '').toLowerCase().trim();
@@ -32,18 +34,11 @@
     function platformLabel(p) {
         return PLATFORM_LABEL[normalizePlatform(p)] || '';
     }
-    function normalizeCode(code) {
-        return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, CODE_LEN);
+    function normalizeFriendCode(code) {
+        return String(code || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 16);
     }
-    function isValidCode(code) {
-        const c = normalizeCode(code);
-        return c.length >= 5 && c.length <= CODE_LEN && /^[A-HJ-NP-Z2-9]+$/.test(c);
-    }
-    function generateCode(rng) {
-        const rand = typeof rng === 'function' ? rng : Math.random;
-        let out = '';
-        for (let i = 0; i < CODE_LEN; i++) out += CODE_ALPHABET[Math.floor(rand() * CODE_ALPHABET.length) % CODE_ALPHABET.length];
-        return out;
+    function isFriendCode(code) {
+        return /^[A-Z0-9]{3,16}$/.test(normalizeFriendCode(code));
     }
     function isSyncGroup(group) {
         return !!SYNC_GROUPS[String(group || '')];
@@ -57,17 +52,45 @@
         if (mark.type === 'collectible') return isSyncGroup(mark.group);
         return false;
     }
-    function roomPath(platform, code) {
+    function savePath(friendCode, platform) {
+        const code = normalizeFriendCode(friendCode);
         const plat = normalizePlatform(platform);
-        const c = normalizeCode(code);
-        if (!plat || !isValidCode(c)) return '';
-        return 'wildlands_coop/rooms/' + plat + '/' + c;
+        if (!isFriendCode(code) || !plat) return '';
+        return 'user/' + code + '/platform/' + plat + '/game/' + SAVE_DOC;
     }
-    function activePath(platform, friendCode) {
+    function coopPath(friendCode, platform) {
+        const code = normalizeFriendCode(friendCode);
         const plat = normalizePlatform(platform);
-        const fc = String(friendCode || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
-        if (!plat || !fc) return '';
-        return 'wildlands_coop/active/' + plat + '/' + fc;
+        if (!isFriendCode(code) || !plat) return '';
+        return 'user/' + code + '/platform/' + plat + '/game/' + COOP_DOC;
+    }
+    function friendCodeOf(f) {
+        return normalizeFriendCode(f && (f.friend_code || f.code));
+    }
+    function friendsOnPlatform(friends, platform, selfCode) {
+        const plat = normalizePlatform(platform);
+        const self = normalizeFriendCode(selfCode);
+        return (Array.isArray(friends) ? friends : []).filter(f => {
+            const code = friendCodeOf(f);
+            if (!code || code === self) return false;
+            if (f && f.hidden) return false;
+            if (f && f.platform && plat && normalizePlatform(f.platform) && normalizePlatform(f.platform) !== plat) return false;
+            return true;
+        }).map(f => {
+            const plays = Array.isArray(f && f.nowPlays) ? f.nowPlays : [];
+            const playingNow = !!(f && f.playingWildlands) || plays.some(p => p && !p.last && /wildlands|ghost recon/i.test(String(p.title || '')));
+            return {
+                code: friendCodeOf(f),
+                name: (f && f.name) || friendCodeOf(f),
+                hasSave: !!(f && f.hasSave),
+                playingNow: playingNow,
+                platform: plat
+            };
+        }).sort((a, b) => Number(b.playingNow) - Number(a.playingNow) || String(a.name).localeCompare(String(b.name)));
+    }
+    function isKnownFriend(friends, code) {
+        const want = normalizeFriendCode(code);
+        return !!(want && friendsOnPlatform(friends, '', '').some(f => f.code === want));
     }
     function canJoinSession(opts) {
         const current = normalizePlatform(opts && opts.currentPlatform);
@@ -77,60 +100,43 @@
         if (current !== session) {
             return { ok: false, why: 'That Co-op Sync session is on ' + platformLabel(session) + '. Switch to ' + platformLabel(session) + ' to join. Marks never cross platforms.' };
         }
-        if (opts && opts.game && String(opts.game).toLowerCase() !== 'wildlands') {
-            return { ok: false, why: 'Co-op Sync is only for Ghost Recon Wildlands.' };
-        }
         return { ok: true };
     }
     function shouldPublish(opts) {
-        if (!opts || !opts.inSession || opts.paused || opts.applyingRemote) return false;
+        if (!opts || opts.paused || opts.applyingRemote) return false;
         if (!opts.marked) return false;
+        if (!opts.hasPartners && !opts.inSession) return false;
         return isSyncableMark(opts);
     }
-    function shouldApplyEvent(opts) {
+    function shouldApplyInbox(opts) {
         const ev = opts && opts.event;
-        if (!ev || !opts.inSession || opts.paused) return { ok: false, why: 'inactive' };
+        if (!ev || opts.paused) return { ok: false, why: 'inactive' };
         if (opts.selfUid && ev.uid === opts.selfUid) return { ok: false, why: 'self' };
         if (opts.seen && opts.seen.has(ev.id)) return { ok: false, why: 'seen' };
         const plat = normalizePlatform(opts.currentPlatform);
-        const sessionPlat = normalizePlatform(opts.sessionPlatform);
         const eventPlat = normalizePlatform(ev.platform);
-        if (!plat || plat !== sessionPlat || eventPlat !== plat) return { ok: false, why: 'platform' };
+        if (!plat || eventPlat !== plat) return { ok: false, why: 'platform' };
         if (ev.kind && ev.kind !== 'mark') return { ok: false, why: 'kind' };
         if (!isSyncableMark(ev)) return { ok: false, why: 'item' };
-        if (opts.joinedAt && Number(ev.at) && Number(ev.at) + 1500 < Number(opts.joinedAt)) return { ok: false, why: 'stale' };
+        if (opts.fromCode && ev.fromCode && normalizeFriendCode(ev.fromCode) !== normalizeFriendCode(opts.fromCode)) return { ok: false, why: 'from' };
+        if (!isKnownFriend(opts.friends, ev.fromCode || opts.fromCode)) return { ok: false, why: 'stranger' };
         if (opts.alreadyDone) return { ok: false, why: 'already' };
         return { ok: true };
     }
-    function itemTitle(st, mark) {
-        if (!mark) return 'item';
-        if (mark.title) return String(mark.title);
+    function markPatch(mark) {
+        if (!isSyncableMark(mark)) return null;
         if (mark.type === 'mission') {
-            const m = st && st.missions && st.missions[mark.itemId];
-            return (m && (m.mission_name || m.name)) || mark.itemId;
+            const missions = {};
+            missions[mark.itemId] = { completed: true };
+            return { missions: missions };
         }
-        const it = st && st.collectibles && st.collectibles[mark.group] && st.collectibles[mark.group].items && st.collectibles[mark.group].items[mark.itemId];
-        return (it && it.name) || mark.itemId;
-    }
-    function toastText(event) {
-        const title = (event && (event.title || event.itemId)) || 'item';
-        const who = (event && event.name) || 'squadmate';
-        return 'Co-op synced: ' + title + ' (from ' + who + ')';
-    }
-    function memberList(members) {
-        return Object.values(members || {}).filter(m => m && (m.name || m.uid)).map(m => ({
-            uid: m.uid || '',
-            name: m.name || 'Squadmate',
-            paused: !!m.paused,
-            friendCode: m.friendCode || ''
-        }));
-    }
-    function badgeText(session) {
-        if (!session || !session.code) return '';
-        const plat = platformLabel(session.platform) || 'Unknown';
-        const state = session.paused ? 'PAUSED' : 'SYNC ON';
-        const names = memberList(session.members).map(m => m.name + (m.paused ? ' (paused)' : ''));
-        return plat + ' · ' + state + (names.length ? ' · ' + names.join(', ') : '');
+        const items = {};
+        items[mark.itemId] = { collected: true };
+        const group = {};
+        group.items = items;
+        const collectibles = {};
+        collectibles[mark.group] = group;
+        return { collectibles: collectibles };
     }
     function isItemDone(st, mark) {
         if (!st || !mark) return false;
@@ -158,46 +164,56 @@
         }
         return true;
     }
-
+    function applyMarkToSave(save, mark) {
+        const next = save && typeof save === 'object' ? save : {};
+        applyMarkToState(next, mark);
+        return next;
+    }
+    function toastText(event) {
+        const title = (event && (event.title || event.itemId)) || 'item';
+        const who = (event && event.name) || 'squadmate';
+        return 'Co-op synced: ' + title + ' (from ' + who + ')';
+    }
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
     }
 
+    function pickerHtml(view) {
+        const v = view || {};
+        const plat = platformLabel(v.platform) || 'this platform';
+        const friends = friendsOnPlatform(v.friends, v.platform, v.friendCode);
+        const selected = {};
+        (Array.isArray(v.partners) ? v.partners : []).forEach(p => { selected[normalizeFriendCode(p.code || p)] = true; });
+        const incoming = Array.isArray(v.incoming) ? v.incoming : [];
+        const picks = friends.length
+            ? friends.map(f => '<button type="button" class="wl-coop-friend' + (selected[f.code] ? ' is-on' : '') + (f.playingNow ? ' is-live' : '') + '" data-coop="toggle-partner" data-code="' + esc(f.code) + '" aria-pressed="' + (selected[f.code] ? 'true' : 'false') + '">'
+                + esc(f.name) + (f.playingNow ? ' · playing now' : '') + (f.hasSave ? '' : ' · no ' + esc(plat) + ' save yet') + '</button>').join('')
+            : '<span class="wl-coop-note">Add friends on the site, then pick who you are playing with from your Squad Co-Op Ledger.</span>';
+        return '<div class="wl-coop-picker"><div class="wl-coop-label">Playing with on ' + esc(plat) + '</div>'
+            + '<p class="wl-coop-note">Pick a squadmate from your friends list, including anyone under PLAYING NOW. Newly marked Intel, caches, and Story Missions also land on their ' + esc(plat) + ' Firestore save. Unchecks stay personal. Marks never cross platforms.</p>'
+            + '<div class="wl-coop-friends">' + picks + '</div>'
+            + (incoming.length ? '<p class="wl-coop-note">Incoming co-op marks from ' + incoming.map(n => esc(n)).join(', ') + '.</p>' : '')
+            + '</div>';
+    }
     function panelHtml(view) {
         const v = view || {};
         const plat = platformLabel(v.platform) || 'this platform';
+        const collapsed = v.collapsed === true;
+        const partners = Array.isArray(v.partners) ? v.partners : [];
+        const head = '<button type="button" class="wl-coop-toggle" data-coop="toggle-panel" aria-expanded="' + (collapsed ? 'false' : 'true') + '">'
+            + '<span class="wl-coop-head"><h3>Co-op Sync</h3>'
+            + '<span class="wl-coop-badge' + (v.paused ? ' is-paused' : (partners.length ? ' is-on' : '')) + '">'
+            + esc(partners.length ? (plat + ' · SYNC ON · ' + partners.map(p => p.name || p.code).join(', ')) : plat)
+            + '</span></span><span class="wl-coop-caret">▾</span></button>';
+        if (collapsed) return head;
         if (!v.signedIn) {
-            return '<div class="wl-coop-head"><h3>Co-op Sync</h3></div>'
-                + '<p class="wl-coop-note">Sign in to start or join a Co-op Sync session. Marks stay on ' + esc(plat) + ' only.</p>';
+            return head.replace('aria-expanded="false"', 'aria-expanded="true"')
+                + '<div class="wl-coop-body"><p class="wl-coop-note">Sign in to pick a squadmate. Marks stay on ' + esc(plat) + ' only.</p></div>';
         }
-        if (v.code) {
-            const members = memberList(v.members);
-            return '<div class="wl-coop-head"><h3>Co-op Sync</h3>'
-                + '<span class="wl-coop-badge' + (v.paused ? ' is-paused' : ' is-on') + '">' + esc(badgeText(v)) + '</span></div>'
-                + '<div class="wl-coop-code-row"><span>Join code</span><strong class="wl-coop-code" id="wlCoopCode">' + esc(v.code) + '</strong>'
-                + '<button type="button" class="wl-coop-btn" data-coop="copy">Copy</button></div>'
-                + '<p class="wl-coop-note">Bound to <strong>' + esc(plat) + '</strong>. Newly marked Intel, Major Intel, Weapon Cases, Accessory Cases, Skill Points, Bonus Medals, Kingslayer Files, and Story Missions sync to everyone in this session. Unchecks stay personal.</p>'
-                + '<div class="wl-coop-members">' + (members.length ? members.map(m => '<span class="wl-coop-member' + (m.paused ? ' is-paused' : '') + '">' + esc(m.name) + (m.paused ? ' · paused' : '') + '</span>').join('') : '<span class="wl-coop-note">Waiting for squadmates…</span>') + '</div>'
-                + '<div class="wl-coop-actions">'
-                + '<button type="button" class="wl-coop-btn" data-coop="pause">' + (v.paused ? 'Resume Sync' : 'Pause Sync') + '</button>'
-                + '<button type="button" class="wl-coop-btn wl-coop-leave" data-coop="leave">Leave Session</button>'
-                + '</div>';
-        }
-        const friends = Array.isArray(v.friendSessions) ? v.friendSessions : [];
-        return '<div class="wl-coop-head"><h3>Co-op Sync</h3>'
-            + '<span class="wl-coop-badge">' + esc(plat) + '</span></div>'
-            + '<p class="wl-coop-note">Play the same area with a squadmate? Start a session or join with their code. Checkmarks sync only on ' + esc(plat) + '.</p>'
-            + '<div class="wl-coop-actions">'
-            + '<button type="button" class="wl-coop-btn wl-coop-start" data-coop="start">Start a Co-op Session</button>'
-            + '</div>'
-            + '<form class="wl-coop-join" data-coop="join-form">'
-            + '<label for="wlCoopJoinCode">Join a Co-op Session</label>'
-            + '<div class="wl-coop-join-row"><input id="wlCoopJoinCode" maxlength="8" autocomplete="off" spellcheck="false" placeholder="K7M2PQ" inputmode="text">'
-            + '<button type="submit" class="wl-coop-btn">Join</button></div></form>'
-            + (friends.length ? '<div class="wl-coop-friends"><div class="wl-coop-note">Friends in a ' + esc(plat) + ' session</div>'
-                + friends.map(f => '<button type="button" class="wl-coop-friend" data-coop="join-friend" data-code="' + esc(f.code) + '">'
-                    + esc(f.name || 'Friend') + ' · ' + esc(f.code) + (f.paused ? ' · paused' : '') + '</button>').join('')
-                + '</div>' : '');
+        return head
+            + '<div class="wl-coop-body">' + pickerHtml(v)
+            + (partners.length ? '<div class="wl-coop-actions"><button type="button" class="wl-coop-btn" data-coop="pause">' + (v.paused ? 'Resume Sync' : 'Pause Sync') + '</button></div>' : '')
+            + '</div>';
     }
 
     function ensureStyles() {
@@ -205,133 +221,121 @@
         const s = document.createElement('style');
         s.id = 'wl-coop-styles';
         s.textContent = [
-            '#wildlandsCoopSync{background:var(--bg-surface,#131d31);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:12px;padding:1.1rem 1.2rem;}',
+            '#wildlandsCoopSync{background:var(--bg-surface,#131d31);border:1px solid var(--border-subtle,rgba(255,255,255,.08));border-radius:12px;padding:0.7rem 1.2rem;}',
             '#wildlandsCoopSync[hidden]{display:none!important;}',
-            '.wl-coop-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--border-subtle,rgba(255,255,255,.08));padding-bottom:10px;margin-bottom:10px;}',
+            '.wl-coop-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;background:none;border:0;padding:6px 0;cursor:pointer;color:inherit;text-align:left;}',
+            '.wl-coop-caret{color:#94a3b8;font-size:1rem;}',
+            '.wl-coop-body{padding:4px 0 10px;}',
+            '.wl-coop-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;flex:1 1 auto;}',
             '.wl-coop-head h3{font-family:var(--font-display,sans-serif);font-size:1.1rem;color:#fff;margin:0;}',
+            '.wl-coop-label{font-size:.75rem;font-weight:800;color:#94a3b8;margin:0 0 6px;}',
+            '.wl-coop-picker{margin:0 0 12px;}',
             '.wl-coop-badge{font-size:.75rem;font-weight:800;letter-spacing:.3px;color:#cbd5e1;background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:4px 10px;}',
             '.wl-coop-badge.is-on{color:#bbf7d0;border-color:#22c55e;}',
             '.wl-coop-badge.is-paused{color:#fde68a;border-color:#f59e0b;}',
             '.wl-coop-note{font-size:.8rem;color:#94a3b8;margin:0 0 10px;line-height:1.45;}',
-            '.wl-coop-code-row,.wl-coop-join-row,.wl-coop-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}',
-            '.wl-coop-code{font-family:var(--font-display,sans-serif);font-size:1.35rem;letter-spacing:.18em;color:#fff;}',
+            '.wl-coop-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}',
             '.wl-coop-btn{min-height:40px;padding:8px 12px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#1e293b;color:#fff;font-weight:800;cursor:pointer;}',
-            '.wl-coop-start{background:#ff5500;border-color:#ff5500;}',
-            '.wl-coop-leave{border-color:#ef4444;color:#fecaca;}',
-            '.wl-coop-join{margin-top:12px;}',
-            '.wl-coop-join label{display:block;font-size:.75rem;font-weight:800;color:#94a3b8;margin-bottom:6px;}',
-            '.wl-coop-join input{flex:1 1 140px;min-height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.12);background:#0b0f19;color:#fff;padding:8px 10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}',
-            '.wl-coop-members,.wl-coop-friends{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}',
-            '.wl-coop-member,.wl-coop-friend{font-size:.78rem;font-weight:700;background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 10px;color:#e2e8f0;}',
-            '.wl-coop-member.is-paused{color:#fde68a;}',
-            '.wl-coop-friend{cursor:pointer;}',
-            '@media (max-width:768px){#wildlandsCoopSync{padding:1rem;} .wl-coop-btn,.wl-coop-join input{min-height:44px;} .wl-coop-code{font-size:1.2rem;}}'
+            '.wl-coop-friends{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;}',
+            '.wl-coop-friend{font-size:.78rem;font-weight:700;background:#1e293b;border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 10px;color:#e2e8f0;cursor:pointer;}',
+            '.wl-coop-friend.is-on{border-color:#22c55e;background:rgba(34,197,94,.18);color:#bbf7d0;}',
+            '.wl-coop-friend.is-live{border-color:#22c55e;}',
+            '@media (max-width:768px){#wildlandsCoopSync{padding:1rem;} .wl-coop-btn{min-height:44px;}}'
         ].join('');
         document.head.appendChild(s);
     }
 
-    function createMemoryDb(seed) {
-        const data = seed || {};
+    function createMemoryFs(seed) {
+        const docs = seed || {};
         const listeners = [];
-        function getAt(path) {
-            const parts = String(path || '').split('/').filter(Boolean);
-            let cur = data;
-            for (const p of parts) {
-                if (cur == null || typeof cur !== 'object') return null;
-                cur = cur[p];
-            }
-            return cur == null ? null : cur;
+        function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+        function merge(dst, src) {
+            Object.keys(src || {}).forEach(k => {
+                if (src[k] && typeof src[k] === 'object' && !Array.isArray(src[k])) {
+                    if (!dst[k] || typeof dst[k] !== 'object') dst[k] = {};
+                    merge(dst[k], src[k]);
+                } else dst[k] = src[k];
+            });
+            return dst;
         }
-        function setAt(path, value) {
-            const parts = String(path || '').split('/').filter(Boolean);
-            if (!parts.length) return;
-            let cur = data;
-            for (let i = 0; i < parts.length - 1; i++) {
-                if (!cur[parts[i]] || typeof cur[parts[i]] !== 'object') cur[parts[i]] = {};
-                cur = cur[parts[i]];
-            }
-            if (value == null) delete cur[parts[parts.length - 1]];
-            else cur[parts[parts.length - 1]] = value;
-            listeners.slice().forEach(fn => fn(path));
+        function notify(path) { listeners.slice().forEach(fn => fn(path)); }
+        function docRef(path) {
+            return {
+                path: path,
+                async get() {
+                    const data = docs[path] ? clone(docs[path]) : null;
+                    return { exists: !!data, data: () => data };
+                },
+                async set(value, opts) {
+                    if (opts && opts.merge) docs[path] = merge(docs[path] ? clone(docs[path]) : {}, clone(value) || {});
+                    else docs[path] = clone(value) || {};
+                    notify(path);
+                },
+                onSnapshot(cb) {
+                    const fire = () => {
+                        const data = docs[path] ? clone(docs[path]) : null;
+                        cb({ exists: !!data, data: () => data });
+                    };
+                    listeners.push(fire);
+                    fire();
+                    return () => {
+                        const i = listeners.indexOf(fire);
+                        if (i >= 0) listeners.splice(i, 1);
+                    };
+                }
+            };
         }
-        function notify() {}
         return {
-            _data: data,
-            get: getAt,
-            ref(path) {
-                const p = String(path || '').replace(/^\/+/, '');
+            _docs: docs,
+            get(path) { return docs[path] ? clone(docs[path]) : null; },
+            collection(name) {
                 return {
-                    path: p,
-                    async once() { return { val: () => getAt(p), exists: () => getAt(p) != null }; },
-                    async set(v) { setAt(p, v); },
-                    async update(obj) {
-                        const cur = Object.assign({}, getAt(p) || {});
-                        Object.keys(obj || {}).forEach(k => { cur[k] = obj[k]; });
-                        setAt(p, cur);
-                    },
-                    async remove() { setAt(p, null); },
-                    push() {
-                        const id = 'e' + Math.random().toString(36).slice(2, 10);
+                    doc(id) {
+                        const base = name + '/' + id;
                         return {
-                            key: id,
-                            async set(v) { setAt(p + '/' + id, Object.assign({ id: id }, v)); }
-                        };
-                    },
-                    on(evt, cb) {
-                        const fire = () => {
-                            if (evt === 'value') cb({ val: () => getAt(p), key: p.split('/').pop() });
-                            if (evt === 'child_added') {
-                                const cur = getAt(p) || {};
-                                Object.keys(cur).forEach(k => {
-                                    if (!fire._seen) fire._seen = {};
-                                    if (fire._seen[k]) return;
-                                    fire._seen[k] = true;
-                                    cb({ key: k, val: () => cur[k] });
-                                });
+                            collection(sub) {
+                                return {
+                                    doc(subId) {
+                                        const mid = base + '/' + sub + '/' + subId;
+                                        return {
+                                            collection(leaf) {
+                                                return {
+                                                    doc(leafId) { return docRef(mid + '/' + leaf + '/' + leafId); }
+                                                };
+                                            }
+                                        };
+                                    }
+                                };
                             }
                         };
-                        const wrap = () => fire();
-                        listeners.push(wrap);
-                        fire();
-                        return wrap;
-                    },
-                    off(evt, cb) {
-                        const i = listeners.indexOf(cb);
-                        if (i >= 0) listeners.splice(i, 1);
                     }
                 };
             }
         };
     }
 
-    function wrapFirebaseDb(rtdb) {
+    function wrapFirestore(fs) {
         return {
-            ref(path) {
-                const r = rtdb.ref(path);
-                return {
-                    path,
-                    once: () => r.once('value'),
-                    set: (v) => r.set(v),
-                    update: (v) => r.update(v),
-                    remove: () => r.remove(),
-                    push: () => r.push(),
-                    on: (evt, cb) => { r.on(evt, cb); return cb; },
-                    off: (evt, cb) => r.off(evt, cb)
-                };
+            doc(path) {
+                const parts = String(path || '').split('/').filter(Boolean);
+                if (parts.length !== 6) throw new Error('Bad Firestore path ' + path);
+                return fs.collection(parts[0]).doc(parts[1]).collection(parts[2]).doc(parts[3]).collection(parts[4]).doc(parts[5]);
             }
         };
     }
 
     const runtime = {
-        db: null,
+        fs: null,
         getContext: null,
         applyRemote: null,
         toast: null,
-        session: null,
         applyingRemote: false,
         seen: new Set(),
-        unsubs: [],
-        friendSessions: [],
+        partners: [],
+        incoming: [],
+        paused: false,
+        panelOpen: false,
+        inboxUnsubs: [],
         panelSig: ''
     };
 
@@ -340,14 +344,19 @@
     }
     function viewState() {
         const c = ctx();
-        const s = runtime.session;
+        const partners = (runtime.partners || []).map(code => {
+            const hit = friendsOnPlatform(c.friends, c.platform, c.friendCode).find(f => f.code === code);
+            return { code: code, name: (hit && hit.name) || code };
+        });
         return {
             signedIn: !!c.uid,
             platform: c.platform,
-            code: s && s.code,
-            paused: !!(s && s.paused),
-            members: s && s.members,
-            friendSessions: runtime.friendSessions
+            friendCode: c.friendCode,
+            friends: c.friends || [],
+            paused: !!runtime.paused,
+            partners: partners,
+            incoming: runtime.incoming,
+            collapsed: !runtime.panelOpen && !partners.length
         };
     }
     function renderPanel() {
@@ -355,228 +364,107 @@
         const host = document.getElementById('wildlandsCoopSync');
         if (!host) return;
         const c = ctx();
-        const on = !!c.wildlands;
-        host.hidden = !on;
-        if (!on) { runtime.panelSig = ''; return; }
+        host.hidden = !c.wildlands;
+        if (!c.wildlands) { runtime.panelSig = ''; return; }
         ensureStyles();
         const view = viewState();
         const sig = JSON.stringify(view);
-        const typed = (host.querySelector('#wlCoopJoinCode') || {}).value || '';
         if (sig === runtime.panelSig && host.innerHTML) return;
         runtime.panelSig = sig;
         host.innerHTML = panelHtml(view);
-        const input = host.querySelector('#wlCoopJoinCode');
-        if (input && typed) input.value = typed;
         bindPanel(host);
     }
     function bindPanel(host) {
         host.querySelectorAll('[data-coop]').forEach(el => {
             const act = el.getAttribute('data-coop');
-            if (act === 'start') el.onclick = () => startSession().catch(err => notify(err.message || String(err), true));
-            if (act === 'copy') el.onclick = () => copyCode();
-            if (act === 'pause') el.onclick = () => setPaused(!(runtime.session && runtime.session.paused)).catch(err => notify(err.message || String(err), true));
-            if (act === 'leave') el.onclick = () => leaveSession().catch(err => notify(err.message || String(err), true));
-            if (act === 'join-friend') el.onclick = () => joinSession(el.getAttribute('data-code')).catch(err => notify(err.message || String(err), true));
-            if (act === 'join-form') el.onsubmit = (e) => {
-                e.preventDefault();
-                const input = host.querySelector('#wlCoopJoinCode');
-                joinSession(input && input.value).catch(err => notify(err.message || String(err), true));
-            };
+            if (act === 'toggle-panel') el.onclick = () => { runtime.panelOpen = !runtime.panelOpen; runtime.panelSig = ''; renderPanel(); };
+            if (act === 'toggle-partner') el.onclick = () => togglePartner(el.getAttribute('data-code')).catch(err => notify(err.message || String(err), true));
+            if (act === 'pause') el.onclick = () => setPaused(!runtime.paused).catch(err => notify(err.message || String(err), true));
         });
     }
     function notify(msg, isErr) {
         if (typeof runtime.toast === 'function') runtime.toast(msg, isErr);
         else if (typeof console !== 'undefined') console.warn('[coop]', msg);
     }
-    async function copyCode() {
-        const code = runtime.session && runtime.session.code;
-        if (!code) return;
-        try {
-            if (navigator.clipboard && navigator.clipboard.writeText) await navigator.clipboard.writeText(code);
-            notify('Copied join code ' + code);
-        } catch (e) {
-            notify('Join code: ' + code);
-        }
+    function partnerStoreKey(platform) {
+        return PARTNER_STORE + '_' + (normalizePlatform(platform) || 'ps');
     }
-    function persist() {
+    function persistPartners() {
         try {
-            if (typeof sessionStorage === 'undefined') return;
-            if (!runtime.session) sessionStorage.removeItem(STORE_KEY);
-            else sessionStorage.setItem(STORE_KEY, JSON.stringify({ code: runtime.session.code, platform: runtime.session.platform }));
+            if (typeof localStorage === 'undefined') return;
+            const c = ctx();
+            const key = partnerStoreKey(c.platform);
+            if (!runtime.partners.length) localStorage.removeItem(key);
+            else localStorage.setItem(key, JSON.stringify(runtime.partners));
         } catch (e) {}
     }
-    function clearListeners() {
-        runtime.unsubs.forEach(u => { try { u(); } catch (e) {} });
-        runtime.unsubs = [];
-    }
-    function listen(path, evt, cb) {
-        const ref = runtime.db.ref(path);
-        const wrapped = ref.on(evt, cb);
-        runtime.unsubs.push(() => ref.off(evt, wrapped));
-    }
-
-    async function writeActive(session, c) {
-        if (!c.friendCode) return;
-        const path = activePath(session.platform, c.friendCode);
-        if (!path) return;
-        await runtime.db.ref(path).set({
-            uid: c.uid,
-            code: session.code,
-            name: c.name || 'Squadmate',
-            paused: !!session.paused,
-            at: Date.now()
-        });
-    }
-    async function clearActive(c, platform) {
-        if (!c.friendCode) return;
-        const path = activePath(platform || c.platform, c.friendCode);
-        if (path) await runtime.db.ref(path).remove();
-    }
-
-    async function attachSession(platform, code, created) {
+    function loadPartners() {
         const c = ctx();
-        const path = roomPath(platform, code);
-        if (!path) throw new Error('Enter a 5–6 character join code.');
-        runtime.session = {
-            code: normalizeCode(code),
-            platform: normalizePlatform(platform),
-            paused: false,
-            members: {},
-            joinedAt: Date.now(),
-            created: !!created
-        };
-        runtime.seen = new Set();
-        persist();
-        const member = {
-            uid: c.uid,
-            userKey: c.friendCode || '',
-            friendCode: c.friendCode || '',
-            name: String(c.name || 'Squadmate').slice(0, 40),
-            paused: false,
-            lastSeen: Date.now()
-        };
-        await runtime.db.ref(path + '/members/' + c.uid).set(member);
-        await writeActive(runtime.session, c);
-        listen(path + '/members', 'value', snap => {
-            if (!runtime.session) return;
-            runtime.session.members = snap.val() || {};
-            renderPanel();
-        });
-        listen(path + '/events', 'child_added', snap => {
-            handleRemoteEvent(snap.key, snap.val() || {});
-        });
+        try {
+            const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(partnerStoreKey(c.platform)) : null;
+            const list = JSON.parse(raw || '[]');
+            runtime.partners = (Array.isArray(list) ? list : []).map(normalizeFriendCode).filter(code => isFriendCode(code) && code !== normalizeFriendCode(c.friendCode));
+        } catch (e) { runtime.partners = []; }
+        return runtime.partners;
+    }
+    function coopRef(code, plat) {
+        const path = coopPath(code, plat);
+        return path && runtime.fs ? runtime.fs.doc(path) : null;
+    }
+    function saveRef(code, plat) {
+        const path = savePath(code, plat);
+        return path && runtime.fs ? runtime.fs.doc(path) : null;
+    }
+    async function writePartners() {
+        const c = ctx();
+        const ref = coopRef(c.friendCode, c.platform);
+        if (!ref || !c.uid) return;
+        const partners = {};
+        runtime.partners.forEach(code => { partners[code] = true; });
+        await ref.set({ uid: c.uid, partners: partners, platform: normalizePlatform(c.platform), at: Date.now() }, { merge: true });
+    }
+    async function togglePartner(code) {
+        const c = ctx();
+        if (!c.uid) throw new Error('Sign in to pick a squadmate.');
+        const fc = normalizeFriendCode(code);
+        if (!isKnownFriend(c.friends, fc)) throw new Error('Pick a friend from your Squad Co-Op Ledger.');
+        const i = runtime.partners.indexOf(fc);
+        if (i >= 0) runtime.partners.splice(i, 1);
+        else runtime.partners.push(fc);
+        persistPartners();
+        try { await writePartners(); } catch (e) { notify(e.message || String(e), true); }
+        runtime.panelOpen = true;
+        runtime.panelSig = '';
         renderPanel();
+        const hit = friendsOnPlatform(c.friends, c.platform, c.friendCode).find(f => f.code === fc);
+        notify(i >= 0 ? ('Stopped syncing with ' + ((hit && hit.name) || fc)) : ('Syncing marks with ' + ((hit && hit.name) || fc) + ' on ' + platformLabel(c.platform)));
+        return runtime.partners.slice();
     }
-
-    async function startSession() {
-        const c = ctx();
-        if (!c.uid) throw new Error('Sign in to start a Co-op Sync session.');
-        if (!c.wildlands) throw new Error('Co-op Sync is only for Ghost Recon Wildlands.');
-        const plat = normalizePlatform(c.platform);
-        if (!plat) throw new Error('Pick PlayStation, Xbox, Steam, or PC first.');
-        if (!runtime.db) throw new Error('Co-op Sync is offline.');
-        if (runtime.session) await leaveSession();
-        let code = '';
-        for (let i = 0; i < 8; i++) {
-            const tryCode = generateCode();
-            const path = roomPath(plat, tryCode);
-            const snap = await runtime.db.ref(path + '/meta').once();
-            if (!snap.exists()) { code = tryCode; break; }
-        }
-        if (!code) throw new Error('Could not create a join code. Try again.');
-        const path = roomPath(plat, code);
-        await runtime.db.ref(path + '/meta').set({
-            hostUid: c.uid,
-            hostKey: c.friendCode || '',
-            platform: plat,
-            game: 'wildlands',
-            createdAt: Date.now(),
-            open: true
-        });
-        await attachSession(plat, code, true);
-        notify('Co-op Sync started. Code ' + code + ' · ' + platformLabel(plat));
-        return code;
-    }
-
-    async function findSessionPlatform(code) {
-        const c = normalizeCode(code);
-        if (!isValidCode(c) || !runtime.db) return '';
-        for (const plat of PLATFORMS) {
-            const snap = await runtime.db.ref(roomPath(plat, c) + '/meta').once();
-            if (snap.exists()) return plat;
-        }
-        return '';
-    }
-
-    async function joinSession(rawCode) {
-        const c = ctx();
-        if (!c.uid) throw new Error('Sign in to join a Co-op Sync session.');
-        const code = normalizeCode(rawCode);
-        if (!isValidCode(code)) throw new Error('Enter the 5–6 character join code.');
-        if (!runtime.db) throw new Error('Co-op Sync is offline.');
-        const current = normalizePlatform(c.platform);
-        let snap = await runtime.db.ref(roomPath(current, code) + '/meta').once();
-        let meta = snap.val();
-        if (!meta) {
-            const other = await findSessionPlatform(code);
-            if (other && other !== current) {
-                const gate = canJoinSession({ currentPlatform: current, sessionPlatform: other, game: 'wildlands' });
-                throw new Error(gate.why);
-            }
-            throw new Error('No Co-op Sync session found for that code on ' + platformLabel(current) + '.');
-        }
-        const gate = canJoinSession({ currentPlatform: current, sessionPlatform: meta.platform, game: meta.game });
-        if (!gate.ok) throw new Error(gate.why);
-        if (runtime.session) await leaveSession();
-        await attachSession(current, code, false);
-        notify('Joined Co-op Sync ' + code + ' · ' + platformLabel(current));
-        return code;
-    }
-
     async function setPaused(paused) {
-        if (!runtime.session) return;
-        const c = ctx();
-        runtime.session.paused = !!paused;
-        const path = roomPath(runtime.session.platform, runtime.session.code);
-        if (path && c.uid) await runtime.db.ref(path + '/members/' + c.uid).update({ paused: !!paused, lastSeen: Date.now() });
-        await writeActive(runtime.session, c);
-        persist();
+        runtime.paused = !!paused;
         renderPanel();
         notify(paused ? 'Co-op Sync paused. Marks stay personal until you resume.' : 'Co-op Sync resumed.');
     }
-
-    async function leaveSession() {
-        const s = runtime.session;
-        const c = ctx();
-        clearListeners();
-        runtime.session = null;
-        persist();
-        if (s && runtime.db && c.uid) {
-            const path = roomPath(s.platform, s.code);
-            try { if (path) await runtime.db.ref(path + '/members/' + c.uid).remove(); } catch (e) {}
-            try { await clearActive(c, s.platform); } catch (e) {}
-        }
-        renderPanel();
-        if (s) notify('Left Co-op Sync. Marks are personal again.');
+    function clearInboxListeners() {
+        runtime.inboxUnsubs.forEach(u => { try { u(); } catch (e) {} });
+        runtime.inboxUnsubs = [];
     }
-
-    function handleRemoteEvent(id, raw) {
-        const s = runtime.session;
+    function handleInboxEvent(fromCode, id, raw) {
         const c = ctx();
-        const event = Object.assign({ id: id }, raw || {});
+        const event = Object.assign({ id: id, fromCode: fromCode }, raw || {});
         const mark = { type: event.type, group: event.group, itemId: event.itemId, title: event.title };
         const already = typeof runtime.isDone === 'function' ? runtime.isDone(mark) : false;
-        const gate = shouldApplyEvent({
-            event,
+        const gate = shouldApplyInbox({
+            event: event,
             selfUid: c.uid,
-            paused: !!(s && s.paused),
-            inSession: !!s,
+            paused: !!runtime.paused,
             currentPlatform: c.platform,
-            sessionPlatform: s && s.platform,
-            joinedAt: s && s.joinedAt,
+            fromCode: fromCode,
+            friends: c.friends || [],
             seen: runtime.seen,
             alreadyDone: already
         });
+        if (gate.why === 'stranger' && !(c.friends && c.friends.length)) return false;
         runtime.seen.add(id);
         if (!gate.ok) return false;
         runtime.applyingRemote = true;
@@ -588,108 +476,139 @@
             runtime.applyingRemote = false;
         }
     }
-
-    async function publishMark(mark) {
-        const s = runtime.session;
+    async function listenInbox() {
+        clearInboxListeners();
         const c = ctx();
+        const plat = normalizePlatform(c.platform);
+        const me = normalizeFriendCode(c.friendCode);
+        runtime.incoming = [];
+        if (!runtime.fs || !plat || !me || !c.uid || !c.wildlands) return;
+        const friends = friendsOnPlatform(c.friends, plat, me);
+        friends.forEach(f => {
+            const ref = coopRef(f.code, plat);
+            if (!ref || typeof ref.onSnapshot !== 'function') return;
+            const unsub = ref.onSnapshot(snap => {
+                const data = snap && snap.exists ? (snap.data() || {}) : {};
+                const box = data.outbox && data.outbox[me] ? data.outbox[me] : {};
+                const ids = Object.keys(box);
+                if (ids.length && runtime.incoming.indexOf(f.name) < 0) runtime.incoming.push(f.name);
+                ids.forEach(id => handleInboxEvent(f.code, id, box[id] || {}));
+                renderPanel();
+            });
+            runtime.inboxUnsubs.push(unsub);
+        });
+    }
+    async function writeFriendSave(toCode, plat, mark) {
+        const ref = saveRef(toCode, plat);
+        const patch = markPatch(mark);
+        if (!ref || !patch) return false;
+        try {
+            await ref.set(patch, { merge: true });
+            return true;
+        } catch (e) {
+            return false;
+        }
+    }
+    async function publishInbox(mark, c, plat) {
+        const from = normalizeFriendCode(c.friendCode);
+        const ref = coopRef(from, plat);
+        if (!from || !ref || !c.uid) return false;
+        const outbox = {};
+        let any = false;
+        for (const to of runtime.partners) {
+            if (!isKnownFriend(c.friends, to)) continue;
+            const id = 'm' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+            const payload = {
+                uid: c.uid,
+                name: String(c.name || 'Squadmate').slice(0, 40),
+                fromCode: from,
+                platform: plat,
+                kind: 'mark',
+                type: mark.type,
+                group: mark.group || '',
+                itemId: mark.itemId,
+                title: String(mark.title || mark.itemId).slice(0, 80),
+                at: Date.now()
+            };
+            if (!outbox[to]) outbox[to] = {};
+            outbox[to][id] = payload;
+            runtime.seen.add(id);
+            any = true;
+            await writeFriendSave(to, plat, mark);
+        }
+        if (any) await ref.set({ uid: c.uid, platform: plat, outbox: outbox, at: Date.now() }, { merge: true });
+        return any;
+    }
+    async function publishMark(mark) {
+        const c = ctx();
+        const plat = normalizePlatform(c.platform);
         if (!shouldPublish({
-            inSession: !!s,
-            paused: !!(s && s.paused),
+            hasPartners: runtime.partners.length > 0,
+            paused: !!runtime.paused,
             applyingRemote: runtime.applyingRemote,
             marked: true,
             type: mark && mark.type,
             group: mark && mark.group,
             itemId: mark && mark.itemId
         })) return false;
-        if (normalizePlatform(c.platform) !== s.platform) return false;
-        const path = roomPath(s.platform, s.code);
-        if (!path || !runtime.db || !c.uid) return false;
-        const payload = {
-            uid: c.uid,
-            name: String(c.name || 'Squadmate').slice(0, 40),
-            platform: s.platform,
-            kind: 'mark',
-            type: mark.type,
-            group: mark.group || '',
-            itemId: mark.itemId,
-            title: String(mark.title || mark.itemId).slice(0, 80),
-            at: Date.now()
-        };
-        const pushed = runtime.db.ref(path + '/events').push();
-        await pushed.set(payload);
-        if (pushed.key) runtime.seen.add(pushed.key);
-        return true;
+        if (!runtime.fs || !c.uid || !plat) return false;
+        return publishInbox(mark, c, plat);
     }
-
     async function refreshFriendSessions(friends) {
-        runtime.friendSessions = [];
-        const c = ctx();
-        const plat = normalizePlatform(c.platform);
-        if (!runtime.db || !plat || !c.uid || (runtime.session && runtime.session.code)) {
-            renderPanel();
-            return runtime.friendSessions;
-        }
-        const list = Array.isArray(friends) ? friends : [];
-        const found = [];
-        for (const f of list) {
-            const fc = String((f && (f.friend_code || f.code)) || '').toUpperCase();
-            if (!fc || fc === String(c.friendCode || '').toUpperCase()) continue;
-            try {
-                const snap = await runtime.db.ref(activePath(plat, fc)).once();
-                const row = snap.val();
-                if (row && row.code && isValidCode(row.code)) {
-                    found.push({ code: normalizeCode(row.code), name: row.name || f.name || fc, paused: !!row.paused, friendCode: fc });
-                }
-            } catch (e) {}
-        }
-        runtime.friendSessions = found;
+        await listenInbox();
         renderPanel();
-        return found;
+        return friendsOnPlatform(friends || ctx().friends, ctx().platform, ctx().friendCode);
     }
-
     async function restoreIfNeeded() {
         const c = ctx();
-        if (!c.uid || !c.wildlands || runtime.session) return;
-        let saved = null;
-        try { saved = JSON.parse((typeof sessionStorage !== 'undefined' && sessionStorage.getItem(STORE_KEY)) || 'null'); } catch (e) { saved = null; }
-        if (!saved || !saved.code) return;
-        if (normalizePlatform(saved.platform) !== normalizePlatform(c.platform)) {
-            try { sessionStorage.removeItem(STORE_KEY); } catch (e) {}
-            return;
+        if (!c.uid || !c.wildlands) return;
+        loadPartners();
+        const ref = coopRef(c.friendCode, c.platform);
+        if (ref) {
+            try {
+                const snap = await ref.get();
+                const data = snap && snap.exists ? (snap.data() || {}) : {};
+                const saved = Object.keys(data.partners || {}).map(normalizeFriendCode).filter(isFriendCode);
+                if (saved.length) runtime.partners = saved;
+            } catch (e) {}
         }
-        try { await joinSession(saved.code); } catch (e) {
-            try { sessionStorage.removeItem(STORE_KEY); } catch (err) {}
-        }
+        persistPartners();
+        await listenInbox();
+        renderPanel();
     }
-
     function bind(opts) {
-        runtime.db = opts.rtdb ? wrapFirebaseDb(opts.rtdb) : opts.db;
+        runtime.fs = opts.firestore ? wrapFirestore(opts.firestore) : (opts.fs || null);
         runtime.getContext = opts.getContext;
         runtime.applyRemote = opts.applyRemote;
         runtime.toast = opts.toast;
         runtime.isDone = opts.isDone;
+        runtime.seen = new Set();
+        loadPartners();
         renderPanel();
     }
-
     async function onPlatformOrGameChange() {
-        const c = ctx();
-        if (runtime.session && (normalizePlatform(c.platform) !== runtime.session.platform || !c.wildlands)) {
-            await leaveSession();
-        }
-        await refreshFriendSessions(c.friends || []);
+        runtime.paused = false;
+        loadPartners();
+        await listenInbox();
+        renderPanel();
+    }
+    async function leaveSession() {
+        clearInboxListeners();
+        runtime.partners = [];
+        persistPartners();
         renderPanel();
     }
 
     return {
-        PLATFORMS, SYNC_GROUPS, PLATFORM_LABEL,
-        normalizePlatform, platformLabel, normalizeCode, isValidCode, generateCode,
-        isSyncGroup, isStoryMissionId, isSyncableMark, roomPath, activePath,
-        canJoinSession, shouldPublish, shouldApplyEvent, applyMarkToState, isItemDone,
-        itemTitle, toastText, memberList, badgeText, panelHtml,
-        createMemoryDb, wrapFirebaseDb,
-        bind, renderPanel, startSession, joinSession, leaveSession, setPaused,
-        publishMark, handleRemoteEvent, refreshFriendSessions, restoreIfNeeded,
-        onPlatformOrGameChange, copyCode,
+        PLATFORMS, SYNC_GROUPS, PLATFORM_LABEL, COOP_DOC, SAVE_DOC,
+        normalizePlatform, platformLabel, normalizeFriendCode, isFriendCode,
+        isSyncGroup, isStoryMissionId, isSyncableMark, savePath, coopPath,
+        friendsOnPlatform, isKnownFriend, canJoinSession, shouldPublish, shouldApplyInbox,
+        markPatch, applyMarkToState, applyMarkToSave, isItemDone, toastText, panelHtml,
+        createMemoryFs, wrapFirestore,
+        bind, renderPanel, togglePartner, setPaused, publishMark, handleInboxEvent,
+        refreshFriendSessions, restoreIfNeeded, onPlatformOrGameChange, listenInbox,
+        loadPartners, leaveSession,
         _runtime: runtime
     };
 }));
