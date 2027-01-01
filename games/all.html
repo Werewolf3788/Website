@@ -11,7 +11,7 @@
 </script>
 <meta name="google-adsense-account" content="ca-pub-2509348249117288">
   <!-- Google AdSense -->
-  <script src="../assets/ww-ads.js?v=20261228a"></script>
+  <script src="../assets/ww-ads.js?v=20270101a" data-overlays="bottom"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title id="pageHeaderTitle">Universal Companion & Field Ledger</title>
@@ -559,8 +559,8 @@
                 padding-bottom: calc(75px + var(--safe-bottom)); 
             }
             .main-container { 
-                width: 85% !important; 
-                margin: 1rem auto !important; 
+                width: calc(100% - 16px) !important; 
+                margin: 0.7rem auto !important; 
             }
             .mobile-toggle { display: block; }
             .site-header { padding: 8px 12px; }
@@ -597,6 +597,54 @@
             }
         }
 
+        /* Phones: keep the tracker header and cards compact, with no sideways spill */
+        @media (max-width: 640px) {
+            .site-header {
+                padding: 6px 10px;
+                gap: 8px;
+                min-height: 52px;
+                flex-wrap: nowrap;
+            }
+            .header-brand { font-size: 0.92rem; gap: 8px; min-width: 0; flex: 1 1 auto; }
+            .header-brand img { width: 32px; height: 32px; }
+            #companionGameTitle {
+                white-space: nowrap;
+                overflow: hidden;
+                text-overflow: ellipsis;
+                overflow-wrap: normal;
+                word-break: normal;
+            }
+            .header-tools { gap: 6px; flex: 0 0 auto; }
+            .btn-accent { min-height: 40px; padding: 6px 10px; font-size: 0.74rem; }
+            .user-badge { min-height: 40px; padding: 3px; }
+            .hud-panel, .squad-panel { padding: 0.75rem; border-radius: 10px; }
+            .hud-header { gap: 8px; padding-bottom: 8px; margin-bottom: 8px; }
+            .hud-title { font-size: 1.05rem; }
+            .metrics-grid { gap: 8px; margin-top: 8px; }
+            .metric-card { padding: 8px 10px; }
+            .metric-value { font-size: 1.2rem; }
+            .category-section { margin-bottom: 0.75rem; border-radius: 10px; }
+            .category-header { padding: 0.7rem 0.75rem; }
+            .section-content { padding: 0.75rem; }
+            .squad-roster-grid { grid-template-columns: 1fr; gap: 8px; }
+            .squad-ledger-head {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 6px;
+            }
+            .squad-ledger-head h3 { font-size: 1rem; }
+            .game-pills-bar { max-width: 100%; }
+            .stat-console { max-width: 100%; }
+            body.ww-search-focus .site-header {
+                padding-top: 4px;
+                padding-bottom: 4px;
+                min-height: 44px;
+            }
+            body.ww-search-focus .header-brand img { width: 28px; height: 28px; }
+            body.ww-search-focus .btn-accent { min-height: 36px; }
+        }
+
         /* Phones and tablets: keep the wrapped game title inside the header */
         @media (max-width: 1100px) {
             .site-header { padding: 8px 12px; min-height: 64px; height: auto; }
@@ -606,6 +654,12 @@
             #userDisplayName { display: none; }
             .user-badge { padding: 4px; }
             .btn-accent { min-height: 44px; padding: 8px 12px; }
+        }
+
+        /* Keep phone header rules after the tablet block so they win on small screens */
+        @media (max-width: 640px) {
+            .site-header { min-height: 52px; padding: 6px 10px; }
+            body.ww-search-focus .site-header { min-height: 44px; padding-top: 4px; padding-bottom: 4px; }
         }
     
         /* Game poster wallpaper */
@@ -620,7 +674,7 @@
     <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
     <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
     <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
-    <link rel="stylesheet" href="../assets/ww-shell.css?v=20261229d">
+    <link rel="stylesheet" href="../assets/ww-shell.css?v=20270101a">
     <script src="../assets/menu-sheet.js"></script>
     <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="../assets/ww-shell.js?v=20261229e"></script>
@@ -703,7 +757,7 @@
         <section class="squad-panel" id="wildlandsCoopSync" hidden></section>
 
         <section class="squad-panel">
-            <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
+            <div class="squad-ledger-head" style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; border-bottom:1px solid var(--border-subtle); padding-bottom:10px;">
                 <h3 style="font-family:var(--font-display); font-size:1.1rem; color:#fff;">
                     <i class="fas fa-users" style="color:var(--user-theme-accent); margin-right:6px;"></i> Squad Co-Op Ledger
                 </h3>
@@ -765,11 +819,11 @@
     <!-- Direct neighbor script binding (Same /games/ directory) -->
     <script src="../assets/now-playing.js?v=20261229b"></script>
     <script src="./coord-search.js?v=20261227b"></script>
-    <script src="../assets/wildlands-gunsmith.js?v=20270101b"></script>
+    <script src="../assets/wildlands-gunsmith.js?v=20270101c"></script>
     <script src="../assets/wildlands-tier.js?v=20270101b"></script>
-    <script src="../assets/wildlands-story-missions.js?v=20270101d"></script>
-    <script src="../assets/wildlands-coop-sync.js?v=20270101b"></script>
-    <script src="./Universal.js?v=20270101g"></script>
+    <script src="../assets/wildlands-story-missions.js?v=20270101e"></script>
+    <script src="../assets/wildlands-coop-sync.js?v=20270101c"></script>
+    <script src="./Universal.js?v=20270101h"></script>
     <script src="./cotw-kills.js?v=20261227a"></script>
 </body>
 </html>

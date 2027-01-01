@@ -32,7 +32,7 @@ assert.ok(css.includes('--ww-mg-bottom'), 'game layout reserves the phone bottom
 assert.ok(css.includes('html.ww-mg-canvas'), 'fullscreen canvas games keep a play area between the bars');
 assert.ok(css.includes('html.ww-mg-fit #app'), 'column games shrink to fit under the menu');
 assert.ok(shell.includes('MOBILE_GAME'), 'shell leaves mobile-game auto-update rules alone');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v31'"), 'service worker cache version bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v32'"), 'service worker cache version bumped');
 assert.ok(sw.includes('assets/ww-shell.js?v=20261229e'), 'service worker caches the new shell script');
 
 console.log('mobile games nav ok');

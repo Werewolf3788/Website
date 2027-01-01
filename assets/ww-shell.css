@@ -47,6 +47,18 @@ html.ww-shell-on [data-ww-legacy-nav] { display: none !important; }
         word-break: break-word;
     }
 }
+@media (max-width: 640px) {
+    .site-header {
+        min-height: 52px;
+    }
+    .site-header #companionGameTitle {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+}
 #ww-topbar .ww-brand {
     display: inline-flex; align-items: center; gap: 8px; color: var(--ww-text); text-decoration: none;
     font-weight: 900; letter-spacing: -.3px; font-size: 1.05rem; white-space: nowrap; flex: 0 0 auto;

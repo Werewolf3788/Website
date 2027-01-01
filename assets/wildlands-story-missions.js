@@ -247,12 +247,22 @@
             .wl-sm-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0; flex: 1 1 100%; }
             .wl-sm-jump a { display:inline-flex; align-items:center; min-height:40px; padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:#131d31; color:#f8fafc; font-weight:800; font-size:.82rem; }
             .wl-sm-jump a:first-child { border-color:#ff5500; background:rgba(255,85,0,.16); }
-            .wl-sm-section { overflow:hidden; scroll-margin-top: calc(var(--ww-bar-h, 60px) + 128px); }
+            .wl-sm-section { overflow:hidden; scroll-margin-top: calc(var(--ww-tracker-sticky-top, var(--ww-bar-h, 60px)) + 128px); }
             .wl-sm-section.section-collapsed > .section-content,
             .wl-sm-group.section-collapsed > .section-content { display:none; }
             .uni-search-wrap:has(.wl-sm-jump) { background: #0b1220; }
             @media (max-width: 719px) {
-                .wl-sm-section { scroll-margin-top: calc(var(--ww-bar-h, 60px) + 250px); }
+                .wl-sm-section { scroll-margin-top: calc(var(--ww-tracker-sticky-top, var(--ww-bar-h, 60px)) + 250px); }
+            }
+            @media (max-width: 640px) {
+                .wl-sm-jump { flex: 0 0 auto; flex-wrap: nowrap; }
+                .wl-sm-section { scroll-margin-top: calc(var(--ww-tracker-sticky-top, 52px) + 72px); }
+                .wl-sm-head { gap: 8px; }
+                .wl-sm-head h2 { font-size: 1.12rem; }
+                .wl-sm-lead { font-size: .8rem; }
+                .wl-sm-totals div { min-width: 78px; padding: 6px 8px; }
+                .wl-sm-group > .category-header { padding: 0.65rem 0.7rem; }
+                .wl-sm-group > .category-header img { width: 44px; height: 32px; }
             }
             .wl-sm-input { flex: none; width: 100%; height: 44px; min-height: 44px; max-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 8px 12px; font-size: 0.95rem; outline: none; }
             .wl-sm-head { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
