@@ -75,13 +75,13 @@ assert.ok(uni.includes('gunsmith:'), 'tracker save payload includes gunsmith');
 assert.ok(gsJs.includes("saveProgress(['gunsmith', 'wallet'])"), 'signed-in Gunsmith writes only loadout fields');
 assert.ok(uni.includes('WWWildlandsGunsmith.sectionHtml'), 'Wildlands tracker renders the Gunsmith section');
 assert.ok(allHtml.includes('wildlands-gunsmith.js?v=20270101a'), 'cache-bust Gunsmith script');
-assert.ok(allHtml.includes('Universal.js?v=20270101c'), 'cache-bust Universal.js after Wildlands high-res map tiles');
+assert.ok(allHtml.includes('Universal.js?v=20270101d'), 'cache-bust Universal.js after Wildlands high-res map tiles');
 assert.ok(allHtml.includes('width: 85vw'), 'desktop tracker layout uses 85vw');
 assert.ok(profile.includes('wildlands-gunsmith.js?v=20270101a'), 'profile loads the Gunsmith renderer');
 assert.ok(profile.includes('wlGunsmithCard(t.gs)'), 'profile tracking rows show favorite weapons');
 assert.ok(profile.includes('gs:t.gs || null'), 'public profile copy can include favorite weapons');
 assert.ok(profile.includes('width:85vw'), 'profile desktop layout uses 85vw');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v27'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v28'"), 'service worker cache bumped');
 assert.ok(!wild.collectibles.gunsmith_scopes, 'removed Gunsmith Scopes category stays gone');
 assert.ok(wild.collectibles.accessory_cases.items.find(it => it.id === 'ac_monte_puncu_02'), 'Accessory Case ids are unchanged');
 
