@@ -447,6 +447,9 @@ window.appState = {
                 };
             }
         });
+        if (window.WWWildlandsStoryMissions && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) {
+            WWWildlandsStoryMissions.hydrate(this, WWWildlandsStoryMissions.catalogOf(data));
+        }
 
         // 3. Trophies Hydration
         if (data.trophies || data.general_trophies || isMissionSchema(data)) {
@@ -713,7 +716,8 @@ window.appState = {
 
         if (payload.missions) {
             for (const mId in payload.missions) {
-                if (this.missions[mId]) this.missions[mId].completed = !!payload.missions[mId].completed;
+                if (!this.missions[mId]) this.missions[mId] = { completed: false };
+                this.missions[mId].completed = !!payload.missions[mId].completed;
             }
         }
 
@@ -1476,6 +1480,7 @@ window.appState.applyStateToUI = function() {
     applyFriendMarks();
     updateGameMetrics();
     if (window.WWWildlandsGunsmith && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsGunsmith.refresh(this);
+    if (window.WWWildlandsStoryMissions && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsStoryMissions.paintDone(this);
 };
 
 // Game poster art as the page wallpaper (cards stay 75% opaque on top).
@@ -1538,6 +1543,7 @@ function updateGameMetrics() {
             const kills = missions.filter(c => /^kill_/.test(c.getAttribute('data-id')));
             const props = missions.filter(c => /^prop_/.test(c.getAttribute('data-id')));
             if (story.length) boxes.push(box('Missions', `${doneOf(story)}/${story.length}`, [kills.length ? `Kill challenges ${doneOf(kills)}/${kills.length}` : '', props.length ? `Propaganda ${doneOf(props)}/${props.length}` : ''].filter(Boolean).join(' · ')));
+            else if (isWildlandsTracker()) boxes.push(`<div class="metric-card" role="button" tabindex="0" style="cursor:pointer" onclick="document.getElementById('wlStoryMissions')&&document.getElementById('wlStoryMissions').scrollIntoView({behavior:'smooth',block:'start'})" title="Open Story Missions"><span class="metric-label">Story Missions</span><span class="metric-value">${doneOf(missions)}/${missions.length}</span><span class="metric-sub">Tap for approach, fail warnings, and loadouts</span></div>`);
             else boxes.push(box('Missions', `${doneOf(missions)}/${missions.length}`));
         }
         const coll = of('collectible');
@@ -5177,12 +5183,15 @@ function renderUniversalCompanion(data) {
             </span>
             <button type="button" class="uni-search-btn" id="uniExpandAll">Expand all</button>
             <button type="button" class="uni-search-btn" id="uniCollapseAll">Collapse all</button>
+            ${(window.WWWildlandsStoryMissions && isWildlandsTracker()) ? WWWildlandsStoryMissions.jumpHtml() : ''}
             <div class="uni-search-count" id="universalSearchCount"></div>
         </div>`;
-    container.innerHTML = searchBar + worldMapHtml(data) + pinnedHtml + html;
+    const storySection = (window.WWWildlandsStoryMissions && isWildlandsTracker()) ? WWWildlandsStoryMissions.sectionHtml(appState) : '';
+    container.innerHTML = searchBar + storySection + worldMapHtml(data) + pinnedHtml + html;
     setupWorldMap(data);
     appState.applyStateToUI();
     if (window.WWWildlandsGunsmith && isWildlandsTracker()) WWWildlandsGunsmith.mount(appState);
+    if (window.WWWildlandsStoryMissions && isWildlandsTracker()) WWWildlandsStoryMissions.mount(appState);
     setupUniversalSearch();
 }
 
@@ -5517,6 +5526,7 @@ function watchGameData(gameKey, loadedMeta) {
             const data = (await rtdb.ref(`/platforms/games/${gameKey}`).once('value')).val();
             if (!data) return;
             await attachPsnTrophiesIfMissing(data);
+            if (window.WWWildlandsStoryMissions && String(gameKey).toLowerCase() === 'wildlands') await WWWildlandsStoryMissions.attach(data);
             const open = new Set([...document.querySelectorAll('#section-container .category-section:not(.section-collapsed) > .category-header h2')].map(h => h.innerText));
             const y = window.scrollY;
             const q = ((document.getElementById('universalSearchInput') || {}).value || '');
@@ -5555,6 +5565,7 @@ async function loadAndHydrateGame(gameKey) {
             const data = snap.val();
             if (data) {
                 await attachPsnTrophiesIfMissing(data);
+                if (window.WWWildlandsStoryMissions && String(gameKey).toLowerCase() === 'wildlands') await WWWildlandsStoryMissions.attach(data);
                 appState.hydrateFromRawJson(data);
                 appState.updateStatus(`[Connected] Authoritative ledger active for /games/${gameKey}`);
                 renderUniversalCompanion(data);
