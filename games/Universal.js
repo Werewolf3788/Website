@@ -1294,6 +1294,7 @@ window.appState.applyStateToUI = function() {
     const lvl2 = document.getElementById('wildlandsLevelInput2'); if (lvl2 && document.activeElement !== lvl2) lvl2.value = (this.wallet && this.wallet.level) || 1;
     const lvlInput = document.getElementById('wildlandsLevelInput');
     if (lvlInput && document.activeElement !== lvlInput) lvlInput.value = (this.wallet && this.wallet.level) || 1;
+    if (typeof syncWildlandsTierUi === 'function') syncWildlandsTierUi(this.wallet);
     // Next-rank price on each skill card, coloured by what you can afford.
     document.querySelectorAll('.rank-cost[data-rc-id]').forEach(el => {
         const it = this.collectibles[el.dataset.rcGroup]?.items?.[el.dataset.rcId];
@@ -2711,6 +2712,12 @@ function ensureUniversalStyles() {
         .res-name { font-size: 0.78rem; font-weight: 700; color: #fff; }
         .res-input { width: 100%; flex: 0 0 auto; height: auto; min-height: 0; padding: 8px 10px; font-size: 1.05rem; font-weight: 700; text-align: center; }   /* flex: 0 stops the search box's 260px flex size turning into a 260px-tall box inside these columns */
         .res-hint { font-size: 0.68rem; color: #94a3b8; line-height: 1.3; }
+        .wl-tier { margin: 10px 0; padding: 10px; border-radius: 12px; border: 1px solid rgba(168,85,247,.45); background: rgba(88,28,135,.18); }
+        .wl-tier-h { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; margin-bottom: 8px; }
+        .wl-tier-h span { color: #e9d5ff; font-weight: 800; }
+        .wl-tier-btn { min-height: 44px; border: 1px solid #a855f7; background: #1e293b; color: #f5f3ff; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer; }
+        .wl-tier-btn.on { background: #6d28d9; }
+        .wl-tier-note { color: #c4b5fd; font-size: .75rem; margin: 8px 0 0; }
         .wl-hud { display: flex; flex-wrap: wrap; gap: 8px; align-items: stretch; }
         .wl-hud-item { flex: 1 1 96px; min-width: 72px; max-width: 160px; display: flex; flex-direction: column; align-items: center; gap: 4px;
             padding: 8px 6px 7px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.14); background: rgba(15,23,42,0.72); }
@@ -4502,6 +4509,9 @@ window.appState.setWallet = function(field, value) {
     else {
         const n = String(field).startsWith('res_') ? parseCompactNumber(value) : Math.max(0, Math.floor(Number(value) || 0));
         if (field === 'level') { this.wallet.level = Math.max(1, n); this.wallet.xpNext = null; }
+        else if (field === 'tier_one' || field === 'tier' || field === 'tier_points') {
+            if (window.WWWildlandsTier) WWWildlandsTier.applyWalletField(this.wallet, field, value);
+        }
         else if (field === 'xpNext') this.wallet.xpNext = n || null;
         else if (field === 'gameDay') this.wallet.gameDay = Math.max(1, n);
         else { this.wallet[field] = n; countResourcePickups(this, field); }
@@ -4695,6 +4705,45 @@ function guidesHtml(data) {
     </section>`).join('');
 }
 
+function wildlandsTierControlsHtml(wallet, idPrefix) {
+    const w = wallet || {};
+    const tierApi = window.WWWildlandsTier;
+    if (!tierApi) return '';
+    const info = tierApi.read(w);
+    if (!info.unlocked && !info.active) return '';
+    const prefix = idPrefix || 'wlTier';
+    return `<div class="wl-tier" id="${prefix}Box">
+        <div class="wl-tier-h"><b>${info.active ? 'TIER ONE MODE' : 'Tier One Mode'}</b>
+            <span>${info.active ? escapeHtml(info.label) : 'Available at level 30'}</span></div>
+        <button type="button" class="wl-tier-btn${info.active ? ' on' : ''}" id="${prefix}Toggle"
+            onclick="appState.setWallet('tier_one', ${info.active ? '0' : '1'})">${info.active ? 'Deactivate Tier One Mode' : 'Activate Tier One Mode'}</button>
+        ${info.active ? `<div class="res-grid">
+            <label class="res-box"><span class="res-name">Tier (50 → 1)</span>
+                <input class="uni-search-input res-input" id="${prefix}Level" type="number" min="1" max="50" inputmode="numeric" value="${info.tier}" onchange="appState.setWallet('tier', this.value)"></label>
+            <label class="res-box"><span class="res-name">Tier points${info.need ? ' / ' + info.need : ''}</span>
+                <input class="uni-search-input res-input" id="${prefix}Points" type="number" min="0" inputmode="numeric" value="${info.points}" onchange="appState.setWallet('tier_points', this.value)"></label>
+        </div>
+        <p class="wl-tier-note">Tier points are optional. Next tier needs ${info.need || 0}. Supplies bonus +${info.supplies}% · Tier points bonus +${info.tierPointsBonus}%.</p>` : ''}
+    </div>`;
+}
+function syncWildlandsTierUi(wallet) {
+    if (typeof document === 'undefined') return;
+    [['wildlandsLevelInput2', 'wlTierProfile'], ['wildlandsLevelInput', 'wlTierHud']].forEach(([inputId, prefix]) => {
+        const box = document.getElementById(prefix + 'Box');
+        const html = wildlandsTierControlsHtml(wallet, prefix);
+        if (box) {
+            if (!html) { box.remove(); return; }
+            const wrap = document.createElement('div');
+            wrap.innerHTML = html;
+            if (wrap.firstChild) box.replaceWith(wrap.firstChild);
+            return;
+        }
+        if (!html) return;
+        const input = document.getElementById(inputId);
+        const anchor = input && (input.closest('label') || input.parentElement);
+        if (anchor) anchor.insertAdjacentHTML('afterend', html);
+    });
+}
 function profilePanelHtml(data) {
     const pp = data && data.player_profile; if (!pp) return '';
     const w = (appState.wallet) || {};
@@ -4708,6 +4757,7 @@ function profilePanelHtml(data) {
                 <label class="res-box"><span class="res-name">🎖️ Player Level</span>
                     <input class="uni-search-input res-input" id="wildlandsLevelInput2" type="number" min="1" inputmode="numeric" value="${Number(w.level) || 1}" onchange="appState.setWallet('level', this.value)"></label>
             </div>
+            ${wildlandsTierControlsHtml(w, 'wlTierProfile')}
             ${groups.map(g => `<div style="font-weight:700;color:#e2e8f0;margin:10px 0 4px">${escapeHtml(g.name)}</div><div class="res-grid">${toArr(g.fields).filter(f => f && f.id).map(f => `
                 <label class="res-box"><span class="res-name">${escapeHtml(f.emoji || '')} ${escapeHtml(f.name)}${f.unit ? ' <span style="color:#94a3b8">(' + escapeHtml(f.unit.trim()) + ')</span>' : ''}</span>
                     <input class="uni-search-input res-input" data-pf="${escapeHtml(f.id)}" type="text" maxlength="40" placeholder="${escapeHtml(f.hint || '')}" value="${escapeHtml(w['pf_' + f.id] || '')}" oninput="appState.setWalletText('pf_${escapeHtml(f.id)}', this.value)"></label>`).join('')}</div>`).join('')}
@@ -4747,6 +4797,7 @@ function resourcePanelHtml(data) {
                 <span class="res-name">🎖️ Player Level</span>
                 <input class="uni-search-input res-input" id="wildlandsLevelInput" type="number" min="1" inputmode="numeric" value="${Number(appState.wallet && appState.wallet.level) || 1}" onchange="appState.setWallet('level', this.value)">
             </label>
+            ${wildlandsTierControlsHtml(appState.wallet, 'wlTierHud')}
             <div class="wl-hud" role="group" aria-label="Wildlands skill points and resources">
                 ${list.map(hudItem).join('')}
             </div>

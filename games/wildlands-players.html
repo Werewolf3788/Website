@@ -74,6 +74,9 @@ a { color: #fdba74; }
 .wl-pl-compare-table { overflow: auto; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; }
 .wl-pl-compare-table table { width: 100%; border-collapse: collapse; font-size: .8rem; }
 .wl-pl-compare-table th, .wl-pl-compare-table td { border-bottom: 1px solid var(--border-subtle); padding: 8px; text-align: left; white-space: nowrap; }
+.wl-pl-squad-tier { background: rgba(88,28,135,.22); border: 1px solid rgba(168,85,247,.45); border-radius: 12px; padding: 12px; }
+.wl-pl-squad-tier > div:first-child { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.wl-pl-squad-tier strong { font-size: 1.4rem; color: #e9d5ff; }
 .section-label { font-family: var(--font-display); font-size: 1rem; margin: 6px 0; }
 #statusLine { color: var(--text-muted); font-size: .82rem; }
 </style>
@@ -105,6 +108,7 @@ a { color: #fdba74; }
         <div id="statusLine">Loading…</div>
     </section>
     <div id="compareHost"></div>
+    <div id="squadTierHost"></div>
     <div id="youHost"></div>
     <div id="friendsHost"></div>
     <div id="othersHost"></div>
@@ -114,8 +118,9 @@ a { color: #fdba74; }
 <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
 <script src="//www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
 <script src="../assets/track-score.js?v=20261227b"></script>
+<script src="../assets/wildlands-tier.js?v=20270101b"></script>
 <script src="../assets/wildlands-gunsmith.js?v=20270101a"></script>
-<script src="../assets/wildlands-players.js?v=20270101a"></script>
-<script src="../assets/wildlands-players-page.js?v=20270101a"></script>
+<script src="../assets/wildlands-players.js?v=20270101b"></script>
+<script src="../assets/wildlands-players-page.js?v=20270101b"></script>
 </body>
 </html>

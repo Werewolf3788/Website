@@ -105,6 +105,8 @@
         const others = list.filter(p => !p.isSelf && !p.isFriend);
         const compare = list.filter(p => state.compareIds.indexOf(p.code) >= 0);
         $('compareHost').innerHTML = P.compareHtml(compare.length >= 2 ? compare : list.filter(p => p.save && !p.hidden).slice(0, 4), state.catalog, GS);
+        const squadForTier = list.filter(p => p.save && !p.hidden && (p.isSelf || p.isFriend || state.filter === 'all'));
+        $('squadTierHost').innerHTML = P.squadTierHtml(squadForTier, window.WWWildlandsTier);
         const squad = you.concat(friends);
         $('youHost').innerHTML = `<div class="section-label">You and friends on ${P.platformLabel(state.platform)}</div>` +
             (squad.length
@@ -210,7 +212,7 @@
         const plat = P.normalizePlatformKey(platform) || 'ps';
         const mk = (name, code, self, favs, loadout, ticks) => {
             const save = {
-                wallet: { level: self ? 28 : 19, res_skill_points: self ? 40 : 12, res_gasoline: 800, res_medication: 200, res_comms: 150, res_food: 90, pf_role: self ? 'Overwatch' : 'Assault', pf_longshot: self ? '307' : '180', pf_favweapon: favs[0] },
+                wallet: { level: 30, tier_one: true, tier: self ? 49 : 49, tier_points: self ? 31 : 200, res_skill_points: self ? 40 : 12, res_gasoline: 800, res_medication: 200, res_comms: 150, res_food: 90, pf_role: self ? 'Overwatch' : 'Assault', pf_longshot: self ? '307' : '180', pf_favweapon: favs[0] },
                 gunsmith: { favorites: favs, equipped: { [favs[0]]: { scope: 'ac_monte_puncu_02' } }, loadout },
                 collectibles: {
                     weapons_by_province: { items: { wc_flor_de_oro_01: { collected: !!ticks } } },

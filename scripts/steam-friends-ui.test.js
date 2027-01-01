@@ -24,5 +24,5 @@ assert.ok(sync.includes("GetRecentlyPlayedGames"), "sync fetches friends' recent
 assert.ok(sync.includes("GetPlayerSummaries"), "sync batch-fetches friend summaries");
 assert.ok(sync.includes("FRIEND_RECENT_REUSE_MS"), "recently played lookups are cached");
 assert.ok(sync.includes("friends"), "sync still writes the friends list");
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v25'"), "service worker cache bumped");
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v26'"), "service worker cache bumped");
 console.log("steam friends ui ok");

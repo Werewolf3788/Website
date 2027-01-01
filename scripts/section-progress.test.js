@@ -23,8 +23,8 @@ assert.ok(!uni.includes('${escapeHtml(label)} (${Object.keys(grp.items).length})
 assert.ok(!uni.includes('${escapeHtml(sf)} (${total})'), 'nested subfolders no longer duplicate the total');
 assert.ok(uni.includes('.sec-progress.is-complete'), 'complete progress badge has a high-contrast style');
 assert.ok(allHtml.includes('.sec-progress.is-complete'), 'all.html styles the complete progress badge');
-assert.ok(allHtml.includes('Universal.js?v=20270101a'), 'cache-bust Universal.js after mixed-save cleanup');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v25'"), 'bump service worker cache after profile overhaul rebase');
+assert.ok(allHtml.includes('Universal.js?v=20270101b'), 'cache-bust Universal.js after mixed-save cleanup');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v26'"), 'bump service worker cache after profile overhaul rebase');
 assert.ok(uni.includes('.wm-count { margin-left: auto; flex: 0 0 auto;'), 'map counter contrast fix from main is preserved');
 assert.ok(uni.includes('.wm-meter { flex: 1 1 120px;'), 'wallet meters keep the renamed progress class');
 

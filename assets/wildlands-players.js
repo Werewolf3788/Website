@@ -212,13 +212,23 @@
         const progress = total ? Math.round(done / total * 100) : null;
         return { done, total, progress, note: total ? (done + '/' + total + ' tracked') : '' };
     }
+    function tierApi() {
+        if (typeof WWWildlandsTier !== 'undefined') return WWWildlandsTier;
+        if (typeof window !== 'undefined' && window.WWWildlandsTier) return window.WWWildlandsTier;
+        if (typeof require === 'function') {
+            try { return require('./wildlands-tier.js'); } catch (e) { return null; }
+        }
+        return null;
+    }
     function walletStats(save) {
         const w = (save && save.wallet) || {};
         const extra = [];
         if (w.credits != null && w.credits !== '') extra.push({ id: 'credits', label: 'Credits', value: w.credits });
         if (w.xp != null && w.xp !== '') extra.push({ id: 'xp', label: 'XP', value: w.xp });
+        const api = tierApi();
         return {
             level: Number(w.level) || 1,
+            tier: api ? api.read(w) : null,
             resources: WALLET_RES.map(([id, label]) => ({ id, label, value: w[id] == null || w[id] === '' ? 0 : w[id] })),
             extra,
             profile: PROFILE_FIELDS.map(([id, label]) => ({ id, label, value: w[id] == null || w[id] === '' ? '' : String(w[id]) }))
@@ -370,6 +380,8 @@
             <div class="wl-pl-overall"><div><span>Overall progress</span><b>${ov.progress == null ? '—' : ov.progress + '%'}</b></div>${pctBar(ov.progress)}<small>${esc(ov.note || '')}</small></div>
             <div class="wl-pl-chips">
                 ${statChip('Level', wallet.level || 1, 0)}
+                ${wallet.tier && wallet.tier.active ? statChip('Tier One', 'TIER ' + wallet.tier.tier, 0) : ''}
+                ${wallet.tier && wallet.tier.active ? statChip('Tier points', wallet.tier.points, wallet.tier.need || 0) : ''}
                 ${summary.campaignRank != null ? statChip('Campaign rank', summary.campaignRank, 0) : ''}
                 ${statChip('Owned weapons', weapons.done, weapons.total)}
                 ${statChip('Weapon cases', (counts.weapons_by_province || {}).done || 0, (counts.weapons_by_province || {}).total || 0)}
@@ -416,6 +428,7 @@
         const rows = [
             ['Overall', p => ((p.summary && p.summary.overall && p.summary.overall.progress) != null ? p.summary.overall.progress + '%' : '—')],
             ['Level', p => String((p.summary && p.summary.wallet && p.summary.wallet.level) || 1)],
+            ['Tier One', p => { const t = p.summary && p.summary.wallet && p.summary.wallet.tier; return t && t.active ? ('TIER ' + t.tier) : 'Off'; }],
             ['Owned weapons', p => { const w = p.summary.weapons || {}; return (w.done || 0) + '/' + (w.total || 0); }],
             ['Weapon cases', p => { const c = p.summary.counts.weapons_by_province || {}; return (c.done || 0) + '/' + (c.total || 0); }],
             ['Accessories', p => { const c = p.summary.counts.accessory_cases || {}; return (c.done || 0) + '/' + (c.total || 0); }],
@@ -447,11 +460,24 @@
         return '';
     }
 
+    function squadTierHtml(players, tierApi) {
+        const api = tierApi || (typeof WWWildlandsTier !== 'undefined' ? WWWildlandsTier : null);
+        if (!api) return '';
+        const sum = api.squadSummary(players);
+        if (!sum.count) return `<div class="wl-pl-squad-tier"><b>Current Squad Tier</b><p class="wl-pl-mute">No squad members on this platform have Tier One Mode active.</p></div>`;
+        return `<div class="wl-pl-squad-tier">
+            <div><b>Current Squad Tier</b><strong>TIER ${esc(sum.displayTier)}</strong></div>
+            <p class="wl-pl-mute">Average Tier of the players on this platform who have Tier One Mode activated: ${esc(sum.average)} across ${sum.count} player${sum.count === 1 ? '' : 's'}.</p>
+            <div class="wl-pl-chips">${statChip('Supplies bonus', '+' + sum.supplies + '%', 0)}${statChip('Tier points bonus', '+' + sum.tierPoints + '%', 0)}</div>
+            <div class="wl-pl-names"><b>Squad members</b><div>${sum.members.map(m => `<span>${esc(m.name)} · TIER ${m.tier}</span>`).join('')}</div></div>
+        </div>`;
+    }
+
     return {
         PLATFORMS, PLATFORM_IDS, SKILL_GROUPS,
         normalizePlatformKey, platformLabel, canSeeTracking, saveForPlatform, playersOnPlatform,
         defaultPlatform, matchesQuery, summarizeSave, groupCount, skillProgress, provinceBreakdown,
-        catalogGroups, ownedWeapons, sortSquad, gamertagFor,
+        catalogGroups, ownedWeapons, sortSquad, gamertagFor, squadTierHtml,
         playerCardHtml, compareHtml, loadoutHtml, esc
     };
 }));
