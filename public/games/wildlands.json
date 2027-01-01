@@ -4665,18 +4665,21 @@
         },
         {
           "region": "Caimanes",
-          "lat": -16.5267,
-          "long": -59.7061,
+          "lat": -17.0648,
+          "long": -59.5187,
           "id": "ksf_caimanes_06",
           "name": "Red October",
-          "location": "Picture Evidence #6 of 11 · At Outpost · 📍 -16.5267, -59.7061",
+          "location": "Picture Evidence #6 of 11 · At The Prototype warehouse · 📍 -17.0648, -59.5187",
           "category": "Document",
-          "guide": "The blueprint of a submarine, likely annotated by Santa Blanca engineers. The cartel has been known to use modified versions of Russian submarines to smuggle cocaine to Florida through the tributaries of the Amazon and the Orinoco, and then through the Atlantic ocean. At Outpost (A logistics platform for the narco-submarine base). 📍 Lat -16.5267, Long -59.7061.",
+          "guide": "The blueprint of a submarine, likely annotated by Santa Blanca engineers. The cartel has been known to use modified versions of Russian submarines to smuggle cocaine to Florida through the tributaries of the Amazon and the Orinoco, and then through the Atlantic ocean. At The Prototype warehouse in Caimanes where El Cerebro conducts his most advanced design work. 📍 Lat -17.0648, Long -59.5187.",
           "image_url": "/Images/wildlands/icons/kingslayer_file.png",
           "location_image_url": "/Images/wildlands/provinces/caimanes.jpg",
+          "location_images": [
+            "/Images/wildlands/spots/ksf_caimanes_06_map.jpg"
+          ],
           "tags": "kingslayer file document",
-          "map_x": 0.89539,
-          "map_y": 0.42879,
+          "map_x": 0.9171,
+          "map_y": 0.49117,
           "code": "KF-CAI-06"
         },
         {
