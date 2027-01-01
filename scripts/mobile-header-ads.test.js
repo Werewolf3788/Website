@@ -26,7 +26,7 @@ assert.ok(css.includes('html.ww-shell-on .site-header'), 'shared shell lets the 
 assert.ok(shell.includes('syncBarHeight'), 'sticky offsets follow the real header height');
 assert.ok(shell.includes('--ww-bar-h'), 'header height is published as --ww-bar-h');
 assert.ok(all.includes('ww-shell.js?v=20261229d'), 'tracker cache-busts the shell script');
-assert.ok(all.includes('ww-shell.css?v=20261229c'), 'tracker cache-busts the shell stylesheet');
+assert.ok(all.includes('ww-shell.css?v=20261229d'), 'tracker cache-busts the shell stylesheet');
 assert.ok(sw.includes("ww-shell-v24"), 'service worker cache version bumped');
 assert.ok(sw.includes('assets/ads-no-vignette.js'), 'service worker caches the vignette helper');
 

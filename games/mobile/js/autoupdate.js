@@ -52,7 +52,8 @@
     bar = document.createElement('button');
     bar.type = 'button';
     bar.textContent = '🔄 Update ready · tap to load it';
-    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:99999;border:0;border-radius:999px;padding:10px 16px;font:700 14px system-ui,sans-serif;background:#22c55e;color:#04210f;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer';
+    bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom) + var(--ww-play-bottom, 0px));z-index:99999;border:0;border-radius:999px;padding:10px 16px;font:700 14px system-ui,sans-serif;background:#22c55e;color:#04210f;box-shadow:0 6px 20px rgba(0,0,0,.45);cursor:pointer';
+    if (document.documentElement.classList.contains('ww-bn-mode') && !document.documentElement.classList.contains('ww-mobile-page')) bar.style.bottom = 'calc(14px + env(safe-area-inset-bottom) + var(--ww-bn-h, 66px))';
     bar.onclick = reload;
     document.body.appendChild(bar);
   }

@@ -48,6 +48,55 @@
 
     root.classList.add('ww-shell-on');
 
+    // Mobile games live under games/mobile/. The hub and scrolling games keep a
+    // normal page layout; fullscreen games sit between the site bars so the
+    // canvas, HUD and touch controls stay usable.
+    const isMobileGamesPath = () => /\/games\/mobile(\/|$)/i.test(location.pathname);
+    const isMobileGamesHub = () => /\/games\/mobile\/?(index\.html)?$/i.test(location.pathname.replace(/\/index\.html$/i, '/'));
+    function markMobileGamesPage() {
+        if (!isMobileGamesPath() || !document.body) return;
+        root.classList.add('ww-mobile-page');
+        if (isMobileGamesHub()) {
+            root.classList.add('ww-mobile-hub');
+            root.classList.remove('ww-mobile-play', 'ww-mobile-scroll');
+            return;
+        }
+        const overflowHidden = [document.documentElement, document.body].some((el) => {
+            const o = getComputedStyle(el).overflow + getComputedStyle(el).overflowY;
+            return /hidden|clip/.test(o);
+        });
+        const fullscreen = overflowHidden || !!document.querySelector('canvas#gl, canvas#c, #view, body > canvas');
+        root.classList.toggle('ww-mobile-play', fullscreen);
+        root.classList.toggle('ww-mobile-scroll', !fullscreen);
+        root.classList.remove('ww-mobile-hub');
+    }
+    function syncPlayfield() {
+        if (!root.classList.contains('ww-mobile-page')) return;
+        const bar = document.getElementById('ww-topbar');
+        // Use the bar's own height, not a moving bottom edge, so a layout shift
+        // cannot push the menu down the page.
+        const top = bar ? Math.max(0, Math.ceil(bar.getBoundingClientRect().height + Math.max(0, bar.getBoundingClientRect().top))) : 0;
+        let bottom = 0;
+        if (root.classList.contains('ww-bn-mode')) {
+            const nav = document.getElementById('ww-bottom-nav');
+            if (nav && getComputedStyle(nav).display !== 'none') {
+                bottom = Math.max(0, Math.ceil(window.innerHeight - nav.getBoundingClientRect().top));
+            }
+        }
+        root.style.setProperty('--ww-play-top', top + 'px');
+        root.style.setProperty('--ww-play-bottom', bottom + 'px');
+    }
+    window.wwViewSize = function (el) {
+        const node = el || document.querySelector('canvas#gl, body > canvas#c, #view canvas');
+        if (node && node.clientWidth > 0 && node.clientHeight > 0) {
+            const r = node.getBoundingClientRect();
+            return { w: node.clientWidth, h: node.clientHeight, left: r.left, top: r.top };
+        }
+        return { w: window.innerWidth, h: window.innerHeight, left: 0, top: 0 };
+    };
+    if (document.body) markMobileGamesPage();
+    else document.addEventListener('DOMContentLoaded', markMobileGamesPage);
+
     // ------------------------------------------------------------- helpers
     const esc = (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const secure = (u) => (typeof u === 'string' && u.startsWith('http://')) ? 'https://' + u.slice(7) : u;
@@ -109,7 +158,7 @@
         if (!head.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
-        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css') + '?v=20261229c' });
+        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css') + '?v=20261229d' });
         if (!window.__wwNoVignette && document.querySelector('script[src*="adsbygoogle.js"], meta[name="google-adsense-account"]')) {
             add('script', { src: rootUrl('assets/ads-no-vignette.js') + '?v=20261229c', defer: 'defer' });
         }
@@ -120,6 +169,7 @@
         if (!bar) return;
         const h = Math.ceil(bar.getBoundingClientRect().height);
         if (h > 0) document.documentElement.style.setProperty('--ww-bar-h', h + 'px');
+        syncPlayfield();
     }
 
     function watchBarHeight() {
@@ -380,6 +430,11 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         refreshPushState();
         loadAuth();
         window.dispatchEvent(new Event('ww-shell-rendered'));
+        markMobileGamesPage();
+        syncPlayfield();
+        if (root.classList.contains('ww-mobile-play')) {
+            requestAnimationFrame(() => window.dispatchEvent(new Event('resize')));
+        }
     }
 
     // Shared sign-in (Sign in button + saved session). Loaded once, after the first render.
@@ -498,6 +553,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         root.classList.toggle('ww-burger-mode', burger);
         if (bn) closeDrawer(); else closeSheets();
         if (!burger) closeDrawer();
+        syncPlayfield();
     }
     let resizeTimer = null;
     window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(applyMode, 120); });
@@ -561,11 +617,13 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     // New deploys reach installed-app users too (no refresh button there): watch version.json
     // with the same script the mobile games use. Site pages only show a tap-to-update bar;
     // they never reload out from under the page you are using. See games/mobile/js/autoupdate.js.
-    window.WW_SITE_PAGE = true;
+    // Mobile games keep their own idle auto-reload rules (WW_BUSY). Site pages
+    // never reload out from under the reader.
+    if (!isMobileGamesPath()) window.WW_SITE_PAGE = true;
     window.WW_SITE_ROOT = new URL(SITE_ROOT).pathname;
     if (!window.__wwAutoUpdate && location.protocol !== 'file:') {
         const au = document.createElement('script');
-        au.src = rootUrl('games/mobile/js/autoupdate.js');
+        au.src = rootUrl('games/mobile/js/autoupdate.js') + '?v=20261229d';
         au.defer = true;
         document.head.appendChild(au);
     }
@@ -770,6 +828,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
 
     // ---------------------------------------------------------------- boot
     async function boot() {
+        markMobileGamesPage();
         ensureHead();
         personalizeApp();
         const cached = readCache();
@@ -786,6 +845,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         // give Chrome a moment to offer its one-tap install prompt, then show the banner
         setTimeout(refreshInstallButtons, 2500);
         maybeShowAlbumAd();
+        syncPlayfield();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
     else boot();

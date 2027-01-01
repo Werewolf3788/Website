@@ -464,7 +464,7 @@ function onState(s) {
 
 // ------------------------------------------------------------------ main loop
 let lastT = performance.now(), camPos = new THREE.Vector3(0, 20, -30), camLook = new THREE.Vector3();
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 78 : 62; camera.updateProjectionMatrix(); }
+function resize() { const vs = window.wwViewSize ? wwViewSize(renderer.domElement) : { w: innerWidth, h: innerHeight }; const w = vs.w, h = vs.h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w < h ? 78 : 62; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 function frame() {
   requestAnimationFrame(frame);

@@ -116,7 +116,7 @@ const camera = new THREE.PerspectiveCamera(70, 1, .1, 900);
 const hemi = new THREE.HemisphereLight(0xdbeafe, 0x3f3a2a, .8); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff4d6, 1.1); sun.position.set(80, 140, 40); scene.add(sun);
 scene.fog = new THREE.Fog(0x9cc7e6, 90, 380);
-function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+function resize() { const vs = window.wwViewSize ? wwViewSize(renderer.domElement) : { w: innerWidth, h: innerHeight }; const w = vs.w, h = vs.h; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 let dayK = 1;
 function applyTime() {     // the sky follows this device's real clock, so night missions are dark (use night vision)
