@@ -15,7 +15,7 @@ assert.ok(pages.length >= 20, 'found the mobile game pages');
 for (const name of pages) {
     const html = read('games/mobile/' + name);
     assert.ok(html.includes('assets/ww-shell.css?v=20261229d'), name + ' loads the site menu stylesheet');
-    assert.ok(html.includes('assets/ww-shell.js?v=20261229d'), name + ' loads the site menu script');
+    assert.ok(html.includes('assets/ww-shell.js?v=20270101a'), name + ' loads the site menu script');
     assert.ok(!html.includes('data-ww-no-shell'), name + ' does not skip the site shell');
 }
 
@@ -42,7 +42,7 @@ assert.ok(read('games/mobile/js/race3d.js').includes('wwViewSize'), 'racing canv
 assert.ok(read('games/mobile/bastion.html').includes('data-ww-own-pwa'), 'Bastion keeps its own app manifest');
 assert.ok(read('games/mobile/ironhold.html').includes('data-ww-own-pwa'), 'Ironhold keeps its own app manifest');
 
-assert.ok(read('sw.js').includes("ww-shell-v24"), 'service worker cache version bumped');
-assert.ok(read('index.html').includes('ww-shell.js?v=20261229d'), 'home page cache-busts the updated shell');
+assert.ok(read('sw.js').includes("ww-shell-v25"), 'service worker cache version bumped');
+assert.ok(read('index.html').includes('ww-shell.js?v=20270101a'), 'home page cache-busts the updated shell');
 
 console.log('mobile-games-nav.test.js ok:', pages.length, 'mobile game pages');

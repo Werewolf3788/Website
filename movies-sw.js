@@ -1,11 +1,11 @@
 /* ==========================================================================
    FILE: movies-sw.js  (Werewolf Cinema service worker)
-   VERSION: 5.0.0  ·  2026-10-31 20:30 EDT
+   VERSION: 5.0.1  ·  2027-01-01 18:30 UTC
    - Registered by Movies.html with scope "./Movies" (doesn't touch other pages)
    - Offline: keeps the Movies page and posters on the device
    - Push: shows Firebase Cloud Messaging alerts sent by the Apps Script
    ========================================================================== */
-const VERSION = 'ww-cinema-v5.0.0';
+const VERSION = 'ww-cinema-v5.0.1';
 const SHELL = 'ww-shell-' + VERSION;
 const POSTERS = 'ww-posters-v1';
 const POSTER_LIMIT = 400;

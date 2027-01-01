@@ -439,7 +439,16 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
 
     // Shared sign-in (Sign in button + saved session). Loaded once, after the first render.
     let authLoaded = false;
+    function loadGaUserId() {
+        if (window.WWGaUserId) return;
+        if (document.querySelector('script[src*="ww-ga-userid.js"]')) return;
+        const g = document.createElement('script');
+        g.src = rootUrl('assets/ww-ga-userid.js') + '?v=20270101a';
+        g.defer = true;
+        document.head.appendChild(g);
+    }
     function loadAuth() {
+        loadGaUserId();
         if (authLoaded || window.WWAuth) return;
         authLoaded = true;
         const s = document.createElement('script');
