@@ -32,6 +32,6 @@ assert.ok(ads.includes("s.dataset.overlays = 'bottom'"), 'shared ads loader keep
 assert.ok(!logGame.includes("type: 'next'"), 'Log game no longer shows interstitial ads');
 assert.ok(logGame.includes("type: 'reward'"), 'Log game still offers rewarded ads');
 assert.ok(!logGame.includes('data-ad-frequency-hint'), 'Log game no longer hints interstitial frequency');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v32'"), 'service worker cache version bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v33'"), 'service worker cache version bumped');
 
 console.log('mobile header and ads ok');

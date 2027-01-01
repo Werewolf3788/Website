@@ -129,7 +129,7 @@ function makeClient(fs, who, state) {
     assert.ok(allHtml.includes('id="wildlandsCoopSync"'), 'tracker page has the Co-op Sync panel');
     assert.ok(allHtml.includes('wildlands-coop-sync.js?v=20270101c'), 'cache-bust Co-op Sync script');
     assert.ok(allHtml.includes('Universal.js?v=20270101i'), 'cache-bust Universal.js after Co-op Sync');
-    assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v32'"), 'service worker cache bumped');
+    assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v33'"), 'service worker cache bumped');
     assert.ok(coopJs.includes('never cross platforms') || coopJs.includes('Marks never cross platforms'), 'copy explains platform isolation');
 
     console.log('wildlands co-op sync ok');

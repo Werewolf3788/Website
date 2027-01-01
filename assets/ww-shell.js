@@ -22,7 +22,6 @@
     if (window.__wwShell) return;
     window.__wwShell = true;
     const root = document.documentElement;
-    if (root.hasAttribute('data-ww-no-shell')) return;
 
     // ---------------------------------------------------------------- config
     const RTDB = 'https://entertainment-71888-default-rtdb.firebaseio.com';
@@ -45,6 +44,16 @@
     const SCRIPT_SRC = (document.currentScript && document.currentScript.src) || '';
     const SITE_ROOT = SCRIPT_SRC ? new URL('../', SCRIPT_SRC).href : new URL('/', location.href).href;
     const rootUrl = (p) => new URL(p, SITE_ROOT).href;
+
+    // GA4 User-ID follows Firebase Auth on every page that loads the shell.
+    (function loadGaUserId() {
+        if (window.WWGaUserId || document.querySelector('script[src*="ww-ga-userid.js"]')) return;
+        const s = document.createElement('script');
+        s.src = rootUrl('assets/ww-ga-userid.js?v=20270101a');
+        document.head.appendChild(s);
+    })();
+
+    if (root.hasAttribute('data-ww-no-shell')) return;
 
     root.classList.add('ww-shell-on');
 

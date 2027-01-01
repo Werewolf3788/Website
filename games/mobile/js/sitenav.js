@@ -12,7 +12,7 @@
   var path = location.pathname.replace(/\/index\.html$/, '/');
   var m = path.match(/^(.*\/)games\/mobile(?:\/|$)/);
   var root = m ? m[1] : '/';
-  var V = '20261229e';
+  var V = '20270101c';
   var html = document.documentElement;
   var page = (path.split('/').pop() || '').replace(/\.html$/, '');
   if (!page || page === 'mobile') page = 'index';
