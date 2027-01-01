@@ -118,10 +118,10 @@ assert.ok(uni.includes("if (!this.missions[mId]) this.missions[mId] = { complete
 assert.ok(uni.includes('WWWildlandsStoryMissions.jumpHtml'), 'tracker header can jump to Story Missions');
 assert.ok(uni.includes("metric-label\">Story Missions"), 'Wildlands HUD Missions box opens the Story Missions guide');
 assert.ok(allHtml.includes('wildlands-story-missions.js?v=20270101c'), 'cache-bust Story Missions script');
-assert.ok(allHtml.includes('Universal.js?v=20270101c'), 'cache-bust Universal.js after Story Missions');
+assert.ok(allHtml.includes('Universal.js?v=20270101d'), 'cache-bust Universal.js after Story Missions');
 assert.ok(allHtml.includes('wildlands-tier.js?v=20270101b'), 'Tier One helper from main stays loaded');
 assert.ok(allHtml.includes('wildlandsPlayersLink'), 'Players / Squad Loadouts link from main stays on the tracker');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v27'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v28'"), 'service worker cache bumped');
 assert.ok(smJs.includes('platform/${plat}/game/wildlands'), 'completion keys stay on the per-platform Wildlands save');
 
 console.log('wildlands story missions ok:', missions.length, 'missions,', provinceNames.length, 'provinces');

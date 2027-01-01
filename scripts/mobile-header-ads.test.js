@@ -29,6 +29,6 @@ assert.ok(ads.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')
 assert.ok(!logGame.includes("type: 'next'"), 'Log game no longer shows interstitial ads');
 assert.ok(logGame.includes("type: 'reward'"), 'Log game still offers rewarded ads');
 assert.ok(!logGame.includes('data-ad-frequency-hint'), 'Log game no longer hints interstitial frequency');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v27'"), 'service worker cache version bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v28'"), 'service worker cache version bumped');
 
 console.log('mobile header and ads ok');
