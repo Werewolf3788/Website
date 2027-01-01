@@ -167,6 +167,24 @@
         ]
       },
       {
+        "source": "/Images/wildlands/map-tiles/**",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=31536000, immutable"
+          }
+        ]
+      },
+      {
+        "source": "/Images/wildlands/bolivia_world.jpg",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=604800"
+          }
+        ]
+      },
+      {
         "source": "/assets/audio/plu-*.mp3",
         "headers": [
           {

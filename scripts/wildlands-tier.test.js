@@ -72,6 +72,6 @@ assert.ok(allHtml.includes('wildlands-tier.js'), 'tracker loads the Tier One hel
 assert.ok(page.includes('squadTierHost'), 'players page has a squad Tier summary');
 assert.ok(page.includes('wildlands-tier.js'), 'players page loads the Tier One helper');
 assert.ok(profile.includes('wildlands-tier.js'), 'profile loads the Tier One helper');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v27'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v29'"), 'service worker cache bumped');
 
 console.log('wildlands tier ok');
