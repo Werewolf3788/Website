@@ -56,24 +56,32 @@ const slim = GS.slimSave({
 });
 assert.deepStrictEqual(slim.favorites, ['m4a1', 'hti']);
 assert.deepStrictEqual(slim.equipped, { m4a1: { scope: 'ac_monte_puncu_02' } });
+assert.deepStrictEqual(slim.loadout, { primary1: '', primary2: '', secondary: '' }, 'old saves gain empty loadout slots');
 assert.ok(!JSON.stringify(slim).includes('weapons_by_province'), 'save never stores the weapon catalog');
 assert.strictEqual(GS.profileCardHtml({ favorites: [] }, wild), '', 'profile hides the empty favorite-weapon section');
 const card = GS.profileCardHtml({ favorites: ['m4a1'], equipped: { m4a1: { scope: 'ac_monte_puncu_02' } } }, wild);
 assert.ok(card.includes('Favorite Weapon'), 'profile card titles favorite weapons');
 assert.ok(card.includes('M4A1'), 'profile card names the favorite weapon');
 assert.ok(card.includes('Digital Scope'), 'profile card lists the equipped part');
+const slotted = GS.slimSave({ favorites: ['m4a1'], loadout: { primary1: 'm4a1', primary2: 'hti', secondary: 'p12', extra: 'nope' } });
+assert.deepStrictEqual(slotted.loadout, { primary1: 'm4a1', primary2: 'hti', secondary: 'p12' });
+assert.deepStrictEqual(GS.resolveLoadout({ favorites: ['m4a1', 'hti'] }, cat), { primary1: 'm4a1', primary2: 'hti', secondary: '' }, 'legacy favorites fill Primary 1 and Primary 2');
+const loadoutCard = GS.loadoutCardHtml(cat, { loadout: { primary1: 'm4a1', primary2: 'hti', secondary: '' }, equipped: { m4a1: { scope: 'ac_monte_puncu_02' } } }, null);
+assert.ok(loadoutCard.includes('Primary 1') && loadoutCard.includes('Primary 2') && loadoutCard.includes('Secondary'), 'squad loadout names all three slots');
+assert.ok(loadoutCard.includes('M4A1') && loadoutCard.includes('Digital Scope'), 'Primary 1 shows the weapon and equipped Gunsmith part');
+assert.ok(allHtml.includes('wildlandsPlayersLink'), 'tracker links to the Wildlands Players page');
 
 assert.ok(uni.includes('gunsmith:'), 'tracker save payload includes gunsmith');
 assert.ok(gsJs.includes("saveProgress(['gunsmith', 'wallet'])"), 'signed-in Gunsmith writes only loadout fields');
 assert.ok(uni.includes('WWWildlandsGunsmith.sectionHtml'), 'Wildlands tracker renders the Gunsmith section');
-assert.ok(allHtml.includes('wildlands-gunsmith.js?v=20261229a'), 'cache-bust Gunsmith script');
-assert.ok(allHtml.includes('Universal.js?v=20261229d'), 'cache-bust Universal.js after mixed-save cleanup');
+assert.ok(allHtml.includes('wildlands-gunsmith.js?v=20270101a'), 'cache-bust Gunsmith script');
+assert.ok(allHtml.includes('Universal.js?v=20270101b'), 'cache-bust Universal.js after mixed-save cleanup');
 assert.ok(allHtml.includes('width: 85vw'), 'desktop tracker layout uses 85vw');
-assert.ok(profile.includes('wildlands-gunsmith.js?v=20261229a'), 'profile loads the Gunsmith renderer');
+assert.ok(profile.includes('wildlands-gunsmith.js?v=20270101a'), 'profile loads the Gunsmith renderer');
 assert.ok(profile.includes('wlGunsmithCard(t.gs)'), 'profile tracking rows show favorite weapons');
 assert.ok(profile.includes('gs:t.gs || null'), 'public profile copy can include favorite weapons');
 assert.ok(profile.includes('width:85vw'), 'profile desktop layout uses 85vw');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v24'"), 'service worker cache bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v26'"), 'service worker cache bumped');
 assert.ok(!wild.collectibles.gunsmith_scopes, 'removed Gunsmith Scopes category stays gone');
 assert.ok(wild.collectibles.accessory_cases.items.find(it => it.id === 'ac_monte_puncu_02'), 'Accessory Case ids are unchanged');
 
