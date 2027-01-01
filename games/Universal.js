@@ -262,6 +262,7 @@ window.appState = {
 
         CURRENT_GAME_KEY = normalized;
         this.gameId = CURRENT_GAME_KEY;
+        if (window.WWWildlandsCoopSync) WWWildlandsCoopSync.onPlatformOrGameChange().catch(() => {});
 
         const newUrl = `${window.location.pathname}?game=${CURRENT_GAME_KEY}`;
         window.history.replaceState({ path: newUrl }, '', newUrl);
@@ -301,6 +302,7 @@ window.appState = {
         this.applyStateToUI();
 
         this.platform = normalized;
+        if (window.WWWildlandsCoopSync) WWWildlandsCoopSync.onPlatformOrGameChange().catch(() => {});
 
         const platformSelector = document.getElementById('platformSelector');
         if (platformSelector && platformSelector.value !== this.platform) {
@@ -326,6 +328,7 @@ window.appState = {
         await this.loadProgress();
         if (this.currentUser) {
             this.syncFriendsProgress();
+            if (window.WWWildlandsCoopSync) WWWildlandsCoopSync.renderPanel();
             if (this.platform === 'ps' && this.psnGamertag) {
                 await autoCheckUserPsnTrophies();
             }
@@ -1482,6 +1485,7 @@ window.appState.applyStateToUI = function() {
     updateGameMetrics();
     if (window.WWWildlandsGunsmith && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsGunsmith.refresh(this);
     if (window.WWWildlandsStoryMissions && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsStoryMissions.paintDone(this);
+    if (window.WWWildlandsCoopSync) WWWildlandsCoopSync.renderPanel();
     const wlPlayers = document.getElementById('wildlandsPlayersLink');
     if (wlPlayers) {
         const on = typeof isWildlandsTracker === 'function' && isWildlandsTracker();
@@ -1771,6 +1775,7 @@ window.appState.toggleBonus = function(id, group) {
     mirrorBonusFromStar(this, group, id, it.bonusEarned);
     this.applyStateToUI();
     clearTimeout(this._bonusSaveTimer); this._bonusSaveTimer = setTimeout(() => this.saveProgress(), 600);
+    if (it.bonusEarned) publishWildlandsCoopBonusMedal(this, group, id);
 };
 function renderMedalProgress() {
     document.querySelectorAll('.medal-meter[data-medal]').forEach(el => {
@@ -1835,7 +1840,7 @@ let markAllUndo = null;
 window.appState.markAllCollectibles = function(missionKey, value) {
     const groups = Object.keys(this.collectibles).filter(g => g.startsWith(missionKey + '__'));
     const before = {};
-    groups.forEach(g => Object.entries(this.collectibles[g].items || {}).forEach(([id, it]) => { before[g + '|' + id] = collectibleIsDone(this, it); setCollectibleDone(this, it, value); }));
+    groups.forEach(g => Object.entries(this.collectibles[g].items || {}).forEach(([id, it]) => { before[g + '|' + id] = collectibleIsDone(this, it); setCollectibleDone(this, it, value); if (value && !before[g + '|' + id]) publishWildlandsCoopMark({ type: 'collectible', group: g, itemId: id, title: it.name }); }));
     if (!groups.length) return;
     markAllUndo = { missionKey, before };
     document.querySelectorAll('.mark-all-bar .mark-undo').forEach(b => { b.hidden = b.closest('.mark-all-bar').dataset.mission !== missionKey; });
@@ -1870,6 +1875,69 @@ function reconcileBonusLinks(st) {
     }));
     return changed;
 }
+function wildlandsCoopContext() {
+    const st = window.appState || {};
+    return {
+        uid: st.currentUser && st.currentUser.uid,
+        name: st.activeUser || (st.currentUser && st.currentUser.displayName) || 'Squadmate',
+        friendCode: st.myFriendCode || '',
+        platform: (typeof st.platformDocKey === 'function' && st.platformDocKey()) || st.platform,
+        wildlands: typeof isWildlandsTracker === 'function' && isWildlandsTracker(),
+        friends: (st.friendsProgress || []).filter(f => !f.hidden).map(f => ({ friend_code: f.code, name: f.name, code: f.code }))
+    };
+}
+function bindWildlandsCoopSync() {
+    if (!window.WWWildlandsCoopSync) return;
+    WWWildlandsCoopSync.bind({
+        rtdb,
+        getContext: wildlandsCoopContext,
+        isDone: (mark) => WWWildlandsCoopSync.isItemDone(appState, mark),
+        applyRemote: applyWildlandsCoopRemote,
+        toast: (msg, isErr) => appState.flashNotice(msg, isErr ? '#ef4444' : '#38bdf8', 4000)
+    });
+}
+function publishWildlandsCoopMark(mark) {
+    if (!window.WWWildlandsCoopSync || typeof isWildlandsTracker !== 'function' || !isWildlandsTracker()) return;
+    WWWildlandsCoopSync.publishMark(mark).catch(err => console.warn('[coop publish]', err && err.message));
+}
+function publishWildlandsCoopFromToggle(st, itemId, type, group) {
+    if (!st) return;
+    if (type === 'collectible') {
+        const it = group && st.collectibles[group] && st.collectibles[group].items && st.collectibles[group].items[itemId];
+        if (it && collectibleIsDone(st, it)) publishWildlandsCoopMark({ type: 'collectible', group, itemId, title: it.name });
+        return;
+    }
+    if ((!type || type === 'mission') && st.missions[itemId] && st.missions[itemId].completed) {
+        publishWildlandsCoopMark({ type: 'mission', itemId, title: st.missions[itemId].mission_name || st.missions[itemId].name || itemId });
+    }
+}
+function publishWildlandsCoopBonusMedal(st, group, id) {
+    Object.entries((st.collectibles && st.collectibles.bonus_medal_locations && st.collectibles.bonus_medal_locations.items) || {}).forEach(([mid, it]) => {
+        if (it && it.bonus_for && it.bonus_for.group === group && it.bonus_for.id === id && it.collected) {
+            publishWildlandsCoopMark({ type: 'collectible', group: 'bonus_medal_locations', itemId: mid, title: it.name });
+        }
+    });
+}
+function applyWildlandsCoopRemote(event) {
+    const st = window.appState;
+    if (!st || !event) return false;
+    if (st.currentUser && st._loadedKey !== st.saveKey()) return false;
+    if (typeof st.platformDocKey === 'function' && event.platform && st.platformDocKey() !== String(event.platform)) return false;
+    if (event.type === 'mission') {
+        if (!st.missions[event.itemId]) st.missions[event.itemId] = { completed: false };
+        if (st.missions[event.itemId].completed) return false;
+        st.missions[event.itemId].completed = true;
+    } else {
+        const it = event.group && st.collectibles[event.group] && st.collectibles[event.group].items && st.collectibles[event.group].items[event.itemId];
+        if (!it || collectibleIsDone(st, it)) return false;
+        setCollectibleDone(st, it, true);
+        mirrorStarFromMedal(st, it);
+    }
+    st.applyStateToUI();
+    st.saveProgress();
+    return true;
+}
+
 window.appState.toggleItem = function(itemId, type, group) {
     if (type === 'collectible') {
         if (group && this.collectibles[group]?.items?.[itemId]) {
@@ -1894,6 +1962,7 @@ window.appState.toggleItem = function(itemId, type, group) {
 
     this.applyStateToUI();
     this.saveProgress();
+    publishWildlandsCoopFromToggle(this, itemId, type, group);
 };
 
 window.appState.updateStatus = function(msg) {
@@ -2125,6 +2194,7 @@ window.appState.syncFriendsProgress = async function() {
         this.friendsProgress = results;
         this.applyStateToUI();
         renderSquadRoster();
+        if (window.WWWildlandsCoopSync) WWWildlandsCoopSync.refreshFriendSessions(wildlandsCoopContext().friends).catch(() => {});
         watchFriendPresence(results, token);
         if (firestore) {
             results.forEach((entry) => {
@@ -4025,6 +4095,7 @@ window.appState.markShown = function(value) {
         before[g + '|' + id] = collectibleIsDone(this, it);
         if (collectibleIsDone(this, it) !== value) { setCollectibleDone(this, it, value); n++; }
         mirrorStarFromMedal(this, it);
+        if (value && collectibleIsDone(this, it) && !before[g + '|' + id]) publishWildlandsCoopMark({ type: 'collectible', group: g, itemId: id, title: it.name });
     });
     markShownUndo = before;
     document.querySelectorAll('.mark-shown-undo').forEach(b => { b.hidden = false; });
@@ -5786,6 +5857,10 @@ async function loadAndHydrateGame(gameKey) {
                 await appState.loadProgress();
                 watchGameData(gameKey, data && data._meta);
                 applyPsnTrophyIcons();
+                if (window.WWWildlandsCoopSync) {
+                    WWWildlandsCoopSync.renderPanel();
+                    if (appState.currentUser) WWWildlandsCoopSync.restoreIfNeeded().catch(() => {});
+                }
 
                 if (appState.platform === 'ps' && appState.psnGamertag) {
                     await autoCheckUserPsnTrophies();
@@ -5913,6 +5988,11 @@ async function initUniversalEngine() {
                 if (appState.gameData) {
                     await appState.loadProgress();
                     await appState.syncFriendsProgress();
+                    if (window.WWWildlandsCoopSync) {
+                        bindWildlandsCoopSync();
+                        await WWWildlandsCoopSync.refreshFriendSessions(wildlandsCoopContext().friends);
+                        await WWWildlandsCoopSync.restoreIfNeeded();
+                    }
                     if (appState.platform === 'ps' && appState.psnGamertag) {
                         await autoCheckUserPsnTrophies();
                     }
@@ -5934,11 +6014,16 @@ async function initUniversalEngine() {
                 const badge = document.getElementById('userProfileBadge');
                 if (badge) badge.classList.add('hidden');
 
+                if (window.WWWildlandsCoopSync) {
+                    WWWildlandsCoopSync.leaveSession().catch(() => {});
+                    WWWildlandsCoopSync.renderPanel();
+                }
                 if (appState.gameData) await appState.loadProgress();
             }
         });
     }
 
+    bindWildlandsCoopSync();
     await loadAndHydrateGame(CURRENT_GAME_KEY);
     initialGameLoadDone = true;
     if (liveFollow.pending) { liveFollow.pending = false; evaluateLiveGame(); }
