@@ -216,7 +216,7 @@ assert.ok(uni.includes('.coord-near[hidden]'), 'hidden distance badges stay off 
 assert.ok(uni.includes("legacy_ids"), 'legacy_ids stay hydrated');
 assert.ok(allHtml.includes('Universal.js?v=20261231a'), 'cache-bust Universal.js after Wildlands HUD k-input');
 assert.ok(allHtml.includes('coord-search.js?v=20261227a'), 'cache-bust coord-search.js after nearby compass list');
-assert.ok(sw.includes("ww-shell-v24"), 'service worker cache bumped for tablet refresh');
+assert.ok(sw.includes("ww-shell-v25"), 'service worker cache bumped for tablet refresh');
 assert.ok(uni.includes('wmScrollMapIntoView'), 'coord search and View on map scroll the map below the sticky search');
 assert.ok(uni.includes('wmFocus(g, id)'), 'coord search focuses the closest pin on the map');
 const applyCoord = uni.slice(uni.indexOf('function applyCoordSearch'), uni.indexOf('function runUniversalSearch'));
