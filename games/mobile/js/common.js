@@ -179,10 +179,40 @@
   // ---- avatar (same users/{emailKey}/avatar_url the rest of the site uses)
   function secure(u) { u = String(u || ''); if (u.indexOf('//') === 0) return 'https:' + u; return u.replace(/^http:\/\//, 'https://'); }
   WW.secureUrl = secure; WW.avatar = '';
-  WW.loadAvatar = async function (user) {
-    try { var v = (await db.ref('users/' + WW.emailKey(user.email) + '/avatar_url').once('value')).val(); WW.avatar = typeof v === 'string' ? secure(v) : ''; } catch (e) {}
-    try { var nk = (await db.ref('users/' + WW.emailKey(user.email) + '/username').once('value')).val(); WW.nick = typeof nk === 'string' ? nk.trim().slice(0, 16) : ''; } catch (e) {}   // the site nickname (Settings > username)
-    return WW.avatar;
+  var avatarLive = { avRef: null, avCb: null, nkRef: null, nkCb: null };
+  function stopAvatarLive() {
+    if (avatarLive.avRef && avatarLive.avCb) { try { avatarLive.avRef.off('value', avatarLive.avCb); } catch (e) {} }
+    if (avatarLive.nkRef && avatarLive.nkCb) { try { avatarLive.nkRef.off('value', avatarLive.nkCb); } catch (e) {} }
+    avatarLive = { avRef: null, avCb: null, nkRef: null, nkCb: null };
+  }
+  WW.loadAvatar = function (user) {
+    stopAvatarLive();
+    WW.avatar = ''; WW.nick = '';
+    if (!user || !user.email) return Promise.resolve('');
+    var key = WW.emailKey(user.email);
+    return new Promise(function (resolve) {
+      var settled = false;
+      function done() { if (!settled) { settled = true; resolve(WW.avatar); } }
+      avatarLive.avRef = db.ref('users/' + key + '/avatar_url');
+      avatarLive.avCb = function (s) {
+        var v = s.val();
+        WW.avatar = typeof v === 'string' ? secure(v) : '';
+        try {
+          if (WW.avatar) localStorage.setItem('ww_user_avatar', WW.avatar);
+          else localStorage.removeItem('ww_user_avatar');
+          window.dispatchEvent(new Event('ww-avatar'));
+        } catch (e) {}
+        done();
+      };
+      avatarLive.nkRef = db.ref('users/' + key + '/username');
+      avatarLive.nkCb = function (s) {
+        var nk = s.val();
+        WW.nick = typeof nk === 'string' ? nk.trim().slice(0, 16) : '';
+        window.dispatchEvent(new CustomEvent('ww-profile', { detail: { own: true, nick: WW.nick, avatar: WW.avatar } }));
+      };
+      avatarLive.avRef.on('value', avatarLive.avCb, function () { done(); });
+      avatarLive.nkRef.on('value', avatarLive.nkCb, function () {});
+    });
   };
   WW.avatarHtml = function (url, name, px) {
     px = px || 22; var ini = String(name || '?').trim().charAt(0).toUpperCase();
@@ -428,8 +458,8 @@
 (function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-ach-toast.js'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
 
 // friend-message pop-ups while playing (who it's from + a short preview, with quick reply)
-(function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-msg-toast.js'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
-(function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-friend.js?v=20261227a'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
+(function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-msg-toast.js?v=20261229d'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
+(function () { try { var s = document.createElement('script'); s.src = '../../assets/ww-friend.js?v=20261229d'; s.defer = true; document.head.appendChild(s); } catch (e) {} })();
 
 // ---- play offline: the site's service worker keeps a copy of the game files (and Firebase's library), so a game you've
 // opened before still starts with no signal. Progress saved meanwhile syncs to your account when you're back online.

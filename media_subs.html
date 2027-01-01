@@ -531,10 +531,10 @@
     html.ww-bn-mode body.subs-page { padding-bottom: calc(var(--ww-bn-h, 66px) + 64px + env(safe-area-inset-bottom, 0px)) !important; }
     @media (display-mode: standalone) { footer.persistent-footer { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); } }
   </style>
-  <link rel="stylesheet" href="assets/ww-shell.css?v=20261228a">
+  <link rel="stylesheet" href="assets/ww-shell.css?v=20261229d">
   <script src="assets/menu-sheet.js"></script>
   <style id="ww-reserve">html:not(.ww-bar-ready) body::before{content:"";display:block;height:60px}</style>
-    <script defer src="assets/ww-shell.js?v=20261228a"></script>
+    <script defer src="assets/ww-shell.js?v=20261229e"></script>
 </head>
 <body class="subs-page">
 
@@ -1118,7 +1118,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import { getAuth, onAuthStateChanged, signInWithPopup, signOut, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getDatabase, ref, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
     const app = initializeApp({
       apiKey: "AIzaSyDeuNBGHcwU4rFyOcsfGxLHjmEdpADacmc", authDomain: "entertainment-71888.firebaseapp.com",
       databaseURL: "https://entertainment-71888-default-rtdb.firebaseio.com", projectId: "entertainment-71888",
@@ -1134,18 +1134,30 @@
       signOut: () => signOut(auth)
     };
     await ready();
+    const liveOwnerStops = [];
+    function stopOwnerLive() { while (liveOwnerStops.length) { try { liveOwnerStops.pop()(); } catch (e) {} } }
     onAuthStateChanged(auth, async u => {
+      stopOwnerLive();
       if (!u) { window.applyOwnerThemes(null, { signedIn: false }); return; }
       const themes = {};
-      await Promise.all(Object.entries(window.OWNER_KEYS).map(async ([owner, key]) => {
-        const [primary, secondary, avatar] = await Promise.all([
-          val("users/" + key + "/primary_color"), val("users/" + key + "/secondary_color"), val("users/" + key + "/avatar_url")
-        ]);
-        if (primary || secondary || avatar) themes[owner] = { primary, secondary, avatar };
-      }));
-      const mine = await val("users/" + keyOf(u) + "/avatar_url");
-      const name = (await val("users/" + keyOf(u) + "/username")) || u.displayName || "Signed in";
-      window.applyOwnerThemes(themes, { signedIn: true, name, avatar: mine || u.photoURL || "" });
+      const paint = async () => {
+        await Promise.all(Object.entries(window.OWNER_KEYS).map(async ([owner, key]) => {
+          const [primary, secondary, avatar] = await Promise.all([
+            val("users/" + key + "/primary_color"), val("users/" + key + "/secondary_color"), val("users/" + key + "/avatar_url")
+          ]);
+          if (primary || secondary || avatar) themes[owner] = { primary, secondary, avatar };
+        }));
+        const mine = await val("users/" + keyOf(u) + "/avatar_url");
+        const name = (await val("users/" + keyOf(u) + "/username")) || u.displayName || "Signed in";
+        window.applyOwnerThemes(themes, { signedIn: true, name, avatar: mine || u.photoURL || "" });
+      };
+      await paint();
+      const watchKeys = new Set([keyOf(u), ...Object.values(window.OWNER_KEYS || {})]);
+      watchKeys.forEach(key => {
+        ["avatar_url", "username", "primary_color", "secondary_color"].forEach(field => {
+          liveOwnerStops.push(onValue(ref(db, "users/" + key + "/" + field), () => { paint(); }));
+        });
+      });
     });
   </script>
 </body>

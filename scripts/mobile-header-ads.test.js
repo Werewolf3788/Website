@@ -18,7 +18,7 @@ assert.ok(allHtml.includes('height: auto'), 'tracker header can grow for wrapped
 assert.ok(allHtml.includes('#companionGameTitle'), 'game title has wrapping styles');
 assert.ok(allHtml.includes('@media (max-width: 1100px)'), 'phone and tablet header rules exist');
 assert.ok(allHtml.includes('width: 85% !important'), 'mobile tracker content stays 85% wide');
-assert.ok(allHtml.includes('ww-shell.css?v=20261228a'), 'cache-bust tracker shell CSS');
+assert.ok(allHtml.includes('ww-shell.css?v=20261229d'), 'cache-bust tracker shell CSS');
 assert.ok(allHtml.includes('ww-ads.js?v=20261228a'), 'cache-bust tracker ads script');
 assert.ok(shellCss.includes('.site-header'), 'shared shell CSS covers tracker headers');
 assert.ok(ads.includes('gameBreak: function (name, before, after)'), 'games can still call gameBreak');
@@ -29,6 +29,6 @@ assert.ok(ads.includes('pagead2.googlesyndication.com/pagead/js/adsbygoogle.js')
 assert.ok(!logGame.includes("type: 'next'"), 'Log game no longer shows interstitial ads');
 assert.ok(logGame.includes("type: 'reward'"), 'Log game still offers rewarded ads');
 assert.ok(!logGame.includes('data-ad-frequency-hint'), 'Log game no longer hints interstitial frequency');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v23'"), 'service worker cache version bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v27'"), 'service worker cache version bumped');
 
 console.log('mobile header and ads ok');

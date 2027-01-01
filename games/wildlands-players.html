@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="google-adsense-account" content="ca-pub-2509348249117288">
+<script src="../assets/ww-ads.js?v=20261228a"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f19">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Wildlands Players · Squad Loadouts</title>
+<link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="//fonts.googleapis.com">
+<link rel="preconnect" href="//fonts.gstatic.com" crossorigin>
+<link href="//fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;700;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/ww-shell.css?v=20261229d">
+<style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
+<script defer src="../assets/ww-shell.js?v=20261229e"></script>
+<style>
+:root {
+    --bg-base: #0b0f19; --bg-surface: #131d31; --bg-card: #1e293b;
+    --border-subtle: rgba(255,255,255,.08); --user-theme-accent: #ff5500;
+    --text-main: #f8fafc; --text-muted: #94a3b8;
+    --font-display: 'Chakra Petch', sans-serif; --font-body: 'Inter', sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg-base); color: var(--text-main); font-family: var(--font-body); min-height: 100vh; }
+a { color: #fdba74; }
+.site-header { background: rgba(19,29,49,.95); border-bottom: 1px solid var(--border-subtle); position: sticky; top: 0; z-index: 1000; padding: 8px 1.25rem; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.header-brand { display: flex; align-items: center; gap: 12px; min-width: 0; font-family: var(--font-display); font-weight: 900; color: #fff; }
+.header-brand img { width: 38px; height: 38px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(255,85,0,.4); }
+.wrap { width: 92%; max-width: 1380px; margin: 1.25rem auto 5rem; display: flex; flex-direction: column; gap: 1rem; }
+@media (min-width: 1100px) { .wrap { width: 85vw; } }
+.panel { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 14px; }
+.panel h1 { font-family: var(--font-display); font-size: 1.35rem; }
+.mute, .wl-pl-mute { color: var(--text-muted); font-size: .82rem; }
+.toolbar { display: flex; flex-direction: column; gap: 10px; }
+.plats, .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.plats button, .filters button, .btn { min-height: 44px; border: 1px solid rgba(255,255,255,.14); background: #1e293b; color: #e2e8f0; border-radius: 10px; padding: 8px 12px; font-weight: 800; cursor: pointer; }
+.plats button.on, .filters button.on { background: #ff5500; border-color: #ff5500; color: #fff; }
+.search { min-height: 44px; width: 100%; border-radius: 10px; border: 1px solid rgba(255,255,255,.15); background: #1e293b; color: #fff; padding: 10px 12px; font-size: 16px; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; font-size: .85rem; font-weight: 700; }
+.wl-pl-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+@media (min-width: 980px) { .wl-pl-grid { grid-template-columns: 1fr 1fr; } }
+.wl-pl-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 12px; }
+.wl-pl-card.is-self { border-color: rgba(255,85,0,.55); box-shadow: 0 0 0 1px rgba(255,85,0,.25) inset; }
+.wl-pl-card.is-compare { outline: 2px solid #38bdf8; }
+.wl-pl-id { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.wl-pl-id img, .wl-pl-id > span { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; background: #0f172a; display: grid; place-items: center; font-weight: 900; flex: 0 0 auto; }
+.wl-pl-id > div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.wl-pl-badge, .wl-pl-who { display: inline-flex; padding: 2px 8px; border-radius: 999px; font-size: .68rem; font-weight: 800; border: 1px solid rgba(255,255,255,.14); }
+.wl-pl-who { color: #fdba74; }
+.wl-pl-compare { margin-left: auto; font-size: .75rem; font-weight: 800; display: flex; gap: 6px; align-items: center; min-height: 44px; }
+.wl-pl-overall { margin: 8px 0; }
+.wl-pl-overall > div { display: flex; justify-content: space-between; font-weight: 800; }
+.wl-pl-bar { height: 8px; border-radius: 99px; background: rgba(148,163,184,.25); overflow: hidden; margin: 4px 0; }
+.wl-pl-bar > i { display: block; height: 100%; background: linear-gradient(90deg, #f59e0b, #22c55e); }
+.wl-pl-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 8px 0; }
+.wl-pl-chip { background: #0f172a; border-radius: 10px; padding: 8px; }
+.wl-pl-chip span { display: block; color: var(--text-muted); font-size: .7rem; }
+.wl-pl-chip b { font-size: .95rem; }
+.wl-pl-h { font-family: var(--font-display); font-size: .92rem; margin: 12px 0 6px; color: #fdba74; }
+.wl-pl-wallet, .wl-pl-prov, .wl-pl-skills { display: grid; grid-template-columns: 1fr; gap: 6px; }
+@media (min-width: 640px) { .wl-pl-wallet, .wl-pl-prov { grid-template-columns: 1fr 1fr; } }
+.wl-pl-wallet > div, .wl-pl-prov > div, .wl-pl-skillg { background: #0f172a; border-radius: 10px; padding: 8px; }
+.wl-pl-wallet > div, .wl-pl-prov > div > div:first-child, .wl-pl-skillg > div { display: flex; justify-content: space-between; gap: 8px; font-size: .8rem; }
+.wl-pl-skillg ul { list-style: none; margin-top: 6px; display: grid; gap: 3px; }
+.wl-pl-skillg li { display: flex; justify-content: space-between; gap: 8px; font-size: .75rem; color: #cbd5e1; }
+.wl-pl-names { margin: 6px 0; }
+.wl-pl-names > div { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.wl-pl-names span { background: #0f172a; border-radius: 999px; padding: 4px 8px; font-size: .72rem; }
+.wl-pl-more { margin-top: 10px; }
+.wl-pl-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 800; }
+.wl-pl-compare-table { overflow: auto; background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 10px; }
+.wl-pl-compare-table table { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.wl-pl-compare-table th, .wl-pl-compare-table td { border-bottom: 1px solid var(--border-subtle); padding: 8px; text-align: left; white-space: nowrap; }
+.wl-pl-squad-tier { background: rgba(88,28,135,.22); border: 1px solid rgba(168,85,247,.45); border-radius: 12px; padding: 12px; }
+.wl-pl-squad-tier > div:first-child { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.wl-pl-squad-tier strong { font-size: 1.4rem; color: #e9d5ff; }
+.section-label { font-family: var(--font-display); font-size: 1rem; margin: 6px 0; }
+#statusLine { color: var(--text-muted); font-size: .82rem; }
+</style>
+</head>
+<body>
+<header class="site-header">
+    <div class="header-brand">
+        <img src="//raw.githubusercontent.com/Werewolf3788/Website/main/favicon.ico" alt="">
+        <span>WILDLANDS PLAYERS</span>
+    </div>
+    <div data-ww-nav-slot style="flex:1 1 auto;min-width:0;display:flex;justify-content:flex-end;align-items:center"></div>
+</header>
+<main class="wrap">
+    <section class="panel">
+        <h1>Squad Loadouts</h1>
+        <p class="mute">Your Wildlands stats and your friends' stats on one platform. PlayStation, Xbox, Steam, and PC stay separate.</p>
+        <div class="links">
+            <a href="all.html?game=wildlands">Wildlands tracker</a>
+            <a href="../profile.html">Profile</a>
+        </div>
+    </section>
+    <section class="panel toolbar">
+        <div class="plats" id="platformTabs" role="tablist" aria-label="Platform"></div>
+        <input class="search" id="playerSearch" type="search" placeholder="Search players, weapons, or gamertags" autocomplete="off">
+        <div class="filters">
+            <button type="button" class="on" data-filter="squad">You + friends</button>
+            <button type="button" data-filter="all">All visible players</button>
+        </div>
+        <div id="statusLine">Loading…</div>
+    </section>
+    <div id="compareHost"></div>
+    <div id="squadTierHost"></div>
+    <div id="youHost"></div>
+    <div id="friendsHost"></div>
+    <div id="othersHost"></div>
+</main>
+<script src="//www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="//www.gstatic.com/firebasejs/8.10.1/firebase-auth.js"></script>
+<script src="//www.gstatic.com/firebasejs/8.10.1/firebase-database.js"></script>
+<script src="//www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="../assets/track-score.js?v=20261227b"></script>
+<script src="../assets/wildlands-tier.js?v=20270101b"></script>
+<script src="../assets/wildlands-gunsmith.js?v=20270101a"></script>
+<script src="../assets/wildlands-players.js?v=20270101b"></script>
+<script src="../assets/wildlands-players-page.js?v=20270101b"></script>
+</body>
+</html>

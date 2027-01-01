@@ -38,6 +38,7 @@
     // <html data-ww-own-pwa>: the page has its own manifest/service worker/alerts
     // (e.g. Movies.html); the shell then only adds the menu.
     const OWN_PWA = root.hasAttribute('data-ww-own-pwa');
+    const MOBILE_GAME = /\/games\/mobile(\/|$)/.test(location.pathname);
 
     // Site root, worked out from where this script was loaded (works on
     // entertainment-71888.web.app/ and werewolf3788.github.io/Website/ alike)
@@ -108,7 +109,8 @@
         if (!head.querySelector('meta[name="apple-mobile-web-app-capable"]')) add('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="mobile-web-app-capable"]')) add('meta', { name: 'mobile-web-app-capable', content: 'yes' });
         if (!head.querySelector('meta[name="apple-mobile-web-app-status-bar-style"]')) add('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'black-translucent' });
-        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css?v=20261228a') });
+        if (!head.querySelector('link[href*="ww-shell.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('assets/ww-shell.css?v=20261229d') });
+        if (MOBILE_GAME && !head.querySelector('link[href*="games/mobile/css/sitenav.css"]')) add('link', { rel: 'stylesheet', href: rootUrl('games/mobile/css/sitenav.css?v=20261229c') });
     }
 
     // --------------------------------------------- personalized app icon
@@ -361,13 +363,13 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         if (!authLoaded && !window.WWAuth) {
             authLoaded = true;
             const s = document.createElement('script');
-            s.src = rootUrl('assets/ww-auth.js');
+            s.src = rootUrl('assets/ww-auth.js?v=20261229d');
             s.defer = true;
             document.head.appendChild(s);
             // Friend messenger (chat button, unread badge, pop-ups) on every page.
             if (!window.WW) {
                 const m = document.createElement('script');
-                m.src = rootUrl('assets/ww-social.js');
+                m.src = rootUrl('assets/ww-social.js?v=20261229d');
                 m.defer = true;
                 document.head.appendChild(m);
             }
@@ -375,7 +377,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
         // Friend name / avatar quick-action card on every page.
         if (!window.WWFriend && !document.querySelector('script[src*="ww-friend.js"]')) {
             const f = document.createElement('script');
-            f.src = rootUrl('assets/ww-friend.js');
+            f.src = rootUrl('assets/ww-friend.js?v=20261229d');
             f.defer = true;
             document.head.appendChild(f);
         }
@@ -524,13 +526,16 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     // New deploys reach installed-app users too (no refresh button there): watch version.json
     // with the same script the mobile games use. Site pages only show a tap-to-update bar;
     // they never reload out from under the page you are using. See games/mobile/js/autoupdate.js.
-    window.WW_SITE_PAGE = true;
-    window.WW_SITE_ROOT = new URL(SITE_ROOT).pathname;
-    if (!window.__wwAutoUpdate && location.protocol !== 'file:') {
-        const au = document.createElement('script');
-        au.src = rootUrl('games/mobile/js/autoupdate.js');
-        au.defer = true;
-        document.head.appendChild(au);
+    // Mobile games keep their own auto-update rules (never reload a match in progress).
+    if (!MOBILE_GAME) {
+        window.WW_SITE_PAGE = true;
+        window.WW_SITE_ROOT = new URL(SITE_ROOT).pathname;
+        if (!window.__wwAutoUpdate && location.protocol !== 'file:') {
+            const au = document.createElement('script');
+            au.src = rootUrl('games/mobile/js/autoupdate.js');
+            au.defer = true;
+            document.head.appendChild(au);
+        }
     }
     async function registerSw() {
         if (OWN_PWA || !('serviceWorker' in navigator) || location.protocol === 'file:') return null;
@@ -627,7 +632,7 @@ ${OWN_PWA ? '' : `<li><button type="button" class="ww-row" data-ww-install hidde
     const AD_KEY = 'ww_album_ad_last', AD_EVERY = 3600e3, AD_SHOW = 12e3;
     async function maybeShowAlbumAd() {
         // the home page has its own album badge; the music page is the destination
-        if (document.visibilityState !== 'visible' || document.getElementById('ww-album-ad') || document.getElementById('album-countdown-badge') || /\/music\//.test(location.pathname)) return;
+        if (MOBILE_GAME || document.visibilityState !== 'visible' || document.getElementById('ww-album-ad') || document.getElementById('album-countdown-badge') || /\/music\//.test(location.pathname)) return;
         let last = 0; try { last = Number(localStorage.getItem(AD_KEY)) || 0; } catch (e) { /* private mode: shows each page load */ }
         if (Date.now() - last < AD_EVERY) return;
         try {
