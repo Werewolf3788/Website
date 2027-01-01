@@ -1,6 +1,7 @@
 /* Wildlands My Weapons / Gunsmith Loadout.
  * Catalog comes from public/games/wildlands.json (weapons + Accessory Cases).
- * Saves only favorites + equipped part IDs — never the weapon catalog. */
+ * Saves favorites, equipped part IDs, and Primary 1 / Primary 2 / Sidearm slots.
+ * Never stores the weapon catalog. Older saves without loadout slots still load. */
 (function (root, factory) {
     if (typeof module === 'object' && module.exports) module.exports = factory();
     else root.WWWildlandsGunsmith = factory();
@@ -106,8 +107,25 @@
         const hit = SLOTS.find(s => s.cats.some(x => x.toLowerCase() === c.toLowerCase()));
         return hit ? hit.id : '';
     }
+    const LOADOUT_SLOTS = [
+        { id: 'primary1', label: 'Primary 1', kinds: ['ar', 'sr', 'smg', 'lmg', 'sg'] },
+        { id: 'primary2', label: 'Primary 2', kinds: ['ar', 'sr', 'smg', 'lmg', 'sg'] },
+        { id: 'secondary', label: 'Secondary (Sidearm)', kinds: ['hg'] }
+    ];
+    function emptyLoadout() {
+        return { primary1: '', primary2: '', secondary: '' };
+    }
     function emptySave() {
-        return { favorites: [], equipped: {} };
+        return { favorites: [], equipped: {}, loadout: emptyLoadout() };
+    }
+    function slimLoadout(raw) {
+        const src = raw && typeof raw === 'object' ? raw : {};
+        const out = emptyLoadout();
+        LOADOUT_SLOTS.forEach(slot => {
+            const id = String(src[slot.id] || '').trim();
+            if (id) out[slot.id] = id;
+        });
+        return out;
     }
     function slimSave(raw) {
         const src = raw && typeof raw === 'object' ? raw : {};
@@ -128,11 +146,42 @@
             });
             if (Object.keys(row).length) equipped[String(w)] = row;
         });
-        return { favorites: favorites.slice(0, 8), equipped };
+        return { favorites: favorites.slice(0, 8), equipped, loadout: slimLoadout(src.loadout) };
     }
     function hasFavorites(save) {
         const s = slimSave(save);
         return s.favorites.length > 0;
+    }
+    function hasLoadout(save) {
+        const lo = slimSave(save).loadout;
+        return !!(lo.primary1 || lo.primary2 || lo.secondary);
+    }
+    function weaponById(cat, id) {
+        if (!id || !cat) return null;
+        return (cat.weapons || []).find(w => w.id === id) || null;
+    }
+    function slotFits(slotId, weapon) {
+        const slot = LOADOUT_SLOTS.find(s => s.id === slotId);
+        if (!slot || !weapon) return false;
+        return slot.kinds.indexOf(weapon.classId) >= 0;
+    }
+    // Older saves only stored favorites. Map the first two long guns to Primary 1/2
+    // and the first handgun to Sidearm so existing loadouts still show on the Players page.
+    function resolveLoadout(save, cat) {
+        const s = slimSave(save);
+        const out = slimLoadout(s.loadout);
+        if (out.primary1 || out.primary2 || out.secondary) return out;
+        const favs = s.favorites.map(id => weaponById(cat, id)).filter(Boolean);
+        const primaries = favs.filter(w => w.classId !== 'hg');
+        const sidearms = favs.filter(w => w.classId === 'hg');
+        if (primaries[0]) out.primary1 = primaries[0].id;
+        if (primaries[1]) out.primary2 = primaries[1].id;
+        if (sidearms[0]) out.secondary = sidearms[0].id;
+        return out;
+    }
+    function loadoutSlotOf(save, weaponId) {
+        const lo = slimSave(save).loadout;
+        return LOADOUT_SLOTS.filter(s => lo[s.id] === weaponId).map(s => s.id);
     }
 
     function catalog(data) {
@@ -321,36 +370,58 @@
             return { slot, part };
         });
     }
+    function weaponBuildHtml(cat, save, weapon, st, slotLabel) {
+        if (!weapon) {
+            return `<article class="wl-gs-fav-card is-empty"><header><div><b>${esc(slotLabel || 'Empty slot')}</b></div></header>
+                <p class="wl-gs-mute">No weapon assigned.</p></article>`;
+        }
+        const rows = equippedList(cat, save, weapon);
+        const parts = rows.map(r => r.part).filter(Boolean);
+        const stats = statsFor(weapon, parts);
+        const owned = st ? weaponOwned(st, weapon) : null;
+        return `<article class="wl-gs-fav-card">
+            <header><div>${slotLabel ? `<span class="wl-gs-slot-k">${esc(slotLabel)}</span> ` : ''}<b>${esc(weapon.name)}</b> <span class="wl-gs-chip">${esc(weapon.classLabel)}</span>
+                ${owned == null ? '' : `<span class="wl-gs-chip ${owned ? 'ok' : 'need'}">${owned ? 'Owned' : 'Not found yet'}</span>`}</div></header>
+            <ul class="wl-gs-slots">${rows.map(r => `<li><span>${esc(r.slot.label)}</span><b>${r.part ? esc(r.part.name) : '—'}</b></li>`).join('')}</ul>
+            ${statBarsHtml(stats, true)}
+        </article>`;
+    }
+    function loadoutCardHtml(cat, save, st, opts) {
+        const s = slimSave(save);
+        const lo = resolveLoadout(s, cat);
+        const filled = !!(lo.primary1 || lo.primary2 || lo.secondary);
+        if (!filled) {
+            if (opts && opts.hideEmpty) return '';
+            return `<div class="wl-gs-fav" id="wlGsLoadout"><div class="wl-gs-fav-h"><i class="fas fa-crosshairs"></i> Squad Loadout</div>
+                <p class="wl-gs-mute">Assign Primary 1, Primary 2, and a Sidearm so squadmates can see what you carry. Favorites still pin extra builds below.</p></div>`;
+        }
+        const cards = LOADOUT_SLOTS.map(slot => weaponBuildHtml(cat, s, weaponById(cat, lo[slot.id]), st, slot.label)).join('');
+        return `<div class="wl-gs-fav" id="wlGsLoadout"><div class="wl-gs-fav-h"><i class="fas fa-crosshairs"></i> Squad Loadout</div>
+            <div class="wl-gs-fav-grid">${cards}</div></div>`;
+    }
     function favoriteCardHtml(cat, save, st, opts) {
         const s = slimSave(save);
         if (!s.favorites.length) {
             if (opts && opts.hideEmpty) return '';
             return `<div class="wl-gs-fav" id="wlGsFav"><div class="wl-gs-fav-h"><i class="fas fa-star"></i> Favorite Weapon(s)</div>
-                <p class="wl-gs-mute">Star a weapon to pin your primary loadout here, with every equipped Gunsmith part.</p></div>`;
+                <p class="wl-gs-mute">Star a weapon to pin extra Gunsmith builds here. Use Squad Loadout above for Primary 1, Primary 2, and Sidearm.</p></div>`;
         }
         const cards = s.favorites.map(fid => {
             const w = cat.weapons.find(x => x.id === fid);
             if (!w) return '';
-            const rows = equippedList(cat, s, w);
-            const parts = rows.map(r => r.part).filter(Boolean);
-            const stats = statsFor(w, parts);
-            const owned = st ? weaponOwned(st, w) : null;
-            return `<article class="wl-gs-fav-card">
-                <header><div><b>${esc(w.name)}</b> <span class="wl-gs-chip">${esc(w.classLabel)}</span>
-                    ${owned == null ? '' : `<span class="wl-gs-chip ${owned ? 'ok' : 'need'}">${owned ? 'Owned' : 'Not found yet'}</span>`}</div></header>
-                <ul class="wl-gs-slots">${rows.map(r => `<li><span>${esc(r.slot.label)}</span><b>${r.part ? esc(r.part.name) : '—'}</b></li>`).join('')}</ul>
-                ${statBarsHtml(stats, true)}
-            </article>`;
+            return weaponBuildHtml(cat, s, w, st, '');
         }).join('');
         return `<div class="wl-gs-fav" id="wlGsFav"><div class="wl-gs-fav-h"><i class="fas fa-star"></i> Favorite Weapon(s)</div>
             <div class="wl-gs-fav-grid">${cards}</div></div>`;
     }
     function profileCardHtml(save, data) {
         const s = slimSave(save);
-        if (!s.favorites.length) return '';
-        ensureStyles();
         const cat = catalog(data || {});
-        return `<div class="wl-gs-profile">${favoriteCardHtml(cat, s, null, { hideEmpty: true })}</div>`;
+        const loadoutHtml = loadoutCardHtml(cat, s, null, { hideEmpty: true });
+        const favHtml = s.favorites.length ? favoriteCardHtml(cat, s, null, { hideEmpty: true }) : '';
+        if (!loadoutHtml && !favHtml) return '';
+        ensureStyles();
+        return `<div class="wl-gs-profile">${loadoutHtml}${favHtml}</div>`;
     }
 
     const UI = { filter: 'all', q: '', cls: '', selected: '', slot: 'scope' };
@@ -367,10 +438,15 @@
         const favs = st.gunsmith.favorites;
         const cat = catalog(st.gameData || {});
         const names = favs.map(id => (cat.weapons.find(w => w.id === id) || {}).name).filter(Boolean);
+        const lo = resolveLoadout(st.gunsmith, cat);
+        const p1 = weaponById(cat, lo.primary1);
+        const p2 = weaponById(cat, lo.primary2);
         if (st.wallet) {
-            if (names[0]) st.wallet.pf_favweapon = names[0];
+            if (p1) st.wallet.pf_favweapon = p1.name;
+            else if (names[0]) st.wallet.pf_favweapon = names[0];
             else if (st.wallet.pf_favweapon && cat.weapons.some(w => w.name === st.wallet.pf_favweapon)) st.wallet.pf_favweapon = '';
-            if (names[1]) st.wallet.pf_favweapon2 = names[1];
+            if (p2) st.wallet.pf_favweapon2 = p2.name;
+            else if (names[1]) st.wallet.pf_favweapon2 = names[1];
             else if (st.wallet.pf_favweapon2 && cat.weapons.some(w => w.name === st.wallet.pf_favweapon2)) st.wallet.pf_favweapon2 = '';
         }
         if (typeof st.saveProgress !== 'function') return;
@@ -399,7 +475,7 @@
         });
         const selected = cat.weapons.find(w => w.id === UI.selected) || list[0] || cat.weapons[0];
         if (selected) UI.selected = selected.id;
-        return `${favoriteCardHtml(cat, save, st)}
+        return `${loadoutCardHtml(cat, save, st)}${favoriteCardHtml(cat, save, st)}
             <div class="wl-gs-toolbar">
                 <div class="wl-gs-toggle" role="tablist">
                     <button type="button" class="wl-gs-btn${UI.filter === 'owned' ? ' on' : ''}" data-gs-filter="owned">Owned / Found (${ownedN})</button>
@@ -417,9 +493,12 @@
     function weaponRow(st, save, w) {
         const owned = weaponOwned(st, w);
         const fav = save.favorites.indexOf(w.id) >= 0;
+        const assigned = loadoutSlotOf(save, w.id);
+        const slotChip = assigned.length ? `<span class="wl-gs-chip ok">${assigned.map(id => (LOADOUT_SLOTS.find(s => s.id === id) || {}).label || id).join(' · ')}</span>` : '';
         return `<div class="wl-gs-wep${UI.selected === w.id ? ' on' : ''}" data-gs-select="${esc(w.id)}" role="listitem">
             <button type="button" class="wl-gs-star${fav ? ' on' : ''}" data-gs-fav="${esc(w.id)}" aria-label="${fav ? 'Unfavorite' : 'Favorite'} ${esc(w.name)}">${fav ? '★' : '☆'}</button>
             <div class="wl-gs-wep-t"><b>${esc(w.name)}</b><span>${esc(w.classLabel)}${w.region ? ' · ' + esc(w.region) : ''}</span></div>
+            ${slotChip}
             <span class="wl-gs-chip ${owned ? 'ok' : 'need'}">${owned ? 'Owned' : 'Need'}</span>
         </div>`;
     }
@@ -433,8 +512,12 @@
         return `<div class="wl-gs-detail-h">
                 <div><b>${esc(w.name)}</b> <span class="wl-gs-chip">${esc(w.classLabel)}</span>
                     <span class="wl-gs-chip ${weaponOwned(st, w) ? 'ok' : 'need'}">${weaponOwned(st, w) ? 'Owned / Found' : 'Not found yet'}</span></div>
-                <button type="button" class="wl-gs-btn${fav ? ' on' : ''}" data-gs-fav="${esc(w.id)}">${fav ? '★ Favorited' : '☆ Favorite / Primary'}</button>
+                <button type="button" class="wl-gs-btn${fav ? ' on' : ''}" data-gs-fav="${esc(w.id)}">${fav ? '★ Favorited' : '☆ Favorite'}</button>
             </div>
+            <div class="wl-gs-assign">${LOADOUT_SLOTS.filter(slot => slotFits(slot.id, w)).map(slot => {
+                const on = save.loadout[slot.id] === w.id;
+                return `<button type="button" class="wl-gs-btn${on ? ' on' : ''}" data-gs-assign="${esc(slot.id)}" data-gs-weapon="${esc(w.id)}">${on ? '✓ ' : ''}${esc(slot.label)}</button>`;
+            }).join('')}</div>
             ${w.location ? `<p class="wl-gs-mute">${esc(w.location)}</p>` : ''}
             ${statBarsHtml(stats)}
             <div class="wl-gs-slotbar">${SLOTS.map(s => {
@@ -513,6 +596,9 @@
             .wl-gs-profile .wl-gs-fav-h { color: var(--accent, #ff5f1f); }
             .wl-gs-profile .wl-gs-fav-card { background: rgba(127,127,127,.08); }
             .wl-gs-profile .wl-gs-slots span, .wl-gs-profile .wl-gs-mute, .wl-gs-profile .wl-gs-stat-k span { color: var(--mute, #9aa4b2); }
+            .wl-gs-slot-k { display: block; font-size: .68rem; letter-spacing: .06em; text-transform: uppercase; color: #fdba74; font-weight: 900; margin-bottom: 2px; }
+            .wl-gs-assign { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+            .wl-gs-fav-card.is-empty { opacity: .8; }
         `;
         document.head.appendChild(style);
     }
@@ -520,7 +606,7 @@
     function bind(rootEl, st) {
         if (!rootEl) return;
         rootEl.onclick = (e) => {
-            const t = e.target.closest('[data-gs-filter],[data-gs-class],[data-gs-select],[data-gs-fav],[data-gs-slot],[data-gs-equip]');
+            const t = e.target.closest('[data-gs-filter],[data-gs-class],[data-gs-select],[data-gs-fav],[data-gs-slot],[data-gs-equip],[data-gs-assign]');
             if (!t || !rootEl.contains(t)) return;
             e.preventDefault();
             e.stopPropagation();
@@ -528,7 +614,20 @@
             else if (t.hasAttribute('data-gs-class')) UI.cls = t.getAttribute('data-gs-class') || '';
             else if (t.dataset.gsSelect) UI.selected = t.dataset.gsSelect;
             else if (t.dataset.gsSlot && !t.dataset.gsEquip) UI.slot = t.dataset.gsSlot;
-            else if (t.dataset.gsFav) {
+            else if (t.dataset.gsAssign) {
+                const save = currentSave(st);
+                const slot = t.dataset.gsAssign;
+                const wid = t.dataset.gsWeapon;
+                const cat = catalog(st.gameData || {});
+                const weapon = weaponById(cat, wid);
+                if (!slotFits(slot, weapon)) return;
+                if (save.loadout[slot] === wid) save.loadout[slot] = '';
+                else {
+                    save.loadout[slot] = wid;
+                    if (save.favorites.indexOf(wid) < 0) save.favorites.push(wid);
+                }
+                persist(st);
+            } else if (t.dataset.gsFav) {
                 const save = currentSave(st);
                 const id = t.dataset.gsFav;
                 const i = save.favorites.indexOf(id);
@@ -575,8 +674,8 @@
     }
 
     return {
-        SLOTS, CLASSES, STATS, catalog, familyKey, classId, slimSave, emptySave, hasFavorites,
-        weaponOwned, partFound, statsFor, partMods, partsFor, findPart,
-        sectionHtml, profileCardHtml, favoriteCardHtml, mount, refresh, persist
+        SLOTS, CLASSES, STATS, LOADOUT_SLOTS, catalog, familyKey, classId, slimSave, emptySave, hasFavorites, hasLoadout,
+        resolveLoadout, slotFits, weaponOwned, partFound, statsFor, partMods, partsFor, findPart,
+        sectionHtml, profileCardHtml, favoriteCardHtml, loadoutCardHtml, weaponBuildHtml, ensureStyles, mount, refresh, persist
     };
 }));

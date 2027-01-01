@@ -1476,6 +1476,12 @@ window.appState.applyStateToUI = function() {
     applyFriendMarks();
     updateGameMetrics();
     if (window.WWWildlandsGunsmith && typeof isWildlandsTracker === 'function' && isWildlandsTracker()) WWWildlandsGunsmith.refresh(this);
+    const wlPlayers = document.getElementById('wildlandsPlayersLink');
+    if (wlPlayers) {
+        const on = typeof isWildlandsTracker === 'function' && isWildlandsTracker();
+        wlPlayers.hidden = !on;
+        if (on) wlPlayers.href = 'wildlands-players.html?platform=' + encodeURIComponent(this.platformDocKey() || this.platform || 'ps');
+    }
 };
 
 // Game poster art as the page wallpaper (cards stay 75% opaque on top).
@@ -2628,6 +2634,12 @@ function ensureUniversalStyles() {
         .wm-wrap.hide-got .wm-pin.got { display: none; }
         .wm-pin.off, .wm-pin.miss { display: none; }
         .wm-pin.sel { outline: 2px solid #fff; outline-offset: 1px; z-index: 2; }
+        .wm-pin.unidad { box-shadow: 0 0 0 2px #a855f7, 0 0 8px rgba(168,85,247,.9); border-radius: 50%; }
+        .wm-pin.unidad.got { box-shadow: 0 0 0 2px #c084fc; }
+        .game-item-card.unidad { border-color: #a855f7; box-shadow: 0 0 0 1px rgba(168,85,247,.45); }
+        .unidad-badge { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: #6d28d9; color: #f5f3ff; font-size: 0.68rem; font-weight: 800; letter-spacing: 0.04em; vertical-align: middle; }
+        .wm-pop.unidad { border-color: #a855f7; }
+        .wm-legend .unidad-key i { background: #a855f7; }
         .wm-pin.hit, .wm-pin.focus { opacity: 1; filter: drop-shadow(0 1px 1px rgba(0,0,0,.95)) drop-shadow(0 0 2px rgba(0,0,0,.75)); z-index: 2; }
         .wm-wrap.hide-got .wm-pin.got.hit, .wm-wrap.hide-got .wm-pin.got.focus, .wm-pin.off.focus { display: block; }
         .wm-pin.focus { animation: wmPulse 1.2s ease-out 3; }
@@ -2637,6 +2649,7 @@ function ensureUniversalStyles() {
         .wm-view-btn:hover { background: #1e293b; color: #fff; }
         .wm-bar { position: relative; z-index: 6; min-height: 32px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 10px; overflow: visible; }
         .wm-chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 999px; border: 1px solid #334155; background: #0f172a; color: #e2e8f0; font-size: .75rem; font-weight: 800; cursor: pointer; }
+        .wm-chip.unidad-key { cursor: default; border-color: #a855f7; color: #e9d5ff; }
         .wm-chip.off { opacity: .4; }
         .wm-chip i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
         .wm-chip img { width: 14px; height: 14px; }
@@ -2932,6 +2945,26 @@ const WM_MAP_ICONS = {
     major_intel: 'major-intel.png',
     intel: 'intel.png'
 };
+// Unidad camps in Wildlands are purple. F.O.B.s, M.O.B.s, and Observation Posts
+// are Unidad even when the card text omits the faction name. Store packs that
+// merely mention Unidad vehicles stay unmarked.
+function isUnidadSite(it, group) {
+    if (!it) return false;
+    const g = String(group || '');
+    if (/^store_/.test(g)) return false;
+    const loc = String(it.location || it.sub || '');
+    if (/^in-game store/i.test(loc)) return false;
+    // Location is the place. A Kingslayer file named after a Unidad MOB is not
+    // itself a Unidad camp unless the pickup sits at that camp.
+    const place = [it.location, it.sub].map(x => String(x || '')).join(' \n ');
+    const name = [it.name, it.title].map(x => String(x || '')).join(' ');
+    const guide = String(it.guide || it.body || '');
+    const camp = (s) => /\bunidad\b/i.test(s) || /\bF\.?\s*O\.?\s*B\.?\b/i.test(s) || /\bM\.?\s*O\.?\s*B\.?\b/i.test(s) || /observation\s+post/i.test(s);
+    if (camp(place)) return true;
+    if (/\bunidad\b.{0,24}(base|camp|outpost|f\.?o\.?b|m\.?o\.?b|observation|hospital|clinic)/i.test(name)) return true;
+    if (/unidad.{0,40}(base|camp|outpost|f\.?o\.?b|m\.?o\.?b|observation|hospital|clinic|blacksite|checkpoint)|(base|camp|outpost|f\.?o\.?b|observation\s+post).{0,20}unidad/i.test(guide)) return true;
+    return false;
+}
 function wmMapIconFile(group, label) {
     const key = String(group || '');
     if (WM_MAP_ICONS[key]) return WM_MAP_ICONS[key];
@@ -2964,10 +2997,11 @@ function worldMapHtml(data) {
             if (!it || it.map_x == null || it.map_y == null) return;
             const title = escapeHtml((it.region ? it.region + ' · ' : '') + (it.name || ''));
             const pos = `left:${it.map_x * 100}%;top:${it.map_y * 100}%;`;
+            const unidad = isUnidadSite(it, l.group) ? ' unidad' : '';
             if (file) {
-                pins.push(`<button type="button" class="wm-pin" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}" title="${title}" aria-label="${title}"><img src="${WM_MAP_ICON_DIR}${file}" alt=""></button>`);
+                pins.push(`<button type="button" class="wm-pin${unidad}" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}" title="${title}" aria-label="${title}"><img src="${WM_MAP_ICON_DIR}${file}" alt=""></button>`);
             } else {
-                pins.push(`<button type="button" class="wm-pin wm-pin-fallback" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}background:${escapeHtml(l.color || '#fff')}" title="${title}" aria-label="${title}"></button>`);
+                pins.push(`<button type="button" class="wm-pin wm-pin-fallback${unidad}" data-g="${escapeHtml(l.group)}" data-id="${escapeHtml(it.id)}" style="${pos}background:${escapeHtml(l.color || '#fff')}" title="${title}" aria-label="${title}"></button>`);
             }
         });
     });
@@ -2976,12 +3010,13 @@ function worldMapHtml(data) {
         <div class="section-content">
             <div class="wm-bar">
                 ${layers.map(l => `<button type="button" class="wm-chip${wmState.layersOn[l.group] === false ? ' off' : ''}" data-layer="${escapeHtml(l.group)}">${wmLayerMarkHtml(l)}${escapeHtml(l.label)}</button>`).join('')}
+                <span class="wm-chip unidad-key" title="Purple ring marks a Unidad F.O.B., M.O.B., Observation Post, or other Unidad site"><i style="background:#a855f7"></i>Unidad</span>
                 <button type="button" class="wm-chip" id="wmGotBtn">${wmState.hideGot ? '👁 Show collected' : '🙈 Hide collected'}</button>
                 <span class="wm-count" id="wmCount"></span>
             </div>
             <div class="wm-wrap${wmState.hideGot ? ' hide-got' : ''}" id="wmWrap">
                 <div class="wm-inner" id="wmInner"><img src="${escapeHtml(wm.image_url)}" alt="Map">${pins.join('')}</div>
-                <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}>${wmLayerMarkHtml(l)}${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
+                <div class="wm-legend" id="wmLegend">${layers.map(l => `<div data-layer="${escapeHtml(l.group)}"${wmState.layersOn[l.group] === false ? ' class="off"' : ''}>${wmLayerMarkHtml(l)}${escapeHtml(l.label)}<small data-count="${escapeHtml(l.group)}"></small></div>`).join('')}<div class="unidad-key" style="cursor:default;"><i style="background:#a855f7"></i>Unidad site</div><div style="cursor:default;opacity:.7;"><i style="background:#64748b;opacity:.4"></i>Collected (dimmed)</div></div>
                 <div class="wm-zoom"><button type="button" data-z="in">+</button><button type="button" data-z="out">−</button><button type="button" data-z="reset">⟲</button></div>
                 <div class="wm-pop" id="wmPop" hidden></div>
             </div>
@@ -3050,8 +3085,10 @@ function wmShowPop() {
     const it = appState.collectibles[g]?.items?.[id]; if (!it) { pop.hidden = true; return; }
     const pin = document.querySelector(`.wm-pin[data-g="${CSS.escape(g)}"][data-id="${CSS.escape(id)}"]`); if (pin) pin.classList.add('sel');
     const friends = toArr(appState.friendsProgress).filter(f => f.hasSave && f.done && (f.done.has(id) || (it.bonus_for && f.done.has('bonus:' + it.bonus_for.id)))).map(f => friendBadge(f, '')).join('');
+    const unidad = isUnidadSite(it, g);
+    pop.classList.toggle('unidad', unidad);
     pop.innerHTML = `<button type="button" class="wm-pop-x" onclick="wmState.sel=null;wmShowPop()">✕</button>
-        <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}</div>
+        <div style="font-size:.68rem;color:#94a3b8;font-weight:800;text-transform:uppercase;">${escapeHtml(it.region || '')}${unidad ? ' <span class="unidad-badge">UNIDAD</span>' : ''}</div>
         <b>${escapeHtml(it.name || id)}</b>
         <div style="margin:3px 0 6px;color:#cbd5e1;">${escapeHtml(it.location || '')}</div>
         ${it.guide ? `<div style="color:#94a3b8;max-height:5.5em;overflow:auto;">${escapeHtml(it.guide)}</div>` : ''}
@@ -3155,14 +3192,15 @@ function buildItemCard(o) {
     const bonusHtml = o.bonus
         ? `<button type="button" class="bonus-star-btn" data-bonus-id="${escapeHtml(o.id)}" data-bonus-group="${escapeHtml(o.group || '')}" title="${escapeHtml(o.bonus.name || 'Bonus Medal')}: ${escapeHtml(o.bonus.desc || '')}" onclick="appState.toggleBonus('${escapeHtml(o.id)}', '${escapeHtml(o.group || '')}')">★</button>`
         : '';
+    const unidad = isUnidadSite(o, o.group);
     return `
-    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
+    <div class="trophy-card game-item-card${o.type === 'trophy' && hasMore ? ' more-open' : ''}${unidad ? ' unidad' : ''}" data-id="${escapeHtml(o.id)}" data-type="${o.type}"${groupAttr}${coordAttr}${unidad ? ' data-unidad="1"' : ''}${o.unit ? ` data-unit="${escapeHtml(o.unit)}" data-goal="${Number(o.progressGoal) || 0}"` : ''} data-search="${escapeHtml(search)}">
         <div style="display:flex; justify-content:space-between; align-items:flex-start;">
             <div class="${hasMore ? 'card-more-toggle' : ''}" style="display:flex; gap:10px; align-items:center; min-width:0; flex:1 1 auto; ${hasMore ? 'cursor:pointer;' : ''}"${hasMore ? ` onclick="this.closest('.game-item-card').classList.toggle('more-open')"` : ''}>
                 ${img ? `<img src="${img}" alt="" loading="lazy" style="${o.wideImg ? 'width:96px; height:40px; object-fit:contain; background:#0f172a;' : 'width:40px; height:40px; object-fit:cover;'} border-radius:6px; flex:0 0 auto;" onerror="this.style.display='none'">` : ''}
                 <div style="min-width:0;">
                     <span class="trophy-rank ${o.badgeClass || 'rank-bronze'}">${escapeHtml(o.badge || '')}</span>${o.code ? ` <span class="item-code" title="Type this code in search to jump to it">${escapeHtml(o.code)}</span>` : ''}
-                    <h3 style="color:#fff; font-size:0.95rem; margin-top:4px;">${escapeHtml(o.title || '')}${hasMore ? ' <span class="card-chevron">▾</span>' : ''}<span class="coord-near" hidden></span></h3>
+                    <h3 style="color:#fff; font-size:0.95rem; margin-top:4px;">${escapeHtml(o.title || '')}${unidad ? ' <span class="unidad-badge">UNIDAD</span>' : ''}${hasMore ? ' <span class="card-chevron">▾</span>' : ''}<span class="coord-near" hidden></span></h3>
                     ${o.sub ? `<div class="card-sub" style="font-size:0.75rem; color:#94a3b8;">${escapeHtml(o.sub)}</div>` : ''}
                 </div>
             </div>

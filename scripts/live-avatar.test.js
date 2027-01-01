@@ -35,7 +35,7 @@ assert.ok(universal.includes('watchOwnProfileLive'), 'game tracker header follow
 assert.ok(common.includes("avatarLive.avRef.on('value'"), 'mobile games keep the player avatar live');
 assert.ok(hub.includes('ww-shell.js?v=20261229e'), 'mobile games hub loads the site menu bar');
 assert.ok(shell.includes('ww-social.js?v=20261229d'), 'shell cache-busts the live social script');
-assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v24'"), 'service worker cache version bumped');
+assert.ok(sw.includes("CACHE_NAME = 'ww-shell-v25'"), 'service worker cache version bumped');
 assert.ok(profile.includes('assets/ww-social.js?v=20261229d'), 'profile cache-busts ww-social.js');
 
 console.log('live avatar sync ok');

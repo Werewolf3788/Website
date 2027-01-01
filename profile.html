@@ -24,7 +24,7 @@
 <script src="assets/ww-social.js?v=20261229d"></script>
 <script src="assets/now-playing.js?v=20261229b"></script>
 <script src="assets/track-score.js?v=20261227b"></script>
-<script src="assets/wildlands-gunsmith.js?v=20261229a"></script>
+<script src="assets/wildlands-gunsmith.js?v=20270101a"></script>
 <script src="assets/ww-friend.js?v=20261229d"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="assets/ww-shell.js?v=20261229e"></script>
@@ -719,7 +719,7 @@ function wlSkillsCard(saved) {
     </div></div>`;
 }
 function wlGunsmithCard(gs) {
-  if (!gs || !window.WWWildlandsGunsmith || !WWWildlandsGunsmith.hasFavorites(gs)) return '';
+  if (!gs || !window.WWWildlandsGunsmith || !(WWWildlandsGunsmith.hasFavorites(gs) || (WWWildlandsGunsmith.hasLoadout && WWWildlandsGunsmith.hasLoadout(gs)))) return '';
   if (!wlDefs) { loadWlDefs(); return ''; }
   const raw = wlDefs._raw;
   if (!raw) return '';
