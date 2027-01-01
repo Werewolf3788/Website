@@ -24,7 +24,8 @@
 <script src="assets/ww-social.js?v=20261229d"></script>
 <script src="assets/now-playing.js?v=20261229b"></script>
 <script src="assets/track-score.js?v=20261227b"></script>
-<script src="assets/wildlands-gunsmith.js?v=20261229a"></script>
+<script src="assets/wildlands-gunsmith.js?v=20270101a"></script>
+<script src="assets/wildlands-tier.js?v=20270101b"></script>
 <script src="assets/ww-friend.js?v=20261229d"></script>
 <style id="ww-reserve">@media (min-width:768px) and (pointer:fine){[data-ww-nav-slot]:empty{min-height:44px}}</style>
     <script defer src="assets/ww-shell.js?v=20261229e"></script>
@@ -677,7 +678,7 @@ function wlHas(w) { return !!w && (num(w.level) > 1 || WL_GROUPS.some(g => g[1].
 function wlCard(w) {
   const val = (k, u) => { const v = String(w['pf_' + k] || '').trim(); return v ? esc(v) + (/^\d+(\.\d+)?$/.test(v) ? esc(u) : '') : '<span class="mute">&mdash;</span>'; };
   return `<div style="margin:.2rem 0 .9rem;padding:.8rem;border-radius:.8rem;background:rgba(127,127,127,.1)">
-    <div style="display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.5rem"><div style="font-weight:800"><i class="fas fa-crosshairs"></i> Wildlands profile</div><div class="mono" style="font-weight:800;color:#67e8f9">Level ${num(w.level) || 1}</div></div>
+    <div style="display:flex;gap:.8rem;align-items:baseline;flex-wrap:wrap;margin-bottom:.5rem"><div style="font-weight:800"><i class="fas fa-crosshairs"></i> Wildlands profile</div><div class="mono" style="font-weight:800;color:#67e8f9">${(window.WWWildlandsTier && WWWildlandsTier.read(w).active) ? ('TIER ' + WWWildlandsTier.read(w).tier + ' · Level ' + (num(w.level) || 1)) : ('Level ' + (num(w.level) || 1))}</div></div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.7rem">
     ${WL_GROUPS.map(g => `<div><div class="mute" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;margin-bottom:.2rem">${g[0]}</div>${g[1].map(f => `<div style="display:flex;justify-content:space-between;gap:.6rem;font-size:.82rem;padding:.12rem 0"><span class="mute">${f[1]}</span><b>${val(f[0], f[2])}</b></div>`).join('')}</div>`).join('')}
     </div></div>`;
@@ -719,7 +720,7 @@ function wlSkillsCard(saved) {
     </div></div>`;
 }
 function wlGunsmithCard(gs) {
-  if (!gs || !window.WWWildlandsGunsmith || !WWWildlandsGunsmith.hasFavorites(gs)) return '';
+  if (!gs || !window.WWWildlandsGunsmith || !(WWWildlandsGunsmith.hasFavorites(gs) || (WWWildlandsGunsmith.hasLoadout && WWWildlandsGunsmith.hasLoadout(gs)))) return '';
   if (!wlDefs) { loadWlDefs(); return ''; }
   const raw = wlDefs._raw;
   if (!raw) return '';
