@@ -76,7 +76,7 @@ assert.ok(gsJs.includes("saveProgress(['gunsmith', 'wallet'])"), 'signed-in Guns
 assert.ok(uni.includes('WWWildlandsGunsmith.sectionHtml'), 'Wildlands tracker renders the Gunsmith section');
 assert.ok(gsJs.includes('category-section section-collapsed" id="wlGunsmithSection"'), 'Gunsmith starts collapsed so it does not flood the tracker');
 assert.ok(allHtml.includes('wildlands-gunsmith.js?v=20270101c'), 'cache-bust Gunsmith script');
-assert.ok(allHtml.includes('Universal.js?v=20270101h'), 'cache-bust Universal.js after Wildlands high-res map tiles');
+assert.ok(allHtml.includes('Universal.js?v=20270101i'), 'cache-bust Universal.js after Wildlands high-res map tiles');
 assert.ok(allHtml.includes('width: 85vw'), 'desktop tracker layout uses 85vw');
 assert.ok(profile.includes('wildlands-gunsmith.js?v=20270101b'), 'profile loads the Gunsmith renderer');
 assert.ok(profile.includes('wlGunsmithCard(t.gs)'), 'profile tracking rows show favorite weapons');
