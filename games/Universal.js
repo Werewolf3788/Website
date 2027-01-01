@@ -1554,7 +1554,7 @@ function updateGameMetrics() {
             const kills = missions.filter(c => /^kill_/.test(c.getAttribute('data-id')));
             const props = missions.filter(c => /^prop_/.test(c.getAttribute('data-id')));
             if (story.length) boxes.push(box('Missions', `${doneOf(story)}/${story.length}`, [kills.length ? `Kill challenges ${doneOf(kills)}/${kills.length}` : '', props.length ? `Propaganda ${doneOf(props)}/${props.length}` : ''].filter(Boolean).join(' · ')));
-            else if (isWildlandsTracker()) boxes.push(`<div class="metric-card" role="button" tabindex="0" style="cursor:pointer" onclick="document.getElementById('wlStoryMissions')&&document.getElementById('wlStoryMissions').scrollIntoView({behavior:'smooth',block:'start'})" title="Open Story Missions"><span class="metric-label">Story Missions</span><span class="metric-value">${doneOf(missions)}/${missions.length}</span><span class="metric-sub">Tap for approach, fail warnings, and loadouts</span></div>`);
+            else if (isWildlandsTracker()) boxes.push(`<div class="metric-card" role="button" tabindex="0" style="cursor:pointer" onclick="window.WWWildlandsStoryMissions&&WWWildlandsStoryMissions.openSection?WWWildlandsStoryMissions.openSection():(document.getElementById('wlStoryMissions')&&document.getElementById('wlStoryMissions').scrollIntoView({behavior:'smooth',block:'start'}))" title="Open Story Missions"><span class="metric-label">Story Missions</span><span class="metric-value">${doneOf(missions)}/${missions.length}</span><span class="metric-sub">Tap for approach, fail warnings, and loadouts</span></div>`);
             else boxes.push(box('Missions', `${doneOf(missions)}/${missions.length}`));
         }
         const coll = of('collectible');
@@ -1883,13 +1883,17 @@ function wildlandsCoopContext() {
         friendCode: st.myFriendCode || '',
         platform: (typeof st.platformDocKey === 'function' && st.platformDocKey()) || st.platform,
         wildlands: typeof isWildlandsTracker === 'function' && isWildlandsTracker(),
-        friends: (st.friendsProgress || []).filter(f => !f.hidden).map(f => ({ friend_code: f.code, name: f.name, code: f.code }))
+        friends: (st.friendsProgress || []).filter(f => !f.hidden).map(f => ({
+            friend_code: f.code, name: f.name, code: f.code, hasSave: !!f.hasSave, platform: f.platform || '',
+            nowPlays: f.nowPlays || [],
+            playingWildlands: (f.nowPlays || []).some(p => p && !p.last && /wildlands|ghost recon/i.test(String(p.title || '')))
+        }))
     };
 }
 function bindWildlandsCoopSync() {
     if (!window.WWWildlandsCoopSync) return;
     WWWildlandsCoopSync.bind({
-        rtdb,
+        firestore,
         getContext: wildlandsCoopContext,
         isDone: (mark) => WWWildlandsCoopSync.isItemDone(appState, mark),
         applyRemote: applyWildlandsCoopRemote,

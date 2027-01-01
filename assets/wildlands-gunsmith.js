@@ -459,7 +459,7 @@
         const cat = catalog(st.gameData);
         const save = currentSave(st);
         if (!UI.selected && cat.weapons[0]) UI.selected = save.favorites[0] || cat.weapons[0].id;
-        return `<section class="category-section" id="wlGunsmithSection">
+        return `<section class="category-section section-collapsed" id="wlGunsmithSection">
             <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>🔫 My Weapons / Gunsmith Loadout</h2><span class="sec-progress"></span><span>▾</span></div>
             <div class="section-content" id="wlGunsmithRoot">${innerHtml(st, cat, save)}</div>
         </section>`;

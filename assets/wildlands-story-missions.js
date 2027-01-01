@@ -14,7 +14,7 @@
         { id: 'timed', label: 'Timed' },
         { id: 'keep_alive', label: 'Keep Alive' }
     ];
-    const UI = { province: '', approach: '', fail: '', q: '', incomplete: false };
+    const UI = { province: '', approach: '', fail: '', q: '', incomplete: false, openGroups: {} };
 
     function esc(s) {
         return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -76,6 +76,13 @@
         const hay = [m.title, m.province, m.pack, m.kind, m.dontFail, m.brief, m.unlock, (m.fails || []).join(' '), m.approach].join(' ').toLowerCase();
         return q.split(/\s+/).every(w => hay.includes(w));
     }
+    function filtersActive() {
+        return !!(UI.province || UI.approach || UI.fail || UI.incomplete || String(UI.q || '').trim());
+    }
+    function searchHay(m) {
+        return [m.title, m.province, m.pack, m.kind, m.dontFail, m.brief, m.unlock, (m.fails || []).join(' '), m.approach, m.id]
+            .join(' ').toLowerCase().replace(/[^a-z0-9áéíóúñü#]+/g, ' ').trim();
+    }
     function approachLabel(cat, id) {
         return (cat.approachLabels && cat.approachLabels[id]) || id;
     }
@@ -99,7 +106,7 @@
         const load = m.loadout || {};
         const gadgets = Array.isArray(load.gadgets) ? load.gadgets.join(' · ') : '';
         return `
-            <article class="trophy-card game-item-card wl-sm-card${m.unidad ? ' is-unidad' : ''}${m.approach === 'stealth_required' ? ' is-stealth-lock' : ''}" data-id="${esc(m.id)}" data-type="mission" data-province="${esc(m.province)}" data-approach="${esc(m.approach)}">
+            <article class="trophy-card game-item-card wl-sm-card${m.unidad ? ' is-unidad' : ''}${m.approach === 'stealth_required' ? ' is-stealth-lock' : ''}" data-id="${esc(m.id)}" data-type="mission" data-province="${esc(m.province)}" data-approach="${esc(m.approach)}" data-search="${esc(searchHay(m))}">
                 <div class="wl-sm-card-top">
                     <div>
                         <span class="wl-sm-prov">${esc(m.province)}</span>
@@ -158,18 +165,23 @@
         const camp = campaignProgress(st, cat);
         const all = overallProgress(st, cat);
         const { visible, groups } = groupMissions(cat, st);
-        const body = groups.map(g => `
-            <section class="wl-sm-group">
-                <header class="wl-sm-group-h">
+        const expandGroups = filtersActive();
+        const body = groups.map(g => {
+            const open = expandGroups || !!(UI.openGroups && UI.openGroups[g.key]);
+            return `
+            <section class="category-section wl-sm-group${open ? '' : ' section-collapsed'}" data-sm-group="${esc(g.key)}">
+                <div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')">
                     ${g.image ? `<img src="${esc(provinceImg(g.image))}" alt="" onerror="this.style.display='none'">` : ''}
                     <div>
-                        <h3>${esc(g.title)}</h3>
+                        <h2>${esc(g.title)}</h2>
                         <p>${esc(g.sub)}</p>
                     </div>
                     <span class="sec-progress${g.progress.done === g.progress.total && g.progress.total ? ' is-complete' : ''}">${esc(g.progress.label)}</span>
-                </header>
-                <div class="trophy-grid">${g.list.map(m => cardHtml(cat, m, st)).join('')}</div>
-            </section>`).join('') || '<p class="wl-sm-empty">No missions match those filters.</p>';
+                    <span>▾</span>
+                </div>
+                <div class="section-content"><div class="trophy-grid">${g.list.map(m => cardHtml(cat, m, st)).join('')}</div></div>
+            </section>`;
+        }).join('') || '<p class="wl-sm-empty">No missions match those filters.</p>';
         return `
             <div class="wl-sm-head">
                 <div>
@@ -189,16 +201,43 @@
     function jumpHtml() {
         return `<nav class="wl-sm-jump" id="wlStoryJump" aria-label="Wildlands tracker jumps">
             <a href="#wlStoryMissions">Story Missions</a>
-            <a href="#wlGunsmithRoot">Gunsmith</a>
+            <a href="#wlGunsmithSection">Gunsmith</a>
             <a href="#section-container">Full tracker</a>
         </nav>`;
+    }
+    function sectionHeaderHtml(st, cat) {
+        const all = cat ? overallProgress(st, cat) : { label: '' };
+        return `<div class="category-header" onclick="this.parentElement.classList.toggle('section-collapsed')"><h2>Story Missions</h2><span class="sec-progress">${esc(all.label)}</span><span>▾</span></div>`;
     }
     function sectionHtml(st) {
         const cat = catalogOf(st && st.gameData);
         if (!cat) {
-            return `<section class="category-section wl-sm-section" id="wlStoryMissions"><div class="section-content" id="wlStoryMissionsRoot"><p class="wl-sm-empty">Loading Story Missions…</p></div></section>`;
+            return `<section class="category-section section-collapsed wl-sm-section" id="wlStoryMissions">${sectionHeaderHtml(st, null)}<div class="section-content" id="wlStoryMissionsRoot"><p class="wl-sm-empty">Loading Story Missions…</p></div></section>`;
         }
-        return `<section class="category-section wl-sm-section" id="wlStoryMissions"><div class="section-content" id="wlStoryMissionsRoot">${innerHtml(st, cat)}</div></section>`;
+        return `<section class="category-section section-collapsed wl-sm-section" id="wlStoryMissions">${sectionHeaderHtml(st, cat)}<div class="section-content" id="wlStoryMissionsRoot">${innerHtml(st, cat)}</div></section>`;
+    }
+    function openSection() {
+        if (typeof document === 'undefined') return;
+        const sec = document.getElementById('wlStoryMissions');
+        if (!sec) return;
+        sec.classList.remove('section-collapsed');
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function openGunsmith() {
+        if (typeof document === 'undefined') return;
+        const sec = document.getElementById('wlGunsmithSection');
+        if (!sec) return;
+        sec.classList.remove('section-collapsed');
+        sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function captureOpenGroups(rootEl) {
+        const open = {};
+        if (!rootEl) return open;
+        rootEl.querySelectorAll('.wl-sm-group').forEach(sec => {
+            const key = sec.getAttribute('data-sm-group');
+            if (key && !sec.classList.contains('section-collapsed')) open[key] = true;
+        });
+        return open;
     }
     function ensureStyles() {
         if (typeof document === 'undefined' || document.getElementById('wlSmStyles')) return;
@@ -208,13 +247,14 @@
             .wl-sm-jump { display:flex; flex-wrap:wrap; gap:8px; margin:0; flex: 1 1 100%; }
             .wl-sm-jump a { display:inline-flex; align-items:center; min-height:40px; padding:8px 12px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:#131d31; color:#f8fafc; font-weight:800; font-size:.82rem; }
             .wl-sm-jump a:first-child { border-color:#ff5500; background:rgba(255,85,0,.16); }
-            .wl-sm-section { overflow:visible; scroll-margin-top: calc(var(--ww-bar-h, 60px) + 128px); }
+            .wl-sm-section { overflow:hidden; scroll-margin-top: calc(var(--ww-bar-h, 60px) + 128px); }
+            .wl-sm-section.section-collapsed > .section-content,
+            .wl-sm-group.section-collapsed > .section-content { display:none; }
             .uni-search-wrap:has(.wl-sm-jump) { background: #0b1220; }
             @media (max-width: 719px) {
                 .wl-sm-section { scroll-margin-top: calc(var(--ww-bar-h, 60px) + 250px); }
             }
             .wl-sm-input { flex: none; width: 100%; height: 44px; min-height: 44px; max-height: 44px; background: #1e293b; color: #fff; border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 8px 12px; font-size: 0.95rem; outline: none; }
-            .wl-sm-section .section-content { display:block; }
             .wl-sm-head { display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:flex-start; margin-bottom:12px; }
             .wl-sm-kicker { color:#ff5500; font-weight:800; letter-spacing:.08em; text-transform:uppercase; font-size:.72rem; }
             .wl-sm-head h2 { font-family:var(--font-display, 'Chakra Petch', sans-serif); font-size:1.35rem; color:#fff; }
@@ -229,12 +269,12 @@
             .wl-sm-chip { min-height:40px; padding:8px 10px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:#0f172a; color:#e2e8f0; font-weight:800; font-size:.78rem; cursor:pointer; }
             .wl-sm-chip.on { border-color:#ff5500; background:rgba(255,85,0,.2); color:#fff; }
             .wl-sm-check { display:flex; align-items:center; gap:8px; color:#e2e8f0; font-weight:700; font-size:.86rem; min-height:40px; }
-            .wl-sm-group { margin: 0 0 16px; }
-            .wl-sm-group-h { display:flex; align-items:center; gap:10px; margin:0 0 10px; }
-            .wl-sm-group-h img { width:52px; height:36px; object-fit:cover; border-radius:8px; }
-            .wl-sm-group-h h3 { color:#fff; font-size:1.05rem; }
-            .wl-sm-group-h p { color:#94a3b8; font-size:.78rem; }
-            .wl-sm-group-h .sec-progress { margin-left:auto; }
+            .wl-sm-group { margin: 0 0 10px; }
+            .wl-sm-group > .category-header { gap:10px; }
+            .wl-sm-group > .category-header img { width:52px; height:36px; object-fit:cover; border-radius:8px; flex:0 0 auto; }
+            .wl-sm-group > .category-header h2 { color:#fff; font-size:1.05rem; }
+            .wl-sm-group > .category-header p { color:#94a3b8; font-size:.78rem; margin:0; }
+            .wl-sm-group > .category-header .sec-progress { margin-left:auto; }
             .wl-sm-card { display:flex; flex-direction:column; gap:8px; }
             .wl-sm-card.is-unidad { border-color: rgba(168, 85, 247, .7); box-shadow: 0 0 0 1px rgba(168,85,247,.35) inset; }
             .wl-sm-card.is-stealth-lock { border-color: rgba(239, 68, 68, .65); }
@@ -298,6 +338,7 @@
         const searchFocused = document.activeElement && document.activeElement.id === 'wlSmSearch';
         if (searchFocused) keepSearch = true;
         if (!keepSearch) UI.q = ((rootEl.querySelector('#wlSmSearch') || {}).value || UI.q);
+        if (!filtersActive()) UI.openGroups = captureOpenGroups(rootEl);
         rootEl.innerHTML = innerHtml(st, cat);
         bind(rootEl, st);
         paintDone(st);
@@ -306,8 +347,27 @@
             if (search) { search.focus(); search.setSelectionRange(search.value.length, search.value.length); }
         }
     }
+    function bindJumps() {
+        if (typeof document === 'undefined') return;
+        const nav = document.getElementById('wlStoryJump');
+        if (nav && !nav._wlBound) {
+            nav._wlBound = true;
+            nav.addEventListener('click', (e) => {
+                const a = e.target.closest('a');
+                if (!a || !nav.contains(a)) return;
+                const href = a.getAttribute('href') || '';
+                if (href === '#wlStoryMissions') { e.preventDefault(); openSection(); }
+                if (href === '#wlGunsmithSection' || href === '#wlGunsmithRoot') { e.preventDefault(); openGunsmith(); }
+            });
+        }
+        if (!bindJumps._hash) {
+            bindJumps._hash = true;
+            if (typeof location !== 'undefined' && location.hash === '#wlStoryMissions') openSection();
+        }
+    }
     function mount(st) {
         ensureStyles();
+        bindJumps();
         refresh(st);
     }
     function siteRoot() {
@@ -340,7 +400,7 @@
         if (cEl) cEl.textContent = camp.label;
         if (aEl) aEl.textContent = all.label;
         document.querySelectorAll('#wlStoryMissions .wl-sm-group').forEach(sec => {
-            const title = ((sec.querySelector('h3') || {}).textContent || '').trim();
+            const title = ((sec.querySelector('h2') || {}).textContent || '').trim();
             const badge = sec.querySelector('.sec-progress');
             if (!badge) return;
             const prog = title === 'Special Operations & Last Rites'
@@ -349,6 +409,12 @@
             badge.textContent = prog.label;
             badge.classList.toggle('is-complete', prog.total > 0 && prog.done === prog.total);
         });
+        const outer = document.querySelector('#wlStoryMissions > .category-header .sec-progress');
+        if (outer) {
+            const all = overallProgress(st, cat);
+            outer.textContent = all.label;
+            outer.classList.toggle('is-complete', all.total > 0 && all.done === all.total);
+        }
     }
     async function attach(data) {
         if (!data || catalogOf(data)) return catalogOf(data);
@@ -365,6 +431,7 @@
         APPROACHES, FAILS, FAIL_FILTERS, UI,
         catalogOf, missionsOf, provincesOf, hydrate, isDone,
         campaignProgress, overallProgress, provinceProgress, completionKey,
-        matches, innerHtml, sectionHtml, jumpHtml, mount, refresh, paintDone, attach, catalogUrl
+        matches, filtersActive, innerHtml, sectionHtml, jumpHtml, mount, refresh, paintDone, attach, catalogUrl,
+        openSection, openGunsmith
     };
 }));
